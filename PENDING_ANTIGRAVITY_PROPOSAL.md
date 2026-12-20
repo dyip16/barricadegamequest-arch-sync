@@ -1,73 +1,72 @@
-# QA Gate HC — Hardening Batch C Verification Report (`HB-C1`..`HB-C4`)
+# QA Gate HD — Hardening Batch D Verification Report (HARD STOP — Code-Check Hardening Roadmap Complete)
 
-**Status:** **HARD STOP — PAUSED AT QA GATE HC (Awaiting User Approval for Hardening Batch D)**
-**Date:** `2026-12-20`
-**Scope Completed:** `HB-C1` (Medium #1 & #2 + 5 SFX), `HB-C2` (Medium #3 + 3 SFX), `HB-C3a` (Medium #4 Part 1 + 7 Furniture Foley), `HB-C3b` (Medium #4 Part 2 + 3 Tool/Fire SFX), `HB-C4` (Medium #5)
-
----
-
-## 1. Summary of Changes Implemented
-
-### `HB-C1` — MR Wizard Continuous Aiming Laser/Polygon Clamping + Synced Full-VR Multiplayer Room Blueprint
-* **`MRSpaceSetupWizardController.cs` + `DevRoomVRPointerInteractor.cs`:**
-  * Added zero-allocation continuous aiming laser (`MRWizard_ContinuousAimLaser`) + surface hit dot (`MRWizard_SurfaceHitReticle`) using `RuntimeMaterialCache.SpritesDefault` / `UnlitOpaque` + `MaterialPropertyBlock` (`0` `new Material()`) onto floor planes (`Y = floorY`) and mapped vertical wall planes while yielding cleanly whenever aimed at a `World3DPushButton`.
-  * Aligned `XROrigin` to `(0, 0, 0)` on MR entry (`RecenterXROriginForMR()` + `MainGameplayMatchController.SyncEnvironmentForCurrentState`) and transformed OpenXR Guardian boundary vertices through `XROrigin` world space via `ConvertGuardianBoundaryToFloorPolygonXZ`.
-  * Clamped the floating Wizard toolbar strictly inside `WorkingProfile.floorPolygonXZ` (`ComputeClampedToolbarPosition`, inset with clear HMD line-of-sight across convex and L-shaped polygons).
-  * Wired `xr_portal_stamp_window`, `xr_portal_stamp_door`, and `xr_portal_clear` via `ComicAudioManager`.
-* **`WaveManager.cs` + `MainGameplayMatchController.cs`:**
-  * Added `NetMatchRoomSeed`, `NetMatchRoomTheme`, and `NetNegotiatedRoomSize` `NetworkVariable`s on `WaveManager`, configured authoritatively on the Host before Wave 1 Prep so Host and all Clients build bit-identical `ProceduralVRRoomGenerator` rooms (`0` local `Environment.TickCount` divergence).
-  * Wired `event_ready_countdown_tick` (once per integer second during final `5s` of Prep/Shop countdowns) and `event_wave_clear_jingle` on wave completion.
-
-### `HB-C2` — Opposite-Wall Exterior Portal Binding, `<= 0.05m` Sill Rule & Zombie/Profile SFX
-* **`ZombiePortalTraversal.cs` + `ZombieBreachAndLimbAI.cs`:**
-  * Added dynamic `PortalEntryAnchor.WorldInwardDirection` derived from `RoomPortalManager.GetInwardWorldDirection(transform)` (`-Z` = interior room, `+Z` = exterior outdoors).
-  * Fixed opposite-wall exterior portal binding (`ComputeExteriorPortalGoal` exterior apron flank routing + `OnPortalTraversalCompleted` callback binding): exterior zombies (`HasEnteredCabin == false`) never prematurely flip `HasEnteredCabin = true` from a single portal half-space `Dot` check or ram solid exterior walls, while keeping `HB-P3`'s `[sillY .. sillY + openingHeight]` and `[0 .. 0.54m]` `OverlapBoxNonAlloc` portal barricade probe intact.
-  * Wired throttled `shambler_groan` on `Watercooler` attacks/smashes (`0.55s` global cooldown) and `mini_chomp` on `Squirts` `2 DPS` face-latch bite ticks.
-* **`RoomPortalManager.cs` + `ProceduralVRRoomGenerator.cs`:**
-  * Enforced strict `anchor.isDoor = (effectiveSill <= 0.05f)` so `FloorToCeiling` windows (`0.15m` curb) execute climb/step traversal cleanly instead of snagging walking zombies.
-  * Wired `lobby_profile_swap` in `RoomPortalManager.ApplyProfile` when swapping active room profiles.
-
-### `HB-C3a` — Co-Op Networked Detached `PART_*` Planks, `LoosePartCapManager` Reset & Server `FurnitureDropCrate`
-* **`ModularBreakableFurniture.cs` + `LoosePartCapManager.cs` + `StaticRegistryResetter.cs` + `MainGameplayMatchController.cs`:**
-  * In NGO multiplayer, detached `PART_*` children hide across all peers via `DetachedPartMask` and the Server spawns an authoritative networked nailable plank (`NetworkObject.Spawn`, Owner `NetworkTransform`, `< 6 kg` zero-slip `MultiHandPhysicsGrab`, replicated `PART_*` `sharedMesh`/bounds via `SyncDetachedPartVisualClientRpc`).
-  * Hardened `LoosePartCapManager` (`MaxLooseParts = 45`, Server `NetworkObject.Despawn`, `ClearAll()` wired into `MainGameplayMatchController.ClearMatchObjects()` and `StaticRegistryResetter`).
-  * Wired archetype-matched furniture Foley (`bed_spring_creak`, `chair_clatter`, `couch_cushion_thud`, `dresser_drawer_rattle`, `shelf_wood_clatter`) + throttled (`>= 0.45s`) `furniture_heavy_drag` for intact `>= 8 kg` furniture sliding at `>= 0.55 m/s` on floors.
-* **`FurnitureDropCrate.cs`:**
-  * Upgraded to `NetworkBehaviour` (`RequestUnpackServerRpc(RequireOwnership = false)` -> server-only `UnpackRandomFurniture()` spawning `4..7` `FURN_*` + `3..6` `Plank_*` via `NetworkObject.Spawn()` -> `OnCrateUnpackedClientRpc` break VFX + `furniture_drop_spawn` SFX -> `NetworkObject.Despawn()`).
-
-### `HB-C3b` — `1x` Client Wave Z-Tokens & Networked Match `FireExtinguisherTool`
-* **`SharedZTokenDistributor.cs`:**
-  * Added `IsServer` guard in `HandleWaveCompleted` and `AwardSharedZTokens` so non-host clients receive an exact `1x` (`+2`) wave-complete payout via `AwardSharedZTokensClientRpc` persisted to `PlayerProfilePersistence`.
-* **`WeaponPrefabBuilder.cs` + `MainGameplaySceneBuilder.cs` + `MainGameplayMatchController.cs` + `FireExtinguisherTool.cs` + `FlammableSurface.cs`:**
-  * Built canonical `Weapon_FireExtinguisher.prefab` (`fire_extinguisher.fbx` + `WeaponDef_FireExtinguisher.asset` + `NetworkObject` + `NetworkTransform(Owner)` + `MultiHandPhysicsGrab` + `FireExtinguisherTool` `30s` wall-mount auto-return), registered in **both** `Assets/_Project/Data/DefaultNetworkPrefabsList.asset` and `Assets/DefaultNetworkPrefabs.asset`, and mounted in Full-VR & MR match rooms via `SpawnMatchWallMountedFireExtinguisher`.
-  * Added Server `NetworkObject.Despawn` cleanup on `FlammableSurface` burnout (`0` leaks).
-  * Wired `extinguisher_pin_pull` (unmount), `wall_mount_latch` (remount), and `flare_sizzle` (ignition).
-
-### `HB-C4` — URP Stereo `Occluded3DText.shader`, Pooled Brutee Hard-Hat Reset & Spatial Audio / Occlusion Hardening
-* **`Occluded3DText.shader`:** Converted to URP `HLSLPROGRAM` (`Core.hlsl`, `CBUFFER_START(UnityPerMaterial)`, all 4 Single-Pass Instanced stereo macros).
-* **`ZombiePhysicalHitController.cs`:** Converted Brutee hard-hat pop-off to non-destructive `SetActive(false)` + pooled temporary debris (`<= 1.5s`, `0` `new Material()`), restored visible hard-hat + `2` armor hits on `ResetForPoolReuse`, and added `ConfigureArchetype`.
-* **`ComicAudioManager.cs` + `AudioOcclusionProbe.cs`:** Preferred idle (`!isPlaying`) voices in `PlayOneShot3D`; skipped raycasts on stopped `AudioSource`s, staggered initial probe timers, expanded static `RaycastHit[]` buffer to `48` (`0 B` GC), and filtered `Zombie`/`Player`/ragdoll (`CharacterJoint`) colliders.
+**Status:** **HARD STOP AT QA GATE HD — AWAITING USER APPROVAL / NEXT DIRECTION**  
+**Date:** 2026-12-20  
+**Batch Completed:** **Hardening Batch D (`HB-D0`, `HB-D1`, `HB-D2`)** — Final batch of `p6-9` (Code-Check Hardening Roadmap: Batches A -> B -> P -> C -> D now **100% DONE**)  
+**Compiler & Warning Audit:** `0` C# compiler errors, `0` project C# warnings (`Assets/_Project/`), `0` `BarricadeGameQuest.Testing` imports in runtime production assemblies, `0` unmanaged `new Material()` or `PlayableGraph` leaks.
 
 ---
 
-## 2. Automated Headless QA Gate HC Verification Results (`7/7 Suites PASS`, `0` Compiler Errors/Warnings)
+## 1. Completed Micro-Tickets Summary
 
-| Suite | Result | Key Metrics |
-| :--- | :--- | :--- |
-| **`HardeningBatchCQAVerification.RunAllChecks`** | **`4/4 PASS` (`EXIT=0`)** | `HBC1`: `xrRecentered=True, guardianWorld=True, floorLaser=True, wallLaser=True, toolbarInsideLPoly=True, stampSfx=True, zeroNewMats=True (5->5), syncedVRBlueprint=True, countdownTick=True, waveClear=True`<br>`HBC2`: `profileSwapSfx=True, sillRuleOk=True, oppositeWallExterior=True, barricadeProbeIntact=True, shamblerGroan=True, miniChomp=True`<br>`HBC3`: `foleyMap=True, drag=True, bedFoley=True, detachedReg=True, cap45=True, capClear=True, crateNet=True, crateUnpack=True, zToken1x=True, extPrefab=True, regBothLists=True, mounted=True, pinPull=True, flareSizzle=True, exting=True, latch=True`<br>`HBC4`: `shaderMacros=True, shaderCompiled=True, hatPopNonDestructive=True, hatRestored=True, idleVoice=True, skippedSilent=True, buf48=True (48), wallBehind32Zombies=True, probeGC=0B` |
-| **`MT23ArchitectureAndPerformanceGuard`** | **`6/6 PASS` (`EXIT=0`)** | `0` Testing imports in production assemblies, `0` Material leaks, `0` hot-path violations, `0 B` hover GC |
-| **`HardeningBatchAQAVerification`** | **`5/5 PASS` (`EXIT=0`)** | Always-Included Shaders, OpenXR Hands, LAN `ConnectionApproval`, `-Z` `WindowSafetyZone`, MR client cutout sync (`3/3` meshes destroyed) |
-| **`HardeningBatchBQAVerification`** | **`4/4 PASS` (`EXIT=0`)** | Shop buttons/forcefield/kill cash, Owner `NetworkTransform` & unparented holstering, victim-isolated health & NGO `Squirts` face-latch, `Lobby -> Lobby2 -> Lobby` playlist |
-| **`HardeningPlaytestBatchPQAVerification`** | **`3/3 PASS` (`EXIT=0`)** | World-space grab/gloves/single belt, `Squirts` `0.0000m` sole & 5-archetype speed ladder, Breach Rift frames & Wave 1 odd-angle pre-nailed starter planks |
-| **`MainGameplaySceneBuilder.RebuildAndVerifyMainLobbyConfinement`** | **`9/9 PASS` (`EXIT=0`)** | `Failures=0` |
-| **`UnifiedRoadmapFinalQASuite`** | **`8/8 PASS` (`EXIT=0`)** | `20/20` convex & L-shaped 6-player MR rooms, `120` slots, `0` violations, `0 B` steady GC |
-| **Compiler Warnings (`Assets/_Project`)** | **`0`** | `PROJECT_CS_WARNINGS=0` |
+### `HB-D0` — Game Over Radio Song, Universal `VIPRadioPlaybackAnimator` & 2 SFX Hooks
+- **Audio Asset Verification & Import:**
+  - Verified `unity/Assets/_Project/Audio/SFX/Events/event_gameover_sting.wav` matches `dashboard/previews/audio/ai/event_gameover_sting.wav` bit-for-bit (`SHA256: C97B39557D14D04839FEE14F171845CAB7AF1F7E7BC6E14EF50A0FFF8AF30541`) with its `.wav.meta` GUID untouched.
+  - Imported `music/Zombie Game Over.wav` to `unity/Assets/_Project/Audio/Music/Zombie Game Over.wav` (plus Dashboard preview copy) and wired it to `BGMusicManager.gameOverTrack` (`MusicState.GameOver`) in `MainGameplaySceneBuilder.cs` and `WaveManager.cs`.
+- **Universal `VIPRadioPlaybackAnimator` (`unity/Assets/_Project/Scripts/Audio/VIPRadioPlaybackAnimator.cs`):**
+  - Zero-`AnimatorController` `PlayableGraph` driver (`applyRootMotion = false`) that loops `vip_radio.fbx`'s embedded `Transmit` `AnimationClip` whenever `boundAudioSource.isPlaying == true`, pauses at rest pose when silent, and calls `PlayableGraph.Destroy()` in `OnDisable()` and `OnDestroy()` (`0` leaked native graphs).
+  - Wired across **all 4 VIP Radio instances**:
+    1. Main Cabin Lobby `Lobby_VIP_Radio_LocalizedMusic`,
+    2. Every spawned `PerPlayerPopUpShopStation` mini counter VIP Radio (+ **`shop_jingle`** SFX on counter rise/spawn),
+    3. `BonusObjectiveManager` `VipRadioDefense` prop (quiet `0.18` lo-fi broadcast loop via `VIPRadioAudioProfile` while alive + **`event_bonus_complete`** SFX on mission success for Host & Clients), and
+    4. **Static Non-Grabbable Game Over VIP Radio Prop (`GameOver_VIP_Radio_StaticProp`)**: spawned beside the 3D VR Game Over scoreboard (`0` `Rigidbody`, `0` `MultiHandPhysicsGrab`), routing `BGMusicManager.gameOverTrack` through `VIPRadioAudioProfile` (`0.325` lo-fi bandpass DSP) + `AudioOcclusionProbe` + `VIPRadioPlaybackAnimator`, and cleanly destroyed on `Replay` / `ReturnToLobby` / `OnDestroy`.
+
+### `HB-D1` (Low #1) — 3D VR Game Over Scoreboard + Per-Player 3D Keyboard, NGO-Safe Replay/Lobby & Primary-Button 2-Point Calibration + 6 SFX Hooks
+- **3D VR Game Over Scoreboard & Per-Player Compact 3D Keyboard (`GameOverLeaderboardUI.cs`):**
+  - Removed legacy desktop `OnGUI()` completely (`0` PC monitor popup traps).
+  - Spawns ergonomic 3D world-space Scoreboard + compact 3D tactile `World3DPushButton` keyboard (`A–Z`, `0–9`, `BKSP`, `CLEAR`, `SUBMIT SCORE`, `REPLAY MATCH`, `RETURN TO LOBBY`, `0` `new Material()`, `0` `Testing` imports, pre-populated from `PlayerProfilePersistence.Profile.playerName`) `~1.22m` in front of every active player, clamped inside MR `floorPolygonXZ` / Full-VR bounds.
+  - Wired **`ui_key_tap`** on key/`BKSP`/`CLEAR` presses and **`ui_leaderboard_fanfare`** on `SUBMIT SCORE` (persisting name to `player_profile.json` and updating Top High Scores 3D display).
+  - Wired live `ArcadeLeaderboardManager` stat hooks across `ArcadeLeaderboardManager.cs` (`RecordRoundSurvived` + new `RecordMeleeKill`), `VRWeaponInstance.cs` (`RecordShot`, `RecordRangedKill`, `RecordNailHammered`), `VRHandGrabber.cs` (`RecordMeleeKill` on held-item swing bash kills), and `ModularBreakableFurniture.cs` (`RecordFurnitureBroken`).
+- **NGO-Safe `REPLAY MATCH` & `RETURN TO LOBBY` (`WaveManager.cs`, `MainGameplayMatchController.cs`):**
+  - Routed both actions through spawned `NetworkBehaviour` `WaveManager.RequestReplayMatchServerRpc` / `RequestReturnToLobbyServerRpc` + `NotifyGameOverResetClientRpc` (removed raw local `SceneManager.LoadScene()` so NGO peer connections stay alive).
+- **Primary-Button (`A`/`X`) 2-Point Calibration (`SessionLaunchGateController.cs`, `SpatialAlignmentManager.cs`):**
+  - Guarded networked client calibration until `MRRoomLayoutNetworkSync.Instance.IsSpawned`, polled `CrossPlatformVRInput.primaryPressedThisFrame` for steady controller Point A / Point B capture, enforced `>= 0.25m` separation, and wired **`xr_calib_point_a`**, **`xr_calib_point_b_lock`**, **`xr_calib_error`**, and **`xr_anchor_synced`**.
+
+### `HB-D2` (Low #2) — Zero-Alloc Wrist Health Ring, Disconnect Cleanup & Interactive MR Pod Sub-Tabs + 7 SFX Hooks
+- **Zero-Alloc `VRLeftHandHealthRingHUD.cs`:**
+  - Pre-allocated reusable `List<Vector3>`, `List<Color32>`, and `List<int>` mesh buffers updated via `Mesh.SetVertices`/`SetNormals`/`SetColors`/`SetTriangles` + `RuntimeMaterialCache`/`MaterialPropertyBlock` (`0 B` steady-state GC across 50 health transitions, `0` `new Material()`, explicit `Destroy` of `_trackMesh`/`_fillMesh` in `OnDestroy()`).
+- **Full Client Connect/Disconnect Cleanup (`DualModeNetworkManager.cs`, `PerPlayerPopUpShopStation.cs`):**
+  - Hooked `NetworkManager.OnClientConnectedCallback` / `OnClientDisconnectCallback` (with clean `OnDisable`/`OnDestroy` teardown) to fire **`ui_player_join`** / **`ui_player_leave`** and cleanly remove departed clients' `LobbyHubManager` registration, `LobbyFloatingPodManager` pod, `PerPlayerPopUpShopStation` counter, and `MRPlayspaceStationPlanner` slot.
+- **Interactive MR Floating Pod Sub-Tabs & Cosmetic / Proximity SFX (`LobbyFloatingPodManager.cs`, `ZTokenStoreController.cs`, `ComicAudioManager.cs`, `CoLocatedPlayerRig.cs`):**
+  - Populated live `World3DPushButton` controls across all 4 pod sub-tabs: `CONTROLS` (grab scheme cycle + left-handed belt toggle), `ACCESS` (waist/drop sizing), `AUDIO` (music & master SFX volume steps), and `Z-TOKENS` (live bank readout + unlock/equip for Cat Ears via `CoLocatedPlayerRig.EquipCosmeticCatEars`, Party Hat, Wristwatch, and Lucky Dice Charm).
+  - Wired **`econ_ztoken_unlock`**, **`charm_jingle_attach`**, **`cosmetic_party_horn`**, **`cosmetic_watch_beep`**, and throttled **`xr_proximity_bump`** in `CoLocatedPlayerRig.EvaluateProximitySafetyRing`.
 
 ---
 
-## 3. Queued Next Batch — Awaiting Approval at QA Gate HC
+## 2. Headless Verification Gate Results (`8/8 SUITES — 100% PASS`)
 
-### Hardening Batch D (`HB-D0`–`HB-D2` -> **HARD STOP at `QA Gate HD`**)
-1. **`HB-D0` (Game Over Audio & Universal VIP Radio Animation):** Restore `event_gameover_sting.wav` in-place (`.wav.meta`-safe), import `music/Zombie Game Over.wav` as the Game Over radio track, attach a universal `VIPRadioPlaybackAnimator` (`vip_radio.fbx` `Transmit` `PlayableGraph` active whenever any VIP Radio plays audio across Lobby, Pop-Up Shop, Bonus Objective, and Game Over), and spawn the static non-grabbable Game Over VIP Radio prop.
-2. **`HB-D1` (Low #1 — 3D VR Game Over Scoreboard + Per-Player 3D Keyboard & Calibration UX):** Replace desktop `OnGUI` `GameOverLeaderboardUI` with a 3D VR Game Over Scoreboard + per-player compact 3D VR `World3DPushButton` Keyboard (`A–Z`, `0–9`, `BKSP`, `CLEAR`, `SUBMIT`), live `ArcadeLeaderboardManager` stat hooks, NGO-safe networked `REPLAY` / `RETURN TO LOBBY`, and Primary-button Point A/B capture during `JoinerTwoPointCalibration`.
-3. **`HB-D2` (Low #2 — Zero-Alloc Health Ring, Disconnect Cleanup & MR Pod Sub-Tabs):** Pre-allocate mesh buffers (`0 B` GC) in `VRLeftHandHealthRingHUD.BuildArcMesh`, add full client disconnect pod/station cleanup, and wire interactive 3D `World3DPushButton` controls on dynamic MR `LobbyFloatingPodManager` sub-tabs (`CONTROLS`, `ACCESS`, `AUDIO`, `Z-TOKENS`) + `CoLocatedPlayerRig.EquipCosmeticCatEars`.
+| Suite | Entry Method | Result | Compiler Errors / Warnings |
+| :--- | :--- | :--- | :--- |
+| **QA Gate HD (New)** | `HardeningBatchDQAVerification.RunAllChecks` | **3/3 PASS** (`EXIT=0`, `0 B` HUD GC) | `0` / `0` |
+| **MT-23 Architecture Guard** | `MT23ArchitectureAndPerformanceGuard.RunSuite9ArchitectureAndPerformanceGuard` | **6/6 PASS** (`EXIT=0`) | `0` / `0` |
+| **QA Gate HA** | `HardeningBatchAQAVerification.RunQAGateHA` | **5/5 PASS** (`EXIT=0`) | `0` / `0` |
+| **QA Gate HB** | `HardeningBatchBQAVerification.RunQAGateHB` | **4/4 PASS** (`EXIT=0`) | `0` / `0` |
+| **QA Gate HP** | `HardeningPlaytestBatchPQAVerification.RunAllChecks` | **3/3 PASS** (`EXIT=0`) | `0` / `0` |
+| **QA Gate HC** | `HardeningBatchCQAVerification.RunAllChecks` | **4/4 PASS** (`EXIT=0`) | `0` / `0` |
+| **Main Lobby Confinement** | `MainGameplaySceneBuilder.RebuildAndVerifyMainLobbyConfinement` | **9/9 PASS** (`Failures=0`, `EXIT=0`) | `0` / `0` |
+| **Unified Roadmap Final** | `UnifiedRoadmapFinalQASuite.RunAllFinalChecks` | **8/8 PASS** (`EXIT=0`) | `0` / `0` |
+
+### Verbatim `builds/qa_gate_hd_summary.txt`
+```text
+[PASS] HBD0_GameOverRadioAndUniversalVIPRadioTransmitAnim: sting=True, sceneWired=True, lobby=(True/True/True), shop=True, bonus=(True/True), gameOver=(True/True/True)
+[PASS] HBD1_VR3DGameOverKeyboardReplayAndCalibrationButtons: zeroOnGui=True, zeroNewMat=True, submitted=True, stats=True, replay=True, lobby=True, calib=True (A=True, err=True, B=True, sfx=True)
+[PASS] HBD2_ZeroAllocWristRingDisconnectCleanupAndMRPodSubTabs: zeroAlloc=True (0 B), hudCleaned=True, disconnect=(True->True), tabs=(ctrl=True, acc=True, aud=True, zt=True), prox=True
+=== QA GATE HD SUMMARY: 3/3 PASS ===
+```
+
+---
+
+## 3. Ready for User Approval / Next Milestone
+All **Code-Check Hardening Roadmap** batches (**A, B, P, C, D**) are now **100% verified and synced** across `docs/project-state.json`, `docs/MASTER_GDD.md`, `BarricadeGameQuest` (`PRIVATE`), and `barricadegamequest-arch-sync` (`PUBLIC`).
+
+Awaiting your approval at **QA Gate HD** before starting live headset playtesting or standalone Quest 3 APK / Valve Index PCVR build packaging.

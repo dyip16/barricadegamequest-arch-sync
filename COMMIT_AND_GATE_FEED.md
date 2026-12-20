@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T13:45:39-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `884efa0429598a6cbb1fe9b2fe82dac0486d3baf`
+- **Generated:** `2026-12-20T14:27:53-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7d102aa89741b086d8c5a93d1985e5087abdbedd`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,50 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7d102aa` — Hardening Batch D (HB-D0..HB-D2): Game Over VIP Radio, 3D VR keyboard, zero-alloc wrist HUD, disconnect cleanup & MR pod sub-tabs (QA Gate HD 8/8 suites PASS)
+- **Commit SHA:** `7d102aa89741b086d8c5a93d1985e5087abdbedd`
+- **Timestamp:** `2026-12-20T14:27:48-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/previews/audio/Zombie Game Over.wav      |     3 +
+ docs/MASTER_GDD.md                                 |     7 +-
+ docs/project-state.json                            |    17 +-
+ .../_Project/Audio/Music/Zombie Game Over.wav      |     3 +
+ .../_Project/Audio/Music/Zombie Game Over.wav.meta |    23 +
+ .../Editor/HardeningBatchDQAVerification.cs        |   565 +
+ .../Editor/HardeningBatchDQAVerification.cs.meta   |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    37 +-
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   364 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   198 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |    74 +-
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         |   156 +-
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   156 +-
+ unity/Assets/_Project/Scenes/DevRoom.unity         | 84747 ++++++++++---------
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 50142 +++++------
+ .../_Project/Scripts/Audio/BGMusicManager.cs       |    62 +-
+ .../_Project/Scripts/Audio/ComicAudioManager.cs    |    11 +-
+ .../Scripts/Audio/VIPRadioPlaybackAnimator.cs      |   240 +
+ .../Scripts/Audio/VIPRadioPlaybackAnimator.cs.meta |     2 +
+ .../Scripts/Gameplay/ArcadeLeaderboardManager.cs   |    51 +
+ .../Scripts/Gameplay/BonusObjectiveManager.cs      |    49 +-
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |   823 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   341 +-
+ .../Gameplay/MainGameplayMatchController.cs        |   230 +-
+ .../Scripts/Gameplay/ModularBreakableFurniture.cs  |     1 +
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |    32 +-
+ .../Gameplay/SessionLaunchGateController.cs        |   136 +-
+ .../_Project/Scripts/Gameplay/WaveManager.cs       |    80 +-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |    11 +
+ .../Scripts/Gameplay/ZTokenStoreController.cs      |     1 +
+ .../Scripts/Networking/DualModeNetworkManager.cs   |    70 +
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |    24 +-
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |     4 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |     4 +
+ .../_Project/Scripts/XR/VRLeftHandHealthRingHUD.cs |   251 +-
+ 35 files changed, 70688 insertions(+), 68229 deletions(-)
+```
 
 ### `884efa0` — Hardening Batch C (HB-C1..HB-C4): MR Wizard laser/clamp, synced VR rooms, opposite-wall portals, co-op detached planks/Drop Crate/FireExtinguisher, 1x Z-Tokens, URP stereo text shader, Brutee helmet pool & audio hardening (QA Gate HC 7/7 PASS)
 - **Commit SHA:** `884efa0429598a6cbb1fe9b2fe82dac0486d3baf`

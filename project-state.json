@@ -4444,7 +4444,7 @@
           "id": "p6-9",
           "title": "Code-Check Hardening Roadmap (Batches A -> B -> C -> D: High #1-#7, Medium #1-#5, Low #1-#2)",
           "agent": "supervisor",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "HB-A1",
@@ -4584,20 +4584,29 @@
             {
               "id": "HB-D0",
               "title": "HB-D0 (Game Over Audio & VIP Radio) — Restore event_gameover_sting.wav, Import music/Zombie Game Over.wav, Universal VIPRadioPlaybackAnimator & Static Game Over VIP Radio Prop",
+              "timestamp": "2026-12-20 14:26",
               "agent": "art-audio",
-              "status": "todo"
+              "status": "done",
+              "notes": "QA Gate HD PASS: Verified event_gameover_sting.wav matches AI baseline with intact .wav.meta GUID; imported music/Zombie Game Over.wav to Assets/_Project/Audio/Music/ and wired to BGMusicManager.gameOverTrack (MusicState.GameOver); created zero-AnimatorController PlayableGraph VIPRadioPlaybackAnimator (Transmit loop synced to AudioSource.isPlaying, rest-pose pause when silent, clean PlayableGraph.Destroy in OnDisable/OnDestroy with 0 leaks) wired across all 4 VIP Radio contexts (Lobby, Pop-Up Shop + shop_jingle, Bonus Objective VipRadioDefense quiet lo-fi broadcast + event_bonus_complete, and static non-grabbable GameOver_VIP_Radio_StaticProp with VIPRadioAudioProfile + AudioOcclusionProbe).",
+              "betaTested": true
             },
             {
               "id": "HB-D1",
               "title": "HB-D1 (Low #1) — 3D VR Game Over Scoreboard + Per-Player 3D World3DPushButton Keyboard (A-Z, 0-9, BKSP, CLEAR, SUBMIT), Networked Replay/Return to Lobby & Primary-Button 2-Point Calibration",
+              "timestamp": "2026-12-20 14:26",
               "agent": "gameplay",
-              "status": "todo"
+              "status": "done",
+              "notes": "QA Gate HD PASS: Removed legacy desktop OnGUI() from GameOverLeaderboardUI and built per-player 3D world-space Game Over Scoreboard + compact 3D World3DPushButton tactile keyboard (A-Z, 0-9, BKSP, CLEAR, SUBMIT SCORE, REPLAY MATCH, RETURN TO LOBBY; 0 new Material(), 0 Testing imports, clamped inside MR floorPolygonXZ / Full-VR bounds, ui_key_tap & ui_leaderboard_fanfare SFX); wired live ArcadeLeaderboardManager hooks (RecordRoundSurvived, RecordRangedKill, RecordMeleeKill, RecordShot, RecordNailHammered, RecordFurnitureBroken); routed NGO-safe REPLAY & RETURN TO LOBBY through WaveManager ServerRpc/ClientRpc (0 SceneManager.LoadScene); wired Primary (A/X) button 2-Point Calibration capture in SessionLaunchGateController with MRRoomLayoutNetworkSync.IsSpawned guard, >=0.25m separation validation, and xr_calib_point_a/xr_calib_point_b_lock/xr_calib_error/xr_anchor_synced SFX.",
+              "betaTested": true
             },
             {
               "id": "HB-D2",
               "title": "HB-D2 (Low #2) — Zero-Alloc VRLeftHandHealthRingHUD Mesh Buffers, Client Disconnect Pod/Station Cleanup & Interactive MR Floating Pod Sub-Tabs",
+              "timestamp": "2026-12-20 14:26",
               "agent": "xr-net",
-              "status": "todo"
+              "status": "done",
+              "notes": "QA Gate HD PASS: Upgraded VRLeftHandHealthRingHUD to pre-allocated List<Vector3>/List<Color32>/List<int> buffers + RuntimeMaterialCache/MPB (0 B steady-state GC across 50 health transitions, explicit Destroy of _trackMesh/_fillMesh in OnDestroy); wired DualModeNetworkManager OnClientConnectedCallback/OnClientDisconnectCallback (ui_player_join / ui_player_leave SFX + full LobbyHubManager, LobbyFloatingPodManager, PerPlayerPopUpShopStation & MRPlayspaceStationPlanner cleanup); populated interactive 3D World3DPushButton sub-tabs on dynamic MR LobbyFloatingPodManager pods (CONTROLS, ACCESS, AUDIO, Z-TOKENS with EquipCosmeticCatEars, econ_ztoken_unlock, charm_jingle_attach, cosmetic_party_horn, cosmetic_watch_beep) and throttled xr_proximity_bump SFX in CoLocatedPlayerRig.",
+              "betaTested": true
             }
           ]
         }
