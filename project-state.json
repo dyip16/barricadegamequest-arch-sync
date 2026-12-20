@@ -4469,16 +4469,40 @@
               "betaTested": true
             },
             {
-              "id": "HB-B",
-              "title": "Hardening Batch B (High #5-#7) — Pop-Up Shop 3D Buttons & Kill/Wave Cash, Networked Wave 1 Starter Weapons & NGO World-Pose Belt Holstering, Unified PlayerHealthAndRevive & NGO Squirts Face-Latch",
+              "id": "HB-B1",
+              "title": "HB-B1 (High #5) — PerPlayerPopUpShopStation 3D Catalog Buttons, Per-Client Stations & Host-Authoritative Kill/Wave Cash",
+              "timestamp": "2026-12-20 10:06",
               "agent": "gameplay",
-              "status": "todo"
+              "status": "done",
+              "notes": "QA Gate HB PASS: Attached zero-leak BarricadeGameQuest.XR.World3DPushButton catalog buttons (Flashlight $50, Pistol $120, Shotgun $220, Flaregun $380, 1 Z-Token $150, Wave 2+ Drop Crate $60 disabled/labeled [WAVE 2+] on Wave 1 Break) + NEXT WAVE / READY button + RuntimeMaterialCache.UnlitTransparent privacy forcefield onto every spawned PerPlayerPopUpShopStation; EnsureStationsForAllActivePlayers spawns collision-free stations for every active player (0UL + connected CoLocatedPlayerRig.OwnerClientId) across MR and Full-VR; wired Host-authoritative archetype kill Cash + team assist bonus and Wave Clear Cash payouts replicating to CoLocatedPlayerRig.Cash.",
+              "betaTested": true
             },
             {
-              "id": "HB-B-Audio",
-              "title": "Post-Batch B Audio Handoff — Wire Lobby2.mp3 Sequential VIP Radio Playlist (Lobby.mp3 -> Lobby2.mp3 in BGMusicManager & MainGameplaySceneBuilder)",
+              "id": "HB-B2",
+              "title": "HB-B2 (High #6) — Networked Wave 1 Weapons & Planks, NGO World-Pose Waist Holstering & Owner NetworkTransform",
+              "timestamp": "2026-12-20 10:06",
+              "agent": "xr-net",
+              "status": "done",
+              "notes": "QA Gate HB PASS: VRHolsterableItem.SnapToHolsterSocket never calls transform.SetParent(socketAnchor) when NetworkObject.IsSpawned (0 InvalidParentException), tracking _holsteredSocketAnchor 1:1 in LateUpdate; rebuilt all 5 Weapon_*.prefab with NetworkTransform.AuthorityMode == Owner (<6 kg zero-slip) + RequestGrabOrHolsterOwnershipServerRpc / ReleaseOwnershipAndApplyVelocityServerRpc handoff; built canonical networked Plank_Pine, Plank_Oak & Plank_Reinforced prefabs registered in DefaultNetworkPrefabsList.asset and wired per-player Wave 1 starter NailGuns & planks in MainGameplaySceneBuilder & MainGameplayMatchController.",
+              "betaTested": true
+            },
+            {
+              "id": "HB-B3",
+              "title": "HB-B3 (High #7) — Single-Owner Per-Client PlayerHealthAndRevive, Solo Fire/Haze Parity & NGO Squirts Face-Latch",
+              "timestamp": "2026-12-20 10:06",
+              "agent": "gameplay",
+              "status": "done",
+              "notes": "QA Gate HB PASS: Bound NetworkPlayerRig PlayerHealthAndRevive.clientId = OwnerClientId with enableLocalDamageFeedback = IsOwner, LocalInstance strictly on IsOwner, and targeted victim ClientRpcs for damage/revive/Piñata haze while deferring standalone XROrigin health/fire/haze components; extracted dedicated PlayerFireStatus.cs MonoBehaviour and attached PlayerFireStatus + PinataHallucinationManager to Solo XROrigin; wired VR teammate 3.0s hold revive & Z-Token self-revive ServerRpcs; converted networked Squirts face-latch to NetIsLatchedToFace/NetLatchedVictimClientId world-space head tracking + RequestDetachFromFaceServerRpc(RequireOwnership = false).",
+              "betaTested": true
+            },
+            {
+              "id": "HB-B4",
+              "title": "HB-B4 (Audio Handoff) — Sequential Lobby.mp3 -> Lobby2.mp3 3D VIP Radio Playlist Loop",
+              "timestamp": "2026-12-20 10:06",
               "agent": "art-audio",
-              "status": "todo"
+              "status": "done",
+              "notes": "QA Gate HB PASS: Wired Assets/_Project/Audio/Music/Lobby2.mp3 into BGMusicManager.lobbyTrack2 and MainGameplaySceneBuilder.cs, advancing sequentially Lobby.mp3 -> Lobby2.mp3 -> Lobby.mp3 through localizedLobbyRadio (preserving VIPRadioAudioProfile lo-fi bandpass DSP at 0.325 volume, AudioOcclusionProbe, and single-track loop=true fallback).",
+              "betaTested": true
             },
             {
               "id": "HB-C",
@@ -5224,8 +5248,8 @@
             "matchType": "manual"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.6,
         "aiPeakDbfs": -1.0,
@@ -5233,7 +5257,7 @@
         "activeUrl": "/previews/audio/crate_drop_thud.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "crate_pry_break": {
@@ -5305,8 +5329,8 @@
             "matchType": "manual"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.81,
         "aiPeakDbfs": -1.0,
@@ -5314,7 +5338,7 @@
         "activeUrl": "/previews/audio/furniture_drop_spawn.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "furniture_heavy_drag": {
@@ -5578,8 +5602,8 @@
             "matchType": "manual"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.42,
         "aiPeakDbfs": -1.0,
@@ -5587,7 +5611,7 @@
         "activeUrl": "/previews/audio/table_thud.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "wood_crack": {
@@ -5610,8 +5634,8 @@
             "matchType": "reused"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.44,
         "aiPeakDbfs": -1.0,
@@ -5619,7 +5643,7 @@
         "activeUrl": "/previews/audio/wood_crack.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "popup_shop_unfold": {
@@ -6475,8 +6499,8 @@
             "matchType": "manual"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.15,
         "aiPeakDbfs": -1.0,
@@ -6484,7 +6508,7 @@
         "activeUrl": "/previews/audio/mirror_calib_countdown_beep.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "mirror_calib_shutter_snap": {
@@ -6782,8 +6806,8 @@
             "matchType": "reused"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.95,
         "aiPeakDbfs": -1.0,
@@ -6791,7 +6815,7 @@
         "activeUrl": "/previews/audio/flare_sizzle.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "flare_thump": {
@@ -7886,8 +7910,8 @@
             "matchType": "reused"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 4.8,
         "aiPeakDbfs": -1.0,
@@ -7895,7 +7919,7 @@
         "activeUrl": "/previews/audio/screamer_presence.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "screamer_shriek": {
@@ -8211,7 +8235,7 @@
         "activeSource": "ai",
         "activeTake": null,
         "hasAi": true,
-        "aiDurationSec": 0.48,
+        "aiDurationSec": 0.42,
         "aiPeakDbfs": -1.0,
         "aiUrl": "/previews/audio/ai/zombie_helpless_wiggle.wav",
         "activeUrl": "/previews/audio/zombie_helpless_wiggle.wav",
@@ -8272,8 +8296,8 @@
             "matchType": "reused"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.48,
         "aiPeakDbfs": -1.0,
@@ -8281,7 +8305,7 @@
         "activeUrl": "/previews/audio/zombie_smoke_poof.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "zombie_torso_hop": {
@@ -8320,16 +8344,16 @@
     "summary": {
       "totalKeys": 139,
       "abReady": 93,
-      "activeAi": 57,
-      "activeFoley": 82,
+      "activeAi": 49,
+      "activeFoley": 90,
       "missingAi": 0,
       "missingFoley": 46,
       "inboxCount": 0,
       "assignedUniqueCount": 80,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-20 09:35:46"
+      "lastScannedAt": "2026-12-20 09:50:17"
     },
-    "lastScannedAt": "2026-12-20 09:35:46"
+    "lastScannedAt": "2026-12-20 09:50:17"
   }
 }

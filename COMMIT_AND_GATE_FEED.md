@@ -1,24 +1,108 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T09:35:48-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5453e43791070d7ccb195caffe73a939164ba532`
+- **Generated:** `2026-12-20T10:08:08-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `820d352792387d1d38c8fd2708cc8feb516b94cc`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M dashboard/previews/audio/event_gameover_sting.wav
- M dashboard/previews/audio/event_ready_countdown_tick.wav
- M docs/project-state.json
- M unity/Assets/_Project/Audio/SFX/Events/event_gameover_sting.wav
- M unity/Assets/_Project/Audio/SFX/Events/event_ready_countdown_tick.wav
-?? dashboard/previews/audio/Lobby2.mp3
-?? dashboard/previews/audio/foley/event_gameover_sting__take1.wav
-?? music/Lobby2.mp3
-?? "sounds/assigned/event_gameover_sting__take1__Zombie Game Over.wav"
-?? unity/Assets/_Project/Audio/Music/Lobby2.mp3
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `820d352` — feat(hardening-b): complete HB-B1..HB-B4 shop buttons/cash, NGO world-pose holster/planks, per-client health/Squirts latch & Lobby2 playlist (QA Gate HB PASS)
+- **Commit SHA:** `820d352792387d1d38c8fd2708cc8feb516b94cc`
+- **Timestamp:** `2026-12-20T10:08:02-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/previews/audio/Lobby2.mp3                |     3 +
+ .../previews/audio/ai/zombie_helpless_wiggle.wav   |     4 +-
+ dashboard/previews/audio/crate_drop_thud.wav       |     4 +-
+ dashboard/previews/audio/event_gameover_sting.wav  |     4 +-
+ .../previews/audio/event_ready_countdown_tick.wav  |     4 +-
+ dashboard/previews/audio/flare_sizzle.wav          |     4 +-
+ .../audio/foley/event_gameover_sting__take1.wav    |     3 +
+ dashboard/previews/audio/furniture_drop_spawn.wav  |     4 +-
+ .../previews/audio/mirror_calib_countdown_beep.wav |     4 +-
+ dashboard/previews/audio/screamer_presence.wav     |     4 +-
+ dashboard/previews/audio/table_thud.wav            |     4 +-
+ dashboard/previews/audio/wood_crack.wav            |     4 +-
+ .../previews/audio/zombie_helpless_wiggle.wav      |     4 +-
+ dashboard/previews/audio/zombie_smoke_poof.wav     |     4 +-
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            |   133 +-
+ music/Lobby2.mp3                                   |     3 +
+ ...ent_gameover_sting__take1__Zombie Game Over.wav |     3 +
+ unity/Assets/DefaultNetworkPrefabs.asset           |    15 +
+ unity/Assets/_Project/Audio/Music/Lobby2.mp3       |     3 +
+ unity/Assets/_Project/Audio/Music/Lobby2.mp3.meta  |    23 +
+ .../Audio/SFX/Events/event_gameover_sting.wav      |     4 +-
+ .../SFX/Events/event_ready_countdown_tick.wav      |     4 +-
+ .../Audio/SFX/Furniture/crate_drop_thud.wav        |     4 +-
+ .../Audio/SFX/Furniture/furniture_drop_spawn.wav   |     4 +-
+ .../_Project/Audio/SFX/Furniture/table_thud.wav    |     4 +-
+ .../_Project/Audio/SFX/Furniture/wood_crack.wav    |     4 +-
+ .../Audio/SFX/UI/mirror_calib_countdown_beep.wav   |     4 +-
+ .../_Project/Audio/SFX/Weapons/flare_sizzle.wav    |     4 +-
+ .../Audio/SFX/Zombies/screamer_presence.wav        |     4 +-
+ .../Audio/SFX/Zombies/zombie_helpless_wiggle.wav   |     4 +-
+ .../Audio/SFX/Zombies/zombie_smoke_poof.wav        |     4 +-
+ .../_Project/Data/DefaultNetworkPrefabsList.asset  |    15 +
+ .../Editor/HardeningBatchBQAVerification.cs        |   758 +
+ .../Editor/HardeningBatchBQAVerification.cs.meta   |     2 +
+ .../Editor/MT17ShopAndGrabOwnershipVerification.cs |     8 +-
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    24 +-
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   134 +-
+ .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     6 +-
+ .../Prefabs/Furniture/FURN_Armchair.prefab         |     2 +
+ .../_Project/Prefabs/Furniture/FURN_Bed.prefab     |     2 +
+ .../_Project/Prefabs/Furniture/FURN_Chair.prefab   |     2 +
+ .../Prefabs/Furniture/FURN_Dining_Table.prefab     |     2 +
+ .../_Project/Prefabs/Furniture/FURN_Dresser.prefab |     2 +
+ .../Prefabs/Furniture/FURN_Loveseat.prefab         |     2 +
+ .../_Project/Prefabs/Furniture/FURN_Shelf.prefab   |     2 +
+ .../Prefabs/Furniture/FURN_Side_Table.prefab       |     2 +
+ .../_Project/Prefabs/Furniture/Plank_Oak.prefab    |   283 +
+ .../Prefabs/Furniture/Plank_Oak.prefab.meta        |     7 +
+ .../_Project/Prefabs/Furniture/Plank_Pine.prefab   |   283 +
+ .../Prefabs/Furniture/Plank_Pine.prefab.meta       |     7 +
+ .../Prefabs/Furniture/Plank_Reinforced.prefab      |   261 +
+ .../Prefabs/Furniture/Plank_Reinforced.prefab.meta |     7 +
+ .../Prefabs/Furniture/SPECIAL_Drop_Crate.prefab    |     2 +
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   554 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |     6 +-
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       |     6 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |     6 +-
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         |     6 +-
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |     6 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |     4 +
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |     4 +
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |     4 +
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |     4 +
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |     4 +
+ unity/Assets/_Project/Scenes/DevRoom.unity         | 93277 ++++++++++---------
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 39884 ++++----
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   277 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |     6 +-
+ .../_Project/Scripts/Audio/BGMusicManager.cs       |   145 +-
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    26 +
+ .../_Project/Scripts/Gameplay/FlammableSurface.cs  |   168 -
+ .../Gameplay/MainGameplayMatchController.cs        |   139 +-
+ .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       |   181 +-
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |   528 +-
+ .../Scripts/Gameplay/PinataHallucinationManager.cs |    12 +-
+ .../_Project/Scripts/Gameplay/PlayerFireStatus.cs  |   188 +
+ .../Scripts/Gameplay/PlayerFireStatus.cs.meta      |     2 +
+ .../Scripts/Gameplay/PlayerHealthAndRevive.cs      |   186 +-
+ .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  |   143 +-
+ .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |   146 +-
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |   311 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |     9 +-
+ .../_Project/Scripts/XR/VRLeftHandHealthRingHUD.cs |    13 +-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |    19 +-
+ 85 files changed, 71037 insertions(+), 67319 deletions(-)
+```
 
 ### `5453e43` — fix(sync): handle git push stderr progress cleanly in PowerShell 5.1
 - **Commit SHA:** `5453e43791070d7ccb195caffe73a939164ba532`
