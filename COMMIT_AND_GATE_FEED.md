@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T14:28:00-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7d102aa89741b086d8c5a93d1985e5087abdbedd`
+- **Generated:** `2026-12-20T14:44:28-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `72a73c20c85edcdfac69e046f015931a1e2e4fd7`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,33 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `72a73c2` — Hardening Batch E (HB-E1..HB-E2): Final UI/fireplace/plank/nail/hand-pass/limp Foley hooks & 139/139 zero-orphan SFX audit (QA Gate HE 4/4 suites PASS)
+- **Commit SHA:** `72a73c20c85edcdfac69e046f015931a1e2e4fd7`
+- **Timestamp:** `2026-12-20T14:44:24-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            |    20 +-
+ .../Editor/HardeningBatchEQAVerification.cs        |   390 +
+ .../Editor/HardeningBatchEQAVerification.cs.meta   |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    13 +
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   364 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |    96 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   120 +-
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         |    92 +-
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   132 +-
+ unity/Assets/_Project/Scenes/DevRoom.unity         | 89568 +++++++++----------
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 48554 +++++-----
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |    15 +
+ .../Scripts/Gameplay/LobbyFloorTransition.cs       |     2 +
+ .../_Project/Scripts/Gameplay/NailableObject.cs    |    54 +-
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |     1 +
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |    74 +
+ .../_Project/Scripts/XR/World3DPushButton.cs       |    75 +-
+ 18 files changed, 70156 insertions(+), 69417 deletions(-)
+```
 
 ### `7d102aa` — Hardening Batch D (HB-D0..HB-D2): Game Over VIP Radio, 3D VR keyboard, zero-alloc wrist HUD, disconnect cleanup & MR pod sub-tabs (QA Gate HD 8/8 suites PASS)
 - **Commit SHA:** `7d102aa89741b086d8c5a93d1985e5087abdbedd`

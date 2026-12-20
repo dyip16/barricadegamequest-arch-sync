@@ -4442,7 +4442,7 @@
         },
         {
           "id": "p6-9",
-          "title": "Code-Check Hardening Roadmap (Batches A -> B -> C -> D: High #1-#7, Medium #1-#5, Low #1-#2)",
+          "title": "Code-Check Hardening Roadmap (Batches A -> B -> P -> C -> D -> E: High #1-#7, Medium #1-#5, Low #1-#2 & 139/139 Zero-Orphan SFX)",
           "agent": "supervisor",
           "status": "done",
           "subtasks": [
@@ -4606,6 +4606,24 @@
               "agent": "xr-net",
               "status": "done",
               "notes": "QA Gate HD PASS: Upgraded VRLeftHandHealthRingHUD to pre-allocated List<Vector3>/List<Color32>/List<int> buffers + RuntimeMaterialCache/MPB (0 B steady-state GC across 50 health transitions, explicit Destroy of _trackMesh/_fillMesh in OnDestroy); wired DualModeNetworkManager OnClientConnectedCallback/OnClientDisconnectCallback (ui_player_join / ui_player_leave SFX + full LobbyHubManager, LobbyFloatingPodManager, PerPlayerPopUpShopStation & MRPlayspaceStationPlanner cleanup); populated interactive 3D World3DPushButton sub-tabs on dynamic MR LobbyFloatingPodManager pods (CONTROLS, ACCESS, AUDIO, Z-TOKENS with EquipCosmeticCatEars, econ_ztoken_unlock, charm_jingle_attach, cosmetic_party_horn, cosmetic_watch_beep) and throttled xr_proximity_bump SFX in CoLocatedPlayerRig.",
+              "betaTested": true
+            },
+            {
+              "id": "HB-E1",
+              "title": "HB-E1 (Final Foley & UI Polish) — World3DPushButton Role SFX (ui_hover, ui_click, ui_back_cancel, ui_error_denied), LobbyFloorTransition Fold SFX & Spatial Cabin Fireplace Crackle Loop",
+              "timestamp": "2026-12-20 14:43",
+              "agent": "art-audio",
+              "status": "done",
+              "notes": "QA Gate HE PASS: Added throttled ui_hover (>=0.08s, 0.35f) on hover enter, ui_error_denied (>=0.20s) on disabled button press & denied Pop-Up Shop purchase, and automatic semantic click routing (ui_back_cancel for Back/Cancel/Undo/Clear, ui_click for sub-tabs/toggles/step buttons, ui_button_click for primary actions) in World3DPushButton; wired lobby_floor_fold in LobbyFloorTransition (fold down & restore); attached 3D spatial looping AudioSource (cabin_fireplace_crackle_loop.wav, spatialBlend=1, min=1m, max=9.5m, vol=0.42 + AudioOcclusionProbe) onto CabinLivingRoomLobby/SPECIAL_Cabin_Stone_Fireplace so it auto-mutes when CabinLivingRoomLobby deactivates in MR Mode.",
+              "betaTested": true
+            },
+            {
+              "id": "HB-E2",
+              "title": "HB-E2 (Final Foley & Zero-Orphan Audit) — Plank Clack, Ripped-Nail Tink, Toenail Halo Lock, Hand-to-Hand Tool Pass, Crippled Zombie Limp Footsteps & 139/139 Zero-Orphan Verification",
+              "timestamp": "2026-12-20 14:43",
+              "agent": "gameplay",
+              "status": "done",
+              "notes": "QA Gate HE PASS: Wired velocity-mapped plank_wood_clack (un-anchored planks >=0.85 m/s, 0.14s cooldown), nail_drop_tink (nail rip/pry/shatter release), and transition-gated tool_nail_halo_lock (invalid->valid or new backing seam, >=0.22s cooldown, delta=1) in NailableObject; added VRHandGrabber.TryTransferFromOtherHand / TransferHeldItemFrom playing tool_hand_pass on hand-to-hand transfer; wired crippled leg limp footsteps (shambler_limp, screamer_limp, mini_limp, brute_limp, bloat_limp) in ZombieBreachAndLimbAI.GetFootstepClipName; verified 139/139 sfxStudio entries have valid AudioClips and >=1 production reference (missingClips=0, orphanCount=0).",
               "betaTested": true
             }
           ]
