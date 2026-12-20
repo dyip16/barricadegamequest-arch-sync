@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T09:28:41-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `28a9209660aa40dfe829db8f80f2cd3d1fe68a8a`
+- **Generated:** `2026-12-20T09:29:40-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5453e43791070d7ccb195caffe73a939164ba532`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5453e43` — fix(sync): handle git push stderr progress cleanly in PowerShell 5.1
+- **Commit SHA:** `5453e43791070d7ccb195caffe73a939164ba532`
+- **Timestamp:** `2026-12-20T09:29:36-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ scripts/sync-gemini-spec.ps1 | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+```
 
 ### `28a9209` — chore: add sync-gemini-spec.ps1, post-commit hook, and pre-pause architect sync rule
 - **Commit SHA:** `28a9209660aa40dfe829db8f80f2cd3d1fe68a8a`
