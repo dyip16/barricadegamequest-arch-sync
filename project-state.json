@@ -37,7 +37,12 @@
     "nailGunGroundReturnSeconds": 5,
     "infiniteAmmoReserves": true,
     "defaultFriendlyFireMode": "No Friendly Fire",
-    "defaultMaxSurfaceDecals": 60
+    "defaultMaxSurfaceDecals": 60,
+    "bruteMoveSpeedMps": 0.42,
+    "watercoolerMoveSpeedMps": 0.58,
+    "pinataMoveSpeedMps": 0.68,
+    "tracksuitMoveSpeedMps": 1.15,
+    "squirtsMoveSpeedMps": 1.35
   },
   "toolbeltSlots": [
     {
@@ -233,7 +238,7 @@
     {
       "id": "ZOM-WATERCOOLER",
       "name": "Watercooler (Shambler)",
-      "speed": "Slow",
+      "speed": "Slow (1.90 ft/s / 0.58 m/s)",
       "hp": 100,
       "cashReward": 20,
       "ability": "Rips planks off windows/doors; exaggerated comic hit reactions"
@@ -241,7 +246,7 @@
     {
       "id": "ZOM-TRACKSUIT",
       "name": "Tracksuit (Screamer)",
-      "speed": "Fast",
+      "speed": "Fast (3.77 ft/s / 1.15 m/s)",
       "hp": 60,
       "cashReward": 25,
       "ability": "Low HP; sprints through unbarricaded openings"
@@ -249,7 +254,7 @@
     {
       "id": "ZOM-BRUTEE",
       "name": "Brutee (Heavy Brute)",
-      "speed": "Slow",
+      "speed": "Very Slow (1.38 ft/s / 0.42 m/s)",
       "hp": 260,
       "cashReward": 60,
       "ability": "Heavy tank; high barricade damage; drops bonus cash"
@@ -257,7 +262,7 @@
     {
       "id": "ZOM-PINATA",
       "name": "Piñata (Exploding Bloat)",
-      "speed": "Medium",
+      "speed": "Lumbering (2.23 ft/s / 0.68 m/s)",
       "hp": 140,
       "cashReward": 45,
       "ability": "Explodes into neon slime confetti + 12-15s VR-safe purple/green hallucination haze (washable early with Fire Extinguisher)"
@@ -265,7 +270,7 @@
     {
       "id": "ZOM-SQUIRTS",
       "name": "Squirts (Mini Face-Hugger)",
-      "speed": "Very Fast",
+      "speed": "Very Fast Scurry (4.43 ft/s / 1.35 m/s)",
       "hp": 35,
       "cashReward": 30,
       "ability": "Squeezes through >= 11 in barricade gaps; leaps onto face for DoT until pulled off by hand or shot off by a teammate"
@@ -4505,15 +4510,72 @@
               "betaTested": true
             },
             {
-              "id": "HB-C",
-              "title": "Hardening Batch C (Medium #1-#5) — MR Wizard Aiming Ray/Reticle & Toolbar Clamp, Full-VR Room Seed/Theme Sync, MR/Opposite-Wall Zombie Portal Traversal, Co-Op Detached Planks/Drop Crate/IsServer Z-Tokens/Match Fire Extinguisher, Occluded3DText URP Stereo + Brute Helmet + Audio Upgrades",
+              "id": "HB-P1",
+              "title": "HB-P1 (Playtest Blocker) — World-Space Held Item/Glove Pose, Distinct (1,1,1) Weapon Anchors, Single Active Local Waist Belt & Visible Hanging Holstered Weapons",
+              "timestamp": "2026-12-20 13:10",
+              "agent": "xr-net",
+              "status": "done",
+              "notes": "QA Gate HP PASS: Built distinct (1,1,1) child Transform anchors (AttachPoint, MuzzlePoint, EjectionPort, ForegripPoint) directly under WeaponVisualRecoilPivot across all 5 Weapon_*.prefab assets (wrapping Weapon_Flashlight & Plank_* in clean (1,1,1) roots with AuthorityMode = Owner); eliminated visualHandRoot reparenting under weapon hierarchies so TacticalGloveVisual and held weapons/planks track 1:1 in world space within <= 0.14m of controller pose even when XROrigin is at (0,0,-2.5); unified local waist belt exclusively onto XROrigin (activeBelts=1, starter Weapon_NailGun snapped directly into Slot 1 with 0 floor duplicates, hoverAlpha=0.055 <= 0.08, and fixed RuntimeMaterialCache.UnlitTransparent shared material destruction bug).",
+              "betaTested": true
+            },
+            {
+              "id": "HB-P2",
+              "title": "HB-P2 (Playtest Blocker) — Squirts Foot-Sole Floor Grounding (0.0000m), Scurry Locomotion Priority & Approved 5-Archetype Speed Ladder",
+              "timestamp": "2026-12-20 13:10",
+              "agent": "gameplay",
+              "status": "done",
+              "notes": "QA Gate HP PASS: Added leak-free ZombieGroundProbe.MeasureFootSoleToRootOffsetY + SyncRootSupportColliderToFootSole placing Squirts lowest deformed vertex squarely on floorY (0.0000m offset, 0 floor sinking); prioritized Rig_mini_zombie|Scurry with applyRootMotion=false and speed-scaled PlayableGraph playback across ZombieBreachAndLimbAI and LobbyExteriorZombieWanderer; baked canonical 5-archetype speed ladder everywhere (Brutee 0.42 < Watercooler 0.58 < Pinata 0.68 < Tracksuit 1.15 < Squirts 1.35 m/s).",
+              "betaTested": true
+            },
+            {
+              "id": "HB-P3",
+              "title": "HB-P3 (Playtest Blocker) — Visible/Physical Breach Rift & MR Door Nailing Frames + Wave 1 Rushed Odd-Angle Pre-Nailed Destructible Starter Planks (2-6 Boards)",
+              "timestamp": "2026-12-20 13:10",
+              "agent": "gameplay",
+              "status": "done",
+              "notes": "QA Gate HP PASS: Added RoomPortalManager.BuildSplinteredInwardNailingCasing (MR_SplinteredNailingFrame static BoxCollider jambs/header proud -0.085m inward along -Z, 0 new Material()) on Breach Rifts & MR Doors alongside 0.40m MR_InwardSafetyNailingFrame on MR Windows; spawned 2..6 odd-angled (+/-6.8..+/-20.8 deg) static-anchored networked Plank_Pine starter boards (2 pooled barricade_nail.fbx nails each) across every active Window, Door & Breach Rift on Wave 1 Prep; upgraded BarricadeGapAnalyzer and ZombieBreachAndLimbAI portal probes to Physics.OverlapBoxNonAlloc (0 B GC) across [sillY..sillY+openingHeight] and [0..0.54m] inward depth.",
+              "betaTested": true
+            },
+            {
+              "id": "HB-C1",
+              "title": "HB-C1 (Medium #1 & #2) — MR Wizard Continuous Aiming Laser/Reticle & Polygon-Clamped Toolbar, (0,0,0) MR XROrigin & Synced Full-VR Multiplayer Room Seed/Theme/Size",
+              "agent": "xr-net",
+              "status": "todo"
+            },
+            {
+              "id": "HB-C2",
+              "title": "HB-C2 (Medium #3) — Exterior Opposite-Wall Portal Binding Until Traversal Complete & <= 0.05m Sill Curb Door Rule",
               "agent": "gameplay",
               "status": "todo"
             },
             {
-              "id": "HB-D",
-              "title": "Hardening Batch D (Low #1-#2) — 2-Point Calibration A-Button UX & Async Join Wait + 3D Game Over Leaderboard, VRLeftHandHealthRingHUD Mesh Buffer Reuse + Disconnect Cleanup + MR Pod Sub-Tab Controls",
-              "agent": "supervisor",
+              "id": "HB-C3",
+              "title": "HB-C3 (Medium #4) — Co-Op Detached PART_* Plank Sync, Server-Only Drop Crates, 1x Client Wave Z-Tokens & Networked Match Fire Extinguisher / Burnout Despawn",
+              "agent": "gameplay",
+              "status": "todo"
+            },
+            {
+              "id": "HB-C4",
+              "title": "HB-C4 (Medium #5) — URP Single-Pass Stereo Occluded3DText.shader, Pooled Brutee Hard-Hat Reset & 3D Audio / Occlusion Probe Hardening",
+              "agent": "art-shaders",
+              "status": "todo"
+            },
+            {
+              "id": "HB-D0",
+              "title": "HB-D0 (Game Over Audio & VIP Radio) — Restore event_gameover_sting.wav, Import music/Zombie Game Over.wav, Universal VIPRadioPlaybackAnimator & Static Game Over VIP Radio Prop",
+              "agent": "art-audio",
+              "status": "todo"
+            },
+            {
+              "id": "HB-D1",
+              "title": "HB-D1 (Low #1) — 3D VR Game Over Scoreboard + Per-Player 3D World3DPushButton Keyboard (A-Z, 0-9, BKSP, CLEAR, SUBMIT), Networked Replay/Return to Lobby & Primary-Button 2-Point Calibration",
+              "agent": "gameplay",
+              "status": "todo"
+            },
+            {
+              "id": "HB-D2",
+              "title": "HB-D2 (Low #2) — Zero-Alloc VRLeftHandHealthRingHUD Mesh Buffers, Client Disconnect Pod/Station Cleanup & Interactive MR Floating Pod Sub-Tabs",
+              "agent": "xr-net",
               "status": "todo"
             }
           ]
@@ -4718,32 +4780,17 @@
         "key": "event_gameover_sting",
         "category": "Events",
         "unityRelPath": "unity/Assets/_Project/Audio/SFX/Events/event_gameover_sting.wav",
-        "takes": [
-          {
-            "take": 1,
-            "origFilename": "Zombie Game Over.wav",
-            "origStem": "Zombie Game Over",
-            "assignedFilename": "event_gameover_sting__take1__Zombie Game Over.wav",
-            "previewRelPath": "dashboard/previews/audio/foley/event_gameover_sting__take1.wav",
-            "previewUrl": "/previews/audio/foley/event_gameover_sting__take1.wav",
-            "durationSec": 42.17,
-            "peakDbfs": -1.0,
-            "trimmedLeadMs": 255.8,
-            "trimmedTrailMs": 2502.6,
-            "assignedAt": "2026-12-20 09:35:38",
-            "matchType": "manual"
-          }
-        ],
-        "activeSource": "foley",
-        "activeTake": 1,
+        "takes": [],
+        "activeSource": "ai",
+        "activeTake": null,
         "hasAi": true,
         "aiDurationSec": 1.91,
         "aiPeakDbfs": -1.0,
         "aiUrl": "/previews/audio/ai/event_gameover_sting.wav",
         "activeUrl": "/previews/audio/event_gameover_sting.wav",
         "badges": [
-          "A/B READY",
-          "ACTIVE: FOLEY"
+          "MISSING RECORDED FOLEY",
+          "ACTIVE: AI"
         ]
       },
       "event_power_outage_buzz": {
@@ -5184,8 +5231,8 @@
             "matchType": "reused"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.36,
         "aiPeakDbfs": -1.0,
@@ -5193,7 +5240,7 @@
         "activeUrl": "/previews/audio/chair_snap.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "couch_cushion_thud": {
@@ -5296,17 +5343,32 @@
         "key": "dresser_drawer_rattle",
         "category": "Furniture",
         "unityRelPath": "unity/Assets/_Project/Audio/SFX/Furniture/dresser_drawer_rattle.wav",
-        "takes": [],
-        "activeSource": "ai",
-        "activeTake": null,
+        "takes": [
+          {
+            "take": 1,
+            "origFilename": "wardrobeshake.wav",
+            "origStem": "wardrobeshake",
+            "assignedFilename": "dresser_drawer_rattle__take1__wardrobeshake.wav",
+            "previewRelPath": "dashboard/previews/audio/foley/dresser_drawer_rattle__take1.wav",
+            "previewUrl": "/previews/audio/foley/dresser_drawer_rattle__take1.wav",
+            "durationSec": 1.17,
+            "peakDbfs": -1.0,
+            "trimmedLeadMs": 0.0,
+            "trimmedTrailMs": 26.0,
+            "assignedAt": "2026-12-20 11:01:20",
+            "matchType": "manual"
+          }
+        ],
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.44,
         "aiPeakDbfs": -1.0,
         "aiUrl": "/previews/audio/ai/dresser_drawer_rattle.wav",
         "activeUrl": "/previews/audio/dresser_drawer_rattle.wav",
         "badges": [
-          "MISSING RECORDED FOLEY",
-          "ACTIVE: AI"
+          "A/B READY",
+          "ACTIVE: FOLEY"
         ]
       },
       "furniture_drop_spawn": {
@@ -5377,17 +5439,32 @@
         "key": "grip_slip_release",
         "category": "Furniture",
         "unityRelPath": "unity/Assets/_Project/Audio/SFX/Furniture/grip_slip_release.wav",
-        "takes": [],
-        "activeSource": "ai",
-        "activeTake": null,
+        "takes": [
+          {
+            "take": 1,
+            "origFilename": "dragon-studio-pop-402324.mp3",
+            "origStem": "dragon-studio-pop-402324",
+            "assignedFilename": "grip_slip_release__take1__dragon-studio-pop-402324.mp3",
+            "previewRelPath": "dashboard/previews/audio/foley/grip_slip_release__take1.wav",
+            "previewUrl": "/previews/audio/foley/grip_slip_release__take1.wav",
+            "durationSec": 0.101,
+            "peakDbfs": -1.0,
+            "trimmedLeadMs": 186.6,
+            "trimmedTrailMs": 432.1,
+            "assignedAt": "2026-12-20 11:01:50",
+            "matchType": "manual"
+          }
+        ],
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.3,
         "aiPeakDbfs": -1.0,
         "aiUrl": "/previews/audio/ai/grip_slip_release.wav",
         "activeUrl": "/previews/audio/grip_slip_release.wav",
         "badges": [
-          "MISSING RECORDED FOLEY",
-          "ACTIVE: AI"
+          "A/B READY",
+          "ACTIVE: FOLEY"
         ]
       },
       "nail_drop_tink": {
@@ -5570,8 +5647,8 @@
             "matchType": "reused"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.51,
         "aiPeakDbfs": -1.0,
@@ -5579,7 +5656,7 @@
         "activeUrl": "/previews/audio/table_oak_snap.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "table_thud": {
@@ -5682,17 +5759,32 @@
         "key": "radio_static_click",
         "category": "Shop",
         "unityRelPath": "unity/Assets/_Project/Audio/SFX/Shop/radio_static_click.wav",
-        "takes": [],
-        "activeSource": "ai",
-        "activeTake": null,
+        "takes": [
+          {
+            "take": 1,
+            "origFilename": "radiostatic.wav",
+            "origStem": "radiostatic",
+            "assignedFilename": "radio_static_click__take1__radiostatic.wav",
+            "previewRelPath": "dashboard/previews/audio/foley/radio_static_click__take1.wav",
+            "previewUrl": "/previews/audio/foley/radio_static_click__take1.wav",
+            "durationSec": 1.931,
+            "peakDbfs": -1.0,
+            "trimmedLeadMs": 0.0,
+            "trimmedTrailMs": 0.0,
+            "assignedAt": "2026-12-20 11:01:07",
+            "matchType": "manual"
+          }
+        ],
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.34,
         "aiPeakDbfs": -1.0,
         "aiUrl": "/previews/audio/ai/radio_static_click.wav",
         "activeUrl": "/previews/audio/radio_static_click.wav",
         "badges": [
-          "MISSING RECORDED FOLEY",
-          "ACTIVE: AI"
+          "A/B READY",
+          "ACTIVE: FOLEY"
         ]
       },
       "shop_chaching": {
@@ -7535,10 +7627,24 @@
             "trimmedTrailMs": 14.9,
             "assignedAt": "2026-12-20 01:30:20",
             "matchType": "manual"
+          },
+          {
+            "take": 2,
+            "origFilename": "brutelimp.wav",
+            "origStem": "brutelimp",
+            "assignedFilename": "brute_limp__take2__brutelimp.wav",
+            "previewRelPath": "dashboard/previews/audio/foley/brute_limp__take2.wav",
+            "previewUrl": "/previews/audio/foley/brute_limp__take2.wav",
+            "durationSec": 1.691,
+            "peakDbfs": -1.0,
+            "trimmedLeadMs": 0.0,
+            "trimmedTrailMs": 0.0,
+            "assignedAt": "2026-12-20 11:28:58",
+            "matchType": "manual"
           }
         ],
         "activeSource": "foley",
-        "activeTake": 1,
+        "activeTake": 2,
         "hasAi": true,
         "aiDurationSec": 0.62,
         "aiPeakDbfs": -1.0,
@@ -7631,10 +7737,24 @@
             "trimmedTrailMs": 42.3,
             "assignedAt": "2026-12-20 01:16:31",
             "matchType": "manual"
+          },
+          {
+            "take": 2,
+            "origFilename": "brutestep.wav",
+            "origStem": "brutestep",
+            "assignedFilename": "brute_step__take2__brutestep.wav",
+            "previewRelPath": "dashboard/previews/audio/foley/brute_step__take2.wav",
+            "previewUrl": "/previews/audio/foley/brute_step__take2.wav",
+            "durationSec": 0.376,
+            "peakDbfs": -1.0,
+            "trimmedLeadMs": 0.0,
+            "trimmedTrailMs": 0.0,
+            "assignedAt": "2026-12-20 11:29:10",
+            "matchType": "manual"
           }
         ],
         "activeSource": "foley",
-        "activeTake": 1,
+        "activeTake": 2,
         "hasAi": true,
         "aiDurationSec": 0.62,
         "aiPeakDbfs": -1.0,
@@ -7681,17 +7801,32 @@
         "key": "mini_limp",
         "category": "Zombies",
         "unityRelPath": "unity/Assets/_Project/Audio/SFX/Zombies/mini_limp.wav",
-        "takes": [],
-        "activeSource": "ai",
-        "activeTake": null,
+        "takes": [
+          {
+            "take": 1,
+            "origFilename": "minilimp.wav",
+            "origStem": "minilimp",
+            "assignedFilename": "mini_limp__take1__minilimp.wav",
+            "previewRelPath": "dashboard/previews/audio/foley/mini_limp__take1.wav",
+            "previewUrl": "/previews/audio/foley/mini_limp__take1.wav",
+            "durationSec": 0.638,
+            "peakDbfs": -1.0,
+            "trimmedLeadMs": 0.0,
+            "trimmedTrailMs": 0.0,
+            "assignedAt": "2026-12-20 11:29:20",
+            "matchType": "manual"
+          }
+        ],
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.2,
         "aiPeakDbfs": -1.0,
         "aiUrl": "/previews/audio/ai/mini_limp.wav",
         "activeUrl": "/previews/audio/mini_limp.wav",
         "badges": [
-          "MISSING RECORDED FOLEY",
-          "ACTIVE: AI"
+          "A/B READY",
+          "ACTIVE: FOLEY"
         ]
       },
       "mini_presence": {
@@ -7761,10 +7896,24 @@
             "trimmedTrailMs": 0.0,
             "assignedAt": "2026-12-20 01:14:13",
             "matchType": "manual"
+          },
+          {
+            "take": 2,
+            "origFilename": "ministep.wav",
+            "origStem": "ministep",
+            "assignedFilename": "mini_step__take2__ministep.wav",
+            "previewRelPath": "dashboard/previews/audio/foley/mini_step__take2.wav",
+            "previewUrl": "/previews/audio/foley/mini_step__take2.wav",
+            "durationSec": 0.311,
+            "peakDbfs": -1.0,
+            "trimmedLeadMs": 0.0,
+            "trimmedTrailMs": 0.0,
+            "assignedAt": "2026-12-20 11:29:29",
+            "matchType": "manual"
           }
         ],
         "activeSource": "foley",
-        "activeTake": 1,
+        "activeTake": 2,
         "hasAi": true,
         "aiDurationSec": 0.36,
         "aiPeakDbfs": -1.0,
@@ -7974,8 +8123,8 @@
             "matchType": "manual"
           }
         ],
-        "activeSource": "foley",
-        "activeTake": 1,
+        "activeSource": "ai",
+        "activeTake": null,
         "hasAi": true,
         "aiDurationSec": 0.14,
         "aiPeakDbfs": -1.0,
@@ -7983,7 +8132,7 @@
         "activeUrl": "/previews/audio/screamer_step.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: FOLEY"
+          "ACTIVE: AI"
         ]
       },
       "shambler_bonk": {
@@ -8054,17 +8203,32 @@
         "key": "shambler_limp",
         "category": "Zombies",
         "unityRelPath": "unity/Assets/_Project/Audio/SFX/Zombies/shambler_limp.wav",
-        "takes": [],
-        "activeSource": "ai",
-        "activeTake": null,
+        "takes": [
+          {
+            "take": 1,
+            "origFilename": "shamblerlimp.wav",
+            "origStem": "shamblerlimp",
+            "assignedFilename": "shambler_limp__take1__shamblerlimp.wav",
+            "previewRelPath": "dashboard/previews/audio/foley/shambler_limp__take1.wav",
+            "previewUrl": "/previews/audio/foley/shambler_limp__take1.wav",
+            "durationSec": 2.166,
+            "peakDbfs": -1.0,
+            "trimmedLeadMs": 43.6,
+            "trimmedTrailMs": 0.0,
+            "assignedAt": "2026-12-20 11:29:50",
+            "matchType": "manual"
+          }
+        ],
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.52,
         "aiPeakDbfs": -1.0,
         "aiUrl": "/previews/audio/ai/shambler_limp.wav",
         "activeUrl": "/previews/audio/shambler_limp.wav",
         "badges": [
-          "MISSING RECORDED FOLEY",
-          "ACTIVE: AI"
+          "A/B READY",
+          "ACTIVE: FOLEY"
         ]
       },
       "shambler_presence": {
@@ -8149,10 +8313,24 @@
             "trimmedTrailMs": 1.1,
             "assignedAt": "2026-12-20 01:16:56",
             "matchType": "manual"
+          },
+          {
+            "take": 2,
+            "origFilename": "shamblerstep.wav",
+            "origStem": "shamblerstep",
+            "assignedFilename": "shambler_step__take2__shamblerstep.wav",
+            "previewRelPath": "dashboard/previews/audio/foley/shambler_step__take2.wav",
+            "previewUrl": "/previews/audio/foley/shambler_step__take2.wav",
+            "durationSec": 0.576,
+            "peakDbfs": -1.0,
+            "trimmedLeadMs": 1.8,
+            "trimmedTrailMs": 0.0,
+            "assignedAt": "2026-12-20 11:29:58",
+            "matchType": "manual"
           }
         ],
         "activeSource": "foley",
-        "activeTake": 1,
+        "activeTake": 2,
         "hasAi": true,
         "aiDurationSec": 0.32,
         "aiPeakDbfs": -1.0,
@@ -8343,17 +8521,17 @@
     },
     "summary": {
       "totalKeys": 139,
-      "abReady": 93,
-      "activeAi": 49,
-      "activeFoley": 90,
+      "abReady": 97,
+      "activeAi": 44,
+      "activeFoley": 95,
       "missingAi": 0,
-      "missingFoley": 46,
-      "inboxCount": 0,
-      "assignedUniqueCount": 80,
+      "missingFoley": 42,
+      "inboxCount": 2,
+      "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-20 09:50:17"
+      "lastScannedAt": "2026-12-20 11:31:37"
     },
-    "lastScannedAt": "2026-12-20 09:50:17"
+    "lastScannedAt": "2026-12-20 11:31:37"
   }
 }

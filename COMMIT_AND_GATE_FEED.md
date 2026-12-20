@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T10:08:13-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `820d352792387d1d38c8fd2708cc8feb516b94cc`
+- **Generated:** `2026-12-20T13:11:25-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `4cd3a0640a08feaeab4a2145b9f9b1ef142c1a91`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,105 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `4cd3a06` — Complete Playtest Blocker Batch P (HB-P1..HB-P3) and pass QA Gate HP (6/6 suites)
+- **Commit SHA:** `4cd3a0640a08feaeab4a2145b9f9b1ef142c1a91`
+- **Timestamp:** `2026-12-20T13:11:17-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/previews/audio/brute_limp.wav            |     4 +-
+ dashboard/previews/audio/brute_step.wav            |     4 +-
+ dashboard/previews/audio/chair_snap.wav            |     4 +-
+ dashboard/previews/audio/dresser_drawer_rattle.wav |     4 +-
+ dashboard/previews/audio/event_gameover_sting.wav  |     4 +-
+ .../previews/audio/foley/brute_limp__take2.wav     |     3 +
+ .../previews/audio/foley/brute_step__take2.wav     |     3 +
+ .../audio/foley/dresser_drawer_rattle__take1.wav   |     3 +
+ .../audio/foley/event_gameover_sting__take1.wav    |     3 -
+ .../audio/foley/grip_slip_release__take1.wav       |     3 +
+ .../previews/audio/foley/mini_limp__take1.wav      |     3 +
+ .../previews/audio/foley/mini_step__take2.wav      |     3 +
+ .../audio/foley/radio_static_click__take1.wav      |     3 +
+ .../previews/audio/foley/shambler_limp__take1.wav  |     3 +
+ .../previews/audio/foley/shambler_step__take2.wav  |     3 +
+ dashboard/previews/audio/grip_slip_release.wav     |     4 +-
+ dashboard/previews/audio/mini_limp.wav             |     4 +-
+ dashboard/previews/audio/mini_step.wav             |     4 +-
+ dashboard/previews/audio/radio_static_click.wav    |     4 +-
+ dashboard/previews/audio/screamer_step.wav         |     4 +-
+ dashboard/previews/audio/shambler_limp.wav         |     4 +-
+ dashboard/previews/audio/shambler_step.wav         |     4 +-
+ dashboard/previews/audio/table_oak_snap.wav        |     4 +-
+ docs/MASTER_GDD.md                                 |    19 +-
+ docs/project-state.json                            |   332 +-
+ music/Zombie Game Over.wav                         |     3 +
+ sounds/assigned/brute_limp__take2__brutelimp.wav   |     3 +
+ sounds/assigned/brute_step__take2__brutestep.wav   |     3 +
+ ...dresser_drawer_rattle__take1__wardrobeshake.wav |     3 +
+ ...ent_gameover_sting__take1__Zombie Game Over.wav |     3 -
+ ...ip_release__take1__dragon-studio-pop-402324.mp3 |     3 +
+ sounds/assigned/mini_limp__take1__minilimp.wav     |     3 +
+ sounds/assigned/mini_step__take2__ministep.wav     |     3 +
+ .../radio_static_click__take1__radiostatic.wav     |     3 +
+ .../shambler_limp__take1__shamblerlimp.wav         |     3 +
+ .../shambler_step__take2__shamblerstep.wav         |     3 +
+ .../Audio/SFX/Events/event_gameover_sting.wav      |     4 +-
+ .../_Project/Audio/SFX/Furniture/chair_snap.wav    |     4 +-
+ .../Audio/SFX/Furniture/dresser_drawer_rattle.wav  |     4 +-
+ .../Audio/SFX/Furniture/grip_slip_release.wav      |     4 +-
+ .../Audio/SFX/Furniture/table_oak_snap.wav         |     4 +-
+ .../_Project/Audio/SFX/Shop/radio_static_click.wav |     4 +-
+ .../_Project/Audio/SFX/Zombies/brute_limp.wav      |     4 +-
+ .../_Project/Audio/SFX/Zombies/brute_step.wav      |     4 +-
+ .../_Project/Audio/SFX/Zombies/mini_limp.wav       |     4 +-
+ .../_Project/Audio/SFX/Zombies/mini_step.wav       |     4 +-
+ .../_Project/Audio/SFX/Zombies/screamer_step.wav   |     4 +-
+ .../_Project/Audio/SFX/Zombies/shambler_limp.wav   |     4 +-
+ .../_Project/Audio/SFX/Zombies/shambler_step.wav   |     4 +-
+ .../HardeningPlaytestBatchPQAVerification.cs       |   746 +
+ .../HardeningPlaytestBatchPQAVerification.cs.meta  |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    17 +
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   165 +-
+ .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     6 +
+ .../_Project/Prefabs/Furniture/Plank_Oak.prefab    |   188 +-
+ .../_Project/Prefabs/Furniture/Plank_Pine.prefab   |   188 +-
+ .../Prefabs/Furniture/Plank_Reinforced.prefab      |   184 +-
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   376 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   118 +-
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       |   356 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   118 +-
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         |   157 +-
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   157 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |    26 +-
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |    26 +-
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |    26 +-
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |    24 +-
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |    26 +-
+ unity/Assets/_Project/Scenes/DevRoom.unity         | 88010 ++++++++++---------
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 44208 +++++-----
+ .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |    63 +-
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   342 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |    34 +-
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   122 +-
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |     7 +
+ .../Scripts/Core/VFXAndEntityPoolManager.cs        |     5 +
+ .../Scripts/Gameplay/BarricadeGapAnalyzer.cs       |    50 +-
+ .../Gameplay/MainGameplayMatchController.cs        |   391 +-
+ .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       |    95 +-
+ .../_Project/Scripts/Gameplay/NailableObject.cs    |    90 +-
+ .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |    48 +-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   142 +-
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |    41 +-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |     8 +
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |    88 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |   171 +-
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   143 +-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |   140 +-
+ .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |    41 +-
+ .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    |    44 +-
+ 90 files changed, 70473 insertions(+), 67234 deletions(-)
+```
 
 ### `820d352` — feat(hardening-b): complete HB-B1..HB-B4 shop buttons/cash, NGO world-pose holster/planks, per-client health/Squirts latch & Lobby2 playlist (QA Gate HB PASS)
 - **Commit SHA:** `820d352792387d1d38c8fd2708cc8feb516b94cc`
