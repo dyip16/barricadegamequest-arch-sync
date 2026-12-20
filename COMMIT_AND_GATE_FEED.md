@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T15:45:01-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7d5e68377dd9c2bb7b5b81bea30a061fc8505819`
+- **Generated:** `2026-12-20T16:09:08-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b759e262c803f4e9d92208e1ee014474a6e752f6`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,52 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b759e26` — Hardening Batch G (HB-G1..HB-G5): Left-holster Nail Gun auto-return, empty-only spheres, 19-joint finger poses, Squirts stereo vision block, 3x furniture HP & 1-hit held smash (QA Gate HG 34/34 PASS)
+- **Commit SHA:** `b759e262c803f4e9d92208e1ee014474a6e752f6`
+- **Timestamp:** `2026-12-20T16:09:04-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |    13 +-
+ docs/project-state.json                            |    43 +-
+ .../Data/Weapons/WeaponDef_Flashlight.asset        |     6 +-
+ .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |     4 +-
+ .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |     2 +-
+ .../Editor/HardeningBatchCQAVerification.cs        |     4 +-
+ .../Editor/HardeningBatchGQAVerification.cs        |   660 +
+ .../Editor/HardeningBatchGQAVerification.cs.meta   |     2 +
+ .../HardeningPlaytestBatchPQAVerification.cs       |     8 +-
+ .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |     5 +-
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    11 +-
+ .../Editor/WeaponDefinitionAssetGenerator.cs       |    12 +-
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |    15 +-
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   382 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |    90 +-
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       |     6 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   144 +-
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         |   116 +-
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   162 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |     2 +
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |     2 +
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |     2 +
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |     2 +
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |     2 +
+ unity/Assets/_Project/Scenes/DevRoom.unity         | 79822 +++++++++----------
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 46771 ++++++-----
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   203 +-
+ .../_Project/Scripts/Gameplay/BreakablePart.cs     |    28 +-
+ .../Gameplay/MainGameplayMatchController.cs        |    67 +-
+ .../Scripts/Gameplay/ModularBreakableFurniture.cs  |   296 +-
+ .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |    27 +-
+ .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |    15 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |   125 +-
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   833 +-
+ .../_Project/Scripts/XR/VRStereoScreenOverlay.cs   |    24 +-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |   109 +-
+ .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |   110 +-
+ 37 files changed, 65983 insertions(+), 64142 deletions(-)
+```
 
 ### `7d5e683` — Hardening Batch F (HB-F1..HB-F3): 3x plank HP, 0.5x zombie cadence, 5.5%/wave spawn curve, zero-GC exterior tree avoidance & QA Gate HF (4/4 PASS)
 - **Commit SHA:** `7d5e68377dd9c2bb7b5b81bea30a061fc8505819`

@@ -50,14 +50,19 @@
                      "plankHealthMultiplier":  3,
                      "plankPineHp":  180,
                      "plankOakHp":  330,
-                     "plankReinforcedHp":  540
+                     "plankReinforcedHp":  540,
+                     "furnitureDurabilityMultiplier":  3,
+                     "furniturePineHp":  540,
+                     "furnitureOakHp":  990,
+                     "furnitureReinforcedHp":  1620,
+                     "furnitureOneHitHeldSmashMinSpeedFps":  5.74
                  },
     "toolbeltSlots":  [
                           {
                               "slot":  1,
                               "name":  "Nail Gun",
                               "type":  "Starter / Permanent",
-                              "notes":  "Starts holstered in the player\u0027s left holster, can be moved to any preferred belt slot, and auto-returns after 5s on the floor to LastHolsterSlotIndex (Batch G); zero reload, shoots nails into wood to pin planks/furniture \u0026 breaks furniture parts safely at range"
+                              "notes":  "Starts holstered in the player\u0027s physical left holster (0 floor copies), can be moved to any preferred belt slot, and auto-returns after 5s on the floor to LastHolsterSlotIndex (HB-G1); zero reload, shoots nails into wood to pin planks/furniture \u0026 breaks furniture parts safely at range"
                           },
                           {
                               "slot":  2,
@@ -4777,27 +4782,45 @@
                                      },
                                      {
                                          "id":  "p7-batch-g",
-                                         "title":  "Batch G: Left-Holster Nail Gun Auto-Return, Empty-Only Belt Spheres \u0026 19-Joint Individual Finger Poses",
+                                         "title":  "Batch G: Left-Holster Nail Gun Auto-Return, Empty-Only Belt Spheres, 19-Joint Finger Poses, Squirts Stereo Vision Block \u0026 3x Furniture Durability / 1-Hit Held-Item Smash (HB-G1–HB-G5)",
                                          "agent":  "xr-net",
-                                         "status":  "todo",
+                                         "status":  "done",
+                                         "timestamp":  "2026-12-20 16:07",
                                          "subtasks":  [
                                                           {
                                                               "id":  "hb-g1",
-                                                              "title":  "HB-G1: Left-holster Nail Gun spawn + LastHolsterSlotIndex 5s floor auto-return (0 floor duplicates)",
+                                                              "title":  "HB-G1: Left-holster Nail Gun spawn (-52/+22/+84 deg sockets, -0.02m Z), LastHolsterSlotIndex 5s floor auto-return (0 floor copies), visible hanging gear \u0026 empty-only blue hover spheres",
                                                               "agent":  "xr-net",
-                                                              "status":  "todo"
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 16:00"
                                                           },
                                                           {
                                                               "id":  "hb-g2",
-                                                              "title":  "HB-G2: Visible hanging belt items with empty-only translucent blue drop spheres",
+                                                              "title":  "HB-G2: 19-joint individual FingerBonePose (curl/splay/twist) blending, live isolated Index trigger curl \u0026 X-plane mirrored Left/Right wrist alignment",
                                                               "agent":  "xr-net",
-                                                              "status":  "todo"
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 16:01"
                                                           },
                                                           {
                                                               "id":  "hb-g3",
-                                                              "title":  "HB-G3: 19-joint individual finger bone poses + mirrored wrist alignment for Flashlight, Revolver, and Nail Gun",
+                                                              "title":  "HB-G3: Calibrated Flashlight (5 deg), Revolver (16 deg) \u0026 Nail Gun (13 deg) 19-joint presets + re-baked WeaponDef_*.asset \u0026 Weapon_*.prefab",
                                                               "agent":  "xr-net",
-                                                              "status":  "todo"
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 16:02"
+                                                          },
+                                                          {
+                                                              "id":  "hb-g4",
+                                                              "title":  "HB-G4: Squirts 90 Hz stereo vision-blocking face-latch (0.22m fwd / -0.32m eye-level, LOD0/offscreen) + OverlayChannel.FaceLatch victim-isolated smothering \u0026 HardeningBatchGQAVerification",
+                                                              "agent":  "gameplay",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 16:03"
+                                                          },
+                                                          {
+                                                              "id":  "hb-g5",
+                                                              "title":  "HB-G5: 3x intact furniture durability (Pine 6/540 HP, Oak 9/990 HP, Reinforced 12/1620 HP) + 1-hit full shatter into 3x-HP PART_* planks on player held-item smash (\u003e= 5.74 ft/s)",
+                                                              "agent":  "gameplay",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 16:07"
                                                           }
                                                       ]
                                      },
