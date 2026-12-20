@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T17:50:06-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `eced341f470647c7d19b2d3e0a009721b75ae8ab`
+- **Generated:** `2026-12-20T18:14:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ebd630a6787e078b433f70ba8b3e36bfcede862a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ebd630a` — Phase 8 RB-01/RB-02: Quest 3 ARM64 APK + Valve Index PCVR release packaging & OpenXR MetaQuestFeature fix
+- **Commit SHA:** `ebd630a6787e078b433f70ba8b3e36bfcede862a`
+- **Timestamp:** `2026-12-20T18:14:21-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     7 +-
+ docs/project-state.json                            | 17686 ++++++++++---------
+ .../XR/Settings/OpenXR Package Settings.asset      |     2 +-
+ .../_Project/Editor/QuestProjectConfigurator.cs    |    14 +-
+ 4 files changed, 8965 insertions(+), 8744 deletions(-)
+```
 
 ### `eced341` — Phase 7 Batch H (HB-H1..HB-H5): Multi-room Full-VR complex, doorway graph AI, exterior head blackout & wall-mounted Game Over leaderboard
 - **Commit SHA:** `eced341f470647c7d19b2d3e0a009721b75ae8ab`

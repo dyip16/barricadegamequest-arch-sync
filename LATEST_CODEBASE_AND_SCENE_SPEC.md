@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `eced341f470647c7d19b2d3e0a009721b75ae8ab`
-> - **Generated Timestamp:** `2026-12-20T17:50:06-05:00`
+> - **Parent Private Commit:** `ebd630a6787e078b433f70ba8b3e36bfcede862a`
+> - **Generated Timestamp:** `2026-12-20T18:14:26-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -247,7 +247,7 @@ EditorBuildSettings:
 | `MetaQuestTouchPlusControllerProfile Android` | **ENABLED (`1`)** | `Meta Quest Touch Plus Controller Profile` | `com.unity.openxr.feature.input.metaquestplus` | `XR_META_touch_controller_plus` |
 | `MetaQuestTouchProControllerProfile Android` | **ENABLED (`1`)** | `Meta Quest Touch Pro Controller Profile` | `com.unity.openxr.feature.input.metaquestpro` | `XR_FB_touch_controller_pro` |
 | `MicrosoftHandInteraction Android` | disabled (`0`) | `Microsoft Hand Interaction Profile` | `com.unity.openxr.feature.input.handtracking` | `XR_MSFT_hand_interaction` |
-| `OculusQuestFeature Android` | **ENABLED (`1`)** | `Oculus Quest Support` | `com.unity.openxr.feature.oculusquest` | `XR_OCULUS_android_initialize_loader` |
+| `OculusQuestFeature Android` | disabled (`0`) | `Oculus Quest Support` | `com.unity.openxr.feature.oculusquest` | `XR_OCULUS_android_initialize_loader` |
 | `OculusTouchControllerProfile Android` | **ENABLED (`1`)** | `Oculus Touch Controller Profile` | `com.unity.openxr.feature.input.oculustouch` | `` |
 | `OpenXRLifeCycleFeature Android` | **ENABLED (`1`)** | `` | `MetaOpenXR-OpenXRLifeCycle` | `` |
 | `SpaceWarpFeature Android` | disabled (`0`) | `Application SpaceWarp` | `com.unity.openxr.feature.spacewarp` | `XR_FB_space_warp` |
@@ -595,7 +595,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Audit Quest 3 Poly and Material Budget", false, 23)] public static void RunQuestBudgetAudit()`
 
-#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (161 lines)
+#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (171 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`
 - **Types:**
