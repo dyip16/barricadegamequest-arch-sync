@@ -1,16 +1,29 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T09:25:03-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `90ef54642b7eeb4aac79aaf318189b6a4170c946`
+- **Generated:** `2026-12-20T09:28:41-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `28a9209660aa40dfe829db8f80f2cd3d1fe68a8a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+?? dashboard/previews/audio/Lobby2.mp3
 ?? music/Lobby2.mp3
-?? scripts/sync-gemini-spec.ps1
+?? unity/Assets/_Project/Audio/Music/Lobby2.mp3
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `28a9209` — chore: add sync-gemini-spec.ps1, post-commit hook, and pre-pause architect sync rule
+- **Commit SHA:** `28a9209660aa40dfe829db8f80f2cd3d1fe68a8a`
+- **Timestamp:** `2026-12-20T09:28:37-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .agents/rules/anti-tunnel-vision.md    |    1 +
+ .agents/rules/gemini-architect-sync.md |   19 +
+ scripts/sync-gemini-spec.ps1           | 2457 ++++++++++++++++++++++++++++++++
+ 3 files changed, 2477 insertions(+)
+```
 
 ### `90ef546` — chore: initial private baseline after Hardening Batch A (QA Gate HA)
 - **Commit SHA:** `90ef54642b7eeb4aac79aaf318189b6a4170c946`
