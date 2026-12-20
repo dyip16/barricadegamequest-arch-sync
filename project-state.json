@@ -4785,10 +4785,10 @@
                                      },
                                      {
                                          "id":  "p7-batch-g",
-                                         "title":  "Batch G + G.1: Left-Holster Nail Gun Auto-Return, Empty-Only Belt Spheres, 19-Joint Finger Poses, Squirts Stereo Vision Block, 3x Furniture / 1-Hit Smash \u0026 Boneworks Critically Damped PD Grabbing + Tactile Haptics (HB-G1–HB-G7)",
+                                         "title":  "Batch G + G.1 + G.2: Left-Holster Nail Gun, 19-Joint Finger Poses, 3x Furniture / 1-Hit Smash, Boneworks PD Grabbing + Tactile Haptics \u0026 Worn Squirts Face Proxy + Skill-Shot Absorption (HB-G1–HB-G9)",
                                          "agent":  "xr-net",
                                          "status":  "done",
-                                         "timestamp":  "2026-12-20 16:28",
+                                         "timestamp":  "2026-12-20 16:45",
                                          "subtasks":  [
                                                           {
                                                               "id":  "hb-g1",
@@ -4838,6 +4838,20 @@
                                                               "agent":  "xr-net",
                                                               "status":  "done",
                                                               "timestamp":  "2026-12-20 16:28"
+                                                          },
+                                                          {
+                                                              "id":  "hb-g8",
+                                                              "title":  "HB-G8: Dormant-in-place Squirts brain + rig-mounted SquirtsWornFaceProxy (mini_zombie.fbx, 0.00ms HMD latency, shared 35 HP, Downed 0.60m hop-off) \u0026 skill-shot hitbox absorption vs PlayerFriendlyFireHitTarget",
+                                                              "agent":  "gameplay",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 16:42"
+                                                          },
+                                                          {
+                                                              "id":  "hb-g9",
+                                                              "title":  "HB-G9: Empty-hand grab/rip + held-item whack (\u003e= 5.09 ft/s, 14 dmg + unlatch) off SquirtsWornFaceProxy in VRHandGrabber \u0026 QA Gate HG3 (HBG7/HBG8)",
+                                                              "agent":  "xr-net",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 16:45"
                                                           }
                                                       ]
                                      },

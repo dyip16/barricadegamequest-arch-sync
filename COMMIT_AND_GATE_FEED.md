@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T16:28:45-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `072bd266d057d0ff662cd9f2cb6c3406307d379f`
+- **Generated:** `2026-12-20T16:45:37-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7b61dfaa87a1873d1486adf8266ee539c90bb653`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,34 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7b61dfa` — Batch G.2 (HB-G8..HB-G9): Worn Squirts face proxy, dormant floor brain, skill-shot FF absorption & rip/whack (QA Gate HG3 50/50 PASS)
+- **Commit SHA:** `7b61dfaa87a1873d1486adf8266ee539c90bb653`
+- **Timestamp:** `2026-12-20T16:45:33-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     3 +-
+ docs/project-state.json                            |    18 +-
+ .../Editor/HardeningBatchGQAVerification.cs        |   347 +-
+ .../_Project/Editor/MT14ZombieVerification.cs      |    27 +-
+ .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |    18 +-
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   364 +-
+ .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |     2 +
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   122 +-
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       |     2 +
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   180 +-
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         |   216 +-
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   168 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 44832 +++++++++----------
+ .../_Project/Scripts/AI/SquirtsWornFaceProxy.cs    |   479 +
+ .../Scripts/AI/SquirtsWornFaceProxy.cs.meta        |     2 +
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   345 +-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |    83 +-
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |   119 +
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |   124 +-
+ 19 files changed, 24407 insertions(+), 23044 deletions(-)
+```
 
 ### `072bd26` — Batch G.1 (HB-G6..HB-G7): Boneworks critically damped PD grabbing, tactile haptics & unbounded Nail Gun empty-slot reroute (QA Gate HG2 35/35 PASS)
 - **Commit SHA:** `072bd266d057d0ff662cd9f2cb6c3406307d379f`
