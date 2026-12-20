@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T18:15:24-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ebd630a6787e078b433f70ba8b3e36bfcede862a`
+- **Generated:** `2026-12-20T18:17:22-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0872dc3c9b005d619de571ac9230ec192c0699c9`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0872dc3` — Phase 8 RB-03: bind bl-24 (MT-24), p7-2 & post-build MT-23 6/6 PASS to live soak gate
+- **Commit SHA:** `0872dc3c9b005d619de571ac9230ec192c0699c9`
+- **Timestamp:** `2026-12-20T18:17:18-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md      |  7 ++++---
+ docs/project-state.json | 19 +++++++++++++------
+ 2 files changed, 17 insertions(+), 9 deletions(-)
+```
 
 ### `ebd630a` — Phase 8 RB-01/RB-02: Quest 3 ARM64 APK + Valve Index PCVR release packaging & OpenXR MetaQuestFeature fix
 - **Commit SHA:** `ebd630a6787e078b433f70ba8b3e36bfcede862a`
