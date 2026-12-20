@@ -1,18 +1,11 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T15:44:40-05:00`
+- **Generated:** `2026-12-20T15:45:01-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `7d5e68377dd9c2bb7b5b81bea30a061fc8505819`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
- M unity/Assets/_Project/Scenes/DevRoom.unity
- M unity/Assets/_Project/Scenes/MainGameplay.unity
 ```
 
 ## Last 20 Commits (Newest First)
