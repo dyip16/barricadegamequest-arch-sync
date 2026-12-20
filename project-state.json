@@ -4946,7 +4946,7 @@
                                                               "title":  "Bind bl-24 (MT-24), p7-2 \u0026 post-build MT-23 6/6 PASS to live soak gate (scripts/capture-quest-soak-telemetry.ps1)",
                                                               "agent":  "devops",
                                                               "status":  "done",
-                                                              "timestamp":  "2026-12-20 18:16"
+                                                              "timestamp":  "2026-12-20 18:22"
                                                           },
                                                           {
                                                               "id":  "rb-soak",
@@ -4956,8 +4956,8 @@
                                                               "timestamp":  ""
                                                           }
                                                       ],
-                                         "timestamp":  "2026-12-20 18:16",
-                                         "notes":  "Post-Phase-7 (eced341 / ebd630a) release builds packaged \u0026 post-build verified without dirty state: Meta Quest 3/3S ARM64 Vulkan APK (builds/BarricadeGameQuest.apk, 153.21 MB / 160,654,320 bytes, 2026-12-20 18:09:23 -05:00, SHA-256 3C63C1B3DBF1FEC124B2C5AC8772F3292729480A661F44A1871647A5FBAC2BFE) and Valve Index Win64 OpenXR PCVR (builds/PCVR_ValveIndex/BarricadeGameQuest.exe, 369.01 MB across 218 files, .exe SHA-256 281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1, Assembly-CSharp.dll 2026-12-20 18:12:35 -05:00 SHA-256 B117CCF2BDB3404B61E650BC9EF7DE4DE05B61BF698B985AB999E65719611E5A); post-build MT-23 Suite 9 = 6/6 PASS (0 CS errors, 0 project warnings, 0 material leaks, 0 Testing imports, 0 B hover GC; 3/3 Always-Included shaders \u0026 MainGameplay.unity buildIndex 0 intact). adb devices = 0 — keeping bl-24, p7-2, Phase 6 \u0026 Phase 8 strictly in_progress until real 15-min live Quest 3 soak via scripts/capture-quest-soak-telemetry.ps1 verifies \u003e=72 FPS, \u003c120 draw calls, \u003c2.2 GB PSS RAM \u0026 0 logcat errors."
+                                         "timestamp":  "2026-12-20 18:22",
+                                         "notes":  "Post-Phase-7 (eced341 / ebd630a) release builds packaged \u0026 post-build verified without dirty state: Meta Quest 3/3S ARM64 Vulkan APK (builds/BarricadeGameQuest.apk, 153.21 MB / 160,654,320 bytes, 2026-12-20 18:09:23 -05:00, SHA-256 3C63C1B3DBF1FEC124B2C5AC8772F3292729480A661F44A1871647A5FBAC2BFE) and Valve Index Win64 OpenXR PCVR (builds/PCVR_ValveIndex/BarricadeGameQuest.exe, 369.01 MB across 218 files, .exe 0.64 MB SHA-256 281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1, Assembly-CSharp.dll 2026-12-20 18:12:35 -05:00 SHA-256 B117CCF2BDB3404B61E650BC9EF7DE4DE05B61BF698B985AB999E65719611E5A); post-build MT-23 Suite 9 = 6/6 PASS (0 CS errors, 0 project warnings, 0 material leaks, 0 Testing imports, 0 B hover GC; 3/3 Always-Included shaders \u0026 MainGameplay.unity buildIndex 0 intact). adb devices = 0 — keeping bl-24, p7-2, Phase 6 \u0026 Phase 8 strictly in_progress until real 15-min live Quest 3 soak via scripts/capture-quest-soak-telemetry.ps1 verifies \u003e=72 FPS, \u003c120 draw calls, \u003c2.2 GB PSS RAM \u0026 0 logcat errors."
                                      }
                                  ]
                    }
@@ -4972,8 +4972,8 @@
                         "status":  "in_progress",
                         "createdAt":  "2026-12-19 21:08",
                         "notes":  "\u003e *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Do not invent duplicate state or helper classes—use the **Single Source of Truth** listed. (3) Zero `new Material()`, zero allocating `Physics.OverlapSphere`/`RaycastAll`/`SphereCastAll`, zero `File.*` I/O, and zero `FindObjectsByType()` inside `Update`/`LateUpdate`/`FixedUpdate`. (4) Write 100% complete code with zero placeholders or `// ...` abbreviations. (5) Run the **Verification Gate** before reporting done.* * **Depends On:** `MT-17`, `MT-18`, `MT-19`, `MT-20`, `MT-21`, `MT-23` | **AI Complexity:** Low (`Gemini Helium`) * **Read First:** `Editor/QuestBudgetAuditor.cs`, `scripts/deploy-quests.ps1` * **Task:** Run `QuestBudgetAuditor` (`0` over-budget assets), build ARM64 Quest 3 APK (`builds/BarricadeGameQuest.apk`) and PCVR build, deploy via wireless ADB, and execute a 15-minute 2-player Offline LAN soak test capturing OVR Metrics Tool telemetry + `adb logcat`. * **Verification Gate:** Sustained `\u003e= 72 FPS`, `\u003c 120` draw calls, `\u003c 250k` tris, `\u003c 2.2 GB` PSS RAM, and `0` errors/shadow warnings in `adb logcat`.",
-                        "updatedAt":  "2026-12-20 18:16",
-                        "verificationSummary":  "RB-01/RB-02/RB-03 Packaging \u0026 Post-Build Verification COMPLETE (post-Phase-7 eced341 / ebd630a; Honest-Gate LOCK: bl-24, p7-2, Phase 6 \u0026 Phase 8 held in_progress pending live hardware soak): Quest 3/3S ARM64/IL2CPP/Vulkan APK built (builds/BarricadeGameQuest.apk, 153.21 MB / 160,654,320 bytes, 2026-12-20 18:09:23 -05:00, SHA-256 3C63C1B3DBF1FEC124B2C5AC8772F3292729480A661F44A1871647A5FBAC2BFE, 0 CS errors, MetaQuestFeature + HandTracking + AR Foundation Passthrough, 3/3 Always-Included shaders compiled), Valve Index Win64 OpenXR PCVR built (builds/PCVR_ValveIndex/BarricadeGameQuest.exe, 369.01 MB across 218 files, .exe SHA-256 281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1, Assembly-CSharp.dll 2026-12-20 18:12:35 -05:00 SHA-256 B117CCF2BDB3404B61E650BC9EF7DE4DE05B61BF698B985AB999E65719611E5A, 0 CS errors), post-build MT-23 Suite 9 = 6/6 PASS (0 CS errors, 0 project warnings, 0 material leaks, 0 Testing imports, 0 B hover GC), GraphicsSettings.asset \u0026 MainGameplay.unity (buildIndex 0) verified intact. adb devices = 0 — ready for scripts/deploy-quests.ps1 push \u0026 15-min live Quest 3 soak via scripts/capture-quest-soak-telemetry.ps1 (\u003e=72 FPS, \u003c120 DC, \u003c2.2 GB PSS RAM, 0 logcat errors)."
+                        "updatedAt":  "2026-12-20 18:22",
+                        "verificationSummary":  "RB-01/RB-02/RB-03 Packaging \u0026 Post-Build Verification COMPLETE (post-Phase-7 eced341 / ebd630a; Honest-Gate LOCK: bl-24, p7-2, Phase 6 \u0026 Phase 8 held in_progress pending live hardware soak): Quest 3/3S ARM64/IL2CPP/Vulkan APK built (builds/BarricadeGameQuest.apk, 153.21 MB / 160,654,320 bytes, 2026-12-20 18:09:23 -05:00, SHA-256 3C63C1B3DBF1FEC124B2C5AC8772F3292729480A661F44A1871647A5FBAC2BFE, 0 CS errors, MetaQuestFeature + HandTracking + AR Foundation Passthrough, 3/3 Always-Included shaders compiled), Valve Index Win64 OpenXR PCVR built (builds/PCVR_ValveIndex/BarricadeGameQuest.exe, 369.01 MB across 218 files, .exe 0.64 MB SHA-256 281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1, Assembly-CSharp.dll 2026-12-20 18:12:35 -05:00 SHA-256 B117CCF2BDB3404B61E650BC9EF7DE4DE05B61BF698B985AB999E65719611E5A, 0 CS errors), post-build MT-23 Suite 9 = 6/6 PASS (0 CS errors, 0 project warnings, 0 material leaks, 0 Testing imports, 0 B hover GC), GraphicsSettings.asset \u0026 MainGameplay.unity (buildIndex 0) verified intact. adb devices = 0 — ready for scripts/deploy-quests.ps1 push \u0026 15-min live Quest 3 soak via scripts/capture-quest-soak-telemetry.ps1 (\u003e=72 FPS, \u003c120 DC, \u003c2.2 GB PSS RAM, 0 logcat errors)."
                     }
                 ],
     "sfxStudio":  {
@@ -5349,8 +5349,8 @@
                                                                                              "previewUrl":  "/previews/audio/foley/cabin_fireplace_crackle_loop__take1.wav",
                                                                                              "durationSec":  3.554,
                                                                                              "peakDbfs":  -1.0,
-                                                                                             "trimmedLeadMs":  18.0,
-                                                                                             "trimmedTrailMs":  0.0,
+                                                                                             "trimmedLeadMs":  18,
+                                                                                             "trimmedTrailMs":  0,
                                                                                              "assignedAt":  "2026-12-20 00:33:02",
                                                                                              "matchType":  "manual"
                                                                                          }
@@ -5413,8 +5413,8 @@
                                                                                   "previewUrl":  "/previews/audio/foley/fire_crackle_loop__take1.wav",
                                                                                   "durationSec":  3.554,
                                                                                   "peakDbfs":  -1.0,
-                                                                                  "trimmedLeadMs":  18.0,
-                                                                                  "trimmedTrailMs":  0.0,
+                                                                                  "trimmedLeadMs":  18,
+                                                                                  "trimmedTrailMs":  0,
                                                                                   "assignedAt":  "2026-12-20 02:24:41",
                                                                                   "matchType":  "reused"
                                                                               }
@@ -5446,7 +5446,7 @@
                                                                                    "durationSec":  2.226,
                                                                                    "peakDbfs":  -1.0,
                                                                                    "trimmedLeadMs":  19.4,
-                                                                                   "trimmedTrailMs":  0.0,
+                                                                                   "trimmedTrailMs":  0,
                                                                                    "assignedAt":  "2026-12-20 00:33:13",
                                                                                    "matchType":  "manual"
                                                                                }
@@ -5638,7 +5638,7 @@
                                                                                 "durationSec":  0.409,
                                                                                 "peakDbfs":  -1.0,
                                                                                 "trimmedLeadMs":  26.5,
-                                                                                "trimmedTrailMs":  0.0,
+                                                                                "trimmedTrailMs":  0,
                                                                                 "assignedAt":  "2026-12-20 02:06:26",
                                                                                 "matchType":  "manual"
                                                                             }
@@ -5701,8 +5701,8 @@
                                                                                       "previewUrl":  "/previews/audio/foley/dresser_drawer_rattle__take1.wav",
                                                                                       "durationSec":  1.17,
                                                                                       "peakDbfs":  -1.0,
-                                                                                      "trimmedLeadMs":  0.0,
-                                                                                      "trimmedTrailMs":  26.0,
+                                                                                      "trimmedLeadMs":  0,
+                                                                                      "trimmedTrailMs":  26,
                                                                                       "assignedAt":  "2026-12-20 11:01:20",
                                                                                       "matchType":  "manual"
                                                                                   }
@@ -5765,8 +5765,8 @@
                                                                                      "previewUrl":  "/previews/audio/foley/furniture_heavy_drag__take1.wav",
                                                                                      "durationSec":  2.145,
                                                                                      "peakDbfs":  -1.0,
-                                                                                     "trimmedLeadMs":  0.0,
-                                                                                     "trimmedTrailMs":  7395.0,
+                                                                                     "trimmedLeadMs":  0,
+                                                                                     "trimmedTrailMs":  7395,
                                                                                      "assignedAt":  "2026-12-20 02:25:07",
                                                                                      "matchType":  "manual"
                                                                                  }
@@ -5830,7 +5830,7 @@
                                                                                "durationSec":  1.923,
                                                                                "peakDbfs":  -1.0,
                                                                                "trimmedLeadMs":  21.2,
-                                                                               "trimmedTrailMs":  0.0,
+                                                                               "trimmedTrailMs":  0,
                                                                                "assignedAt":  "2026-12-20 02:24:59",
                                                                                "matchType":  "manual"
                                                                            }
@@ -5893,7 +5893,7 @@
                                                                                  "previewUrl":  "/previews/audio/foley/plank_wood_clack__take1.wav",
                                                                                  "durationSec":  0.426,
                                                                                  "peakDbfs":  -1.0,
-                                                                                 "trimmedLeadMs":  58.0,
+                                                                                 "trimmedLeadMs":  58,
                                                                                  "trimmedTrailMs":  43.4,
                                                                                  "assignedAt":  "2026-12-20 00:46:36",
                                                                                  "matchType":  "manual"
@@ -5926,7 +5926,7 @@
                                                                                 "durationSec":  0.386,
                                                                                 "peakDbfs":  -1.0,
                                                                                 "trimmedLeadMs":  61.8,
-                                                                                "trimmedTrailMs":  207.0,
+                                                                                "trimmedTrailMs":  207,
                                                                                 "assignedAt":  "2026-12-20 00:47:30",
                                                                                 "matchType":  "manual"
                                                                             }
@@ -6022,7 +6022,7 @@
                                                                            "durationSec":  0.409,
                                                                            "peakDbfs":  -1.0,
                                                                            "trimmedLeadMs":  26.5,
-                                                                           "trimmedTrailMs":  0.0,
+                                                                           "trimmedTrailMs":  0,
                                                                            "assignedAt":  "2026-12-20 02:06:26",
                                                                            "matchType":  "manual"
                                                                        }
@@ -6117,8 +6117,8 @@
                                                                                    "previewUrl":  "/previews/audio/foley/radio_static_click__take1.wav",
                                                                                    "durationSec":  1.931,
                                                                                    "peakDbfs":  -1.0,
-                                                                                   "trimmedLeadMs":  0.0,
-                                                                                   "trimmedTrailMs":  0.0,
+                                                                                   "trimmedLeadMs":  0,
+                                                                                   "trimmedTrailMs":  0,
                                                                                    "assignedAt":  "2026-12-20 11:01:07",
                                                                                    "matchType":  "manual"
                                                                                }
@@ -6244,7 +6244,7 @@
                                                                                          "previewUrl":  "/previews/audio/foley/extinguisher_metal_clank__take1.wav",
                                                                                          "durationSec":  0.362,
                                                                                          "peakDbfs":  -1.0,
-                                                                                         "trimmedLeadMs":  20.0,
+                                                                                         "trimmedLeadMs":  20,
                                                                                          "trimmedTrailMs":  9.8,
                                                                                          "assignedAt":  "2026-12-20 02:20:53",
                                                                                          "matchType":  "manual"
@@ -6334,7 +6334,7 @@
                                                                                  "durationSec":  0.581,
                                                                                  "peakDbfs":  -1.0,
                                                                                  "trimmedLeadMs":  20.1,
-                                                                                 "trimmedTrailMs":  0.0,
+                                                                                 "trimmedTrailMs":  0,
                                                                                  "assignedAt":  "2026-12-20 01:36:12",
                                                                                  "matchType":  "manual"
                                                                              }
@@ -6398,7 +6398,7 @@
                                                                                   "durationSec":  2.217,
                                                                                   "peakDbfs":  -1.0,
                                                                                   "trimmedLeadMs":  231.9,
-                                                                                  "trimmedTrailMs":  0.0,
+                                                                                  "trimmedTrailMs":  0,
                                                                                   "assignedAt":  "2026-12-20 02:21:06",
                                                                                   "matchType":  "manual"
                                                                               }
@@ -6545,7 +6545,7 @@
                                                                                "durationSec":  1.119,
                                                                                "peakDbfs":  -1.0,
                                                                                "trimmedLeadMs":  119.5,
-                                                                               "trimmedTrailMs":  37.0,
+                                                                               "trimmedTrailMs":  37,
                                                                                "assignedAt":  "2026-12-20 02:00:10",
                                                                                "matchType":  "manual"
                                                                            }
@@ -6577,7 +6577,7 @@
                                                                                        "durationSec":  0.918,
                                                                                        "peakDbfs":  -1.0,
                                                                                        "trimmedLeadMs":  56.5,
-                                                                                       "trimmedTrailMs":  0.0,
+                                                                                       "trimmedTrailMs":  0,
                                                                                        "assignedAt":  "2026-12-20 02:21:00",
                                                                                        "matchType":  "manual"
                                                                                    }
@@ -6627,7 +6627,7 @@
                                                                                   "previewUrl":  "/previews/audio/foley/item_pickup_metal__take1.wav",
                                                                                   "durationSec":  0.362,
                                                                                   "peakDbfs":  -1.0,
-                                                                                  "trimmedLeadMs":  20.0,
+                                                                                  "trimmedLeadMs":  20,
                                                                                   "trimmedTrailMs":  9.8,
                                                                                   "assignedAt":  "2026-12-20 02:20:53",
                                                                                   "matchType":  "manual"
@@ -6864,7 +6864,7 @@
                                                                                     "durationSec":  3.638,
                                                                                     "peakDbfs":  -1.0,
                                                                                     "trimmedLeadMs":  19.1,
-                                                                                    "trimmedTrailMs":  135.0,
+                                                                                    "trimmedTrailMs":  135,
                                                                                     "assignedAt":  "2026-12-20 01:52:02",
                                                                                     "matchType":  "manual"
                                                                                 }
@@ -7029,7 +7029,7 @@
                                                                                "previewUrl":  "/previews/audio/foley/ui_back_cancel__take1.wav",
                                                                                "durationSec":  0.436,
                                                                                "peakDbfs":  -1.0,
-                                                                               "trimmedLeadMs":  177.0,
+                                                                               "trimmedLeadMs":  177,
                                                                                "trimmedTrailMs":  2730.7,
                                                                                "assignedAt":  "2026-12-20 01:45:55",
                                                                                "matchType":  "manual"
@@ -7125,7 +7125,7 @@
                                                                                 "previewUrl":  "/previews/audio/foley/ui_error_denied__take1.wav",
                                                                                 "durationSec":  0.471,
                                                                                 "peakDbfs":  -1.0,
-                                                                                "trimmedLeadMs":  22.0,
+                                                                                "trimmedLeadMs":  22,
                                                                                 "trimmedTrailMs":  735.2,
                                                                                 "assignedAt":  "2026-12-20 01:52:52",
                                                                                 "matchType":  "manual"
@@ -7375,7 +7375,7 @@
                                                                              "durationSec":  0.574,
                                                                              "peakDbfs":  -1.0,
                                                                              "trimmedLeadMs":  68.4,
-                                                                             "trimmedTrailMs":  0.0,
+                                                                             "trimmedTrailMs":  0,
                                                                              "assignedAt":  "2026-12-20 00:33:54",
                                                                              "matchType":  "manual"
                                                                          }
@@ -7407,7 +7407,7 @@
                                                                                  "durationSec":  0.539,
                                                                                  "peakDbfs":  -1.0,
                                                                                  "trimmedLeadMs":  215.1,
-                                                                                 "trimmedTrailMs":  0.0,
+                                                                                 "trimmedTrailMs":  0,
                                                                                  "assignedAt":  "2026-12-20 01:59:59",
                                                                                  "matchType":  "manual"
                                                                              }
@@ -7599,7 +7599,7 @@
                                                                                      "durationSec":  0.235,
                                                                                      "peakDbfs":  -1.0,
                                                                                      "trimmedLeadMs":  45.7,
-                                                                                     "trimmedTrailMs":  0.0,
+                                                                                     "trimmedTrailMs":  0,
                                                                                      "assignedAt":  "2026-12-20 02:10:05",
                                                                                      "matchType":  "manual"
                                                                                  }
@@ -7631,7 +7631,7 @@
                                                                                 "durationSec":  0.347,
                                                                                 "peakDbfs":  -1.0,
                                                                                 "trimmedLeadMs":  45.3,
-                                                                                "trimmedTrailMs":  0.0,
+                                                                                "trimmedTrailMs":  0,
                                                                                 "assignedAt":  "2026-12-20 02:10:14",
                                                                                 "matchType":  "manual"
                                                                             }
@@ -7872,7 +7872,7 @@
                                                                                    "durationSec":  0.614,
                                                                                    "peakDbfs":  -1.0,
                                                                                    "trimmedLeadMs":  742.6,
-                                                                                   "trimmedTrailMs":  524.0,
+                                                                                   "trimmedTrailMs":  524,
                                                                                    "assignedAt":  "2026-12-20 01:30:11",
                                                                                    "matchType":  "manual"
                                                                                }
@@ -8045,8 +8045,8 @@
                                                                            "previewUrl":  "/previews/audio/foley/brute_limp__take2.wav",
                                                                            "durationSec":  1.691,
                                                                            "peakDbfs":  -1.0,
-                                                                           "trimmedLeadMs":  0.0,
-                                                                           "trimmedTrailMs":  0.0,
+                                                                           "trimmedLeadMs":  0,
+                                                                           "trimmedTrailMs":  0,
                                                                            "assignedAt":  "2026-12-20 11:28:58",
                                                                            "matchType":  "manual"
                                                                        }
@@ -8141,7 +8141,7 @@
                                                                            "previewUrl":  "/previews/audio/foley/brute_step__take1.wav",
                                                                            "durationSec":  0.382,
                                                                            "peakDbfs":  -1.0,
-                                                                           "trimmedLeadMs":  94.0,
+                                                                           "trimmedLeadMs":  94,
                                                                            "trimmedTrailMs":  42.3,
                                                                            "assignedAt":  "2026-12-20 01:16:31",
                                                                            "matchType":  "manual"
@@ -8155,8 +8155,8 @@
                                                                            "previewUrl":  "/previews/audio/foley/brute_step__take2.wav",
                                                                            "durationSec":  0.376,
                                                                            "peakDbfs":  -1.0,
-                                                                           "trimmedLeadMs":  0.0,
-                                                                           "trimmedTrailMs":  0.0,
+                                                                           "trimmedLeadMs":  0,
+                                                                           "trimmedTrailMs":  0,
                                                                            "assignedAt":  "2026-12-20 11:29:10",
                                                                            "matchType":  "manual"
                                                                        }
@@ -8188,7 +8188,7 @@
                                                                            "durationSec":  0.487,
                                                                            "peakDbfs":  -1.0,
                                                                            "trimmedLeadMs":  167.7,
-                                                                           "trimmedTrailMs":  0.0,
+                                                                           "trimmedTrailMs":  0,
                                                                            "assignedAt":  "2026-12-20 01:16:05",
                                                                            "matchType":  "manual"
                                                                        }
@@ -8219,8 +8219,8 @@
                                                                           "previewUrl":  "/previews/audio/foley/mini_limp__take1.wav",
                                                                           "durationSec":  0.638,
                                                                           "peakDbfs":  -1.0,
-                                                                          "trimmedLeadMs":  0.0,
-                                                                          "trimmedTrailMs":  0.0,
+                                                                          "trimmedLeadMs":  0,
+                                                                          "trimmedTrailMs":  0,
                                                                           "assignedAt":  "2026-12-20 11:29:20",
                                                                           "matchType":  "manual"
                                                                       }
@@ -8303,7 +8303,7 @@
                                                                           "durationSec":  0.465,
                                                                           "peakDbfs":  -1.0,
                                                                           "trimmedLeadMs":  137.4,
-                                                                          "trimmedTrailMs":  0.0,
+                                                                          "trimmedTrailMs":  0,
                                                                           "assignedAt":  "2026-12-20 01:14:13",
                                                                           "matchType":  "manual"
                                                                       },
@@ -8316,8 +8316,8 @@
                                                                           "previewUrl":  "/previews/audio/foley/mini_step__take2.wav",
                                                                           "durationSec":  0.311,
                                                                           "peakDbfs":  -1.0,
-                                                                          "trimmedLeadMs":  0.0,
-                                                                          "trimmedTrailMs":  0.0,
+                                                                          "trimmedLeadMs":  0,
+                                                                          "trimmedTrailMs":  0,
                                                                           "assignedAt":  "2026-12-20 11:29:29",
                                                                           "matchType":  "manual"
                                                                       }
@@ -8418,7 +8418,7 @@
                                                                                        "previewUrl":  "/previews/audio/foley/pinata_haze_wash_clear__take1.wav",
                                                                                        "durationSec":  1.883,
                                                                                        "peakDbfs":  -1.0,
-                                                                                       "trimmedLeadMs":  49.0,
+                                                                                       "trimmedLeadMs":  49,
                                                                                        "trimmedTrailMs":  12.3,
                                                                                        "assignedAt":  "2026-12-20 01:46:06",
                                                                                        "matchType":  "manual"
@@ -8630,7 +8630,7 @@
                                                                               "durationSec":  2.166,
                                                                               "peakDbfs":  -1.0,
                                                                               "trimmedLeadMs":  43.6,
-                                                                              "trimmedTrailMs":  0.0,
+                                                                              "trimmedTrailMs":  0,
                                                                               "assignedAt":  "2026-12-20 11:29:50",
                                                                               "matchType":  "manual"
                                                                           }
@@ -8694,7 +8694,7 @@
                                                                              "durationSec":  1.081,
                                                                              "peakDbfs":  -1.0,
                                                                              "trimmedLeadMs":  18.4,
-                                                                             "trimmedTrailMs":  1181.0,
+                                                                             "trimmedTrailMs":  1181,
                                                                              "assignedAt":  "2026-12-20 01:23:53",
                                                                              "matchType":  "manual"
                                                                          }
@@ -8740,7 +8740,7 @@
                                                                               "durationSec":  0.576,
                                                                               "peakDbfs":  -1.0,
                                                                               "trimmedLeadMs":  1.8,
-                                                                              "trimmedTrailMs":  0.0,
+                                                                              "trimmedTrailMs":  0,
                                                                               "assignedAt":  "2026-12-20 11:29:58",
                                                                               "matchType":  "manual"
                                                                           }
@@ -8772,7 +8772,7 @@
                                                                                   "durationSec":  0.836,
                                                                                   "peakDbfs":  -1.0,
                                                                                   "trimmedLeadMs":  36.9,
-                                                                                  "trimmedTrailMs":  0.0,
+                                                                                  "trimmedTrailMs":  0,
                                                                                   "assignedAt":  "2026-12-20 01:24:22",
                                                                                   "matchType":  "manual"
                                                                               }
@@ -8804,7 +8804,7 @@
                                                                                      "durationSec":  0.487,
                                                                                      "peakDbfs":  -1.0,
                                                                                      "trimmedLeadMs":  167.7,
-                                                                                     "trimmedTrailMs":  0.0,
+                                                                                     "trimmedTrailMs":  0,
                                                                                      "assignedAt":  "2026-12-20 01:16:05",
                                                                                      "matchType":  "manual"
                                                                                  }
@@ -8950,8 +8950,8 @@
                                       "synthesizedKeys":  [
 
                                                           ],
-                                      "lastScannedAt":  "2026-12-20 17:55:56"
+                                      "lastScannedAt":  "2026-12-20 18:20:07"
                                   },
-                      "lastScannedAt":  "2026-12-20 17:55:56"
+                      "lastScannedAt":  "2026-12-20 18:20:07"
                   }
 }
