@@ -1,6 +1,6 @@
 {
     "project":  {
-                    "title":  "BarricadeGameQuest",
+                    "title":  "Board to Death MR",
                     "tagline":  "Co-Located Mixed Reality Multiplayer Zombie Defense",
                     "platform":  "Meta Quest 3 \u0026 Quest 3S",
                     "engine":  "Unity 6.3 LTS (URP) + Meta XR / OpenXR + Unity NGO + Blender 5.3",
@@ -3196,6 +3196,57 @@
                        "polyBudget":  1000,
                        "actualTris":  348,
                        "file":  "meshes/SPECIAL/SPECIAL-Cabin_Wall_Sconce/"
+                   },
+                   {
+                       "id":  "asset-SPECIAL-TitleCard_BoardToDeathMR",
+                       "prefix":  "SPECIAL",
+                       "name":  "SPECIAL: Board to Death MR 3D Neon-Barricade Title Card",
+                       "category":  "SPECIAL — Special Props",
+                       "status":  "done",
+                       "owner":  "art-modeling",
+                       "polyBudget":  4500,
+                       "actualTris":  4002,
+                       "referenceFile":  "art/references/SPECIAL-TitleCard_BoardToDeathMR.png",
+                       "file":  "unity/Assets/_Project/Art/Models/UI/titlecard_board_to_death_mr.fbx",
+                       "notes":  "3D stacked splintered barricade planks with recessed neon-tube \u0027BOARD TO DEATH\u0027 letters, bent steel nails, rope-hanging swinging \u0027MR\u0027 badge, and vaulting comic baby-zombie (Squirts) topper with 3D lightning shards.",
+                       "pipeline":  {
+                                        "model":  {
+                                                      "status":  "done",
+                                                      "notes":  "Blender 5.3 procedural 3D neon-barricade diorama exported (4,002 tris \u003c= 4,500, 0 lights, articulated PART_MR_Badge child pivot facing -Z, QuestBudgetAuditor 82/82 PASS).",
+                                                      "preview":  "/previews/references/SPECIAL-TitleCard_BoardToDeathMR.png"
+                                                  },
+                                        "materials":  {
+                                                          "status":  "done"
+                                                      },
+                                        "animation":  {
+                                                          "status":  "done",
+                                                          "clips":  [
+                                                                        {
+                                                                            "name":  "TitleCardIdleAnimator (PART_MR_Badge sway + neon MPB pulse)",
+                                                                            "status":  "done"
+                                                                        }
+                                                                    ]
+                                                      },
+                                        "sound":  {
+                                                      "status":  "n/a",
+                                                      "clips":  [
+
+                                                                ]
+                                                  },
+                                        "materialsTextures":  {
+                                                                  "status":  "done",
+                                                                  "preview":  "/previews/references/SPECIAL-TitleCard_BoardToDeathMR.png"
+                                                              }
+                                    },
+                       "referenceReadiness":  {
+                                                  "refAudited":  "done",
+                                                  "viewsReady":  "done",
+                                                  "meshGenerated":  "done",
+                                                  "atlasBaked":  "n/a",
+                                                  "slicedOrRigged":  "done",
+                                                  "pilotAsset":  false,
+                                                  "notes":  "TC-01 complete: 4,002 tris FBX + SPECIAL_TitleCard_BoardToDeathMR.prefab + TitleCardIdleAnimator verified (0 lights, PART_MR_Badge pivot, QuestBudgetAuditor 82/82 PASS)."
+                                              }
                    }
                ],
     "phases":  [
@@ -4956,8 +5007,66 @@
                                                               "timestamp":  ""
                                                           }
                                                       ],
-                                         "timestamp":  "2026-12-20 18:22",
-                                         "notes":  "Post-Phase-7 (eced341 / ebd630a) release builds packaged \u0026 post-build verified without dirty state: Meta Quest 3/3S ARM64 Vulkan APK (builds/BarricadeGameQuest.apk, 153.21 MB / 160,654,320 bytes, 2026-12-20 18:09:23 -05:00, SHA-256 3C63C1B3DBF1FEC124B2C5AC8772F3292729480A661F44A1871647A5FBAC2BFE) and Valve Index Win64 OpenXR PCVR (builds/PCVR_ValveIndex/BarricadeGameQuest.exe, 369.01 MB across 218 files, .exe 0.64 MB SHA-256 281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1, Assembly-CSharp.dll 2026-12-20 18:12:35 -05:00 SHA-256 B117CCF2BDB3404B61E650BC9EF7DE4DE05B61BF698B985AB999E65719611E5A); post-build MT-23 Suite 9 = 6/6 PASS (0 CS errors, 0 project warnings, 0 material leaks, 0 Testing imports, 0 B hover GC; 3/3 Always-Included shaders \u0026 MainGameplay.unity buildIndex 0 intact). adb devices = 0 — keeping bl-24, p7-2, Phase 6 \u0026 Phase 8 strictly in_progress until real 15-min live Quest 3 soak via scripts/capture-quest-soak-telemetry.ps1 verifies \u003e=72 FPS, \u003c120 draw calls, \u003c2.2 GB PSS RAM \u0026 0 logcat errors."
+                                         "timestamp":  "2026-12-20 18:48",
+                                         "notes":  "Fresh Board to Death MR (com.dyip16.boardtodeathmr) release packages compiled \u0026 QA-verified: Quest 3/3S ARM64 Vulkan APK (builds/BoardToDeathMR.apk, 153.32 MB / 160,765,588 bytes, 2026-12-20 18:46:11 -05:00, SHA-256 B2F276DB071449EDBA13A9E51652D6115EA2F0CBF0F1CDAE3E484E842F43010B) and Valve Index Win64 OpenXR PCVR (builds/PCVR_ValveIndex/BoardToDeathMR.exe, 370.15 MB across 219 files, Assembly-CSharp.dll 2026-12-20 18:47:43 -05:00 SHA-256 39CFC23028B750A7152B7F48D7DBEDACFA0AB9B7D30ACCD63F518EAE3EC5DBFA); QA Gate TC-RB05 = 7/7 PASS, MT-23 Suite 9 = 6/6 PASS, Batch 3 = 15/15 PASS, QuestBudgetAuditor = 82/82 PASS (0 over-budget, 0 missing mats), 3/3 Always-Included shaders \u0026 MainGameplay.unity buildIndex 0 intact. adb devices = 0 — keeping bl-24, p7-2, Phase 6 \u0026 Phase 8 strictly in_progress until real 15-min live Quest 3 soak passes."
+                                     },
+                                     {
+                                         "id":  "p8-3",
+                                         "title":  "Official Rebrand to \u0027Board to Death MR\u0027 Across Layers 1–3 (Unity Packaging \u0026 3D UI, DevOps/Dashboard/Docs, and Git/Folder Sync)",
+                                         "agent":  "supervisor",
+                                         "status":  "in_progress",
+                                         "subtasks":  [
+                                                          {
+                                                              "id":  "p8-3a",
+                                                              "title":  "Layer 1 (Unity \u0026 3D UI): Update PlayerSettings.productName (\u0027Board to Death MR\u0027), applicationIdentifier (\u0027com.dyip16.boardtodeathmr\u0027), BoardToDeathMR.apk / BoardToDeathMR.exe build configurators, and in-world 3D title strings",
+                                                              "agent":  "gameplay",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 18:48"
+                                                          },
+                                                          {
+                                                              "id":  "p8-3b",
+                                                              "title":  "Layer 2 (Scripts, Dashboard \u0026 Docs): Update deploy-quests.ps1 \u0026 capture-quest-soak-telemetry.ps1 (with optional legacy APK uninstall switch), dashboard UI title, MASTER_GDD.md, and project-state.json project.title",
+                                                              "agent":  "devops",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 18:48"
+                                                          },
+                                                          {
+                                                              "id":  "p8-3c",
+                                                              "title":  "Layer 3 (GitHub \u0026 Local Folder): Parameterize mirror URL in sync-gemini-spec.ps1 and provide cutover checklist for GitHub repo rename (BoardToDeathMR / boardtodeathmr-arch-sync) \u0026 local folder rename",
+                                                              "agent":  "devops",
+                                                              "status":  "in_progress",
+                                                              "timestamp":  "2026-12-20 18:48"
+                                                          }
+                                                      ]
+                                     },
+                                     {
+                                         "id":  "p8-4",
+                                         "title":  "3D Blender \u0027Board to Death MR\u0027 Neon-Barricade Title Card Diorama + 360-Deg Pitch-Black Pre-Lobby Launch Gate Void + Main Lobby Hero Mount",
+                                         "agent":  "art-modeling",
+                                         "status":  "done",
+                                         "subtasks":  [
+                                                          {
+                                                              "id":  "p8-4a",
+                                                              "title":  "Art AI Blender 5.3 Mesh: Build true 3D titlecard_board_to_death_mr.fbx (\u003c= 4,500 tris) from art/references/SPECIAL-TitleCard_BoardToDeathMR.png — splintered 2-plank wood sign, 3D amber/magenta/green emissive neon tubes (0 point lights), bent nails, swinging PART_MR_Badge pivot, vaulting Squirts comic baby-zombie topper + lightning shards, prefab \u0026 DevRoom exhibit",
+                                                              "agent":  "art-modeling",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 18:48"
+                                                          },
+                                                          {
+                                                              "id":  "p8-4b",
+                                                              "title":  "Pitch-Black Launch Gate Void: Force SolidColor #000000 clear, null skybox, passthrough off \u0026 hide Cabin/yard/stations/toolbelt during LaunchGateScreen 0..4 showing ONLY Launch Gate dialog + 3D Title Card + VR pointers; auto-enable passthrough on Screens 5..6 for MR calibration/mapping",
+                                                              "agent":  "xr-net",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 18:48"
+                                                          },
+                                                          {
+                                                              "id":  "p8-4c",
+                                                              "title":  "Main Lobby Hero Mount \u0026 Idle Sway: Add zero-GC TitleCardIdleAnimator (gentle PART_MR_Badge pendulum swing + subtle neon pulse) and mount Lobby Hero Title Card above Host_Control_Board across Full-VR Cabin \u0026 MR Lobbies (auto-folds away on Wave 1 start)",
+                                                              "agent":  "gameplay",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 18:48"
+                                                          }
+                                                      ]
                                      }
                                  ]
                    }
@@ -4972,8 +5081,8 @@
                         "status":  "in_progress",
                         "createdAt":  "2026-12-19 21:08",
                         "notes":  "\u003e *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Do not invent duplicate state or helper classes—use the **Single Source of Truth** listed. (3) Zero `new Material()`, zero allocating `Physics.OverlapSphere`/`RaycastAll`/`SphereCastAll`, zero `File.*` I/O, and zero `FindObjectsByType()` inside `Update`/`LateUpdate`/`FixedUpdate`. (4) Write 100% complete code with zero placeholders or `// ...` abbreviations. (5) Run the **Verification Gate** before reporting done.* * **Depends On:** `MT-17`, `MT-18`, `MT-19`, `MT-20`, `MT-21`, `MT-23` | **AI Complexity:** Low (`Gemini Helium`) * **Read First:** `Editor/QuestBudgetAuditor.cs`, `scripts/deploy-quests.ps1` * **Task:** Run `QuestBudgetAuditor` (`0` over-budget assets), build ARM64 Quest 3 APK (`builds/BarricadeGameQuest.apk`) and PCVR build, deploy via wireless ADB, and execute a 15-minute 2-player Offline LAN soak test capturing OVR Metrics Tool telemetry + `adb logcat`. * **Verification Gate:** Sustained `\u003e= 72 FPS`, `\u003c 120` draw calls, `\u003c 250k` tris, `\u003c 2.2 GB` PSS RAM, and `0` errors/shadow warnings in `adb logcat`.",
-                        "updatedAt":  "2026-12-20 18:22",
-                        "verificationSummary":  "RB-01/RB-02/RB-03 Packaging \u0026 Post-Build Verification COMPLETE (post-Phase-7 eced341 / ebd630a; Honest-Gate LOCK: bl-24, p7-2, Phase 6 \u0026 Phase 8 held in_progress pending live hardware soak): Quest 3/3S ARM64/IL2CPP/Vulkan APK built (builds/BarricadeGameQuest.apk, 153.21 MB / 160,654,320 bytes, 2026-12-20 18:09:23 -05:00, SHA-256 3C63C1B3DBF1FEC124B2C5AC8772F3292729480A661F44A1871647A5FBAC2BFE, 0 CS errors, MetaQuestFeature + HandTracking + AR Foundation Passthrough, 3/3 Always-Included shaders compiled), Valve Index Win64 OpenXR PCVR built (builds/PCVR_ValveIndex/BarricadeGameQuest.exe, 369.01 MB across 218 files, .exe 0.64 MB SHA-256 281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1, Assembly-CSharp.dll 2026-12-20 18:12:35 -05:00 SHA-256 B117CCF2BDB3404B61E650BC9EF7DE4DE05B61BF698B985AB999E65719611E5A, 0 CS errors), post-build MT-23 Suite 9 = 6/6 PASS (0 CS errors, 0 project warnings, 0 material leaks, 0 Testing imports, 0 B hover GC), GraphicsSettings.asset \u0026 MainGameplay.unity (buildIndex 0) verified intact. adb devices = 0 — ready for scripts/deploy-quests.ps1 push \u0026 15-min live Quest 3 soak via scripts/capture-quest-soak-telemetry.ps1 (\u003e=72 FPS, \u003c120 DC, \u003c2.2 GB PSS RAM, 0 logcat errors)."
+                        "updatedAt":  "2026-12-20 18:48",
+                        "verificationSummary":  "Board to Death MR (TC-01/TC-02/RB-05) Fresh Release Packaging \u0026 QA Gate VERIFIED (Honest-Gate LOCK: bl-24, p7-2, Phase 6 \u0026 Phase 8 held in_progress pending live hardware soak): Quest 3/3S ARM64 Vulkan APK (builds/BoardToDeathMR.apk, com.dyip16.boardtodeathmr, 153.32 MB / 160,765,588 bytes, 2026-12-20 18:46:11 -05:00, SHA-256 B2F276DB071449EDBA13A9E51652D6115EA2F0CBF0F1CDAE3E484E842F43010B), Valve Index Win64 OpenXR PCVR (builds/PCVR_ValveIndex/BoardToDeathMR.exe, 370.15 MB across 219 files, Assembly-CSharp.dll SHA-256 39CFC23028B750A7152B7F48D7DBEDACFA0AB9B7D30ACCD63F518EAE3EC5DBFA), QA Gate TC-RB05 = 7/7 PASS, MT-23 Suite 9 = 6/6 PASS, Batch 3 = 15/15 PASS, QuestBudgetAuditor = 82/82 PASS (titlecard_board_to_death_mr.fbx 4,002 tris, 0 over-budget, 0 missing mats). adb devices = 0 — ready for scripts/deploy-quests.ps1 -UninstallLegacyPlaceholder -Launch \u0026 15-min live Quest 3 soak via scripts/capture-quest-soak-telemetry.ps1."
                     }
                 ],
     "sfxStudio":  {
@@ -8950,8 +9059,8 @@
                                       "synthesizedKeys":  [
 
                                                           ],
-                                      "lastScannedAt":  "2026-12-20 18:20:07"
+                                      "lastScannedAt":  "2026-12-20 18:29:30"
                                   },
-                      "lastScannedAt":  "2026-12-20 18:20:07"
+                      "lastScannedAt":  "2026-12-20 18:29:30"
                   }
 }

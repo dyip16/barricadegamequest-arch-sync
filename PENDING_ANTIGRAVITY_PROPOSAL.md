@@ -1,63 +1,60 @@
-# QA Gate RELEASE — Phase 8 Standalone Packaging & Live Soak-Gate Binding (`RB-01`..`RB-03`)
+# QA Gate TC-RB05 — Board to Death MR 3D Title Card, Pitch-Black Launch Gate Void & Layers 1–2 Rebrand (`RB-04`, `TC-01`, `TC-02`, `RB-05`)
 
-- **Date:** `2026-12-20 18:22 -05:00`
-- **Status:** **HARD STOP AT `QA Gate RELEASE`** (Honest-Gate Lock Active — `bl-24`, `p7-2`, `Phase 6`, and `Phase 8` held strictly `"in_progress"` pending live Quest 3 hardware soak)
-- **Baseline:** Post-Phase-7 (`eced341` / `ebd630a` / `RB-03` re-verified)
-
----
-
-## 1. Post-Build Verification (`MT-23` Suite 9 — Zero Dirty State / Zero Regressions)
-- **Unity Editor Process Pre-Check:** `0` running Unity instances (`NO_UNITY_RUNNING`)
-- **Command:** `BarricadeGameQuest.EditorTools.MT23ArchitectureAndPerformanceGuard.RunSuite9ArchitectureAndPerformanceGuard` (`-batchmode -nographics -quit`)
-- **Result:** **`6/6 PASS`** (`0` CS errors, `0` CS warnings, `0` dirty Unity files, `Exiting batchmode successfully now!`)
-  1. `MaterialLeakCheck`: **PASS** (`scanned=104`, `managedNewMat=9`, `uncleanedLeaks=0`, `cacheReuse=True`, `releaseAll=True`)
-  2. `OverlayPriorityCheck`: **PASS** (`midStack=True`, `gameOverDominates=True`, `lowerPreserved=True`, `hiddenWhenEmpty=True`)
-  3. `LimbCrippleSyncCheck`: **PASS** (`1Leg=True`, `2LegCrawl=True`, `4LimbHop=True`, `finalMask=15`, `attackCap=HelplessWiggle`)
-  4. `SquirtsFaceLatchCheck`: **PASS** (`leap=True`, `latched=True`, `FaceGrabBite=True`, `2sDelta=2.0HP`, `handPullOff=True`, `shootOff=True`)
-  5. `UnifiedWeaponHolsterCheck`: **PASS** (`prefabs=5/5`, `waistZ=True`, `passThruSpheres=True`, `freeSlot2=True`, `freeSlot3=True`, `nail5sReturn=True`, `hoverGC=0B`)
-  6. `ZeroTestingDependencyCheck`: **PASS** (`prodScripts=93`, `testingImports=0`, `hotPathViolations=0`, `unguardedOVR=0`)
-- **Build Target Switch Integrity Check:**
-  - `unity/ProjectSettings/GraphicsSettings.asset` `m_AlwaysIncludedShaders`: **3/3 Intact** (`ComicHorrorToon`, `MRPassthroughDepthOccluder`, `Occluded3DText`)
-  - `unity/ProjectSettings/EditorBuildSettings.asset`: `Assets/_Project/Scenes/MainGameplay.unity` at `buildIndex 0` (`enabled: 1`)
+- **Date:** `2026-12-20 18:48 -05:00`
+- **Status:** **HARD STOP AT `QA Gate TC-RB05`** (`bl-24`, `p7-2`, `Phase 6`, and `Phase 8` held strictly `"in_progress"` under Honest-Gate rule pending live Quest 3 hardware soak; `p8-3c` ready for optional manual Layer 3 GitHub/folder rename cutover)
 
 ---
 
-## 2. Compiled Release Artifacts on Disk (Unmodified from `RB-01` — Zero Recompile)
+## 1. Automated Verification Results (`28/28 PASS` + `82/82` FBX Budget Audit PASS)
+
+1. **`TitleCardAndRebrandQAVerification.RunQAGateTCRB05()` — `7/7 PASS`:**
+   - **Title Card FBX & Prefab (`TC-01`):** `titlecard_board_to_death_mr.fbx` + `SPECIAL_TitleCard_BoardToDeathMR.prefab` = **`4,002` tris** (`<= 4,500`), `PART_MR_Badge` sub-pivot at `localPos=(0.46, -0.34, -0.04)` / `worldPos=(0.46, -0.34, -0.04)` (natively facing `-Z` toward viewer), **`0` Unity Lights**, zero-GC `TitleCardIdleAnimator` wired (`±3.5°` pendulum sway + MPB neon pulse), **`QuestBudgetAuditor` `82/82 PASS`** (`OverBudget=0`, `MissingMats=0`).
+   - **DevRoom Exhibit:** `DevRoom.unity` contains `Exhibit_asset-SPECIAL-TitleCard_BoardToDeathMR`.
+   - **MainGameplay Hero Mount:** `MainGameplay.unity` wired (`titleCardPrefab` assigned, `Lobby_Hero_TitleCard_BoardToDeathMR` parented under `Host_Control_Board` inside `LobbyFoldableStations` so `LobbyFloorTransition` folds it automatically on Wave 1).
+   - **Screen 0 Pitch-Black Boot Void (`TC-02`):** `Main Camera.clearFlags == SolidColor`, `backgroundColor == RGBA(0,0,0,1)`, `RenderSettings.skybox == null`, `ARCameraManager.enabled == false`, `CabinLivingRoomLobby.activeSelf == false`, local `VRWaistToolbelt.activeSelf == false`, `BootTitleCardVisible == true`.
+   - **Screen 6 MR Mapping Handoff:** `AwaitingMRSpaceSetup` hides Boot Title Card (`BootTitleCardVisible == false`) and enables URP alpha-safe Quest Passthrough (`backgroundColor.a == 0.00`, `IsCameraAlphaPassthroughSafe == true`, `ARCameraManager.enabled == true`).
+   - **Screen 7 Full-VR Completion:** `CompleteGateImmediateForAutomatedTests(FullVR)` restores `RenderSettings.skybox` (`mat_evening_sunset_skybox.mat`) + `CameraClearFlags.Skybox`, activates `CabinLivingRoomLobby` & `VRWaistToolbelt`, hides Boot Title Card, and activates `Lobby_Hero_TitleCard_BoardToDeathMR` above `Host_Control_Board`.
+   - **Layer 1 Rebrand Packaging:** `PlayerSettings.productName == "Board to Death MR"`, Android `applicationIdentifier == "com.dyip16.boardtodeathmr"` (preserving `namespace BarricadeGameQuest.*`, custom shaders, and `LanDiscoveryService` UDP magic bytes).
+2. **`MT23ArchitectureAndPerformanceGuard.RunSuite9ArchitectureAndPerformanceGuard()` — `6/6 PASS`:**
+   - `MaterialLeakCheck`: `scanned=105`, `managedNewMat=9`, `uncleanedLeaks=0`
+   - `ZeroTestingDependencyCheck`: `prodScripts=94`, `testingImports=0`, `hotPathViolations=0`, `unguardedOVR=0`
+   - `UnifiedWeaponHolsterCheck`: `hoverGC=0B`
+   - `0` CS errors, `0` CS warnings.
+3. **`Batch3LaunchGateAndRoomSchemaVerification.VerifyBatch3LaunchGateAndRoomSchema()` — `15/15 PASS`** (`0` regressions).
+4. **Post-Build Integrity:**
+   - `GraphicsSettings.asset` `m_AlwaysIncludedShaders`: **3/3 Intact** (`ComicHorrorToon`, `MRPassthroughDepthOccluder`, `Occluded3DText`).
+   - `EditorBuildSettings.asset`: `Assets/_Project/Scenes/MainGameplay.unity` at `buildIndex 0`.
+
+---
+
+## 2. Fresh Rebranded Standalone Release Artifacts (`Board to Death MR`)
 
 | Target Platform | Artifact Path | Size | Last Write Timestamp | SHA-256 Hash |
 | :--- | :--- | :--- | :--- | :--- |
-| **Meta Quest 3 / 3S (Android ARM64 Vulkan OpenXR)** | `builds/BarricadeGameQuest.apk` | **`153.21 MB`** (`160,654,320` bytes) | `2026-12-20 18:09:23 -05:00` | `3C63C1B3DBF1FEC124B2C5AC8772F3292729480A661F44A1871647A5FBAC2BFE` |
-| **Valve Index PCVR (Windows x86_64 OpenXR)** | `builds/PCVR_ValveIndex/` (`218` files) | **`369.01 MB`** (`386,932,102` bytes) | — | — |
-| ↳ Win64 Launcher Stub | `builds/PCVR_ValveIndex/BarricadeGameQuest.exe` | `0.64 MB` (`667,136` bytes) | `2026-12-18 15:23:56 -05:00` | `281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1` |
-| ↳ Compiled Game Assembly | `builds/PCVR_ValveIndex/BarricadeGameQuest_Data/Managed/Assembly-CSharp.dll` | — | `2026-12-20 18:12:35 -05:00` | `B117CCF2BDB3404B61E650BC9EF7DE4DE05B61BF698B985AB999E65719611E5A` |
+| **Meta Quest 3 / 3S (ARM64 Vulkan APK)** | `builds/BoardToDeathMR.apk` (`com.dyip16.boardtodeathmr`) | **`153.32 MB`** (`160,765,588` bytes) | `2026-12-20 18:46:11 -05:00` | `B2F276DB071449EDBA13A9E51652D6115EA2F0CBF0F1CDAE3E484E842F43010B` |
+| **Valve Index PCVR (Win64 OpenXR)** | `builds/PCVR_ValveIndex/` (`219` files) | **`370.15 MB`** (`388,125,871` bytes) | — | — |
+| ↳ Win64 Launcher | `builds/PCVR_ValveIndex/BoardToDeathMR.exe` | `0.64 MB` (`667,136` bytes) | `2026-12-20 18:47:42 -05:00` | `281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1` |
+| ↳ Game Assembly | `builds/PCVR_ValveIndex/BoardToDeathMR_Data/Managed/Assembly-CSharp.dll` | — | `2026-12-20 18:47:43 -05:00` | `39CFC23028B750A7152B7F48D7DBEDACFA0AB9B7D30ACCD63F518EAE3EC5DBFA` |
 
 ---
 
-## 3. Honest-Gate State & ADB Status
-- **`adb devices`:** `0` authorized Quest headsets currently connected.
-- **Dashboard & GDD Lockstep (`docs/project-state.json` UTF-8 no BOM + `docs/MASTER_GDD.md`):**
-  - `backlog[id="bl-24"]` (`MT-24`): **`"in_progress"`** (`updatedAt: "2026-12-20 18:22"`)
-  - `Phase 6`: **`"in_progress"`**
-  - `Phase 8`: **`"in_progress"`**
-  - `Phase 8 -> p7-2`: **`"in_progress"`** (`rb-01`, `rb-02`, `rb-03` = `"done"`; `rb-soak` = `"todo"`)
-  - Verified live via `http://localhost:8787/api/state` (`HAS_BOM=False`).
-  - *(Note: Refresh any open Dashboard browser tab at `http://localhost:8787/` before clicking Save so stale client-side state does not overwrite disk.)*
+## 3. One-Line Live Hardware Deploy & Soak Commands (`adb devices = 0` at gate time)
 
----
-
-## 4. Exact One-Line PowerShell Commands for Live Hardware Deploy & Soak Telemetry
-
-### Pair Wireless ADB (USB-C Connected Once):
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "E:\Antigravity Projects\BarricadeGameQuest\scripts\deploy-quests.ps1" -PairWifi
-```
+# Deploy fresh BoardToDeathMR.apk, remove legacy com.barricadegamequest.mr placeholder & launch:
+powershell -NoProfile -ExecutionPolicy Bypass -File "E:\Antigravity Projects\BarricadeGameQuest\scripts\deploy-quests.ps1" -UninstallLegacyPlaceholder -Launch
 
-### Wireless / USB ADB Push-to-All & Launch:
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "E:\Antigravity Projects\BarricadeGameQuest\scripts\deploy-quests.ps1" -Launch
-```
-
-### 15-Minute Live Quest 3 Soak Telemetry Capture (`>= 72 FPS`, `< 120` DC, `< 2.2 GB` PSS, `0` Logcat Errors):
-```powershell
+# Run 15-minute live Quest 3 soak telemetry capture (>=72 FPS, <120 DC, <2.2 GB PSS, 0 logcat errors):
 powershell -NoProfile -ExecutionPolicy Bypass -File "E:\Antigravity Projects\BarricadeGameQuest\scripts\capture-quest-soak-telemetry.ps1" -DurationSeconds 900 -DeployFirst -LaunchApp
 ```
+
+---
+
+## 4. Layer 3 (`p8-3c`) Optional Manual GitHub & Local Folder Cutover Checklist
+When ready to rename the GitHub repos & local folder cleanly (zero C# namespace churn required):
+1. Rename private repo on GitHub: `dyip16/BarricadeGameQuest` -> `dyip16/BoardToDeathMR` (`gh repo rename BoardToDeathMR --repo dyip16/BarricadeGameQuest`).
+2. Rename public arch-sync mirror on GitHub: `dyip16/barricadegamequest-arch-sync` -> `dyip16/boardtodeathmr-arch-sync` (`gh repo rename boardtodeathmr-arch-sync --repo dyip16/barricadegamequest-arch-sync`).
+3. Update main repo remote & sync mirror remote in 2 commands:
+   - `git remote set-url origin https://github.com/dyip16/BoardToDeathMR.git`
+   - `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1 -MirrorRemoteUrl "https://github.com/dyip16/boardtodeathmr-arch-sync.git"`
+4. Close Unity / Dashboard, rename `E:\Antigravity Projects\BarricadeGameQuest` -> `E:\Antigravity Projects\BoardToDeathMR` (optional), and re-open in Unity Hub & Dashboard.
