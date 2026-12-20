@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `4cd3a0640a08feaeab4a2145b9f9b1ef142c1a91`
-> - **Generated Timestamp:** `2026-12-20T13:11:46-05:00`
+> - **Parent Private Commit:** `884efa0429598a6cbb1fe9b2fe82dac0486d3baf`
+> - **Generated Timestamp:** `2026-12-20T13:45:34-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`134` Scripts)
+### 2.2 Complete C# Script API Specifications (`135` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (382 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -397,6 +397,19 @@ EditorBuildSettings:
   - `public static void RunAllChecks()`
   - `public static void RunQAGateHB()`
 
+#### `Assets/_Project/Editor/HardeningBatchCQAVerification.cs` (672 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class HardeningBatchCQAVerification`
+  - `HardeningBatchCQAVerification.private struct CheckResult`
+- **Public / Serialized Fields & Properties:**
+  - `public string id`
+  - `public bool passed`
+  - `public string detail`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/3. QA & Testing/Run QA Gate HC Verification (Hardening Batch C)", false, 64)] public static void RunAllChecks()`
+
 #### `Assets/_Project/Editor/HardeningPlaytestBatchPQAVerification.cs` (747 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
@@ -407,7 +420,7 @@ EditorBuildSettings:
   - `public static void RunAllChecks()`
   - `public static void RunQAGateHP()`
 
-#### `Assets/_Project/Editor/MainGameplaySceneBuilder.cs` (2443 lines)
+#### `Assets/_Project/Editor/MainGameplaySceneBuilder.cs` (2454 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`, `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -581,7 +594,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Generate 6 WeaponDefinitionSO Assets", false, 24)] public static void GenerateAllWeaponDefinitions()`
   - `public static void VerifyMT10UnifiedStarterWeapons()`
 
-#### `Assets/_Project/Editor/WeaponPrefabBuilder.cs` (808 lines)
+#### `Assets/_Project/Editor/WeaponPrefabBuilder.cs` (897 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -605,6 +618,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Build Split Weapon Prefabs (Compound Colliders)", false, 23)] public static void BuildAllWeaponPrefabs()`
   - `public static GameObject BuildFlashlightPrefab()`
+  - `public static GameObject BuildFireExtinguisherPrefab()`
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Build Networked Plank Prefabs", false, 24)] public static void BuildAllNetworkedPlankPrefabs()`
   - `public static void VerifyMT11SplitWeaponsAndAnchors()`
   - `public static void VerifyMT12RecoilForegripAndHandPose()`
@@ -640,7 +654,7 @@ EditorBuildSettings:
   - `public void DestroyAnimGraph()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (2356 lines)
+#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (2469 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -694,6 +708,7 @@ EditorBuildSettings:
   - `public string LastFootstepClipName { get; private set; }`
   - `public bool IsLeapingToPlayerFace { get; }`
   - `public bool HasEnteredCabin { get; set; }`
+  - `public PortalEntryAnchor AssignedEntryPortal { get; }`
   - `public string ActiveAnimStateName { get; private set; }`
   - `public AnimationClip ActivePlayableClip { get; }`
   - `public bool IsTargetingVipRadio { get; private set; }`
@@ -779,7 +794,7 @@ EditorBuildSettings:
   - `public void Initialize(ZombiePhysicalHitController controller, HitZoneKind kind, LimbSlot limb, int boneIndex)`
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, out string feedback)`
 
-#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (1846 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (1981 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -817,6 +832,8 @@ EditorBuildSettings:
   - `[SerializeField] private float maxKnockbackMeters = 0.35f`
   - `public float CurrentHealth { get; private set; }`
   - `public bool IsDead { get; private set; }`
+  - `public int HardHatHitsRemaining { get; }`
+  - `public Transform HardHatTransform { get; }`
   - `public bool IsHitFlashActive { get; }`
   - `public float RagdollTumbleSeconds { get; }`
   - `public float RagdollDespawnSeconds { get; }`
@@ -855,6 +872,7 @@ EditorBuildSettings:
   - `void OnZombieDied()`
   - `public bool IsLimbCrippled(LimbSlot limb)`
   - `public void SyncRootSupportColliderToFootSole(float footSoleOffsetY)`
+  - `public void ConfigureArchetype(string nextArchetypeName, float nextMaxHealth, bool bruteHardHat)`
   - `public override void OnNetworkSpawn()`
   - `public override void OnNetworkDespawn()`
   - `public override void OnDestroy()`
@@ -867,7 +885,7 @@ EditorBuildSettings:
   - `public void Begin(float duration)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnDestroy`, `FixedUpdate`, `LateUpdate`, `Update`
 
-#### `Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs` (483 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs` (498 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -883,6 +901,7 @@ EditorBuildSettings:
   - `public float portalWidthMeters = 1.25f`
   - `public float sillHeightMeters = 0.95f`
   - `public Vector3 inwardDirection = Vector3.back`
+  - `public Vector3 WorldInwardDirection { get; }`
   - `public Vector3 ExteriorApproachPoint { get; }`
   - `public Vector3 SillTopPoint { get; }`
   - `public Vector3 InteriorLandingPoint { get; }`
@@ -901,7 +920,7 @@ EditorBuildSettings:
   - `public void ResetForPoolReuse()`
 - **Lifecycle Hooks Implemented:** `OnEnable`, `OnDisable`, `OnDestroy`, `Awake`, `FixedUpdate`
 
-#### `Assets/_Project/Scripts/Audio/AudioOcclusionProbe.cs` (277 lines)
+#### `Assets/_Project/Scripts/Audio/AudioOcclusionProbe.cs` (319 lines)
 - **Namespace:** `BarricadeGameQuest.Audio`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -926,10 +945,13 @@ EditorBuildSettings:
   - `public float TargetCutoffHz { get; private set; } = 22000f`
   - `public float CurrentCutoffHz { get; }`
   - `public int ProbeRaycastCount { get; private set; }`
+  - `public int SkippedSilentProbeCount { get; private set; }`
+  - `public static int RaycastHitBufferCapacity { get; }`
   - `[HideInInspector] public Transform listenerTransformOverride`
 - **Public / Protected / Internal Methods:**
   - `public static void ApplyTo(AudioSource src, bool attachOcclusionProbe = true, bool preserveZeroVolume = false)`
   - `public void Configure(float clearHz, float occludedHz = 900f, float heightOffset = 1.20f)`
+  - `public void StepProbeUpdate(float nowUnscaled, float deltaUnscaled)`
   - `public bool ForceProbeNow(Vector3? explicitListenerPos = null, bool snapFilterImmediately = false)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `Update`
 
@@ -966,11 +988,13 @@ EditorBuildSettings:
   - `public void SetDucked(bool ducked)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/Audio/ComicAudioManager.cs` (173 lines)
+#### `Assets/_Project/Scripts/Audio/ComicAudioManager.cs` (206 lines)
 - **Namespace:** `BarricadeGameQuest.Audio`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`
 - **Types:**
   - `public class ComicAudioManager : MonoBehaviour`
+- **Events:**
+  - `public event System.Action<string> OnClipNameRequested`
 - **Public / Serialized Fields & Properties:**
   - `public static ComicAudioManager Instance { get; private set; }`
   - `[Header("Auto-Indexed Full SFX Library (All 75+ WAVs)")] public AudioClip[] allClips`
@@ -986,7 +1010,11 @@ EditorBuildSettings:
   - `public AudioClip shamblerBonk`
   - `public AudioClip miniShriek`
   - `[Header("Spatial Pool")] [SerializeField] private int poolSize = 18`
+  - `public AudioSource LastUsed3DSource { get; private set; }`
+  - `public string LastRequestedClipName { get; private set; }`
+  - `public int Pool3DSize { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public AudioSource GetPool3DSource(int index)`
   - `public AudioClip GetClip(string clipName)`
   - `public void PlayOneShot2D(AudioClip clip, float volume = 0.85f, float pitch = 1.0f)`
   - `public void PlayByName2D(string clipName, float volume = 0.85f, float pitch = 1.0f)`
@@ -1176,7 +1204,7 @@ EditorBuildSettings:
   - `public static void ReleaseAll()`
   - `public static void DestroyObjectSafe(UnityEngine.Object obj)`
 
-#### `Assets/_Project/Scripts/Core/StaticRegistryResetter.cs` (166 lines)
+#### `Assets/_Project/Scripts/Core/StaticRegistryResetter.cs` (169 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1450,16 +1478,19 @@ EditorBuildSettings:
   - `public GameObject AttachPinataHeadCloud(Transform playerHead, float durationSeconds = 14f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/FireExtinguisherTool.cs` (247 lines)
+#### `Assets/_Project/Scripts/Gameplay/FireExtinguisherTool.cs` (290 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
   - `[RequireComponent(typeof(Rigidbody))] public class FireExtinguisherTool : NetworkBehaviour`
 - **NGO RPC Contracts:**
   - `[ServerRpc(RequireOwnership = false)] private void RequestPickUpServerRpc(string holderId)`
   - `[ClientRpc] private void SyncPickUpClientRpc(string holderId)`
+  - `[ServerRpc(RequireOwnership = false)] private void RequestDropServerRpc(string holderId, Vector3 throwVelocity)`
+  - `[ClientRpc] private void SyncDropClientRpc(Vector3 throwVelocity)`
 - **Public / Serialized Fields & Properties:**
-  - `[Header("Wall Mount & Respawn")] public Vector3 wallMountPosition`
+  - `[Header("Weapon Definition & Wall Mount")] public WeaponDefinitionSO weaponDefinition`
+  - `public Vector3 wallMountPosition`
   - `public Quaternion wallMountRotation = Quaternion.identity`
   - `public float groundRespawnSeconds = 30f`
   - `[Header("Spray Settings")] public float sprayRange = 4.2f`
@@ -1476,9 +1507,9 @@ EditorBuildSettings:
   - `public static GameObject CreateFallbackExtinguisherVisual(Transform parent)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`, `OnCollisionEnter`
 
-#### `Assets/_Project/Scripts/Gameplay/FlammableSurface.cs` (313 lines)
+#### `Assets/_Project/Scripts/Gameplay/FlammableSurface.cs` (324 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
 - **Types:**
   - `public class FlammableSurface : MonoBehaviour`
   - `public class SmokeCloudAnimator : MonoBehaviour`
@@ -1500,22 +1531,30 @@ EditorBuildSettings:
   - `public static FlammableSurface SpawnStaticSurfaceFire(Vector3 worldPoint, Vector3 surfaceNormal)`
   - `public bool ApplyExtinguisherSpray(float deltaTime)`
   - `public void Extinguish()`
+  - `public void BurnoutAndPoofToBlackSmoke(Vector3 pos)`
   - `public static void SpawnSmokePoof(Vector3 center, bool isBlackBurnout, int puffCount, float scaleMult, float duration)`
   - `public void Begin(float duration, float riseSpeed)`
 - **Lifecycle Hooks Implemented:** `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/FurnitureDropCrate.cs` (200 lines)
+#### `Assets/_Project/Scripts/Gameplay/FurnitureDropCrate.cs` (309 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
 - **Types:**
-  - `[RequireComponent(typeof(Rigidbody))] public class FurnitureDropCrate : MonoBehaviour`
+  - `[RequireComponent(typeof(Rigidbody))] public class FurnitureDropCrate : NetworkBehaviour`
+- **NGO RPC Contracts:**
+  - `[ServerRpc(RequireOwnership = false)] public void RequestUnpackServerRpc(ServerRpcParams rpcParams = default)`
+  - `[ClientRpc] private void OnCrateUnpackedClientRpc(Vector3 unpackCenter)`
 - **Public / Serialized Fields & Properties:**
   - `[Header("Drop Contents (4 to 7 Random Furniture Pieces + Bonus Planks)")] public int minFurnitureCount = 4`
   - `public int maxFurnitureCount = 7`
   - `public int minBonusPlankCount = 3`
   - `public int maxBonusPlankCount = 6`
   - `public GameObject[] furniturePrefabs`
+  - `[Header("Optional Networked Plank Prefabs (Auto-Resolves from MainGameplayMatchController)")] public GameObject pinePlankPrefab`
+  - `public GameObject oakPlankPrefab`
+  - `public GameObject reinforcedPlankPrefab`
   - `public bool IsOpened { get; private set; }`
+  - `public int UnpackedClientRpcCount { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `public void NotifyPanelHit()`
   - `public int UnpackRandomFurniture()`
@@ -1721,17 +1760,22 @@ EditorBuildSettings:
   - `public bool TryCycleFriendlyFireMode()`
   - `public bool TrySetNetworkingModes(NetworkSessionMode netMode, SpatialSyncMode syncMode)`
 
-#### `Assets/_Project/Scripts/Gameplay/LoosePartCapManager.cs` (68 lines)
+#### `Assets/_Project/Scripts/Gameplay/LoosePartCapManager.cs` (154 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Imports:** `System.Collections.Generic`, `UnityEngine`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Core`
 - **Types:**
   - `public static class LoosePartCapManager`
 - **Public / Serialized Fields & Properties:**
   - `public const int MaxLooseParts = 45`
+  - `public static int ActiveRegisteredCount { get; }`
+  - `public static int ActiveLooseCount { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public static void ClearAll(bool destroyParts = false)`
+  - `public static int PruneStaleEntries()`
+  - `public static int CountStaleEntries()`
   - `public static void RegisterDetachedPart(NailableObject part)`
 
-#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (1792 lines)
+#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (1904 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1756,6 +1800,7 @@ EditorBuildSettings:
   - `[Header("Starter Gear & Plank Prefabs (Wired by MainGameplaySceneBuilder)")] public GameObject nailGunPrefab`
   - `public GameObject flashlightPrefab`
   - `public GameObject pistolPrefab`
+  - `public GameObject fireExtinguisherPrefab`
   - `public GameObject pinePlankPrefab`
   - `public GameObject oakPlankPrefab`
   - `public GameObject reinforcedPlankPrefab`
@@ -1769,6 +1814,7 @@ EditorBuildSettings:
   - `public Vector2 ActiveMatchRoomSize { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void SyncEnvironmentForCurrentState(bool recenterPlayer)`
+  - `public GameObject SpawnMatchWallMountedFireExtinguisher(RoomAnchorProfile mrProfile)`
   - `public int SpawnWave1RushedStarterBarricades(int matchSeed)`
   - `public GameObject SpawnUsableStarterTool( string goName, GameObject prefab, Vector3 pos, WeaponKind kind, WeaponDefinitionSO defOverride = null, ulong ownerClientId = 0UL)`
   - `public GameObject SpawnStarterPlank(string goName, GameObject prefab, Vector3 pos, NailMaterialTier tier)`
@@ -1776,7 +1822,7 @@ EditorBuildSettings:
   - `public GameObject SpawnZombieArchetypeAt(int wave, ZombieArchetype archetype, GameObject prefab, AnimationClip[] clips, Vector3 spawnPos, Quaternion rot)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/ModularBreakableFurniture.cs` (482 lines)
+#### `Assets/_Project/Scripts/Gameplay/ModularBreakableFurniture.cs` (700 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
 - **Types:**
@@ -1785,24 +1831,32 @@ EditorBuildSettings:
   - `public NetworkVariable<ulong> DetachedPartMask = new NetworkVariable<ulong>(0UL)`
 - **NGO RPC Contracts:**
   - `[ServerRpc(RequireOwnership = false)] private void DetachPartServerRpc(int partIndex, Vector3 impulseOrigin)`
+  - `[ClientRpc] private void SyncDetachedPartVisualClientRpc(ulong spawnedPlankNetId, int partIndex, byte tierByte)`
 - **Public / Serialized Fields & Properties:**
   - `[Header("Material Profile")] public NailMaterialTier materialTier = NailMaterialTier.Pine`
   - `public int hitsPerPart = 2`
   - `[Header("Physics Smashing (bl-1)")] [Tooltip("Minimum relative impact speed (m/s, ~8.5 ft/s) to crack/snap a furniture part when slammed or struck.")] public float minSmashSpeedMs = 2.6f`
   - `[Tooltip("Heavy slam speed (m/s, ~18 ft/s) that applies 2 localized hits to the struck part at once.")] public float heavySlamSpeedMs = 5.5f`
   - `[Tooltip("Cooldown between collision smash impacts so a single bounce doesn't double-count.")] public float smashCooldownSeconds = 0.22f`
+  - `public const float HeavyDragMassThresholdKg = 8.0f`
+  - `public const float HeavyDragMinSpeedMs = 0.55f`
+  - `public const float HeavyDragCooldownSeconds = 0.45f`
   - `public float LastImpactAudioVolume { get; private set; }`
   - `public float LastImpactAudioPitch { get; private set; }`
+  - `public string LastDispatchedFoleyClipName { get; private set; }`
   - `public int AttachedPartCount { get; }`
+  - `public int SpawnedNetworkDetachedPartCount { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `public void ConfigureProfile(NailMaterialTier tier, int hitsPerPartOverride)`
   - `public override void OnNetworkSpawn()`
   - `public override void OnNetworkDespawn()`
+  - `public bool EvaluateHeavyFloorDragAudio(Vector3 linearVelocity, bool contactingFloor)`
+  - `public static string ResolveFurnitureFoleyClipName(string furnitureName, bool isBreak, NailMaterialTier tier)`
   - `public void PlayVelocityMappedImpactAudio(Vector3 hitPoint, float impactSpeedMs, bool isBreak)`
   - `public bool ApplyHammerDemolitionHit(Vector3 hitPoint, float swingSpeedMs, float minBreakSpeedMs = 1.8f)`
   - `public bool ApplySmashImpact(Vector3 hitPoint, float impactSpeedMs, BreakablePart explicitPart = null, float overrideMinSpeedMs = -1f)`
   - `public void RequestDetachPart(int partIndex, Vector3 impulseOrigin)`
-- **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnCollisionEnter`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnCollisionEnter`, `OnCollisionStay`
 
 #### `Assets/_Project/Scripts/Gameplay/MultiHandPhysicsGrab.cs` (1001 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
@@ -2344,7 +2398,7 @@ EditorBuildSettings:
   - `public void NavigateBack()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SharedZTokenDistributor.cs` (157 lines)
+#### `Assets/_Project/Scripts/Gameplay/SharedZTokenDistributor.cs` (169 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
 - **Types:**
@@ -2416,9 +2470,9 @@ EditorBuildSettings:
   - `public void ClearSpawnedFurniture()`
   - `public void SpawnWaveFurniture(int countOverride = -1)`
 
-#### `Assets/_Project/Scripts/Gameplay/WaveManager.cs` (535 lines)
+#### `Assets/_Project/Scripts/Gameplay/WaveManager.cs` (677 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
   - `[Serializable] public struct ZombieWaveWeights`
   - `public class WaveManager : NetworkBehaviour`
@@ -2429,6 +2483,9 @@ EditorBuildSettings:
   - `public NetworkVariable<int> NetCurrentPhase = new NetworkVariable<int>((int)WavePhase.Lobby)`
   - `public NetworkVariable<double> NetPhaseEndServerTime = new NetworkVariable<double>(0.0)`
   - `public NetworkVariable<int> NetActiveSpawnPortalCount = new NetworkVariable<int>(1)`
+  - `public NetworkVariable<int> NetMatchRoomSeed = new NetworkVariable<int>(0)`
+  - `public NetworkVariable<int> NetMatchRoomTheme = new NetworkVariable<int>((int)VRRoomTheme.Cabin)`
+  - `public NetworkVariable<Vector2> NetNegotiatedRoomSize = new NetworkVariable<Vector2>(new Vector2(5.5f, 4.8f))`
 - **NGO RPC Contracts:**
   - `[ServerRpc(RequireOwnership = false)] public void SetPlayerShopReadyServerRpc(bool ready, ServerRpcParams rpcParams = default)`
   - `[ServerRpc(RequireOwnership = false)] public void SkipPrepServerRpc(ServerRpcParams rpcParams = default)`
@@ -2456,6 +2513,9 @@ EditorBuildSettings:
   - `public int CurrentWave { get; private set; } = 0`
   - `public float PhaseTimeRemaining { get; private set; }`
   - `public int ActiveSpawnPortalCount { get; private set; } = 1`
+  - `public int ActiveMatchRoomSeed { get; private set; }`
+  - `public VRRoomTheme ActiveMatchRoomTheme { get; private set; } = VRRoomTheme.Cabin`
+  - `public Vector2 ActiveNegotiatedRoomSize { get; private set; } = new Vector2(5.5f, 4.8f)`
   - `public int ServerPhaseEndTimeWriteCount { get; private set; }`
   - `public int ClientPhaseEndTimeReceiveCount { get; private set; }`
 - **Public / Protected / Internal Methods:**
@@ -2463,6 +2523,7 @@ EditorBuildSettings:
   - `public override void OnDestroy()`
   - `public override void OnNetworkSpawn()`
   - `public override void OnNetworkDespawn()`
+  - `public void ConfigureAuthoritativeMatchRoomBlueprint(int seed, VRRoomTheme theme, Vector2 negotiatedSize)`
   - `public double GetCurrentServerTimeSeconds()`
   - `public void BeginMatch(int connectedPlayerCount = -1)`
   - `public void SetPlayerShopReady(ulong clientId, bool ready)`
@@ -2470,6 +2531,7 @@ EditorBuildSettings:
   - `public void SkipPrepPhase()`
   - `public void ReturnToLobby()`
   - `public ZombieWaveWeights GetWeightsForWave(int wave)`
+  - `public void EvaluateCountdownTickForRemaining(float remainingSeconds)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`
 
 #### `Assets/_Project/Scripts/Gameplay/Weapons/VRHolsterableItem.cs` (370 lines)
@@ -3227,7 +3289,7 @@ EditorBuildSettings:
   - `public float GetNormalizedFingerCurl(int fingerIndex)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (133 lines)
+#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (135 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -3390,9 +3452,9 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (879 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (1149 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`
+- **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`
 - **Types:**
   - `public class MRSpaceSetupWizardController : MonoBehaviour`
 - **Enums:**
@@ -3412,7 +3474,9 @@ EditorBuildSettings:
   - `public RoomPortalManager roomPortalManager`
   - `public SessionLaunchGateController launchGateController`
   - `[Header("Wizard Placement")] public float toolbarDistanceMeters = 1.30f`
+  - `public float toolbarWallClearanceMeters = 0.68f`
   - `public float defaultWallHeightMeters = 2.70f`
+  - `public float aimLaserMaxDistanceMeters = 14.0f`
   - `public MRSpaceSetupStep CurrentStep { get; private set; } = MRSpaceSetupStep.Inactive`
   - `public PortalKind SelectedStampKind { get; private set; } = PortalKind.Window`
   - `public WindowStyleKind SelectedWindowStyle { get; private set; } = WindowStyleKind.MultiPane`
@@ -3421,9 +3485,15 @@ EditorBuildSettings:
   - `public bool IsMirrorPreviewValid { get; }`
   - `public bool ShouldHighlightBreachRift { get; }`
   - `public string LastStatusMessage { get; private set; } = ""`
+  - `public LineRenderer AimLaser { get; }`
+  - `public GameObject AimReticle { get; }`
+  - `public Transform ToolbarTransform { get; }`
+  - `public bool IsPointingAtWizardUI { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
+  - `public void RecenterXROriginForMR()`
   - `public void BeginWizard(RoomAnchorProfile seedProfile = null)`
+  - `public static int ConvertGuardianBoundaryToFloorPolygonXZ( IReadOnlyList<Vector3> guardianLocalPoints, Transform xrOriginTransform, List<Vector2> outPolygonXZ)`
   - `public bool AutoFillFromGuardianOrDefault()`
   - `public bool AddFloorCorner(Vector2 cornerXZ)`
   - `public bool UndoLastCorner()`
@@ -3435,6 +3505,9 @@ EditorBuildSettings:
   - `public bool AdvanceToStep3()`
   - `public bool TrySetSharedMirrorPreview(Vector3 worldAimPoint, out bool isValid)`
   - `public bool ConfirmAndSaveMirrorAndLaunch()`
+  - `public bool UpdateWizardAimRay(Vector3 rayOrigin, Vector3 rayDir, bool triggerPressed, CrossPlatformVRInput hapticInput = null)`
+  - `public void PositionToolbarInFrontOfHmd()`
+  - `public static Vector3 ComputeClampedToolbarPosition( Vector3 hmdPos, Vector3 hmdForward, IReadOnlyList<Vector2> floorPolygonXZ, float preferredDistance = 1.30f, float wallClearance = 0.68f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
 #### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (373 lines)
@@ -3503,7 +3576,7 @@ EditorBuildSettings:
   - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true)`
   - `public static Material CreateToonTrimMaterial(string name, Color col)`
 
-#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (596 lines)
+#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (598 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -3564,9 +3637,9 @@ EditorBuildSettings:
   - `public void ClearGeneratedRoom()`
 - **Lifecycle Hooks Implemented:** `Awake`
 
-#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (594 lines)
+#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (603 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
   - `public struct WindowStyleSpec`
   - `public static class WindowStyleCatalog`
@@ -4129,13 +4202,13 @@ EditorBuildSettings:
 
 ### 3.1 Custom Shaders (`3` Shaders)
 
-#### `Assets/_Project/Art/Shaders/Occluded3DText.shader` — `Shader "BarricadeGameQuest/Occluded3DText"` (73 lines)
+#### `Assets/_Project/Art/Shaders/Occluded3DText.shader` — `Shader "BarricadeGameQuest/Occluded3DText"` (82 lines)
 - **Properties (2):** `_MainTex ("Font Texture", 2D) = "white" {}`; `_Color ("Text Color", Color) = (1,1,1,1)`
-- **Tags:** `{ "Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent" "PreviewType"="Plane" }`
-- **Pass & Render States:** `Lighting Off`, `Cull Off`, `ZTest LEqual`, `ZWrite Off`, `Blend SrcAlpha OneMinusSrcAlpha`
-- **Program Blocks:** `CGPROGRAM` (Legacy Built-in CG)
-- **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#include "UnityCG.cginc"`
-- **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=NO`
+- **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent" "IgnoreProjector" = "True" "RenderType" = "Transparent" "PreviewType" = "Plane" }` | `{ "LightMode" = "UniversalForward" }`
+- **Pass & Render States:** `Cull Off`, `ZTest LEqual`, `ZWrite Off`, `Blend SrcAlpha OneMinusSrcAlpha`, `Name "Occluded3DTextURP"`
+- **Program Blocks:** `HLSLPROGRAM` (URP)
+- **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
+- **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 
 #### `Assets/_Project/Shaders/ComicHorrorToon.shader` — `Shader "BarricadeGameQuest/ComicHorrorToon"` (448 lines)
 - **Properties (26):** `_BaseColor ("Base Color", Color) = (1.0, 1.0, 1.0, 1.0)`; `_BaseMap ("Base Map", 2D) = "white" {}`; `_BaseMapStrength ("Base Map Strength", Range(0.0, 1.0)) = 1.0`; `_AmbientLift ("Visibility Ambient Lift", Range(0.0, 0.5)) = 0.14`; `_BumpMap ("Gritty Normal Map", 2D) = "bump" {}`; `_BumpScale ("Gritty Normal Strength", Range(0.0, 2.0)) = 0.45`; `_GrungeMap ("Gritty Grunge/Roughness Map", 2D) = "white" {}`; `_GrittyDesaturate ("Gritty Desaturation", Range(0.0, 0.8)) = 0.22`; `_GrittyGrungeStrength ("Gritty Weathering Strength", Range(0.0, 1.0)) = 0.35`; `_GrittySmoothness ("Gritty Specular Smoothness", Range(0.05, 0.95)) = 0.22`; `_ShadowColor ("Shadow Tint", Color) = (0.62, 0.58, 0.66, 1.0)`; `_ShadowThreshold ("Cel Shadow Threshold", Range(-0.5, 0.8)) = 0.05`; `_ShadowSmoothness ("Cel Edge Smoothness", Range(0.001, 0.25)) = 0.06`; `_SpecColor ("Comic Specular Color", Color) = (1.0, 0.98, 0.94, 1.0)`; `_SpecThreshold ("Specular Threshold", Range(0.85, 0.995)) = 0.985`; `_SpecStrength ("Specular Strength", Range(0.0, 0.5)) = 0.02`; `_RimColor ("Rim Highlight Color", Color) = (0.0, 0.0, 0.0, 1.0)`; `_RimPower ("Rim Power", Range(1.0, 8.0)) = 4.0`; `_RimStrength ("Rim Strength", Range(0.0, 1.0)) = 0.0`; `_MaxLightIntensity ("Max Light Intensity Clamp", Range(0.5, 4.0)) = 1.8`; `_OutlineColor ("Ink Outline Color", Color) = (0.06, 0.05, 0.08, 1.0)`; `_OutlineWidth ("Outline Width (Meters)", Range(0.0, 0.03)) = 0.0055`; `_OutlineDistScale ("Distance Outline Boost", Range(0.0, 0.01)) = 0.0015`; `_CreaseInkStrength ("Grazing Ink Boost", Range(0.0, 1.0)) = 0.10`; `[PerRendererData] _DamageStage ("Damage Crack Stage (0-3)", Range(0.0, 3.0)) = 0.0`; `[PerRendererData] _CrackTex ("Damage Crack Overlay", 2D) = "black" {}`
@@ -4158,7 +4231,7 @@ EditorBuildSettings:
 
 #### `Assets/_Project/Data/DefaultNetworkPrefabsList.asset`
 - **Type:** `Unity.Netcode.NetworkPrefabsList`
-- **Registered Network Prefabs (`46`):**
+- **Registered Network Prefabs (`48`):**
   - `Assets/_Project/Prefabs/NetworkPlayerRig.prefab`
   - `null`
   - `Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab`
@@ -4180,6 +4253,8 @@ EditorBuildSettings:
   - `Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab`
   - `null`
   - `Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab`
+  - `null`
+  - `Assets/_Project/Prefabs/Weapons/Weapon_FireExtinguisher.prefab`
   - `null`
   - `Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab`
   - `null`
@@ -4474,7 +4549,7 @@ EditorBuildSettings:
   - `supportsTwoHandedForegrip`: `1`
   - `foregripPointLocalPos`: `{x: 0, y: 0.0825, z: 0.2964}`
 
-### 3.3 Prefab Hierarchies & NGO Authority Configuration (`29` Prefabs)
+### 3.3 Prefab Hierarchies & NGO Authority Configuration (`30` Prefabs)
 
 #### Prefab: `Assets/_Project/Prefabs/BarricadeNail.prefab` (`1` GameObjects, `1` Nested Prefabs)
 - **Hierarchy & Component Wiring:**
@@ -4674,6 +4749,26 @@ EditorBuildSettings:
 - **Hierarchy & Component Wiring:**
   - **`VFX_Pooled_Splinters`** — `ParticleSystem`, `ParticleSystemRenderer`
 
+#### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_FireExtinguisher.prefab` (`7` GameObjects, `1` Nested Prefabs)
+- **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
+- **Hierarchy & Component Wiring:**
+  - **`Weapon_FireExtinguisher`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `FireExtinguisherTool`, `VRWeaponInstance`
+    - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
+    - `NetworkTransform`: `AuthorityMode=1, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
+    - `Rigidbody`: `mass=3.2, kinematic=1, gravity=0, collisionDetection=2`
+    - `MultiHandPhysicsGrab`: `positionSpring=480, positionDamper=44, rotationSpring=28, maxGripStretchMeters=0.42, forcedDropGraceSeconds=0.18, allowForcedGripSlip=0, lightweightMassThresholdKg=3.5, lightweightPositionSpring=950, lightweightPositionDamper=62, lightweightForceCapN=450, exclusiveSingleOwnerLock=0, coopGripSendIntervalSeconds=0.05`
+    - `VRWeaponRecoilSpring`: `springStiffness=240, springDamping=22, maxPitchDegrees=32, maxKickbackMeters=0.085, maxRollDegrees=10, slideMesh=null, hammerMesh=null, cylinderMesh=null`
+    - `FireExtinguisherTool`: `weaponDefinition=Assets/_Project/Data/Weapons/WeaponDef_FireExtinguisher.asset, wallMountPosition={x: 0, y: 0, z: 0}, wallMountRotation={x: 0, y: 0, z: 0, w: 1}, groundRespawnSeconds=30, sprayRange=4.2, sprayRadius=0.65`
+    - `VRWeaponInstance`: `definition=Assets/_Project/Data/Weapons/WeaponDef_FireExtinguisher.asset, attachPoint=Transform:AttachPoint, muzzlePoint=Transform:MuzzlePoint, ejectionPort=Transform:EjectionPort, foregripPoint=null, recoilSpring=BarricadeGameQuest.XR.VRWeaponRecoilSpring on 'Weapon_FireExtinguisher', triggerMesh=null, maxTriggerRotationDegrees=26, flashlightSpot=null, extinguisherTool=null, currentMagAmmo=0, isReloading=0, isFlashlightOn=0`
+    - **`WeaponVisualRecoilPivot`**
+      - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/fire_extinguisher.fbx`
+      - **`AttachPoint`** `pos={x: 0, y: 0.38, z: -0.02}`
+      - **`MuzzlePoint`** `pos={x: 0, y: 0.36, z: 0.16}`
+      - **`EjectionPort`**
+    - **`CompoundColliders`**
+      - **`Col_TankBody`** `pos={x: 0, y: 0.04, z: 0}` — `BoxCollider`
+        - `BoxCollider`: `isTrigger=0, size={x: 0.18, y: 0.54, z: 0.22}`
+
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab` (`8` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
@@ -4869,49 +4964,6 @@ EditorBuildSettings:
 ### Scene: `Assets/_Project/Scenes/MainGameplay.unity` (`229` GameObjects, `36` PrefabInstances, `1138` YAML Objects)
 - **RenderSettings:** `m_SkyboxMaterial=Assets/_Project/Art/Materials/Cabin/mat_evening_sunset_skybox.mat`, `m_Fog=0`, `m_AmbientMode=1`
 - **Hierarchy & Component Wiring:**
-  - **`Directional Light`** `pos={x: 0, y: 3, z: 0}` — `Light`
-  - **`XR Origin (OpenXR & Meta VR)`** `pos={x: 0, y: 0, z: -2.5}` — `XROrigin`, `PlayerHealthAndRevive`, `PlayerFireStatus`, `PinataHallucinationManager`, `VRStereoScreenOverlay`, `XRFloorHeightGuard`, `XRRefreshRatePhysicsSync`, `VRDevRoomTeleporter`, `DevRoomVRPointerInteractor`, `HeadClipFadeBlocker`
-    - `PlayerHealthAndRevive`: `maxHealth=100, bleedOutSeconds=30, teammateReviveHoldSeconds=3, reviveHealthFraction=0.5, enableLocalDamageFeedback=1, damageHazeFadeSeconds=0.9, maxDamageHazeAlpha=0.46, lowHealthThreshold01=0.3, clientId=0`
-    - `PlayerFireStatus`: `enableLocalScreenFeedback=1`
-    - `PinataHallucinationManager`: `hazeDurationSeconds=14, extinguisherWashOffSeconds=1.2, maxPhantomDecoys=3, phantomSpawnRadiusMeters=3.2, phantomDispelDistanceMeters=1.07, phantomMoveSpeedMetersPerSec=0.85, optionalPhantomPrefab=null, hazeColorA={r: 0.62, g: 0.14, b: 0.88, a: 0.32}, hazeColorB={r: 0.18, g: 0.9, b: 0.36, a: 0.28}, enableLocalScreenFeedback=1`
-    - `XRFloorHeightGuard`: `xrOrigin=Unity.XR.CoreUtils.XROrigin on 'XR Origin (OpenXR & Meta VR)', minSafeEyeHeightMeters=0.45, fallbackStandingEyeHeightMeters=1.6, enforceIndoorXZBounds=1, indoorBoundsMinXZ={x: -5.42, y: -4.72}, indoorBoundsMaxXZ={x: 5.42, y: 4.72}`
-    - `XRRefreshRatePhysicsSync`: `maximumPhysicsDeltaTime=0.044, fallbackRefreshRateHz=90, pollIntervalSeconds=2`
-    - `VRDevRoomTeleporter`: `xrOrigin=Unity.XR.CoreUtils.XROrigin on 'XR Origin (OpenXR & Meta VR)', leftHandTransform=Transform:LeftHand Controller, rightHandTransform=Transform:RightHand Controller, onlyInFullVRMode=1, teleportEnabled=1, maxTeleportDistance=14, arcVelocity=9.5, arcGravity=-12, arcSegments=28, arcStepTime=0.05, enableSnapTurn=1, snapTurnDegrees=45, enforceIndoorBounds=1, indoorBoundsMinXZ={x: -5.3, y: -4.6}, indoorBoundsMaxXZ={x: 5.3, y: 4.6}`
-    - `DevRoomVRPointerInteractor`: `maxRayDistance=9.5, pointerColor={r: 0.28, g: 0.9, b: 1, a: 0.85}`
-    - `HeadClipFadeBlocker`: `headCamera=null, headProbeRadius=0.11, fadeInSpeed=10, fadeOutSpeed=7`
-    - **`Camera Offset`**
-      - **`Main Camera`** `(Layer:0, Tag:MainCamera)` — `Camera`, `AudioListener`, `TrackedPoseDriver`, `ARCameraManager[disabled]`, `AROcclusionManager[disabled]`, `UniversalAdditionalCameraData`
-        - `Camera`: `clearFlags=1, bg={r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}, near=0.05, far=250`
-        - `ARCameraManager[disabled]`: `m_FocusMode=1, m_LightEstimationMode=0, m_AutoFocus=1, m_ImageStabilization=0, m_LightEstimation=0, m_FacingDirection=1, m_RenderMode=0`
-        - `AROcclusionManager[disabled]`: `m_HumanSegmentationStencilMode=0, m_HumanSegmentationDepthMode=0, m_EnvironmentDepthMode=1, m_EnvironmentDepthTemporalSmoothing=1, m_OcclusionPreferenceMode=0`
-      - **`LeftHand Controller`** `pos={x: -0.26, y: 1.05, z: 0.25}` — `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`, `VRLeftHandHealthRingHUD`
-        - `CrossPlatformVRInput`: `handNode=4, applyLocalPoseFromXR=1, gripPressThreshold=0.45, gripReleaseThreshold=0.25, gripValue=0, isGripping=0, gripPressedThisFrame=0, gripReleasedThisFrame=0, triggerValue=0, isTriggerPressed=0, triggerPressedThisFrame=0, primaryButton=0, primaryPressedThisFrame=0, secondaryButton=0, secondaryPressedThisFrame=0, velocity={x: 0, y: 0, z: 0}, angularVelocity={x: 0, y: 0, z: 0}`
-        - `VRHandGrabber`: `activeScheme=0, grabRadius=0.24, psychicRange=2.2, psychicPullSpeed=9, waistHolsterSystem=BarricadeGameQuest.XR.VRWaistToolbeltHolsterSystem on 'VRWaistToolbelt', localClientIdOverride=18446744073709551615`
-        - `VRHandPoseBlender`: `handNode=4, visualHandRoot=Transform:TacticalGloveVisual, blendDurationSeconds=0.1, maxProximalCurlDeg=72, maxIntermediateCurlDeg=82, maxDistalCurlDeg=50`
-        - `VRLeftHandHealthRingHUD`: `outerRadiusMeters=0.042, innerRadiusMeters=0.03, ringSegments=36, handLocalOffset={x: 0, y: 0.048, z: -0.025}, handLocalEuler={x: 90, y: 0, z: 0}, fullHealthColor={r: 0.14, g: 0.94, b: 0.28, a: 0.96}, midHealthColor={r: 1, g: 0.78, b: 0.12, a: 0.96}, lowHealthColor={r: 0.96, g: 0.12, b: 0.12, a: 0.98}, trackIdleColor={r: 0.1, g: 0.12, b: 0.15, a: 0.72}, trackEmptyDeadColor={r: 0.95, g: 0.08, b: 0.08, a: 0.98}`
-        - **[PrefabInstance]** `TacticalGloveVisual` -> `Assets/_Project/Art/Models/player_gloves_tactical_left.fbx`
-      - **`RightHand Controller`** `pos={x: 0.26, y: 1.05, z: 0.25}` — `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`
-        - `CrossPlatformVRInput`: `handNode=5, applyLocalPoseFromXR=1, gripPressThreshold=0.45, gripReleaseThreshold=0.25, gripValue=0, isGripping=0, gripPressedThisFrame=0, gripReleasedThisFrame=0, triggerValue=0, isTriggerPressed=0, triggerPressedThisFrame=0, primaryButton=0, primaryPressedThisFrame=0, secondaryButton=0, secondaryPressedThisFrame=0, velocity={x: 0, y: 0, z: 0}, angularVelocity={x: 0, y: 0, z: 0}`
-        - `VRHandGrabber`: `activeScheme=0, grabRadius=0.24, psychicRange=2.2, psychicPullSpeed=9, waistHolsterSystem=BarricadeGameQuest.XR.VRWaistToolbeltHolsterSystem on 'VRWaistToolbelt', localClientIdOverride=18446744073709551615`
-        - `VRHandPoseBlender`: `handNode=5, visualHandRoot=Transform:TacticalGloveVisual, blendDurationSeconds=0.1, maxProximalCurlDeg=72, maxIntermediateCurlDeg=82, maxDistalCurlDeg=50`
-        - **[PrefabInstance]** `TacticalGloveVisual` -> `Assets/_Project/Art/Models/player_gloves_tactical_right.fbx`
-    - **`VRWaistToolbelt`** `pos={x: 0, y: 0.45, z: -0.059999943}` — `VRWaistToolbeltHolsterSystem`
-      - `VRWaistToolbeltHolsterSystem`: `headCamera=Transform:Main Camera, visualBeltMeshRoot=Transform:StandardToolbeltMesh, beltWaistInches=34, beltDropFromHeadInches=24, isLeftHanded=0, yawFollowSmoothSpeed=8, holsterSnapRadiusMeters=0.22, beltLocalZOffsetMeters=-0.06, showTransparentHoverZones=1, isRemoteRigBelt=0, hoverZoneVisualDiameterMeters=0.16, idleZoneColor={r: 0.68, g: 0.9, b: 1, a: 0.055}, occupiedIdleZoneColor={r: 0.68, g: 0.9, b: 1, a: 0.035}, hoverDrawZoneColor={r: 0.3, g: 0.92, b: 1, a: 0.22}, hoverAttachZoneColor={r: 0.35, g: 1, b: 0.55, a: 0.26}`
-      - **[PrefabInstance]** `StandardToolbeltMesh` -> `Assets/_Project/Art/Models/player_toolbelt_tactical.fbx`
-      - **`Holster_Slot1_NailGun`** `pos={x: 0.1092468, y: 0, z: 0.13982952}`
-        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-      - **`Holster_Slot2_Flashlight`** `pos={x: -0.11873469, y: 0, z: 0.13186823}`
-        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-      - **`Holster_Slot3_Ranged`** `pos={x: 0.17733811, y: 0, z: -0.006192777}`
-        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-  - **`AudioVFXAndProfilerRoot`** — `ComicAudioManager`, `EnvironmentAcousticsController`, `BGMusicManager`, `DualModeVFXManager`, `VFXAndEntityPoolManager`, `SurfaceDecalManager`, `QuestPerformanceProfilerHUD`
-    - `ComicAudioManager`: `nailgunFire=null, nailgunPinWood=null, flashlightClick=null, chairSnap=null, tableOakSnap=null, plankReinforcedClank=null, revolverBang=null, shopChaChing=null, shopReadyBuzzer=null, shamblerBonk=null, miniShriek=null, poolSize=18`
-    - `EnvironmentAcousticsController`: `playspaceModeManager=null, vrRoomGenerator=null, defaultFullVREnvironment=1, defaultLobbyRoomCenter={x: 0, y: 1.75, z: 0}, defaultLobbyRoomSize={x: 12, y: 3.5, z: 10}, blendDuration=0.45, exteriorMargin=0.25, activeInteriorEnvironment=1, activeEnvironment=0, isListenerOutside=0, hasManualOverride=0, manualOverrideEnvironment=1`
-    - `BGMusicManager`: `lobbyTrack=Assets/_Project/Audio/Music/Lobby.mp3, lobbyTrack2=Assets/_Project/Audio/Music/Lobby2.mp3, shoppingTrack=Assets/_Project/Audio/Music/Shopping.mp3, roundEndUrgentTrack=Assets/_Project/Audio/Music/RoundEnd.mp3, musicVolume=0.55, duckedMultiplier=0.35, defaultFadeSeconds=1.5, urgentThresholdSeconds=30, localizedLobbyRadio=AudioSource(#1007866972), localizedLobbyRadioVolume=0.325`
-    - `DualModeVFXManager`: `maxConcurrentVfxInstances=24`
-    - `VFXAndEntityPoolManager`: `fireVfxPrefab=Assets/_Project/Prefabs/VFX/VFX_Pooled_Fire.prefab, smokeVfxPrefab=Assets/_Project/Prefabs/VFX/VFX_Pooled_Smoke.prefab, splinterVfxPrefab=Assets/_Project/Prefabs/VFX/VFX_Pooled_Splinters.prefab, burstVfxPrefab=Assets/_Project/Prefabs/VFX/VFX_Pooled_Burst.prefab, sharedParticleMaterial=Assets/_Project/Art/Materials/Mat_PooledSoftParticle.mat, zTokenCoinPrefab=Assets/_Project/Art/Models/ztoken_coin.fbx, maxConcurrentVfxInstances=24, maxActiveShadowlessPointLights=2, maxZombiesPerArchetypePool=16, maxCoinPoolSize=16`
-    - `SurfaceDecalManager`: `maxRetainedDecals=60, bulletHoleTexture=Assets/_Project/Art/Textures/Decals/decal_bullet_hole.png, flareScorchTexture=Assets/_Project/Art/Textures/Decals/decal_flare_scorch.png, fireBurnTexture=Assets/_Project/Art/Textures/Decals/decal_fire_burn.png, nailGunHoleTexture=Assets/_Project/Art/Textures/Decals/decal_nail_hole.png, extinguisherSmudgeTexture=Assets/_Project/Art/Textures/Decals/decal_extinguisher_smudge.png, pinataPurpleJellyTexture=Assets/_Project/Art/Textures/Decals/decal_pinata_jelly.png`
-    - `QuestPerformanceProfilerHUD`: `showOverlay=0, targetMinFps=72, autoThrottleVfxUnderLoad=1`
   - **`CabinLivingRoomLobby`**
     - **`Cabin_Floor`** `pos={x: 0, y: -0.05, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
@@ -5310,28 +5362,13 @@ EditorBuildSettings:
       - **[PrefabInstance]** `ztoken_coin` -> `Assets/_Project/Art/Models/ztoken_coin.fbx`
       - **[PrefabInstance]** `nail_gun` -> `Assets/_Project/Art/Models/nail_gun.fbx`
       - **[PrefabInstance]** `Lobby_VIP_Radio_LocalizedMusic` -> `Assets/_Project/Art/Models/vip_radio.fbx`
-  - **`XRAndPlayspaceRoot`** — `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `ProceduralVRRoomGenerator`, `RoomPortalManager`, `SpatialAlignmentManager`, `RoomProfilePersistence`, `MRRoomBoundaryMeshBuilder`, `MRPlayspaceStationPlanner`, `MRSpaceSetupWizardController`, `Camera[disabled]`, `AntiNauseaSpectatorCamera`
-    - `PassthroughAndDepthBootstrap`: `xrMainCamera=Camera on 'Main Camera', arSession=UnityEngine.XR.ARFoundation.ARSession on 'ARSession', arCameraManager=UnityEngine.XR.ARFoundation.ARCameraManager on 'Main Camera', arOcclusionManager=UnityEngine.XR.ARFoundation.AROcclusionManager on 'Main Camera', dimmingDomeRenderer=null, currentDimmingAlpha=0`
-    - `PlayspaceModeManager`: `passthroughBootstrap=BarricadeGameQuest.XR.PassthroughAndDepthBootstrap on 'XRAndPlayspaceRoot', vrRoomGenerator=BarricadeGameQuest.XR.ProceduralVRRoomGenerator on 'XRAndPlayspaceRoot', autoGenerateRoomOnFullVR=0, isPassthroughSupported=0, activeMode=0, sessionForcedFullVR=0`
-    - `ProceduralVRRoomGenerator`: `fallbackRoomSize={x: 5.5, y: 4.8}, minPlayableSize={x: 2.2, y: 2.2}, defaultWallHeight=2.7, minStudClearance=0.45, exteriorApronDepth=4, livingRoomRugPrefab=Assets/_Project/Art/Models/Environment/ENV_House_Woven_AreaRug.fbx, warehouseIBeamPrefab=Assets/_Project/Art/Models/Environment/ENV_Industrial_Steel_IBeam.fbx, basementPilasterPrefab=Assets/_Project/Art/Models/Environment/ENV_Cellar_Corner_Pilaster.fbx, doorWidth=1, doorHeight=2.1, windowWidth=1.25, windowHeight=1.1, windowSillHeight=0.95`
-    - `RoomPortalManager`: `roomOriginRoot=null, windowPortalPrefab=null, doorPortalPrefab=null, breachRiftPortalPrefab=null, minRecommendedEntryPoints=3`
-    - `SpatialAlignmentManager`: `xrOriginTransform=null, roomOriginRoot=null, arAnchorManager=null`
-    - `MRRoomBoundaryMeshBuilder`: `wallColliderThicknessMeters=0.14, ceilingOverhangDepthMeters=3.5, upperParapetHeightMeters=2, exteriorFloorApronMeters=4.5, portalWallSnapToleranceMeters=0.45, roomPortalManager=BarricadeGameQuest.XR.RoomPortalManager on 'XRAndPlayspaceRoot', roomOriginRoot=null, shamblerLobbyPrefab=Assets/_Project/Art/Models/shambler.fbx, bloatLobbyPrefab=Assets/_Project/Art/Models/bloat.fbx, miniLobbyPrefab=Assets/_Project/Art/Models/mini_zombie.fbx, wanderersPerMappedWindow=2`
-    - `MRSpaceSetupWizardController`: `boundaryBuilder=BarricadeGameQuest.XR.MRRoomBoundaryMeshBuilder on 'XRAndPlayspaceRoot', roomProfilePersistence=BarricadeGameQuest.XR.RoomProfilePersistence on 'XRAndPlayspaceRoot', roomPortalManager=BarricadeGameQuest.XR.RoomPortalManager on 'XRAndPlayspaceRoot', launchGateController=BarricadeGameQuest.Gameplay.SessionLaunchGateController on 'GameplayManagersRoot', toolbarDistanceMeters=1.3, defaultWallHeightMeters=2.7`
-    - `Camera`: `clearFlags=1, bg={r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}, near=0.3, far=1000`
-    - `AntiNauseaSpectatorCamera`: `mode=0, activePlayerIndex=0, cycleIntervalSeconds=12, positionSmoothing=7.5, rotationSmoothing=5.5, lockHorizonRoll=1, maxPitchDegrees=55, spectatorFovDegrees=78`
-    - **`ARSession`** — `ARSession[disabled]`
-      - `ARSession[disabled]`: `m_AttemptUpdate=1, m_MatchFrameRate=1, m_TrackingMode=2`
-  - **`NetworkRoot`** — `NetworkManager`, `UnityTransport`, `DualModeNetworkManager`, `LanDiscoveryService`
-    - `NetworkManager`: `ProtocolVersion=0, NetworkTransport=Unity.Netcode.Transports.UTP.UnityTransport on 'NetworkRoot', PlayerPrefab=Assets/_Project/Prefabs/NetworkPlayerRig.prefab, TickRate=30, ConnectionApproval=1, EnableSceneManagement=1, ForceSamePrefabs=1`
-    - `LanDiscoveryService`: `broadcastPort=47777, broadcastIntervalSeconds=1, beaconTimeoutSeconds=4`
   - **`GameplayManagersRoot`** — `GameServiceRegistry`, `LobbyHubManager`, `LobbyFloorTransition`, `SessionLaunchGateController`, `LobbySettingsPopupMenu`, `LobbyInteractivePanelsController`, `MainGameplayMatchController`, `PopUpShopEconomy`, `ZTokenStoreController`, `PlayerProfilePersistence`, `ArcadeLeaderboardManager`, `GameOverLeaderboardUI`, `VirtualFurnitureSpawner`
     - `LobbyHubManager`: `difficulty=1, friendlyFireMode=0, selectedVRRoomTheme=1, sharedVisualMode=0, selectedRoomProfileId=default_living_room, startCountdownSeconds=5, isInLobby=1, countdownRemaining=-1`
     - `LobbyFloorTransition`: `transitionDurationSeconds=1.25, dropDepthMeters=2.2`
     - `SessionLaunchGateController`: `panelDistanceMeters=1.35, fallbackEyeHeightMeters=1.48, autoOpenOnStart=1, cabinLivingRoomLobbyRoot=GO:CabinLivingRoomLobby, lobbyFoldableStationsRoot=GO:LobbyFoldableStations, lobbyFloatingPodManager=BarricadeGameQuest.Gameplay.LobbyFloatingPodManager on 'LobbyFloatingPodsRoot', lobbyHubManager=BarricadeGameQuest.Gameplay.LobbyHubManager on 'GameplayManagersRoot', playspaceModeManager=BarricadeGameQuest.XR.PlayspaceModeManager on 'XRAndPlayspaceRoot', passthroughBootstrap=BarricadeGameQuest.XR.PassthroughAndDepthBootstrap on 'XRAndPlayspaceRoot', dualModeNetworkManager=BarricadeGameQuest.Networking.DualModeNetworkManager on 'NetworkRoot', lanDiscoveryService=BarricadeGameQuest.Networking.LanDiscoveryService on 'NetworkRoot', spatialAlignmentManager=BarricadeGameQuest.XR.SpatialAlignmentManager on 'XRAndPlayspaceRoot', roomProfilePersistence=BarricadeGameQuest.XR.RoomProfilePersistence on 'XRAndPlayspaceRoot', roomPortalManager=BarricadeGameQuest.XR.RoomPortalManager on 'XRAndPlayspaceRoot', mrBoundaryMeshBuilder=null, mrSpaceSetupWizard=null, currentScreen=0, selectedIntent=0, selectedPolicy=0, resolvedPlayspaceMode=1`
     - `LobbySettingsPopupMenu`: `ownerClientId=0, isHostOwner=1, activeTab=0, selectedGrabScheme=0, smoothAccessibilityOverride=0, cosmeticsVisible=1, playerDisplayName=Player, beltWaistInches=34, beltDropFromHeadInches=24, maxSurfaceDecals=60, friendlyFireMode=0, networkMode=0, spatialSyncMode=1, observerMode=0, observerTargetPlayerIndex=0, observerCycleIntervalSeconds=12`
     - `LobbyInteractivePanelsController`: `hostControlBoardRoot=Transform:Host_Control_Board, sharedMirrorRoot=Transform:Shared_FullBody_Mirror, zTokenKioskRoot=Transform:ZToken_Unlock_Kiosk, hostPodRoot=Transform:LobbyPod_Host_4ft, player2PodRoot=Transform:LobbyPod_Player2_4ft`
-    - `MainGameplayMatchController`: `cabinLobbyShellRoot=GO:CabinLivingRoomLobby, proceduralRoomGenerator=BarricadeGameQuest.XR.ProceduralVRRoomGenerator on 'XRAndPlayspaceRoot', lobbySpawnPosition={x: 0, y: 0, z: -2.5}, lobbyTeleportBoundsHalfXZ={x: 5.3, y: 4.6}, lobbyHeadClampBoundsHalfXZ={x: 5.42, y: 4.72}, shamblerPrefab=Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab, squirtsPrefab=Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab, screamerPrefab=Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab, brutePrefab=Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab, bloatPrefab=Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab, nailGunPrefab=Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab, flashlightPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab, pistolPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab, pinePlankPrefab=Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab, oakPlankPrefab=Assets/_Project/Prefabs/Furniture/Plank_Oak.prefab, reinforcedPlankPrefab=Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab, nailGunDefinition=Assets/_Project/Data/Weapons/WeaponDef_NailGun.asset, flashlightDefinition=Assets/_Project/Data/Weapons/WeaponDef_Flashlight.asset, pistolDefinition=Assets/_Project/Data/Weapons/WeaponDef_Pistol.asset, baseSpawnIntervalSeconds=5.5, maxSimultaneousZombies=10, networkManagerOverride=null`
+    - `MainGameplayMatchController`: `cabinLobbyShellRoot=GO:CabinLivingRoomLobby, proceduralRoomGenerator=BarricadeGameQuest.XR.ProceduralVRRoomGenerator on 'XRAndPlayspaceRoot', lobbySpawnPosition={x: 0, y: 0, z: -2.5}, lobbyTeleportBoundsHalfXZ={x: 5.3, y: 4.6}, lobbyHeadClampBoundsHalfXZ={x: 5.42, y: 4.72}, shamblerPrefab=Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab, squirtsPrefab=Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab, screamerPrefab=Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab, brutePrefab=Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab, bloatPrefab=Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab, nailGunPrefab=Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab, flashlightPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab, pistolPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab, fireExtinguisherPrefab=Assets/_Project/Prefabs/Weapons/Weapon_FireExtinguisher.prefab, pinePlankPrefab=Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab, oakPlankPrefab=Assets/_Project/Prefabs/Furniture/Plank_Oak.prefab, reinforcedPlankPrefab=Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab, nailGunDefinition=Assets/_Project/Data/Weapons/WeaponDef_NailGun.asset, flashlightDefinition=Assets/_Project/Data/Weapons/WeaponDef_Flashlight.asset, pistolDefinition=Assets/_Project/Data/Weapons/WeaponDef_Pistol.asset, baseSpawnIntervalSeconds=5.5, maxSimultaneousZombies=10, networkManagerOverride=null`
     - `PopUpShopEconomy`: `killTeamAssistBonusCash=5, waveClearBaseCash=75, waveClearPerWaveBonusCash=25`
     - `ArcadeLeaderboardManager`: `maxSavedEntries=50`
     - `GameOverLeaderboardUI`: `maxNameLength=12, currentEnteredName=SURVIVOR`
@@ -5353,6 +5390,64 @@ EditorBuildSettings:
     - **`PerPlayerPopUpShopStation`** — `NetworkObject`, `PerPlayerPopUpShopStation`
       - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
       - `PerPlayerPopUpShopStation`: `popUpShopPrefab=Assets/_Project/Art/Models/popup_shop.fbx, miniVipRadioPrefab=Assets/_Project/Art/Models/vip_radio.fbx, shoppingMusicClip=Assets/_Project/Audio/Music/Shopping.mp3, flashlightPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab, pistolPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab, shotgunPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab, flaregunPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab, dropCratePrefab=Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab, flashlightDefinition=Assets/_Project/Data/Weapons/WeaponDef_Flashlight.asset, pistolDefinition=Assets/_Project/Data/Weapons/WeaponDef_Pistol.asset, shotgunDefinition=Assets/_Project/Data/Weapons/WeaponDef_Shotgun.asset, flaregunDefinition=Assets/_Project/Data/Weapons/WeaponDef_Flaregun.asset, allowMultipleInstancesForLocalTest=0, spawnForwardDistanceMeters=1.28, minSpacingBetweenStationsMeters=1.35, miniRadioScale=0.6, radioCounterLocalOffset={x: 0.42, y: 1.02, z: 0.12}, maxDriftBeforeResyncSeconds=0.04, forcefieldRadiusMeters=1.15, forcefieldIdleColor={r: 0.25, g: 0.85, b: 1, a: 0.045}, forcefieldRepelColor={r: 1, g: 0.52, b: 0.18, a: 0.34}`
+  - **`XR Origin (OpenXR & Meta VR)`** `pos={x: 0, y: 0, z: -2.5}` — `XROrigin`, `PlayerHealthAndRevive`, `PlayerFireStatus`, `PinataHallucinationManager`, `VRStereoScreenOverlay`, `XRFloorHeightGuard`, `XRRefreshRatePhysicsSync`, `VRDevRoomTeleporter`, `DevRoomVRPointerInteractor`, `HeadClipFadeBlocker`
+    - `PlayerHealthAndRevive`: `maxHealth=100, bleedOutSeconds=30, teammateReviveHoldSeconds=3, reviveHealthFraction=0.5, enableLocalDamageFeedback=1, damageHazeFadeSeconds=0.9, maxDamageHazeAlpha=0.46, lowHealthThreshold01=0.3, clientId=0`
+    - `PlayerFireStatus`: `enableLocalScreenFeedback=1`
+    - `PinataHallucinationManager`: `hazeDurationSeconds=14, extinguisherWashOffSeconds=1.2, maxPhantomDecoys=3, phantomSpawnRadiusMeters=3.2, phantomDispelDistanceMeters=1.07, phantomMoveSpeedMetersPerSec=0.85, optionalPhantomPrefab=null, hazeColorA={r: 0.62, g: 0.14, b: 0.88, a: 0.32}, hazeColorB={r: 0.18, g: 0.9, b: 0.36, a: 0.28}, enableLocalScreenFeedback=1`
+    - `XRFloorHeightGuard`: `xrOrigin=Unity.XR.CoreUtils.XROrigin on 'XR Origin (OpenXR & Meta VR)', minSafeEyeHeightMeters=0.45, fallbackStandingEyeHeightMeters=1.6, enforceIndoorXZBounds=1, indoorBoundsMinXZ={x: -5.42, y: -4.72}, indoorBoundsMaxXZ={x: 5.42, y: 4.72}`
+    - `XRRefreshRatePhysicsSync`: `maximumPhysicsDeltaTime=0.044, fallbackRefreshRateHz=90, pollIntervalSeconds=2`
+    - `VRDevRoomTeleporter`: `xrOrigin=Unity.XR.CoreUtils.XROrigin on 'XR Origin (OpenXR & Meta VR)', leftHandTransform=Transform:LeftHand Controller, rightHandTransform=Transform:RightHand Controller, onlyInFullVRMode=1, teleportEnabled=1, maxTeleportDistance=14, arcVelocity=9.5, arcGravity=-12, arcSegments=28, arcStepTime=0.05, enableSnapTurn=1, snapTurnDegrees=45, enforceIndoorBounds=1, indoorBoundsMinXZ={x: -5.3, y: -4.6}, indoorBoundsMaxXZ={x: 5.3, y: 4.6}`
+    - `DevRoomVRPointerInteractor`: `maxRayDistance=9.5, pointerColor={r: 0.28, g: 0.9, b: 1, a: 0.85}`
+    - `HeadClipFadeBlocker`: `headCamera=null, headProbeRadius=0.11, fadeInSpeed=10, fadeOutSpeed=7`
+    - **`Camera Offset`**
+      - **`Main Camera`** `(Layer:0, Tag:MainCamera)` — `Camera`, `AudioListener`, `TrackedPoseDriver`, `ARCameraManager[disabled]`, `AROcclusionManager[disabled]`, `UniversalAdditionalCameraData`
+        - `Camera`: `clearFlags=1, bg={r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}, near=0.05, far=250`
+        - `ARCameraManager[disabled]`: `m_FocusMode=1, m_LightEstimationMode=0, m_AutoFocus=1, m_ImageStabilization=0, m_LightEstimation=0, m_FacingDirection=1, m_RenderMode=0`
+        - `AROcclusionManager[disabled]`: `m_HumanSegmentationStencilMode=0, m_HumanSegmentationDepthMode=0, m_EnvironmentDepthMode=1, m_EnvironmentDepthTemporalSmoothing=1, m_OcclusionPreferenceMode=0`
+      - **`LeftHand Controller`** `pos={x: -0.26, y: 1.05, z: 0.25}` — `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`, `VRLeftHandHealthRingHUD`
+        - `CrossPlatformVRInput`: `handNode=4, applyLocalPoseFromXR=1, gripPressThreshold=0.45, gripReleaseThreshold=0.25, gripValue=0, isGripping=0, gripPressedThisFrame=0, gripReleasedThisFrame=0, triggerValue=0, isTriggerPressed=0, triggerPressedThisFrame=0, primaryButton=0, primaryPressedThisFrame=0, secondaryButton=0, secondaryPressedThisFrame=0, velocity={x: 0, y: 0, z: 0}, angularVelocity={x: 0, y: 0, z: 0}`
+        - `VRHandGrabber`: `activeScheme=0, grabRadius=0.24, psychicRange=2.2, psychicPullSpeed=9, waistHolsterSystem=BarricadeGameQuest.XR.VRWaistToolbeltHolsterSystem on 'VRWaistToolbelt', localClientIdOverride=18446744073709551615`
+        - `VRHandPoseBlender`: `handNode=4, visualHandRoot=Transform:TacticalGloveVisual, blendDurationSeconds=0.1, maxProximalCurlDeg=72, maxIntermediateCurlDeg=82, maxDistalCurlDeg=50`
+        - `VRLeftHandHealthRingHUD`: `outerRadiusMeters=0.042, innerRadiusMeters=0.03, ringSegments=36, handLocalOffset={x: 0, y: 0.048, z: -0.025}, handLocalEuler={x: 90, y: 0, z: 0}, fullHealthColor={r: 0.14, g: 0.94, b: 0.28, a: 0.96}, midHealthColor={r: 1, g: 0.78, b: 0.12, a: 0.96}, lowHealthColor={r: 0.96, g: 0.12, b: 0.12, a: 0.98}, trackIdleColor={r: 0.1, g: 0.12, b: 0.15, a: 0.72}, trackEmptyDeadColor={r: 0.95, g: 0.08, b: 0.08, a: 0.98}`
+        - **[PrefabInstance]** `TacticalGloveVisual` -> `Assets/_Project/Art/Models/player_gloves_tactical_left.fbx`
+      - **`RightHand Controller`** `pos={x: 0.26, y: 1.05, z: 0.25}` — `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`
+        - `CrossPlatformVRInput`: `handNode=5, applyLocalPoseFromXR=1, gripPressThreshold=0.45, gripReleaseThreshold=0.25, gripValue=0, isGripping=0, gripPressedThisFrame=0, gripReleasedThisFrame=0, triggerValue=0, isTriggerPressed=0, triggerPressedThisFrame=0, primaryButton=0, primaryPressedThisFrame=0, secondaryButton=0, secondaryPressedThisFrame=0, velocity={x: 0, y: 0, z: 0}, angularVelocity={x: 0, y: 0, z: 0}`
+        - `VRHandGrabber`: `activeScheme=0, grabRadius=0.24, psychicRange=2.2, psychicPullSpeed=9, waistHolsterSystem=BarricadeGameQuest.XR.VRWaistToolbeltHolsterSystem on 'VRWaistToolbelt', localClientIdOverride=18446744073709551615`
+        - `VRHandPoseBlender`: `handNode=5, visualHandRoot=Transform:TacticalGloveVisual, blendDurationSeconds=0.1, maxProximalCurlDeg=72, maxIntermediateCurlDeg=82, maxDistalCurlDeg=50`
+        - **[PrefabInstance]** `TacticalGloveVisual` -> `Assets/_Project/Art/Models/player_gloves_tactical_right.fbx`
+    - **`VRWaistToolbelt`** `pos={x: 0, y: 0.45, z: -0.059999943}` — `VRWaistToolbeltHolsterSystem`
+      - `VRWaistToolbeltHolsterSystem`: `headCamera=Transform:Main Camera, visualBeltMeshRoot=Transform:StandardToolbeltMesh, beltWaistInches=34, beltDropFromHeadInches=24, isLeftHanded=0, yawFollowSmoothSpeed=8, holsterSnapRadiusMeters=0.22, beltLocalZOffsetMeters=-0.06, showTransparentHoverZones=1, isRemoteRigBelt=0, hoverZoneVisualDiameterMeters=0.16, idleZoneColor={r: 0.68, g: 0.9, b: 1, a: 0.055}, occupiedIdleZoneColor={r: 0.68, g: 0.9, b: 1, a: 0.035}, hoverDrawZoneColor={r: 0.3, g: 0.92, b: 1, a: 0.22}, hoverAttachZoneColor={r: 0.35, g: 1, b: 0.55, a: 0.26}`
+      - **[PrefabInstance]** `StandardToolbeltMesh` -> `Assets/_Project/Art/Models/player_toolbelt_tactical.fbx`
+      - **`Holster_Slot1_NailGun`** `pos={x: 0.1092468, y: 0, z: 0.13982952}`
+        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
+      - **`Holster_Slot2_Flashlight`** `pos={x: -0.11873469, y: 0, z: 0.13186823}`
+        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
+      - **`Holster_Slot3_Ranged`** `pos={x: 0.17733811, y: 0, z: -0.006192777}`
+        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
+  - **`NetworkRoot`** — `NetworkManager`, `UnityTransport`, `DualModeNetworkManager`, `LanDiscoveryService`
+    - `NetworkManager`: `ProtocolVersion=0, NetworkTransport=Unity.Netcode.Transports.UTP.UnityTransport on 'NetworkRoot', PlayerPrefab=Assets/_Project/Prefabs/NetworkPlayerRig.prefab, TickRate=30, ConnectionApproval=1, EnableSceneManagement=1, ForceSamePrefabs=1`
+    - `LanDiscoveryService`: `broadcastPort=47777, broadcastIntervalSeconds=1, beaconTimeoutSeconds=4`
+  - **`XRAndPlayspaceRoot`** — `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `ProceduralVRRoomGenerator`, `RoomPortalManager`, `SpatialAlignmentManager`, `RoomProfilePersistence`, `MRRoomBoundaryMeshBuilder`, `MRPlayspaceStationPlanner`, `MRSpaceSetupWizardController`, `Camera[disabled]`, `AntiNauseaSpectatorCamera`
+    - `PassthroughAndDepthBootstrap`: `xrMainCamera=Camera on 'Main Camera', arSession=UnityEngine.XR.ARFoundation.ARSession on 'ARSession', arCameraManager=UnityEngine.XR.ARFoundation.ARCameraManager on 'Main Camera', arOcclusionManager=UnityEngine.XR.ARFoundation.AROcclusionManager on 'Main Camera', dimmingDomeRenderer=null, currentDimmingAlpha=0`
+    - `PlayspaceModeManager`: `passthroughBootstrap=BarricadeGameQuest.XR.PassthroughAndDepthBootstrap on 'XRAndPlayspaceRoot', vrRoomGenerator=BarricadeGameQuest.XR.ProceduralVRRoomGenerator on 'XRAndPlayspaceRoot', autoGenerateRoomOnFullVR=0, isPassthroughSupported=0, activeMode=0, sessionForcedFullVR=0`
+    - `ProceduralVRRoomGenerator`: `fallbackRoomSize={x: 5.5, y: 4.8}, minPlayableSize={x: 2.2, y: 2.2}, defaultWallHeight=2.7, minStudClearance=0.45, exteriorApronDepth=4, livingRoomRugPrefab=Assets/_Project/Art/Models/Environment/ENV_House_Woven_AreaRug.fbx, warehouseIBeamPrefab=Assets/_Project/Art/Models/Environment/ENV_Industrial_Steel_IBeam.fbx, basementPilasterPrefab=Assets/_Project/Art/Models/Environment/ENV_Cellar_Corner_Pilaster.fbx, doorWidth=1, doorHeight=2.1, windowWidth=1.25, windowHeight=1.1, windowSillHeight=0.95`
+    - `RoomPortalManager`: `roomOriginRoot=null, windowPortalPrefab=null, doorPortalPrefab=null, breachRiftPortalPrefab=null, minRecommendedEntryPoints=3`
+    - `SpatialAlignmentManager`: `xrOriginTransform=null, roomOriginRoot=null, arAnchorManager=null`
+    - `MRRoomBoundaryMeshBuilder`: `wallColliderThicknessMeters=0.14, ceilingOverhangDepthMeters=3.5, upperParapetHeightMeters=2, exteriorFloorApronMeters=4.5, portalWallSnapToleranceMeters=0.45, roomPortalManager=BarricadeGameQuest.XR.RoomPortalManager on 'XRAndPlayspaceRoot', roomOriginRoot=null, shamblerLobbyPrefab=Assets/_Project/Art/Models/shambler.fbx, bloatLobbyPrefab=Assets/_Project/Art/Models/bloat.fbx, miniLobbyPrefab=Assets/_Project/Art/Models/mini_zombie.fbx, wanderersPerMappedWindow=2`
+    - `MRSpaceSetupWizardController`: `boundaryBuilder=BarricadeGameQuest.XR.MRRoomBoundaryMeshBuilder on 'XRAndPlayspaceRoot', roomProfilePersistence=BarricadeGameQuest.XR.RoomProfilePersistence on 'XRAndPlayspaceRoot', roomPortalManager=BarricadeGameQuest.XR.RoomPortalManager on 'XRAndPlayspaceRoot', launchGateController=BarricadeGameQuest.Gameplay.SessionLaunchGateController on 'GameplayManagersRoot', toolbarDistanceMeters=1.3, toolbarWallClearanceMeters=0.68, defaultWallHeightMeters=2.7, aimLaserMaxDistanceMeters=14`
+    - `Camera`: `clearFlags=1, bg={r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}, near=0.3, far=1000`
+    - `AntiNauseaSpectatorCamera`: `mode=0, activePlayerIndex=0, cycleIntervalSeconds=12, positionSmoothing=7.5, rotationSmoothing=5.5, lockHorizonRoll=1, maxPitchDegrees=55, spectatorFovDegrees=78`
+    - **`ARSession`** — `ARSession[disabled]`
+      - `ARSession[disabled]`: `m_AttemptUpdate=1, m_MatchFrameRate=1, m_TrackingMode=2`
+  - **`AudioVFXAndProfilerRoot`** — `ComicAudioManager`, `EnvironmentAcousticsController`, `BGMusicManager`, `DualModeVFXManager`, `VFXAndEntityPoolManager`, `SurfaceDecalManager`, `QuestPerformanceProfilerHUD`
+    - `ComicAudioManager`: `nailgunFire=null, nailgunPinWood=null, flashlightClick=null, chairSnap=null, tableOakSnap=null, plankReinforcedClank=null, revolverBang=null, shopChaChing=null, shopReadyBuzzer=null, shamblerBonk=null, miniShriek=null, poolSize=18`
+    - `EnvironmentAcousticsController`: `playspaceModeManager=null, vrRoomGenerator=null, defaultFullVREnvironment=1, defaultLobbyRoomCenter={x: 0, y: 1.75, z: 0}, defaultLobbyRoomSize={x: 12, y: 3.5, z: 10}, blendDuration=0.45, exteriorMargin=0.25, activeInteriorEnvironment=1, activeEnvironment=0, isListenerOutside=0, hasManualOverride=0, manualOverrideEnvironment=1`
+    - `BGMusicManager`: `lobbyTrack=Assets/_Project/Audio/Music/Lobby.mp3, lobbyTrack2=Assets/_Project/Audio/Music/Lobby2.mp3, shoppingTrack=Assets/_Project/Audio/Music/Shopping.mp3, roundEndUrgentTrack=Assets/_Project/Audio/Music/RoundEnd.mp3, musicVolume=0.55, duckedMultiplier=0.35, defaultFadeSeconds=1.5, urgentThresholdSeconds=30, localizedLobbyRadio=AudioSource(#1748863951), localizedLobbyRadioVolume=0.325`
+    - `DualModeVFXManager`: `maxConcurrentVfxInstances=24`
+    - `VFXAndEntityPoolManager`: `fireVfxPrefab=Assets/_Project/Prefabs/VFX/VFX_Pooled_Fire.prefab, smokeVfxPrefab=Assets/_Project/Prefabs/VFX/VFX_Pooled_Smoke.prefab, splinterVfxPrefab=Assets/_Project/Prefabs/VFX/VFX_Pooled_Splinters.prefab, burstVfxPrefab=Assets/_Project/Prefabs/VFX/VFX_Pooled_Burst.prefab, sharedParticleMaterial=Assets/_Project/Art/Materials/Mat_PooledSoftParticle.mat, zTokenCoinPrefab=Assets/_Project/Art/Models/ztoken_coin.fbx, maxConcurrentVfxInstances=24, maxActiveShadowlessPointLights=2, maxZombiesPerArchetypePool=16, maxCoinPoolSize=16`
+    - `SurfaceDecalManager`: `maxRetainedDecals=60, bulletHoleTexture=Assets/_Project/Art/Textures/Decals/decal_bullet_hole.png, flareScorchTexture=Assets/_Project/Art/Textures/Decals/decal_flare_scorch.png, fireBurnTexture=Assets/_Project/Art/Textures/Decals/decal_fire_burn.png, nailGunHoleTexture=Assets/_Project/Art/Textures/Decals/decal_nail_hole.png, extinguisherSmudgeTexture=Assets/_Project/Art/Textures/Decals/decal_extinguisher_smudge.png, pinataPurpleJellyTexture=Assets/_Project/Art/Textures/Decals/decal_pinata_jelly.png`
+    - `QuestPerformanceProfilerHUD`: `showOverlay=0, targetMinFps=72, autoThrottleVfxUnderLoad=1`
+  - **`Directional Light`** `pos={x: 0, y: 3, z: 0}` — `Light`
 
 ### Scene: `Assets/_Project/Scenes/DevRoom.unity` (`576` GameObjects, `48` PrefabInstances, `2720` YAML Objects)
 - **RenderSettings:** `m_SkyboxMaterial=UnityBuiltin(fileID:10304)`, `m_Fog=0`, `m_AmbientMode=1`
@@ -6175,9 +6270,6 @@ EditorBuildSettings:
         - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
       - **`Holster_Slot3_Ranged`** `pos={x: 0.17733811, y: 0, z: -0.006192777}`
         - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-  - **`DesktopPlayerSimulator`** `pos={x: 0, y: 1.65, z: 1.2}` — `CharacterController`, `DesktopFpsSimulator`, `DevRoomSpawnerPanel`
-    - `DesktopFpsSimulator`: `forceDesktopModeInEditor=1, cameraPivot=null, moveSpeed=3.2, mouseSensitivity=0.14, interactRange=2.8, holdDistance=1.15, flashlightSpot=null, passthroughBootstrap=null`
-    - `DevRoomSpawnerPanel`: `spawnPadTransform=null, chairPrefab=Assets/_Project/Art/Models/furn_chair.fbx, tablePrefab=Assets/_Project/Art/Models/furn_side_table.fbx, dresserPrefab=Assets/_Project/Art/Models/furn_dresser.fbx, bedPrefab=Assets/_Project/Art/Models/furn_bed.fbx, shelfPrefab=Assets/_Project/Art/Models/furn_shelf.fbx, diningTablePrefab=Assets/_Project/Art/Models/furn_dining_table.fbx, loveseatPrefab=Assets/_Project/Art/Models/furn_loveseat.fbx, armchairPrefab=Assets/_Project/Art/Models/furn_armchair.fbx, furnitureDropCratePrefab=Assets/_Project/Art/Models/drop_crate.fbx, plankPinePrefab=Assets/_Project/Art/Models/plank_pine.fbx, plankOakPrefab=Assets/_Project/Art/Models/plank_oak.fbx, plankReinforcedPrefab=Assets/_Project/Art/Models/plank_reinforced.fbx, popupShopPrefab=Assets/_Project/Art/Models/popup_shop.fbx, shamblerPrefab=Assets/_Project/Art/Models/shambler.fbx, screamerPrefab=Assets/_Project/Art/Models/screamer.fbx, brutePrefab=Assets/_Project/Art/Models/brute.fbx, bloatPrefab=Assets/_Project/Art/Models/bloat.fbx, miniZombiePrefab=Assets/_Project/Art/Models/mini_zombie.fbx, flashlightPrefab=Assets/_Project/Art/Models/flashlight.fbx, revolverPrefab=Assets/_Project/Art/Models/revolver.fbx, pumpShotgunPrefab=Assets/_Project/Art/Models/pump_shotgun.fbx, nailGunPrefab=Assets/_Project/Art/Models/nail_gun.fbx, flareLauncherPrefab=Assets/_Project/Art/Models/flare_launcher.fbx, damagedShamblerMat=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, damagedScreamerMat=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, damagedBruteMat=Assets/_Project/Art/Materials/Damaged_Brute_Limb.mat, damagedBloatMat=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, damagedMiniMat=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat`
   - **`DevRoom`** — `RoomPortalManager`, `SpatialAlignmentManager`, `ComicAudioManager`, `BGMusicManager`, `DualModeVFXManager`
     - `RoomPortalManager`: `roomOriginRoot=null, windowPortalPrefab=null, doorPortalPrefab=null, breachRiftPortalPrefab=null, minRecommendedEntryPoints=3`
     - `SpatialAlignmentManager`: `xrOriginTransform=null, roomOriginRoot=null, arAnchorManager=null`
@@ -6303,4 +6395,7 @@ EditorBuildSettings:
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
           - `DevRoomWorldButton`: `labelText=ENTER MAIN LOBBY, normalColor={r: 0.14, g: 0.68, b: 0.28, a: 1}, hoverColor={r: 0.3808, g: 0.76960003, b: 0.48160002, a: 1}, pressedColor={r: 0.26, g: 0.9, b: 0.4, a: 1}, cooldownSeconds=0.25, pokeRadiusMeters=0.065, clickSfxName=event_wave_start_horn, loadSceneOnClick=MainGameplay`
           - **`ButtonLabel`** — `MeshRenderer`, `TextMesh`
+  - **`DesktopPlayerSimulator`** `pos={x: 0, y: 1.65, z: 1.2}` — `CharacterController`, `DesktopFpsSimulator`, `DevRoomSpawnerPanel`
+    - `DesktopFpsSimulator`: `forceDesktopModeInEditor=1, cameraPivot=null, moveSpeed=3.2, mouseSensitivity=0.14, interactRange=2.8, holdDistance=1.15, flashlightSpot=null, passthroughBootstrap=null`
+    - `DevRoomSpawnerPanel`: `spawnPadTransform=null, chairPrefab=Assets/_Project/Art/Models/furn_chair.fbx, tablePrefab=Assets/_Project/Art/Models/furn_side_table.fbx, dresserPrefab=Assets/_Project/Art/Models/furn_dresser.fbx, bedPrefab=Assets/_Project/Art/Models/furn_bed.fbx, shelfPrefab=Assets/_Project/Art/Models/furn_shelf.fbx, diningTablePrefab=Assets/_Project/Art/Models/furn_dining_table.fbx, loveseatPrefab=Assets/_Project/Art/Models/furn_loveseat.fbx, armchairPrefab=Assets/_Project/Art/Models/furn_armchair.fbx, furnitureDropCratePrefab=Assets/_Project/Art/Models/drop_crate.fbx, plankPinePrefab=Assets/_Project/Art/Models/plank_pine.fbx, plankOakPrefab=Assets/_Project/Art/Models/plank_oak.fbx, plankReinforcedPrefab=Assets/_Project/Art/Models/plank_reinforced.fbx, popupShopPrefab=Assets/_Project/Art/Models/popup_shop.fbx, shamblerPrefab=Assets/_Project/Art/Models/shambler.fbx, screamerPrefab=Assets/_Project/Art/Models/screamer.fbx, brutePrefab=Assets/_Project/Art/Models/brute.fbx, bloatPrefab=Assets/_Project/Art/Models/bloat.fbx, miniZombiePrefab=Assets/_Project/Art/Models/mini_zombie.fbx, flashlightPrefab=Assets/_Project/Art/Models/flashlight.fbx, revolverPrefab=Assets/_Project/Art/Models/revolver.fbx, pumpShotgunPrefab=Assets/_Project/Art/Models/pump_shotgun.fbx, nailGunPrefab=Assets/_Project/Art/Models/nail_gun.fbx, flareLauncherPrefab=Assets/_Project/Art/Models/flare_launcher.fbx, damagedShamblerMat=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, damagedScreamerMat=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, damagedBruteMat=Assets/_Project/Art/Materials/Damaged_Brute_Limb.mat, damagedBloatMat=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, damagedMiniMat=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat`
 

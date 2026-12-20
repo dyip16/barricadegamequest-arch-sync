@@ -4538,27 +4538,48 @@
             },
             {
               "id": "HB-C1",
-              "title": "HB-C1 (Medium #1 & #2) — MR Wizard Continuous Aiming Laser/Reticle & Polygon-Clamped Toolbar, (0,0,0) MR XROrigin & Synced Full-VR Multiplayer Room Seed/Theme/Size",
+              "title": "HB-C1 (Medium #1 & #2 + 5 SFX) — MR Wizard Continuous Aiming Laser/Reticle & Polygon-Clamped Toolbar, (0,0,0) MR XROrigin & Synced Full-VR Multiplayer Room Seed/Theme/Size",
+              "timestamp": "2026-12-20 13:45",
               "agent": "xr-net",
-              "status": "todo"
+              "status": "done",
+              "notes": "QA Gate HC PASS: Added zero-alloc continuous MR Wizard aim laser + surface reticle (0 new Material()) onto floor & mapped wall planes in MRSpaceSetupWizardController (yielding cleanly when hovering World3DPushButton), aligned XROrigin to (0,0,0) on MR entry and transformed OpenXR Guardian boundary vertices through XROrigin world space, clamped Wizard toolbar strictly inside floorPolygonXZ with clear HMD line-of-sight across L-shaped rooms, replicated NetMatchRoomSeed/NetMatchRoomTheme/NetNegotiatedRoomSize on WaveManager so Host & Clients build bit-identical ProceduralVRRoomGenerator rooms, and wired xr_portal_stamp_window, xr_portal_stamp_door, xr_portal_clear, event_ready_countdown_tick (final 5s), and event_wave_clear_jingle.",
+              "betaTested": true
             },
             {
               "id": "HB-C2",
-              "title": "HB-C2 (Medium #3) — Exterior Opposite-Wall Portal Binding Until Traversal Complete & <= 0.05m Sill Curb Door Rule",
+              "title": "HB-C2 (Medium #3 + 3 SFX) — Exterior Opposite-Wall Portal Binding Until Traversal Complete, <= 0.05m Sill Curb Door Rule & Zombie/Profile SFX",
+              "timestamp": "2026-12-20 13:45",
               "agent": "gameplay",
-              "status": "todo"
+              "status": "done",
+              "notes": "QA Gate HC PASS: Added dynamic PortalEntryAnchor.WorldInwardDirection via RoomPortalManager.GetInwardWorldDirection(transform), enforced exterior perimeter apron corner routing in ZombieBreachAndLimbAI so opposite-wall Screamers/Shamblers never prematurely flip HasEnteredCabin or ram solid walls (only OnPortalTraversalCompleted / Squirts bypass sets HasEnteredCabin), enforced strict sillHeightMeters <= 0.05f isDoor rule across RoomPortalManager & ProceduralVRRoomGenerator (FloorToCeiling 0.15m curb climbs cleanly), kept HB-P3 portal barricade OverlapBoxNonAlloc probe intact, and wired throttled shambler_groan, mini_chomp (2 DPS face-latch ticks), and lobby_profile_swap.",
+              "betaTested": true
             },
             {
-              "id": "HB-C3",
-              "title": "HB-C3 (Medium #4) — Co-Op Detached PART_* Plank Sync, Server-Only Drop Crates, 1x Client Wave Z-Tokens & Networked Match Fire Extinguisher / Burnout Despawn",
+              "id": "HB-C3a",
+              "title": "HB-C3a (Medium #4 Part 1 + 7 Furniture Foley) — Co-Op Networked Detached PART_* Planks, LoosePartCapManager Reset & Server-Authoritative FurnitureDropCrate",
+              "timestamp": "2026-12-20 13:45",
               "agent": "gameplay",
-              "status": "todo"
+              "status": "done",
+              "notes": "QA Gate HC PASS: Updated ModularBreakableFurniture so NGO multiplayer hides detached PART_* children across peers via DetachedPartMask and spawns authoritative networked nailable planks (Owner NetworkTransform, <6kg zero-slip, synced sharedMesh/bounds) registered with LoosePartCapManager (cap 45, Server NetworkObject.Despawn, ClearAll wired into ReturnToLobby & StaticRegistryResetter); upgraded FurnitureDropCrate to NetworkBehaviour (RequestUnpackServerRpc -> server-only NetworkObject.Spawn -> OnCrateUnpackedClientRpc VFX + furniture_drop_spawn -> NetworkObject.Despawn); wired bed_spring_creak, chair_clatter, couch_cushion_thud, dresser_drawer_rattle, shelf_wood_clatter, and throttled (>=0.45s) furniture_heavy_drag.",
+              "betaTested": true
+            },
+            {
+              "id": "HB-C3b",
+              "title": "HB-C3b (Medium #4 Part 2 + 3 Tool/Fire SFX) — 1x Client Wave Z-Tokens & Networked Match Wall-Mounted FireExtinguisherTool / Burnout Despawn",
+              "timestamp": "2026-12-20 13:45",
+              "agent": "gameplay",
+              "status": "done",
+              "notes": "QA Gate HC PASS: Added IsServer guard to SharedZTokenDistributor.HandleWaveCompleted & AwardSharedZTokens so clients receive exact 1x (+2) wave Z-Tokens via AwardSharedZTokensClientRpc; built Weapon_FireExtinguisher.prefab (fire_extinguisher.fbx + WeaponDef_FireExtinguisher.asset + NetworkObject + Owner NetworkTransform + 30s auto-return FireExtinguisherTool), registered in BOTH Assets/_Project/Data/DefaultNetworkPrefabsList.asset and Assets/DefaultNetworkPrefabs.asset, and mounted in Full-VR & MR match rooms; added Server NetworkObject.Despawn on FlammableSurface burnout; wired extinguisher_pin_pull, wall_mount_latch, and flare_sizzle.",
+              "betaTested": true
             },
             {
               "id": "HB-C4",
-              "title": "HB-C4 (Medium #5) — URP Single-Pass Stereo Occluded3DText.shader, Pooled Brutee Hard-Hat Reset & 3D Audio / Occlusion Probe Hardening",
+              "title": "HB-C4 (Medium #5) — URP Single-Pass Stereo Occluded3DText.shader, Non-Destructive Pooled Brutee Hard-Hat Reset & 3D Audio / Occlusion Probe Hardening",
+              "timestamp": "2026-12-20 13:45",
               "agent": "art-shaders",
-              "status": "todo"
+              "status": "done",
+              "notes": "QA Gate HC PASS: Ported Occluded3DText.shader to URP HLSLPROGRAM (Core.hlsl, CBUFFER_START(UnityPerMaterial), all 4 Single-Pass Instanced VR stereo macros); converted Brutee hard-hat pop-off in ZombiePhysicalHitController to non-destructive SetActive(false) + pooled <=1.5s debris (0 new Material()) with full restoration on ResetForPoolReuse + ConfigureArchetype; upgraded ComicAudioManager.PlayOneShot3D to prefer idle (!isPlaying) voices; hardened AudioOcclusionProbe with silent-source skip, staggered timers, static 48-hit RaycastNonAlloc buffer (0 B GC), and full zombie/player/ragdoll collider filtering.",
+              "betaTested": true
             },
             {
               "id": "HB-D0",
