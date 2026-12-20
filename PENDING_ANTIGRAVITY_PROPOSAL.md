@@ -1,55 +1,64 @@
-# QA Gate HG3 — Worn Squirts Proxy Batch G.2 (`HB-G8`, `HB-G9`) Verification Report
+# QA Gate HH — Phase 7 Multi-Room Full-VR & Wall-Mounted Game Over Batch H (`HB-H1`–`HB-H5`)
 
-- **Timestamp:** `2026-12-20T21:44:37Z`
-- **Status:** **READY FOR ARCHITECT REVIEW — HARD STOPPED AT `QA Gate HG3`**
-- **Engine / Baseline:** Unity `6000.3.30f1` (URP `17.3.0`, OpenXR `1.16.1`, `com.unity.xr.hands@1.5.0`, XRI `3.0.7`, NGO `2.2.0`)
-- **Targets:** Meta Quest 3 / 3S (ARM64 Vulkan) & Valve Index PCVR (OpenXR SteamVR)
-
----
-
-## 1. Completed Micro-Tickets (`HB-G8` & `HB-G9`)
-
-### `HB-G8` — Dormant-In-Place Squirts Brain + Rig-Mounted `SquirtsWornFaceProxy`, Shared HP, `Downed` Hop-Off & Skill-Shot Hitbox Absorption (`4` Authorized Files)
-- **`unity/Assets/_Project/Scripts/AI/SquirtsWornFaceProxy.cs` *(NEW)*:**
-  - Head-mounted visual & skill-shot hitbox proxy cloned strictly from `Zombie_Squirts`'s `mini_zombie.fbx` visual hierarchy (stripping `NetworkObject`, `NetworkBehaviour`, `Joint`, `Rigidbody`, `Collider`, `AudioSource`, and duplicate `ZombieHitZone` so it never bumps held physics weapons).
-  - Mounts directly as a child of the victim's head transform:
-    - **1st-person local victim:** local `XROrigin` `Main Camera` at `localPosition = (0, -0.32, 0.22)`, `localRotation = Euler(0, 180, 0)` (`0.00 ms` HMD latency, `updateWhenOffscreen = true`, blocking both left/right stereo eye rays at `0.096 m` outside `0.05 m` near-clip).
-    - **3rd-person co-op teammates:** `CoLocatedPlayerRig.HeadAnchor` at `localPosition = (0, -0.28, 0.19)`, `localRotation = Euler(0, 180, 0)` (`0` `NetworkTransform` rubber-banding).
-  - Drives a dedicated `PlayableGraph` (`FaceGrabBite` loop + `HitReact` flinch on non-lethal hit) with strict `DestroyAnimGraph()` in `DeactivateProxy()`, `OnDisable()`, and `OnDestroy()` (`0` native handle leaks).
-  - Attaches a trigger-only (`isTrigger = true`, zero `Rigidbody`) skill-shot `BoxCollider` (`0.24 x 0.34 x 0.20 m` centered on Squirts' torso/head in front of the victim's face) with a `ZombieHitZone` bound directly to the dormant `Zombie_Squirts`'s single `ZombiePhysicalHitController` (`35 HP` shared pool), tracked in `SquirtsWornFaceProxy.ActiveProxies`.
-- **`unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs`:**
-  - Added `IsDormantLatched`, `ActiveWornFaceProxy`, and `<= 0.45 m` pre-capsule intercept during Squirts' face-latch leap.
-  - Parks the unparented authoritative floor `Zombie_Squirts` dormant at the victim's floor XZ (`detectCollisions = false`, `isKinematic = true`, floor renderers & colliders disabled, `0` pit-teleport streaks) while activating `SquirtsWornFaceProxy` on the victim's head and `OverlayChannel.FaceLatch` (`0.62` alpha) for the local victim only.
-  - Non-lethal hits on the worn proxy damage shared HP and play `HitReact` flinch while staying latched; lethal hits (`CurrentHealth <= 0f`) immediately deactivate the worn proxy, clear `OverlayChannel.FaceLatch`, spawn a green slime burst at the proxy world position, and run the single death/reward/pool-despawn lifecycle (`1x` `$30` cash).
-  - Instant `Downed` (`0 HP`) or disconnect hop-off: hides `SquirtsWornFaceProxy`, clears `OverlayChannel.FaceLatch`, re-materializes the floor `Zombie_Squirts` upright `0.60 m` horizontally forward (`GroundFeetOntoCurrentFloor()` + `NetworkTransform.Teleport` on server-spawned instances) preserving exact remaining `CurrentHealth`, applies `2.0 s` relatch cooldown, and retargets living teammates.
-- **`unity/Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs`:**
-  - Added `PlayerFriendlyFireHitTarget` (trigger-only `0.14 m` `SphereCollider` on `HeadAnchor` + `CapsuleCollider` on upper torso sitting behind the `+0.19 m` worn Squirts hitbox, zero `Rigidbody`) wired in `Awake()` / `OnNetworkSpawn()` and usable on standalone/test rigs via `EnsureOnPlayerHeadAndTorso(...)`, plus `RequestFriendlyFireDamageServerRpc` routing through `PlayerHealthAndRevive.TakeDamage(dmg, isFriendlyFire: true)` honoring `LobbyHubManager.FriendlyFireMode`.
-- **`unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` *(canonical owner of hitscan/pellet raycasting)*:**
-  - Upgraded `TryRaycastClosestIgnoringSelf` to `Physics.RaycastNonAlloc(..., QueryTriggerInteraction.Collide)` (`32`-hit pre-allocated buffer, `0 B` GC) filtering strictly to combat triggers (`SquirtsWornFaceProxy` / `ZombieHitZone` and non-self `PlayerFriendlyFireHitTarget`) while ignoring non-combat triggers (`WindowSafetyZone`, hover spheres, shop zones).
-  - First valid hit on `SquirtsWornFaceProxy` stops the ray/pellet `100%` (`0` damage to victim behind), damages shared `ZombiePhysicalHitController`, and triggers `PlayHitFlinch()`; missed shots hitting `PlayerFriendlyFireHitTarget` apply friendly fire according to `LobbyHubManager.FriendlyFireMode`.
-
-### `HB-G9` — Empty-Hand Rip + Held-Item Whack Off Face & Headless `QA Gate HG3`
-- **`unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs`:**
-  - Empty-hand grab/rip (`!IsHoldingAnything`, `grabRadius + 0.14 m`) scans `SquirtsWornFaceProxy.ActiveProxies` and detaches the linked dormant Squirts with throw velocity at its exact remaining shared HP.
-  - Added `TryWhackWornFaceProxy(Vector3 handWorldPos, Vector3 swingVelocity)` (invoked live from `CheckHeldItemFurnitureSmash()` whenever `IsHoldingAnything` and swing speed `>= 1.55 m/s` within `0.34 m` of an active `SquirtsWornFaceProxy`): plays bash SFX + haptics, applies `14` melee bash damage to shared HP, kills cleanly if `<= 0 HP`, or immediately unlatches and knocks the re-materialized floor Squirts away along the swing vector at reduced shared HP.
-- **`unity/Assets/_Project/Editor/HardeningBatchGQAVerification.cs` (+ `MT14ZombieVerification.cs` & `MT23ArchitectureAndPerformanceGuard.cs` legacy worn-proxy updates):**
-  - Updated `HBG3`, `MT14`, and `MT23` to verify the canonical head-mounted `SquirtsWornFaceProxy` architecture and added `HBG7_WornSquirtsProxySharedHealthWhackAndDownedHopOff` and `HBG8_SkillShotHitboxAbsorbsFriendlyFireWhileMissedShotHitsVictim` writing `builds/qa_gate_hg3_summary.txt`.
-- **Lockstep Docs:** Updated `docs/project-state.json` (UTF-8 no BOM, `hb-g8`/`hb-g9` = `done`) and `docs/MASTER_GDD.md` (`§5.1`, `§11`).
+- **Timestamp:** `2026-12-20T17:49:00-05:00`
+- **Status:** **READY FOR APPROVAL — HARD STOPPED AT `QA Gate HH`** *(Phase 7 `100%` Complete)*
+- **Private Source Commit (`BarricadeGameQuest` `main`):** `eced341`
+- **Unity Version / Stack:** Unity `6000.3.30f1`, URP `17.3.0`, OpenXR `1.16.1`, XRI `3.0.7`, NGO `2.2.0`
+- **Compiler Status:** `0` CS errors, `0` project CS warnings across all 8 headless runs (`0` `BarricadeGameQuest.Testing` imports in `93` production scripts)
+- **Dashboard & Lockstep Docs:** `docs/project-state.json` (`JSON_VALID=True`, `HAS_BOM=False`, `DASHBOARD_HTTP=200`, Phase 7 + `p7-batch-h` [`hb-h1`..`hb-h3`] = `done`), `docs/MASTER_GDD.md` updated in lockstep (`§2.5`, `§4.1`, `§11`).
 
 ---
 
-## 2. Headless Verification Results (`50/50 PASS`, `0` CS Errors, `0` Project Warnings)
+## 1. Completed Micro-Tickets (`HB-H1`–`HB-H5`)
 
-1. **`HardeningBatchGQAVerification.RunAllChecks` (`EXIT=0`, `0` CS issues): `8/8 PASS`**
-   - `HBG1`–`HBG6`: All `6/6 PASS` (zero regressions).
-   - `HBG7_WornSquirtsProxySharedHealthWhackAndDownedHopOff`: `dormant=True, stereoBlock=True(L:0.096m,R:0.096m), dmg15To20=True, downedHop=True(dist=0.60m,hp=20), whackTo6=True, lethalDead=True(graphLeaks=0)`
-   - `HBG8_SkillShotHitboxAbsorbsFriendlyFireWhileMissedShotHitsVictim`: `skillShotKilledSquirts=True, victimHpAfterSkillShot=100.0, victimHpAfterMiss=62.0, missedSquirtsHp=35.0`
-2. **`MT14ZombieVerification.VerifyMT14LimbCrippleAndSquirtsFaceLatch` (`EXIT=0`, `0` CS issues): `13/13 PASS`** (`0 B` GC across 60 steady-state face-latch ticks).
-3. **`MT17ShopAndGrabOwnershipVerification.RunLiveTwoClientVerificationAndExit` (`EXIT=0`, `0` CS issues): `15/15 PASS`** (live 3-endpoint NGO loopback Host + Client 1 + Client 2).
-4. **`MT23ArchitectureAndPerformanceGuard.RunSuite9ArchitectureAndPerformanceGuard` (`EXIT=0`, `0` CS issues): `6/6 PASS`** (`prodScripts=93, testingImports=0, hotPathViolations=0, unguardedOVR=0, uncleanedLeaks=0`).
-5. **`UnifiedRoadmapFinalQASuite.RunAllFinalChecks` (`EXIT=0`, `0` CS issues): `8/8 PASS`**.
+### `HB-H1` — Seeded Player-Count-Scaled Multi-Room + Hallway Full-VR Complex
+- **`ProceduralVRRoomGenerator.cs`:**
+  - Retired Guardian-shrinking in Full-VR matches (keeping pre-match `CabinLivingRoomLobby` intact and retaining `NegotiateSmallestCommonPlayspace` strictly as a legacy compatibility helper).
+  - Added `PickRandomMatchTheme(int seed)` uniformly selecting `{ Cabin, Basement, LivingRoom ("Suburban House") }` (preserving enum integers `0..3`) and `GetThemeDisplayName(VRRoomTheme)`.
+  - Built zero-GC `VRMultiRoomFloorplan` (`VRInteriorCell[]`, `VRInteriorDoorwayLink[]`, `VRInteriorWallSegment[]`, precomputed $O(1)$ BFS `sbyte[,] nextHopCellTable`, `totalEnvelopeXZ`, `ContainsInteriorPointXZ` including doorway throats, `ClampPointToNearestInteriorCellXZ`, `TryGetNextDoorwayWaypointXZ`).
+  - Scales deterministically by player count across 4 non-overlapping symmetry-transformed topologies with Room `0` centered at `(0, 0)`: `1–2P` -> `3` rooms + `1–2` hallways (`~5` outer portals), `3–4P` -> `4` rooms + `2` hallways (`~6–7` outer portals), `5–6P` -> `5` rooms + `2–3` hallways (`~8` outer portals), `>= 1.65 m` (`1.80 m`) open interior archways.
+  - Combines generated floors, ceilings, walls, trim/archways, sills, theme details, exterior apron, and exterior trees/pillars (`>= 2.0 m` clear of portal approach lanes) by shared `RuntimeMaterialCache`/`VRThemeMaterialSet` material into leak-tracked `Mesh` batches (`<= 9` renderers, `<= 2,844` tris for a 5-room complex; `0` mesh leaks on `ClearGeneratedRoom()` / `OnDestroy()`).
+  - Stamps `PortalEntryAnchor` + `BarricadeGapAnalyzer` strictly on outer perimeter room walls with canonical `-Z` inward / `+Z` outward orientation.
+- **`WaveManager.cs` & `LobbyHubManager.cs`:** Added `NetworkVariable<int> NetMatchPlayerCount` (`ActiveMatchPlayerCount`) alongside `NetMatchRoomSeed` and `NetMatchRoomTheme`; Host picks randomized `{ Cabin, Basement, LivingRoom }` theme and player count before `PrepWave1` so Host and Clients build bit-identical complexes.
+
+### `HB-H2` — Multi-Room Teleportation, Exterior Head-Exit Stereo Blackout & $O(1)$ Zero-GC Zombie Hallway Routing
+- **`VRDevRoomTeleporter.cs`:** Validates multi-room + hallway union points via `ActiveFloorplan.ContainsInteriorPointXZ(..., wallInsetMeters: 0.22f)` (allowing teleport across rooms, hallways, and doorway throats while blocking exterior yards, windowsills, and L/T-wing voids).
+- **`HeadClipFadeBlocker.cs`:** Added zero-GC `IsHeadOutsideInteriorSpace` checking active Full-VR multi-room floorplans (`-0.04 m`), MR mapped polygons during active matches (`> 0.08 m` outside), and Full-VR Cabin Lobby bounds; drives `VRStereoScreenOverlay` `OverlayChannel.HeadClip` to opaque black (`alpha = 1.0f` instantly when `> 0.14 m` past exterior window/doorway planes) and fades back to `0.0f` inside.
+- **`XRFloorHeightGuard.cs`:** Multi-cell HMD drift clamp via `ActiveFloorplan.ClampPointToNearestInteriorCellXZ(..., 0.12f)`.
+- **`ZombieBreachAndLimbAI.cs`:** Exterior opposite-wall routing uses `ActiveFloorplan.totalEnvelopeXZ`; interior phase queries `ActiveFloorplan.TryGetNextDoorwayWaypointXZ(...)` ($O(1)$, `0 B` GC) + zero-GC interior archway whisker steering (`ComputeInteriorDoorwayWhiskerDirection`), tracking `InteriorDoorwayWaypointsFollowed` and guarding attacks/leaps across partition walls.
+
+### `HB-H3` — Multi-Room Match Spawning, Furniture Distribution, Bonus Objectives & Pop-Up Shops
+- **`MainGameplayMatchController.cs`:** Passes `ActiveMatchPlayerCount` & randomized theme into `ProceduralVRRoomGenerator`, spawns Room `0` player poses, spawns `2–6` odd-angled pre-nailed `Plank_Pine` starter boards across all outer perimeter portals, mounts `Weapon_FireExtinguisher` on a valid Room `0` interior wall segment, filters exterior zombie spawns `2.4–3.8 m` outside portals so zombies never spawn inside adjoining wings, and tears down / restores Cozy Cabin Lobby on `RequestReturnToLobby()`.
+- **`VirtualFurnitureSpawner.cs`:** Distributes wave `FURN_*` round-robin strictly across non-hallway room cells (`!cell.isHallway`, scaled by room count, keeping `1.10 m` doorway/portal clearance unobstructed).
+- **`BonusObjectiveManager.cs`:** Mounts `FuseboxScramble` / `PowerOutage` flush (`+0.06 m` inward) on non-doorway `VRInteriorWallSegment`s preferring secondary rooms when `cells.Length > 1`; places `VipRadioDefense` on clear interior room floor (`>= 0.90 m` from portals).
+- **`PerPlayerPopUpShopStation.cs`:** Places Full-VR multi-room shops inside valid non-hallway room cells (`ContainsInteriorPointXZ(..., 0.65f)`, `>= 1.35 m` inter-station spacing).
+
+### `HB-H4` — Shared Wall/Window-Mounted Game Over Leaderboard, Turn-Based Entry, `1 ft` Floor VIP Radio & Multi-Room Acoustics
+- **`GameOverLeaderboardUI.cs` & `WaveManager.cs`:**
+  - Implemented `TrySolveBestWallMountPose(...)` across MR polygons, Full-VR multi-room floorplans, and Cabin Lobby: explicitly **allows window-bearing walls**, excludes open doorways/hallway throats, requires `>= 1.15 m` width & `1.45 m` clear standing floor, and mounts **1 shared board** (`ActiveBoardCount == 1`) flush (`+0.045 m`, `y = 1.38 m`, facing inward).
+  - Teleports/gathers all active players into a valid interior arc (`1.45–1.75 m`) facing the shared board and enforces a Host-first **Turn-Based Entry Queue** (`A–Z`, `0–9`, `BKSP`, `CLEAR`, `SKIP TURN`, `SUBMIT SCORE`) synced via `WaveManager.SubmitGameOverKeyInputServerRpc` / `BroadcastGameOverGatherAndTurnStateClientRpc`, unlocking `REPLAY MATCH` and `RETURN TO LOBBY` once all turns complete.
+  - Places **1 static non-grabbable `GameOver_VIP_Radio_StaticProp`** squarely on the floor (`y = wallSurfaceFloorPoint.y`) directly beneath Name Entry at **`0.3048 m` (`1.0 ft` / `12 in`)** along `wallInwardNormal`, with `VIPRadioPlaybackAnimator` looping `Transmit`.
+- **`BGMusicManager.cs`:** Added `localizedGameOverRadioVolume = 0.74f` (`spatialBlend = 1.0f`, `minDistance = 1.5f`, `maxDistance = 15.0f`) so `Zombie Game Over.wav` is clearly audible to the gathered squad.
+- **`EnvironmentAcousticsController.cs`:** Uses `ActiveFloorplan.ContainsInteriorPointXZ(listenerXZ, -exteriorMargin)` and `totalEnvelopeXZ` across all room/hallway wings.
 
 ---
 
-## 3. Next Queued Action (Awaiting Explicit User Approval)
-- **HARD STOPPED at `QA Gate HG3`**. Awaiting approval before starting **Multi-Room Batch H (`HB-H1`–`HB-H3`)**.
+## 2. Full Headless Verification Results (`QA Gate HH` — `8/8` Suites `100% PASS`)
+
+| # | Suite | Exit | Result | Key Telemetry |
+| :- | :--- | :-: | :-: | :--- |
+| 1 | `HardeningBatchHQAVerification.RunAllChecks` | `0` | **`4/4 PASS`** | `HBH1`: `30` complexes, `3/3` themes, rooms `3<4<5`, `maxRenderers=9 (<120)`, `maxTris=2844 (<250k)`, `meshLeaks=0`; `HBH2`: multi-room tele + instant exterior blackout `0->1->0`; `HBH3`: `entered=True`, `doorwayWaypoints=3`, `reachedRoom4=True`, `meleeReached=True`, `gc=0B`; `HBH4`: VR `flush@0.045m`, `winWall=True`, `gather=True`, `radio@0.3048m/yErr=0.0000m/vol=0.74`, turns `t1->blk->t2->unlocked`, MR `notDoor=True`, `radioDist=0.3048m` |
+| 2 | `HardeningBatchDQAVerification.RunAllChecks` | `0` | **`3/3 PASS`** | `HBD0` (4 VIP radio contexts + Transmit PlayableGraph), `HBD1` (`ActiveBoardCount=1`, `0` OnGUI, `0` new Mat, Replay/Lobby/Calib), `HBD2` (`0 B` wrist HUD, disconnect cleanup, MR pod sub-tabs) |
+| 3 | `HardeningBatchFQAVerification.RunAllChecks` | `0` | **`4/4 PASS`** | `3x` Plank HP (`180/330/540`), `0.5x` zombie attack cadence (`2.20s/2.70s/1.0 DPS`), `5.5%/wave` spawn curve, `0 B` exterior tree avoidance |
+| 4 | `HardeningBatchGQAVerification.RunAllChecks` | `0` | **`8/8 PASS`** | Left-holster Nail Gun, 19-joint grips, Squirts stereo proxy + skill-shot absorption, `3x` furniture / 1-hit smash, Boneworks `0.00mm` lag/overshoot PD grab & haptics (`0 B` GC) |
+| 5 | `MainGameplaySceneBuilder.RebuildAndVerifyMainLobbyConfinement` | `0` | **`8/8 PASS`** | Static lobby props (`rb=0`), VIP Radio wired, `LobbyAndMatchRoomLifecycle` (`noInnerLobby`, `fullVrLobby`, `mrLobby`, `matchSwap`, `returnLobby`) |
+| 6 | `MT23ArchitectureAndPerformanceGuard.RunSuite9ArchitectureAndPerformanceGuard` | `0` | **`6/6 PASS`** | `prodScripts=93`, `testingImports=0`, `hotPathViolations=0`, `unguardedOVR=0`, `uncleanedLeaks=0`, `hoverGC=0B` |
+| 7 | `UnifiedRoadmapFinalQASuite.RunAllFinalChecks` | `0` | **`8/8 PASS`** | Drop-in-sphere holster, zero-slip planks, swing bash, ragdoll `<2.0s`, Launch Gate matrix, L-shaped MR cutouts (`0` leaks), 20/20 6-player fuzz rooms (`0 B` GC) |
+| 8 | `QuestBudgetAuditor.RunQuestBudgetAudit` | `0` | **`PASS`** | Total library triangles `115,014 (<250k)`, over-budget `0`, missing materials `0` |
+
+---
+
+## 3. Hard Stop / Next Phase Decision Needed
+**Phase 7 (`Batches F, G, G.1, G.2, H`) is now `100%` complete and verified (`41/41` checks + `QuestBudgetAuditor` PASS, `0` errors, `0` warnings).**
+
+Awaiting your approval of **`QA Gate HH`** (`eced341`) before starting **Phase 8: Polish & Standalone Distribution** (standalone Quest 3/3S APK + Valve Index PCVR executable packaging & live headset soak testing).
