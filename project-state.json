@@ -55,14 +55,17 @@
                      "furniturePineHp":  540,
                      "furnitureOakHp":  990,
                      "furnitureReinforcedHp":  1620,
-                     "furnitureOneHitHeldSmashMinSpeedFps":  5.74
+                     "furnitureOneHitHeldSmashMinSpeedFps":  5.74,
+                     "boneworksCriticalDampingRatio":  1.05,
+                     "boneworksHandheldFreqRad":  62,
+                     "boneworksTwoHandedFreqRad":  74
                  },
     "toolbeltSlots":  [
                           {
                               "slot":  1,
                               "name":  "Nail Gun",
                               "type":  "Starter / Permanent",
-                              "notes":  "Starts holstered in the player\u0027s physical left holster (0 floor copies), can be moved to any preferred belt slot, and auto-returns after 5s on the floor to LastHolsterSlotIndex (HB-G1); zero reload, shoots nails into wood to pin planks/furniture \u0026 breaks furniture parts safely at range"
+                              "notes":  "Starts holstered in the player\u0027s physical left holster (0 floor copies), can be moved to any preferred belt slot, and auto-returns after 5s on the floor to LastHolsterSlotIndex (or reroutes to any other empty belt slot at any distance without displacing the current occupant — HB-G1/HB-G7); zero reload, shoots nails into wood to pin planks/furniture \u0026 breaks furniture parts safely at range"
                           },
                           {
                               "slot":  2,
@@ -4782,10 +4785,10 @@
                                      },
                                      {
                                          "id":  "p7-batch-g",
-                                         "title":  "Batch G: Left-Holster Nail Gun Auto-Return, Empty-Only Belt Spheres, 19-Joint Finger Poses, Squirts Stereo Vision Block \u0026 3x Furniture Durability / 1-Hit Held-Item Smash (HB-G1–HB-G5)",
+                                         "title":  "Batch G + G.1: Left-Holster Nail Gun Auto-Return, Empty-Only Belt Spheres, 19-Joint Finger Poses, Squirts Stereo Vision Block, 3x Furniture / 1-Hit Smash \u0026 Boneworks Critically Damped PD Grabbing + Tactile Haptics (HB-G1–HB-G7)",
                                          "agent":  "xr-net",
                                          "status":  "done",
-                                         "timestamp":  "2026-12-20 16:07",
+                                         "timestamp":  "2026-12-20 16:28",
                                          "subtasks":  [
                                                           {
                                                               "id":  "hb-g1",
@@ -4821,6 +4824,20 @@
                                                               "agent":  "gameplay",
                                                               "status":  "done",
                                                               "timestamp":  "2026-12-20 16:07"
+                                                          },
+                                                          {
+                                                              "id":  "hb-g6",
+                                                              "title":  "HB-G6: Boneworks-style critically damped (zeta=1.05) mass-compensated velocity-feedforward PD grabbing (62/74 rad/s linear, 58/72 rad/s angular, 2H axis alignment) \u0026 live 90 Hz VRHandGrabber velocity feed",
+                                                              "agent":  "gameplay",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 16:22"
+                                                          },
+                                                          {
+                                                              "id":  "hb-g7",
+                                                              "title":  "HB-G7: Boneworks tactile pickup/secondary-lock/world-contact/scrape/strain haptics, unbounded empty-slot Nail Gun auto-return rerouting (FindAnyEmptySlotPreferring) \u0026 QA Gate HG2 (HBG5/HBG6)",
+                                                              "agent":  "xr-net",
+                                                              "status":  "done",
+                                                              "timestamp":  "2026-12-20 16:28"
                                                           }
                                                       ]
                                      },

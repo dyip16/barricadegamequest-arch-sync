@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T16:09:14-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b759e262c803f4e9d92208e1ee014474a6e752f6`
+- **Generated:** `2026-12-20T16:28:38-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `072bd266d057d0ff662cd9f2cb6c3406307d379f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,43 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `072bd26` — Batch G.1 (HB-G6..HB-G7): Boneworks critically damped PD grabbing, tactile haptics & unbounded Nail Gun empty-slot reroute (QA Gate HG2 35/35 PASS)
+- **Commit SHA:** `072bd266d057d0ff662cd9f2cb6c3406307d379f`
+- **Timestamp:** `2026-12-20T16:28:33-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     7 +-
+ docs/project-state.json                            |    25 +-
+ .../Editor/HardeningBatchGQAVerification.cs        |   294 +-
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |     4 +
+ .../Prefabs/Furniture/FURN_Armchair.prefab         |    23 +-
+ .../_Project/Prefabs/Furniture/FURN_Bed.prefab     |    23 +-
+ .../_Project/Prefabs/Furniture/FURN_Chair.prefab   |    23 +-
+ .../Prefabs/Furniture/FURN_Dining_Table.prefab     |    23 +-
+ .../_Project/Prefabs/Furniture/FURN_Dresser.prefab |    23 +-
+ .../Prefabs/Furniture/FURN_Loveseat.prefab         |    23 +-
+ .../_Project/Prefabs/Furniture/FURN_Shelf.prefab   |    23 +-
+ .../Prefabs/Furniture/FURN_Side_Table.prefab       |    23 +-
+ .../_Project/Prefabs/Furniture/Plank_Oak.prefab    |    23 +-
+ .../_Project/Prefabs/Furniture/Plank_Pine.prefab   |    23 +-
+ .../Prefabs/Furniture/Plank_Reinforced.prefab      |    23 +-
+ .../Prefabs/Furniture/SPECIAL_Drop_Crate.prefab    |    23 +-
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   364 +-
+ .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |    23 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   147 +-
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       |    23 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   101 +-
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         |   137 +-
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   131 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 49264 +++++++++----------
+ .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       |   524 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |    32 +-
+ .../Assets/_Project/Scripts/XR/VRHapticsManager.cs |   113 +-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |    56 +-
+ 28 files changed, 26261 insertions(+), 25260 deletions(-)
+```
 
 ### `b759e26` — Hardening Batch G (HB-G1..HB-G5): Left-holster Nail Gun auto-return, empty-only spheres, 19-joint finger poses, Squirts stereo vision block, 3x furniture HP & 1-hit held smash (QA Gate HG 34/34 PASS)
 - **Commit SHA:** `b759e262c803f4e9d92208e1ee014474a6e752f6`
