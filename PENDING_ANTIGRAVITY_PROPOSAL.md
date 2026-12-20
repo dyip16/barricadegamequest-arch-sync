@@ -1,54 +1,38 @@
-# QA Gate HE — Hardening Batch E Verification Report (FINAL PRE-DEPLOYMENT HARD STOP)
+# QA Gate HF — Hardening Batch F (`HB-F1`, `HB-F2`, `HB-F3`) Verification Report
 
-**Status:** **HARD STOP AT QA GATE HE — READY FOR LIVE QUEST 3 / VALVE INDEX PLAYTEST DEPLOYMENT**  
-**Date:** 2026-12-20  
-**Batch Completed:** **Hardening Batch E (`HB-E1`, `HB-E2` — Final Foley/SFX Hooks & `139/139` Zero-Orphan Audit)**  
-**Compiler & Warning Audit:** `0` C# compiler errors, `0` project C# warnings (`Assets/_Project/`), `0` `BarricadeGameQuest.Testing` imports in runtime production assemblies, `139/139` `sfxStudio` clips wired (`missingClips = 0`, `orphanCount = 0`).
-
----
-
-## 1. Completed Micro-Tickets Summary
-
-### `HB-E1` — Tactile 3D UI Hover/Role SFX, Lobby Floor Fold & Cozy Cabin 3D Fireplace Crackle (`6` Clips)
-- **`World3DPushButton` (`unity/Assets/_Project/Scripts/XR/World3DPushButton.cs`) + Denied Shop Feedback (`PerPlayerPopUpShopStation.cs`):**
-  - Throttled **`ui_hover`** (`>= 0.08s` cooldown, `0.35f` volume) on `false -> true` hover enter while `isInteractable == true`.
-  - Throttled **`ui_error_denied`** (`>= 0.20s` cooldown) when `Press()` is invoked while `!isInteractable` (and on denied Pop-Up Shop purchase responses).
-  - Semantic default click routing via `ResolveEffectiveClickSfxName()`: **`ui_back_cancel`** for Back/Cancel/Undo/Clear buttons, **`ui_click`** for sub-tab / toggle / step controls (`Tab_*`, `Btn_Sub_*`, `+`/`-`), and **`ui_button_click`** for primary actions (preserving explicit overrides such as `ui_key_tap` on keyboard keys).
-- **`LobbyFloorTransition` (`unity/Assets/_Project/Scripts/Gameplay/LobbyFloorTransition.cs`):**
-  - Triggers **`lobby_floor_fold`** when `HandleMatchStartRequested()` folds stations into the floor and when `RestoreLobbyStations()` raises them back up.
-- **Cozy Cabin 3D Fireplace Crackle (`unity/Assets/_Project/Editor/MainGameplaySceneBuilder.cs`):**
-  - Attached 3D spatial looping `AudioSource` (`Assets/_Project/Audio/SFX/Fire/cabin_fireplace_crackle_loop.wav`, `loop = true`, `playOnAwake = true`, `spatialBlend = 1.0f`, `minDistance = 1.0f`, `maxDistance = 9.5f`, `volume = 0.42f`, plus `AudioOcclusionProbe`) onto `CabinLivingRoomLobby/SPECIAL_Cabin_Stone_Fireplace` so it plays in Cozy Cabin Full-VR Lobby and automatically deactivates in MR Mode / active matches. Re-baked `MainGameplay.unity`.
-
-### `HB-E2` — Plank Clack, Ripped-Nail Tink, Toenail Halo Lock, Hand-to-Hand Tool Pass, Crippled Zombie Limps & `139/139` Zero-Orphan Audit (`9` Clips Total)
-- **`NailableObject` (`unity/Assets/_Project/Scripts/Gameplay/NailableObject.cs`):**
-  - Velocity-mapped **`plank_wood_clack`** (`>= 0.85 m/s`, `>= 0.14s` cooldown, `0 B` GC) for un-anchored wood planks impacting wood/floor/planks (preserving `wood_crack` / `table_oak_snap` / `plank_reinforced_clank` for anchored/reinforced structural impacts).
-  - **`nail_drop_tink`** at `fxPos` on nail rip/pry (`RemoveNailAtIndex`, `ApplyNailRippedOnClient`) and driven-nail release on plank shatter.
-  - Transition-gated **`tool_nail_halo_lock`** (`>= 0.22s` cooldown, fires strictly on invalid->valid or new backing-collider seam lock in `PreviewNailPlacement` so holding steady never spams).
-- **`VRHandGrabber` (`unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs`):**
-  - Added `TryTransferFromOtherHand()` and `TransferHeldItemFrom(VRHandGrabber)` playing **`tool_hand_pass`** + light bilateral haptics when transferring a held single-hand weapon/tool between hands without triggering ground-drop return.
-- **`ZombieBreachAndLimbAI` (`unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs`):**
-  - Upgraded `GetFootstepClipName()` so crippled leg states (`LimpOneLeg` / `CrawlTwoLegs` / broken leg mask) play the 5 archetype limp clips (**`shambler_limp`**, **`screamer_limp`**, **`mini_limp`**, **`brute_limp`**, **`bloat_limp`**), bringing total orphan count across `docs/project-state.json` `sfxStudio.entries` to **`0` (`139/139`)**.
+- **Timestamp:** 2026-12-20
+- **Status:** **100% PASS — HARD STOPPED at `QA Gate HF`** (awaiting architect approval before starting Batch G)
+- **Engine / Targets:** Unity `6000.3.30f1`, URP `17.3.0`, NGO `2.2.0` (Meta Quest 3/3S & Valve Index PCVR)
 
 ---
 
-## 2. Headless Verification Gate Results (`4/4 SUITES — 100% PASS`)
+## 1. Completed Micro-Tickets
 
-| Suite | Entry Method | Result | Compiler Errors / Warnings |
-| :--- | :--- | :--- | :--- |
-| **QA Gate HE (New)** | `HardeningBatchEQAVerification.RunAllChecks` | **3/3 PASS** (`EXIT=0`, `139/139` `0` orphans) | `0` / `0` |
-| **MT-23 Architecture Guard** | `MT23ArchitectureAndPerformanceGuard.RunSuite9ArchitectureAndPerformanceGuard` | **6/6 PASS** (`EXIT=0`) | `0` / `0` |
-| **Main Lobby Confinement** | `MainGameplaySceneBuilder.RebuildAndVerifyMainLobbyConfinement` | **9/9 PASS** (`Failures=0`, `EXIT=0`) | `0` / `0` |
-| **Unified Roadmap Final** | `UnifiedRoadmapFinalQASuite.RunAllFinalChecks` | **8/8 PASS** (`EXIT=0`) | `0` / `0` |
+### `HB-F1` — `3x` Plank HP, `0.5x` Zombie Attack Rate & `5.5%/Wave` Spawn Cadence
+- **`NailableObject.cs`:** Tripled structural plank durability across all tiers (`PlankHealthMultiplier = 3.0f`: `Pine = 180 HP`, `Oak = 330 HP`, `Reinforced = 540 HP`). Added tier-sync & `ResetHealthToMax()` so `CurrentHealth` always matches the final assigned `materialTier` on `Awake`, `OnNetworkSpawn`, starter plank spawns, and detached `ModularBreakableFurniture` `PART_*` planks while preserving `[0..1]` `WoodDamageCrackVisualizer` ratios.
+- **`ZombieBreachAndLimbAI.cs` & `GameTunablesConfig.cs`:** Halved all zombie attack rates (`CanonicalSmashIntervalSeconds = 2.20f`, `CanonicalPlayerAttackIntervalSeconds = 2.70f`, `CanonicalMiniZombieFaceDps = 1.0f` HP/s; kept `squirtsRelatchCooldownSeconds = 2.0f`). Added `ApplyCanonicalCombatCadence()` (called in `OnNetworkSpawn` and `ResetForPoolReuse`, with legacy prefab-value upgrade in `Awake` that preserves custom test overrides) and synced all 5 `Assets/_Project/Prefabs/Zombies/Zombie_*.prefab` assets. Switched smash/attack/bypass cooldowns in `StepFixedUpdate(dt)` to deterministic `dt`-decremented timers.
+- **`MainGameplayMatchController.cs`:** Replaced linear wave spawn stepping with pure deterministic helpers `GetEffectiveSpawnIntervalSeconds(int wave)` (`baseSpawnIntervalSeconds = 5.5f`, `spawnRateAccelerationPerWave = 0.055f`, `minSpawnIntervalSeconds = 2.20f`) and `GetEffectiveMaxSimultaneousZombies(int wave)` (`baseMaxSimultaneousZombies = 10` scaling to `absoluteMaxSimultaneousZombies = 16`).
 
-### Verbatim `builds/qa_gate_he_summary.txt`
-```text
-[PASS] HBE1_UIButtonRolesFloorFoldAndFireplaceLoop: hover=True, primary=True, click=True, back=True, denied=True, fold=True, fpWired=True, fpCabin=True, fpMutedMR=True
-[PASS] HBE2_PlankNailAndHandPassFoley: clack=True, haloLock=True (delta=1), nailTink=True, handPass=True, limps=True
-[PASS] HBE3_ZeroOrphanSfxStudioCoverage: totalKeys=139, missingClips=0, orphanCount=0
-=== QA GATE HE SUMMARY: 3/3 PASS ===
-```
+### `HB-F2` — Zero-GC Exterior Tree & Static Object Obstacle Avoidance
+- **`ZombieBreachAndLimbAI.cs`:** Implemented strictly zero-GC (`0 B` `FixedUpdate` GC) exterior obstacle whisker steering (`±38°`, `±72°`, and surface tangents with `0.35s` lateral bypass sign latch) using pre-allocated `RaycastHit[24]` / `Collider[24]` buffers + `Physics.SphereCastNonAlloc`, plus post-step `Physics.OverlapSphereNonAlloc` + `Physics.ComputePenetration` XZ depenetration (`ExteriorObstacleAvoidanceSteerCount` exposed for QA). Fixed floor-pivoted window portal height centering in `TryDetectPortalBarricadeStatic` so `MT-15` floor-anchored windows never scan underground.
+- **`LobbyExteriorZombieWanderer.cs`:** Added zero-GC `StepWanderUpdate(float dt)` with `SphereCastNonAlloc` tangent whisker steering and `OverlapSphereNonAlloc` XZ depenetration (`bodyRadiusMeters + 0.32f` margin) around exterior pine trees, fences, and cabin walls while grounded and facing the smoothed travel tangent (`ObstacleAvoidanceSteerCount` exposed for QA).
+
+### `HB-F3` — Lockstep Roadmap/Docs Sync & Headless `QA Gate HF`
+- **`docs/project-state.json` (UTF-8 without BOM) & `docs/MASTER_GDD.md`:** Updated live tunables (`miniZombieFaceDps = 1`, `zombieBarricadeAttackIntervalSeconds = 2.2`, `zombiePlayerAttackIntervalSeconds = 2.7`, `waveBaseSpawnIntervalSeconds = 5.5`, `waveSpawnAccelerationPercent = 5.5`, `plankHealthMultiplier = 3`, `plankPineHp = 180`, `plankOakHp = 330`, `plankReinforcedHp = 540`), updated `toolbeltSlots[0]` with the left-holster + `LastHolsterSlotIndex` 5s return rule, and inserted **Phase 7 (Batches F–H)** shifting *Polish & Standalone Distribution* cleanly to **Phase 8**.
+- **`HardeningBatchFQAVerification.cs`:** Created automated `QA Gate HF` suite (including automated `Zombie_*.prefab` cadence sync) and updated legacy `2 DPS` Squirts assertions in `MT23ArchitectureAndPerformanceGuard.cs` & `MT14ZombieVerification.cs` to the canonical `1 HP/s` cadence.
 
 ---
 
-## 3. Ready for Live Quest 3 / Valve Index Playtest Deployment
-All Hardening Batches (**A, B, P, C, D, E**) and **139/139 SFX clips** are verified, baked into `MainGameplay.unity`, and pushed live. Awaiting your approval at **QA Gate HE** to build and deploy for live Quest 3 APK / Valve Index PCVR playtesting.
+## 2. Headless Verification Results (`4/4` Suites `100% PASS` | `0` CS Errors | `0` Project Warnings)
+
+| Suite | Result | Key Metrics |
+| :--- | :--- | :--- |
+| **`HardeningBatchFQAVerification.RunAllChecks`** | **4/4 PASS** (`EXIT=0`) | `SyncZombiePrefabCadence: 5/5 synced`; `HBF1`: Pine `180 HP`, Oak `330 HP`, Reinforced `540 HP` (crack stages `1/2/3`); `HBF2`: 5/5 prefabs `(2.20/2.70/1.0)`, `4.5sSmashHits=3` (`72.0/540 dmg`); `HBF3`: `W1=5.500s`, `W5=4.386s`, `W10=3.306s`, `W25=2.20s`, cap `[10..16]`; `HBF4`: `waveSteers=200`, `waveMinSurf=0.414m`, `reachedPortal=True`, `gc60=0B`, `wanderSteers=146`, `wanderMinSurf=0.640m`, `wanderCleared=True` |
+| **`MT15ZombieCombatAndCrowdVerification`** | **12/12 PASS** (`EXIT=0`) | `overlappingPairs=0`, `maxPenetration=0.0000m`, `portal=0B`, `barricade=0B`, `step=0B` |
+| **`MT23ArchitectureAndPerformanceGuard`** | **6/6 PASS** (`EXIT=0`) | `uncleanedLeaks=0`, `testingImports=0`, `hotPathViolations=0`, `unguardedOVR=0`, `Squirts 1 DPS=2.0HP/2s` |
+| **`UnifiedRoadmapFinalQASuite`** | **8/8 PASS** (`EXIT=0`) | `roomsPassed=20/20`, `slotsChecked=120`, `violations=0`, `steadyGC=0B` |
+
+---
+
+## 3. Next Queued Action (Awaiting Approval)
+**HARD STOPPED at `QA Gate HF`.** Ready for architect review and approval to proceed to **Batch G** (`HB-G1`–`HB-G3`: Left-holster Nail Gun spawn + `LastHolsterSlotIndex` 5s auto-return, visible hanging belt items with empty-only blue drop spheres, and 19-joint individual finger poses + mirrored wrist alignment).

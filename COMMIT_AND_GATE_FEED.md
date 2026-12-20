@@ -1,14 +1,46 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T14:44:33-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `72a73c20c85edcdfac69e046f015931a1e2e4fd7`
+- **Generated:** `2026-12-20T15:44:16-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7d5e68377dd9c2bb7b5b81bea30a061fc8505819`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
+ M unity/Assets/_Project/Scenes/DevRoom.unity
+ M unity/Assets/_Project/Scenes/MainGameplay.unity
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7d5e683` — Hardening Batch F (HB-F1..HB-F3): 3x plank HP, 0.5x zombie cadence, 5.5%/wave spawn curve, zero-GC exterior tree avoidance & QA Gate HF (4/4 PASS)
+- **Commit SHA:** `7d5e68377dd9c2bb7b5b81bea30a061fc8505819`
+- **Timestamp:** `2026-12-20T15:44:11-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |    13 +-
+ docs/project-state.json                            | 17453 ++++++++++---------
+ .../Editor/HardeningBatchFQAVerification.cs        |   570 +
+ .../Editor/HardeningBatchFQAVerification.cs.meta   |     2 +
+ .../_Project/Editor/MT14ZombieVerification.cs      |     8 +-
+ .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |     8 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |     6 +-
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |     6 +-
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |     6 +-
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |     6 +-
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |     6 +-
+ .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |   217 +-
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   407 +-
+ .../_Project/Scripts/Core/GameTunablesConfig.cs    |    12 +-
+ .../Gameplay/MainGameplayMatchController.cs        |    36 +-
+ .../_Project/Scripts/Gameplay/NailableObject.cs    |    59 +-
+ 16 files changed, 10160 insertions(+), 8655 deletions(-)
+```
 
 ### `72a73c2` — Hardening Batch E (HB-E1..HB-E2): Final UI/fireplace/plank/nail/hand-pass/limp Foley hooks & 139/139 zero-orphan SFX audit (QA Gate HE 4/4 suites PASS)
 - **Commit SHA:** `72a73c20c85edcdfac69e046f015931a1e2e4fd7`
