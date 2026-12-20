@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T16:45:44-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7b61dfaa87a1873d1486adf8266ee539c90bb653`
+- **Generated:** `2026-12-20T17:49:10-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `eced341f470647c7d19b2d3e0a009721b75ae8ab`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,35 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `eced341` — Phase 7 Batch H (HB-H1..HB-H5): Multi-room Full-VR complex, doorway graph AI, exterior head blackout & wall-mounted Game Over leaderboard
+- **Commit SHA:** `eced341f470647c7d19b2d3e0a009721b75ae8ab`
+- **Timestamp:** `2026-12-20T17:49:04-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     6 +-
+ docs/project-state.json                            | 17662 ++++---
+ .../Editor/HardeningBatchDQAVerification.cs        |     2 +-
+ .../Editor/HardeningBatchHQAVerification.cs        |   734 +
+ .../Editor/HardeningBatchHQAVerification.cs.meta   |     2 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 48121 ++++++++++---------
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   127 +-
+ .../_Project/Scripts/Audio/BGMusicManager.cs       |    13 +-
+ .../Audio/EnvironmentAcousticsController.cs        |    23 +-
+ .../Scripts/Gameplay/BonusObjectiveManager.cs      |    98 +
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  1226 +-
+ .../_Project/Scripts/Gameplay/LobbyHubManager.cs   |    17 +-
+ .../Gameplay/MainGameplayMatchController.cs        |   143 +-
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |    80 +
+ .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    |    74 +-
+ .../_Project/Scripts/Gameplay/WaveManager.cs       |   104 +-
+ .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |   172 +-
+ .../Scripts/XR/ProceduralVRRoomGenerator.cs        |  1970 +-
+ .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |    50 +-
+ .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |    20 +-
+ 20 files changed, 36971 insertions(+), 33673 deletions(-)
+```
 
 ### `7b61dfa` — Batch G.2 (HB-G8..HB-G9): Worn Squirts face proxy, dormant floor brain, skill-shot FF absorption & rip/whack (QA Gate HG3 50/50 PASS)
 - **Commit SHA:** `7b61dfaa87a1873d1486adf8266ee539c90bb653`
