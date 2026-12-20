@@ -4475,6 +4475,12 @@
               "status": "todo"
             },
             {
+              "id": "HB-B-Audio",
+              "title": "Post-Batch B Audio Handoff — Wire Lobby2.mp3 Sequential VIP Radio Playlist (Lobby.mp3 -> Lobby2.mp3 in BGMusicManager & MainGameplaySceneBuilder)",
+              "agent": "art-audio",
+              "status": "todo"
+            },
+            {
               "id": "HB-C",
               "title": "Hardening Batch C (Medium #1-#5) — MR Wizard Aiming Ray/Reticle & Toolbar Clamp, Full-VR Room Seed/Theme Sync, MR/Opposite-Wall Zombie Portal Traversal, Co-Op Detached Planks/Drop Crate/IsServer Z-Tokens/Match Fire Extinguisher, Occluded3DText URP Stereo + Brute Helmet + Audio Upgrades",
               "agent": "gameplay",
@@ -4688,17 +4694,32 @@
         "key": "event_gameover_sting",
         "category": "Events",
         "unityRelPath": "unity/Assets/_Project/Audio/SFX/Events/event_gameover_sting.wav",
-        "takes": [],
-        "activeSource": "ai",
-        "activeTake": null,
+        "takes": [
+          {
+            "take": 1,
+            "origFilename": "Zombie Game Over.wav",
+            "origStem": "Zombie Game Over",
+            "assignedFilename": "event_gameover_sting__take1__Zombie Game Over.wav",
+            "previewRelPath": "dashboard/previews/audio/foley/event_gameover_sting__take1.wav",
+            "previewUrl": "/previews/audio/foley/event_gameover_sting__take1.wav",
+            "durationSec": 42.17,
+            "peakDbfs": -1.0,
+            "trimmedLeadMs": 255.8,
+            "trimmedTrailMs": 2502.6,
+            "assignedAt": "2026-12-20 09:35:38",
+            "matchType": "manual"
+          }
+        ],
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 1.91,
         "aiPeakDbfs": -1.0,
         "aiUrl": "/previews/audio/ai/event_gameover_sting.wav",
         "activeUrl": "/previews/audio/event_gameover_sting.wav",
         "badges": [
-          "MISSING RECORDED FOLEY",
-          "ACTIVE: AI"
+          "A/B READY",
+          "ACTIVE: FOLEY"
         ]
       },
       "event_power_outage_buzz": {
@@ -4785,8 +4806,8 @@
             "matchType": "manual"
           }
         ],
-        "activeSource": "ai",
-        "activeTake": null,
+        "activeSource": "foley",
+        "activeTake": 1,
         "hasAi": true,
         "aiDurationSec": 0.18,
         "aiPeakDbfs": -1.0,
@@ -4794,7 +4815,7 @@
         "activeUrl": "/previews/audio/event_ready_countdown_tick.wav",
         "badges": [
           "A/B READY",
-          "ACTIVE: AI"
+          "ACTIVE: FOLEY"
         ]
       },
       "event_wave_clear_jingle": {
@@ -8298,17 +8319,17 @@
     },
     "summary": {
       "totalKeys": 139,
-      "abReady": 92,
-      "activeAi": 59,
-      "activeFoley": 80,
+      "abReady": 93,
+      "activeAi": 57,
+      "activeFoley": 82,
       "missingAi": 0,
-      "missingFoley": 47,
+      "missingFoley": 46,
       "inboxCount": 0,
-      "assignedUniqueCount": 79,
+      "assignedUniqueCount": 80,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-20 03:44:40"
+      "lastScannedAt": "2026-12-20 09:35:46"
     },
-    "lastScannedAt": "2026-12-20 03:44:40"
+    "lastScannedAt": "2026-12-20 09:35:46"
   }
 }

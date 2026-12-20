@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Active Architectural Audit & Hardening Roadmap (QA Gate HA Report + Batches B–D Queue)
 
 - **Active Roadmap Milestone:** Phase 6 `p6-9` — Post-p6-7 Full Codebase Hardening (`14` Approved `CODE CHECK` Items across 4 Sequential QA-Gated Batches `A -> B -> C -> D`)
-- **Current Checkpoint:** **`QA Gate HA` PASSED (`100%`)** — Hardening Batch A (**High #1–#4**, tickets `HB-A1`, `HB-A2`, `HB-A3`) is implemented and verified. Paused awaiting approval to execute **Hardening Batch B (`HB-B1`–`HB-B3`, High #5–#7)**.
+- **Current Checkpoint:** **`QA Gate HA` PASSED (`100%`)** — Hardening Batch A (**High #1–#4**, tickets `HB-A1`, `HB-A2`, `HB-A3`) is implemented and verified. Holding before code edits/builds; **`HB-B-Audio` (`Lobby2.mp3` sequential Lobby playlist)** is queued immediately after **Hardening Batch B (`HB-B1`–`HB-B3`, High #5–#7)**.
 - **Target Hardware Scope:** Strictly **Meta Quest 3 / 3S** (`72–90 FPS`, `< 120` draw calls, `< 250k` tris) and **Valve Index / Windows PCVR (OpenXR SteamVR)**.
 
 ---
@@ -49,6 +49,11 @@
    - Bind `NetworkPlayerRig`'s `PlayerHealthAndRevive.clientId = OwnerClientId` in `OnNetworkSpawn()`, gate `enableLocalDamageFeedback` (haptics + `VRStereoScreenOverlay` red flash) and Piñata haze strictly to the affected local victim, attach `PlayerFireStatus` + `PinataHallucinationManager` to Solo `XROrigin`, and wire VR teammate hand-proximity revive + Z-Token self-revive.
    - Replace `transform.SetParent(playerHead)` on networked `Squirts` face-latch in `ZombieBreachAndLimbAI` with world-space head-anchor follow + replicated latch state + `RequestDetachFromFaceServerRpc(RequireOwnership = false)` so joining clients can rip Squirts off their own faces.
 
+### Post-Batch B Audio Handoff (`HB-B-Audio` — Scheduled Immediately After Hardening Batch B)
+1. **Lobby Track #2 (`Lobby2.mp3` -> `BGMusicManager.lobbyTrack2` + `MainGameplaySceneBuilder`):**
+   - Audio assets staged on disk (`music/Lobby2.mp3`, `unity/Assets/_Project/Audio/Music/Lobby2.mp3`, `dashboard/previews/audio/Lobby2.mp3`).
+   - Scheduled immediately after `HB-B1`–`HB-B3` (`QA Gate HB`): wire `public AudioClip lobbyTrack2;` in `BGMusicManager.cs` for sequential `Lobby.mp3` -> `Lobby2.mp3` -> `Lobby.mp3` Lobby playlist advancement (preserving `VIPRadioAudioProfile` + `AudioOcclusionProbe` single-owner 3D routing in Full-VR Cabin Lobby and 2D fallback deck routing in wallless MR Lobby), assign `Assets/_Project/Audio/Music/Lobby2.mp3` in `MainGameplaySceneBuilder.cs`, and hold off on standalone APK/PCVR builds until requested.
+
 ### Hardening Batch C — Medium #1–#5 (`QA Gate HC`)
 1. **Medium #1 & #2 (`HB-C1`):** Live aiming laser + surface reticle & polygon-clamped toolbar in `MRSpaceSetupWizardController` Steps 1–3; `(0,0,0)` MR `XROrigin` alignment; replicate `NetMatchRoomSeed`, `NetMatchRoomTheme`, and `NetNegotiatedRoomSize` on `WaveManager` for deterministic Full-VR multiplayer `ProceduralVRRoomGenerator` rooms.
 2. **Medium #3 (`HB-C2`):** Bind exterior zombies to exterior `PortalEntryAnchor`s until `OnPortalTraversalCompleted`; probe window barricades at `portal.transform.position.y` across `0..0.45m` inward safety depth; set `anchor.isDoor` strictly when `sillHeightMeters <= 0.05f`.
@@ -58,10 +63,3 @@
 ### Hardening Batch D — Low #1–#2 (`QA Gate HD`)
 1. **Low #1 (`HB-D1`):** VR controller Primary/A-button Point A/B capture during `JoinerTwoPointCalibration` (waiting for `MRRoomLayoutNetworkSync.IsSpawned`); NGO-safe Game Over *Replay* / *Return to Lobby* transitions; 3D VR world-space Game Over leaderboard & live `ArcadeLeaderboardManager` stat hooks.
 2. **Low #2 (`HB-D2`):** Pre-allocated mesh buffers (`0 B` GC) in `VRLeftHandHealthRingHUD.BuildArcMesh`; full client disconnect slot/station cleanup; interactive 3D controls on dynamic MR `LobbyFloatingPodManager` sub-tabs (`CONTROLS`, `ACCESS`, `AUDIO`, `Z-TOKENS`) + `CoLocatedPlayerRig.EquipCosmeticCatEars` wiring.
-
----
-
-## 3. Incoming Audio AI Handoff Queued (Deferred Under Current Setup's Read-Only Unity Asset Guardrail)
-- **Lobby Track #2 (`Lobby2.mp3` -> `BGMusicManager.lobbyTrack2` + `MainGameplaySceneBuilder`):**
-  - Audio files placed on disk (`music/Lobby2.mp3`, `unity/Assets/_Project/Audio/Music/Lobby2.mp3`, `dashboard/previews/audio/Lobby2.mp3`).
-  - Held untouched during Git/Architect Sync repository setup per Non-Negotiable Guardrail #2 (*Read-Only on `.cs`/`.unity` files*); ready to wire into `BGMusicManager.cs` (`Lobby.mp3` -> `Lobby2.mp3` sequential 3D VIP Radio playlist loop) and `MainGameplaySceneBuilder.cs` upon user go-ahead.

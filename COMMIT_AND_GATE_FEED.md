@@ -1,13 +1,20 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T09:29:40-05:00`
+- **Generated:** `2026-12-20T09:35:48-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `5453e43791070d7ccb195caffe73a939164ba532`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M dashboard/previews/audio/event_gameover_sting.wav
+ M dashboard/previews/audio/event_ready_countdown_tick.wav
+ M docs/project-state.json
+ M unity/Assets/_Project/Audio/SFX/Events/event_gameover_sting.wav
+ M unity/Assets/_Project/Audio/SFX/Events/event_ready_countdown_tick.wav
 ?? dashboard/previews/audio/Lobby2.mp3
+?? dashboard/previews/audio/foley/event_gameover_sting__take1.wav
 ?? music/Lobby2.mp3
+?? "sounds/assigned/event_gameover_sting__take1__Zombie Game Over.wav"
 ?? unity/Assets/_Project/Audio/Music/Lobby2.mp3
 ```
 
