@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T08:33:45-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ddb0f0f65007e4b64e5e237e4de2cc5aa9898ca3`
+- **Generated:** `2026-12-21T08:35:40-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7c3f8010449a8af1cad59f3c43aac59126be33b1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7c3f801` — chore(backlog): seed bl-60..bl-62 (MT-60 GLB exporter, MT-61 3D hover/tab viewer, MT-62 backlog sort)
+- **Commit SHA:** `7c3f8010449a8af1cad59f3c43aac59126be33b1`
+- **Timestamp:** `2026-12-21T08:35:36-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 32 +++++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
+```
 
 ### `ddb0f0f` — MT-59 (bl-59): Automated 13-shot 1920x1080 GPU visual proof screencap suite & MANIFEST verification
 - **Commit SHA:** `ddb0f0f65007e4b64e5e237e4de2cc5aa9898ca3`
@@ -301,33 +311,5 @@
  .../Gameplay/InteractiveStationReactiveAnimator.cs |    14 +
  .../_Project/Scripts/Gameplay/WaveManager.cs       |    19 +
  15 files changed, 22292 insertions(+), 20803 deletions(-)
-```
-
-### `aff5856` — MT-45 (bl-45): Import A Zombie's Heart.mp3, build Dashboard Music Manager UI, and sync VIPRadioPlaylistConfig
-- **Commit SHA:** `aff5856e93d391dc978032e43aa2fa2e8be3f918`
-- **Timestamp:** `2026-12-20T22:40:02-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 438 +++++++++++++++
- dashboard/index.html                               | 215 +++++++
- dashboard/previews/audio/A Zombie's Heart.mp3      |   3 +
- dashboard/previews/audio/a_zombies_heart.mp3       |   3 +
- dashboard/previews/audio/zombie_game_over.wav      |   3 +
- dashboard/styles.css                               | 128 +++++
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            | 117 +++-
- music/A Zombie's Heart.mp3                         |   3 +
- scripts/start-dashboard.ps1                        |   3 +-
- .../_Project/Audio/Music/A Zombie's Heart.mp3      |   3 +
- .../_Project/Audio/Music/A Zombie's Heart.mp3.meta |  23 +
- .../_Project/Editor/DashboardTunableWatcher.cs     | 624 ++++++++++++++++++++-
- .../MT45MusicManagerAndPlaylistVerification.cs     | 214 +++++++
- ...MT45MusicManagerAndPlaylistVerification.cs.meta |   2 +
- .../Resources/VIPRadioPlaylistConfig.asset         |  60 ++
- .../Resources/VIPRadioPlaylistConfig.asset.meta    |   8 +
- .../Scripts/Audio/VIPRadioPlaylistConfig.cs        | 119 ++++
- .../Scripts/Audio/VIPRadioPlaylistConfig.cs.meta   |   2 +
- 19 files changed, 1946 insertions(+), 23 deletions(-)
 ```
 
