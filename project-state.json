@@ -9,7 +9,7 @@
     "spatialSyncMode": "Dual-Mode: Online Shared Spatial Anchors + Offline 2-Point Calibration",
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-21"
   },
   "tunables": {
     "maxPlayers": 6,
@@ -5061,6 +5061,36 @@
       "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Zero per-frame GC in input polling (`0 B` when idle; async/file write only on user screenshot trigger) and zero `// ...` placeholders. (3) Keep `bl-24` (`MT-24`) \"in_progress\" until physical Quest 3 15-min soak telemetry runs. (4) Check `Get-Process -Name Unity` before `-batchmode` and run the **Verification Gate** before marking `bl-38` `done`.* * **Depends On:** `MT-31`, `MT-32`, `MT-33`, `MT-34`, `MT-35`, `MT-36`, `MT-37`, `MT-39`, `MT-40`, `MT-41`, `MT-42`, `MT-43`, `MT-44`, `MT-45`, `MT-46`, `MT-47` | **AI Complexity:** Medium (`Gemini Neon`) * **Read First:** `unity/Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs`, `unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs`, `unity/Assets/_Project/Editor/MainGameplaySceneBuilder.cs`, `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`, `unity/Assets/_Project/Editor/ValveIndexProjectConfigurator.cs` * **Single Source of Truth:** `CrossPlatformVRInput.cs` & new `VRScreenshotCaptureController.cs` * **Task:** (1) Solve Valve Index `Menu + Trigger` screenshot failures in OpenXR / Editor Play Mode: expose OpenXR `menuButton` alongside `secondaryButton` (`B`/`Y`) in `CrossPlatformVRInput.cs`, and add a zero-GC `VRScreenshotCaptureController.cs` on `XR Origin` (wired in `MainGameplay.unity` & `DevRoom.unity`) that captures a timestamped PNG whenever the player holds `Menu` (or non-conflicting `Left Secondary B/Y` fallback when OS reserves System/Menu) + pulls `Trigger >= 0.85` for `0.15s` (`1.0s` cooldown, plus desktop `F12`), saving to `builds/Screenshots/BoardToDeathMR_yyyyMMdd_HHmmss.png` on PCVR/Editor and `Application.persistentDataPath/Screenshots/` on Android/Quest 3, playing a camera-shutter click SFX + brief haptic pulse, and listing the screenshot chord on the Pod Controls card. (2) Run full regression (`MT-23` Suite 9 + `MT-31..MT-37` checks) and rebuild fresh `builds/BoardToDeathMR.apk` (with `OculusQuestFeature` disabled) and `builds/PCVR_ValveIndex/BoardToDeathMR.exe`. * **Verification Gate (`QA Gate MT-38`):** Headless test simulating the VR screenshot chord and `F12` trigger asserting a valid non-empty `.png` is written, cooldown prevents double-capture within `1.0s`, idle update allocates `0 B` GC, `MT-23` `6/6 PASS`, `QuestBudgetAuditor` `100% PASS`, and fresh `BoardToDeathMR.apk` + `BoardToDeathMR.exe` hashes recorded in `PENDING_ANTIGRAVITY_PROPOSAL.md`. Mark `bl-38` `done` (keeping `bl-24` `in_progress`, UTF-8 no BOM), commit, and run `scripts/sync-gemini-spec.ps1`.",
       "updatedAt": "2026-12-20 22:30",
       "verificationSummary": "QA Gate MT-38 5/5 PASS (MT38_EXIT=0) + Pre/Post-Build MT-23 Suite 9 6/6 PASS + QuestBudgetAuditor 82/82 PASS (104,744 tris, 0 over-budget, 0 missing mats) + MT-31..MT-37 Full Regression 39/39 PASS (MT-31 10/10, MT-32 6/6, MT-33 5/5, MT-34 4/4, MT-35 5/5, MT-36 5/5, MT-37 4/4) = 50/50 PASS: exposed OpenXR menuButtonAction alongside secondaryButton in CrossPlatformVRInput.cs, added zero-GC VRScreenshotCaptureController.cs on XR Origin (wired in MainGameplay.unity & DevRoom.unity via XROriginSceneHelper.cs; Menu or Left Secondary B/Y + Trigger >=0.85 for 0.15s + desktop F12, 1.0s shared cooldown, 0 B idle GC across 120 ticks, valid PNGs -> builds/Screenshots/ on PCVR/Editor & persistentDataPath/Screenshots/ on Android, mirror_calib_shutter_snap SFX + dual-hand haptics, listed on Pod Controls tab & Controller Diagram card with 0 text overflow), fixed MainGameplaySceneBuilder.cs permanently disabling deprecated Android OculusQuestFeature, and rebuilt fresh release packages: Quest 3/3S ARM64 Vulkan APK (builds/BoardToDeathMR.apk, com.dyip16.boardtodeathmr, 154.20 MB / 161,695,608 bytes, 2026-12-20 22:24:30 -05:00, SHA-256 3CEC7891858D0E2C8B0D30398EF04FF61130BB074D2461EEE9D47C244C26239C, OculusQuestFeature=disabled); Valve Index Win64 OpenXR PCVR (builds/PCVR_ValveIndex/BoardToDeathMR.exe, 372.64 MB across 219 files, .exe 0.64 MB / 667,136 bytes SHA-256 281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1, Assembly-CSharp.dll 2026-12-20 22:27:17 -05:00 SHA-256 B7F67CD542FDA0D5ADEF998D88EB14A7AE4BDB147DDF4A280F596FE1EDAFDA80). adb devices = 0."
+    },
+    {
+      "id": "bl-48",
+      "title": "#### `MT-48` — Default Shopping Playlist Strictly to 'Shopping.mp3' & Auto-Sync VIPRadioPlaylistConfig on Headless APK/PCVR Builds `[Audio & Editor AI]`",
+      "category": "Audio",
+      "priority": "high",
+      "effort": "small",
+      "status": "todo",
+      "createdAt": "2026-12-21 06:10",
+      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Keep the full selectable track catalog in the Dashboard Music Manager UI so either playlist can be customized independently, while removing the 3 Lobby tracks from `musicManager.shoppingPlaylist`. (3) Write `docs/project-state.json` as UTF-8 **without BOM** and write 100% complete code with zero `// ...` placeholders. (4) Check `Get-Process -Name Unity` before `-batchmode` and run the **Verification Gate** before marking `bl-48` `done`.* * **Depends On:** `MT-47` | **AI Complexity:** Low (`Gemini Helium`) * **Read First:** `docs/project-state.json`, `unity/Assets/_Project/Editor/DashboardTunableWatcher.cs`, `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`, `unity/Assets/_Project/Editor/ValveIndexProjectConfigurator.cs` * **Single Source of Truth:** `docs/project-state.json` (`musicManager.shoppingPlaylist`) -> `Resources/VIPRadioPlaylistConfig.asset` * **Task:** (1) Update `musicManager.shoppingPlaylist` in `docs/project-state.json` to `[\"Shopping.mp3\"]` (removing `\"Lobby.mp3\"`, `\"Lobby2.mp3\"`, and `\"A Zombie's Heart.mp3\"` so Pop-Up Shop radios play only `Shopping.mp3` -> `FM Static` -> `Silence` by default, while `lobbyPlaylist` keeps all 3 Lobby tracks and the Dashboard Music Manager UI continues showing the full selectable catalog for both playlists). (2) Invoke `DashboardTunableWatcher.PollNowIfChanged()` (with a forced/unconditional sync helper `DashboardTunableWatcher.ForceSyncAllFromProjectState()`) at the start of both `QuestProjectConfigurator.BuildQuestApk()` and `ValveIndexProjectConfigurator.BuildValveIndexPcvrPackage()` (calling `AssetDatabase.SaveAssets()`) so any playlist or tunable edit saved on `http://localhost:8787/` while Unity Editor was closed is guaranteed baked into `Resources/VIPRadioPlaylistConfig.asset` on every headless APK or PCVR build. (3) Align `MT45MusicManagerAndPlaylistVerification.cs` and `MT47ShopAndGameOverVIPRadioVerification.cs` expected default `shoppingPlaylist` count (`1`: `Shopping.mp3`, cycling `Shopping -> FM Static -> Silence -> Shopping`). * **Verification Gate (`QA Gate MT-48`):** Headless verification asserting: `DashboardTunableWatcher.ForceSyncAllFromProjectState()` sets `VIPRadioPlaylistConfig.LoadDefault().ShoppingClipCount == 1` (`Shopping.mp3` only) and `LobbyClipCount == 3` (`Lobby`, `Lobby2`, `A Zombie's Heart`); Shop `TUNE` button cycles `Shopping -> FM Static -> Silence -> Shopping`; `QA Gate MT-45`, `QA Gate MT-47`, and `MT-23` Suite 9 (`6/6`) pass `100%`; `UTF-8 BOM = False`. Mark `bl-48` `done`, commit, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-49",
+      "title": "#### `MT-49` — Hazmat / Hazard Gloves (player_gloves_hazard_left/right.fbx) Blender 5.3 Finger-Weight Isolation & Live Swap Pose Re-Bind `[Art Modeling & XR AI]`",
+      "category": "Art",
+      "priority": "high",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-21 06:10",
+      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Re-export `player_gloves_hazard_left.fbx` and `player_gloves_hazard_right.fbx` **in place** preserving `.fbx.meta` GUIDs, materials, and `26`-bone / `19`-joint OpenXR rig compatibility, and never touch `E:\\Hunyuan3D`. (3) Write 100% complete Python & C# code with zero `// ...` or `# ...` placeholders. (4) Check `Get-Process -Name Unity` before `-batchmode` and run the **Verification Gate** before marking `bl-49` `done`.* * **Depends On:** `MT-36` | **AI Complexity:** High (`Gemini Neon High`) * **Read First:** `art/scripts/fix_tactical_glove_finger_weights.py`, `unity/Assets/_Project/Editor/GloveSkinningIsolationQAVerification.cs`, `unity/Assets/_Project/Scripts/XR/VRHandPoseBlender.cs`, `unity/Assets/_Project/Scripts/Testing/DevRoomPlayerCosmeticRig.cs` * **Single Source of Truth:** `player_gloves_hazard_left.fbx`, `player_gloves_hazard_right.fbx`, & `VRHandPoseBlender.cs` * **Task:** (1) Inspect `unity/Assets/_Project/Art/Models/player_gloves_hazard_left.fbx` and `player_gloves_hazard_right.fbx` (+ `art/blender/` sources if present) in headless Blender 5.3: ensure both Left and Right Hazard/Hazmat gloves are rigged to the canonical `26`-bone (`19` articulated finger joints) OpenXR hand armature matching `player_gloves_tactical_left/right.fbx` bind-pose axes, and run cleft-blocked multi-source geodesic finger-weight isolation (`art/scripts/fix_tactical_glove_finger_weights.py` extended to process both Tactical and Hazard glove pairs) so **zero (`0`) vertices carry cross-finger bone weights** (`Index*` vertices carry `0.0000` weight from `Middle*`/`Ring*`/`Little*`/`Thumb*`), blending smoothly only along parent-child bones of the same digit and preserving `.fbx.meta` GUIDs & hazard glove material bindings. (2) Verify/update `VRHandPoseBlender.cs` (`SetVisualHandRoot` / bind-pose cache refresh) and `DevRoomPlayerCosmeticRig.cs` / `CoLocatedPlayerRig.cs` so swapping from Tactical Gloves to Hazard Gloves dynamically re-caches all `19` finger joint bind poses and applies `19`-joint weapon grip presets (`Flashlight`, `Revolver`, `Nail Gun`) & isolated index trigger curl with zero wrist twist or finger drift. (3) Extend `GloveSkinningIsolationQAVerification.cs` to audit **all 4 glove FBXs** (`Tactical Left/Right` + `Hazard Left/Right`). * **Verification Gate (`QA Gate MT-49`):** Headless verification asserting across BOTH `player_gloves_hazard_left.fbx` and `player_gloves_hazard_right.fbx`: `.fbx.meta` GUIDs preserved, `smrBones == 26`, `boundJoints == 19/19`, `crossFingerVerts == 0`, `maxIndexChainDisp <= 2.000 mm` when `Middle/Ring/Little` curl `85 deg` with `Index` at `0 deg`, live runtime swap Tactical -> Hazard re-binds `19/19` joints cleanly in `VRHandPoseBlender`, `QuestBudgetAuditor` passes `100%` (`0` missing mats, `0` over-budget), and `MT-23` Suite 9 passes `6/6`. Mark `bl-49` `done` (UTF-8 no BOM), commit, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-50",
+      "title": "#### `MT-50` — Dashboard Release Build Manager UI & API (One-Click Build / Delete Latest Quest 3 APK & Valve Index PCVR EXE) `[DevOps AI]`",
+      "category": "DevOps",
+      "priority": "high",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-21 06:10",
+      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Never run two competing listeners on port `8787` — update `scripts/start-dashboard.ps1` cleanly and cycle the single existing `localhost:8787` PowerShell listener once at the end so `/api/builds/*` endpoints are live. (3) Enforce `Get-Process -Name Unity` lock check before launching headless builds and never touch `E:\\Hunyuan3D`. (4) Write 100% complete PowerShell, HTML, JS, & CSS code with zero `// ...` or `# ...` placeholders. * **Depends On:** `MT-48`, `MT-49` | **AI Complexity:** Medium (`Gemini Neon`) * **Read First:** `scripts/start-dashboard.ps1`, `dashboard/index.html`, `dashboard/app.js`, `dashboard/styles.css` * **Single Source of Truth:** `scripts/start-dashboard.ps1` (`/api/builds/status`, `/api/builds/run`, `/api/builds/delete`) & `dashboard/app.js` * **Task:** (1) Extend `scripts/start-dashboard.ps1` with three JSON REST endpoints for `builds/BoardToDeathMR.apk` and `builds/PCVR_ValveIndex/BoardToDeathMR.exe` (`builds/PCVR_ValveIndex/`): `GET /api/builds/status` (returns existence, size in MB, lastWrite timestamp, SHA-256 cached by lastWriteTime, whether a Unity Editor process is currently open, active background build job state `idle|running|succeeded|failed`, target, elapsed seconds, and last `40` lines of `builds/dashboard_build.log`); `POST /api/builds/run` (`target: \"apk\" | \"pcvr\" | \"both\"` — rejects safely with `HTTP 409` if Unity Editor or another build is already running, otherwise launches background headless Unity `6000.3.30f1` `-batchmode -nographics -quit` calling `QuestProjectConfigurator.BuildQuestApk` and/or `ValveIndexProjectConfigurator.BuildValveIndexPcvrPackage` logging to `builds/dashboard_build.log`); and `POST /api/builds/delete` (`target: \"apk\" | \"pcvr\" | \"both\"` — rejects if a build is actively running, deletes `builds/BoardToDeathMR.apk` and/or `builds/PCVR_ValveIndex/` cleanly, and returns refreshed status). (2) Add a **📦 Release Builds (APK / PCVR EXE)** card/toolbar in `dashboard/index.html`, `dashboard/app.js`, and `dashboard/styles.css` showing live Quest 3 `.apk` and Valve Index `.exe` status badges, sizes, timestamps, SHA-256 prefixes, live progress/log drawer while building, one-click **Build Quest APK**, **Build PCVR EXE**, and **Build Both** buttons, and confirmation-guarded **Delete APK** / **Delete PCVR Build** buttons. (3) Cleanly restart the single `scripts/start-dashboard.ps1` background listener on `http://localhost:8787/` (verifying strictly `1` process listening on port `8787`). * **Verification Gate (`QA Gate MT-50`):** Automated PowerShell HTTP verification against live `http://localhost:8787/`: `GET /` (`HTTP 200` with Release Builds UI), `GET /api/builds/status` (`HTTP 200`, valid JSON reporting `apk` & `pcvr` metadata and `unityRunning` flag), test `POST /api/builds/delete` dry-guard / temp-file or non-destructive endpoint validation + open-process conflict check (`strictly 1` listener on port `8787`), and `docs/project-state.json` `UTF-8 BOM = False`. Mark `bl-50` `done`, commit, and run `scripts/sync-gemini-spec.ps1`."
     }
   ],
   "sfxStudio": {
@@ -8951,9 +8981,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-20 22:18:12"
+      "lastScannedAt": "2026-12-21 06:10:19"
     },
-    "lastScannedAt": "2026-12-20 22:18:12"
+    "lastScannedAt": "2026-12-21 06:10:19"
   },
   "musicManager": {
     "catalog": [
@@ -9006,10 +9036,7 @@
       "A Zombie's Heart.mp3"
     ],
     "shoppingPlaylist": [
-      "Shopping.mp3",
-      "Lobby.mp3",
-      "Lobby2.mp3",
-      "A Zombie's Heart.mp3"
+      "Shopping.mp3"
     ],
     "gameOverLockedTrack": "Zombie Game Over.wav",
     "roundEndUrgentTrack": "RoundEnd.mp3",
@@ -9023,6 +9050,6 @@
     "shopMaxRadiusFt": 5.4,
     "gameOverVolume": 0.52,
     "gameOverMinRadiusFt": 11.5,
-    "gameOverMaxRadiusFt": 92.0
+    "gameOverMaxRadiusFt": 92
   }
 }

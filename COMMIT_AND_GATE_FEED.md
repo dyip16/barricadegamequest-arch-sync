@@ -1,14 +1,27 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T22:57:29-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7dd02ba8b604d29448adeaeb7281406d50938c9e`
+- **Generated:** `2026-12-21T06:14:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2692d2b80fe197d9607775dee657eb4c3789a229`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset
+?? unity/Assets/_Project/Editor/_TempSoloVRQuickPlaythrough.cs
+?? unity/Assets/_Project/Editor/_TempSoloVRQuickPlaythrough.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2692d2b` — chore(backlog): seed bl-48, bl-49, and bl-50 (MT-48..MT-50)
+- **Commit SHA:** `2692d2b80fe197d9607775dee657eb4c3789a229`
+- **Timestamp:** `2026-12-21T06:14:40-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 43 +++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 35 insertions(+), 8 deletions(-)
+```
 
 ### `7dd02ba` — MT-47 (bl-47): Localized owner-gated tunable Shop VIP Radios and wide medium-volume locked Game Over VIP Radio
 - **Commit SHA:** `7dd02ba8b604d29448adeaeb7281406d50938c9e`
@@ -464,15 +477,5 @@
  .../Scripts/Gameplay/BonusObjectiveManager.cs      |   141 +-
  .../Scripts/XR/ProceduralVRRoomGenerator.cs        |   246 +-
  7 files changed, 22437 insertions(+), 21718 deletions(-)
-```
-
-### `bd248a3` — chore(backlog): seed MT-31..MT-38 playtest upgrade cards (bl-31..bl-38)
-- **Commit SHA:** `bd248a3f83503621b6bea2e1ad1d21d856ba5686`
-- **Timestamp:** `2026-12-20T19:34:43-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 18020 +++++++++++++++++++++++-----------------------
- 1 file changed, 8955 insertions(+), 9065 deletions(-)
 ```
 
