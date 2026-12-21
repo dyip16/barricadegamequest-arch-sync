@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T14:23:47-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `6d4fbdcd9cc9fb896245f5084524be28d237f8cc`
+- **Generated:** `2026-12-21T14:28:58-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `77510f69c5c52f8bfca4809867eaa2a9f33f36de`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `77510f6` — qa(visual): implement MT-84 re-staged 13-shot 1920x1080 GPU visual proof suite & clean git verification
+- **Commit SHA:** `77510f69c5c52f8bfca4809867eaa2a9f33f36de`
+- **Timestamp:** `2026-12-21T14:28:54-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       | 217 ++++++++++++++++++---
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |   8 +-
+ 3 files changed, 200 insertions(+), 29 deletions(-)
+```
 
 ### `6d4fbdc` — feat(shop): implement MT-83 diegetic 1-item 3D carousel Pop-Up Market & tabletop purchase drop
 - **Commit SHA:** `6d4fbdcd9cc9fb896245f5084524be28d237f8cc`
@@ -324,30 +336,5 @@
  unity/Assets/_Project/Scenes/MainGameplay.unity    | 54668 +++++++++----------
  .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |     7 +-
  24 files changed, 28497 insertions(+), 27352 deletions(-)
-```
-
-### `a9f9c9c` — feat(MT-67): Die-cut 3D illustrated BOARD TO DEATH hero board (2048px + neon emission) & rope-swinging PART_MR_Badge
-- **Commit SHA:** `a9f9c9c496181217e2bf840df733526f670ebfb1`
-- **Timestamp:** `2026-12-21T11:24:50-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/blender/titlecard_board_to_death_mr.blend      |     4 +-
- art/scripts/build_illustrated_titlecard_3d.py      |   658 +
- docs/project-state.json                            |   502 +-
- .../Art/Materials/Mat_TitleCard_Illustrated.mat    |    74 +
- .../Materials/Mat_TitleCard_Illustrated.mat.meta   |     8 +
- .../Art/Models/UI/titlecard_board_to_death_mr.fbx  |     4 +-
- .../UI/tex_titlecard_board_to_death_mr.png         |     3 +
- .../UI/tex_titlecard_board_to_death_mr.png.meta    |   130 +
- .../tex_titlecard_board_to_death_mr_emission.png   |     3 +
- ...x_titlecard_board_to_death_mr_emission.png.meta |   130 +
- ...7IllustratedTitleCardAndRopeMRQAVerification.cs |   294 +
- ...stratedTitleCardAndRopeMRQAVerification.cs.meta |     2 +
- .../_Project/Editor/TitleCardPrefabBuilder.cs      |    96 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 47264 ++++++++++---------
- .../Scripts/Gameplay/TitleCardIdleAnimator.cs      |    44 +-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |    17 +
- 16 files changed, 25432 insertions(+), 23801 deletions(-)
 ```
 
