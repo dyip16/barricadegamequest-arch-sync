@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T07:27:42-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `89dc57801c69b9ae61d36401aa5de926214e4c27`
+- **Generated:** `2026-12-21T07:36:02-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `658b7397b27c7527c08b122a973224972c495b63`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `658b739` — feat(rendering,lighting): MT-51 procedural multi-room real-time cast shadows and GPU shadow QA gate
+- **Commit SHA:** `658b7397b27c7527c08b122a973224972c495b63`
+- **Timestamp:** `2026-12-21T07:35:58-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     6 +-
+ unity/Assets/Settings/Mobile_RPAsset.asset         |     2 +-
+ unity/Assets/Settings/PC_RPAsset.asset             |     2 +-
+ .../Editor/MT51ProceduralShadowsQAVerification.cs  |   372 +
+ .../MT51ProceduralShadowsQAVerification.cs.meta    |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    14 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 51854 +++++++++----------
+ .../Scripts/XR/ProceduralVRRoomGenerator.cs        |    20 +-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |    23 +-
+ 9 files changed, 26342 insertions(+), 25953 deletions(-)
+```
 
 ### `89dc578` — chore(backlog): seed bl-57 (spotlight shadows/blackout), bl-58 (Game Over board wall clearance), bl-59 (13-shot screencaps)
 - **Commit SHA:** `89dc57801c69b9ae61d36401aa5de926214e4c27`
@@ -430,23 +448,5 @@
  .../MT39FurnitureMasterAtlasQAVerification.cs      |  383 ++++++
  .../MT39FurnitureMasterAtlasQAVerification.cs.meta |    2 +
  13 files changed, 2702 insertions(+), 2 deletions(-)
-```
-
-### `2fb2c4b` — MT-37 (bl-37): Unstick exterior lobby zombies from pine trees & add 3D carved timber station frames
-- **Commit SHA:** `2fb2c4b15d0861263cf62818b31ae9d2dd1e8299`
-- **Timestamp:** `2026-12-20T21:08:56-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            |     6 +-
- .../Art/Materials/Cabin/mat_cabin_wrought_iron.mat |    68 +
- .../Cabin/mat_cabin_wrought_iron.mat.meta          |     8 +
- ...MT37CabinLobbyZombiesAndFramesQAVerification.cs |   508 +
- ...abinLobbyZombiesAndFramesQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |   306 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 59387 ++++++++++---------
- .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |   129 +-
- 9 files changed, 33797 insertions(+), 26618 deletions(-)
 ```
 
