@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `334b621817ffde2de9698872fe21e99cc3b61c95`
-> - **Generated Timestamp:** `2026-12-21T15:21:32-05:00`
+> - **Parent Private Commit:** `c4e11c23124a3c4448ff7cd9a687b9a5c883f927`
+> - **Generated Timestamp:** `2026-12-21T15:28:54-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -280,7 +280,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`185` Scripts)
+### 2.2 Complete C# Script API Specifications (`187` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1025,6 +1025,20 @@ EditorBuildSettings:
   - `public static class MT85PersistentPlayerIdentityAndWalletQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-85 (Persistent GUID & Wallet Reconnect)")] public static void RunQAGateMT85()`
+
+#### `Assets/_Project/Editor/MT88DarkOakPlankFramesQAVerification.cs` (433 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT88DarkOakPlankFramesQAVerification`
+  - `MT88DarkOakPlankFramesQAVerification.private struct CheckResult`
+- **Public / Serialized Fields & Properties:**
+  - `public string id`
+  - `public bool passed`
+  - `public string details`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-88 (3D Dark Oak Plank Frames)", false, 288)] public static void RunFromMenu()`
+  - `public static void RunQAGateMT88()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1915,7 +1929,7 @@ EditorBuildSettings:
   - `public void ToggleOverlay()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `Update`, `OnGUI`
 
-#### `Assets/_Project/Scripts/Core/RuntimeMaterialCache.cs` (488 lines)
+#### `Assets/_Project/Scripts/Core/RuntimeMaterialCache.cs` (586 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Imports:** `System`, `System.Collections.Generic`, `UnityEngine`
 - **Types:**
@@ -1930,6 +1944,9 @@ EditorBuildSettings:
   - `public static Material PassthroughDepthOccluder { get; }`
   - `public static Material MRHazardWarningBox { get; }`
   - `public static Material Fredoka3DText { get; }`
+  - `public static Material DarkOakWood { get; }`
+  - `public static Material DarkOakBevel { get; }`
+  - `public static Material WroughtIron { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static Material GetTintedUnlit(Color color)`
   - `public static Material GetTintedToon(Color color)`
@@ -2311,9 +2328,9 @@ EditorBuildSettings:
   - `public static GameObject CreateFallbackModularCrate(Vector3 position, GameObject[] furniturePool)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (1877 lines)
+#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (1889 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class GameOverLeaderboardUI : MonoBehaviour`
   - `GameOverLeaderboardUI.private struct PortalObstacleXZ`
@@ -2419,9 +2436,9 @@ EditorBuildSettings:
   - `public void TriggerPurchaseCelebration(HapticHandTarget hand = HapticHandTarget.BothHands)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`, `OnTriggerEnter`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (1324 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (1333 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class LobbyFloatingPodManager : MonoBehaviour`
   - `LobbyFloatingPodManager.private sealed class PodSubTabState`
@@ -3287,9 +3304,9 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2038 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2114 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
   - `[DefaultExecutionOrder(-20)] public class SessionLaunchGateController : MonoBehaviour`
   - `SessionLaunchGateController.private struct CachedLightState`
@@ -4194,6 +4211,18 @@ EditorBuildSettings:
   - `public void CycleClip(int delta)`
   - `public void PlayClip(int index)`
 - **Lifecycle Hooks Implemented:** `Start`, `Update`, `OnEnable`, `OnDisable`, `OnDestroy`
+
+#### `Assets/_Project/Scripts/UI/DarkOakPlankFrameBuilder.cs` (245 lines)
+- **Namespace:** `BarricadeGameQuest.UI`
+- **Key Imports:** `BarricadeGameQuest.Core`
+- **Types:**
+  - `public static class DarkOakPlankFrameBuilder`
+- **Public / Serialized Fields & Properties:**
+  - `public const string FrameRootName = "DarkOakPlankFrame"`
+  - `public const int IgnoreRaycastLayer = 2`
+- **Public / Protected / Internal Methods:**
+  - `public static Transform AttachOrUpdateFrame( Transform panelRoot, float innerWidthMeters, float innerHeightMeters, float plankWidthMeters = 0.052f, float plankDepthMeters = 0.042f, bool includeIronCorners = true)`
+  - `public static Transform AttachOrUpdateFrame( Transform panelRoot, Vector3 localCenter, float innerWidthMeters, float innerHeightMeters, float plankWidthMeters = 0.052f, float plankDepthMeters = 0.042f, bool includeIronCorners = true)`
 
 #### `Assets/_Project/Scripts/UI/Fredoka3DMeshText.cs` (481 lines)
 - **Namespace:** `BarricadeGameQuest.UI`

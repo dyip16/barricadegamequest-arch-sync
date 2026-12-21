@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T15:21:32-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `334b621817ffde2de9698872fe21e99cc3b61c95`
+- **Generated:** `2026-12-21T15:28:54-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c4e11c23124a3c4448ff7cd9a687b9a5c883f927`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c4e11c2` — feat(ui): implement MT-88 reusable 3D dark oak plank frame builder across hovering UI boxes
+- **Commit SHA:** `c4e11c23124a3c4448ff7cd9a687b9a5c883f927`
+- **Timestamp:** `2026-12-21T15:28:50-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ .../Editor/MT88DarkOakPlankFramesQAVerification.cs | 432 +++++++++++++++++++++
+ .../MT88DarkOakPlankFramesQAVerification.cs.meta   |   2 +
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |  98 +++++
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  18 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  27 +-
+ .../Gameplay/SessionLaunchGateController.cs        | 100 ++++-
+ .../Scripts/UI/DarkOakPlankFrameBuilder.cs         | 244 ++++++++++++
+ .../Scripts/UI/DarkOakPlankFrameBuilder.cs.meta    |   2 +
+ 9 files changed, 901 insertions(+), 26 deletions(-)
+```
 
 ### `334b621` — feat(lighting): implement bl-87 anti-washout Screen 0 Title Card keylights & second hanging Title Card over Lobby Mirror
 - **Commit SHA:** `334b621817ffde2de9698872fe21e99cc3b61c95`
@@ -287,17 +305,5 @@
 ```text
  docs/project-state.json | 18650 +++++++++++++++++++++++-----------------------
  1 file changed, 9229 insertions(+), 9421 deletions(-)
-```
-
-### `60007f1` — MT-72 (bl-72): Re-staged 13-shot 1920x1080 GPU visual proof screencap suite and proud MR FRAGILE badge
-- **Commit SHA:** `60007f15de3b13efe688773a553297cd00293c9c`
-- **Timestamp:** `2026-12-21T11:48:04-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       | 135 +++++++++++++++++----
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |   7 +-
- 3 files changed, 119 insertions(+), 31 deletions(-)
 ```
 
