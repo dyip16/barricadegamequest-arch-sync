@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `bb4562567c58df98af3b4e57693dcedd7805949f`
-> - **Generated Timestamp:** `2026-12-21T14:01:32-05:00`
+> - **Parent Private Commit:** `4e7774593dc93bf840354609fe5f849649648892`
+> - **Generated Timestamp:** `2026-12-21T14:03:47-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -878,7 +878,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Pre-Lobby Spotlight Shadow & Blackout Verification (QA Gate MT-57)", false, 257)] public static void RunQAGateMT57()`
 
-#### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (572 lines)
+#### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (721 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2302,7 +2302,7 @@ EditorBuildSettings:
   - `public static GameObject CreateFallbackModularCrate(Vector3 position, GameObject[] furniturePool)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (1845 lines)
+#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (1877 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Types:**

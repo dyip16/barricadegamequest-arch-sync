@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T14:01:32-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `bb4562567c58df98af3b4e57693dcedd7805949f`
+- **Generated:** `2026-12-21T14:03:47-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `4e7774593dc93bf840354609fe5f849649648892`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `4e77745` — fix(ui): separate Game Over helper-text row Y-band and ground floor VIP radio feet (MT-81 / bl-81)
+- **Commit SHA:** `4e7774593dc93bf840354609fe5f849649648892`
+- **Timestamp:** `2026-12-21T14:03:43-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ ...MT58GameOverBoardWallClearanceQAVerification.cs | 151 ++++++++++++++++++++-
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  42 +++++-
+ 3 files changed, 192 insertions(+), 9 deletions(-)
+```
 
 ### `bb45625` — feat(xr-ui): add dark comic-ink outline and drop-shadow contrast to MR FRAGILE portal text (MT-80 / bl-80)
 - **Commit SHA:** `bb4562567c58df98af3b4e57693dcedd7805949f`
@@ -332,16 +344,5 @@
 ```text
  docs/project-state.json | 78 +++++++++++++++++++++++++++++++++++--------------
  1 file changed, 56 insertions(+), 22 deletions(-)
-```
-
-### `0d1d0fb` — MT-68 (bl-68): Re-staged 13-shot 1920x1080 GPU visual proof screencap suite & zero-glitch verification
-- **Commit SHA:** `0d1d0fb5d83202335217c2a0b1f3a6c0f3c7820f`
-- **Timestamp:** `2026-12-21T10:22:58-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       | 513 ++++++++++++++++-----
- 2 files changed, 397 insertions(+), 124 deletions(-)
 ```
 
