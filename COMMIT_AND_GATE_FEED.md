@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T08:40:05-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a406389e695b5e950f775ab41c320b67d94e3201`
+- **Generated:** `2026-12-21T08:43:19-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `f0f24622d5b4c72122a881abc9e163615ff61158`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `f0f2462` — feat(dashboard): MT-61 3D hover spinning turntable pop-out & new-tab 3D inspector (viewer3d.html)
+- **Commit SHA:** `f0f24622d5b4c72122a881abc9e163615ff61158`
+- **Timestamp:** `2026-12-21T08:43:15-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js        | 340 +++++++++++++++++++++++++++++++-
+ dashboard/index.html    |  17 ++
+ dashboard/styles.css    | 118 +++++++++++
+ dashboard/viewer3d.html | 426 ++++++++++++++++++++++++++++++++++++++++
+ dashboard/viewer3d.js   | 512 ++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/project-state.json |   8 +-
+ 6 files changed, 1409 insertions(+), 12 deletions(-)
+```
 
 ### `a406389` — feat(dashboard): MT-60 Blender 5.3 textured GLB exporter, offline Three.js bundle & GLB MIME support
 - **Commit SHA:** `a406389e695b5e950f775ab41c320b67d94e3201`
@@ -326,25 +341,5 @@
 ```text
  docs/project-state.json | 43 +++++++++++++++++++++++++++++++++++--------
  1 file changed, 35 insertions(+), 8 deletions(-)
-```
-
-### `7dd02ba` — MT-47 (bl-47): Localized owner-gated tunable Shop VIP Radios and wide medium-volume locked Game Over VIP Radio
-- **Commit SHA:** `7dd02ba8b604d29448adeaeb7281406d50938c9e`
-- **Timestamp:** `2026-12-20T22:57:21-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            |     6 +-
- .../Editor/HardeningBatchHQAVerification.cs        |     9 +-
- .../MT19SpatialAudioAndOcclusionVerification.cs    |     7 +-
- .../MT47ShopAndGameOverVIPRadioVerification.cs     |   322 +
- ...MT47ShopAndGameOverVIPRadioVerification.cs.meta |     2 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 51322 ++++++++++---------
- .../_Project/Scripts/Audio/AudioOcclusionProbe.cs  |     1 +
- .../_Project/Scripts/Audio/BGMusicManager.cs       |    28 +-
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |    48 +-
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |   133 +-
- 11 files changed, 26188 insertions(+), 25691 deletions(-)
 ```
 
