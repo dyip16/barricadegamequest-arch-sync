@@ -1,63 +1,45 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T13:13:30-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a7a78d5238f94c01fa61f714f2cd56b876e8d23e`
+- **Generated:** `2026-12-21T13:15:19-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `48e17e3582377e6bd19b7ea9a20c862e571dd6e1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_stone.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_trim_wood.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs_dark.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wrought_iron.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
- M unity/Assets/_Project/Art/Materials/Mat_CabinPine_Foliage.mat
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Dining_Table.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Dresser.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Loveseat.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Shelf.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Side_Table.prefab
- M unity/Assets/_Project/Prefabs/Furniture/Plank_Oak.prefab
- M unity/Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab
- M unity/Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab
- M unity/Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab
- M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
- M unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset
- M unity/Assets/_Project/Scenes/MainGameplay.unity
-?? "dashboard/previews/audio/Department Store.mp3"
-?? "dashboard/previews/audio/Undead Aisles.mp3"
-?? dashboard/previews/audio/department_store.mp3
-?? dashboard/previews/audio/undead_aisles.mp3
-?? "music/Department Store.mp3"
-?? "music/Undead Aisles.mp3"
-?? unity/Assets/_Project/Art/Fonts.meta
-?? unity/Assets/_Project/Art/Materials/Mat_CabinPine_Bark.mat
-?? unity/Assets/_Project/Art/Materials/Mat_CabinPine_Bark.mat.meta
-?? unity/Assets/_Project/Art/Textures/UI.meta
-?? "unity/Assets/_Project/Audio/Music/Department Store.mp3"
-?? "unity/Assets/_Project/Audio/Music/Department Store.mp3.meta"
-?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3"
-?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3.meta"
-?? unity/Assets/_Project/Resources/Fonts.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `48e17e3` — chore(mt-74): commit MT-66..MT-70 music/material assets & clean incidental Unity YAML churn
+- **Commit SHA:** `48e17e3582377e6bd19b7ea9a20c862e571dd6e1`
+- **Timestamp:** `2026-12-21T13:15:13-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/previews/audio/department_store.mp3      |   3 +
+ dashboard/previews/audio/undead_aisles.mp3         |   3 +
+ docs/project-state.json                            |   4 +-
+ music/Department Store.mp3                         |   3 +
+ music/Undead Aisles.mp3                            |   3 +
+ unity/Assets/_Project/Art/Fonts.meta               |   8 +
+ .../_Project/Art/Materials/Mat_CabinPine_Bark.mat  |  68 ++++
+ .../Art/Materials/Mat_CabinPine_Bark.mat.meta      |   8 +
+ .../Art/Materials/Mat_CabinPine_Foliage.mat        |   6 +
+ unity/Assets/_Project/Art/Textures/UI.meta         |   8 +
+ .../_Project/Audio/Music/Department Store.mp3      |   3 +
+ .../_Project/Audio/Music/Department Store.mp3.meta |  23 ++
+ .../Assets/_Project/Audio/Music/Undead Aisles.mp3  |   3 +
+ .../_Project/Audio/Music/Undead Aisles.mp3.meta    |  23 ++
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       | 364 ++++++++++-----------
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |  30 +-
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  18 +-
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  30 +-
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  18 +-
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  18 +-
+ unity/Assets/_Project/Resources/Fonts.meta         |   8 +
+ .../Resources/VIPRadioPlaylistConfig.asset         |   6 +
+ 22 files changed, 455 insertions(+), 203 deletions(-)
+```
 
 ### `a7a78d5` — chore(backlog): seed bl-74..bl-78 pre-release hygiene, physical radio plunger & visual polish
 - **Commit SHA:** `a7a78d5238f94c01fa61f714f2cd56b876e8d23e`
@@ -430,18 +412,5 @@
 ```text
  docs/project-state.json | 246 ++++++++----------------------------------------
  1 file changed, 39 insertions(+), 207 deletions(-)
-```
-
-### `1df4470` — MT-62 (bl-62): Add Upgrade Backlog multi-key sorting toolbar & pure derived-view comparators
-- **Commit SHA:** `1df4470167899c227a7a71020b3336e9baf7f466`
-- **Timestamp:** `2026-12-21T08:47:04-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js        | 253 +++++++++++++++++++++++++++++++++++++++++-------
- dashboard/index.html    |  29 +++++-
- dashboard/styles.css    |  48 +++++++++
- docs/project-state.json |   8 +-
- 4 files changed, 300 insertions(+), 38 deletions(-)
 ```
 
