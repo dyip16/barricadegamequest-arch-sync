@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T18:49:14-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8b5324004a0c8aae52c598ed0352217922791e29`
+- **Generated:** `2026-12-20T19:34:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `bd248a3f83503621b6bea2e1ad1d21d856ba5686`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `bd248a3` — chore(backlog): seed MT-31..MT-38 playtest upgrade cards (bl-31..bl-38)
+- **Commit SHA:** `bd248a3f83503621b6bea2e1ad1d21d856ba5686`
+- **Timestamp:** `2026-12-20T19:34:43-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 18020 +++++++++++++++++++++++-----------------------
+ 1 file changed, 8955 insertions(+), 9065 deletions(-)
+```
 
 ### `8b53240` — Phase 8 TC-01/TC-02/RB-04/RB-05: 3D Board to Death MR Title Card, 360-deg black boot void, Lobby Hero sign & Layers 1-2 rebrand (QA Gate TC-RB05 28/28 PASS)
 - **Commit SHA:** `8b5324004a0c8aae52c598ed0352217922791e29`
