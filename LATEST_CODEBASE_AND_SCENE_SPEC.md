@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `43025f312a651358c616332bec3c3873890692c2`
-> - **Generated Timestamp:** `2026-12-21T17:10:43-05:00`
+> - **Parent Private Commit:** `cf84d89680b5e189e3e9e053d7501bf51f96767e`
+> - **Generated Timestamp:** `2026-12-21T17:18:00-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -920,7 +920,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-64 (Glove Bounds & Belt Hover Polish)")] public static void RunQAGateMT64()`
 
-#### `Assets/_Project/Editor/MT65MRHazardBoxAndVisibleRadioTuneQAVerification.cs` (536 lines)
+#### `Assets/_Project/Editor/MT65MRHazardBoxAndVisibleRadioTuneQAVerification.cs` (546 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1781,7 +1781,7 @@ EditorBuildSettings:
   - `public static AcousticReverbProfile GetProfile(AcousticEnvironmentType env)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `Start`, `Update`
 
-#### `Assets/_Project/Scripts/Audio/VIPRadioInteractiveTuner.cs` (924 lines)
+#### `Assets/_Project/Scripts/Audio/VIPRadioInteractiveTuner.cs` (934 lines)
 - **Namespace:** `BarricadeGameQuest.Audio`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1809,12 +1809,12 @@ EditorBuildSettings:
   - `public bool includeStaticStop = true`
   - `public bool includeSilenceStop = true`
   - `[Range(0f, 1f)] public float standaloneVolume = VIPRadioAudioProfile.ShopRadioVolume`
-  - `[Header("Diegetic Front-Panel 3D Mount (Local Space — +Z Front Speaker Grille Side, MT-91)")] public Vector3 tunerLocalOffset = Vector3.zero`
+  - `[Header("Diegetic Front-Panel 3D Mount (Local Space — +Z Front Speaker Grille Side, MT-91 / MT-100)")] public Vector3 tunerLocalOffset = Vector3.zero`
   - `public Vector3 tunerLocalEulerAngles = new Vector3(0f, 180f, 0f)`
-  - `public Vector3 prevButtonLocalOffset = new Vector3(0.041f, 0.158f, -0.089f)`
-  - `public Vector3 nextButtonLocalOffset = new Vector3(0.112f, 0.158f, -0.089f)`
-  - `public Vector3 frontButtonScale = new Vector3(0.052f, 0.052f, 0.016f)`
-  - `public Vector3 stationLabelLocalOffset = new Vector3(0.078f, 0.118f, -0.074f)`
+  - `public Vector3 prevButtonLocalOffset = new Vector3(0.044f, 0.128f, -0.088f)`
+  - `public Vector3 nextButtonLocalOffset = new Vector3(0.110f, 0.128f, -0.088f)`
+  - `public Vector3 frontButtonScale = new Vector3(0.036f, 0.034f, 0.014f)`
+  - `public Vector3 stationLabelLocalOffset = new Vector3(0.0f, 0.228f, -0.087f)`
   - `public Color tuneButtonColor = new Color(0.86f, 0.56f, 0.14f, 1f)`
   - `public Func<ulong, bool> CanActorTunePredicate`
   - `public Func<ulong> LocalActorClientIdResolver`

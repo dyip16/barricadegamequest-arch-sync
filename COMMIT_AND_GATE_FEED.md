@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T17:10:43-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `43025f312a651358c616332bec3c3873890692c2`
+- **Generated:** `2026-12-21T17:18:00-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `cf84d89680b5e189e3e9e053d7501bf51f96767e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,63 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `cf84d89` — feat(audio,art): implement bl-100 knob-clear VIP Radio buttons & 100% <=450 KB dashboard GLBs
+- **Commit SHA:** `cf84d89680b5e189e3e9e053d7501bf51f96767e`
+- **Timestamp:** `2026-12-21T17:17:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../previews/models/asset-CHARM-Golden_Nail.glb    |   4 +-
+ .../previews/models/asset-CHARM-Lucky_Dice.glb     |   4 +-
+ .../previews/models/asset-CHARM-Mini_Skull.glb     |   4 +-
+ .../previews/models/asset-COS-Funny_Glasses.glb    |   4 +-
+ .../models/asset-COS-Hazard_Glove_Left.glb         |   4 +-
+ dashboard/previews/models/asset-COS-Party_Hat.glb  |   4 +-
+ dashboard/previews/models/asset-COS-Pirate_Hat.glb |   4 +-
+ .../previews/models/asset-COS-Player_Cat_Ears.glb  |   4 +-
+ .../previews/models/asset-COS-Player_Crown.glb     |   2 +-
+ .../models/asset-COS-Tactical_Glove_Left.glb       |   2 +-
+ .../models/asset-COS-Tactical_Toolbelt.glb         |   2 +-
+ .../previews/models/asset-COS-Traffic_Cone.glb     |   4 +-
+ dashboard/previews/models/asset-COS-Wristwatch.glb |   4 +-
+ .../previews/models/asset-CURR-ZToken_Coin.glb     |   2 +-
+ dashboard/previews/models/asset-FURN-Armchair.glb  |   4 +-
+ dashboard/previews/models/asset-FURN-Bed.glb       |   4 +-
+ dashboard/previews/models/asset-FURN-Chair.glb     |   4 +-
+ .../previews/models/asset-FURN-Dining_Table.glb    |   4 +-
+ dashboard/previews/models/asset-FURN-Dresser.glb   |   4 +-
+ dashboard/previews/models/asset-FURN-Loveseat.glb  |   4 +-
+ dashboard/previews/models/asset-FURN-Shelf.glb     |   4 +-
+ .../previews/models/asset-FURN-Side_Table.glb      |   4 +-
+ .../models/asset-HELD-Fire_Extinguisher.glb        |   4 +-
+ .../previews/models/asset-HELD-Flashlight.glb      |   4 +-
+ .../previews/models/asset-RANGED-Flaregun.glb      |   2 +-
+ dashboard/previews/models/asset-RANGED-Nailgun.glb |   4 +-
+ dashboard/previews/models/asset-RANGED-Pistol.glb  |   4 +-
+ dashboard/previews/models/asset-RANGED-Shotgun.glb |   4 +-
+ .../models/asset-SPECIAL-Cabin_Fireplace.glb       |   4 +-
+ .../models/asset-SPECIAL-Cabin_Wall_Sconce.glb     |   4 +-
+ .../previews/models/asset-SPECIAL-Drop_Crate.glb   |   4 +-
+ .../previews/models/asset-SPECIAL-Fusebox.glb      |   2 +-
+ .../previews/models/asset-SPECIAL-Popup_Shop.glb   |   4 +-
+ .../asset-SPECIAL-TitleCard_BoardToDeathMR.glb     |   4 +-
+ .../previews/models/asset-SPECIAL-VIPRadio.glb     |   4 +-
+ .../previews/models/asset-SPECIAL-Wall_Mount.glb   |   4 +-
+ .../models/asset-UI-Controller_Quest3_Touch.glb    |   4 +-
+ .../models/asset-UI-Controller_Valve_Index.glb     |   4 +-
+ dashboard/previews/models/asset-ZOM-BRUTEE.glb     |   4 +-
+ dashboard/previews/models/asset-ZOM-PINATA.glb     |   2 +-
+ dashboard/previews/models/asset-ZOM-SQUIRTS.glb    |   4 +-
+ dashboard/previews/models/asset-ZOM-TRACKSUIT.glb  |   4 +-
+ .../previews/models/asset-ZOM-WATERCOOLER.glb      |   4 +-
+ dashboard/previews/models/models-manifest.json     | 146 ++++++++++----------
+ docs/project-state.json                            |   5 +-
+ scripts/export_dashboard_glbs.py                   | 148 +++++++++++++++------
+ ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |  12 +-
+ .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |  30 +++--
+ 48 files changed, 290 insertions(+), 209 deletions(-)
+```
 
 ### `43025f3` — feat(ui): implement bl-99 Game Over ribbon contrast/badges & Pop-Up Shop mini-radio/seam polish
 - **Commit SHA:** `43025f312a651358c616332bec3c3873890692c2`
@@ -305,20 +362,5 @@
  .../Editor/MT59VisualProofScreencapRunner.cs       | 217 ++++++++++++++++++---
  .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |   8 +-
  3 files changed, 200 insertions(+), 29 deletions(-)
-```
-
-### `6d4fbdc` — feat(shop): implement MT-83 diegetic 1-item 3D carousel Pop-Up Market & tabletop purchase drop
-- **Commit SHA:** `6d4fbdcd9cc9fb896245f5084524be28d237f8cc`
-- **Timestamp:** `2026-12-21T14:23:43-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     4 +-
- .../Editor/MT17ShopAndGrabOwnershipVerification.cs |   203 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |     1 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 45413 ++++++++++---------
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |   789 +-
- .../Scripts/Testing/DevRoomUsableShopStation.cs    |   134 +-
- 6 files changed, 23737 insertions(+), 22807 deletions(-)
 ```
 
