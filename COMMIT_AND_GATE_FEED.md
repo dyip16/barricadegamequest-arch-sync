@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T10:03:47-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5979e2cbcb40155be6d3f1377ddb1281f8db65dd`
+- **Generated:** `2026-12-21T10:15:11-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `8bcc7fb624a466cd4a461b64ebb9c0ff350de5d9`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -36,6 +36,8 @@
 ?? dashboard/previews/audio/undead_aisles.mp3
 ?? "music/Department Store.mp3"
 ?? "music/Undead Aisles.mp3"
+?? unity/Assets/_Project/Art/Materials/Mat_CabinPine_Bark.mat
+?? unity/Assets/_Project/Art/Materials/Mat_CabinPine_Bark.mat.meta
 ?? "unity/Assets/_Project/Audio/Music/Department Store.mp3"
 ?? "unity/Assets/_Project/Audio/Music/Department Store.mp3.meta"
 ?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3"
@@ -43,6 +45,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `8bcc7fb` — MT-66 (bl-66): 4-tier conical Blender 5.3 cabin pines, Title Card MR badge clearance & front-lit Squirts spotlight
+- **Commit SHA:** `8bcc7fb624a466cd4a461b64ebb9c0ff350de5d9`
+- **Timestamp:** `2026-12-21T10:15:06-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/build_stylized_cabin_pine.py           |   185 +
+ docs/project-state.json                            |     8 +-
+ .../Art/Materials/Mat_CabinPine_Foliage.mat        |    68 +
+ .../Art/Materials/Mat_CabinPine_Foliage.mat.meta   |     8 +
+ .../Assets/_Project/Art/Models/cabin_pine_tree.fbx |     4 +-
+ ...ConicalPinesAndTitleCardPolishQAVerification.cs |   410 +
+ ...alPinesAndTitleCardPolishQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    62 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 51895 +++++++++----------
+ .../Gameplay/SessionLaunchGateController.cs        |    23 +-
+ 10 files changed, 24955 insertions(+), 27710 deletions(-)
+```
 
 ### `5979e2c` — MT-65 (bl-65): Non-blocking MR animated slash hazard box, corner FRAGILE badge & visible 3D radio TUNE buttons
 - **Commit SHA:** `5979e2cbcb40155be6d3f1377ddb1281f8db65dd`
@@ -380,19 +401,5 @@
 ```text
  docs/project-state.json | 26 +++++++++++++++++++++++---
  1 file changed, 23 insertions(+), 3 deletions(-)
-```
-
-### `94c41b5` — feat(dashboard,devops): MT-50 Release Build Manager UI and API (build/delete Quest APK & Valve Index PCVR EXE)
-- **Commit SHA:** `94c41b5b27d716a0cef592396a1b93568a6eb4a3`
-- **Timestamp:** `2026-12-21T07:26:36-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js            | 174 +++++++++++++++++++-
- dashboard/index.html        |  79 ++++++++-
- dashboard/styles.css        |  76 +++++++++
- docs/project-state.json     |   6 +-
- scripts/start-dashboard.ps1 | 390 +++++++++++++++++++++++++++++++++++++++++++-
- 5 files changed, 710 insertions(+), 15 deletions(-)
 ```
 
