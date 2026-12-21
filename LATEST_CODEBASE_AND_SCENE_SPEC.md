@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `845efb1f75dad8ff7975f8e6b926b091e6c0e515`
-> - **Generated Timestamp:** `2026-12-21T16:55:56-05:00`
+> - **Parent Private Commit:** `65777c5290c5a063db6d834271e8b54da1aa86e4`
+> - **Generated Timestamp:** `2026-12-21T17:00:57-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -990,7 +990,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-68 (Official VR Controller Meshes)", false, 268)] public static void RunFromMenu()`
   - `public static void RunQAGateMT68()`
 
-#### `Assets/_Project/Editor/MT69CustomComicHorrorFontsQAVerification.cs` (276 lines)
+#### `Assets/_Project/Editor/MT69CustomComicHorrorFontsQAVerification.cs` (384 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4439,7 +4439,7 @@ EditorBuildSettings:
   - `public static Transform AttachOrUpdateFrame( Transform panelRoot, float innerWidthMeters, float innerHeightMeters, float plankWidthMeters = 0.052f, float plankDepthMeters = 0.042f, bool includeIronCorners = true)`
   - `public static Transform AttachOrUpdateFrame( Transform panelRoot, Vector3 localCenter, float innerWidthMeters, float innerHeightMeters, float plankWidthMeters = 0.052f, float plankDepthMeters = 0.042f, bool includeIronCorners = true)`
 
-#### `Assets/_Project/Scripts/UI/Fredoka3DMeshText.cs` (481 lines)
+#### `Assets/_Project/Scripts/UI/Fredoka3DMeshText.cs` (505 lines)
 - **Namespace:** `BarricadeGameQuest.UI`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**

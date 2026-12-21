@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T16:55:56-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `845efb1f75dad8ff7975f8e6b926b091e6c0e515`
+- **Generated:** `2026-12-21T17:00:57-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `65777c5290c5a063db6d834271e8b54da1aa86e4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `65777c5` — fix(ui): MT-98 Fredoka3DMeshText left-handed front-cap winding, clean hole triangulation & GPU pixel proof
+- **Commit SHA:** `65777c5290c5a063db6d834271e8b54da1aa86e4`
+- **Timestamp:** `2026-12-21T17:00:53-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/build_fredoka_3d_glyph_atlas.py        |  44 ++++++---
+ docs/project-state.json                            |   5 +-
+ .../MT69CustomComicHorrorFontsQAVerification.cs    | 110 ++++++++++++++++++++-
+ .../Resources/Fonts/Fredoka3DGlyphContours.json    |   2 +-
+ .../_Project/Scripts/UI/Fredoka3DMeshText.cs       |  78 ++++++++++-----
+ 5 files changed, 196 insertions(+), 43 deletions(-)
+```
 
 ### `845efb1` — chore(backlog): seed bl-98..bl-101 Fredoka 3D winding fix, UI/radio/GLB polish & 15-shot GPU visual proof suite
 - **Commit SHA:** `845efb1f75dad8ff7975f8e6b926b091e6c0e515`
@@ -307,17 +321,5 @@
  .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  68 ++++++--
  .../_Project/Scripts/Gameplay/WaveManager.cs       | 190 ++++++++++++++++++++-
  6 files changed, 320 insertions(+), 30 deletions(-)
-```
-
-### `4e77745` — fix(ui): separate Game Over helper-text row Y-band and ground floor VIP radio feet (MT-81 / bl-81)
-- **Commit SHA:** `4e7774593dc93bf840354609fe5f849649648892`
-- **Timestamp:** `2026-12-21T14:03:43-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- ...MT58GameOverBoardWallClearanceQAVerification.cs | 151 ++++++++++++++++++++-
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  42 +++++-
- 3 files changed, 192 insertions(+), 9 deletions(-)
 ```
 
