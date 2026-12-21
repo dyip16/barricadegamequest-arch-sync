@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T08:43:23-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `f0f24622d5b4c72122a881abc9e163615ff61158`
+- **Generated:** `2026-12-21T08:47:08-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `1df4470167899c227a7a71020b3336e9baf7f466`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `1df4470` — MT-62 (bl-62): Add Upgrade Backlog multi-key sorting toolbar & pure derived-view comparators
+- **Commit SHA:** `1df4470167899c227a7a71020b3336e9baf7f466`
+- **Timestamp:** `2026-12-21T08:47:04-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js        | 253 +++++++++++++++++++++++++++++++++++++++++-------
+ dashboard/index.html    |  29 +++++-
+ dashboard/styles.css    |  48 +++++++++
+ docs/project-state.json |   8 +-
+ 4 files changed, 300 insertions(+), 38 deletions(-)
+```
 
 ### `f0f2462` — feat(dashboard): MT-61 3D hover spinning turntable pop-out & new-tab 3D inspector (viewer3d.html)
 - **Commit SHA:** `f0f24622d5b4c72122a881abc9e163615ff61158`
@@ -331,15 +344,5 @@
 ```text
  docs/project-state.json | 40 ++++++++++++++++++++++++++++++++++++++++
  1 file changed, 40 insertions(+)
-```
-
-### `2692d2b` — chore(backlog): seed bl-48, bl-49, and bl-50 (MT-48..MT-50)
-- **Commit SHA:** `2692d2b80fe197d9607775dee657eb4c3789a229`
-- **Timestamp:** `2026-12-21T06:14:40-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 43 +++++++++++++++++++++++++++++++++++--------
- 1 file changed, 35 insertions(+), 8 deletions(-)
 ```
 
