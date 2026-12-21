@@ -1,14 +1,37 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T22:00:30-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2d00780fc7035e0e4bb5ae2e612869e012466ec8`
+- **Generated:** `2026-12-20T22:30:14-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3d4b10a9f56bd39a01880cbf0b48ab4acb012396`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+?? "music/A Zombie's Heart.mp3"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3d4b10a` — MT-38: Cross-platform VR screenshot chord (Menu/Left Secondary+Trigger & F12), full regression & fresh Quest 3/PCVR release builds
+- **Commit SHA:** `3d4b10a9f56bd39a01880cbf0b48ab4acb012396`
+- **Timestamp:** `2026-12-20T22:30:10-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            |   638 +-
+ .../MT38VRScreenshotAndReleaseQAVerification.cs    |   354 +
+ ...T38VRScreenshotAndReleaseQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |     8 +-
+ .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     7 +-
+ unity/Assets/_Project/Scenes/DevRoom.unity         | 94508 ++++++++++---------
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 50134 +++++-----
+ .../Scripts/Core/StaticRegistryResetter.cs         |     1 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |     9 +-
+ .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |    22 +-
+ .../Scripts/XR/VRScreenshotCaptureController.cs    |   427 +
+ .../XR/VRScreenshotCaptureController.cs.meta       |     2 +
+ 13 files changed, 73494 insertions(+), 72619 deletions(-)
+```
 
 ### `2d00780` — MT-44: Purge deprecated FURN Hunyuan assets, re-bake scenes & wire 18 Foley + secondary systems (13/13 PASS)
 - **Commit SHA:** `2d00780fc7035e0e4bb5ae2e612869e012466ec8`
@@ -483,34 +506,5 @@
  .../XR/Settings/OpenXR Package Settings.asset      |     2 +-
  .../_Project/Editor/QuestProjectConfigurator.cs    |    14 +-
  4 files changed, 8965 insertions(+), 8744 deletions(-)
-```
-
-### `eced341` — Phase 7 Batch H (HB-H1..HB-H5): Multi-room Full-VR complex, doorway graph AI, exterior head blackout & wall-mounted Game Over leaderboard
-- **Commit SHA:** `eced341f470647c7d19b2d3e0a009721b75ae8ab`
-- **Timestamp:** `2026-12-20T17:49:04-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     6 +-
- docs/project-state.json                            | 17662 ++++---
- .../Editor/HardeningBatchDQAVerification.cs        |     2 +-
- .../Editor/HardeningBatchHQAVerification.cs        |   734 +
- .../Editor/HardeningBatchHQAVerification.cs.meta   |     2 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 48121 ++++++++++---------
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   127 +-
- .../_Project/Scripts/Audio/BGMusicManager.cs       |    13 +-
- .../Audio/EnvironmentAcousticsController.cs        |    23 +-
- .../Scripts/Gameplay/BonusObjectiveManager.cs      |    98 +
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  1226 +-
- .../_Project/Scripts/Gameplay/LobbyHubManager.cs   |    17 +-
- .../Gameplay/MainGameplayMatchController.cs        |   143 +-
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |    80 +
- .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    |    74 +-
- .../_Project/Scripts/Gameplay/WaveManager.cs       |   104 +-
- .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |   172 +-
- .../Scripts/XR/ProceduralVRRoomGenerator.cs        |  1970 +-
- .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |    50 +-
- .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |    20 +-
- 20 files changed, 36971 insertions(+), 33673 deletions(-)
 ```
 
