@@ -1,14 +1,33 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T17:46:01-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `9ee152b7e6e4531166629525f8931cc44ba28bda`
+- **Generated:** `2026-12-21T17:57:19-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5d270f6292a0b0cb19f5d531484656498dbe402c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ D art/scripts/__pycache__/carve_sockets_and_seat_3d_eyes.cpython-313.pyc
+ D art/scripts/__pycache__/env_pbr_common.cpython-313.pyc
+ D art/scripts/__pycache__/hunyuan_unity_pipeline.cpython-313.pyc
+ D art/scripts/__pycache__/rig_hunyuan_cosmetics.cpython-313.pyc
+ D art/scripts/__pycache__/upgrade_zombie_eyes_mouths.cpython-313.pyc
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5d270f6` — fix(typography): MT-102 watertight multi-hole Fredoka 3D glyph tessellation & per-glyph GPU coverage gate
+- **Commit SHA:** `5d270f6292a0b0cb19f5d531484656498dbe402c`
+- **Timestamp:** `2026-12-21T17:57:15-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/build_fredoka_3d_glyph_atlas.py        | 388 +++++++++++++--------
+ docs/project-state.json                            |   8 +-
+ .../MT69CustomComicHorrorFontsQAVerification.cs    | 164 ++++++++-
+ .../Resources/Fonts/Fredoka3DGlyphContours.json    |   2 +-
+ .../_Project/Scripts/UI/Fredoka3DMeshText.cs       | 100 ++++++
+ 5 files changed, 518 insertions(+), 144 deletions(-)
+```
 
 ### `9ee152b` — chore(backlog): seed bl-102..bl-105 curved-hole 3D Fredoka fix, Brutee walk & radio dial margin, 15-shot proof & Quest APK
 - **Commit SHA:** `9ee152b7e6e4531166629525f8931cc44ba28bda`
@@ -347,22 +366,5 @@
  .../_Project/Scripts/UI/Fredoka3DMeshText.cs       | 480 ++++++++++++++++++
  .../_Project/Scripts/UI/Fredoka3DMeshText.cs.meta  |   2 +
  17 files changed, 1297 insertions(+), 4 deletions(-)
-```
-
-### `e452539` — feat(network): implement bl-85 persistent playerGuid identity, cross-session Z-Token handshake & mid-match reconnect ledger
-- **Commit SHA:** `e452539dc2945fefac739ec32c57f1a62e9ca19d`
-- **Timestamp:** `2026-12-21T15:12:29-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- ...sistentPlayerIdentityAndWalletQAVerification.cs | 208 +++++++++++++++++++++
- ...ntPlayerIdentityAndWalletQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/PlayerProfilePersistence.cs   |  97 +++++++++-
- .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  | 203 +++++++++++++++++++-
- .../Scripts/Gameplay/SharedZTokenDistributor.cs    |  27 ++-
- .../Scripts/Networking/DualModeNetworkManager.cs   |   3 +-
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      | 161 +++++++++++++++-
- 8 files changed, 690 insertions(+), 19 deletions(-)
 ```
 

@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `9ee152b7e6e4531166629525f8931cc44ba28bda`
-> - **Generated Timestamp:** `2026-12-21T17:46:01-05:00`
+> - **Parent Private Commit:** `5d270f6292a0b0cb19f5d531484656498dbe402c`
+> - **Generated Timestamp:** `2026-12-21T17:57:19-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -990,7 +990,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-68 (Official VR Controller Meshes)", false, 268)] public static void RunFromMenu()`
   - `public static void RunQAGateMT68()`
 
-#### `Assets/_Project/Editor/MT69CustomComicHorrorFontsQAVerification.cs` (384 lines)
+#### `Assets/_Project/Editor/MT69CustomComicHorrorFontsQAVerification.cs` (546 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4443,7 +4443,7 @@ EditorBuildSettings:
   - `public static Transform AttachOrUpdateFrame( Transform panelRoot, float innerWidthMeters, float innerHeightMeters, float plankWidthMeters = 0.052f, float plankDepthMeters = 0.042f, bool includeIronCorners = true)`
   - `public static Transform AttachOrUpdateFrame( Transform panelRoot, Vector3 localCenter, float innerWidthMeters, float innerHeightMeters, float plankWidthMeters = 0.052f, float plankDepthMeters = 0.042f, bool includeIronCorners = true)`
 
-#### `Assets/_Project/Scripts/UI/Fredoka3DMeshText.cs` (505 lines)
+#### `Assets/_Project/Scripts/UI/Fredoka3DMeshText.cs` (605 lines)
 - **Namespace:** `BarricadeGameQuest.UI`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -4480,6 +4480,8 @@ EditorBuildSettings:
   - `public TextAnchor Alignment { get; set; }`
   - `public Mesh GeneratedMesh { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public static void ReloadAtlasForTests()`
+  - `public static bool TryGetGlyphMetrics( char ch, out float advanceNorm, out float exactNetAreaNorm, out Rect outerBoundsNorm, out List<Vector2> holeProbePointsNorm)`
   - `public void Configure( string newText, float heightMeters, Color newFaceColor, Color newExtrusionRimColor, TextAnchor newAlignment = TextAnchor.MiddleCenter, float depthMeters = 0.014f, float outlineMeters = 0.004f)`
   - `public void RebuildMesh()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
