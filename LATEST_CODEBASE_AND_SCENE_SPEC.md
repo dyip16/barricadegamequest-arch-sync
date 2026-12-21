@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `3bbb3fd55d63ecbab61f43445a2c16e38f481f3c`
-> - **Generated Timestamp:** `2026-12-21T13:59:14-05:00`
+> - **Parent Private Commit:** `bb4562567c58df98af3b4e57693dcedd7805949f`
+> - **Generated Timestamp:** `2026-12-21T14:01:26-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -1004,7 +1004,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-69 (Custom Comic-Horror Fonts & Outlined Occluded3DText)", false, 269)] public static void RunFromMenu()`
   - `public static void RunQAGateMT69()`
 
-#### `Assets/_Project/Editor/MT73MRHolographicHazardTunnelQAVerification.cs` (496 lines)
+#### `Assets/_Project/Editor/MT73MRHolographicHazardTunnelQAVerification.cs` (581 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -5318,7 +5318,7 @@ EditorBuildSettings:
   - `public void TickSpring(float deltaTime)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `Update`
 
-#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (774 lines)
+#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (779 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -5442,7 +5442,7 @@ EditorBuildSettings:
 ### 3.1 Custom Shaders (`4` Shaders)
 
 #### `Assets/_Project/Art/Shaders/Occluded3DText.shader` — `Shader "BarricadeGameQuest/Occluded3DText"` (111 lines)
-- **Properties (5):** `_MainTex ("Font Texture", 2D) = "white" {}`; `_Color ("Text Color", Color) = (1,1,1,1)`; `_OutlineColor ("Comic Ink Outline Color", Color) = (0.05, 0.04, 0.07, 0.96)`; `_OutlineThickness ("Outline Texel Radius", Range(0.0, 4.0)) = 1.65`; `_DropShadowOffset ("Drop Edge Offset", Range(0.0, 4.0)) = 1.15`
+- **Properties (5):** `_MainTex ("Font Texture", 2D) = "white" {}`; `_Color ("Text Color", Color) = (1,1,1,1)`; `[PerRendererData] _OutlineColor ("Comic Ink Outline Color", Color) = (0.05, 0.04, 0.07, 0.96)`; `[PerRendererData] _OutlineThickness ("Outline Texel Radius", Range(0.0, 4.0)) = 1.65`; `[PerRendererData] _DropShadowOffset ("Drop Edge Offset", Range(0.0, 4.0)) = 1.15`
 - **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent" "IgnoreProjector" = "True" "RenderType" = "Transparent" "PreviewType" = "Plane" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Cull Off`, `ZTest LEqual`, `ZWrite Off`, `Blend SrcAlpha OneMinusSrcAlpha`, `Name "Occluded3DTextURP"`
 - **Program Blocks:** `HLSLPROGRAM` (URP)
