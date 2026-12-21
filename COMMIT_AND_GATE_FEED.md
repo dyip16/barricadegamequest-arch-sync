@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T21:09:06-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2fb2c4b15d0861263cf62818b31ae9d2dd1e8299`
+- **Generated:** `2026-12-20T21:23:22-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `39ea0abca0f69121ba29bb3384ed162819699bfb`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,28 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `39ea0ab` — MT-39 (bl-39): Shared Blender 5.3 carpentry kit & Cycles 2048px Master Furniture Atlas
+- **Commit SHA:** `39ea0abca0f69121ba29bb3384ed162819699bfb`
+- **Timestamp:** `2026-12-20T21:23:17-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/bake_furniture_master_atlas.py         |  704 +++++++++++
+ art/scripts/blender_carpentry_kit.py               | 1258 ++++++++++++++++++++
+ docs/MASTER_GDD.md                                 |    1 +
+ docs/project-state.json                            |    6 +-
+ .../Art/Materials/Mat_Furniture_MasterAtlas.mat    |   68 ++
+ .../Materials/Mat_Furniture_MasterAtlas.mat.meta   |    8 +
+ unity/Assets/_Project/Art/Textures/Furniture.meta  |    8 +
+ .../Textures/Furniture/tex_furn_master_albedo.png  |    3 +
+ .../Furniture/tex_furn_master_albedo.png.meta      |  130 ++
+ .../Textures/Furniture/tex_furn_master_normal.png  |    3 +
+ .../Furniture/tex_furn_master_normal.png.meta      |  130 ++
+ .../MT39FurnitureMasterAtlasQAVerification.cs      |  383 ++++++
+ .../MT39FurnitureMasterAtlasQAVerification.cs.meta |    2 +
+ 13 files changed, 2702 insertions(+), 2 deletions(-)
+```
 
 ### `2fb2c4b` — MT-37 (bl-37): Unstick exterior lobby zombies from pine trees & add 3D carved timber station frames
 - **Commit SHA:** `2fb2c4b15d0861263cf62818b31ae9d2dd1e8299`
@@ -459,49 +481,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |    74 +
  .../_Project/Scripts/XR/World3DPushButton.cs       |    75 +-
  18 files changed, 70156 insertions(+), 69417 deletions(-)
-```
-
-### `7d102aa` — Hardening Batch D (HB-D0..HB-D2): Game Over VIP Radio, 3D VR keyboard, zero-alloc wrist HUD, disconnect cleanup & MR pod sub-tabs (QA Gate HD 8/8 suites PASS)
-- **Commit SHA:** `7d102aa89741b086d8c5a93d1985e5087abdbedd`
-- **Timestamp:** `2026-12-20T14:27:48-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/previews/audio/Zombie Game Over.wav      |     3 +
- docs/MASTER_GDD.md                                 |     7 +-
- docs/project-state.json                            |    17 +-
- .../_Project/Audio/Music/Zombie Game Over.wav      |     3 +
- .../_Project/Audio/Music/Zombie Game Over.wav.meta |    23 +
- .../Editor/HardeningBatchDQAVerification.cs        |   565 +
- .../Editor/HardeningBatchDQAVerification.cs.meta   |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    37 +-
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   364 +-
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   198 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |    74 +-
- .../Prefabs/Weapons/Weapon_Revolver.prefab         |   156 +-
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   156 +-
- unity/Assets/_Project/Scenes/DevRoom.unity         | 84747 ++++++++++---------
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 50142 +++++------
- .../_Project/Scripts/Audio/BGMusicManager.cs       |    62 +-
- .../_Project/Scripts/Audio/ComicAudioManager.cs    |    11 +-
- .../Scripts/Audio/VIPRadioPlaybackAnimator.cs      |   240 +
- .../Scripts/Audio/VIPRadioPlaybackAnimator.cs.meta |     2 +
- .../Scripts/Gameplay/ArcadeLeaderboardManager.cs   |    51 +
- .../Scripts/Gameplay/BonusObjectiveManager.cs      |    49 +-
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |   823 +-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   341 +-
- .../Gameplay/MainGameplayMatchController.cs        |   230 +-
- .../Scripts/Gameplay/ModularBreakableFurniture.cs  |     1 +
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |    32 +-
- .../Gameplay/SessionLaunchGateController.cs        |   136 +-
- .../_Project/Scripts/Gameplay/WaveManager.cs       |    80 +-
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |    11 +
- .../Scripts/Gameplay/ZTokenStoreController.cs      |     1 +
- .../Scripts/Networking/DualModeNetworkManager.cs   |    70 +
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |    24 +-
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |     4 +-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |     4 +
- .../_Project/Scripts/XR/VRLeftHandHealthRingHUD.cs |   251 +-
- 35 files changed, 70688 insertions(+), 68229 deletions(-)
 ```
 

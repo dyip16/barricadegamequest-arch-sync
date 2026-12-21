@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `2fb2c4b15d0861263cf62818b31ae9d2dd1e8299`
-> - **Generated Timestamp:** `2026-12-20T21:09:06-05:00`
+> - **Parent Private Commit:** `39ea0abca0f69121ba29bb3384ed162819699bfb`
+> - **Generated Timestamp:** `2026-12-20T21:23:22-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`152` Scripts)
+### 2.2 Complete C# Script API Specifications (`153` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (382 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -636,6 +636,20 @@ EditorBuildSettings:
   - `public static class MT37CabinLobbyZombiesAndFramesQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Cabin Lobby Zombies & 3D Frames Verification (QA Gate MT-37)", false, 77)] public static void RunQAGateMT37()`
+
+#### `Assets/_Project/Editor/MT39FurnitureMasterAtlasQAVerification.cs` (384 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `System.Text`, `UnityEditor`, `UnityEngine`
+- **Types:**
+  - `public static class MT39FurnitureMasterAtlasQAVerification`
+  - `MT39FurnitureMasterAtlasQAVerification.private struct QuadrantDef`
+- **Public / Serialized Fields & Properties:**
+  - `public string Name`
+  - `public int Col`
+  - `public int Row`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Build Master Furniture Atlas Material & Run QA Gate MT-39")] public static void RunFromMenu()`
+  - `public static void BuildMaterialAndRunQAGateMT39()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
