@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T16:54:53-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `05e8cb6bfe4e453d73adcd3b0ed555802809d4eb`
+- **Generated:** `2026-12-21T16:55:50-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `845efb1f75dad8ff7975f8e6b926b091e6c0e515`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `845efb1` — chore(backlog): seed bl-98..bl-101 Fredoka 3D winding fix, UI/radio/GLB polish & 15-shot GPU visual proof suite
+- **Commit SHA:** `845efb1f75dad8ff7975f8e6b926b091e6c0e515`
+- **Timestamp:** `2026-12-21T16:55:47-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 42 +++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 41 insertions(+), 1 deletion(-)
+```
 
 ### `05e8cb6` — feat(ai): MT-97 MR multi-room & hallway waypoint routing, same-room Pop-Up Shop & hallway-clear furniture
 - **Commit SHA:** `05e8cb6bfe4e453d73adcd3b0ed555802809d4eb`
@@ -309,18 +319,5 @@
  ...MT58GameOverBoardWallClearanceQAVerification.cs | 151 ++++++++++++++++++++-
  .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  42 +++++-
  3 files changed, 192 insertions(+), 9 deletions(-)
-```
-
-### `bb45625` — feat(xr-ui): add dark comic-ink outline and drop-shadow contrast to MR FRAGILE portal text (MT-80 / bl-80)
-- **Commit SHA:** `bb4562567c58df98af3b4e57693dcedd7805949f`
-- **Timestamp:** `2026-12-21T14:01:23-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  8 +-
- .../_Project/Art/Shaders/Occluded3DText.shader     |  8 +-
- .../MT73MRHolographicHazardTunnelQAVerification.cs | 85 ++++++++++++++++++++++
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 25 ++++---
- 4 files changed, 109 insertions(+), 17 deletions(-)
 ```
 
