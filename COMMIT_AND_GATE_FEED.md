@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T19:35:51-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `bd248a3f83503621b6bea2e1ad1d21d856ba5686`
+- **Generated:** `2026-12-20T19:47:56-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b93260124c5dbb90a39c996774b8af0fed1281e8`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b932601` — feat(xr): MT-31 Full-VR interior lighting, front-face winding, ceiling shadow fix & generator wiring (bl-31)
+- **Commit SHA:** `b93260124c5dbb90a39c996774b8af0fed1281e8`
+- **Timestamp:** `2026-12-20T19:47:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    10 +-
+ .../MT31InteriorLightingAndWiringQAVerification.cs |   390 +
+ ...InteriorLightingAndWiringQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    20 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 43346 +++++++++----------
+ .../Scripts/Gameplay/BonusObjectiveManager.cs      |   141 +-
+ .../Scripts/XR/ProceduralVRRoomGenerator.cs        |   246 +-
+ 7 files changed, 22437 insertions(+), 21718 deletions(-)
+```
 
 ### `bd248a3` — chore(backlog): seed MT-31..MT-38 playtest upgrade cards (bl-31..bl-38)
 - **Commit SHA:** `bd248a3f83503621b6bea2e1ad1d21d856ba5686`
