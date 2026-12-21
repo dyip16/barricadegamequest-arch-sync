@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T11:49:46-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8e8cee7e326343820537f3761c311d5b00f0304b`
+- **Generated:** `2026-12-21T12:11:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `df18963ff7e6870a584d5f360bb89fd2c35db469`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -39,6 +39,7 @@
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
  M unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset
+ M unity/Assets/_Project/Scenes/MainGameplay.unity
 ?? "dashboard/previews/audio/Department Store.mp3"
 ?? "dashboard/previews/audio/Undead Aisles.mp3"
 ?? dashboard/previews/audio/department_store.mp3
@@ -57,6 +58,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `df18963` — feat(mt-73): holographic 3D MR window hazard tunnel shader & centered FRAGILE / BE CAREFUL front portal
+- **Commit SHA:** `df18963ff7e6870a584d5f360bb89fd2c35db469`
+- **Timestamp:** `2026-12-21T12:11:40-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ ...lushBarricadeAndFragileCautionQAVerification.cs |   3 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       |  17 +-
+ ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |  15 +-
+ .../MT73MRHolographicHazardTunnelQAVerification.cs | 462 +++++++++++++++++++++
+ ...MRHolographicHazardTunnelQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |   2 +-
+ .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 273 ++++++++----
+ .../_Project/Shaders/MRHazardWarningBox.shader     | 201 ++++++---
+ 9 files changed, 842 insertions(+), 137 deletions(-)
+```
 
 ### `8e8cee7` — chore(backlog): add bl-73 holographic MR window hazard tunnel box & centered FRAGILE portal
 - **Commit SHA:** `8e8cee7e326343820537f3761c311d5b00f0304b`
@@ -429,64 +448,5 @@
  dashboard/viewer3d.js   | 512 ++++++++++++++++++++++++++++++++++++++++++++++++
  docs/project-state.json |   8 +-
  6 files changed, 1409 insertions(+), 12 deletions(-)
-```
-
-### `a406389` — feat(dashboard): MT-60 Blender 5.3 textured GLB exporter, offline Three.js bundle & GLB MIME support
-- **Commit SHA:** `a406389e695b5e950f775ab41c320b67d94e3201`
-- **Timestamp:** `2026-12-21T08:39:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../previews/models/asset-CHARM-Golden_Nail.glb    |    3 +
- .../previews/models/asset-CHARM-Lucky_Dice.glb     |    3 +
- .../previews/models/asset-CHARM-Mini_Skull.glb     |    3 +
- .../previews/models/asset-COS-Funny_Glasses.glb    |    3 +
- .../models/asset-COS-Hazard_Glove_Left.glb         |    3 +
- dashboard/previews/models/asset-COS-Party_Hat.glb  |    3 +
- dashboard/previews/models/asset-COS-Pirate_Hat.glb |    3 +
- .../previews/models/asset-COS-Player_Cat_Ears.glb  |    3 +
- .../previews/models/asset-COS-Player_Crown.glb     |    3 +
- .../models/asset-COS-Tactical_Glove_Left.glb       |    3 +
- .../models/asset-COS-Tactical_Toolbelt.glb         |    3 +
- .../previews/models/asset-COS-Traffic_Cone.glb     |    3 +
- dashboard/previews/models/asset-COS-Wristwatch.glb |    3 +
- .../previews/models/asset-CURR-ZToken_Coin.glb     |    3 +
- dashboard/previews/models/asset-FURN-Armchair.glb  |    3 +
- dashboard/previews/models/asset-FURN-Bed.glb       |    3 +
- dashboard/previews/models/asset-FURN-Chair.glb     |    3 +
- .../previews/models/asset-FURN-Dining_Table.glb    |    3 +
- dashboard/previews/models/asset-FURN-Dresser.glb   |    3 +
- dashboard/previews/models/asset-FURN-Loveseat.glb  |    3 +
- dashboard/previews/models/asset-FURN-Shelf.glb     |    3 +
- .../previews/models/asset-FURN-Side_Table.glb      |    3 +
- .../models/asset-HELD-Fire_Extinguisher.glb        |    3 +
- .../previews/models/asset-HELD-Flashlight.glb      |    3 +
- .../previews/models/asset-RANGED-Flaregun.glb      |    3 +
- dashboard/previews/models/asset-RANGED-Nailgun.glb |    3 +
- dashboard/previews/models/asset-RANGED-Pistol.glb  |    3 +
- dashboard/previews/models/asset-RANGED-Shotgun.glb |    3 +
- .../models/asset-SPECIAL-Cabin_Fireplace.glb       |    3 +
- .../models/asset-SPECIAL-Cabin_Pine_Tree.glb       |    3 +
- .../models/asset-SPECIAL-Cabin_Wall_Sconce.glb     |    3 +
- .../previews/models/asset-SPECIAL-Drop_Crate.glb   |    3 +
- .../previews/models/asset-SPECIAL-Fusebox.glb      |    3 +
- .../previews/models/asset-SPECIAL-Popup_Shop.glb   |    3 +
- .../asset-SPECIAL-TitleCard_BoardToDeathMR.glb     |    3 +
- .../previews/models/asset-SPECIAL-VIPRadio.glb     |    3 +
- .../previews/models/asset-SPECIAL-Wall_Mount.glb   |    3 +
- dashboard/previews/models/asset-ZOM-BRUTEE.glb     |    3 +
- dashboard/previews/models/asset-ZOM-PINATA.glb     |    3 +
- dashboard/previews/models/asset-ZOM-SQUIRTS.glb    |    3 +
- dashboard/previews/models/asset-ZOM-TRACKSUIT.glb  |    3 +
- .../previews/models/asset-ZOM-WATERCOOLER.glb      |    3 +
- dashboard/previews/models/models-manifest.json     | 2014 +++++++++
- dashboard/vendor/three/BufferGeometryUtils.js      | 1373 ++++++
- dashboard/vendor/three/GLTFLoader.js               | 4727 ++++++++++++++++++++
- dashboard/vendor/three/OrbitControls.js            | 1523 +++++++
- dashboard/vendor/three/three.module.min.js         |    6 +
- docs/project-state.json                            |  194 +-
- scripts/export_dashboard_glbs.py                   |  381 ++
- scripts/start-dashboard.ps1                        |   12 +
- 50 files changed, 10281 insertions(+), 75 deletions(-)
 ```
 
