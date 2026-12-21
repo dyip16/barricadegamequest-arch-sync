@@ -1,12 +1,16 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T11:07:08-05:00`
+- **Generated:** `2026-12-21T11:22:40-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `074c21e181789db1c46de6991c080e476e7beeca`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M art/blender/titlecard_board_to_death_mr.blend
+ M docs/project-state.json
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
+ M unity/Assets/_Project/Art/Models/UI/titlecard_board_to_death_mr.fbx
+ M unity/Assets/_Project/Editor/TitleCardPrefabBuilder.cs
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
@@ -30,6 +34,10 @@
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
  M unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset
+ M unity/Assets/_Project/Scenes/MainGameplay.unity
+ M unity/Assets/_Project/Scripts/Gameplay/TitleCardIdleAnimator.cs
+ M unity/Assets/_Project/Shaders/ComicHorrorToon.shader
+?? art/scripts/build_illustrated_titlecard_3d.py
 ?? "dashboard/previews/audio/Department Store.mp3"
 ?? "dashboard/previews/audio/Undead Aisles.mp3"
 ?? dashboard/previews/audio/department_store.mp3
@@ -38,10 +46,12 @@
 ?? "music/Undead Aisles.mp3"
 ?? unity/Assets/_Project/Art/Materials/Mat_CabinPine_Bark.mat
 ?? unity/Assets/_Project/Art/Materials/Mat_CabinPine_Bark.mat.meta
+?? unity/Assets/_Project/Art/Textures/UI/
 ?? "unity/Assets/_Project/Audio/Music/Department Store.mp3"
 ?? "unity/Assets/_Project/Audio/Music/Department Store.mp3.meta"
 ?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3"
 ?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3.meta"
+?? unity/Assets/_Project/Editor/MT67IllustratedTitleCardAndRopeMRQAVerification.cs
 ```
 
 ## Last 20 Commits (Newest First)
