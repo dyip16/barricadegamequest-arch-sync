@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T13:32:21-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ebcd764db833567748b509eb98e9ef8335e0042a`
+- **Generated:** `2026-12-21T13:57:14-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7ebeb88eb32624188910b1dbb7be67945c62995f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -11,6 +11,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7ebeb88` — chore(backlog): seed bl-79..bl-84 3D carousel pop-up shop, unanimous ready vote & visual polish
+- **Commit SHA:** `7ebeb88eb32624188910b1dbb7be67945c62995f`
+- **Timestamp:** `2026-12-21T13:57:11-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 62 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 61 insertions(+), 1 deletion(-)
+```
 
 ### `ebcd764` — feat(qa): MT-78 same-cell Pop-Up Shop counter visibility & spotless 13-shot GPU screencaps
 - **Commit SHA:** `ebcd764db833567748b509eb98e9ef8335e0042a`
@@ -381,27 +391,5 @@
  unity/Assets/_Project/Scenes/MainGameplay.unity    | 51895 +++++++++----------
  .../Gameplay/SessionLaunchGateController.cs        |    23 +-
  10 files changed, 24955 insertions(+), 27710 deletions(-)
-```
-
-### `5979e2c` — MT-65 (bl-65): Non-blocking MR animated slash hazard box, corner FRAGILE badge & visible 3D radio TUNE buttons
-- **Commit SHA:** `5979e2cbcb40155be6d3f1377ddb1281f8db65dd`
-- **Timestamp:** `2026-12-21T10:03:44-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     8 +-
- .../MT47ShopAndGameOverVIPRadioVerification.cs     |    24 +-
- ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |   447 +
- ...ardBoxAndVisibleRadioTuneQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |     3 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 54877 ++++++++++---------
- .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |    58 +-
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    29 +
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |    11 +-
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |   269 +-
- .../_Project/Shaders/MRHazardWarningBox.shader     |   138 +
- .../Shaders/MRHazardWarningBox.shader.meta         |     9 +
- unity/ProjectSettings/GraphicsSettings.asset       |     1 +
- 13 files changed, 28362 insertions(+), 27514 deletions(-)
 ```
 
