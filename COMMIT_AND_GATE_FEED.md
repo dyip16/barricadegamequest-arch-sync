@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T15:59:26-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `aa67170ced48131db289e9e30bdc4264d33c568e`
+- **Generated:** `2026-12-21T16:05:14-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e6843eeaec0df5b97b150e8dd0785e9afcf9edc0`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e6843ee` — feat(ui): MT-93 Game Over extruded 3D ribbon banner & flanking P1..P4 cosmetic avatar highlight cards
+- **Commit SHA:** `e6843eeaec0df5b97b150e8dd0785e9afcf9edc0`
+- **Timestamp:** `2026-12-21T16:05:10-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   7 +-
+ ...MT58GameOverBoardWallClearanceQAVerification.cs | 110 ++++-
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      | 525 +++++++++++++++++++--
+ .../Scripts/Gameplay/MatchPlayerStatsTracker.cs    |   1 +
+ 4 files changed, 606 insertions(+), 37 deletions(-)
+```
 
 ### `aa67170` — feat(gameplay): MT-92 extensible MatchPlayerStatsTracker registry, 10 built-in stat hooks & NGO highlight sync
 - **Commit SHA:** `aa67170ced48131db289e9e30bdc4264d33c568e`
@@ -298,20 +311,5 @@
  .../MT73MRHolographicHazardTunnelQAVerification.cs | 33 ++++++++++++++++++
  .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 39 +++++++++++++---------
  3 files changed, 58 insertions(+), 18 deletions(-)
-```
-
-### `379b793` — feat(mt-75): VIP Radio 180-deg front-grille orientation & physical spring-loaded 3D TUNE plunger
-- **Commit SHA:** `379b793a55cf8fef3ec8c3b2d732a2c7f8a23e08`
-- **Timestamp:** `2026-12-21T13:18:59-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     4 +-
- ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |    65 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |     4 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 70330 +++++++++----------
- .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |    58 +-
- .../_Project/Scripts/XR/World3DPushButton.cs       |   212 +-
- 6 files changed, 35483 insertions(+), 35190 deletions(-)
 ```
 

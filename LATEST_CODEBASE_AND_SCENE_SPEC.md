@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `aa67170ced48131db289e9e30bdc4264d33c568e`
-> - **Generated Timestamp:** `2026-12-21T15:59:26-05:00`
+> - **Parent Private Commit:** `e6843eeaec0df5b97b150e8dd0785e9afcf9edc0`
+> - **Generated Timestamp:** `2026-12-21T16:05:14-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -878,7 +878,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Pre-Lobby Spotlight Shadow & Blackout Verification (QA Gate MT-57)", false, 257)] public static void RunQAGateMT57()`
 
-#### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (721 lines)
+#### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (825 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2389,7 +2389,7 @@ EditorBuildSettings:
   - `public static GameObject CreateFallbackModularCrate(Vector3 position, GameObject[] furniturePool)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (1889 lines)
+#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (2352 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2412,9 +2412,11 @@ EditorBuildSettings:
   - `public const float MinWallWidthMeters = 1.15f`
   - `public const float MinUninterruptedSolidSpanMeters = 1.40f`
   - `public const float BoardPortalLateralMarginMeters = 0.92f`
-  - `public const float ViewingCorridorWidthMeters = 1.83f`
+  - `public const float ViewingCorridorWidthMeters = 2.30f`
   - `public const float ViewingCorridorDepthMeters = 1.98f`
   - `public const float RequiredFrontStandingClearanceMeters = 1.45f`
+  - `public const float TriptychWingAngleDegrees = 14f`
+  - `public const float MaxTriptychTotalSpanMeters = 1.95f`
   - `public Vector2 centerXZ`
   - `public float halfWidth`
   - `[Header("Keyboard Settings")] public int maxNameLength = 12`
@@ -2430,6 +2432,8 @@ EditorBuildSettings:
   - `public AudioSource ActiveGameOverVipRadioAudio { get; }`
   - `public VIPRadioPlaybackAnimator ActiveGameOverVipRadioAnimator { get; }`
   - `public VIPRadioInteractiveTuner ActiveGameOverVipRadioTuner { get; }`
+  - `public IReadOnlyList<GameObject> HighlightCardRoots { get; }`
+  - `public Fredoka3DMeshText GameOverRibbonTitle3D { get; }`
   - `public ulong CurrentTurnClientId { get; }`
   - `public int CurrentTurnIndex { get; }`
   - `public int TotalTurnCount { get; }`
@@ -2476,6 +2480,7 @@ EditorBuildSettings:
   - `public void ApplyAuthoritativeTurnInputOnHost(ulong actorClientId, GameOverKeyAction action, char keyChar)`
   - `public void PressReplay()`
   - `public void PressReturnToLobby()`
+  - `public void RebuildFlankingHighlightCards()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/Gameplay/InteractiveStationReactiveAnimator.cs` (187 lines)
@@ -2775,7 +2780,7 @@ EditorBuildSettings:
   - `public GameObject SpawnZombieArchetypeAt(int wave, ZombieArchetype archetype, GameObject prefab, AnimationClip[] clips, Vector3 spawnPos, Quaternion rot)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/MatchPlayerStatsTracker.cs` (772 lines)
+#### `Assets/_Project/Scripts/Gameplay/MatchPlayerStatsTracker.cs` (773 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2824,6 +2829,7 @@ EditorBuildSettings:
   - `public readonly Dictionary<string, double> stats = new Dictionary<string, double>(16, StringComparer.Ordinal)`
   - `public IReadOnlyList<MatchStatDefinition> RegisteredDefinitions { get; }`
   - `public IReadOnlyList<PlayerHighlightAward> LastComputedHighlights { get; }`
+  - `public IReadOnlyList<PlayerHighlightAward> LatestHighlights { get; }`
   - `public int ReplicatedPayloadApplyCount { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `public string FormatValue(double rawValue)`
