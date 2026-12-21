@@ -1,23 +1,21 @@
-# QA Gate MT-66 (`bl-66`) — Verification Report
+# QA Gate MT-67 (`bl-67`) — Verification Report
 
-- **Ticket:** `bl-66` (`MT-66`) — Stylized 4-Tier Conical Blender 5.3 Cabin Pine Trees, Title Card MR Badge Clearance & Front-Lit Squirts Spotlight
-- **Status:** **PASS (`20/20` checks + `82/82` FBX budget audit, `0` CS errors/warnings, `0` over-budget assets)**
+- **Ticket:** `bl-67` (`MT-67`) — Dashboard Subtask Grid `<select>` Overflow Fix & Fast `<= 450 KB` 1024px Compressed GLB 3D Previews
+- **Status:** **PASS (`42/42` GLBs verified, HTTP `200`, `1` listener on port `8787`, `UTF-8 BOM = False`)**
 
 ## Implemented Changes
-1. **Stylized 4-Tier Conical Blender 5.3 Cabin Pine Trees (`art/scripts/build_stylized_cabin_pine.py`, `cabin_pine_tree.fbx`, `MainGameplaySceneBuilder.cs`):**
-   - Authored and ran headless Blender 5.3 generator exporting `unity/Assets/_Project/Art/Models/cabin_pine_tree.fbx` in place (preserving `.fbx.meta` GUID): watertight 4-tier scalloped conical evergreen (`536` tris, `4.22 m` tall, `bottomR = 1.240 m`, `topQuarterR = 0.420 m`, taper ratio `0.339 < 0.45`).
-   - Replaced primitive cube foliage (`Foliage_Low`/`Mid`/`Top`) in `MainGameplaySceneBuilder.BuildStylizedPineTree()` with `cabin_pine_tree.fbx` wired to persisted `ComicHorrorToon` materials (`_matTrimWood` bark + `Mat_CabinPine_Foliage.mat`), preserving `MT-37`'s trunk-only `0.28 m` `CapsuleCollider` (`7/7` trees, `minNorthTreeZ = 11.00 m`).
-2. **Title Card `PART_MR_Badge` Clearance & Forward-Overhead `GateTheatricalSpotlight` (`SessionLaunchGateController.cs`, `MainGameplaySceneBuilder.cs`):**
-   - Raised `BootVoid_TitleCard_BoardToDeathMR` (`localPosition.y = 0.85f`) and `Lobby_Hero_TitleCard_BoardToDeathMR` (`localPosition.y = 1.37f`) so `PART_MR_Badge` maintains `0.0818 m` (boot) and `0.0873 m` (lobby hero) clear vertical air gaps above the panels beneath (`>= 0.060 m`).
-   - Adjusted `GateTheatricalSpotlight` (`spotAngle = 54.5°`, `innerSpotAngle = 48.0°`, `range = 5.0 m`, `intensity = 12.0`, `overheadPos = 0.65 * panelDist, y = 3.18 m`, `focusTarget = 1.88 * panelDist`) so Squirts' sculpted 3D face receives direct front-overhead key illumination (`faceDot = 0.463 >= 0.45`) while preserving pitch-black outer Cabin (`bgMeanLum = 0.00000`) and crisp floor shadow (`98.1%` drop).
+1. **Dashboard `+ Add Timestamped Subtask` Grid Overflow Fix (`dashboard/styles.css`):**
+   - Updated `.subtask-form-grid` to `minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.8fr) auto`, applied `min-width: 0; max-width: 100%;` on all grid children/labels, and enforced `width: 100%; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;` on `<select>` and `<input>` controls so long parent task titles never clip the Assigned Role column.
+2. **1024px JPEG Compressed GLB 3D Previews (`scripts/export_dashboard_glbs.py`):**
+   - Downscaled diffuse textures `> 1024px` read-only into a `tempfile.TemporaryDirectory()` (never modifying `unity/Assets/` PNGs) and exported with glTF 2.0 `export_image_format="JPEG"`, `export_image_quality=85` across all `42` 3D assets (including the new `MT-66` 4-tier conical `cabin_pine_tree.fbx` at `50.7 KB` / `536` tris).
 
 ## Verification Results
-- **QA Gate `MT-66` (`MT66ConicalPinesAndTitleCardPolishQAVerification.RunQAGateMT66`, GPU):** **`3/3 PASS`**
-  - `MT66-T1-ConicalPineFbxAndZeroCubeFoliage`: `tris=536 (300..750), bottomR=1.240m, topQuarterR=0.420m, taperRatio=0.339 (<0.45), trees=7/7, cubeFoliage=0, nullMats=0`
-  - `MT66-T2-TitleCardMRBadgeClearance`: `heroGap=0.0873m (>=0.060m), bootGap=0.0818m (>=0.060m)`
-  - `MT66-T3-SquirtsSpotlightAngleAndGPUShadow`: `faceDot=0.463 (>=0.45), bgMeanLum=0.00000 (<=0.008), litLum=0.2095 (>=0.14), shadowLum=0.0039, drop=98.1% (>=35%)`
-- **QA Gate `MT-57` (GPU):** **`3/3 PASS`** (`bgMeanLum=0.00000`, `litLum=0.2095`, `drop=98.1%`, `activeAddShadowCasters=0`, `restoredBgMeanLum=0.3494`)
-- **QA Gate `MT-34`:** **`4/4 PASS`**
-- **QA Gate `MT-37`:** **`4/4 PASS`** (`7/7` tight `0.280m` trunk capsules, `foliageCols=0`, `minNorthTreeZ=11.00m`, `0 B` GC)
-- **`QuestBudgetAuditor`:** **`82/82` FBXs (`OverBudget=0`, `MissingMats=0`)**
-- **`MT-23` Suite 9:** **`6/6 PASS`**
+- **GLB Integrity & Size Gate (`42/42 PASS`):**
+  - All `42/42` `.glb` files present under `dashboard/previews/models/` with valid `0x46546C67` (`glTF`) magic bytes (`0` errors, `0` warnings).
+  - `asset-FURN-Armchair.glb`: **`280.1 KB`** (`<= 450 KB`, down from `5.21 MB` — `~18.6x` smaller; all 8 `FURN_*` GLBs `235.0–290.4 KB`).
+  - Largest `.glb` across all 42 assets: `asset-SPECIAL-Drop_Crate.glb` = **`617.4 KB`** (`<= 650 KB`, `0` files over `650 KB`).
+- **Live Dashboard HTTP & Listener Gate:**
+  - Port `8787` active listeners: **`1`**
+  - `GET http://localhost:8787/styles.css` -> **`HTTP 200`**
+  - `GET http://localhost:8787/previews/models/asset-FURN-Armchair.glb` -> **`HTTP 200`**
+- **JSON Encoding:** `docs/project-state.json` `UTF-8 BOM = False`.

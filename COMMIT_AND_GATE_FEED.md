@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T10:15:11-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8bcc7fb624a466cd4a461b64ebb9c0ff350de5d9`
+- **Generated:** `2026-12-21T10:17:41-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e0737bb73099191ae280bf1a92191ff99352f017`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -45,6 +45,60 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e0737bb` — MT-67 (bl-67): Dashboard subtask grid select overflow fix & 1024px JPEG compressed <=450KB GLB 3D previews
+- **Commit SHA:** `e0737bb73099191ae280bf1a92191ff99352f017`
+- **Timestamp:** `2026-12-21T10:17:34-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../previews/models/asset-CHARM-Golden_Nail.glb    |   4 +-
+ .../previews/models/asset-CHARM-Lucky_Dice.glb     |   4 +-
+ .../previews/models/asset-CHARM-Mini_Skull.glb     |   4 +-
+ .../previews/models/asset-COS-Funny_Glasses.glb    |   4 +-
+ .../models/asset-COS-Hazard_Glove_Left.glb         |   4 +-
+ dashboard/previews/models/asset-COS-Party_Hat.glb  |   4 +-
+ dashboard/previews/models/asset-COS-Pirate_Hat.glb |   4 +-
+ .../previews/models/asset-COS-Player_Cat_Ears.glb  |   4 +-
+ .../previews/models/asset-COS-Player_Crown.glb     |   4 +-
+ .../models/asset-COS-Tactical_Glove_Left.glb       |   4 +-
+ .../models/asset-COS-Tactical_Toolbelt.glb         |   4 +-
+ .../previews/models/asset-COS-Traffic_Cone.glb     |   4 +-
+ dashboard/previews/models/asset-COS-Wristwatch.glb |   4 +-
+ .../previews/models/asset-CURR-ZToken_Coin.glb     |   4 +-
+ dashboard/previews/models/asset-FURN-Armchair.glb  |   4 +-
+ dashboard/previews/models/asset-FURN-Bed.glb       |   4 +-
+ dashboard/previews/models/asset-FURN-Chair.glb     |   4 +-
+ .../previews/models/asset-FURN-Dining_Table.glb    |   4 +-
+ dashboard/previews/models/asset-FURN-Dresser.glb   |   4 +-
+ dashboard/previews/models/asset-FURN-Loveseat.glb  |   4 +-
+ dashboard/previews/models/asset-FURN-Shelf.glb     |   4 +-
+ .../previews/models/asset-FURN-Side_Table.glb      |   4 +-
+ .../models/asset-HELD-Fire_Extinguisher.glb        |   4 +-
+ .../previews/models/asset-HELD-Flashlight.glb      |   4 +-
+ .../previews/models/asset-RANGED-Flaregun.glb      |   4 +-
+ dashboard/previews/models/asset-RANGED-Nailgun.glb |   4 +-
+ dashboard/previews/models/asset-RANGED-Pistol.glb  |   4 +-
+ dashboard/previews/models/asset-RANGED-Shotgun.glb |   4 +-
+ .../models/asset-SPECIAL-Cabin_Fireplace.glb       |   4 +-
+ .../models/asset-SPECIAL-Cabin_Pine_Tree.glb       |   4 +-
+ .../models/asset-SPECIAL-Cabin_Wall_Sconce.glb     |   4 +-
+ .../previews/models/asset-SPECIAL-Drop_Crate.glb   |   4 +-
+ .../previews/models/asset-SPECIAL-Fusebox.glb      |   4 +-
+ .../previews/models/asset-SPECIAL-Popup_Shop.glb   |   4 +-
+ .../previews/models/asset-SPECIAL-VIPRadio.glb     |   4 +-
+ .../previews/models/asset-SPECIAL-Wall_Mount.glb   |   4 +-
+ dashboard/previews/models/asset-ZOM-BRUTEE.glb     |   4 +-
+ dashboard/previews/models/asset-ZOM-PINATA.glb     |   4 +-
+ dashboard/previews/models/asset-ZOM-SQUIRTS.glb    |   4 +-
+ dashboard/previews/models/asset-ZOM-TRACKSUIT.glb  |   4 +-
+ .../previews/models/asset-ZOM-WATERCOOLER.glb      |   4 +-
+ dashboard/previews/models/models-manifest.json     | 206 ++++++++++-----------
+ dashboard/styles.css                               |  20 +-
+ docs/project-state.json                            |  10 +-
+ scripts/export_dashboard_glbs.py                   |  83 ++++++---
+ 45 files changed, 267 insertions(+), 216 deletions(-)
+```
 
 ### `8bcc7fb` — MT-66 (bl-66): 4-tier conical Blender 5.3 cabin pines, Title Card MR badge clearance & front-lit Squirts spotlight
 - **Commit SHA:** `8bcc7fb624a466cd4a461b64ebb9c0ff350de5d9`
@@ -391,15 +445,5 @@
  .../Scripts/XR/ProceduralVRRoomGenerator.cs        |    20 +-
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |    23 +-
  9 files changed, 26342 insertions(+), 25953 deletions(-)
-```
-
-### `89dc578` — chore(backlog): seed bl-57 (spotlight shadows/blackout), bl-58 (Game Over board wall clearance), bl-59 (13-shot screencaps)
-- **Commit SHA:** `89dc57801c69b9ae61d36401aa5de926214e4c27`
-- **Timestamp:** `2026-12-21T07:27:38-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
 ```
 
