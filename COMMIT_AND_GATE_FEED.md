@@ -1,14 +1,26 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T09:31:00-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `d2b86c42d169fe89cd45d37b028287c79e0ce4a4`
+- **Generated:** `2026-12-21T09:41:16-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `20d2400dd4df8785294a6982e4ad0a33907cdbae`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+?? "music/Department Store.mp3"
+?? "music/Undead Aisles.mp3"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `20d2400` — chore(backlog): update bl-66 3-keylight Squirts rig & bl-68 Shot 01 verification
+- **Commit SHA:** `20d2400dd4df8785294a6982e4ad0a33907cdbae`
+- **Timestamp:** `2026-12-21T09:41:13-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+```
 
 ### `d2b86c4` — chore(backlog): seed bl-63..bl-68 visual audit fix tasks (MT-63..MT-68)
 - **Commit SHA:** `d2b86c42d169fe89cd45d37b028287c79e0ce4a4`
@@ -334,15 +346,5 @@
 ```text
  docs/project-state.json | 46 +++++++++++++++++++++++++++++++++++++++++++---
  1 file changed, 43 insertions(+), 3 deletions(-)
-```
-
-### `78a1b74` — chore(backlog): upsert bl-51 (shadows), bl-52 (flush nails), and bl-53 (12-shot screencaps)
-- **Commit SHA:** `78a1b74380c6a160ba6f5fd449b3b2740efc6296`
-- **Timestamp:** `2026-12-21T06:49:29-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 46 ++++++++++++++++++----------------------------
- 1 file changed, 18 insertions(+), 28 deletions(-)
 ```
 
