@@ -1,16 +1,21 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T11:22:40-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `074c21e181789db1c46de6991c080e476e7beeca`
+- **Generated:** `2026-12-21T11:24:55-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a9f9c9c496181217e2bf840df733526f670ebfb1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M art/blender/titlecard_board_to_death_mr.blend
- M docs/project-state.json
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
- M unity/Assets/_Project/Art/Models/UI/titlecard_board_to_death_mr.fbx
- M unity/Assets/_Project/Editor/TitleCardPrefabBuilder.cs
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_stone.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_trim_wood.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs_dark.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wrought_iron.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
+ M unity/Assets/_Project/Art/Materials/Mat_CabinPine_Foliage.mat
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
@@ -34,10 +39,6 @@
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
  M unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset
- M unity/Assets/_Project/Scenes/MainGameplay.unity
- M unity/Assets/_Project/Scripts/Gameplay/TitleCardIdleAnimator.cs
- M unity/Assets/_Project/Shaders/ComicHorrorToon.shader
-?? art/scripts/build_illustrated_titlecard_3d.py
 ?? "dashboard/previews/audio/Department Store.mp3"
 ?? "dashboard/previews/audio/Undead Aisles.mp3"
 ?? dashboard/previews/audio/department_store.mp3
@@ -46,15 +47,39 @@
 ?? "music/Undead Aisles.mp3"
 ?? unity/Assets/_Project/Art/Materials/Mat_CabinPine_Bark.mat
 ?? unity/Assets/_Project/Art/Materials/Mat_CabinPine_Bark.mat.meta
-?? unity/Assets/_Project/Art/Textures/UI/
+?? unity/Assets/_Project/Art/Textures/UI.meta
 ?? "unity/Assets/_Project/Audio/Music/Department Store.mp3"
 ?? "unity/Assets/_Project/Audio/Music/Department Store.mp3.meta"
 ?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3"
 ?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3.meta"
-?? unity/Assets/_Project/Editor/MT67IllustratedTitleCardAndRopeMRQAVerification.cs
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a9f9c9c` — feat(MT-67): Die-cut 3D illustrated BOARD TO DEATH hero board (2048px + neon emission) & rope-swinging PART_MR_Badge
+- **Commit SHA:** `a9f9c9c496181217e2bf840df733526f670ebfb1`
+- **Timestamp:** `2026-12-21T11:24:50-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/blender/titlecard_board_to_death_mr.blend      |     4 +-
+ art/scripts/build_illustrated_titlecard_3d.py      |   658 +
+ docs/project-state.json                            |   502 +-
+ .../Art/Materials/Mat_TitleCard_Illustrated.mat    |    74 +
+ .../Materials/Mat_TitleCard_Illustrated.mat.meta   |     8 +
+ .../Art/Models/UI/titlecard_board_to_death_mr.fbx  |     4 +-
+ .../UI/tex_titlecard_board_to_death_mr.png         |     3 +
+ .../UI/tex_titlecard_board_to_death_mr.png.meta    |   130 +
+ .../tex_titlecard_board_to_death_mr_emission.png   |     3 +
+ ...x_titlecard_board_to_death_mr_emission.png.meta |   130 +
+ ...7IllustratedTitleCardAndRopeMRQAVerification.cs |   294 +
+ ...stratedTitleCardAndRopeMRQAVerification.cs.meta |     2 +
+ .../_Project/Editor/TitleCardPrefabBuilder.cs      |    96 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 47264 ++++++++++---------
+ .../Scripts/Gameplay/TitleCardIdleAnimator.cs      |    44 +-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |    17 +
+ 16 files changed, 25432 insertions(+), 23801 deletions(-)
+```
 
 ### `074c21e` — feat(MT-66): Pre-Lobby 3-Keylight isolated sign & Squirts rig (fades off on Lobby reveal/MR setup) + MT-66 GPU QA Gate 4/4 PASS
 - **Commit SHA:** `074c21e181789db1c46de6991c080e476e7beeca`
@@ -417,27 +442,5 @@
  .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  27 +-
  .../Scripts/XR/ProceduralVRRoomGenerator.cs        |  23 +-
  6 files changed, 469 insertions(+), 43 deletions(-)
-```
-
-### `b707a06` — MT-54 (bl-54): Outer-hip sagittal-tangent waist holster alignment (barrels down, handles rearward, zero stomach poke)
-- **Commit SHA:** `b707a061a6ad1e1cde12d2a87596aa72d9189bae`
-- **Timestamp:** `2026-12-21T07:55:42-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     9 +-
- .../MT54HolsterBackAlignmentQAVerification.cs      |   392 +
- .../MT54HolsterBackAlignmentQAVerification.cs.meta |     2 +
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |     2 +
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   680 +-
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         |    92 +-
- .../Prefabs/Weapons/Weapon_Flashlight.prefab       |     2 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   100 +-
- .../Prefabs/Weapons/Weapon_Revolver.prefab         |   134 +-
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   216 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 45458 +++++++++----------
- .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |    42 +-
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |    51 +-
- 13 files changed, 23813 insertions(+), 23367 deletions(-)
 ```
 
