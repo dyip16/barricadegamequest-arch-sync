@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T07:09:28-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `48fba00a4be37b7498c50718239fe066677ee6d4`
+- **Generated:** `2026-12-21T07:12:21-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `cc83f407464ce4276a6392ff9358e576485e367f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `cc83f40` — feat(audio,editor): MT-48 default shoppingPlaylist to Shopping.mp3 and auto-sync VIPRadioPlaylistConfig on headless builds
+- **Commit SHA:** `cc83f407464ce4276a6392ff9358e576485e367f`
+- **Timestamp:** `2026-12-21T07:12:17-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                                     |  6 ++++--
+ unity/Assets/_Project/Editor/DashboardTunableWatcher.cs     | 13 +++++++++++++
+ .../Editor/MT45MusicManagerAndPlaylistVerification.cs       | 11 ++++++-----
+ .../Editor/MT47ShopAndGameOverVIPRadioVerification.cs       | 13 +++----------
+ unity/Assets/_Project/Editor/QuestProjectConfigurator.cs    |  1 +
+ .../Assets/_Project/Editor/ValveIndexProjectConfigurator.cs |  1 +
+ .../Assets/_Project/Resources/VIPRadioPlaylistConfig.asset  |  9 ---------
+ 7 files changed, 28 insertions(+), 26 deletions(-)
+```
 
 ### `48fba00` — chore(backlog): seed bl-53..bl-57 (nail gun grip, holsters, flat planks, starter furniture, 12-shot screencaps)
 - **Commit SHA:** `48fba00a4be37b7498c50718239fe066677ee6d4`
@@ -441,22 +457,5 @@
  .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |   7 +
  .../_Project/Scripts/XR/XRFloorHeightGuard.cs      | 127 +++---
  10 files changed, 828 insertions(+), 82 deletions(-)
-```
-
-### `b832d6f` — feat(gameplay): MT-33 universal barricade backing, zero-GC interior archway zombie breach/flank AI & shop doorway clearance
-- **Commit SHA:** `b832d6f7ba48d78f5bb66213ddb3cac5a143ff82`
-- **Timestamp:** `2026-12-20T20:26:38-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            | 522 ++++++++--------
- ...salBarricadeAndInteriorArchwayQAVerification.cs | 690 +++++++++++++++++++++
- ...rricadeAndInteriorArchwayQAVerification.cs.meta |   2 +
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 422 ++++++++++++-
- .../_Project/Scripts/Gameplay/NailableObject.cs    |  33 +-
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 142 ++++-
- .../Scripts/XR/ProceduralVRRoomGenerator.cs        | 203 +++++-
- 8 files changed, 1680 insertions(+), 335 deletions(-)
 ```
 

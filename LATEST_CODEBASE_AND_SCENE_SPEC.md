@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `48fba00a4be37b7498c50718239fe066677ee6d4`
-> - **Generated Timestamp:** `2026-12-21T07:09:28-05:00`
+> - **Parent Private Commit:** `cc83f407464ce4276a6392ff9358e576485e367f`
+> - **Generated Timestamp:** `2026-12-21T07:12:21-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -350,7 +350,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Reimport All Blender Models", false, 21)] public static void ReimportAllModels()`
 
-#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (673 lines)
+#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (686 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -385,6 +385,7 @@ EditorBuildSettings:
   - `public float gameOverMaxRadiusFt = 92.0f`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/Audio/Sync VIP Radio Playlist From Dashboard")] public static void SyncFromMenu()`
+  - `public static void ForceSyncAllFromProjectState()`
   - `public static void PollNowIfChanged()`
   - `public static string BuildUrlSafePreviewFilename(string fileName)`
 
@@ -764,7 +765,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-44 (Cleanup, 18 Foley & Secondary Systems)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT44()`
 
-#### `Assets/_Project/Editor/MT45MusicManagerAndPlaylistVerification.cs` (215 lines)
+#### `Assets/_Project/Editor/MT45MusicManagerAndPlaylistVerification.cs` (216 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Audio`
 - **Types:**
@@ -792,7 +793,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-46 — VIP Radio TUNE & Lobby Audio")] public static void RunFromMenu()`
   - `public static void RunQAGateMT46()`
 
-#### `Assets/_Project/Editor/MT47ShopAndGameOverVIPRadioVerification.cs` (323 lines)
+#### `Assets/_Project/Editor/MT47ShopAndGameOverVIPRadioVerification.cs` (316 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -822,7 +823,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Audit Quest 3 Poly and Material Budget", false, 23)] public static void RunQuestBudgetAudit()`
 
-#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (171 lines)
+#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (172 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`
 - **Types:**
@@ -859,7 +860,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static void RunAllFinalChecks()`
 
-#### `Assets/_Project/Editor/ValveIndexProjectConfigurator.cs` (212 lines)
+#### `Assets/_Project/Editor/ValveIndexProjectConfigurator.cs` (213 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features.Interactions`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
