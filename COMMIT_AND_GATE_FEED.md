@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T16:44:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `59764aab08a101716e3e46be4bd15a46a115bdb6`
+- **Generated:** `2026-12-21T16:48:32-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0880e40254f9b5fdcb884b293d33eb63dd415fa7`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0880e40` — feat(xr): MT-96 multi-room & hallway real-wall passthrough depth occlusion & dual-wall doorway cutouts
+- **Commit SHA:** `0880e40254f9b5fdcb884b293d33eb63dd415fa7`
+- **Timestamp:** `2026-12-21T16:48:28-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   5 +-
+ .../MT96MRMultiRoomWallOcclusionQAVerification.cs  | 286 +++++++++++
+ ...6MRMultiRoomWallOcclusionQAVerification.cs.meta |   2 +
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 521 ++++++++++++++++-----
+ 4 files changed, 705 insertions(+), 109 deletions(-)
+```
 
 ### `59764aa` — feat(xr): MT-95 multi-room & hallway MR schema, wizard mapping & NGO layout sync
 - **Commit SHA:** `59764aab08a101716e3e46be4bd15a46a115bdb6`
@@ -304,15 +317,5 @@
  scripts/start-dashboard.ps1                        | 12 ++++
  .../_Project/Editor/DashboardTunableWatcher.cs     | 75 +++++++++++++++++++---
  5 files changed, 84 insertions(+), 17 deletions(-)
-```
-
-### `7ebeb88` — chore(backlog): seed bl-79..bl-84 3D carousel pop-up shop, unanimous ready vote & visual polish
-- **Commit SHA:** `7ebeb88eb32624188910b1dbb7be67945c62995f`
-- **Timestamp:** `2026-12-21T13:57:11-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 62 ++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 61 insertions(+), 1 deletion(-)
 ```
 

@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `59764aab08a101716e3e46be4bd15a46a115bdb6`
-> - **Generated Timestamp:** `2026-12-21T16:44:25-05:00`
+> - **Parent Private Commit:** `0880e40254f9b5fdcb884b293d33eb63dd415fa7`
+> - **Generated Timestamp:** `2026-12-21T16:48:32-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -280,7 +280,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`193` Scripts)
+### 2.2 Complete C# Script API Specifications (`194` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1089,6 +1089,14 @@ EditorBuildSettings:
   - `public static class MT95MRMultiRoomWizardAndSyncQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-95 (Multi-Room MR Wizard & NGO Sync)")] public static void RunQAGateMT95()`
+
+#### `Assets/_Project/Editor/MT96MRMultiRoomWallOcclusionQAVerification.cs` (287 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT96MRMultiRoomWallOcclusionQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-96 (Multi-Room Wall Depth Occlusion GPU Proof)")] public static void RunQAGateMT96()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4768,13 +4776,14 @@ EditorBuildSettings:
   - `public static Vector2 FindSafeInteriorPointXZ(IReadOnlyList<Vector2> poly, float minWallInset = 0.55f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (738 lines)
+#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (1045 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
   - `public struct WallEdgeProjection`
   - `public class MRRoomBoundaryMeshBuilder : MonoBehaviour`
   - `MRRoomBoundaryMeshBuilder.private struct PortalCutoutSpan`
+  - `MRRoomBoundaryMeshBuilder.private struct NormalizedCellInfo`
 - **Public / Serialized Fields & Properties:**
   - `public bool isValid`
   - `public int edgeIndex`
@@ -4814,11 +4823,17 @@ EditorBuildSettings:
   - `public float uMax`
   - `public float vMin`
   - `public float vMax`
+  - `public int cellId`
+  - `public List<Vector2> ccwPoly`
+  - `public bool isHallway`
+  - `public float wallHeight`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public static float ComputeSignedAreaXZ(IReadOnlyList<Vector2> poly)`
   - `public static List<Vector2> NormalizePolygonCCW(IReadOnlyList<Vector2> poly)`
   - `public static WallEdgeProjection ProjectPointOntoNearestWallEdge(IReadOnlyList<Vector2> ccwPoly, Vector3 localPoint)`
+  - `public static bool IsPointInsidePolygonXZ(IReadOnlyList<Vector2> poly, Vector2 pt)`
+  - `public static bool IsPointInsideAnyMappedCellXZ(RoomAnchorProfile profile, Vector2 ptXZ, int excludeCellIndex = -1)`
   - `public bool BuildFromProfile(RoomAnchorProfile profile, bool spawnLobbyExteriorZombies = true, bool syncPortalManager = true)`
   - `public void SpawnExteriorWindowZombiesForLobby(RoomAnchorProfile profile)`
   - `public void ClearExteriorWindowZombies()`
