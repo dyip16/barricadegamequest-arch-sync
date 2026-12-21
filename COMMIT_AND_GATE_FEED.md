@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T08:47:13-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `1df4470167899c227a7a71020b3336e9baf7f466`
+- **Generated:** `2026-12-21T09:30:52-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `d2b86c42d169fe89cd45d37b028287c79e0ce4a4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `d2b86c4` — chore(backlog): seed bl-63..bl-68 visual audit fix tasks (MT-63..MT-68)
+- **Commit SHA:** `d2b86c42d169fe89cd45d37b028287c79e0ce4a4`
+- **Timestamp:** `2026-12-21T09:30:49-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 246 ++++++++----------------------------------------
+ 1 file changed, 39 insertions(+), 207 deletions(-)
+```
 
 ### `1df4470` — MT-62 (bl-62): Add Upgrade Backlog multi-key sorting toolbar & pure derived-view comparators
 - **Commit SHA:** `1df4470167899c227a7a71020b3336e9baf7f466`
@@ -334,15 +344,5 @@
 ```text
  docs/project-state.json | 46 ++++++++++++++++++----------------------------
  1 file changed, 18 insertions(+), 28 deletions(-)
-```
-
-### `5dbf81d` — chore(backlog): seed bl-51 (MT-51 cast shadows) and bl-52 (MT-52 12-shot GPU screencaps)
-- **Commit SHA:** `5dbf81d89e62eca9a2be536396c618cca409306b`
-- **Timestamp:** `2026-12-21T06:27:40-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 40 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
 ```
 
