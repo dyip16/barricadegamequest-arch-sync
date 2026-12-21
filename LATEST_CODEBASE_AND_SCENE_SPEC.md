@@ -2,7 +2,7 @@
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
 > - **Parent Private Commit:** `48fba00a4be37b7498c50718239fe066677ee6d4`
-> - **Generated Timestamp:** `2026-12-21T07:05:47-05:00`
+> - **Generated Timestamp:** `2026-12-21T07:09:28-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`166` Scripts)
+### 2.2 Complete C# Script API Specifications (`165` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (384 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -916,16 +916,6 @@ EditorBuildSettings:
   - `public static class XROriginSceneHelper`
 - **Public / Protected / Internal Methods:**
   - `public static XROrigin CreateOrReplaceXROrigin( Vector3 spawnPosition, Quaternion spawnRotation, bool attachWaistToolbelt = true, CameraClearFlags clearFlags = CameraClearFlags.Skybox, Color? backgroundColor = null, float nearClipPlane = 0.05f, float fieldOfView = 68f, bool enableFullVRTeleport = true, bool teleportOnlyInFullVRMode = true, bool attachVRPointer = true)`
-
-#### `Assets/_Project/Editor/_TempTwelveShotSuite.cs` (1487 lines)
-- **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
-- **Types:**
-  - `public static class TempTwelveShotSuite`
-- **Enums:**
-  - `TempTwelveShotSuite.private enum FingerDigit { Base = 0, Thumb = 1, Index = 2, Middle = 3, Ring = 4, Little = 5 }`
-- **Public / Protected / Internal Methods:**
-  - `public static void Run()`
 
 #### `Assets/_Project/Scripts/AI/LobbyExteriorZombieWanderer.cs` (620 lines)
 - **Namespace:** `BarricadeGameQuest.AI`

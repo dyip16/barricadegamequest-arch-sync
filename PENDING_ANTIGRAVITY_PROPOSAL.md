@@ -1,18 +1,20 @@
-# Solo VR Headless Playthrough & Visual Audit Report (BGQ Beta Tester)
+# 12-Shot Headless URP GPU Visual QA Audit Findings (BGQ Beta Tester)
 
-## Verification Summary
-- **Procedural Game Spaces & Wall Lighting (`PASS`):** Verified `Cabin`, `Suburban House (LivingRoom)`, and `Basement` 3-room + connecting-hallway Solo complexes in `MainGameplay.unity` with zero injected studio lights. `Directional Light` (`1.15` intensity) stays active when `CabinLivingRoomLobby` hides, ceiling shadow-casting is `Off`, `AmbientMode.Trilight` (`0.88-1.00`) and emissive ceiling fixtures are active in every cell, and all 4 cardinal wall directions render clearly lit (zero black walls: Suburban avg luma `0.547`, Basement avg luma `0.289`, Cabin avg luma `0.139`).
-- **Barricade Wall Attachment (`PASS` with 1 SillLedge Physics Note):** Player-nailed horizontal slatted Oak plank and door/window starter boards mount flush against portal jambs (`0.0305 m` plane offset, `<= 0.040 m` limit, static-anchored with 2 driven 3D nails, zero `0.40 m` floating gap).
-- **19-Joint Tactical Glove Articulation & Meshing (`PASS`):** Left and Right tactical gloves (`2,603` vertices, `19/19` bound joints, `Mat_Cos_player_gloves_tactical`) have `0` cross-finger vertex weights, `0` unweighted vertices, and `0.000 mm` Index finger drift under `85 deg` Middle/Ring/Little curl (`125.1 mm` curled deformation), plus `(1, 1, 1)` world-locked weapon grip alignment and live trigger finger squeeze.
-- **3-Slot Tactical Waist Toolbelt (`PASS`):** Verified in both first-person look-down (`58 deg` downward head pitch) and 3/4 external close-up: `StandardToolbeltMesh` tracks waist height & yaw with `Starter_NailGun` (`-52 deg` left-front), `Starter_Flashlight` (`+22 deg` front-right), and `Starter_Revolver` (`+84 deg` right hip) hanging visibly along the hips and occupied hover spheres hidden.
-- **Core Solo VR Wave 1 Loop (`PASS`):** `Lobby -> PrepWave1 -> Belt Draw & Slatted Nailing -> Wave 1 Combat (shooting zombie through horizontal barricade slat while preserving plank HP 330 -> 330) -> Wave Clear Smoke Despawn -> PerPlayerPopUpShopStation Open -> ReturnToLobby` passed end-to-end.
+## 12-Shot Suite Summary (11/12 Quantitative Pass + 2 Visual Defects Caught)
+- `01_Boot_Spotlight_And_TitleCard` (`MT-34`, `TC-01/02`): **PASS** (`spotAngle = 46.0 deg`, `ambient = 0.00`, 3D Squirts neon sign + Solo/MP dialog lit).
+- `02_Lobby_SinglePod_And_IndexCard` (`MT-35`): **PASS** (`activePods = 1`, `knucklesCards = 1`, `questCards = 0`, `0` legacy pods).
+- `03_Lobby_3D_Timber_Frames_Mirror_And_Board` (`MT-37`): **PASS** (carved timber frames, iron corner brackets, feet, header plaque, unobstructed mirror glass + Host Board + Hero Title Card).
+- `04_Lobby_NorthWindows_Unstuck_YardZombies` (`MT-37`): **PASS** (`4/4` yard zombies unstuck in `[6.2-9.2 m]` lane clear of `z >= 11.0 m` pine trees).
+- `05_Lobby_VIPRadio_TuneButton_And_Ticker` (`MT-45`, `MT-46`): **PASS** (3D `TUNE` push-button + `Occluded3DText` `A Zombie's Heart` ticker).
+- `06_Gloves_Tactical_And_Hazmat_IsolatedIndex_85Curl` (`MT-36`, `MT-49`): **FAIL on Hazmat (`MT-49` Pending)** — Tactical Gloves have `0` cross-finger vertices and `0.000 mm` Index drift, whereas Hazard/Hazmat Gloves (`player_gloves_hazard_*.fbx`) still have `1,034` cross-finger weighted vertices causing visible orange skin webbing across the palm/cleft under `85 deg` Middle/Ring/Pinky curl.
+- `07_FullVR_MultiRoom_Lit_Interiors_4Themes` (`MT-31`): **PASS** (`2x2` contact sheet across Cabin, Suburban House, Warehouse, Basement; `0` black walls or ceiling shadows).
+- `08_Flush_Wave1_Door_And_Window_Barricades` (`MT-32`): **PASS** (`maxAbsOffset = 0.0305 m <= 0.040 m`, `0` 16-inch air gap).
+- `09_MR_Fragile_Glass_Caution_With_Flush_Plank` (`MT-32`): **PASS** (`FRAGILE - REAL GLASS (GENTLE TAP)` active at `0.28 m` hand distance above `0.020 m` flush-nailed plank).
+- `10_Interior_Archway_Barricade_And_Zombie_Breach` (`MT-33`): **PASS** (`4` archway planks + floor-nailed diagonal brace anchored, Watercooler breaching, `PopUpShop` `1.59 m >= 1.10 m` clear of archway).
+- `11_Modular_Furniture_Localized_LegBreak_And_NailedLeg` (`MT-39..44`): **PASS** (`FURN_Dining_Table` `8/9` parts with `PART_Leg_FL` detached, `LOD1` synced hidden, sealed end-grain wood cap visible, and exact detached leg nailed to doorframe).
+- `12_GameOver_Locked_FloorRadio_And_WallScoreboard` (`MT-47`, `HB-H4`): **PASS on Radio / Visual Bug Caught on Wall Board Offset** — Floor VIP Radio sits at exact `0.3048 m` (`1.0 ft`) standoff with `0` `TUNE` buttons, but `GameOverLeaderboardUI.BoardWallMountOffsetMeters` (`0.045 m`) is smaller than `ProceduralVRRoomGenerator`'s `0.070 m` half-wall thickness (`0.14 m` total), recessing the dark scoreboard backing and text `2.5 cm` inside the wall while only the raised 3D keyboard keys protrude.
 
-## Pending Approval — 2 Minor Physics Fixes Caught During Live Simulation
-1. **Loose Floor Starter Planks Spawn Standing Vertically on End (`Medium`):**
-   - *What happens in game:* The 4 loose starter planks (`Starter_PinePlank_1/2`, `Starter_OakPlank_1/2`) spawn standing straight up vertically on their narrow `18 cm x 4.5 cm` ends like fence posts in the center of Room 0 instead of lying flat on the floor.
-   - *Why:* `MainGameplayMatchController.SpawnStarterPlank` spawns `Plank_*.prefab` at `y = 0.35 m` with upright rotation `(0, yaw, 0)`, while the prefab's `1.50 m` span is oriented along local `Y`.
-   - *Recommended fix:* Pitch loose floor-spawned starter planks `90 deg` onto their flat face slightly above floor height (`y = 0.08-0.14 m`) so they rest flat on the floor ready to grab.
-2. **Window `SillLedge` Pushes Bottom Starter Window Board Slightly Inward (`Low`):**
-   - *What happens in game:* After physics steps, PhysX depenetration between a protruding window `SillLedge` collider (`0.36 m` depth) and the lowest pre-nailed starter window board nudges that bottom board inward from `3.0 cm` to `~11.9 cm`.
-   - *Why:* `SpawnWave1RushedStarterBarricades` ignores collisions against `JambL` and `JambR` when driving the 2 starter nails, but does not ignore collision with the same portal's static `SillLedge_*` collider.
-   - *Recommended fix:* Register `Physics.IgnoreCollision` between each portal's spawned starter planks and that portal's static frame/sill colliders so flush starter window boards never fight `SillLedge` depenetration.
+## Pending Approval — Recommended Fixes
+1. **Hazmat Glove Isolated-Finger Re-Skinning (`High` / `MT-49`):** Re-weight `player_gloves_hazard_left.fbx` and `player_gloves_hazard_right.fbx` with strict per-digit bone partitioning (`0` cross-finger vertex weights, matching `MT-36` Tactical Gloves).
+2. **Game Over Wall Scoreboard Surface Offset (`High`):** Increase `GameOverLeaderboardUI.BoardWallMountOffsetMeters` from `0.045f` to `0.095f` (or offset from interior wall face thickness) so the scoreboard backing slab and header/leaderboard text render cleanly proud of `0.14 m`-thick Full-VR walls.
+3. **Starter Plank Floor Orientation & Window SillLedge Ignore (`Medium/Low`):** Pitch loose floor starter planks `90 deg` flat onto the floor and ignore `SillLedge_*` colliders on pre-nailed window starter boards in `MainGameplayMatchController`.
