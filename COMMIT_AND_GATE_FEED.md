@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T15:28:58-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c4e11c23124a3c4448ff7cd9a687b9a5c883f927`
+- **Generated:** `2026-12-21T15:34:29-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5c5250e25e6bb4cbf41233f58ff7570a433579ac`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5c5250e` — feat(lobby): implement MT-89 South-door blocking Leaderboard, West-yard Brutee & 5 flat table Z-Tokens
+- **Commit SHA:** `5c5250e25e6bb4cbf41233f58ff7570a433579ac`
+- **Timestamp:** `2026-12-21T15:34:26-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     4 +-
+ ...MT37CabinLobbyZombiesAndFramesQAVerification.cs |    18 +-
+ ...LobbyLeaderboardBruteeAndCoinsQAVerification.cs |   247 +
+ ...LeaderboardBruteeAndCoinsQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |   103 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 49527 ++++++++++---------
+ .../Gameplay/LobbyDoorLeaderboardStation.cs        |   316 +
+ .../Gameplay/LobbyDoorLeaderboardStation.cs.meta   |     2 +
+ .../Gameplay/LobbyInteractivePanelsController.cs   |     4 +-
+ 9 files changed, 27625 insertions(+), 22598 deletions(-)
+```
 
 ### `c4e11c2` — feat(ui): implement MT-88 reusable 3D dark oak plank frame builder across hovering UI boxes
 - **Commit SHA:** `c4e11c23124a3c4448ff7cd9a687b9a5c883f927`
@@ -295,15 +313,5 @@
  .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 273 ++++++++----
  .../_Project/Shaders/MRHazardWarningBox.shader     | 201 ++++++---
  9 files changed, 842 insertions(+), 137 deletions(-)
-```
-
-### `8e8cee7` — chore(backlog): add bl-73 holographic MR window hazard tunnel box & centered FRAGILE portal
-- **Commit SHA:** `8e8cee7e326343820537f3761c311d5b00f0304b`
-- **Timestamp:** `2026-12-21T11:49:36-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 18650 +++++++++++++++++++++++-----------------------
- 1 file changed, 9229 insertions(+), 9421 deletions(-)
 ```
 
