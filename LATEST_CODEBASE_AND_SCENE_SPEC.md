@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `e784f4464e9ba039583d5b5796c987b97522d3d7`
-> - **Generated Timestamp:** `2026-12-20T20:46:07-05:00`
+> - **Parent Private Commit:** `1f3d0caeabe9f8c391fabe694a14d982bc2bd11e`
+> - **Generated Timestamp:** `2026-12-20T20:58:23-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`150` Scripts)
+### 2.2 Complete C# Script API Specifications (`151` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (382 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -377,6 +377,16 @@ EditorBuildSettings:
   - `public List<string> soundClips = new List<string>()`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/3. Scenes/Rebuild Dev Room (Asset Gallery)", false, 32)] public static void CreateDevRoomScene()`
+
+#### `Assets/_Project/Editor/GloveSkinningIsolationQAVerification.cs` (384 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class GloveSkinningIsolationQAVerification`
+- **Enums:**
+  - `GloveSkinningIsolationQAVerification.private enum FingerDigit { Base = 0, Thumb = 1, Index = 2, Middle = 3, Ring = 4, Little = 5 }`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Tactical Glove Skinning Isolation Verification (QA Gate MT-36)", false, 76)] public static void RunQAGateMT36()`
 
 #### `Assets/_Project/Editor/HardeningBatchAQAVerification.cs` (690 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
