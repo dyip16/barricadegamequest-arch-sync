@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T21:50:36-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e9162afc063850e12a68be2bf5378ecf993121c0`
+- **Generated:** `2026-12-20T22:00:30-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2d00780fc7035e0e4bb5ae2e612869e012466ec8`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,91 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2d00780` — MT-44: Purge deprecated FURN Hunyuan assets, re-bake scenes & wire 18 Foley + secondary systems (13/13 PASS)
+- **Commit SHA:** `2d00780fc7035e0e4bb5ae2e612869e012466ec8`
+- **Timestamp:** `2026-12-20T22:00:26-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/references/FURN-Armchair.png                   |     3 -
+ art/references/FURN-Bed.png                        |     3 -
+ art/references/FURN-Chair.png                      |     3 -
+ art/references/FURN-Dining_Table.png               |     3 -
+ art/references/FURN-Dresser.png                    |     3 -
+ art/references/FURN-Loveseat.png                   |     3 -
+ art/references/FURN-Shelf.png                      |     3 -
+ art/references/FURN-Side_Table.png                 |     3 -
+ .../anims/dresser_breakable_DrawerRattle.webm      |   Bin 26202 -> 0 bytes
+ dashboard/previews/references/FURN-Armchair.png    |     3 -
+ dashboard/previews/references/FURN-Bed.png         |     3 -
+ dashboard/previews/references/FURN-Chair.png       |     3 -
+ .../previews/references/FURN-Dining_Table.png      |     3 -
+ dashboard/previews/references/FURN-Dresser.png     |     3 -
+ dashboard/previews/references/FURN-Loveseat.png    |     3 -
+ dashboard/previews/references/FURN-Shelf.png       |     3 -
+ dashboard/previews/references/FURN-Side_Table.png  |     3 -
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            |   119 +-
+ .../_Project/Art/Materials/mat_furn_armchair.mat   |    60 -
+ .../Art/Materials/mat_furn_armchair.mat.meta       |     8 -
+ .../Assets/_Project/Art/Materials/mat_furn_bed.mat |    60 -
+ .../_Project/Art/Materials/mat_furn_bed.mat.meta   |     8 -
+ .../_Project/Art/Materials/mat_furn_chair.mat      |    60 -
+ .../_Project/Art/Materials/mat_furn_chair.mat.meta |     8 -
+ .../Art/Materials/mat_furn_dining_table.mat        |    60 -
+ .../Art/Materials/mat_furn_dining_table.mat.meta   |     8 -
+ .../_Project/Art/Materials/mat_furn_dresser.mat    |    60 -
+ .../Art/Materials/mat_furn_dresser.mat.meta        |     8 -
+ .../_Project/Art/Materials/mat_furn_loveseat.mat   |    60 -
+ .../Art/Materials/mat_furn_loveseat.mat.meta       |     8 -
+ .../_Project/Art/Materials/mat_furn_shelf.mat      |    60 -
+ .../_Project/Art/Materials/mat_furn_shelf.mat.meta |     8 -
+ .../_Project/Art/Materials/mat_furn_side_table.mat |    60 -
+ .../Art/Materials/mat_furn_side_table.mat.meta     |     8 -
+ .../Art/Textures/tex_furn_armchair_albedo.png      |     3 -
+ .../Art/Textures/tex_furn_armchair_albedo.png.meta |    72 -
+ .../_Project/Art/Textures/tex_furn_bed_albedo.png  |     3 -
+ .../Art/Textures/tex_furn_bed_albedo.png.meta      |    72 -
+ .../Art/Textures/tex_furn_chair_albedo.png         |     3 -
+ .../Art/Textures/tex_furn_chair_albedo.png.meta    |    72 -
+ .../Art/Textures/tex_furn_dining_table_albedo.png  |     3 -
+ .../Textures/tex_furn_dining_table_albedo.png.meta |    72 -
+ .../Art/Textures/tex_furn_dresser_albedo.png       |     3 -
+ .../Art/Textures/tex_furn_dresser_albedo.png.meta  |    72 -
+ .../Art/Textures/tex_furn_loveseat_albedo.png      |     3 -
+ .../Art/Textures/tex_furn_loveseat_albedo.png.meta |    72 -
+ .../Art/Textures/tex_furn_shelf_albedo.png         |     3 -
+ .../Art/Textures/tex_furn_shelf_albedo.png.meta    |    72 -
+ .../Art/Textures/tex_furn_side_table_albedo.png    |     3 -
+ .../Textures/tex_furn_side_table_albedo.png.meta   |    72 -
+ .../_Project/Editor/BarricadeNailAssetBuilder.cs   |     4 +-
+ ...MT44CleanupAndSecondarySystemsQAVerification.cs |   380 +
+ ...leanupAndSecondarySystemsQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    31 +
+ unity/Assets/_Project/Prefabs/BarricadeNail.prefab |    19 -
+ .../Prefabs/Furniture/FURN_Armchair.prefab         |     1 +
+ .../_Project/Prefabs/Furniture/FURN_Bed.prefab     |     1 +
+ .../_Project/Prefabs/Furniture/FURN_Chair.prefab   |     1 +
+ .../Prefabs/Furniture/FURN_Dining_Table.prefab     |     1 +
+ .../_Project/Prefabs/Furniture/FURN_Dresser.prefab |     1 +
+ .../Prefabs/Furniture/FURN_Loveseat.prefab         |     1 +
+ .../_Project/Prefabs/Furniture/FURN_Shelf.prefab   |     1 +
+ .../Prefabs/Furniture/FURN_Side_Table.prefab       |     1 +
+ .../_Project/Prefabs/Furniture/Plank_Oak.prefab    |     1 +
+ .../_Project/Prefabs/Furniture/Plank_Pine.prefab   |     1 +
+ .../Prefabs/Furniture/Plank_Reinforced.prefab      |     1 +
+ .../Prefabs/Furniture/SPECIAL_Drop_Crate.prefab    |     1 +
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   682 +-
+ unity/Assets/_Project/Scenes/DevRoom.unity         | 88978 ++++++++++---------
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 59540 ++++++-------
+ .../Scripts/Gameplay/ModularBreakableFurniture.cs  |    63 +-
+ .../_Project/Scripts/Gameplay/NailableObject.cs    |    69 +-
+ .../Scripts/Gameplay/SharedZTokenDistributor.cs    |    11 +
+ .../Scripts/Gameplay/SurfaceDecalManager.cs        |   106 +-
+ .../Scripts/Gameplay/WoodDamageCrackVisualizer.cs  |    59 +-
+ 76 files changed, 75325 insertions(+), 75943 deletions(-)
+```
 
 ### `e9162af` — MT-43: Localized piece-by-piece break + heavy shatter, 1:1 PART_* sync & LOD1 guard (33/33 PASS)
 - **Commit SHA:** `e9162afc063850e12a68be2bf5378ecf993121c0`
@@ -427,33 +512,5 @@
  .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |    50 +-
  .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |    20 +-
  20 files changed, 36971 insertions(+), 33673 deletions(-)
-```
-
-### `7b61dfa` — Batch G.2 (HB-G8..HB-G9): Worn Squirts face proxy, dormant floor brain, skill-shot FF absorption & rip/whack (QA Gate HG3 50/50 PASS)
-- **Commit SHA:** `7b61dfaa87a1873d1486adf8266ee539c90bb653`
-- **Timestamp:** `2026-12-20T16:45:33-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     3 +-
- docs/project-state.json                            |    18 +-
- .../Editor/HardeningBatchGQAVerification.cs        |   347 +-
- .../_Project/Editor/MT14ZombieVerification.cs      |    27 +-
- .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |    18 +-
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   364 +-
- .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |     2 +
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   122 +-
- .../Prefabs/Weapons/Weapon_Flashlight.prefab       |     2 +
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   180 +-
- .../Prefabs/Weapons/Weapon_Revolver.prefab         |   216 +-
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   168 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 44832 +++++++++----------
- .../_Project/Scripts/AI/SquirtsWornFaceProxy.cs    |   479 +
- .../Scripts/AI/SquirtsWornFaceProxy.cs.meta        |     2 +
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   345 +-
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |    83 +-
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |   119 +
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |   124 +-
- 19 files changed, 24407 insertions(+), 23044 deletions(-)
 ```
 

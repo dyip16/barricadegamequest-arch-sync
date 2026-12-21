@@ -988,8 +988,8 @@
       "polyBudget": 1500,
       "actualTris": 1372,
       "owner": "art-modeling",
-      "file": "meshes/FURN/FURN-Armchair/",
-      "referenceFile": "art/references/FURN-Armchair.png",
+      "file": "unity/Assets/_Project/Art/Models/furn_armchair.fbx",
+      "referenceFile": "",
       "completePreview": "/previews/complete/FURN-Armchair.png",
       "pipeline": {
         "model": {
@@ -1005,7 +1005,7 @@
         "animation": {
           "status": "n/a",
           "preview": "",
-          "notes": "Physics-driven modular PART_* detachment & MultiHandPhysicsGrab",
+          "notes": "Physics-driven modular PART_* detachment, localized/heavy break & MultiHandPhysicsGrab (MT-43)",
           "clips": []
         },
         "sound": {
@@ -1040,7 +1040,7 @@
         "atlasBaked": "done",
         "slicedOrRigged": "done",
         "pilotAsset": true,
-        "notes": "3-Asset Pilot Verified: clean multiview ref, atlas baked, and PART_*/Humanoid rig validated"
+        "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
       }
     },
     {
@@ -1049,26 +1049,26 @@
       "name": "FURN: Bed",
       "category": "FURN — Furniture",
       "polyBudget": 1500,
-      "actualTris": 0,
+      "actualTris": 1468,
       "owner": "art-modeling",
-      "file": "meshes/FURN/FURN-Bed/",
-      "referenceFile": "art/references/FURN-Bed.png",
+      "file": "unity/Assets/_Project/Art/Models/furn_bed.fbx",
+      "referenceFile": "",
       "completePreview": "/previews/complete/FURN-Bed.png",
       "pipeline": {
         "model": {
           "status": "done",
           "preview": "/previews/complete/FURN-Bed.png",
-          "notes": "2D Ref ready; Hunyuan3D .obj -> Blender 5.3 proportion & .fbx export"
+          "notes": "Blender 5.3 constructive carpentry rebuild (MT-41): 7 watertight PART_* meshes (PART_Headboard/Footboard w/ finials, PART_SideRail_L/R w/ iron straps, PART_SlatDeck_Front/Rear, PART_Mattress_Tufted; 1,468 LOD0 / 698 LOD1 tris)"
         },
         "materialsTextures": {
           "status": "done",
           "preview": "/previews/complete/FURN-Bed.png",
-          "notes": "Cycles 2048x2048 Diffuse Bake + ComicHorrorToon.shader wiring"
+          "notes": "Shared Cycles 2048x2048 Master Furniture Atlas (Mat_Furniture_MasterAtlas.mat — DarkOak, WarmPine, WeatheredWood, MattressTicking, BrushedIron)"
         },
         "animation": {
           "status": "n/a",
           "preview": "",
-          "notes": "Physics-driven modular PART_* detachment & MultiHandPhysicsGrab",
+          "notes": "Physics-driven modular PART_* detachment, localized/heavy break & MultiHandPhysicsGrab (MT-43)",
           "clips": []
         },
         "sound": {
@@ -1103,7 +1103,7 @@
         "atlasBaked": "done",
         "slicedOrRigged": "done",
         "pilotAsset": false,
-        "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
+        "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
       }
     },
     {
@@ -1112,26 +1112,26 @@
       "name": "FURN: Chair",
       "category": "FURN — Furniture",
       "polyBudget": 1200,
-      "actualTris": 0,
+      "actualTris": 900,
       "owner": "art-modeling",
-      "file": "meshes/FURN/FURN-Chair/",
-      "referenceFile": "art/references/FURN-Chair.png",
+      "file": "unity/Assets/_Project/Art/Models/furn_chair.fbx",
+      "referenceFile": "",
       "completePreview": "/previews/complete/FURN-Chair.png",
       "pipeline": {
         "model": {
           "status": "done",
           "preview": "/previews/complete/FURN-Chair.png",
-          "notes": "2D Ref ready; Hunyuan3D .obj -> Blender 5.3 proportion & .fbx export"
+          "notes": "Blender 5.3 constructive carpentry rebuild (MT-40): 6 watertight PART_* meshes (PART_Leg_FL/FR/BL/BR, PART_Seat_Board, PART_Backrest_Tufted; 900 LOD0 / 426 LOD1 tris)"
         },
         "materialsTextures": {
           "status": "done",
           "preview": "/previews/complete/FURN-Chair.png",
-          "notes": "Cycles 2048x2048 Diffuse Bake + ComicHorrorToon.shader wiring"
+          "notes": "Shared Cycles 2048x2048 Master Furniture Atlas (Mat_Furniture_MasterAtlas.mat — DarkOak, WarmPine, TuftedFabricRed)"
         },
         "animation": {
           "status": "n/a",
           "preview": "",
-          "notes": "Static / physics-driven",
+          "notes": "Physics-driven modular PART_* detachment, localized/heavy break & MultiHandPhysicsGrab (MT-43)",
           "clips": []
         },
         "sound": {
@@ -1160,7 +1160,7 @@
         "atlasBaked": "done",
         "slicedOrRigged": "done",
         "pilotAsset": false,
-        "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
+        "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
       }
     },
     {
@@ -1169,26 +1169,26 @@
       "name": "FURN: Dining Table",
       "category": "FURN — Furniture",
       "polyBudget": 1500,
-      "actualTris": 0,
+      "actualTris": 1288,
       "owner": "art-modeling",
-      "file": "meshes/FURN/FURN-Dining_Table/",
-      "referenceFile": "art/references/FURN-Dining_Table.png",
+      "file": "unity/Assets/_Project/Art/Models/furn_dining_table.fbx",
+      "referenceFile": "",
       "completePreview": "/previews/complete/FURN-Dining_Table.png",
       "pipeline": {
         "model": {
           "status": "done",
           "preview": "/previews/complete/FURN-Dining_Table.png",
-          "notes": "2D Ref ready; Hunyuan3D .obj -> Blender 5.3 proportion & .fbx export"
+          "notes": "Blender 5.3 constructive carpentry rebuild (MT-40): 9 watertight PART_* meshes (4 turned legs, PART_Apron_Rail_L/R w/ iron brackets, PART_Top_Board_1/2/3; 1,288 LOD0 / 614 LOD1 tris)"
         },
         "materialsTextures": {
           "status": "done",
           "preview": "/previews/complete/FURN-Dining_Table.png",
-          "notes": "Cycles 2048x2048 Diffuse Bake + ComicHorrorToon.shader wiring"
+          "notes": "Shared Cycles 2048x2048 Master Furniture Atlas (Mat_Furniture_MasterAtlas.mat — DarkOak, WarmPine, BrushedIron)"
         },
         "animation": {
           "status": "n/a",
           "preview": "",
-          "notes": "Physics-driven modular PART_* detachment & MultiHandPhysicsGrab",
+          "notes": "Physics-driven modular PART_* detachment, localized/heavy break & MultiHandPhysicsGrab (MT-43)",
           "clips": []
         },
         "sound": {
@@ -1223,7 +1223,7 @@
         "atlasBaked": "done",
         "slicedOrRigged": "done",
         "pilotAsset": false,
-        "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
+        "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
       }
     },
     {
@@ -1232,34 +1232,27 @@
       "name": "FURN: Dresser",
       "category": "FURN — Furniture",
       "polyBudget": 1200,
-      "actualTris": 0,
+      "actualTris": 1044,
       "owner": "art-modeling",
-      "file": "meshes/FURN/FURN-Dresser/",
-      "referenceFile": "art/references/FURN-Dresser.png",
+      "file": "unity/Assets/_Project/Art/Models/furn_dresser.fbx",
+      "referenceFile": "",
       "completePreview": "/previews/complete/FURN-Dresser.png",
       "pipeline": {
         "model": {
           "status": "done",
           "preview": "/previews/complete/FURN-Dresser.png",
-          "notes": "2D Ref ready; Hunyuan3D .obj -> Blender 5.3 proportion & .fbx export"
+          "notes": "Blender 5.3 constructive carpentry rebuild (MT-41): 6 watertight PART_* meshes (PART_Top_Slab, PART_Side_L/R, PART_Drawer_Top/Mid/Bot shaker boxes w/ twin brass knobs; 1,044 LOD0 / 498 LOD1 tris)"
         },
         "materialsTextures": {
           "status": "done",
           "preview": "/previews/complete/FURN-Dresser.png",
-          "notes": "Cycles 2048x2048 Diffuse Bake + ComicHorrorToon.shader wiring"
+          "notes": "Shared Cycles 2048x2048 Master Furniture Atlas (Mat_Furniture_MasterAtlas.mat — DarkOak, WarmPine, BrassHardware)"
         },
         "animation": {
-          "status": "done",
-          "preview": "/previews/anims/dresser_breakable_DrawerRattle.webm",
-          "notes": "1 rigged Blender clips",
-          "clips": [
-            {
-              "id": "anim-dresser_breakable-DrawerRattle",
-              "name": "DrawerRattle",
-              "status": "done",
-              "preview": "/previews/anims/dresser_breakable_DrawerRattle.webm"
-            }
-          ]
+          "status": "n/a",
+          "preview": "",
+          "notes": "Physics-driven modular PART_* detachment, localized/heavy break & MultiHandPhysicsGrab (MT-43)",
+          "clips": []
         },
         "sound": {
           "status": "done",
@@ -1287,7 +1280,7 @@
         "atlasBaked": "done",
         "slicedOrRigged": "done",
         "pilotAsset": false,
-        "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
+        "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
       }
     },
     {
@@ -1298,8 +1291,8 @@
       "polyBudget": 1500,
       "actualTris": 1384,
       "owner": "art-modeling",
-      "file": "meshes/FURN/FURN-Loveseat/",
-      "referenceFile": "art/references/FURN-Loveseat.png",
+      "file": "unity/Assets/_Project/Art/Models/furn_loveseat.fbx",
+      "referenceFile": "",
       "completePreview": "/previews/complete/FURN-Loveseat.png",
       "pipeline": {
         "model": {
@@ -1315,7 +1308,7 @@
         "animation": {
           "status": "n/a",
           "preview": "",
-          "notes": "Physics-driven modular PART_* detachment & MultiHandPhysicsGrab",
+          "notes": "Physics-driven modular PART_* detachment, localized/heavy break & MultiHandPhysicsGrab (MT-43)",
           "clips": []
         },
         "sound": {
@@ -1350,7 +1343,7 @@
         "atlasBaked": "done",
         "slicedOrRigged": "done",
         "pilotAsset": false,
-        "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
+        "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
       }
     },
     {
@@ -1359,26 +1352,26 @@
       "name": "FURN: Shelf",
       "category": "FURN — Furniture",
       "polyBudget": 3500,
-      "actualTris": 0,
+      "actualTris": 980,
       "owner": "art-modeling",
-      "file": "meshes/FURN/FURN-Shelf/",
-      "referenceFile": "art/references/FURN-Shelf.png",
+      "file": "unity/Assets/_Project/Art/Models/furn_shelf.fbx",
+      "referenceFile": "",
       "completePreview": "/previews/complete/FURN-Shelf.png",
       "pipeline": {
         "model": {
           "status": "done",
           "preview": "/previews/complete/FURN-Shelf.png",
-          "notes": "2D Ref ready; Hunyuan3D .obj -> Blender 5.3 proportion & .fbx export"
+          "notes": "Blender 5.3 constructive carpentry rebuild (MT-41): 7 watertight PART_* meshes (PART_Upright_L/R, PART_Shelf_1..4, PART_Rear_CrossBrace w/ iron gusset; 980 LOD0 / 466 LOD1 tris)"
         },
         "materialsTextures": {
           "status": "done",
           "preview": "/previews/complete/FURN-Shelf.png",
-          "notes": "Cycles 2048x2048 Diffuse Bake + ComicHorrorToon.shader wiring"
+          "notes": "Shared Cycles 2048x2048 Master Furniture Atlas (Mat_Furniture_MasterAtlas.mat — DarkOak, WarmPine, WeatheredWood, BrushedIron)"
         },
         "animation": {
           "status": "n/a",
           "preview": "",
-          "notes": "N/A",
+          "notes": "Physics-driven modular PART_* detachment, localized/heavy break & MultiHandPhysicsGrab (MT-43)",
           "clips": []
         },
         "sound": {
@@ -1394,7 +1387,7 @@
         "atlasBaked": "done",
         "slicedOrRigged": "done",
         "pilotAsset": false,
-        "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
+        "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
       }
     },
     {
@@ -1403,26 +1396,26 @@
       "name": "FURN: Side Table",
       "category": "FURN — Furniture",
       "polyBudget": 1200,
-      "actualTris": 0,
+      "actualTris": 708,
       "owner": "art-modeling",
-      "file": "meshes/FURN/FURN-Side_Table/",
-      "referenceFile": "art/references/FURN-Side_Table.png",
+      "file": "unity/Assets/_Project/Art/Models/furn_side_table.fbx",
+      "referenceFile": "",
       "completePreview": "/previews/complete/FURN-Side_Table.png",
       "pipeline": {
         "model": {
           "status": "done",
           "preview": "/previews/complete/FURN-Side_Table.png",
-          "notes": "2D Ref ready; Hunyuan3D .obj -> Blender 5.3 proportion & .fbx export"
+          "notes": "Blender 5.3 constructive carpentry rebuild (MT-40): 7 watertight PART_* meshes (4 turned legs, PART_Top_Plank_L/R, PART_Drawer_Box w/ brass knob at 0.620m; 708 LOD0 / 336 LOD1 tris)"
         },
         "materialsTextures": {
           "status": "done",
           "preview": "/previews/complete/FURN-Side_Table.png",
-          "notes": "Cycles 2048x2048 Diffuse Bake + ComicHorrorToon.shader wiring"
+          "notes": "Shared Cycles 2048x2048 Master Furniture Atlas (Mat_Furniture_MasterAtlas.mat — DarkOak, WarmPine, BrassHardware)"
         },
         "animation": {
           "status": "n/a",
           "preview": "",
-          "notes": "Static / physics-driven",
+          "notes": "Physics-driven modular PART_* detachment, localized/heavy break & MultiHandPhysicsGrab (MT-43)",
           "clips": []
         },
         "sound": {
@@ -1451,7 +1444,7 @@
         "atlasBaked": "done",
         "slicedOrRigged": "done",
         "pilotAsset": false,
-        "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
+        "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
       }
     },
     {
@@ -5106,9 +5099,11 @@
       "category": "Gameplay",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-20 19:46",
-      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Delete ONLY deprecated `FURN-*` Hunyuan staging/texture files—never touch `ZOM-*`, `RANGED-*`, `HELD-*`, `COS-*`, `CHARM-*`, `SPECIAL-*`, or `E:\\Hunyuan3D`. (3) Maintain `139/139` zero-orphan SFX parity (`missingClips == 0`, `orphanCount == 0`), zero `new Material()` leaks, and write 100% complete code with zero `// ...` placeholders. (4) Check `Get-Process -Name Unity` before `-batchmode` and run the **Verification Gate** before marking `bl-44` `done`.* * **Depends On:** `MT-43` | **AI Complexity:** Medium (`Gemini Neon`) * **Read First:** `unity/Assets/_Project/Scripts/Gameplay/ModularBreakableFurniture.cs`, `unity/Assets/_Project/Scripts/Gameplay/NailableObject.cs`, `unity/Assets/_Project/Scripts/Gameplay/SurfaceDecalManager.cs`, `unity/Assets/_Project/Editor/HardeningBatchEQAVerification.cs` * **Single Source of Truth:** `ModularBreakableFurniture.cs`, `NailableObject.cs`, & `docs/project-state.json` * **Task:** (1) **Purge Deprecated Hunyuan Furniture Clutter & Sync Scene/Dashboard References:** Remove deprecated `meshes/FURN/FURN-*/` Hunyuan staging folders, obsolete `art/references/FURN-*.png` turnaround sheets (if unused by active scripts), any old webm preview refs (`/previews/anims/dresser_breakable_DrawerRattle.webm`), and any orphaned legacy per-furniture Hunyuan diffuse `.png`/`.mat` (+ `.meta`) files under `unity/Assets/_Project/Art/` that have zero active references after `Mat_Furniture_MasterAtlas.mat` migration; update all 8 `asset-FURN-*` entries in `docs/project-state.json` (`file = \"unity/Assets/_Project/Art/Models/furn_*.fbx\"`, updated `actualTris`, fresh `/previews/complete/FURN-*.png`, accurate Blender 5.3 `PART_*` pipeline notes); re-bake `MainGameplay.unity` (`Cabin_Props_And_Bench`) and `DevRoom.unity` (`Room_Main_Furniture` pedestals + `DevRoomSpawnerPanel` + `DevRoomUsableAssetFactory`). (2) **Link All 18 Furniture Foley SFX (`139/139` Zero-Orphan Parity):** Ensure intact & break Foley maps cleanly across all 8 rebuilt prefabs (`chair_clatter`/`chair_snap`, `table_thud`/`table_oak_snap`, `dresser_drawer_rattle`, `shelf_wood_clatter`, `bed_spring_creak`, `couch_cushion_thud`, `wood_crack`, `furniture_heavy_drag`, `grip_slip_release`, `furniture_drop_spawn`), AND tag detached `PART_*Cushion*` / `PART_Mattress*` `NailableObject` pieces with a soft-upholstery surface flag so floor bounces/impacts play `couch_cushion_thud` / `bed_spring_creak` while detached timber legs/drawers/boards play `plank_wood_clack` / `plank_wood_snap` / `plank_reinforced_clank` / `nail_drop_tink`. (3) **Wire All Secondary Detached-Part Interactions:** Parent `SurfaceDecalManager` decals directly to the hit `PART_*` transform and recycle attached decals to the pool whenever that `PART_*` detaches or shatters (`0` floating mid-air bullet holes); fit `FlammableSurface` & `WoodDamageCrackVisualizer` (`3` MPB crack stages + pooled splinter burst) cleanly to detached `PART_*` bounds; guard `SharedZTokenDistributor` (`3%` `zTokenFurnitureDropChance`) so it rolls at most once per furniture carcass across localized breaks or heavy shatters; confirm `LoosePartCapManager` (`45` loose cap, nailed parts immune) tracks all detached `PART_*` pieces. * **Verification Gate (`QA Gate MT-44`):** Headless verification asserting: `meshes/FURN` deprecated Hunyuan files & orphaned furniture mats/textures removed (`0` missing material/script refs across `MainGameplay.unity`, `DevRoom.unity`, and all prefabs); `HardeningBatchEQAVerification` `139/139` zero-orphan SFX audit passes (`missingClips == 0`, `orphanCount == 0`); detached `PART_Seat_Cushion` dispatches `couch_cushion_thud` while detached `PART_Leg_FL` dispatches wood Foley; decals shot onto `PART_Leg_FL` recycle cleanly on detach (`0` orphan floating decals); `FlammableSurface`, `WoodDamageCrackVisualizer`, `LoosePartCapManager`, and once-per-carcass `SharedZTokenDistributor` guard all pass; `QuestBudgetAuditor` & `MT-23` Suite 9 (`6/6`) pass `100%`. Mark `bl-44` `done` (UTF-8 no BOM), commit, and run `scripts/sync-gemini-spec.ps1`."
+      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Delete ONLY deprecated `FURN-*` Hunyuan staging/texture files—never touch `ZOM-*`, `RANGED-*`, `HELD-*`, `COS-*`, `CHARM-*`, `SPECIAL-*`, or `E:\\Hunyuan3D`. (3) Maintain `139/139` zero-orphan SFX parity (`missingClips == 0`, `orphanCount == 0`), zero `new Material()` leaks, and write 100% complete code with zero `// ...` placeholders. (4) Check `Get-Process -Name Unity` before `-batchmode` and run the **Verification Gate** before marking `bl-44` `done`.* * **Depends On:** `MT-43` | **AI Complexity:** Medium (`Gemini Neon`) * **Read First:** `unity/Assets/_Project/Scripts/Gameplay/ModularBreakableFurniture.cs`, `unity/Assets/_Project/Scripts/Gameplay/NailableObject.cs`, `unity/Assets/_Project/Scripts/Gameplay/SurfaceDecalManager.cs`, `unity/Assets/_Project/Editor/HardeningBatchEQAVerification.cs` * **Single Source of Truth:** `ModularBreakableFurniture.cs`, `NailableObject.cs`, & `docs/project-state.json` * **Task:** (1) **Purge Deprecated Hunyuan Furniture Clutter & Sync Scene/Dashboard References:** Remove deprecated `meshes/FURN/FURN-*/` Hunyuan staging folders, obsolete `art/references/FURN-*.png` turnaround sheets (if unused by active scripts), any old webm preview refs (`/previews/anims/dresser_breakable_DrawerRattle.webm`), and any orphaned legacy per-furniture Hunyuan diffuse `.png`/`.mat` (+ `.meta`) files under `unity/Assets/_Project/Art/` that have zero active references after `Mat_Furniture_MasterAtlas.mat` migration; update all 8 `asset-FURN-*` entries in `docs/project-state.json` (`file = \"unity/Assets/_Project/Art/Models/furn_*.fbx\"`, updated `actualTris`, fresh `/previews/complete/FURN-*.png`, accurate Blender 5.3 `PART_*` pipeline notes); re-bake `MainGameplay.unity` (`Cabin_Props_And_Bench`) and `DevRoom.unity` (`Room_Main_Furniture` pedestals + `DevRoomSpawnerPanel` + `DevRoomUsableAssetFactory`). (2) **Link All 18 Furniture Foley SFX (`139/139` Zero-Orphan Parity):** Ensure intact & break Foley maps cleanly across all 8 rebuilt prefabs (`chair_clatter`/`chair_snap`, `table_thud`/`table_oak_snap`, `dresser_drawer_rattle`, `shelf_wood_clatter`, `bed_spring_creak`, `couch_cushion_thud`, `wood_crack`, `furniture_heavy_drag`, `grip_slip_release`, `furniture_drop_spawn`), AND tag detached `PART_*Cushion*` / `PART_Mattress*` `NailableObject` pieces with a soft-upholstery surface flag so floor bounces/impacts play `couch_cushion_thud` / `bed_spring_creak` while detached timber legs/drawers/boards play `plank_wood_clack` / `plank_wood_snap` / `plank_reinforced_clank` / `nail_drop_tink`. (3) **Wire All Secondary Detached-Part Interactions:** Parent `SurfaceDecalManager` decals directly to the hit `PART_*` transform and recycle attached decals to the pool whenever that `PART_*` detaches or shatters (`0` floating mid-air bullet holes); fit `FlammableSurface` & `WoodDamageCrackVisualizer` (`3` MPB crack stages + pooled splinter burst) cleanly to detached `PART_*` bounds; guard `SharedZTokenDistributor` (`3%` `zTokenFurnitureDropChance`) so it rolls at most once per furniture carcass across localized breaks or heavy shatters; confirm `LoosePartCapManager` (`45` loose cap, nailed parts immune) tracks all detached `PART_*` pieces. * **Verification Gate (`QA Gate MT-44`):** Headless verification asserting: `meshes/FURN` deprecated Hunyuan files & orphaned furniture mats/textures removed (`0` missing material/script refs across `MainGameplay.unity`, `DevRoom.unity`, and all prefabs); `HardeningBatchEQAVerification` `139/139` zero-orphan SFX audit passes (`missingClips == 0`, `orphanCount == 0`); detached `PART_Seat_Cushion` dispatches `couch_cushion_thud` while detached `PART_Leg_FL` dispatches wood Foley; decals shot onto `PART_Leg_FL` recycle cleanly on detach (`0` orphan floating decals); `FlammableSurface`, `WoodDamageCrackVisualizer`, `LoosePartCapManager`, and once-per-carcass `SharedZTokenDistributor` guard all pass; `QuestBudgetAuditor` & `MT-23` Suite 9 (`6/6`) pass `100%`. Mark `bl-44` `done` (UTF-8 no BOM), commit, and run `scripts/sync-gemini-spec.ps1`.",
+      "updatedAt": "2026-12-20 22:00",
+      "verificationSummary": "QA Gate MT-44: 4/4 PASS + HardeningBatchE (139/139 zero-orphan SFX) 3/3 PASS + MT-23 Suite 9 6/6 PASS = 13/13 PASS (0 FAIL, 0 CS errors/warnings). Purged strictly 50 deprecated FURN-* Hunyuan files (meshes/FURN/FURN-*/, obsolete art/references/FURN-*.png & dashboard/previews/references/FURN-*.png, dresser_breakable_DrawerRattle.webm, 8 legacy mat_furn_*.mat & 8 tex_furn_*_albedo.png + .meta) while keeping Mat_Furniture_MasterAtlas, master textures, and all non-FURN folders intact. Updated all 8 asset-FURN-* entries in project-state.json (unity/Assets/_Project/Art/Models/furn_*.fbx, exact LOD0 actualTris, fresh /previews/complete/FURN-*.png, Blender 5.3 PART_* pipeline notes); fixed BarricadeNail.prefab missing-script & NetworkPlayerRig.prefab non-persistent material serialization; re-baked MainGameplay.unity & DevRoom.unity with 0 missing scripts & 0 missing materials across both scenes and all prefabs. Linked all 18 furniture Foley SFX (139/139 missingClips=0 orphanCount=0), added NailableSurfaceAudioKind soft-upholstery tagging (PART_Seat_Cushion->couch_cushion_thud, PART_Mattress_Tufted->bed_spring_creak, PART_Leg_FL->plank_wood_clack), added SurfaceDecalManager PART_* parenting & pool recycling (RecycleDecalsUnder -> 0 floating decals), pooled WoodDamageCrackVisualizer splinters (3 MPB stages), fitted FlammableSurface, and wired once-per-carcass SharedZTokenDistributor drop roll (zTokenCarcassRolls==1)."
     },
     {
       "id": "bl-38",
