@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `0880e40254f9b5fdcb884b293d33eb63dd415fa7`
-> - **Generated Timestamp:** `2026-12-21T16:48:37-05:00`
+> - **Parent Private Commit:** `05e8cb6bfe4e453d73adcd3b0ed555802809d4eb`
+> - **Generated Timestamp:** `2026-12-21T16:54:47-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -280,7 +280,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`194` Scripts)
+### 2.2 Complete C# Script API Specifications (`195` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1097,6 +1097,14 @@ EditorBuildSettings:
   - `public static class MT96MRMultiRoomWallOcclusionQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-96 (Multi-Room Wall Depth Occlusion GPU Proof)")] public static void RunQAGateMT96()`
+
+#### `Assets/_Project/Editor/MT97MRMultiRoomHallwayNavigationQAVerification.cs` (309 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT97MRMultiRoomHallwayNavigationQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-97 (MR Multi-Room & Hallway Navigation)")] public static void RunQAGateMT97()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3158,7 +3166,7 @@ EditorBuildSettings:
   - `public void ReturnNail(Transform nailTransform)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2317 lines)
+#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2330 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3670,7 +3678,7 @@ EditorBuildSettings:
   - `public void EvaluateAtTime(float t)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/VirtualFurnitureSpawner.cs` (1121 lines)
+#### `Assets/_Project/Scripts/Gameplay/VirtualFurnitureSpawner.cs` (1130 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4740,7 +4748,7 @@ EditorBuildSettings:
   - `public void CompleteCalibrationSnapshot()`
 - **Lifecycle Hooks Implemented:** `Update`
 
-#### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (513 lines)
+#### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (714 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Imports:** `System`, `System.Collections.Generic`, `UnityEngine`
 - **Types:**
@@ -4768,6 +4776,7 @@ EditorBuildSettings:
   - `public void ReleaseSlotForPlayer(ulong clientId)`
   - `public bool TryGetSlotForPlayer(ulong clientId, out StationSlotPose slot)`
   - `public bool TryGetOrReserveSlotForPlayer(RoomAnchorProfile profile, ulong clientId, out StationSlotPose slot)`
+  - `public bool TryPlanSlotNearPositionInNonHallwayCell( RoomAnchorProfile profile, ulong clientId, Vector3 preferredWorldPos, out StationSlotPose slot)`
   - `public bool PlanSlotsForPlayers(RoomAnchorProfile profile, IReadOnlyList<ulong> clientIds)`
   - `public void CopyAssignedSlots(List<StationSlotPose> destination)`
   - `public static bool IsPointInsidePolygonXZ(IReadOnlyList<Vector2> poly, Vector2 pt)`
@@ -4776,7 +4785,7 @@ EditorBuildSettings:
   - `public static Vector2 FindSafeInteriorPointXZ(IReadOnlyList<Vector2> poly, float minWallInset = 0.55f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (1045 lines)
+#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (1266 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -4812,6 +4821,7 @@ EditorBuildSettings:
   - `[Range(1, 2)] public int wanderersPerMappedWindow = 2`
   - `public GameObject MappedPlayspaceRoot { get; }`
   - `public RoomAnchorProfile ActiveBuiltProfile { get; private set; }`
+  - `public VRMultiRoomFloorplan ActiveMRFloorplan { get; private set; }`
   - `public int ActiveGeneratedMeshCount { get; }`
   - `public int TotalMeshesCreated { get; private set; }`
   - `public int TotalMeshesDestroyed { get; private set; }`
@@ -4835,6 +4845,7 @@ EditorBuildSettings:
   - `public static bool IsPointInsidePolygonXZ(IReadOnlyList<Vector2> poly, Vector2 pt)`
   - `public static bool IsPointInsideAnyMappedCellXZ(RoomAnchorProfile profile, Vector2 ptXZ, int excludeCellIndex = -1)`
   - `public bool BuildFromProfile(RoomAnchorProfile profile, bool spawnLobbyExteriorZombies = true, bool syncPortalManager = true)`
+  - `public static VRMultiRoomFloorplan CompileMRMultiRoomFloorplan(RoomAnchorProfile profile)`
   - `public void SpawnExteriorWindowZombiesForLobby(RoomAnchorProfile profile)`
   - `public void ClearExteriorWindowZombies()`
   - `public void ClearBuiltPlayspace()`
@@ -4941,7 +4952,7 @@ EditorBuildSettings:
   - `public void SetRoomDimming(float alpha)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (165 lines)
+#### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (166 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`
 - **Types:**
@@ -4976,7 +4987,7 @@ EditorBuildSettings:
   - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true)`
   - `public static Material CreateToonTrimMaterial(string name, Color col)`
 
-#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (2394 lines)
+#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (2448 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -5011,6 +5022,7 @@ EditorBuildSettings:
   - `public Rect boundsXZ`
   - `public float floorY`
   - `public float ceilingY`
+  - `public Vector2[] polygonXZ`
   - `public Vector2 CenterXZ { get; }`
   - `public int cellIdA`
   - `public int cellIdB`
@@ -5088,6 +5100,7 @@ EditorBuildSettings:
   - `public bool isInteriorArchway`
   - `public VRPortalPlacement portal`
 - **Public / Protected / Internal Methods:**
+  - `public bool ContainsPointXZ(Vector2 worldXZ, float margin = 0f)`
   - `public int GetPrimarySpawnRoomCellIndex()`
   - `public int FindContainingCellIndex(Vector2 worldXZ, float margin = 0f)`
   - `public bool ContainsInteriorPointXZ(Vector2 worldXZ, float wallInsetMeters = 0f)`
@@ -5097,6 +5110,7 @@ EditorBuildSettings:
   - `public bool TryGetNextDoorwayWaypointXZ(Vector2 fromXZ, Vector2 toXZ, out Vector2 waypointXZ)`
   - `public bool TryGetNextDoorwayLinkAndWaypointXZ( Vector2 fromXZ, Vector2 toXZ, ulong blockedLinkMask, out int linkIndex, out Vector2 waypointXZ)`
   - `public int FindNearestOrContainingCellIndex(Vector2 worldXZ)`
+  - `public static VRMultiRoomFloorplan GetActiveNavigationFloorplan()`
   - `public BatchGeometryBuilder(Material mat, string meshName)`
   - `public void AddBox(Vector3 center, Vector3 size, Quaternion rotation, float uvTileMeters = 2.0f)`
   - `public static VRRoomTheme PickRandomMatchTheme(int seed)`

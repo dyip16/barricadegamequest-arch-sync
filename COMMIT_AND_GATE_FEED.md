@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T16:48:37-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0880e40254f9b5fdcb884b293d33eb63dd415fa7`
+- **Generated:** `2026-12-21T16:54:47-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `05e8cb6bfe4e453d73adcd3b0ed555802809d4eb`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `05e8cb6` — feat(ai): MT-97 MR multi-room & hallway waypoint routing, same-room Pop-Up Shop & hallway-clear furniture
+- **Commit SHA:** `05e8cb6bfe4e453d73adcd3b0ed555802809d4eb`
+- **Timestamp:** `2026-12-21T16:54:44-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   5 +-
+ ...97MRMultiRoomHallwayNavigationQAVerification.cs | 308 +++++++++++++++++++++
+ ...ultiRoomHallwayNavigationQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  12 +-
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  23 +-
+ .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    |  53 ++--
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 205 +++++++++++++-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 223 ++++++++++++++-
+ .../_Project/Scripts/XR/PlayspaceModeManager.cs    |   1 +
+ .../Scripts/XR/ProceduralVRRoomGenerator.cs        |  76 ++++-
+ 10 files changed, 859 insertions(+), 49 deletions(-)
+```
 
 ### `0880e40` — feat(xr): MT-96 multi-room & hallway real-wall passthrough depth occlusion & dual-wall doorway cutouts
 - **Commit SHA:** `0880e40254f9b5fdcb884b293d33eb63dd415fa7`
@@ -303,19 +322,5 @@
  .../MT73MRHolographicHazardTunnelQAVerification.cs | 85 ++++++++++++++++++++++
  .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 25 ++++---
  4 files changed, 109 insertions(+), 17 deletions(-)
-```
-
-### `3bbb3fd` — fix(audio): enforce URL-safe-only dashboard preview sync and remove duplicate MP3s (MT-79 / bl-79)
-- **Commit SHA:** `3bbb3fd55d63ecbab61f43445a2c16e38f481f3c`
-- **Timestamp:** `2026-12-21T13:59:05-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/previews/audio/A Zombie's Heart.mp3      |  3 -
- dashboard/previews/audio/Zombie Game Over.wav      |  3 -
- docs/project-state.json                            |  8 ++-
- scripts/start-dashboard.ps1                        | 12 ++++
- .../_Project/Editor/DashboardTunableWatcher.cs     | 75 +++++++++++++++++++---
- 5 files changed, 84 insertions(+), 17 deletions(-)
 ```
 
