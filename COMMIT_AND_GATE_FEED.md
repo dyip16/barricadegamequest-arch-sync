@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T16:10:15-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `65e98700a849f394fb1a6b2662fb755da7449ddd`
+- **Generated:** `2026-12-21T16:15:10-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `f046c3688f10bc2d8fe411c05a0a97b96efb3877`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `f046c36` — chore(backlog): seed bl-95..bl-97 multi-room & hallway MR mapping, real-wall depth occlusion & doorway pathfinding
+- **Commit SHA:** `f046c3688f10bc2d8fe411c05a0a97b96efb3877`
+- **Timestamp:** `2026-12-21T16:15:07-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 32 +++++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
+```
 
 ### `65e9870` — chore(qa): MT-94 re-export Squirts GLB & 13/13 Direct3D12 GPU visual proof suite PASS
 - **Commit SHA:** `65e98700a849f394fb1a6b2662fb755da7449ddd`
@@ -300,17 +310,5 @@
  .../Editor/MT59VisualProofScreencapRunner.cs       | 209 ++++++++++++++++-----
  .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 165 ++++++++++++----
  3 files changed, 294 insertions(+), 84 deletions(-)
-```
-
-### `c2c7429` — feat(ui): MT-77 windowless solid-wall Game Over mount & viewing corridor furniture clearance
-- **Commit SHA:** `c2c74297a84337511883b0fc01e944755f75ae40`
-- **Timestamp:** `2026-12-21T13:27:16-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...MT58GameOverBoardWallClearanceQAVerification.cs | 205 +++++++++++-
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      | 372 +++++++++++++++++++--
- 3 files changed, 543 insertions(+), 38 deletions(-)
 ```
 
