@@ -1,52 +1,33 @@
-# QA Gate MT-39 Verification Report (`bl-39`)
+# QA Gate MT-40 Verification Report (`bl-40`)
 
-**Date:** `2026-12-20 21:23 -05:00`  
-**Ticket:** `bl-39` / `MT-39` — Shared Blender 5.3 Constructive Carpentry Kit & Cycles 2048px Master Furniture Atlas `[Art Shaders & Modeling AI]`  
-**Status:** **PASS (`10/10` Combined Checks)** — Ready for user approval & `bl-40` (`MT-40`)
-
----
-
-## Deliverables Created & Verified
-
-1. **Shared Constructive Carpentry Kit (`art/scripts/blender_carpentry_kit.py`):**
-   - Complete headless Blender 5.3 modular `PART_*` builder API with verified `0`-hole watertight manifold geometry (`boundary_edges == 0`, `non_manifold_edges == 0` across all 9 tested primitives):
-     - `add_beveled_plank` (optional tongue-and-groove edge ribs + sealed end-grain caps)
-     - `add_tapered_leg` & `add_turned_leg` (lathe-turned profiles with closed top/bottom end-grain joint caps)
-     - `add_mortise_tenon_rail` (chamfered tenon tongues with sealed end-grain caps)
-     - `add_shaker_drawer_box` (compact `228–284` tri watertight shaker drawer boxes with 1 or 2 3D brass pulls)
-     - `add_tufted_cushion` (crowned loft, button-tuft dimples + 3D buttons, raised perimeter seam piping)
-     - `add_wrought_iron_bracket` (L-shaped forged corner straps with domed bolt heads)
-     - `add_brass_pull`, `add_finial`, `add_slat_panel`
-   - Automatic centered per-`PART_*` local origin (`create_part_object`), non-overlapping padded UV projection into all 8 named Master Atlas quadrants (`WarmPine`, `DarkOak`, `WeatheredWood`, `TuftedFabricRed`, `TuftedFabricTeal`, `MattressTicking`, `BrushedIron`, `BrassHardware`) with wood internal joint caps mapped into each wood tile's dedicated top `14%` cross-cut end-grain ring band.
-   - Automatic matching multi-part `PART_*` `LOD1` generator & FBX exporter (`export_modular_furniture` preserving exact `PART_*` child names and local origins for `MT-43` bitmask sync) plus `512x512` studio dashboard thumbnail renderer (`render_furniture_thumbnail`).
-2. **Cycles 2048px Master Furniture Atlas Baker (`art/scripts/bake_furniture_master_atlas.py`):**
-   - Executed headless in Blender 5.3 Cycles (`OPTIX` GPU, `32` samples) baking:
-     - `unity/Assets/_Project/Art/Textures/Furniture/tex_furn_master_albedo.png` (`2048x2048`, sRGB, clamp wrap, mipmapped)
-     - `unity/Assets/_Project/Art/Textures/Furniture/tex_furn_master_normal.png` (`2048x2048`, OpenGL `+Y` Tangent NormalMap, clamp wrap, mipmapped)
-3. **Single SRP-Batchable Unity Master Material (`unity/Assets/_Project/Art/Materials/Mat_Furniture_MasterAtlas.mat`):**
-   - Wired to `BarricadeGameQuest/ComicHorrorToon` (`enableInstancing = true`) with `_BaseMap = tex_furn_master_albedo`, `_BumpMap = tex_furn_master_normal`, `_GrungeMap = tex_gritty_grunge` (`0` null shader/texture bindings, compatible with Comic, Smooth, and Gritty visual modes, and placed at `ComicArtImporter`'s exact auto-resolution path).
-4. **Headless QA Gate (`unity/Assets/_Project/Editor/MT39FurnitureMasterAtlasQAVerification.cs`):**
-   - Configures texture import settings, builds/validates `Mat_Furniture_MasterAtlas.mat`, and audits raw `2048x2048` pixel variance across all 8 named quadrants.
+**Date:** `2026-12-20 21:31 -05:00`  
+**Ticket:** `bl-40` / `MT-40` — Modular Blender 5.3 Tables & Chair Rebuild (`furn_chair`, `furn_side_table`, `furn_dining_table` + `LOD1`) `[Art Modeling AI]`  
+**Status:** **PASS (`3/3` QA Gate MT-40 Checks + `QuestBudgetAuditor` PASS)** — Ready for user approval & `bl-41` (`MT-41`)
 
 ---
 
-## Verification Gate Results (`10/10 PASS`)
+## Deliverables Built & Exported In Place
 
-### 1. `QA Gate MT-39` (`MT39_EXIT=0` — `4/4 PASS`)
-- `[PASS] MT39_01_AtlasFilesAndDimensions`: `albedo=2048x2048 sRGB=True, normal=2048x2048 type=NormalMap`
-- `[PASS] MT39_02_All8QuadrantsNonUniformVariance`: `albedoOk=True` (`WarmPine:std=0.1148`, `DarkOak:std=0.0782`, `WeatheredWood:std=0.0913`, `TuftedFabricRed:std=0.0680`, `TuftedFabricTeal:std=0.0583`, `MattressTicking:std=0.1891`, `BrushedIron:std=0.0240`, `BrassHardware:std=0.0274`) | `normalOk=True` (`0.0201..0.0944`) | `minQuadrantColorDist=0.155`
-- `[PASS] MT39_03_MasterMaterialZeroNullBindings`: `shader=BarricadeGameQuest/ComicHorrorToon, _BaseMap=tex_furn_master_albedo, _BumpMap=tex_furn_master_normal, _GrungeMap=tex_gritty_grunge, instancing=True`
-- `[PASS] MT39_04_CarpentryKitAndImporterParity`: `kitExists=True, bakerExists=True, importerMatPath=Assets/_Project/Art/Materials/Mat_Furniture_MasterAtlas.mat`
+1. **Generator Script:** `art/scripts/build_modular_tables_and_chair.py` (built on `blender_carpentry_kit.py` + `Mat_Furniture_MasterAtlas`, with >4-gon end-cap triangulation for zero FBX tangent warnings).
+2. **`furn_chair.fbx` + `LOD1/furn_chair_LOD1.fbx` + `FURN-Chair.png`:**
+   - `6` watertight `PART_*` meshes: `PART_Leg_FL`, `PART_Leg_FR`, `PART_Leg_BL`, `PART_Leg_BR`, `PART_Seat_Board`, `PART_Backrest_Tufted` (with turned finials & crimson tufted panel).
+   - `LOD0 = 900 tris` (`<= 1,200`), `LOD1 = 426 tris`, `minPivotDist = 0.320m >= 0.08m`, `.fbx.meta` GUIDs preserved (`bc8bc58dab63eb601d39163e8ad54029` / `6d9aa1f88d12c1e4faab9915af21d7e1`).
+3. **`furn_side_table.fbx` + `LOD1/furn_side_table_LOD1.fbx` + `FURN-Side_Table.png`:**
+   - `7` watertight `PART_*` meshes: `PART_Leg_FL`, `PART_Leg_FR`, `PART_Leg_BL`, `PART_Leg_BR`, `PART_Top_Plank_L`, `PART_Top_Plank_R`, `PART_Drawer_Box` (full 3D shaker drawer with turned brass knob, `0.620m` Lobby VIP Radio height).
+   - `LOD0 = 708 tris` (`<= 1,200`), `LOD1 = 336 tris`, `minPivotDist = 0.148m >= 0.08m`, `.fbx.meta` GUIDs preserved (`a30931343b1d85a186ff0f6ffb96f1db` / `f9aa6800659633c4f94a691daa38d532`).
+4. **`furn_dining_table.fbx` + `LOD1/furn_dining_table_LOD1.fbx` + `FURN-Dining_Table.png`:**
+   - `9` watertight `PART_*` meshes: `PART_Leg_FL`, `PART_Leg_FR`, `PART_Leg_BL`, `PART_Leg_BR`, `PART_Apron_Rail_L`, `PART_Apron_Rail_R` (mortise-and-tenon rails with forged wrought-iron corner brackets), `PART_Top_Board_1`, `PART_Top_Board_2`, `PART_Top_Board_3`.
+   - `LOD0 = 1,288 tris` (`<= 1,500`), `LOD1 = 614 tris`, `minPivotDist = 0.085m >= 0.08m`, `.fbx.meta` GUIDs preserved (`c0c9c83aebbc57ba788891bcf50509b8` / `6330f9b792003604da54e10d7934e165`).
+5. **Headless QA Gate Suite:** `unity/Assets/_Project/Editor/MT40ModularTablesAndChairQAVerification.cs`.
 
-### 2. `MT-23` Suite 9 — Architecture & Performance Guard (`MT23_EXIT=0` — `6/6 PASS`)
-- `[PASS] MaterialLeakCheck`: `scanned=105 scripts, uncleanedLeaks=0, cacheReuse=True, releaseAll=True`
-- `[PASS] OverlayPriorityCheck`: `midStack=True, gameOverDominates=True, lowerPreserved=True, hiddenWhenEmpty=True`
-- `[PASS] LimbCrippleSyncCheck`: `1Leg=True, 2LegCrawl=True, 4LimbHop=True, finalMask=15`
-- `[PASS] SquirtsFaceLatchCheck`: `leap=True, latched=True, FaceGrabBite=True, 2sDelta=2.0HP, handPullOff=True, shootOff=True`
-- `[PASS] UnifiedWeaponHolsterCheck`: `prefabs=5/5, nail5sReturn=True, hoverGC=0B`
-- `[PASS] ZeroTestingDependencyCheck`: `prodScripts=94, testingImports=0, hotPathViolations=0, unguardedOVR=0`
+---
+
+## Verification Gate Results (`MT40_EXIT=0` — `3/3 PASS`)
+- `[PASS] MT40_01_MetaGuidPreservation`: All 3 LOD0 + 3 LOD1 `.fbx.meta` GUIDs unchanged.
+- `[PASS] MT40_02_PartsPivotsBudgetsAndMasterMat`: `furn_chair[p0=6/p1=6,names=True,tris=900/426,minDist=0.320m,nullMat=0,wrongMat=0,thumb=True]`; `furn_side_table[p0=7/p1=7,names=True,tris=708/336,minDist=0.148m,nullMat=0,wrongMat=0,thumb=True]`; `furn_dining_table[p0=9/p1=9,names=True,tris=1288/614,minDist=0.085m,nullMat=0,wrongMat=0,thumb=True]`.
+- `[PASS] MT40_03_QuestBudgetAuditorPass`: Total library triangles: `114,618` | Over-budget (>8k tris): `0` | Missing materials: `0`.
 
 ---
 
 ## Next Step Pending Approval
-- Ready to execute **`bl-40` (`MT-40` — Modular Blender 5.3 Tables & Chair Rebuild: `furn_chair`, `furn_side_table`, `furn_dining_table` + `LOD1`)** on approval.
+- Ready to execute **`bl-41` (`MT-41` — Modular Blender 5.3 Storage & Bed Rebuild: `furn_shelf`, `furn_dresser`, `furn_bed` + `LOD1`)** on approval.

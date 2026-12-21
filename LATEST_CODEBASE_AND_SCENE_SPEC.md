@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `39ea0abca0f69121ba29bb3384ed162819699bfb`
-> - **Generated Timestamp:** `2026-12-20T21:23:22-05:00`
+> - **Parent Private Commit:** `2f74d940cf8f404de2ddbd2711f2a54b0eba33a3`
+> - **Generated Timestamp:** `2026-12-20T21:31:29-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`153` Scripts)
+### 2.2 Complete C# Script API Specifications (`154` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (382 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -650,6 +650,25 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Build Master Furniture Atlas Material & Run QA Gate MT-39")] public static void RunFromMenu()`
   - `public static void BuildMaterialAndRunQAGateMT39()`
+
+#### `Assets/_Project/Editor/MT40ModularTablesAndChairQAVerification.cs` (302 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `System.Text`, `UnityEditor`, `UnityEngine`
+- **Types:**
+  - `public static class MT40ModularTablesAndChairQAVerification`
+  - `MT40ModularTablesAndChairQAVerification.private struct AssetExpectation`
+- **Public / Serialized Fields & Properties:**
+  - `public string Lod0Path`
+  - `public string Lod1Path`
+  - `public string ExpectedLod0Guid`
+  - `public string ExpectedLod1Guid`
+  - `public int ExpectedPartCount`
+  - `public int MaxLod0Tris`
+  - `public string[] ExpectedPartNames`
+  - `public string PreviewRelPath`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-40 (Modular Tables & Chair)")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT40()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`

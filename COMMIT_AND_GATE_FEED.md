@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T21:23:22-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `39ea0abca0f69121ba29bb3384ed162819699bfb`
+- **Generated:** `2026-12-20T21:31:29-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2f74d940cf8f404de2ddbd2711f2a54b0eba33a3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,36 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2f74d94` — MT-40 (bl-40): Modular Blender 5.3 furn_chair, furn_side_table & furn_dining_table + LOD1
+- **Commit SHA:** `2f74d940cf8f404de2ddbd2711f2a54b0eba33a3`
+- **Timestamp:** `2026-12-20T21:31:24-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/blender_carpentry_kit.py               |   9 +-
+ art/scripts/build_modular_tables_and_chair.py      | 426 +++++++++++++++++++++
+ dashboard/previews/complete/FURN-Chair.png         |   4 +-
+ dashboard/previews/complete/FURN-Dining_Table.png  |   4 +-
+ dashboard/previews/complete/FURN-Side_Table.png    |   4 +-
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |   6 +-
+ .../_Project/Art/Models/LOD1/furn_chair_LOD1.fbx   |   4 +-
+ .../Art/Models/LOD1/furn_chair_LOD1.fbx.meta       |   7 +-
+ .../Art/Models/LOD1/furn_dining_table_LOD1.fbx     |   4 +-
+ .../Models/LOD1/furn_dining_table_LOD1.fbx.meta    |   7 +-
+ .../Art/Models/LOD1/furn_side_table_LOD1.fbx       |   4 +-
+ .../Art/Models/LOD1/furn_side_table_LOD1.fbx.meta  |   7 +-
+ unity/Assets/_Project/Art/Models/furn_chair.fbx    |   4 +-
+ .../Assets/_Project/Art/Models/furn_chair.fbx.meta |  11 +-
+ .../_Project/Art/Models/furn_dining_table.fbx      |   4 +-
+ .../_Project/Art/Models/furn_dining_table.fbx.meta |  11 +-
+ .../Assets/_Project/Art/Models/furn_side_table.fbx |   4 +-
+ .../_Project/Art/Models/furn_side_table.fbx.meta   |  11 +-
+ .../MT40ModularTablesAndChairQAVerification.cs     | 301 +++++++++++++++
+ ...MT40ModularTablesAndChairQAVerification.cs.meta |   2 +
+ 21 files changed, 800 insertions(+), 35 deletions(-)
+```
 
 ### `39ea0ab` — MT-39 (bl-39): Shared Blender 5.3 carpentry kit & Cycles 2048px Master Furniture Atlas
 - **Commit SHA:** `39ea0abca0f69121ba29bb3384ed162819699bfb`
@@ -454,32 +484,5 @@
  .../Gameplay/MainGameplayMatchController.cs        |    36 +-
  .../_Project/Scripts/Gameplay/NailableObject.cs    |    59 +-
  16 files changed, 10160 insertions(+), 8655 deletions(-)
-```
-
-### `72a73c2` — Hardening Batch E (HB-E1..HB-E2): Final UI/fireplace/plank/nail/hand-pass/limp Foley hooks & 139/139 zero-orphan SFX audit (QA Gate HE 4/4 suites PASS)
-- **Commit SHA:** `72a73c20c85edcdfac69e046f015931a1e2e4fd7`
-- **Timestamp:** `2026-12-20T14:44:24-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            |    20 +-
- .../Editor/HardeningBatchEQAVerification.cs        |   390 +
- .../Editor/HardeningBatchEQAVerification.cs.meta   |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    13 +
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   364 +-
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         |    96 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   120 +-
- .../Prefabs/Weapons/Weapon_Revolver.prefab         |    92 +-
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   132 +-
- unity/Assets/_Project/Scenes/DevRoom.unity         | 89568 +++++++++----------
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 48554 +++++-----
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |    15 +
- .../Scripts/Gameplay/LobbyFloorTransition.cs       |     2 +
- .../_Project/Scripts/Gameplay/NailableObject.cs    |    54 +-
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |     1 +
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |    74 +
- .../_Project/Scripts/XR/World3DPushButton.cs       |    75 +-
- 18 files changed, 70156 insertions(+), 69417 deletions(-)
 ```
 
