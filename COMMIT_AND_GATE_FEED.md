@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T16:05:14-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e6843eeaec0df5b97b150e8dd0785e9afcf9edc0`
+- **Generated:** `2026-12-21T16:10:15-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `65e98700a849f394fb1a6b2662fb755da7449ddd`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `65e9870` — chore(qa): MT-94 re-export Squirts GLB & 13/13 Direct3D12 GPU visual proof suite PASS
+- **Commit SHA:** `65e98700a849f394fb1a6b2662fb755da7449ddd`
+- **Timestamp:** `2026-12-21T16:10:10-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/previews/models/asset-ZOM-SQUIRTS.glb    |   4 +-
+ dashboard/previews/models/models-manifest.json     |  30 +--
+ docs/project-state.json                            |   7 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       | 226 +++++++++++++++++----
+ 4 files changed, 204 insertions(+), 63 deletions(-)
+```
 
 ### `e6843ee` — feat(ui): MT-93 Game Over extruded 3D ribbon banner & flanking P1..P4 cosmetic avatar highlight cards
 - **Commit SHA:** `e6843eeaec0df5b97b150e8dd0785e9afcf9edc0`
@@ -299,17 +312,5 @@
  ...MT58GameOverBoardWallClearanceQAVerification.cs | 205 +++++++++++-
  .../Scripts/Gameplay/GameOverLeaderboardUI.cs      | 372 +++++++++++++++++++--
  3 files changed, 543 insertions(+), 38 deletions(-)
-```
-
-### `ad44ee0` — feat(xr): MT-76 borderless zero-alpha MR WarningQuadRenderer backing
-- **Commit SHA:** `ad44ee057ffc4150baf6e7a57251bd9a499bd5fe`
-- **Timestamp:** `2026-12-21T13:22:29-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  4 +--
- .../MT73MRHolographicHazardTunnelQAVerification.cs | 33 ++++++++++++++++++
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 39 +++++++++++++---------
- 3 files changed, 58 insertions(+), 18 deletions(-)
 ```
 
