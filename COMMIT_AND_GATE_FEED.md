@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T09:54:22-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3f405b7528baf3fe193048797346986fe1f33636`
+- **Generated:** `2026-12-21T10:03:47-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5979e2cbcb40155be6d3f1377ddb1281f8db65dd`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -19,6 +19,7 @@
  M unity/Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab
  M unity/Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab
  M unity/Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab
+ M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
@@ -42,6 +43,28 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5979e2c` — MT-65 (bl-65): Non-blocking MR animated slash hazard box, corner FRAGILE badge & visible 3D radio TUNE buttons
+- **Commit SHA:** `5979e2cbcb40155be6d3f1377ddb1281f8db65dd`
+- **Timestamp:** `2026-12-21T10:03:44-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     8 +-
+ .../MT47ShopAndGameOverVIPRadioVerification.cs     |    24 +-
+ ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |   447 +
+ ...ardBoxAndVisibleRadioTuneQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |     3 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 54877 ++++++++++---------
+ .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |    58 +-
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    29 +
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |    11 +-
+ .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |   269 +-
+ .../_Project/Shaders/MRHazardWarningBox.shader     |   138 +
+ .../Shaders/MRHazardWarningBox.shader.meta         |     9 +
+ unity/ProjectSettings/GraphicsSettings.asset       |     1 +
+ 13 files changed, 28362 insertions(+), 27514 deletions(-)
+```
 
 ### `3f405b7` — feat(xr): force glove updateWhenOffscreen, hide idle belt hover spheres & crisp toolbelt outline (bl-64 / MT-64)
 - **Commit SHA:** `3f405b7528baf3fe193048797346986fe1f33636`
@@ -371,27 +394,5 @@
  docs/project-state.json     |   6 +-
  scripts/start-dashboard.ps1 | 390 +++++++++++++++++++++++++++++++++++++++++++-
  5 files changed, 710 insertions(+), 15 deletions(-)
-```
-
-### `3bd84c5` — feat(art,xr): MT-49 hazard gloves Blender 5.3 finger-weight isolation and live swap pose re-bind
-- **Commit SHA:** `3bd84c519c10b1478da06eadc5eb481ea41bd076`
-- **Timestamp:** `2026-12-21T07:21:37-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/blender/player_gloves_hazard_left.blend        |   4 +-
- art/blender/player_gloves_hazard_right.blend       |   4 +-
- art/blender/player_gloves_tactical_left.blend      |   4 +-
- art/blender/player_gloves_tactical_right.blend     |   4 +-
- art/scripts/fix_tactical_glove_finger_weights.py   | 150 ++++++++------
- docs/project-state.json                            |   6 +-
- .../Art/Models/player_gloves_hazard_left.fbx       |   4 +-
- .../Art/Models/player_gloves_hazard_right.fbx      |   4 +-
- .../Art/Models/player_gloves_tactical_left.fbx     |   4 +-
- .../Art/Models/player_gloves_tactical_right.fbx    |   4 +-
- .../Editor/GloveSkinningIsolationQAVerification.cs | 222 +++++++++++++++++----
- .../Scripts/Testing/DevRoomPlayerCosmeticRig.cs    |  21 ++
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  49 +++++
- 13 files changed, 366 insertions(+), 114 deletions(-)
 ```
 
