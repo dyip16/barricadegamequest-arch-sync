@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T14:28:58-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `77510f69c5c52f8bfca4809867eaa2a9f33f36de`
+- **Generated:** `2026-12-21T15:04:54-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5878a567a5c09c1215c033f5dfc01882ca9fcf90`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5878a56` — chore(backlog): seed bl-85..bl-94 persistent Z-token identity, Fredoka 3D text, dark oak frames, lobby/radio polish & Game Over highlights
+- **Commit SHA:** `5878a567a5c09c1215c033f5dfc01882ca9fcf90`
+- **Timestamp:** `2026-12-21T15:04:48-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 102 +++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 101 insertions(+), 1 deletion(-)
+```
 
 ### `77510f6` — qa(visual): implement MT-84 re-staged 13-shot 1920x1080 GPU visual proof suite & clean git verification
 - **Commit SHA:** `77510f69c5c52f8bfca4809867eaa2a9f33f36de`
@@ -303,38 +313,5 @@
  .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    79 +-
  .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |     7 +-
  21 files changed, 27717 insertions(+), 26826 deletions(-)
-```
-
-### `249d744` — feat(MT-68): Official MIT WebXR Meta Quest 3 Touch Plus & Valve Index Knuckles 3D controller pairs + callout anchors
-- **Commit SHA:** `249d74498c72579c4c7e3d270562f0e451c8738b`
-- **Timestamp:** `2026-12-21T11:30:23-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/import_official_vr_controllers.py      |   339 +
- .../controllers/LICENSE_WEBXR_INPUT_PROFILES.md    |    31 +
- .../controllers/meta-quest-touch-plus_left.glb     |     3 +
- .../controllers/meta-quest-touch-plus_right.glb    |     3 +
- art/sources/controllers/valve-index_left.glb       |     3 +
- art/sources/controllers/valve-index_right.glb      |     3 +
- docs/project-state.json                            |     8 +-
- .../Materials/Mat_UI_Controller_Quest3Touch.mat    |    74 +
- .../Mat_UI_Controller_Quest3Touch.mat.meta         |     8 +
- .../Art/Materials/Mat_UI_Controller_ValveIndex.mat |    74 +
- .../Mat_UI_Controller_ValveIndex.mat.meta          |     8 +
- .../Art/Models/UI/controller_quest3_touch.fbx      |     4 +-
- .../Art/Models/UI/controller_quest3_touch.fbx.meta |    13 +-
- .../Models/UI/controller_valve_index_knuckles.fbx  |     4 +-
- .../UI/controller_valve_index_knuckles.fbx.meta    |    13 +-
- .../UI/tex_controller_quest3_touch_albedo.png      |     3 +
- .../UI/tex_controller_quest3_touch_albedo.png.meta |   130 +
- .../UI/tex_controller_valve_index_albedo.png       |     3 +
- .../UI/tex_controller_valve_index_albedo.png.meta  |   130 +
- .../MT68OfficialControllerMeshesQAVerification.cs  |   249 +
- ...8OfficialControllerMeshesQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    69 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 54668 +++++++++----------
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |     7 +-
- 24 files changed, 28497 insertions(+), 27352 deletions(-)
 ```
 
