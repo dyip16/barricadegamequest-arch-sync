@@ -1,14 +1,41 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T20:26:48-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b832d6f7ba48d78f5bb66213ddb3cac5a143ff82`
+- **Generated:** `2026-12-20T20:34:45-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `53ceed6e0270deb976599087bcd5fb4ab710767b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
+ M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
+ M unity/Assets/_Project/Scenes/DevRoom.unity
+ M unity/Assets/_Project/Scenes/MainGameplay.unity
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `53ceed6` — feat(xr): MT-34 theatrical pre-lobby overhead spotlight, movement/teleport lock & smooth 1.8s widening Cabin reveal
+- **Commit SHA:** `53ceed6e0270deb976599087bcd5fb4ab710767b`
+- **Timestamp:** `2026-12-20T20:34:40-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |   6 +-
+ .../Batch3LaunchGateAndRoomSchemaVerification.cs   |   8 +-
+ ...atricalSpotlightAndCabinRevealQAVerification.cs | 276 ++++++++++++
+ ...alSpotlightAndCabinRevealQAVerification.cs.meta |   2 +
+ .../Editor/TitleCardAndRebrandQAVerification.cs    |  13 +-
+ .../Gameplay/SessionLaunchGateController.cs        | 466 ++++++++++++++++++++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   4 +-
+ .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |   7 +
+ .../_Project/Scripts/XR/XRFloorHeightGuard.cs      | 127 +++---
+ 10 files changed, 828 insertions(+), 82 deletions(-)
+```
 
 ### `b832d6f` — feat(gameplay): MT-33 universal barricade backing, zero-GC interior archway zombie breach/flank AI & shop doorway clearance
 - **Commit SHA:** `b832d6f7ba48d78f5bb66213ddb3cac5a143ff82`
@@ -669,15 +696,5 @@
  .../_Project/Scripts/XR/VRLeftHandHealthRingHUD.cs |    13 +-
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |    19 +-
  85 files changed, 71037 insertions(+), 67319 deletions(-)
-```
-
-### `5453e43` — fix(sync): handle git push stderr progress cleanly in PowerShell 5.1
-- **Commit SHA:** `5453e43791070d7ccb195caffe73a939164ba532`
-- **Timestamp:** `2026-12-20T09:29:36-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- scripts/sync-gemini-spec.ps1 | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
 ```
 
