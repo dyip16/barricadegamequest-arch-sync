@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `abc349665e9cddbaa60fb9bdb4f8aa5084f05427`
-> - **Generated Timestamp:** `2026-12-20T22:31:47-05:00`
+> - **Parent Private Commit:** `aff5856e93d391dc978032e43aa2fa2e8be3f918`
+> - **Generated Timestamp:** `2026-12-20T22:40:07-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`160` Scripts)
+### 2.2 Complete C# Script API Specifications (`162` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (384 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -350,13 +350,43 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Reimport All Blender Models", false, 21)] public static void ReimportAllModels()`
 
-#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (89 lines)
+#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (673 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.Gameplay`
+- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`
 - **Types:**
   - `[InitializeOnLoad] public static class DashboardTunableWatcher`
+  - `DashboardTunableWatcher.[Serializable] private class MusicCatalogEntryDto`
+  - `DashboardTunableWatcher.[Serializable] private class MusicManagerDto`
+- **Public / Serialized Fields & Properties:**
+  - `public const string UnityMusicFolderAssetPath = "Assets/_Project/Audio/Music"`
+  - `public const string LobbyReferenceMusicAssetPath = "Assets/_Project/Audio/Music/Lobby.mp3"`
+  - `public const string PlaylistConfigResourcesDir = "Assets/_Project/Resources"`
+  - `public const string PlaylistConfigAssetPath = "Assets/_Project/Resources/VIPRadioPlaylistConfig.asset"`
+  - `public string id`
+  - `public string title`
+  - `public string file`
+  - `public string previewUrl`
+  - `public string lockedRole`
+  - `public MusicCatalogEntryDto[] catalog`
+  - `public string[] lobbyPlaylist`
+  - `public string[] shoppingPlaylist`
+  - `public string gameOverLockedTrack`
+  - `public string roundEndUrgentTrack`
+  - `public bool includeStaticStop = true`
+  - `public bool includeSilenceStop = true`
+  - `public float lobbyVolume = 0.68f`
+  - `public float lobbyMinRadiusFt = 7.2f`
+  - `public float lobbyMaxRadiusFt = 52.5f`
+  - `public float shopVolume = 0.42f`
+  - `public float shopMinRadiusFt = 1.1f`
+  - `public float shopMaxRadiusFt = 5.4f`
+  - `public float gameOverVolume = 0.52f`
+  - `public float gameOverMinRadiusFt = 11.5f`
+  - `public float gameOverMaxRadiusFt = 92.0f`
 - **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/Audio/Sync VIP Radio Playlist From Dashboard")] public static void SyncFromMenu()`
   - `public static void PollNowIfChanged()`
+  - `public static string BuildUrlSafePreviewFilename(string fileName)`
 
 #### `Assets/_Project/Editor/DevRoomPlayModeSelector.cs` (103 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -733,6 +763,20 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-44 (Cleanup, 18 Foley & Secondary Systems)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT44()`
+
+#### `Assets/_Project/Editor/MT45MusicManagerAndPlaylistVerification.cs` (215 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Audio`
+- **Types:**
+  - `public static class MT45MusicManagerAndPlaylistVerification`
+  - `MT45MusicManagerAndPlaylistVerification.private struct CheckResult`
+- **Public / Serialized Fields & Properties:**
+  - `public string id`
+  - `public bool passed`
+  - `public string details`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-45 — Music Manager & Playlist Sync")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT45()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1390,6 +1434,49 @@ EditorBuildSettings:
   - `public void Configure(AudioSource source, AnimationClip clip = null)`
   - `public void SyncPlaybackState(bool forceEvaluate = false)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
+
+#### `Assets/_Project/Scripts/Audio/VIPRadioPlaylistConfig.cs` (120 lines)
+- **Namespace:** `BarricadeGameQuest.Audio`
+- **Imports:** `System`, `UnityEngine`
+- **Types:**
+  - `[CreateAssetMenu( fileName = "VIPRadioPlaylistConfig", menuName = "Board to Death MR/Audio/VIP Radio Playlist Config")] public class VIPRadioPlaylistConfig : ScriptableObject`
+- **Public / Serialized Fields & Properties:**
+  - `public const string ResourcesPath = "VIPRadioPlaylistConfig"`
+  - `public const float FeetToMeters = 0.3048f`
+  - `[Header("Curated VIP Radio Playlists (Synced From Dashboard)")] public AudioClip[] lobbyPlaylist = Array.Empty<AudioClip>()`
+  - `public string[] lobbyTrackTitles = Array.Empty<string>()`
+  - `public string[] lobbyTrackFiles = Array.Empty<string>()`
+  - `public AudioClip[] shoppingPlaylist = Array.Empty<AudioClip>()`
+  - `public string[] shoppingTrackTitles = Array.Empty<string>()`
+  - `public string[] shoppingTrackFiles = Array.Empty<string>()`
+  - `[Header("Locked System Tracks")] public AudioClip gameOverLockedClip`
+  - `public AudioClip roundEndUrgentClip`
+  - `[Header("On-Radio TUNE Dial Stops (MT-46 / MT-47)")] public bool includeStaticStop = true`
+  - `public bool includeSilenceStop = true`
+  - `[Header("Main Lobby VIP Radio Spatial Profile (Meters, Synced From ft)")] [Range(0f, 1f)] public float lobbyVolume = 0.68f`
+  - `public float lobbyMinDistanceMeters = 7.2f * FeetToMeters`
+  - `public float lobbyMaxDistanceMeters = 52.5f * FeetToMeters`
+  - `[Header("Pop-Up Shop Localized VIP Radio Spatial Profile (Meters, Synced From ft)")] [Range(0f, 1f)] public float shopVolume = 0.42f`
+  - `public float shopMinDistanceMeters = 1.1f * FeetToMeters`
+  - `public float shopMaxDistanceMeters = 5.4f * FeetToMeters`
+  - `[Header("Game Over Shared VIP Radio Spatial Profile (Meters, Synced From ft)")] [Range(0f, 1f)] public float gameOverVolume = 0.52f`
+  - `public float gameOverMinDistanceMeters = 11.5f * FeetToMeters`
+  - `public float gameOverMaxDistanceMeters = 92.0f * FeetToMeters`
+  - `[Header("Source Imperial Feet Audit Values")] public float lobbyMinRadiusFt = 7.2f`
+  - `public float lobbyMaxRadiusFt = 52.5f`
+  - `public float shopMinRadiusFt = 1.1f`
+  - `public float shopMaxRadiusFt = 5.4f`
+  - `public float gameOverMinRadiusFt = 11.5f`
+  - `public float gameOverMaxRadiusFt = 92.0f`
+  - `public int LobbyClipCount { get; }`
+  - `public int ShoppingClipCount { get; }`
+- **Public / Protected / Internal Methods:**
+  - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
+  - `public static VIPRadioPlaylistConfig LoadDefault(bool forceReload = false)`
+  - `public AudioClip GetLobbyClip(int index)`
+  - `public string GetLobbyTrackTitle(int index)`
+  - `public AudioClip GetShoppingClip(int index)`
+  - `public string GetShoppingTrackTitle(int index)`
 
 #### `Assets/_Project/Scripts/Core/AccessibilitySettingsManager.cs` (101 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
@@ -4971,7 +5058,7 @@ EditorBuildSettings:
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 
-### 3.2 ScriptableObject & NGO Data Assets (`7` Assets)
+### 3.2 ScriptableObject & NGO Data Assets (`8` Assets)
 
 #### `Assets/_Project/Data/DefaultNetworkPrefabsList.asset`
 - **Type:** `Unity.Netcode.NetworkPrefabsList`
@@ -5292,6 +5379,30 @@ EditorBuildSettings:
   - `ejectionPortLocalPos`: `{x: 0.05, y: 0.142, z: 0.085}`
   - `supportsTwoHandedForegrip`: `1`
   - `foregripPointLocalPos`: `{x: 0, y: 0.0825, z: 0.2964}`
+
+#### `Assets/_Project/Resources/VIPRadioPlaylistConfig.asset`
+- **Type:** `BarricadeGameQuest.Audio.VIPRadioPlaylistConfig`
+  - `m_Enabled`: `1`
+  - `m_Name`: `VIPRadioPlaylistConfig`
+  - `gameOverLockedClip`: `Assets/_Project/Audio/Music/Zombie Game Over.wav`
+  - `roundEndUrgentClip`: `Assets/_Project/Audio/Music/RoundEnd.mp3`
+  - `includeStaticStop`: `1`
+  - `includeSilenceStop`: `1`
+  - `lobbyVolume`: `0.68`
+  - `lobbyMinDistanceMeters`: `2.19456`
+  - `lobbyMaxDistanceMeters`: `16.002`
+  - `shopVolume`: `0.42`
+  - `shopMinDistanceMeters`: `0.33528`
+  - `shopMaxDistanceMeters`: `1.64592`
+  - `gameOverVolume`: `0.52`
+  - `gameOverMinDistanceMeters`: `3.5052001`
+  - `gameOverMaxDistanceMeters`: `28.041601`
+  - `lobbyMinRadiusFt`: `7.2`
+  - `lobbyMaxRadiusFt`: `52.5`
+  - `shopMinRadiusFt`: `1.1`
+  - `shopMaxRadiusFt`: `5.4`
+  - `gameOverMinRadiusFt`: `11.5`
+  - `gameOverMaxRadiusFt`: `92`
 
 ### 3.3 Prefab Hierarchies & NGO Authority Configuration (`31` Prefabs)
 

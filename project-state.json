@@ -2956,6 +2956,47 @@
       }
     },
     {
+      "id": "asset-MUSIC-ZombiesHeart",
+      "prefix": "MUSIC",
+      "name": "MUSIC: A Zombie's Heart",
+      "category": "MUSIC — Background Music",
+      "polyBudget": 0,
+      "actualTris": 0,
+      "owner": "audio-sfx",
+      "file": "music/A Zombie's Heart.mp3",
+      "completePreview": "",
+      "pipeline": {
+        "model": {
+          "status": "n/a",
+          "preview": "",
+          "notes": "Audio-only track"
+        },
+        "materialsTextures": {
+          "status": "n/a",
+          "preview": "",
+          "notes": "Audio-only track"
+        },
+        "animation": {
+          "status": "n/a",
+          "preview": "",
+          "notes": "Audio-only track",
+          "clips": []
+        },
+        "sound": {
+          "status": "done",
+          "notes": "VIP Radio Lobby & Pop-Up Shop playlist track (MT-45)",
+          "clips": [
+            {
+              "id": "sfx-MUSIC-ZombiesHeart",
+              "name": "MUSIC: A Zombie's Heart",
+              "status": "done",
+              "audio": "/previews/audio/a_zombies_heart.mp3"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "asset-SPECIAL-Cabin_Fireplace",
       "name": "SPECIAL: Cabin Stone Fireplace",
       "category": "SPECIAL — Special Props",
@@ -4979,9 +5020,11 @@
       "category": "Audio",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-20 22:10",
-      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Never restart or spawn a competing server on `http://localhost:8787/` — save playlist edits through the existing Dashboard `/api/state` flow in Imperial units (`ft`). (3) Write `docs/project-state.json` as UTF-8 **without BOM** and write 100% complete code with zero `// ...` placeholders. (4) Check `Get-Process -Name Unity` before `-batchmode` and run the **Verification Gate** before marking `bl-45` `done`.* * **Depends On:** `MT-44` | **AI Complexity:** Medium (`Gemini Neon`) * **Read First:** `dashboard/index.html`, `unity/Assets/_Project/Editor/DashboardTunableWatcher.cs`, `unity/Assets/_Project/Scripts/Audio/BGMusicManager.cs`, `docs/project-state.json` * **Single Source of Truth:** `docs/project-state.json` (`musicManager` block) -> synced by `DashboardTunableWatcher.cs` into `unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset` * **Task:** (1) Copy/import `music/A Zombie's Heart.mp3` into `unity/Assets/_Project/Audio/Music/A Zombie's Heart.mp3` (matching `Lobby.mp3` streaming/compressed `AudioImporter` settings), ensure web-playable audio previews exist under `dashboard/previews/audio/` for all tracks in `music/` (`Lobby.mp3`, `Lobby2.mp3`, `A Zombie's Heart.mp3`, `Shopping.mp3`, `RoundEnd.mp3`, `Zombie Game Over.wav`), and upsert `asset-MUSIC-ZombiesHeart` under `assets` in `docs/project-state.json`. (2) Add a top-level `musicManager` block to `docs/project-state.json` listing `catalog` (all discovered `music/` tracks with `id`, `title`, `file`, `previewUrl`, `lockedRole` marking `Zombie Game Over.wav` as Game Over fixed and `RoundEnd.mp3` as Final-30s Urgent), `lobbyPlaylist` (`[\"Lobby.mp3\", \"Lobby2.mp3\", \"A Zombie's Heart.mp3\"]`), `shoppingPlaylist` (`[\"Shopping.mp3\", \"Lobby.mp3\", \"Lobby2.mp3\", \"A Zombie's Heart.mp3\"]` or active selection with `Shopping.mp3` first), `includeStaticStop: true`, `includeSilenceStop: true`, and spatial tunables in Imperial feet (`lobbyVolume: 0.68`, `lobbyMinRadiusFt: 7.2`, `lobbyMaxRadiusFt: 52.5`, `shopVolume: 0.42`, `shopMinRadiusFt: 1.1`, `shopMaxRadiusFt: 5.4`, `gameOverVolume: 0.52`, `gameOverMinRadiusFt: 11.5`, `gameOverMaxRadiusFt: 92.0`). (3) Create `VIPRadioPlaylistConfig.cs` (`ScriptableObject` in `BarricadeGameQuest.Audio`) + `Assets/_Project/Resources/VIPRadioPlaylistConfig.asset` and extend `DashboardTunableWatcher.PollNowIfChanged()` so any `music/` file or `docs/project-state.json` `musicManager` change auto-imports new `music/*.mp3|*.wav` tracks and updates `VIPRadioPlaylistConfig.asset` `AudioClip[]` arrays & radii (converting `ft` -> `meters`) for standalone Quest/PCVR builds. (4) Add an interactive **Music Manager** panel/tab in `dashboard/index.html` allowing the user to preview tracks inline, add/remove/reorder songs in the **Main Lobby VIP Radio Playlist** and **Pop-Up Shop VIP Radio Playlist**, toggle `FM Static` / `Silence` dial stops, register new filenames from `music/`, and persist directly via `/api/state` (showing Game Over Radio as locked to `Zombie Game Over.wav`). * **Verification Gate (`QA Gate MT-45`):** Headless Unity + PowerShell check asserting: `Assets/_Project/Audio/Music/A Zombie's Heart.mp3` is a valid `AudioClip` (`length > 10s`); `DashboardTunableWatcher.PollNowIfChanged()` populates `Resources/VIPRadioPlaylistConfig.asset` with `3` Lobby clips (`Lobby`, `Lobby2`, `A Zombie's Heart`), Shop clips, and exact converted meter radii; removing/adding a track in `musicManager.lobbyPlaylist` and polling updates `VIPRadioPlaylistConfig.asset` `1:1`; `http://localhost:8787/` returns `HTTP 200` with Music Manager UI markup present; `docs/project-state.json` has `UTF-8 BOM = False`; `MT-23` Suite 9 `6/6 PASS`. Mark `bl-45` `done`, commit, and run `scripts/sync-gemini-spec.ps1`."
+      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Never restart or spawn a competing server on `http://localhost:8787/` — save playlist edits through the existing Dashboard `/api/state` flow in Imperial units (`ft`). (3) Write `docs/project-state.json` as UTF-8 **without BOM** and write 100% complete code with zero `// ...` placeholders. (4) Check `Get-Process -Name Unity` before `-batchmode` and run the **Verification Gate** before marking `bl-45` `done`.* * **Depends On:** `MT-44` | **AI Complexity:** Medium (`Gemini Neon`) * **Read First:** `dashboard/index.html`, `unity/Assets/_Project/Editor/DashboardTunableWatcher.cs`, `unity/Assets/_Project/Scripts/Audio/BGMusicManager.cs`, `docs/project-state.json` * **Single Source of Truth:** `docs/project-state.json` (`musicManager` block) -> synced by `DashboardTunableWatcher.cs` into `unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset` * **Task:** (1) Copy/import `music/A Zombie's Heart.mp3` into `unity/Assets/_Project/Audio/Music/A Zombie's Heart.mp3` (matching `Lobby.mp3` streaming/compressed `AudioImporter` settings), ensure web-playable audio previews exist under `dashboard/previews/audio/` for all tracks in `music/` (`Lobby.mp3`, `Lobby2.mp3`, `A Zombie's Heart.mp3`, `Shopping.mp3`, `RoundEnd.mp3`, `Zombie Game Over.wav`), and upsert `asset-MUSIC-ZombiesHeart` under `assets` in `docs/project-state.json`. (2) Add a top-level `musicManager` block to `docs/project-state.json` listing `catalog` (all discovered `music/` tracks with `id`, `title`, `file`, `previewUrl`, `lockedRole` marking `Zombie Game Over.wav` as Game Over fixed and `RoundEnd.mp3` as Final-30s Urgent), `lobbyPlaylist` (`[\"Lobby.mp3\", \"Lobby2.mp3\", \"A Zombie's Heart.mp3\"]`), `shoppingPlaylist` (`[\"Shopping.mp3\", \"Lobby.mp3\", \"Lobby2.mp3\", \"A Zombie's Heart.mp3\"]` or active selection with `Shopping.mp3` first), `includeStaticStop: true`, `includeSilenceStop: true`, and spatial tunables in Imperial feet (`lobbyVolume: 0.68`, `lobbyMinRadiusFt: 7.2`, `lobbyMaxRadiusFt: 52.5`, `shopVolume: 0.42`, `shopMinRadiusFt: 1.1`, `shopMaxRadiusFt: 5.4`, `gameOverVolume: 0.52`, `gameOverMinRadiusFt: 11.5`, `gameOverMaxRadiusFt: 92.0`). (3) Create `VIPRadioPlaylistConfig.cs` (`ScriptableObject` in `BarricadeGameQuest.Audio`) + `Assets/_Project/Resources/VIPRadioPlaylistConfig.asset` and extend `DashboardTunableWatcher.PollNowIfChanged()` so any `music/` file or `docs/project-state.json` `musicManager` change auto-imports new `music/*.mp3|*.wav` tracks and updates `VIPRadioPlaylistConfig.asset` `AudioClip[]` arrays & radii (converting `ft` -> `meters`) for standalone Quest/PCVR builds. (4) Add an interactive **Music Manager** panel/tab in `dashboard/index.html` allowing the user to preview tracks inline, add/remove/reorder songs in the **Main Lobby VIP Radio Playlist** and **Pop-Up Shop VIP Radio Playlist**, toggle `FM Static` / `Silence` dial stops, register new filenames from `music/`, and persist directly via `/api/state` (showing Game Over Radio as locked to `Zombie Game Over.wav`). * **Verification Gate (`QA Gate MT-45`):** Headless Unity + PowerShell check asserting: `Assets/_Project/Audio/Music/A Zombie's Heart.mp3` is a valid `AudioClip` (`length > 10s`); `DashboardTunableWatcher.PollNowIfChanged()` populates `Resources/VIPRadioPlaylistConfig.asset` with `3` Lobby clips (`Lobby`, `Lobby2`, `A Zombie's Heart`), Shop clips, and exact converted meter radii; removing/adding a track in `musicManager.lobbyPlaylist` and polling updates `VIPRadioPlaylistConfig.asset` `1:1`; `http://localhost:8787/` returns `HTTP 200` with Music Manager UI markup present; `docs/project-state.json` has `UTF-8 BOM = False`; `MT-23` Suite 9 `6/6 PASS`. Mark `bl-45` `done`, commit, and run `scripts/sync-gemini-spec.ps1`.",
+      "updatedAt": "2026-12-20 22:39",
+      "verificationSummary": "QA Gate MT-45 3/3 PASS (A Zombie's Heart.mp3 123.10s Lobby-parity AudioClip, Resources/VIPRadioPlaylistConfig.asset 3 Lobby / 4 Shop / locked GameOver+RoundEnd / exact ft->m radii, 1:1 live remove/restore round-trip) + MT-23 Suite 9 6/6 PASS + Live Dashboard HTTP 200 (8/8 UI checks, 6/6 audio previews) + UTF-8 no BOM."
     },
     {
       "id": "bl-46",
@@ -8907,5 +8950,75 @@
       "lastScannedAt": "2026-12-20 22:18:12"
     },
     "lastScannedAt": "2026-12-20 22:18:12"
+  },
+  "musicManager": {
+    "catalog": [
+      {
+        "id": "music-lobby",
+        "title": "Lobby Theme",
+        "file": "Lobby.mp3",
+        "previewUrl": "/previews/audio/Lobby.mp3",
+        "lockedRole": ""
+      },
+      {
+        "id": "music-lobby2",
+        "title": "Lobby Theme 2",
+        "file": "Lobby2.mp3",
+        "previewUrl": "/previews/audio/Lobby2.mp3",
+        "lockedRole": ""
+      },
+      {
+        "id": "music-zombies-heart",
+        "title": "A Zombie's Heart",
+        "file": "A Zombie's Heart.mp3",
+        "previewUrl": "/previews/audio/a_zombies_heart.mp3",
+        "lockedRole": ""
+      },
+      {
+        "id": "music-shopping",
+        "title": "Shopping Break Theme",
+        "file": "Shopping.mp3",
+        "previewUrl": "/previews/audio/Shopping.mp3",
+        "lockedRole": ""
+      },
+      {
+        "id": "music-round-end",
+        "title": "Last 30s Frantic Round End",
+        "file": "RoundEnd.mp3",
+        "previewUrl": "/previews/audio/RoundEnd.mp3",
+        "lockedRole": "Final-30s Urgent"
+      },
+      {
+        "id": "music-game-over",
+        "title": "Zombie Game Over",
+        "file": "Zombie Game Over.wav",
+        "previewUrl": "/previews/audio/zombie_game_over.wav",
+        "lockedRole": "Game Over (Locked)"
+      }
+    ],
+    "lobbyPlaylist": [
+      "Lobby.mp3",
+      "Lobby2.mp3",
+      "A Zombie's Heart.mp3"
+    ],
+    "shoppingPlaylist": [
+      "Shopping.mp3",
+      "Lobby.mp3",
+      "Lobby2.mp3",
+      "A Zombie's Heart.mp3"
+    ],
+    "gameOverLockedTrack": "Zombie Game Over.wav",
+    "roundEndUrgentTrack": "RoundEnd.mp3",
+    "includeStaticStop": true,
+    "includeSilenceStop": true,
+    "lobbyVolume": 0.68,
+    "lobbyMinRadiusFt": 7.2,
+    "lobbyMaxRadiusFt": 52.5,
+    "shopVolume": 0.42,
+    "shopMinRadiusFt": 1.1,
+    "shopMaxRadiusFt": 5.4,
+    "gameOverVolume": 0.52,
+    "gameOverMinRadiusFt": 11.5,
+    "gameOverMaxRadiusFt": 92.0
   }
 }

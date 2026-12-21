@@ -1,15 +1,42 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T22:31:47-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `abc349665e9cddbaa60fb9bdb4f8aa5084f05427`
+- **Generated:** `2026-12-20T22:40:07-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `aff5856e93d391dc978032e43aa2fa2e8be3f918`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
-?? "music/A Zombie's Heart.mp3"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `aff5856` — MT-45 (bl-45): Import A Zombie's Heart.mp3, build Dashboard Music Manager UI, and sync VIPRadioPlaylistConfig
+- **Commit SHA:** `aff5856e93d391dc978032e43aa2fa2e8be3f918`
+- **Timestamp:** `2026-12-20T22:40:02-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 438 +++++++++++++++
+ dashboard/index.html                               | 215 +++++++
+ dashboard/previews/audio/A Zombie's Heart.mp3      |   3 +
+ dashboard/previews/audio/a_zombies_heart.mp3       |   3 +
+ dashboard/previews/audio/zombie_game_over.wav      |   3 +
+ dashboard/styles.css                               | 128 +++++
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            | 117 +++-
+ music/A Zombie's Heart.mp3                         |   3 +
+ scripts/start-dashboard.ps1                        |   3 +-
+ .../_Project/Audio/Music/A Zombie's Heart.mp3      |   3 +
+ .../_Project/Audio/Music/A Zombie's Heart.mp3.meta |  23 +
+ .../_Project/Editor/DashboardTunableWatcher.cs     | 624 ++++++++++++++++++++-
+ .../MT45MusicManagerAndPlaylistVerification.cs     | 214 +++++++
+ ...MT45MusicManagerAndPlaylistVerification.cs.meta |   2 +
+ .../Resources/VIPRadioPlaylistConfig.asset         |  60 ++
+ .../Resources/VIPRadioPlaylistConfig.asset.meta    |   8 +
+ .../Scripts/Audio/VIPRadioPlaylistConfig.cs        | 119 ++++
+ .../Scripts/Audio/VIPRadioPlaylistConfig.cs.meta   |   2 +
+ 19 files changed, 1946 insertions(+), 23 deletions(-)
+```
 
 ### `abc3496` — Seed-BL45-47: Insert VIP Radio playlist, Dashboard Music Manager & spatial radio backlog tasks (bl-45..bl-47) ahead of bl-38
 - **Commit SHA:** `abc349665e9cddbaa60fb9bdb4f8aa5084f05427`
@@ -492,16 +519,5 @@
 ```text
  docs/project-state.json | 110 ++++++++++++++++++++++++------------------------
  1 file changed, 55 insertions(+), 55 deletions(-)
-```
-
-### `0872dc3` — Phase 8 RB-03: bind bl-24 (MT-24), p7-2 & post-build MT-23 6/6 PASS to live soak gate
-- **Commit SHA:** `0872dc3c9b005d619de571ac9230ec192c0699c9`
-- **Timestamp:** `2026-12-20T18:17:18-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md      |  7 ++++---
- docs/project-state.json | 19 +++++++++++++------
- 2 files changed, 17 insertions(+), 9 deletions(-)
 ```
 
