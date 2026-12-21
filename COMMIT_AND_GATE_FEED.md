@@ -1,14 +1,11 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T06:14:44-05:00`
+- **Generated:** `2026-12-21T06:20:19-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `2692d2b80fe197d9607775dee657eb4c3789a229`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset
-?? unity/Assets/_Project/Editor/_TempSoloVRQuickPlaythrough.cs
-?? unity/Assets/_Project/Editor/_TempSoloVRQuickPlaythrough.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
