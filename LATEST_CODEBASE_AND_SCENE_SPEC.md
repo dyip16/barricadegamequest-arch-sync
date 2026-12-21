@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `7ebeb88eb32624188910b1dbb7be67945c62995f`
-> - **Generated Timestamp:** `2026-12-21T13:57:20-05:00`
+> - **Parent Private Commit:** `3bbb3fd55d63ecbab61f43445a2c16e38f481f3c`
+> - **Generated Timestamp:** `2026-12-21T13:59:08-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -351,7 +351,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Reimport All Blender Models", false, 21)] public static void ReimportAllModels()`
 
-#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (686 lines)
+#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (745 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`
 - **Types:**

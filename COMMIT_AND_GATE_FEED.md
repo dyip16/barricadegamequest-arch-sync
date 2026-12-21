@@ -1,16 +1,28 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T13:57:20-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7ebeb88eb32624188910b1dbb7be67945c62995f`
+- **Generated:** `2026-12-21T13:59:08-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3bbb3fd55d63ecbab61f43445a2c16e38f481f3c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
-?? "dashboard/previews/audio/Department Store.mp3"
-?? "dashboard/previews/audio/Undead Aisles.mp3"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3bbb3fd` — fix(audio): enforce URL-safe-only dashboard preview sync and remove duplicate MP3s (MT-79 / bl-79)
+- **Commit SHA:** `3bbb3fd55d63ecbab61f43445a2c16e38f481f3c`
+- **Timestamp:** `2026-12-21T13:59:05-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/previews/audio/A Zombie's Heart.mp3      |  3 -
+ dashboard/previews/audio/Zombie Game Over.wav      |  3 -
+ docs/project-state.json                            |  8 ++-
+ scripts/start-dashboard.ps1                        | 12 ++++
+ .../_Project/Editor/DashboardTunableWatcher.cs     | 75 +++++++++++++++++++---
+ 5 files changed, 84 insertions(+), 17 deletions(-)
+```
 
 ### `7ebeb88` — chore(backlog): seed bl-79..bl-84 3D carousel pop-up shop, unanimous ready vote & visual polish
 - **Commit SHA:** `7ebeb88eb32624188910b1dbb7be67945c62995f`
@@ -372,24 +384,5 @@
  docs/project-state.json                            |  10 +-
  scripts/export_dashboard_glbs.py                   |  83 ++++++---
  45 files changed, 267 insertions(+), 216 deletions(-)
-```
-
-### `8bcc7fb` — MT-66 (bl-66): 4-tier conical Blender 5.3 cabin pines, Title Card MR badge clearance & front-lit Squirts spotlight
-- **Commit SHA:** `8bcc7fb624a466cd4a461b64ebb9c0ff350de5d9`
-- **Timestamp:** `2026-12-21T10:15:06-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/build_stylized_cabin_pine.py           |   185 +
- docs/project-state.json                            |     8 +-
- .../Art/Materials/Mat_CabinPine_Foliage.mat        |    68 +
- .../Art/Materials/Mat_CabinPine_Foliage.mat.meta   |     8 +
- .../Assets/_Project/Art/Models/cabin_pine_tree.fbx |     4 +-
- ...ConicalPinesAndTitleCardPolishQAVerification.cs |   410 +
- ...alPinesAndTitleCardPolishQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    62 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 51895 +++++++++----------
- .../Gameplay/SessionLaunchGateController.cs        |    23 +-
- 10 files changed, 24955 insertions(+), 27710 deletions(-)
 ```
 
