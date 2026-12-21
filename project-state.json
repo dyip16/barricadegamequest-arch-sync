@@ -986,7 +986,7 @@
       "name": "FURN: Armchair",
       "category": "FURN — Furniture",
       "polyBudget": 1500,
-      "actualTris": 0,
+      "actualTris": 1372,
       "owner": "art-modeling",
       "file": "meshes/FURN/FURN-Armchair/",
       "referenceFile": "art/references/FURN-Armchair.png",
@@ -995,12 +995,12 @@
         "model": {
           "status": "done",
           "preview": "/previews/complete/FURN-Armchair.png",
-          "notes": "2D Ref ready; Hunyuan3D .obj -> Blender 5.3 proportion & .fbx export"
+          "notes": "Blender 5.3 constructive carpentry rebuild (MT-42): 5 watertight PART_* meshes (PART_TimberBase_Legs, PART_Armrest_L/R, PART_Seat_Cushion, PART_Back_TuftedCushion; 1,372 LOD0 / 652 LOD1 tris)"
         },
         "materialsTextures": {
           "status": "done",
           "preview": "/previews/complete/FURN-Armchair.png",
-          "notes": "Cycles 2048x2048 Diffuse Bake + ComicHorrorToon.shader wiring"
+          "notes": "Shared Cycles 2048x2048 Master Furniture Atlas (Mat_Furniture_MasterAtlas.mat — DarkOak, WarmPine, TuftedFabricRed, BrassHardware)"
         },
         "animation": {
           "status": "n/a",
@@ -1296,7 +1296,7 @@
       "name": "FURN: Loveseat",
       "category": "FURN — Furniture",
       "polyBudget": 1500,
-      "actualTris": 0,
+      "actualTris": 1384,
       "owner": "art-modeling",
       "file": "meshes/FURN/FURN-Loveseat/",
       "referenceFile": "art/references/FURN-Loveseat.png",
@@ -1305,12 +1305,12 @@
         "model": {
           "status": "done",
           "preview": "/previews/complete/FURN-Loveseat.png",
-          "notes": "2D Ref ready; Hunyuan3D .obj -> Blender 5.3 proportion & .fbx export"
+          "notes": "Blender 5.3 constructive carpentry rebuild (MT-42): 7 watertight PART_* meshes (PART_TimberBase_Frame, PART_Armrest_L/R, PART_Seat_Cushion_L/R, PART_Back_Cushion_L/R; 1,384 LOD0 / 658 LOD1 tris; 24 kg MT-17 co-op lift parity)"
         },
         "materialsTextures": {
           "status": "done",
           "preview": "/previews/complete/FURN-Loveseat.png",
-          "notes": "Cycles 2048x2048 Diffuse Bake + ComicHorrorToon.shader wiring"
+          "notes": "Shared Cycles 2048x2048 Master Furniture Atlas (Mat_Furniture_MasterAtlas.mat — DarkOak, WarmPine, TuftedFabricTeal, BrassHardware)"
         },
         "animation": {
           "status": "n/a",
@@ -5082,9 +5082,11 @@
       "category": "Art",
       "priority": "high",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-20 19:46",
-      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Overwrite FBX files **in place** preserving `.fbx.meta` GUIDs and never touch `E:\\Hunyuan3D`. (3) Every `PART_*` sub-mesh must be watertight with sealed joint faces and centered local pivot. (4) Write 100% complete code with zero `# ...` placeholders. (5) Check `Get-Process -Name Unity` before `-batchmode` and run the **Verification Gate** before marking `bl-42` `done`.* * **Depends On:** `MT-39` | **AI Complexity:** Medium (`Gemini Neon`) * **Read First:** `art/scripts/blender_carpentry_kit.py`, `unity/Assets/_Project/Art/Models/furn_armchair.fbx.meta`, `unity/Assets/_Project/Art/Models/furn_loveseat.fbx.meta`, `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs` * **Single Source of Truth:** `art/scripts/build_modular_upholstered_seating.py` * **Task:** Build and run `art/scripts/build_modular_upholstered_seating.py` in headless Blender 5.3 using `blender_carpentry_kit` + `Mat_Furniture_MasterAtlas` UVs, exporting in place to `unity/Assets/_Project/Art/Models/`, matching multi-part `PART_*` `LOD1` FBXs to `unity/Assets/_Project/Art/Models/LOD1/`, and rendering fresh preview PNGs to `dashboard/previews/complete/`: (1) `furn_armchair.fbx` (`<= 1,500` tris, `5` parts: `PART_TimberBase_Legs`, `PART_Armrest_L`, `PART_Armrest_R`, `PART_Seat_Cushion`, `PART_Back_TuftedCushion`); (2) `furn_loveseat.fbx` (`<= 1,500` tris, `7` parts: `PART_TimberBase_Frame`, `PART_Armrest_L`, `PART_Armrest_R`, `PART_Seat_Cushion_L`, `PART_Seat_Cushion_R`, `PART_Back_Cushion_L`, `PART_Back_Cushion_R` — keeping `FURN_Loveseat` mass at `24 kg` for `MT-17` 2-player co-op lift parity). * **Verification Gate (`QA Gate MT-42`):** Headless Unity import & audit asserting: `.fbx.meta` GUIDs unchanged on both LOD0 + LOD1 FBXs; exact `PART_*` counts (`5`, `7`); all `8/8` `FURN_*` FBXs + `8/8` `LOD1` FBXs pass `QuestBudgetAuditor` (`0` over-budget, `0` missing mats). Mark `bl-42` `done` (UTF-8 no BOM), commit, and run `scripts/sync-gemini-spec.ps1`."
+      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Overwrite FBX files **in place** preserving `.fbx.meta` GUIDs and never touch `E:\\Hunyuan3D`. (3) Every `PART_*` sub-mesh must be watertight with sealed joint faces and centered local pivot. (4) Write 100% complete code with zero `# ...` placeholders. (5) Check `Get-Process -Name Unity` before `-batchmode` and run the **Verification Gate** before marking `bl-42` `done`.* * **Depends On:** `MT-39` | **AI Complexity:** Medium (`Gemini Neon`) * **Read First:** `art/scripts/blender_carpentry_kit.py`, `unity/Assets/_Project/Art/Models/furn_armchair.fbx.meta`, `unity/Assets/_Project/Art/Models/furn_loveseat.fbx.meta`, `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs` * **Single Source of Truth:** `art/scripts/build_modular_upholstered_seating.py` * **Task:** Build and run `art/scripts/build_modular_upholstered_seating.py` in headless Blender 5.3 using `blender_carpentry_kit` + `Mat_Furniture_MasterAtlas` UVs, exporting in place to `unity/Assets/_Project/Art/Models/`, matching multi-part `PART_*` `LOD1` FBXs to `unity/Assets/_Project/Art/Models/LOD1/`, and rendering fresh preview PNGs to `dashboard/previews/complete/`: (1) `furn_armchair.fbx` (`<= 1,500` tris, `5` parts: `PART_TimberBase_Legs`, `PART_Armrest_L`, `PART_Armrest_R`, `PART_Seat_Cushion`, `PART_Back_TuftedCushion`); (2) `furn_loveseat.fbx` (`<= 1,500` tris, `7` parts: `PART_TimberBase_Frame`, `PART_Armrest_L`, `PART_Armrest_R`, `PART_Seat_Cushion_L`, `PART_Seat_Cushion_R`, `PART_Back_Cushion_L`, `PART_Back_Cushion_R` — keeping `FURN_Loveseat` mass at `24 kg` for `MT-17` 2-player co-op lift parity). * **Verification Gate (`QA Gate MT-42`):** Headless Unity import & audit asserting: `.fbx.meta` GUIDs unchanged on both LOD0 + LOD1 FBXs; exact `PART_*` counts (`5`, `7`); all `8/8` `FURN_*` FBXs + `8/8` `LOD1` FBXs pass `QuestBudgetAuditor` (`0` over-budget, `0` missing mats). Mark `bl-42` `done` (UTF-8 no BOM), commit, and run `scripts/sync-gemini-spec.ps1`.",
+      "updatedAt": "2026-12-20 21:41",
+      "verificationSummary": "QA Gate MT-42: 4/4 PASS (0 FAIL, 0 CS errors/warnings, 0 FBX warnings). Built art/scripts/build_modular_upholstered_seating.py in Blender 5.3 using blender_carpentry_kit & Mat_Furniture_MasterAtlas: furn_armchair.fbx (5 watertight PART_* meshes, 1,372 LOD0 / 652 LOD1 tris, minPivotDist=0.233m, GUIDs 5b84701f9452f6ebda68d08daf444439 / e5139626fa6757340a56167ea5bfb494 preserved) & furn_loveseat.fbx (7 watertight PART_* meshes, 1,384 LOD0 / 658 LOD1 tris, minPivotDist=0.319m, FURN_Loveseat_mass=24.0kg preserved, GUIDs 8a5d92206dff48c5882ffcc4f8c7d69a / dc91345f04b3a7242b4f112142aa1cce preserved) + fresh 512x512 studio previews (FURN-Armchair.png, FURN-Loveseat.png). Full 8/8 FURN_* LOD0 + 8/8 LOD1 modular sweep PASS; QuestBudgetAuditor PASS (104,744 total tris, 0 over-budget, 0 missing mats)."
     },
     {
       "id": "bl-43",
