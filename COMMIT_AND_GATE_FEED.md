@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T06:27:44-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5dbf81d89e62eca9a2be536396c618cca409306b`
+- **Generated:** `2026-12-21T06:49:33-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `78a1b74380c6a160ba6f5fd449b3b2740efc6296`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `78a1b74` — chore(backlog): upsert bl-51 (shadows), bl-52 (flush nails), and bl-53 (12-shot screencaps)
+- **Commit SHA:** `78a1b74380c6a160ba6f5fd449b3b2740efc6296`
+- **Timestamp:** `2026-12-21T06:49:29-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 46 ++++++++++++++++++----------------------------
+ 1 file changed, 18 insertions(+), 28 deletions(-)
+```
 
 ### `5dbf81d` — chore(backlog): seed bl-51 (MT-51 cast shadows) and bl-52 (MT-52 12-shot GPU screencaps)
 - **Commit SHA:** `5dbf81d89e62eca9a2be536396c618cca409306b`
@@ -448,25 +458,5 @@
 ```text
  docs/project-state.json | 62 ++++++++++++++++++++++++++++++++++++++++++++++++-
  1 file changed, 61 insertions(+), 1 deletion(-)
-```
-
-### `28607f0` — feat(gameplay): MT-32 flush Full-VR/MR barricading and MR non-blocking FRAGILE caution (bl-32)
-- **Commit SHA:** `28607f07b7770c26ebf30ffe2e57163e8d651c2c`
-- **Timestamp:** `2026-12-20T19:59:17-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  10 +-
- .../Batch3LaunchGateAndRoomSchemaVerification.cs   |   9 +-
- .../Editor/HardeningBatchAQAVerification.cs        |  26 +-
- ...lushBarricadeAndFragileCautionQAVerification.cs | 336 +++++++++++++++++++++
- ...arricadeAndFragileCautionQAVerification.cs.meta |   2 +
- .../Gameplay/MainGameplayMatchController.cs        | 112 +++++--
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  22 +-
- .../_Project/Scripts/XR/PlayspaceModeManager.cs    |   2 +
- .../Scripts/XR/ProceduralVRRoomGenerator.cs        |  14 +-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |  49 +--
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 289 ++++++++++++++----
- 11 files changed, 718 insertions(+), 153 deletions(-)
 ```
 
