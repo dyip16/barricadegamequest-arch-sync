@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T11:38:33-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `1e7634344590bc7bb787c8b373aebf8bb1bb5110`
+- **Generated:** `2026-12-21T11:42:22-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `535c998ce0b92420a7d9287ac8ba108a2f5bbef6`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -57,6 +57,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `535c998` — MT-70 (bl-70): Dashboard Music Manager automatic Scan music/ Directory API and UI sync
+- **Commit SHA:** `535c998ce0b92420a7d9287ac8ba108a2f5bbef6`
+- **Timestamp:** `2026-12-21T11:42:18-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js            |    92 +
+ dashboard/index.html        |     4 +-
+ dashboard/styles.css        |    51 +-
+ docs/project-state.json     | 18494 +++++++++++++++++++++---------------------
+ scripts/start-dashboard.ps1 |   330 +-
+ 5 files changed, 9818 insertions(+), 9153 deletions(-)
+```
 
 ### `1e76343` — feat(MT-69): Custom BoardToDeath_Display & BoardToDeath_UI TrueType fonts + comic-outlined Occluded3DText (0 Arial fallbacks)
 - **Commit SHA:** `1e7634344590bc7bb787c8b373aebf8bb1bb5110`
@@ -461,22 +475,5 @@
  ...ameOverBoardWallClearanceQAVerification.cs.meta |   2 +
  .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  89 ++++-
  5 files changed, 486 insertions(+), 11 deletions(-)
-```
-
-### `8545086` — MT-57 (bl-57): Pre-lobby theatrical spotlight blackout, Forward+ 3-arg cast shadows & GPU QA gate
-- **Commit SHA:** `854508634c05975d03ff79d4b17d901a2a76c493`
-- **Timestamp:** `2026-12-21T08:19:03-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- unity/Assets/Settings/Mobile_RPAsset.asset         |   4 +-
- ...atricalSpotlightAndCabinRevealQAVerification.cs |   6 +-
- .../Editor/MT51ProceduralShadowsQAVerification.cs  |  23 +-
- ...obbySpotlightShadowAndBlackoutQAVerification.cs | 326 +++++++++++++++++++++
- ...potlightShadowAndBlackoutQAVerification.cs.meta |   2 +
- .../Gameplay/SessionLaunchGateController.cs        | 101 ++++++-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |  72 +++--
- 8 files changed, 496 insertions(+), 46 deletions(-)
 ```
 
