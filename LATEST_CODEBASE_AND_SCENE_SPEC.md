@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `e0737bb73099191ae280bf1a92191ff99352f017`
-> - **Generated Timestamp:** `2026-12-21T10:17:41-05:00`
+> - **Parent Private Commit:** `0d1d0fb5d83202335217c2a0b1f3a6c0f3c7820f`
+> - **Generated Timestamp:** `2026-12-21T10:23:02-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -884,9 +884,9 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Game Over Wall Clearance Verification (QA Gate MT-58)", false, 258)] public static void RunQAGateMT58()`
 
-#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (677 lines)
+#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (948 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class MT59VisualProofScreencapRunner`
   - `MT59VisualProofScreencapRunner.private struct ShotRecord`
@@ -897,12 +897,10 @@ EditorBuildSettings:
   - `public int height`
   - `public long fileBytes`
   - `public float meanLum`
-  - `public float extraMetricA`
-  - `public float extraMetricB`
   - `public string extraLabel`
   - `public bool passed`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Capture 13-Shot Visual Proof Screencaps (QA Gate MT-59)", false, 259)] public static void CaptureAllVisualProofs()`
+  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Capture 13-Shot Visual Proof Screencaps (QA Gate MT-68)", false, 259)] public static void CaptureAllVisualProofs()`
 
 #### `Assets/_Project/Editor/MT63LobbyHideAndOccludedTextQAVerification.cs` (295 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`

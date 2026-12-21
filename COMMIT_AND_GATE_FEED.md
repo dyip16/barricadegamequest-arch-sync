@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T10:17:41-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e0737bb73099191ae280bf1a92191ff99352f017`
+- **Generated:** `2026-12-21T10:23:02-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0d1d0fb5d83202335217c2a0b1f3a6c0f3c7820f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -45,6 +45,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0d1d0fb` — MT-68 (bl-68): Re-staged 13-shot 1920x1080 GPU visual proof screencap suite & zero-glitch verification
+- **Commit SHA:** `0d1d0fb5d83202335217c2a0b1f3a6c0f3c7820f`
+- **Timestamp:** `2026-12-21T10:22:58-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       | 513 ++++++++++++++++-----
+ 2 files changed, 397 insertions(+), 124 deletions(-)
+```
 
 ### `e0737bb` — MT-67 (bl-67): Dashboard subtask grid select overflow fix & 1024px JPEG compressed <=450KB GLB 3D previews
 - **Commit SHA:** `e0737bb73099191ae280bf1a92191ff99352f017`
@@ -427,23 +438,5 @@
  .../_Project/Scripts/Gameplay/NailVisualPool.cs    |  13 +-
  .../_Project/Scripts/Gameplay/NailableObject.cs    | 137 ++++++++---
  8 files changed, 399 insertions(+), 50 deletions(-)
-```
-
-### `658b739` — feat(rendering,lighting): MT-51 procedural multi-room real-time cast shadows and GPU shadow QA gate
-- **Commit SHA:** `658b7397b27c7527c08b122a973224972c495b63`
-- **Timestamp:** `2026-12-21T07:35:58-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     6 +-
- unity/Assets/Settings/Mobile_RPAsset.asset         |     2 +-
- unity/Assets/Settings/PC_RPAsset.asset             |     2 +-
- .../Editor/MT51ProceduralShadowsQAVerification.cs  |   372 +
- .../MT51ProceduralShadowsQAVerification.cs.meta    |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    14 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 51854 +++++++++----------
- .../Scripts/XR/ProceduralVRRoomGenerator.cs        |    20 +-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |    23 +-
- 9 files changed, 26342 insertions(+), 25953 deletions(-)
 ```
 

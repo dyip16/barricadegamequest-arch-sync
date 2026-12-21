@@ -1,21 +1,15 @@
-# QA Gate MT-67 (`bl-67`) — Verification Report
+# QA Gate MT-68 (`bl-68`) — Verification Report
 
-- **Ticket:** `bl-67` (`MT-67`) — Dashboard Subtask Grid `<select>` Overflow Fix & Fast `<= 450 KB` 1024px Compressed GLB 3D Previews
-- **Status:** **PASS (`42/42` GLBs verified, HTTP `200`, `1` listener on port `8787`, `UTF-8 BOM = False`)**
+- **Ticket:** `bl-68` (`MT-68`) — Re-Staged 13-Shot `1920x1080` GPU Visual Proof Screencap Suite & Zero-Glitch Verification (`builds/QA_Screencaps/`)
+- **Status:** **PASS (`13/13` GPU screencaps + `82/82` FBX budget audit + `6/6` `MT-23` Suite 9, `0` CS errors/warnings)**
 
 ## Implemented Changes
-1. **Dashboard `+ Add Timestamped Subtask` Grid Overflow Fix (`dashboard/styles.css`):**
-   - Updated `.subtask-form-grid` to `minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.8fr) auto`, applied `min-width: 0; max-width: 100%;` on all grid children/labels, and enforced `width: 100%; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;` on `<select>` and `<input>` controls so long parent task titles never clip the Assigned Role column.
-2. **1024px JPEG Compressed GLB 3D Previews (`scripts/export_dashboard_glbs.py`):**
-   - Downscaled diffuse textures `> 1024px` read-only into a `tempfile.TemporaryDirectory()` (never modifying `unity/Assets/` PNGs) and exported with glTF 2.0 `export_image_format="JPEG"`, `export_image_quality=85` across all `42` 3D assets (including the new `MT-66` 4-tier conical `cabin_pine_tree.fbx` at `50.7 KB` / `536` tris).
+- Overhauled `unity/Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` across all 13 `1920x1080` Direct3D12 GPU shots with deterministic pre-capture viewport projection, luminance, bounds, and occlusion assertions:
+  - Fixed Shot 06 glove FBX paths (`player_gloves_tactical_right.fbx` & `player_gloves_hazard_left.fbx`), 3/4 lateral side-profile framing, and `VRHandPoseBlender.ForceImmediatePoseEvaluation()` (`tacVerts = 2603`, `hazVerts = 2467`, `updateWhenOffscreen = True`).
+  - Aimed Shot 02 directly at `LobbyPod_LocalPlayer` (`podVP = (0.50, 0.50)`), widened Shot 03 framing (`stationsFramed = True`, `legacyGuiText = 0`), called `EnsureTunerVisualsBuilt()` on Shots 05 & 12 (`tuneBtnVisible = True`, `shopTuneVisible = True`), holstered all 3 items with `0` idle blue hover spheres on Shot 07, hid Lobby roots & disembodied XR rig/belt on Shots 08–13 (`lobbyHidden = True`), and staged horizontal + center-vertical planks inside the `MT-65` non-blocking animated slash hazard box with upper-corner `FRAGILE` badge on Shot 10 (`camAlpha = 0.00`, `hazardBox0Col = True`, `cornerBadgeVisible = True`).
 
 ## Verification Results
-- **GLB Integrity & Size Gate (`42/42 PASS`):**
-  - All `42/42` `.glb` files present under `dashboard/previews/models/` with valid `0x46546C67` (`glTF`) magic bytes (`0` errors, `0` warnings).
-  - `asset-FURN-Armchair.glb`: **`280.1 KB`** (`<= 450 KB`, down from `5.21 MB` — `~18.6x` smaller; all 8 `FURN_*` GLBs `235.0–290.4 KB`).
-  - Largest `.glb` across all 42 assets: `asset-SPECIAL-Drop_Crate.glb` = **`617.4 KB`** (`<= 650 KB`, `0` files over `650 KB`).
-- **Live Dashboard HTTP & Listener Gate:**
-  - Port `8787` active listeners: **`1`**
-  - `GET http://localhost:8787/styles.css` -> **`HTTP 200`**
-  - `GET http://localhost:8787/previews/models/asset-FURN-Armchair.glb` -> **`HTTP 200`**
-- **JSON Encoding:** `docs/project-state.json` `UTF-8 BOM = False`.
+- **`scripts/capture-qa-screencaps.ps1` (Direct3D12, NVIDIA GeForce RTX 3060):** **`13/13 PASS`** (all `1920x1080`, `221.5 KB – 2,657.9 KB`, `MANIFEST.md` updated in `builds/QA_Screencaps/`).
+- **`QuestBudgetAuditor`:** **`82/82` FBXs (`OverBudget = 0`, `MissingMats = 0`)**.
+- **`MT-23` Suite 9:** **`6/6 PASS`** (`testingImports = 0`, `hotPathViolations = 0`, `unguardedOVR = 0`).
+- **Backlog Status:** All visual audit fix tickets **`bl-63`..`bl-68`** are now **`done`** (`bl-24` remains `"in_progress"` pending fresh standalone APK/PCVR build & live Quest 3 soak telemetry).
