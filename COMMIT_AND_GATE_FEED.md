@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T17:26:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b3bf9bfb6efcbe3562d6e9c99bfa8e5e7c2a5dcf`
+- **Generated:** `2026-12-21T17:45:55-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `9ee152b7e6e4531166629525f8931cc44ba28bda`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `9ee152b` — chore(backlog): seed bl-102..bl-105 curved-hole 3D Fredoka fix, Brutee walk & radio dial margin, 15-shot proof & Quest APK
+- **Commit SHA:** `9ee152b7e6e4531166629525f8931cc44ba28bda`
+- **Timestamp:** `2026-12-21T17:45:51-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 42 +++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 41 insertions(+), 1 deletion(-)
+```
 
 ### `b3bf9bf` — feat(qa): implement bl-101 expanded 15-shot Direct3D12 GPU visual proof suite
 - **Commit SHA:** `b3bf9bfb6efcbe3562d6e9c99bfa8e5e7c2a5dcf`
@@ -354,15 +364,5 @@
  .../Scripts/Networking/DualModeNetworkManager.cs   |   3 +-
  .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      | 161 +++++++++++++++-
  8 files changed, 690 insertions(+), 19 deletions(-)
-```
-
-### `5878a56` — chore(backlog): seed bl-85..bl-94 persistent Z-token identity, Fredoka 3D text, dark oak frames, lobby/radio polish & Game Over highlights
-- **Commit SHA:** `5878a567a5c09c1215c033f5dfc01882ca9fcf90`
-- **Timestamp:** `2026-12-21T15:04:48-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 102 +++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 101 insertions(+), 1 deletion(-)
 ```
 
