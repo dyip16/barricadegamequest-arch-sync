@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `c2c74297a84337511883b0fc01e944755f75ae40`
-> - **Generated Timestamp:** `2026-12-21T13:27:25-05:00`
+> - **Parent Private Commit:** `ebcd764db833567748b509eb98e9ef8335e0042a`
+> - **Generated Timestamp:** `2026-12-21T13:32:16-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -886,7 +886,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Game Over Wall Clearance Verification (QA Gate MT-58)", false, 258)] public static void RunQAGateMT58()`
 
-#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1036 lines)
+#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1161 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2948,7 +2948,7 @@ EditorBuildSettings:
   - `public void ReturnNail(Transform nailTransform)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (1573 lines)
+#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (1658 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2982,6 +2982,7 @@ EditorBuildSettings:
   - `public ulong LastSpawnedPurchasedWeaponNetId { get; private set; }`
   - `public GameObject LastHostSpawnedPurchasedItem { get; private set; }`
   - `public const float MinInteriorArchwayClearanceMeters = 1.10f`
+  - `public const float SameCellWallInsetMeters = 0.80f`
   - `[Header("Placement, Radio & Privacy Forcefield Settings")] public float spawnForwardDistanceMeters = 1.28f`
   - `public float minSpacingBetweenStationsMeters = 1.35f`
   - `public float miniRadioScale = 0.6f`
@@ -3021,6 +3022,7 @@ EditorBuildSettings:
   - `public void RemoveStationForPlayer(ulong clientId)`
   - `public World3DPushButton GetCatalogButton(ulong clientId, string itemId)`
   - `public World3DPushButton GetReadyButton(ulong clientId)`
+  - `public TextMesh GetBalanceSignText(ulong clientId)`
   - `public VIPRadioInteractiveTuner GetRadioTuner(ulong clientId)`
   - `public AudioSource GetRadioAudio(ulong clientId)`
   - `public bool CanPlayerUseStation(ulong actorClientId, ulong stationOwnerClientId)`

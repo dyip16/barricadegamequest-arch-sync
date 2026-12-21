@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T13:27:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c2c74297a84337511883b0fc01e944755f75ae40`
+- **Generated:** `2026-12-21T13:32:16-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ebcd764db833567748b509eb98e9ef8335e0042a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -11,6 +11,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ebcd764` — feat(qa): MT-78 same-cell Pop-Up Shop counter visibility & spotless 13-shot GPU screencaps
+- **Commit SHA:** `ebcd764db833567748b509eb98e9ef8335e0042a`
+- **Timestamp:** `2026-12-21T13:32:12-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       | 209 ++++++++++++++++-----
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 165 ++++++++++++----
+ 3 files changed, 294 insertions(+), 84 deletions(-)
+```
 
 ### `c2c7429` — feat(ui): MT-77 windowless solid-wall Game Over mount & viewing corridor furniture clearance
 - **Commit SHA:** `c2c74297a84337511883b0fc01e944755f75ae40`
@@ -391,27 +403,5 @@
  .../Shaders/MRHazardWarningBox.shader.meta         |     9 +
  unity/ProjectSettings/GraphicsSettings.asset       |     1 +
  13 files changed, 28362 insertions(+), 27514 deletions(-)
-```
-
-### `3f405b7` — feat(xr): force glove updateWhenOffscreen, hide idle belt hover spheres & crisp toolbelt outline (bl-64 / MT-64)
-- **Commit SHA:** `3f405b7528baf3fe193048797346986fe1f33636`
-- **Timestamp:** `2026-12-21T09:54:19-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     8 +-
- .../Materials/Mat_Cos_player_toolbelt_tactical.mat |     4 +-
- .../Art/Materials/Toolbelt_BrassBuckle.mat         |     4 +-
- .../Art/Materials/Toolbelt_HazardYellow.mat        |     4 +-
- .../_Project/Art/Materials/Toolbelt_Leather.mat    |     4 +-
- .../Art/Materials/Toolbelt_TacticalGrey.mat        |     4 +-
- ...4GloveBoundsAndBeltHoverPolishQAVerification.cs |   302 +
- ...eBoundsAndBeltHoverPolishQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    22 +
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   368 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 44858 ++++++++++---------
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |    35 +
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |    36 +-
- 13 files changed, 23004 insertions(+), 22647 deletions(-)
 ```
 
