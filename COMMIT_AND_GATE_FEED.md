@@ -1,14 +1,31 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T13:15:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `48e17e3582377e6bd19b7ea9a20c862e571dd6e1`
+- **Generated:** `2026-12-21T13:19:03-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `379b793a55cf8fef3ec8c3b2d732a2c7f8a23e08`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+?? "dashboard/previews/audio/Department Store.mp3"
+?? "dashboard/previews/audio/Undead Aisles.mp3"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `379b793` — feat(mt-75): VIP Radio 180-deg front-grille orientation & physical spring-loaded 3D TUNE plunger
+- **Commit SHA:** `379b793a55cf8fef3ec8c3b2d732a2c7f8a23e08`
+- **Timestamp:** `2026-12-21T13:18:59-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     4 +-
+ ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |    65 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |     4 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 70330 +++++++++----------
+ .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |    58 +-
+ .../_Project/Scripts/XR/World3DPushButton.cs       |   212 +-
+ 6 files changed, 35483 insertions(+), 35190 deletions(-)
+```
 
 ### `48e17e3` — chore(mt-74): commit MT-66..MT-70 music/material assets & clean incidental Unity YAML churn
 - **Commit SHA:** `48e17e3582377e6bd19b7ea9a20c862e571dd6e1`
@@ -402,15 +419,5 @@
 ```text
  docs/project-state.json | 22 +++++++++++-----------
  1 file changed, 11 insertions(+), 11 deletions(-)
-```
-
-### `d2b86c4` — chore(backlog): seed bl-63..bl-68 visual audit fix tasks (MT-63..MT-68)
-- **Commit SHA:** `d2b86c42d169fe89cd45d37b028287c79e0ce4a4`
-- **Timestamp:** `2026-12-21T09:30:49-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 246 ++++++++----------------------------------------
- 1 file changed, 39 insertions(+), 207 deletions(-)
 ```
 
