@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `4e7774593dc93bf840354609fe5f849649648892`
-> - **Generated Timestamp:** `2026-12-21T14:03:52-05:00`
+> - **Parent Private Commit:** `8549717594c41a96bb1393e2de71e604a37b51d4`
+> - **Generated Timestamp:** `2026-12-21T14:15:07-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -535,7 +535,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static void VerifyMT15CrowdKnockbackAndPortalTraversal()`
 
-#### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (553 lines)
+#### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (581 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -549,7 +549,7 @@ EditorBuildSettings:
   - `internal static void CleanupTempWaveManagerPrefab()`
 - **Lifecycle Hooks Implemented:** `Start`
 
-#### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (646 lines)
+#### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (692 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `UnityEngine.XR`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2948,7 +2948,7 @@ EditorBuildSettings:
   - `public void ReturnNail(Transform nailTransform)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (1658 lines)
+#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (1700 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3453,7 +3453,7 @@ EditorBuildSettings:
   - `public int SpawnStarterPlayspaceFurniture( int matchSeed, VRRoomTheme theme, int playerCount, IReadOnlyList<Vector3> occupiedKeepOutPoints = null)`
   - `public void SpawnWaveFurniture(int countOverride = -1)`
 
-#### `Assets/_Project/Scripts/Gameplay/WaveManager.cs` (842 lines)
+#### `Assets/_Project/Scripts/Gameplay/WaveManager.cs` (1014 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3470,6 +3470,8 @@ EditorBuildSettings:
   - `public NetworkVariable<int> NetMatchRoomTheme = new NetworkVariable<int>((int)VRRoomTheme.Cabin)`
   - `public NetworkVariable<Vector2> NetNegotiatedRoomSize = new NetworkVariable<Vector2>(new Vector2(5.5f, 4.8f))`
   - `public NetworkVariable<int> NetMatchPlayerCount = new NetworkVariable<int>(1)`
+  - `public NetworkVariable<int> NetShopReadyVoteCount = new NetworkVariable<int>(0)`
+  - `public NetworkVariable<int> NetShopRequiredVoteCount = new NetworkVariable<int>(1)`
 - **NGO RPC Contracts:**
   - `[ServerRpc(RequireOwnership = false)] public void SetPlayerShopReadyServerRpc(bool ready, ServerRpcParams rpcParams = default)`
   - `[ServerRpc(RequireOwnership = false)] public void SkipPrepServerRpc(ServerRpcParams rpcParams = default)`
@@ -3486,6 +3488,7 @@ EditorBuildSettings:
   - `public event Action<int> OnShoppingBreakStarted`
   - `public event Action OnSpawnWave1FreeFurniture`
   - `public event Action OnGameOver`
+  - `public event Action<int, int> OnShopReadyVotesChanged`
 - **Public / Serialized Fields & Properties:**
   - `public float watercoolerWeight`
   - `public float squirtsWeight`
@@ -3508,9 +3511,12 @@ EditorBuildSettings:
   - `public VRRoomTheme ActiveMatchRoomTheme { get; private set; } = VRRoomTheme.Cabin`
   - `public Vector2 ActiveNegotiatedRoomSize { get; private set; } = new Vector2(5.5f, 4.8f)`
   - `public int ActiveMatchPlayerCount { get; private set; } = 1`
+  - `public int ShopReadyVoteCount { get; }`
+  - `public int ShopRequiredVoteCount { get; }`
   - `public int ServerPhaseEndTimeWriteCount { get; private set; }`
   - `public int ClientPhaseEndTimeReceiveCount { get; private set; }`
 - **Public / Protected / Internal Methods:**
+  - `public bool HasPlayerVotedShopReady(ulong clientId)`
   - `internal void InitializeSingleton()`
   - `public override void OnDestroy()`
   - `public override void OnNetworkSpawn()`

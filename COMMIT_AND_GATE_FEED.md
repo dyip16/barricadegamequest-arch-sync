@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T14:03:52-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `4e7774593dc93bf840354609fe5f849649648892`
+- **Generated:** `2026-12-21T14:15:07-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `8549717594c41a96bb1393e2de71e604a37b51d4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `8549717` — feat(multiplayer): enforce unanimous Pop-Up Shop Ready-Vote quorum with live tally & unvote (MT-82 / bl-82)
+- **Commit SHA:** `8549717594c41a96bb1393e2de71e604a37b51d4`
+- **Timestamp:** `2026-12-21T14:15:02-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ .../MT16NetworkedWaveAndCombatVerification.cs      |  36 +++-
+ .../Editor/MT17ShopAndGrabOwnershipVerification.cs |  46 +++++
+ .../Scripts/Core/VFXAndEntityPoolManager.cs        |   2 +-
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  68 ++++++--
+ .../_Project/Scripts/Gameplay/WaveManager.cs       | 190 ++++++++++++++++++++-
+ 6 files changed, 320 insertions(+), 30 deletions(-)
+```
 
 ### `4e77745` — fix(ui): separate Game Over helper-text row Y-band and ground floor VIP radio feet (MT-81 / bl-81)
 - **Commit SHA:** `4e7774593dc93bf840354609fe5f849649648892`
@@ -334,15 +349,5 @@
  unity/Assets/_Project/Scenes/MainGameplay.unity    | 48812 +++++++++----------
  .../Gameplay/SessionLaunchGateController.cs        |   199 +
  6 files changed, 25137 insertions(+), 24420 deletions(-)
-```
-
-### `41ba45a` — chore(backlog): Upsert bl-66..bl-72 (3-keylight rig, die-cut Title Card, official VR controllers, comic fonts, music scanner, 44-GLB re-export, 13-shot screencaps)
-- **Commit SHA:** `41ba45a7b771f31954004a244d2de5e747f4c251`
-- **Timestamp:** `2026-12-21T10:25:36-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 78 +++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 56 insertions(+), 22 deletions(-)
 ```
 
