@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T11:44:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `502656634ae5af30a7a309687cfcf3b8e6e3aa1f`
+- **Generated:** `2026-12-21T11:48:08-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `60007f15de3b13efe688773a553297cd00293c9c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -57,6 +57,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `60007f1` — MT-72 (bl-72): Re-staged 13-shot 1920x1080 GPU visual proof screencap suite and proud MR FRAGILE badge
+- **Commit SHA:** `60007f15de3b13efe688773a553297cd00293c9c`
+- **Timestamp:** `2026-12-21T11:48:04-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       | 135 +++++++++++++++++----
+ .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |   7 +-
+ 3 files changed, 119 insertions(+), 31 deletions(-)
+```
 
 ### `5026566` — MT-71 (bl-71): Subtask grid overflow fix and 44/44 fast compressed 1024px GLB previews (Title Card, Pines, Official VR Controllers)
 - **Commit SHA:** `502656634ae5af30a7a309687cfcf3b8e6e3aa1f`
@@ -476,18 +488,5 @@
 ```text
  docs/project-state.json | 32 +++++++++++++++++++++++++++++++-
  1 file changed, 31 insertions(+), 1 deletion(-)
-```
-
-### `ddb0f0f` — MT-59 (bl-59): Automated 13-shot 1920x1080 GPU visual proof screencap suite & MANIFEST verification
-- **Commit SHA:** `ddb0f0f65007e4b64e5e237e4de2cc5aa9898ca3`
-- **Timestamp:** `2026-12-21T08:33:38-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- scripts/capture-qa-screencaps.ps1                  |  50 ++
- .../Editor/MT59VisualProofScreencapRunner.cs       | 676 +++++++++++++++++++++
- .../Editor/MT59VisualProofScreencapRunner.cs.meta  |   2 +
- 4 files changed, 733 insertions(+), 3 deletions(-)
 ```
 

@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `502656634ae5af30a7a309687cfcf3b8e6e3aa1f`
-> - **Generated Timestamp:** `2026-12-21T11:44:25-05:00`
+> - **Parent Private Commit:** `60007f15de3b13efe688773a553297cd00293c9c`
+> - **Generated Timestamp:** `2026-12-21T11:48:08-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -886,7 +886,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Game Over Wall Clearance Verification (QA Gate MT-58)", false, 258)] public static void RunQAGateMT58()`
 
-#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (948 lines)
+#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1033 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -902,7 +902,7 @@ EditorBuildSettings:
   - `public string extraLabel`
   - `public bool passed`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Capture 13-Shot Visual Proof Screencaps (QA Gate MT-68)", false, 259)] public static void CaptureAllVisualProofs()`
+  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Capture 13-Shot Visual Proof Screencaps (QA Gate MT-72)", false, 259)] public static void CaptureAllVisualProofs()`
 
 #### `Assets/_Project/Editor/MT63LobbyHideAndOccludedTextQAVerification.cs` (295 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -5293,7 +5293,7 @@ EditorBuildSettings:
   - `public void TickSpring(float deltaTime)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `Update`
 
-#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (635 lines)
+#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (636 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
