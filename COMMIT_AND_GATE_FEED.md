@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T19:47:56-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b93260124c5dbb90a39c996774b8af0fed1281e8`
+- **Generated:** `2026-12-20T19:59:20-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `28607f07b7770c26ebf30ffe2e57163e8d651c2c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,26 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `28607f0` — feat(gameplay): MT-32 flush Full-VR/MR barricading and MR non-blocking FRAGILE caution (bl-32)
+- **Commit SHA:** `28607f07b7770c26ebf30ffe2e57163e8d651c2c`
+- **Timestamp:** `2026-12-20T19:59:17-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  10 +-
+ .../Batch3LaunchGateAndRoomSchemaVerification.cs   |   9 +-
+ .../Editor/HardeningBatchAQAVerification.cs        |  26 +-
+ ...lushBarricadeAndFragileCautionQAVerification.cs | 336 +++++++++++++++++++++
+ ...arricadeAndFragileCautionQAVerification.cs.meta |   2 +
+ .../Gameplay/MainGameplayMatchController.cs        | 112 +++++--
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  22 +-
+ .../_Project/Scripts/XR/PlayspaceModeManager.cs    |   2 +
+ .../Scripts/XR/ProceduralVRRoomGenerator.cs        |  14 +-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |  49 +--
+ .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 289 ++++++++++++++----
+ 11 files changed, 718 insertions(+), 153 deletions(-)
+```
 
 ### `b932601` — feat(xr): MT-31 Full-VR interior lighting, front-face winding, ceiling shadow fix & generator wiring (bl-31)
 - **Commit SHA:** `b93260124c5dbb90a39c996774b8af0fed1281e8`

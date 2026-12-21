@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `b93260124c5dbb90a39c996774b8af0fed1281e8`
-> - **Generated Timestamp:** `2026-12-20T19:47:56-05:00`
+> - **Parent Private Commit:** `28607f07b7770c26ebf30ffe2e57163e8d651c2c`
+> - **Generated Timestamp:** `2026-12-20T19:59:20-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`146` Scripts)
+### 2.2 Complete C# Script API Specifications (`147` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (382 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -311,7 +311,7 @@ EditorBuildSettings:
   - `public void SetPassthroughEnabled(bool enabled, ARCameraManager arCameraManager)`
   - `public static void RunBatch2Verification()`
 
-#### `Assets/_Project/Editor/Batch3LaunchGateAndRoomSchemaVerification.cs` (354 lines)
+#### `Assets/_Project/Editor/Batch3LaunchGateAndRoomSchemaVerification.cs` (357 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -586,6 +586,14 @@ EditorBuildSettings:
   - `public static class MT31InteriorLightingAndWiringQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-31 (Full-VR Interior Lighting & Wiring)", false, 231)] public static void RunQAGateMT31()`
+
+#### `Assets/_Project/Editor/MT32FlushBarricadeAndFragileCautionQAVerification.cs` (337 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT32FlushBarricadeAndFragileCautionQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-32 (Flush Barricades & MR FRAGILE Caution)", false, 232)] public static void RunQAGateMT32()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2005,7 +2013,7 @@ EditorBuildSettings:
   - `public static int CountStaleEntries()`
   - `public static void RegisterDetachedPart(NailableObject part)`
 
-#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2034 lines)
+#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2088 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2055,6 +2063,7 @@ EditorBuildSettings:
   - `public void HandleClientGameOverCleanup()`
   - `public GameObject SpawnMatchWallMountedFireExtinguisher(RoomAnchorProfile mrProfile)`
   - `public int SpawnWave1RushedStarterBarricades(int matchSeed)`
+  - `public static float MeasurePlankPlaneOffsetFromFrameMeters(PortalEntryAnchor portal, Transform plankTransform, out float frameInteriorFaceInward)`
   - `public GameObject SpawnUsableStarterTool( string goName, GameObject prefab, Vector3 pos, WeaponKind kind, WeaponDefinitionSO defOverride = null, ulong ownerClientId = 0UL)`
   - `public GameObject SpawnStarterPlank(string goName, GameObject prefab, Vector3 pos, NailMaterialTier tier)`
   - `public GameObject SpawnWeightedWaveZombie(int wave)`
@@ -3741,7 +3750,7 @@ EditorBuildSettings:
   - `public static Vector2 FindSafeInteriorPointXZ(IReadOnlyList<Vector2> poly, float minWallInset = 0.55f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (726 lines)
+#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (738 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -3890,7 +3899,7 @@ EditorBuildSettings:
   - `public void SetRoomDimming(float alpha)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (163 lines)
+#### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (165 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`
 - **Types:**
@@ -3925,7 +3934,7 @@ EditorBuildSettings:
   - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true)`
   - `public static Material CreateToonTrimMaterial(string name, Color col)`
 
-#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (2236 lines)
+#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (2242 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -4059,7 +4068,7 @@ EditorBuildSettings:
   - `public void ClearGeneratedRoom()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (603 lines)
+#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (582 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -4092,7 +4101,8 @@ EditorBuildSettings:
   - `public Quaternion popUpShopLocalRotation = Quaternion.identity`
   - `public List<BreachPortalData> portals = new List<BreachPortalData>()`
   - `public string lastSavedUtc`
-  - `public const float DefaultWindowSafetyStandOffMeters = 0.40f`
+  - `public const float DefaultWindowCautionProximityMeters = WindowSafetyZone.DefaultCautionProximityMeters`
+  - `public const float DefaultWindowSafetyStandOffMeters = WindowSafetyZone.FlushBarricadeSurfaceOffsetMeters`
   - `[Header("Root Aligned to Shared Room Origin")] [SerializeField] private Transform roomOriginRoot`
   - `[SerializeField] private GameObject windowPortalPrefab`
   - `[SerializeField] private GameObject doorPortalPrefab`
@@ -4122,7 +4132,7 @@ EditorBuildSettings:
   - `public bool LoadSavedProfile()`
   - `public void ApplyProfile(RoomAnchorProfile profile, bool saveToDisk = false)`
   - `public void RebuildPortalVisuals()`
-  - `public static GameObject BuildSplinteredInwardNailingCasing( Transform portalRoot, Vector2 sizeMeters, bool isBreachRift, float inwardProudMeters = 0.085f)`
+  - `public static GameObject BuildSplinteredInwardNailingCasing( Transform portalRoot, Vector2 sizeMeters, bool isBreachRift, float inwardProudMeters = 0.02f)`
 - **Lifecycle Hooks Implemented:** `Awake`
 
 #### `Assets/_Project/Scripts/XR/RoomProfilePersistence.cs` (378 lines)
@@ -4592,17 +4602,22 @@ EditorBuildSettings:
   - `public void TickSpring(float deltaTime)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `Update`
 
-#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (287 lines)
+#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (456 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
   - `public class WindowSafetyZone : MonoBehaviour`
 - **Public / Serialized Fields & Properties:**
+  - `public const float DefaultCautionProximityMeters = 0.4064f`
+  - `public const float FlushBarricadeSurfaceOffsetMeters = 0.02f`
+  - `public const float MaxFlushBarricadeOffsetMeters = 0.035f`
   - `public static IReadOnlyList<WindowSafetyZone> AllActiveZones { get; }`
-  - `[Header("Window Dimensions & Safety Offsets")] public Vector2 windowSize = new Vector2(1.3f, 1.1f)`
-  - `[Tooltip("Inward stand-off distance (meters) along local -Z from real glass to virtual barricade plane (16 in = 0.40m).")] public float inwardStandOffMeters = 0.40f`
-  - `[Tooltip("Inward distance from real glass (meters) along local -Z that triggers the red GLASS! warning grid & haptic buzz.")] public float dangerProximityMeters = 0.35f`
-  - `[Tooltip("Inward distance from real glass (meters) along local -Z where gentle wrist-tap nailing is active.")] public float gentleTapZoneMeters = 0.95f`
+  - `[Header("Window Dimensions & Non-Blocking Caution Settings")] public Vector2 windowSize = new Vector2(1.3f, 1.1f)`
+  - `[Tooltip("Flush surface offset (meters) along local -Z from interior window jamb/trim (<= 0.035m, zero 0.40m air gap).")] [Range(0f, 0.035f)] public float flushBarricadeOffsetMeters = FlushBarricadeSurfaceOffsetMeters`
+  - `[Tooltip("Inward proximity radius (meters) along local -Z for MR 'FRAGILE' caution badge & soft haptic whisper (16 in = 0.4064 m).")] public float cautionProximityMeters = DefaultCautionProximityMeters`
+  - `[Tooltip("Compatibility alias synchronized with cautionProximityMeters (16 in / 0.4064 m).")] public float dangerProximityMeters = DefaultCautionProximityMeters`
+  - `[Tooltip("Legacy compatibility field mirrored to flushBarricadeOffsetMeters (<= 0.035m).")] public float inwardStandOffMeters = FlushBarricadeSurfaceOffsetMeters`
+  - `[Tooltip("Inward distance from real glass (meters) along local -Z where gentle wrist-tap nailing is active.")] public float gentleTapZoneMeters = 0.65f`
   - `[Header("Gentle-Tap Nailing Thresholds")] public float normalHammerSwingThreshold = 1.4f`
   - `public float gentleTapSwingThreshold = 0.35f`
   - `public Vector3 InwardWorldDirection { get; }`
@@ -4611,8 +4626,12 @@ EditorBuildSettings:
   - `public bool IsWarningActive { get; private set; }`
   - `public Renderer WarningQuadRenderer { get; }`
   - `public TextMesh WarningLabelText { get; }`
+  - `public float EffectiveCautionProximityMeters { get; }`
 - **Public / Protected / Internal Methods:**
-  - `public void ConfigureWindowSize(Vector2 sizeMeters, float standOffMeters = 0.40f)`
+  - `public static bool IsFullVRModeActive()`
+  - `public bool IsActiveForCurrentPlayspaceMode()`
+  - `public static void SyncAllZonesForPlayspaceMode(PlayspaceMode mode)`
+  - `public void ConfigureWindowSize( Vector2 sizeMeters, float cautionRadiusMeters = DefaultCautionProximityMeters, float flushOffsetMeters = FlushBarricadeSurfaceOffsetMeters)`
   - `public bool EvaluateProximityForPoint(Vector3 handWorldPos)`
   - `public bool IsPositionInDangerZone(Vector3 worldPos, out float inwardDistanceMeters)`
   - `public bool IsPositionInGentleTapZone(Vector3 worldPos)`
