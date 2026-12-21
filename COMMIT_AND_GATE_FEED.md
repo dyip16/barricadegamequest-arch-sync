@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T22:40:12-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `aff5856e93d391dc978032e43aa2fa2e8be3f918`
+- **Generated:** `2026-12-20T22:50:52-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `d3e21a20c58238952f2bd1423d6b7a3acbf5e968`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,30 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `d3e21a2` — MT-46 (bl-46): Add interactive on-radio TUNE button and louder wide-radius Main Lobby VIP Radio
+- **Commit SHA:** `d3e21a20c58238952f2bd1423d6b7a3acbf5e968`
+- **Timestamp:** `2026-12-20T22:50:48-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            |     6 +-
+ .../Editor/HardeningBatchBQAVerification.cs        |    39 +-
+ .../MT19SpatialAudioAndOcclusionVerification.cs    |     2 +-
+ .../MT46VIPRadioTunerAndLobbyAudioVerification.cs  |   349 +
+ ...6VIPRadioTunerAndLobbyAudioVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    45 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 41561 ++++++++++---------
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |     2 +-
+ .../_Project/Scripts/Audio/AudioOcclusionProbe.cs  |    78 +-
+ .../_Project/Scripts/Audio/BGMusicManager.cs       |   356 +-
+ .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |   619 +
+ .../Scripts/Audio/VIPRadioInteractiveTuner.cs.meta |     2 +
+ .../Gameplay/InteractiveStationReactiveAnimator.cs |    14 +
+ .../_Project/Scripts/Gameplay/WaveManager.cs       |    19 +
+ 15 files changed, 22292 insertions(+), 20803 deletions(-)
+```
 
 ### `aff5856` — MT-45 (bl-45): Import A Zombie's Heart.mp3, build Dashboard Music Manager UI, and sync VIPRadioPlaylistConfig
 - **Commit SHA:** `aff5856e93d391dc978032e43aa2fa2e8be3f918`
@@ -509,15 +533,5 @@
  .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |    82 +-
  unity/ProjectSettings/ProjectSettings.asset        |     6 +-
  70 files changed, 69049 insertions(+), 64483 deletions(-)
-```
-
-### `e70b1ee` — Phase 8 RB-03: re-verify MT-23 6/6 PASS & lock Honest-Gate bl-24/p7-2 bindings in project-state.json
-- **Commit SHA:** `e70b1ee830987684ab98693791091b310c09ddb0`
-- **Timestamp:** `2026-12-20T18:22:47-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 110 ++++++++++++++++++++++++------------------------
- 1 file changed, 55 insertions(+), 55 deletions(-)
 ```
 
