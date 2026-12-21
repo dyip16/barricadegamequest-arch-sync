@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `658b7397b27c7527c08b122a973224972c495b63`
-> - **Generated Timestamp:** `2026-12-21T07:36:02-05:00`
+> - **Parent Private Commit:** `5e6c8a141fe55882a4cb9424c6b01f2c55d1ee7b`
+> - **Generated Timestamp:** `2026-12-21T07:42:41-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,9 +279,9 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`166` Scripts)
+### 2.2 Complete C# Script API Specifications (`167` Scripts)
 
-#### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (384 lines)
+#### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -815,6 +815,14 @@ EditorBuildSettings:
   - `public static class MT51ProceduralShadowsQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Procedural Multi-Room Cast Shadows Verification (QA Gate MT-51)", false, 251)] public static void RunQAGateMT51()`
+
+#### `Assets/_Project/Editor/MT52FlushBarricadeNailsQAVerification.cs` (268 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT52FlushBarricadeNailsQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Flush Barricade Nail Seating Verification (QA Gate MT-52)", false, 252)] public static void RunQAGateMT52()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2582,7 +2590,7 @@ EditorBuildSettings:
   - `public override void OnDestroy()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `FixedUpdate`, `OnCollisionEnter`, `OnCollisionStay`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/NailableObject.cs` (1407 lines)
+#### `Assets/_Project/Scripts/Gameplay/NailableObject.cs` (1478 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2594,7 +2602,7 @@ EditorBuildSettings:
   - `public enum NailMaterialTier { Pine = 0, Oak = 1, Reinforced = 2 }`
   - `public enum NailableSurfaceAudioKind { Wood = 0, SoftUpholsteryCushion = 1, SoftMattressSpring = 2 }`
 - **NGO RPC Contracts:**
-  - `[ServerRpc(RequireOwnership = false)] private void StrikeNailServerRpc(Vector3 localHitPoint, Vector3 localDriveDir, float shaftLength)`
+  - `[ServerRpc(RequireOwnership = false)] private void StrikeNailServerRpc(Vector3 localHitPoint, Vector3 localDriveDir, float shaftLength, bool driveFullImmediately)`
   - `[ClientRpc] private void NailDrivenClientRpc(Vector3 localPos, Vector3 localDriveDir, float depth, float shaftLength, bool anchoredToStatic, Vector3 worldHitPoint)`
   - `[ClientRpc] private void NailDepthUpdatedClientRpc(int nailIndex, float depth, Vector3 worldHitPoint)`
   - `[ServerRpc(RequireOwnership = false)] private void PryNailServerRpc(Vector3 localPoint, float maxRadius)`
@@ -2637,6 +2645,7 @@ EditorBuildSettings:
   - `[SerializeField] private float existingNailSnapRadius = 0.09f`
   - `[SerializeField] private float baseJointBreakForcePerNail = 2500f`
   - `[SerializeField] private int maxNails = 8`
+  - `[SerializeField] private int hitsPerNail = 3`
   - `public const float PlankHealthMultiplier = 3.0f`
   - `public float MaxHealth => materialTier switch { get; }`
   - `public float CurrentHealth { get; private set; }`
@@ -2673,7 +2682,7 @@ EditorBuildSettings:
   - `public bool TryHammerAtPoint(Vector3 worldHitPoint, Vector3 worldHitNormal, Vector3 swingDirection)`
   - `internal void ApplyNailDrivenOnClient(Vector3 localPos, Vector3 localDriveDir, float depth, float shaftLength, bool anchoredToStatic, Vector3 worldHitPoint)`
   - `internal void ApplyNailDepthUpdatedOnClient(int nailIndex, float depth, Vector3 worldHitPoint)`
-  - `public bool DriveStarterNailIntoBackingAuthoritative( Vector3 worldHitPoint, Vector3 worldDriveDir, Collider staticBackingCol, float shaftLength = 0.16f)`
+  - `public bool DriveStarterNailIntoBackingAuthoritative( Vector3 worldHitPoint, Vector3 worldDriveDir, Collider staticBackingCol, float shaftLength = NailVisualPool.CanonicalShaftLengthMeters)`
   - `public bool TryPryNailNearPoint(Vector3 worldPoint, float maxRadius = 0.14f)`
   - `public bool RipOneNail()`
   - `internal void ApplyNailRippedOnClient(int removedIndex, Vector3 fxPos)`
@@ -2684,7 +2693,7 @@ EditorBuildSettings:
   - `public void PlayVelocityMappedImpactAudio(Vector3 hitPoint, float impactSpeedMs)`
 - **Lifecycle Hooks Implemented:** `LateUpdate`, `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnDestroy`, `OnCollisionEnter`
 
-#### `Assets/_Project/Scripts/Gameplay/NailVisualPool.cs` (361 lines)
+#### `Assets/_Project/Scripts/Gameplay/NailVisualPool.cs` (364 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -2694,6 +2703,7 @@ EditorBuildSettings:
   - `public const string CanonicalNailPrefabPath = "Assets/_Project/Prefabs/BarricadeNail.prefab"`
   - `public const string CanonicalSteelMaterialPath = "Assets/_Project/Art/Materials/Mat_BarricadeNail_Steel.mat"`
   - `public const float CanonicalShaftLengthMeters = 0.145f`
+  - `public const float FlushCountersinkMeters = 0.0012f`
   - `[Header("Canonical Pooled Nail Assets")] [SerializeField] private GameObject nailPrefab`
   - `[SerializeField] private Material sharedSteelMaterial`
   - `[SerializeField] private int defaultCapacity = 32`

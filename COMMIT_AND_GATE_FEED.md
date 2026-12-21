@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T07:36:02-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `658b7397b27c7527c08b122a973224972c495b63`
+- **Generated:** `2026-12-21T07:42:41-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5e6c8a141fe55882a4cb9424c6b01f2c55d1ee7b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5e6c8a1` — feat(gameplay,art): MT-52 flush barricade nail collar pivot, outer-face snapping, and 3-hit hammer progression
+- **Commit SHA:** `5e6c8a141fe55882a4cb9424c6b01f2c55d1ee7b`
+- **Timestamp:** `2026-12-21T07:42:37-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   6 +-
+ .../_Project/Editor/BarricadeNailAssetBuilder.cs   |  14 +-
+ .../MT52FlushBarricadeNailsQAVerification.cs       | 267 +++++++++++++++++++++
+ .../MT52FlushBarricadeNailsQAVerification.cs.meta  |   2 +
+ unity/Assets/_Project/Prefabs/BarricadeNail.prefab |   6 +-
+ .../Gameplay/MainGameplayMatchController.cs        |   4 +-
+ .../_Project/Scripts/Gameplay/NailVisualPool.cs    |  13 +-
+ .../_Project/Scripts/Gameplay/NailableObject.cs    | 137 ++++++++---
+ 8 files changed, 399 insertions(+), 50 deletions(-)
+```
 
 ### `658b739` — feat(rendering,lighting): MT-51 procedural multi-room real-time cast shadows and GPU shadow QA gate
 - **Commit SHA:** `658b7397b27c7527c08b122a973224972c495b63`
@@ -426,27 +443,5 @@
  .../MT40ModularTablesAndChairQAVerification.cs     | 301 +++++++++++++++
  ...MT40ModularTablesAndChairQAVerification.cs.meta |   2 +
  21 files changed, 800 insertions(+), 35 deletions(-)
-```
-
-### `39ea0ab` — MT-39 (bl-39): Shared Blender 5.3 carpentry kit & Cycles 2048px Master Furniture Atlas
-- **Commit SHA:** `39ea0abca0f69121ba29bb3384ed162819699bfb`
-- **Timestamp:** `2026-12-20T21:23:17-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/bake_furniture_master_atlas.py         |  704 +++++++++++
- art/scripts/blender_carpentry_kit.py               | 1258 ++++++++++++++++++++
- docs/MASTER_GDD.md                                 |    1 +
- docs/project-state.json                            |    6 +-
- .../Art/Materials/Mat_Furniture_MasterAtlas.mat    |   68 ++
- .../Materials/Mat_Furniture_MasterAtlas.mat.meta   |    8 +
- unity/Assets/_Project/Art/Textures/Furniture.meta  |    8 +
- .../Textures/Furniture/tex_furn_master_albedo.png  |    3 +
- .../Furniture/tex_furn_master_albedo.png.meta      |  130 ++
- .../Textures/Furniture/tex_furn_master_normal.png  |    3 +
- .../Furniture/tex_furn_master_normal.png.meta      |  130 ++
- .../MT39FurnitureMasterAtlasQAVerification.cs      |  383 ++++++
- .../MT39FurnitureMasterAtlasQAVerification.cs.meta |    2 +
- 13 files changed, 2702 insertions(+), 2 deletions(-)
 ```
 
