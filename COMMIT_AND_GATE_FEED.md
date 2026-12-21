@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T17:18:00-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `cf84d89680b5e189e3e9e053d7501bf51f96767e`
+- **Generated:** `2026-12-21T17:26:25-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b3bf9bfb6efcbe3562d6e9c99bfa8e5e7c2a5dcf`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b3bf9bf` — feat(qa): implement bl-101 expanded 15-shot Direct3D12 GPU visual proof suite
+- **Commit SHA:** `b3bf9bfb6efcbe3562d6e9c99bfa8e5e7c2a5dcf`
+- **Timestamp:** `2026-12-21T17:26:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   5 +-
+ scripts/capture-qa-screencaps.ps1                  |  10 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       | 400 +++++++++++++++++++--
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |   6 +-
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  10 +-
+ 5 files changed, 390 insertions(+), 41 deletions(-)
+```
 
 ### `cf84d89` — feat(audio,art): implement bl-100 knob-clear VIP Radio buttons & 100% <=450 KB dashboard GLBs
 - **Commit SHA:** `cf84d89680b5e189e3e9e053d7501bf51f96767e`
@@ -350,17 +364,5 @@
 ```text
  docs/project-state.json | 102 +++++++++++++++++++++++++++++++++++++++++++++++-
  1 file changed, 101 insertions(+), 1 deletion(-)
-```
-
-### `77510f6` — qa(visual): implement MT-84 re-staged 13-shot 1920x1080 GPU visual proof suite & clean git verification
-- **Commit SHA:** `77510f69c5c52f8bfca4809867eaa2a9f33f36de`
-- **Timestamp:** `2026-12-21T14:28:54-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       | 217 ++++++++++++++++++---
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |   8 +-
- 3 files changed, 200 insertions(+), 29 deletions(-)
 ```
 
