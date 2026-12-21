@@ -1,46 +1,47 @@
-# QA Gate MT-46 — Interactive On-Radio 'TUNE' Button & Louder Wide-Radius Main Lobby VIP Radio (`bl-46`)
+# QA Gate MT-47 — Few-Feet Localized Tunable Shop VIP Radios & Very-Wide Medium-Volume Locked Game Over VIP Radio (`bl-47`)
 
-**Status:** PASS — Ready for Architect / User Approval before `bl-47` (`MT-47`)  
-**Timestamp:** `2026-12-20 22:50 -05:00`  
+**Status:** PASS — Complete 3-Ticket VIP Radio & Music Manager Chain (`MT-45` -> `MT-46` -> `MT-47`) Verified `100%`  
+**Timestamp:** `2026-12-20 22:56 -05:00`  
 **Honest-Gate Preservation:** `bl-24` (`MT-24`), `p7-2`, `Phase 6`, and `Phase 8` remain strictly `"in_progress"` pending physical Quest 3 15-minute live hardware soak.
 
 ---
 
 ## 1. 4-Point Scope Check & Single Source of Truth
 - **Single Source of Truth:**
-  - `VIPRadioInteractiveTuner.cs` (`BarricadeGameQuest.Audio`) owns the diegetic 3D `"TUNE"` `World3DPushButton`, `Occluded3DText.shader` station label (`♫ <TRACK>`, `≋ FM STATIC`, `✕ SILENCE`), zero-GC cached procedural vintage FM Static `AudioClip`, owner-gate predicate support (`CanActorTunePredicate`), and `allowPlayerTuning == false` zero-button enforcement.
-  - `BGMusicManager.cs` + `VIPRadioAudioProfile` (`AudioOcclusionProbe.cs`) own Lobby playlist loading (`VIPRadioPlaylistConfig` with `Lobby`/`Lobby2`/`A Zombie's Heart` fallback), louder wide-radius Main Lobby spatial rolloff (`volume = 0.68`, `minDistance = 2.20m` / `7.2 ft`, `maxDistance = 16.0m` / `52.5 ft`, `AudioRolloffMode.Custom`), Songs -> FM Static -> Silence dial stepping, and natural song-end Songs-only auto-advance.
-- **Upstream Callers:** Physical VR hand poke / VR laser pointer / desktop click on `Btn_VIPRadio_TUNE` -> `VIPRadioInteractiveTuner.PressTuneButton()` -> `BGMusicManager.StepLobbyRadioDial()` -> `WaveManager.RequestTuneLobbyRadioServerRpc()` / `BroadcastLobbyRadioStopClientRpc()` when networked; `MainGameplaySceneBuilder.BuildMainGameplayScene()` wires `Lobby_VIP_Radio_LocalizedMusic` in `MainGameplay.unity`.
-- **Downstream Consumers:** `AudioSource` on `Lobby_VIP_Radio_LocalizedMusic`, `VIPRadioPlaybackAnimator` (`Transmit` active during Songs & FM Static, cleanly paused at rest pose during Silence), `InteractiveStationReactiveAnimator.TriggerBounceOnly()`, `ComicAudioManager` (`radio_static_click`), `VRHapticsManager`, and upcoming `MT-47` Shop & Game Over VIP Radios.
-- **Namespace & Boundary Check:** Zero `BarricadeGameQuest.Testing` imports across runtime assemblies (`prodScripts=97`, `testingImports=0`), zero unmanaged `new Material()` (`leakedMats=0`, `uncleanedLeaks=0`), zero hot-path allocations (`gcDelta120Frames=0 B`).
+  - `VIPRadioPlaylistConfig` (`Resources/VIPRadioPlaylistConfig.asset`) + `VIPRadioAudioProfile` (`AudioOcclusionProbe.cs`) own all 3 finalized VIP Radio spatial profiles:
+    - **Main Lobby VIP Radio:** `volume = 0.68`, `minDistance = 2.20m` (`7.2 ft`), `maxDistance = 16.0m` (`52.5 ft`), player-tunable (`MT-46`).
+    - **Pop-Up Shop Mini VIP Radio:** `volume = 0.42`, `minDistance = 0.35m` (`1.1 ft`), `maxDistance = 1.65m` (`5.4 ft`, `0.0000` gain at `>= 1.65m`), owner-only tunable (`MT-47`).
+    - **Game Over Shared Floor VIP Radio:** `volume = 0.52`, `minDistance = 3.50m` (`11.5 ft`), `maxDistance = 28.0m` (`92.0 ft`), strictly locked `allowPlayerTuning = false`, `0` tune buttons, locked to `Zombie Game Over.wav` (`MT-47`).
+  - `PerPlayerPopUpShopStation.cs` owns per-player Shop mini VIP Radios, owner-only tuning enforcement (`CanPlayerUseStation` + forcefield repel flash on non-owner attempts), and conditional zero-echo phase sync (only for stations still on default `Shopping.mp3`).
+  - `GameOverLeaderboardUI.cs` + `BGMusicManager.cs` own the shared floor Game Over VIP Radio (`0.3048m` / `1.0 ft` from wall).
+- **Namespace & Boundary Check:** Zero `BarricadeGameQuest.Testing` imports (`prodScripts=97`, `testingImports=0`), zero unmanaged `new Material()` (`leakedMats=0`, `uncleanedLeaks=0`), `139/139` zero-orphan SFX parity.
 
 ---
 
 ## 2. Files Added / Modified
-- `unity/Assets/_Project/Scripts/Audio/VIPRadioInteractiveTuner.cs` *(NEW)*
-- `unity/Assets/_Project/Scripts/Audio/AudioOcclusionProbe.cs` *(added canonical 3-profile spatial constants, `QuantizeRadiusMeters`, `BuildSmoothRolloffCurve`, and `ApplySpatialProfile` on `VIPRadioAudioProfile`)*
-- `unity/Assets/_Project/Scripts/Audio/BGMusicManager.cs` *(wired `VIPRadioPlaylistConfig`, `lobbyTrack3`, louder wide-radius Lobby profile, `StepLobbyRadioDial`/`SetLobbyDialStop`, Songs-only auto-advance, and immediate `VIPRadioPlaybackAnimator` + tuner label sync)*
-- `unity/Assets/_Project/Scripts/Gameplay/InteractiveStationReactiveAnimator.cs` *(added `TriggerBounceOnly` so tuner clicks bounce without double-firing audio)*
-- `unity/Assets/_Project/Scripts/Gameplay/WaveManager.cs` *(added `RequestTuneLobbyRadioServerRpc` & `BroadcastLobbyRadioStopClientRpc` for shared Lobby dial sync)*
-- `unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` *(added `_cachedNetTransform.CanCommitToTransform` guard before `NetworkTransform.Teleport` during face-latch detach)*
-- `unity/Assets/_Project/Editor/MainGameplaySceneBuilder.cs` & `unity/Assets/_Project/Scenes/MainGameplay.unity` *(wired `playlistConfig`, `lobbyTrack3`, `VIPRadioInteractiveTuner`, `InteractiveStationReactiveAnimator`, and louder wide-radius Lobby profile; re-baked with `0` missing materials)*
-- `unity/Assets/_Project/Editor/MT46VIPRadioTunerAndLobbyAudioVerification.cs` *(NEW — headless `QA Gate MT-46` suite)*
-- `unity/Assets/_Project/Editor/HardeningBatchBQAVerification.cs` & `unity/Assets/_Project/Editor/MT19SpatialAudioAndOcclusionVerification.cs` *(aligned `HB-B4` & `MT-19` Lobby assertions with 3-track playlist & `0.68` Lobby volume, and aligned `HB-B3` mock with `HB-G8` Worn Squirts Proxy)*
-- `docs/project-state.json` *(UTF-8 **without BOM**, `bl-46` marked `"done"`)* & `docs/MASTER_GDD.md`
+- `unity/Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` *(attached owner-gated `VIPRadioInteractiveTuner` driven by `VIPRadioPlaylistConfig.shoppingPlaylist`, configured `0.42` vol / `0.35m–1.65m` zero-bleed Custom rolloff, exposed `GetRadioTuner`/`GetRadioAudio`, and preserved zero-echo sync strictly for default-track stations)*
+- `unity/Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` *(configured `0.52` vol / `3.50m–28.0m` Custom rolloff, enforced `allowPlayerTuning = false` with `0` tune buttons, exposed `ActiveGameOverVipRadioTuner`)*
+- `unity/Assets/_Project/Scripts/Audio/BGMusicManager.cs` *(synced Game Over spatial profile `0.52` / `3.50m–28.0m` from `VIPRadioPlaylistConfig`, removed old `0.74f` floor clamp)*
+- `unity/Assets/_Project/Scripts/Audio/AudioOcclusionProbe.cs` *(snapped `QuantizeRadiusMeters` cleanly to exact canonical targets within `0.05m`)*
+- `unity/Assets/_Project/Editor/MT47ShopAndGameOverVIPRadioVerification.cs` *(NEW — headless `QA Gate MT-47` suite)*
+- `unity/Assets/_Project/Editor/HardeningBatchHQAVerification.cs` & `unity/Assets/_Project/Editor/MT19SpatialAudioAndOcclusionVerification.cs` *(aligned `HB-H4` & `MT-19` with the 3-profile spatial design)*
+- `docs/project-state.json` *(UTF-8 **without BOM**, `bl-47` marked `"done"`)* & `docs/MASTER_GDD.md`
 
 ---
 
-## 3. Automated Verification Results (`15/15 PASS`, `0 FAIL`)
-- **`QA Gate MT-46` (`MT46VIPRadioTunerAndLobbyAudioVerification.RunQAGateMT46`): `5/5 PASS (0 FAIL)`**
-  - `[PASS] MT46-T1-LobbySpatialProfileAndTunerUI`: `vol=0.680`, `min=2.20m`, `max=16.00m`, `customRolloff=Custom`, `dsp=True`, `tunerBtn=True`, `leakedMats=0`, `missingSceneMats=0`
-  - `[PASS] MT46-T2-TuneCycleSongsStaticSilenceWrap`: `Lobby (anim=True) -> Lobby2 -> A Zombie's Heart -> Static (play=True, anim=True, '≋ FM STATIC') -> Silence (stopped=True, animPaused=True, '✕ SILENCE') -> wrap=Lobby (play=True, anim=True)`
-  - `[PASS] MT46-T3-NaturalAutoAdvanceSkipsStaticSilence`: `Lobby -> Lobby2 -> A Zombie's Heart -> Lobby (kind=Song)`
-  - `[PASS] MT46-T4-LockedRadioZeroButtons`: `buttons=0`, `tuneRejected=True`
-  - `[PASS] MT46-T5-ZeroAllocUpdateLoop`: `gcDelta120Frames=0 B`
-- **`QA Gate HB` (`HardeningBatchBQAVerification.RunQAGateHB`): `4/4 PASS (0 FAIL)`** (`HBB1`, `HBB2`, `HBB3`, `HBB4`)
-- **`MT-23` Suite 9 (`MT23ArchitectureAndPerformanceGuard.RunSuite9ArchitectureAndPerformanceGuard`): `6/6 PASS (0 FAIL)`** (`prodScripts=97`, `uncleanedLeaks=0`, `testingImports=0`, `hotPathViolations=0`, `unguardedOVR=0`, `hoverGC=0B`)
+## 3. Automated Verification Results (`28/28 PASS`, `0 FAIL`)
+- **`QA Gate MT-47` (`MT47ShopAndGameOverVIPRadioVerification.RunQAGateMT47`): `4/4 PASS`**
+  - `[PASS] MT47-T1-ShopLocalizedRadiusAndZeroBleedRolloff`: `vol=0.420`, `min=0.35m`, `max=1.65m`, `gainAt1.70m=0.0000`, `tunerBtn=True`
+  - `[PASS] MT47-T2-ShopOwnerOnlyIndependentTuning`: `nonOwnerRej=True`, `shopACycle=(Lobby->Lobby2->A Zombie's Heart->static:True->silence:True->wrap:True)`, `shopBUntouched=True`
+  - `[PASS] MT47-T3-GameOverWideMediumLockedRadio`: `vol=0.520`, `min=3.50m`, `max=28.00m`, `clip='Zombie Game Over'`, `anim=True`, `buttons=0`, `tuneRejected=True`
+  - `[PASS] MT47-T4-ZeroUnmanagedMaterialLeaks`: `leakedMats=0`
+- **`QA Gate HH` (`HardeningBatchHQAVerification.RunAllChecks`): `4/4 PASS`** (`HBH1`..`HBH4`, `radio:True@dist=0.3048m/yErr=0.0000m/vol=0.52`)
+- **`MT-19` Spatial Audio (`MT19SpatialAudioAndOcclusionVerification`): `11/11 PASS`** (`Lobby 0.68`, `Shop 0.42 / 0.35–1.65m`, zero-echo `delta=0.0ms`, `0 B` occlusion probe GC)
+- **`HardeningBatchE` (`HardeningBatchEQAVerification`): `3/3 PASS`** (`totalKeys=139, missingClips=0, orphanCount=0`)
+- **`MT-23` Suite 9 (`MT23ArchitectureAndPerformanceGuard`): `6/6 PASS`** (`prodScripts=97`, `uncleanedLeaks=0`, `testingImports=0`, `hotPathViolations=0`, `unguardedOVR=0`, `hoverGC=0B`)
 
 ---
 
-## 4. Next Up (Pending Approval)
-- **`bl-47` (`MT-47`):** Few-Feet Localized Tunable Shop VIP Radios (`0.42` vol, `0.35m–1.65m`, owner-gated) & Very-Wide Medium-Volume Locked Game Over VIP Radio (`0.52` vol, `3.50m–28.0m`, `allowPlayerTuning = false`, `0` tune buttons).
+## 4. Next Recommended Step (Pending User Decision)
+- All 3 VIP Radio & Music Manager tickets (`bl-45`, `bl-46`, `bl-47`) are now **`done`**!
+- Ready when you want to rebuild fresh **Meta Quest 3 APK (`BoardToDeathMR.apk`)** & **Valve Index PCVR (`BoardToDeathMR.exe`)** packages incorporating `MT-45`–`MT-47`, and run live headset soak (`bl-24`) via `scripts/deploy-quests.ps1 -UninstallLegacyPlaceholder -Launch` + `scripts/capture-quest-soak-telemetry.ps1`.

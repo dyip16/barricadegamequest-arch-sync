@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T22:50:57-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `d3e21a20c58238952f2bd1423d6b7a3acbf5e968`
+- **Generated:** `2026-12-20T22:57:25-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7dd02ba8b604d29448adeaeb7281406d50938c9e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,26 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7dd02ba` — MT-47 (bl-47): Localized owner-gated tunable Shop VIP Radios and wide medium-volume locked Game Over VIP Radio
+- **Commit SHA:** `7dd02ba8b604d29448adeaeb7281406d50938c9e`
+- **Timestamp:** `2026-12-20T22:57:21-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            |     6 +-
+ .../Editor/HardeningBatchHQAVerification.cs        |     9 +-
+ .../MT19SpatialAudioAndOcclusionVerification.cs    |     7 +-
+ .../MT47ShopAndGameOverVIPRadioVerification.cs     |   322 +
+ ...MT47ShopAndGameOverVIPRadioVerification.cs.meta |     2 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 51322 ++++++++++---------
+ .../_Project/Scripts/Audio/AudioOcclusionProbe.cs  |     1 +
+ .../_Project/Scripts/Audio/BGMusicManager.cs       |    28 +-
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |    48 +-
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |   133 +-
+ 11 files changed, 26188 insertions(+), 25691 deletions(-)
+```
 
 ### `d3e21a2` — MT-46 (bl-46): Add interactive on-radio TUNE button and louder wide-radius Main Lobby VIP Radio
 - **Commit SHA:** `d3e21a20c58238952f2bd1423d6b7a3acbf5e968`
@@ -454,84 +474,5 @@
 ```text
  docs/project-state.json | 18020 +++++++++++++++++++++++-----------------------
  1 file changed, 8955 insertions(+), 9065 deletions(-)
-```
-
-### `8b53240` — Phase 8 TC-01/TC-02/RB-04/RB-05: 3D Board to Death MR Title Card, 360-deg black boot void, Lobby Hero sign & Layers 1-2 rebrand (QA Gate TC-RB05 28/28 PASS)
-- **Commit SHA:** `8b5324004a0c8aae52c598ed0352217922791e29`
-- **Timestamp:** `2026-12-20T18:49:01-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/blender/titlecard_board_to_death_mr.blend      |     3 +
- .../SPECIAL-TitleCard_BoardToDeathMR.png           |     3 +
- art/scripts/build_titlecard_board_to_death_mr.py   |   801 +
- dashboard/index.html                               |    10 +-
- .../SPECIAL-TitleCard_BoardToDeathMR.png           |     3 +
- docs/MASTER_GDD.md                                 |    12 +-
- docs/project-state.json                            |   123 +-
- scripts/capture-quest-soak-telemetry.ps1           |     6 +-
- scripts/deploy-quests.ps1                          |    36 +-
- scripts/sync-gemini-spec.ps1                       |    10 +
- .../Art/Materials/Mat_TitleCard_BonnetPink.mat     |    68 +
- .../Materials/Mat_TitleCard_BonnetPink.mat.meta    |     8 +
- .../Art/Materials/Mat_TitleCard_DiaperWhite.mat    |    68 +
- .../Materials/Mat_TitleCard_DiaperWhite.mat.meta   |     8 +
- .../Art/Materials/Mat_TitleCard_EyeWhite.mat       |    68 +
- .../Art/Materials/Mat_TitleCard_EyeWhite.mat.meta  |     8 +
- .../Art/Materials/Mat_TitleCard_InkDark.mat        |    68 +
- .../Art/Materials/Mat_TitleCard_InkDark.mat.meta   |     8 +
- .../Art/Materials/Mat_TitleCard_LightningGlow.mat  |   104 +
- .../Materials/Mat_TitleCard_LightningGlow.mat.meta |     8 +
- .../Art/Materials/Mat_TitleCard_NeonAmber.mat      |   104 +
- .../Art/Materials/Mat_TitleCard_NeonAmber.mat.meta |     8 +
- .../Art/Materials/Mat_TitleCard_NeonGreen.mat      |   104 +
- .../Art/Materials/Mat_TitleCard_NeonGreen.mat.meta |     8 +
- .../Art/Materials/Mat_TitleCard_NeonMagenta.mat    |   104 +
- .../Materials/Mat_TitleCard_NeonMagenta.mat.meta   |     8 +
- .../Art/Materials/Mat_TitleCard_RecessDark.mat     |    68 +
- .../Materials/Mat_TitleCard_RecessDark.mat.meta    |     8 +
- .../Art/Materials/Mat_TitleCard_RopeWood.mat       |    68 +
- .../Art/Materials/Mat_TitleCard_RopeWood.mat.meta  |     8 +
- .../Art/Materials/Mat_TitleCard_SlimeGreen.mat     |    68 +
- .../Materials/Mat_TitleCard_SlimeGreen.mat.meta    |     8 +
- .../Art/Materials/Mat_TitleCard_SquirtsSkin.mat    |    68 +
- .../Materials/Mat_TitleCard_SquirtsSkin.mat.meta   |     8 +
- .../Art/Materials/Mat_TitleCard_SquirtsSpot.mat    |    68 +
- .../Materials/Mat_TitleCard_SquirtsSpot.mat.meta   |     8 +
- .../Art/Materials/Mat_TitleCard_SteelMetal.mat     |    68 +
- .../Materials/Mat_TitleCard_SteelMetal.mat.meta    |     8 +
- .../Art/Materials/Mat_TitleCard_WoodDark.mat       |    68 +
- .../Art/Materials/Mat_TitleCard_WoodDark.mat.meta  |     8 +
- .../Art/Materials/Mat_TitleCard_WoodWarm.mat       |    68 +
- .../Art/Materials/Mat_TitleCard_WoodWarm.mat.meta  |     8 +
- .../Art/Models/UI/titlecard_board_to_death_mr.fbx  |     3 +
- .../Models/UI/titlecard_board_to_death_mr.fbx.meta |   111 +
- .../Batch3LaunchGateAndRoomSchemaVerification.cs   |    18 +-
- .../Assets/_Project/Editor/DevRoomSceneBuilder.cs  |    14 +-
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    22 +-
- .../_Project/Editor/QuestProjectConfigurator.cs    |     6 +-
- .../Editor/TitleCardAndRebrandQAVerification.cs    |   210 +
- .../TitleCardAndRebrandQAVerification.cs.meta      |     2 +
- .../_Project/Editor/TitleCardPrefabBuilder.cs      |   237 +
- .../_Project/Editor/TitleCardPrefabBuilder.cs.meta |     2 +
- .../Editor/ValveIndexProjectConfigurator.cs        |    13 +-
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   364 +-
- unity/Assets/_Project/Prefabs/UI.meta              |     8 +
- .../UI/SPECIAL_TitleCard_BoardToDeathMR.prefab     |   120 +
- .../SPECIAL_TitleCard_BoardToDeathMR.prefab.meta   |     7 +
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   168 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   178 +-
- .../Prefabs/Weapons/Weapon_Revolver.prefab         |   162 +-
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   110 +-
- unity/Assets/_Project/Scenes/DevRoom.unity         | 85516 ++++++++++---------
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 43307 +++++-----
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |     2 +-
- .../Gameplay/LobbyInteractivePanelsController.cs   |     2 +-
- .../Gameplay/SessionLaunchGateController.cs        |   315 +-
- .../Scripts/Gameplay/TitleCardIdleAnimator.cs      |   178 +
- .../Scripts/Gameplay/TitleCardIdleAnimator.cs.meta |     2 +
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |    82 +-
- unity/ProjectSettings/ProjectSettings.asset        |     6 +-
- 70 files changed, 69049 insertions(+), 64483 deletions(-)
 ```
 
