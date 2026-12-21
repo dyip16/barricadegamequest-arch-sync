@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T11:24:55-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a9f9c9c496181217e2bf840df733526f670ebfb1`
+- **Generated:** `2026-12-21T11:30:30-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `249d74498c72579c4c7e3d270562f0e451c8738b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -55,6 +55,39 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `249d744` — feat(MT-68): Official MIT WebXR Meta Quest 3 Touch Plus & Valve Index Knuckles 3D controller pairs + callout anchors
+- **Commit SHA:** `249d74498c72579c4c7e3d270562f0e451c8738b`
+- **Timestamp:** `2026-12-21T11:30:23-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/import_official_vr_controllers.py      |   339 +
+ .../controllers/LICENSE_WEBXR_INPUT_PROFILES.md    |    31 +
+ .../controllers/meta-quest-touch-plus_left.glb     |     3 +
+ .../controllers/meta-quest-touch-plus_right.glb    |     3 +
+ art/sources/controllers/valve-index_left.glb       |     3 +
+ art/sources/controllers/valve-index_right.glb      |     3 +
+ docs/project-state.json                            |     8 +-
+ .../Materials/Mat_UI_Controller_Quest3Touch.mat    |    74 +
+ .../Mat_UI_Controller_Quest3Touch.mat.meta         |     8 +
+ .../Art/Materials/Mat_UI_Controller_ValveIndex.mat |    74 +
+ .../Mat_UI_Controller_ValveIndex.mat.meta          |     8 +
+ .../Art/Models/UI/controller_quest3_touch.fbx      |     4 +-
+ .../Art/Models/UI/controller_quest3_touch.fbx.meta |    13 +-
+ .../Models/UI/controller_valve_index_knuckles.fbx  |     4 +-
+ .../UI/controller_valve_index_knuckles.fbx.meta    |    13 +-
+ .../UI/tex_controller_quest3_touch_albedo.png      |     3 +
+ .../UI/tex_controller_quest3_touch_albedo.png.meta |   130 +
+ .../UI/tex_controller_valve_index_albedo.png       |     3 +
+ .../UI/tex_controller_valve_index_albedo.png.meta  |   130 +
+ .../MT68OfficialControllerMeshesQAVerification.cs  |   249 +
+ ...8OfficialControllerMeshesQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    69 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 54668 +++++++++----------
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |     7 +-
+ 24 files changed, 28497 insertions(+), 27352 deletions(-)
+```
 
 ### `a9f9c9c` — feat(MT-67): Die-cut 3D illustrated BOARD TO DEATH hero board (2048px + neon emission) & rope-swinging PART_MR_Badge
 - **Commit SHA:** `a9f9c9c496181217e2bf840df733526f670ebfb1`
@@ -427,20 +460,5 @@
  .../Gameplay/MainGameplayMatchController.cs        |  33 +-
  .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    | 886 ++++++++++++++++++++-
  5 files changed, 1255 insertions(+), 44 deletions(-)
-```
-
-### `5e595ce` — MT-55 (bl-55): Flat loose floor starter planks, sill-free 4-sided window outlines & zero starter board drift
-- **Commit SHA:** `5e595ce1b9a3764e4860c74303678514dfb102b6`
-- **Timestamp:** `2026-12-21T08:01:22-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- ...55FlatPlanksAndSillFreeWindowsQAVerification.cs | 387 +++++++++++++++++++++
- ...tPlanksAndSillFreeWindowsQAVerification.cs.meta |   2 +
- .../Gameplay/MainGameplayMatchController.cs        |  65 +++-
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  27 +-
- .../Scripts/XR/ProceduralVRRoomGenerator.cs        |  23 +-
- 6 files changed, 469 insertions(+), 43 deletions(-)
 ```
 
