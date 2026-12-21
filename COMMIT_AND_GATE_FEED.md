@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T15:42:00-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `41a06fc8c33cebe47084f267b192c0499b006b6f`
+- **Generated:** `2026-12-21T15:51:38-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `8702eec72e1d2187a4bdcde8865b2e2a88dd2296`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `8702eec` — feat(audio): MT-91 dual front-panel VIP Radio physical Prev/Next buttons, dial needle & directional tilt
+- **Commit SHA:** `8702eec72e1d2187a4bdcde8865b2e2a88dd2296`
+- **Timestamp:** `2026-12-21T15:51:34-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     7 +-
+ .../MT46VIPRadioTunerAndLobbyAudioVerification.cs  |    82 +-
+ .../MT47ShopAndGameOverVIPRadioVerification.cs     |    44 +-
+ ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |   100 +-
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    12 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 48850 ++++++++++---------
+ .../_Project/Scripts/Audio/BGMusicManager.cs       |    11 +-
+ .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |   375 +-
+ .../Gameplay/InteractiveStationReactiveAnimator.cs |    63 +-
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |     6 +-
+ 10 files changed, 24925 insertions(+), 24625 deletions(-)
+```
 
 ### `41a06fc` — feat(art): implement MT-90 Squirts alternating-stride Scurry walk cycle in Blender 5.3 & QA gate
 - **Commit SHA:** `41a06fc8c33cebe47084f267b192c0499b006b6f`
@@ -302,15 +321,5 @@
  unity/Assets/_Project/Resources/Fonts.meta         |   8 +
  .../Resources/VIPRadioPlaylistConfig.asset         |   6 +
  22 files changed, 455 insertions(+), 203 deletions(-)
-```
-
-### `a7a78d5` — chore(backlog): seed bl-74..bl-78 pre-release hygiene, physical radio plunger & visual polish
-- **Commit SHA:** `a7a78d5238f94c01fa61f714f2cd56b876e8d23e`
-- **Timestamp:** `2026-12-21T13:13:19-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 52 ++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 51 insertions(+), 1 deletion(-)
 ```
 
