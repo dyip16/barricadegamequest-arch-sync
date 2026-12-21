@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T12:11:50-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `df18963ff7e6870a584d5f360bb89fd2c35db469`
+- **Generated:** `2026-12-21T13:13:23-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a7a78d5238f94c01fa61f714f2cd56b876e8d23e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -58,6 +58,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a7a78d5` — chore(backlog): seed bl-74..bl-78 pre-release hygiene, physical radio plunger & visual polish
+- **Commit SHA:** `a7a78d5238f94c01fa61f714f2cd56b876e8d23e`
+- **Timestamp:** `2026-12-21T13:13:19-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 52 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 51 insertions(+), 1 deletion(-)
+```
 
 ### `df18963` — feat(mt-73): holographic 3D MR window hazard tunnel shader & centered FRAGILE / BE CAREFUL front portal
 - **Commit SHA:** `df18963ff7e6870a584d5f360bb89fd2c35db469`
@@ -433,20 +443,5 @@
  dashboard/styles.css    |  48 +++++++++
  docs/project-state.json |   8 +-
  4 files changed, 300 insertions(+), 38 deletions(-)
-```
-
-### `f0f2462` — feat(dashboard): MT-61 3D hover spinning turntable pop-out & new-tab 3D inspector (viewer3d.html)
-- **Commit SHA:** `f0f24622d5b4c72122a881abc9e163615ff61158`
-- **Timestamp:** `2026-12-21T08:43:15-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js        | 340 +++++++++++++++++++++++++++++++-
- dashboard/index.html    |  17 ++
- dashboard/styles.css    | 118 +++++++++++
- dashboard/viewer3d.html | 426 ++++++++++++++++++++++++++++++++++++++++
- dashboard/viewer3d.js   | 512 ++++++++++++++++++++++++++++++++++++++++++++++++
- docs/project-state.json |   8 +-
- 6 files changed, 1409 insertions(+), 12 deletions(-)
 ```
 
