@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `0c465a073cbbf740cc87ce4a333a4c141130e97c`
-> - **Generated Timestamp:** `2026-12-20T21:42:03-05:00`
+> - **Parent Private Commit:** `e9162afc063850e12a68be2bf5378ecf993121c0`
+> - **Generated Timestamp:** `2026-12-20T21:50:36-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`156` Scripts)
+### 2.2 Complete C# Script API Specifications (`157` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (382 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -327,7 +327,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static void VerifyBatch4MRMappingAndCutouts()`
 
-#### `Assets/_Project/Editor/BreakableFurniturePrefabBuilder.cs` (187 lines)
+#### `Assets/_Project/Editor/BreakableFurniturePrefabBuilder.cs` (241 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -444,7 +444,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate HF Verification (Batch F)")] public static void RunAllChecks()`
 
-#### `Assets/_Project/Editor/HardeningBatchGQAVerification.cs` (1222 lines)
+#### `Assets/_Project/Editor/HardeningBatchGQAVerification.cs` (1246 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -707,6 +707,15 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-42 (Modular Upholstered Seating)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT42()`
+
+#### `Assets/_Project/Editor/MT43ModularFurnitureBreakQAVerification.cs` (450 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT43ModularFurnitureBreakQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-43 (Localized Break, Shatter & 1:1 Sync)")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT43()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2196,7 +2205,7 @@ EditorBuildSettings:
   - `public GameObject SpawnZombieArchetypeAt(int wave, ZombieArchetype archetype, GameObject prefab, AnimationClip[] clips, Vector3 spawnPos, Quaternion rot)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/ModularBreakableFurniture.cs` (929 lines)
+#### `Assets/_Project/Scripts/Gameplay/ModularBreakableFurniture.cs` (1200 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2206,7 +2215,7 @@ EditorBuildSettings:
 - **NGO RPC Contracts:**
   - `[ServerRpc(RequireOwnership = false)] private void ShatterAllPartsServerRpc(Vector3 impulseOrigin)`
   - `[ServerRpc(RequireOwnership = false)] private void DetachPartServerRpc(int partIndex, Vector3 impulseOrigin)`
-  - `[ClientRpc] private void SyncDetachedPartVisualClientRpc(ulong spawnedPlankNetId, int partIndex, byte tierByte)`
+  - `[ClientRpc] private void SyncDetachedPartVisualClientRpc(ulong spawnedPlankNetId, int partIndex, byte tierByte, float detachedMassKg)`
 - **Public / Serialized Fields & Properties:**
   - `public const int FurnitureDurabilityMultiplier = 3`
   - `[Header("Material Profile (HB-G5: 3x Intact Furniture Durability)")] public NailMaterialTier materialTier = NailMaterialTier.Pine`
@@ -2219,15 +2228,23 @@ EditorBuildSettings:
   - `public const float HeavyDragMassThresholdKg = 8.0f`
   - `public const float HeavyDragMinSpeedMs = 0.55f`
   - `public const float HeavyDragCooldownSeconds = 0.45f`
+  - `public const float PlayerHeldLocalizedBreakMinSpeedMs = 1.75f`
+  - `public const float PlayerHeldHeavyShatterSpeedMs = 3.40f`
+  - `public const float DetachedPartMinMassKg = 1.2f`
+  - `public const float DetachedPartMaxMassKg = 3.0f`
   - `public float LastImpactAudioVolume { get; private set; }`
   - `public float LastImpactAudioPitch { get; private set; }`
   - `public string LastDispatchedFoleyClipName { get; private set; }`
+  - `public int PartCount { get; }`
   - `public int AttachedPartCount { get; }`
   - `public int SpawnedNetworkDetachedPartCount { get; private set; }`
   - `public int LastSmashBreakAudioDispatchCount { get; private set; }`
+  - `public NailableObject LastDetachedNailableObject { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `public static int GetCanonicalHitsPerPart(NailMaterialTier tier)`
   - `public static float GetCanonicalMaxFurnitureHealth(NailMaterialTier tier)`
+  - `public BreakablePart GetPart(int partIndex)`
+  - `public GameObject GetLod1PartVisual(int partIndex)`
   - `public void ConfigureProfile(NailMaterialTier tier, int hitsPerPartOverride)`
   - `public override void OnNetworkSpawn()`
   - `public override void OnNetworkDespawn()`
@@ -2235,9 +2252,12 @@ EditorBuildSettings:
   - `public static string ResolveFurnitureFoleyClipName(string furnitureName, bool isBreak, NailMaterialTier tier)`
   - `public void PlayVelocityMappedImpactAudio(Vector3 hitPoint, float impactSpeedMs, bool isBreak)`
   - `public bool ApplyHammerDemolitionHit(Vector3 hitPoint, float swingSpeedMs, float minBreakSpeedMs = 1.8f, bool fromPlayerHeldItemSwing = false)`
+  - `public bool ApplyHeldItemSmash(Vector3 hitPoint, float swingSpeedMs, BreakablePart struckPart = null)`
   - `public bool ShatterAllPartsFromHeldItemSmash(Vector3 hitPoint, float swingSpeedMs, float minBreakSpeedMs = 1.75f)`
   - `public bool ApplySmashImpact(Vector3 hitPoint, float impactSpeedMs, BreakablePart explicitPart = null, float overrideMinSpeedMs = -1f)`
   - `public void RequestDetachPart(int partIndex, Vector3 impulseOrigin)`
+  - `public static void ApplySourcePartMeshVisualIfAvailable(GameObject targetPlankGo, Transform sourcePartTransform, float detachedMassKg = -1f)`
+  - `public static void FitLocalBoxCollider(GameObject partRoot, BoxCollider box)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnCollisionEnter`, `OnCollisionStay`
 
 #### `Assets/_Project/Scripts/Gameplay/MultiHandPhysicsGrab.cs` (1397 lines)
@@ -4401,7 +4421,7 @@ EditorBuildSettings:
   - `public bool IsPointInsideAllowedPlayspace(Vector3 worldPoint)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/VRHandGrabber.cs` (1547 lines)
+#### `Assets/_Project/Scripts/XR/VRHandGrabber.cs` (1549 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**

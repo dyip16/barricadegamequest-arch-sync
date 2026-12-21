@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T21:42:03-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0c465a073cbbf740cc87ce4a333a4c141130e97c`
+- **Generated:** `2026-12-20T21:50:36-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e9162afc063850e12a68be2bf5378ecf993121c0`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,32 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e9162af` — MT-43: Localized piece-by-piece break + heavy shatter, 1:1 PART_* sync & LOD1 guard (33/33 PASS)
+- **Commit SHA:** `e9162afc063850e12a68be2bf5378ecf993121c0`
+- **Timestamp:** `2026-12-20T21:50:32-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |   6 +-
+ .../Editor/BreakableFurniturePrefabBuilder.cs      | 102 +++--
+ .../Editor/HardeningBatchGQAVerification.cs        |  44 +-
+ .../MT43ModularFurnitureBreakQAVerification.cs     | 449 +++++++++++++++++++
+ ...MT43ModularFurnitureBreakQAVerification.cs.meta |   2 +
+ .../Prefabs/Furniture/FURN_Armchair.prefab         | 292 +++++++++----
+ .../_Project/Prefabs/Furniture/FURN_Bed.prefab     | 370 ++++++++++++----
+ .../_Project/Prefabs/Furniture/FURN_Chair.prefab   | 312 ++++++++++----
+ .../Prefabs/Furniture/FURN_Dining_Table.prefab     | 480 +++++++++++++++++----
+ .../_Project/Prefabs/Furniture/FURN_Dresser.prefab | 338 +++++++++++----
+ .../Prefabs/Furniture/FURN_Loveseat.prefab         | 400 +++++++++++++----
+ .../_Project/Prefabs/Furniture/FURN_Shelf.prefab   | 368 ++++++++++++----
+ .../Prefabs/Furniture/FURN_Side_Table.prefab       | 414 ++++++++++++++----
+ .../Prefabs/Furniture/SPECIAL_Drop_Crate.prefab    | 116 +++--
+ .../Scripts/Gameplay/ModularBreakableFurniture.cs  | 361 ++++++++++++++--
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  12 +-
+ 17 files changed, 3304 insertions(+), 763 deletions(-)
+```
 
 ### `0c465a0` — MT-42: Modular Blender 5.3 upholstered seating rebuild (armchair, loveseat + LOD1, 8/8 FURN sweep PASS)
 - **Commit SHA:** `0c465a073cbbf740cc87ce4a333a4c141130e97c`
@@ -429,42 +455,5 @@
  .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |   119 +
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |   124 +-
  19 files changed, 24407 insertions(+), 23044 deletions(-)
-```
-
-### `072bd26` — Batch G.1 (HB-G6..HB-G7): Boneworks critically damped PD grabbing, tactile haptics & unbounded Nail Gun empty-slot reroute (QA Gate HG2 35/35 PASS)
-- **Commit SHA:** `072bd266d057d0ff662cd9f2cb6c3406307d379f`
-- **Timestamp:** `2026-12-20T16:28:33-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     7 +-
- docs/project-state.json                            |    25 +-
- .../Editor/HardeningBatchGQAVerification.cs        |   294 +-
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |     4 +
- .../Prefabs/Furniture/FURN_Armchair.prefab         |    23 +-
- .../_Project/Prefabs/Furniture/FURN_Bed.prefab     |    23 +-
- .../_Project/Prefabs/Furniture/FURN_Chair.prefab   |    23 +-
- .../Prefabs/Furniture/FURN_Dining_Table.prefab     |    23 +-
- .../_Project/Prefabs/Furniture/FURN_Dresser.prefab |    23 +-
- .../Prefabs/Furniture/FURN_Loveseat.prefab         |    23 +-
- .../_Project/Prefabs/Furniture/FURN_Shelf.prefab   |    23 +-
- .../Prefabs/Furniture/FURN_Side_Table.prefab       |    23 +-
- .../_Project/Prefabs/Furniture/Plank_Oak.prefab    |    23 +-
- .../_Project/Prefabs/Furniture/Plank_Pine.prefab   |    23 +-
- .../Prefabs/Furniture/Plank_Reinforced.prefab      |    23 +-
- .../Prefabs/Furniture/SPECIAL_Drop_Crate.prefab    |    23 +-
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   364 +-
- .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |    23 +-
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   147 +-
- .../Prefabs/Weapons/Weapon_Flashlight.prefab       |    23 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   101 +-
- .../Prefabs/Weapons/Weapon_Revolver.prefab         |   137 +-
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   131 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 49264 +++++++++----------
- .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       |   524 +-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |    32 +-
- .../Assets/_Project/Scripts/XR/VRHapticsManager.cs |   113 +-
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |    56 +-
- 28 files changed, 26261 insertions(+), 25260 deletions(-)
 ```
 
