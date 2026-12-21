@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `f046c3688f10bc2d8fe411c05a0a97b96efb3877`
-> - **Generated Timestamp:** `2026-12-21T16:15:17-05:00`
+> - **Parent Private Commit:** `59764aab08a101716e3e46be4bd15a46a115bdb6`
+> - **Generated Timestamp:** `2026-12-21T16:44:19-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -280,7 +280,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`192` Scripts)
+### 2.2 Complete C# Script API Specifications (`193` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1081,6 +1081,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-92 (Match Telemetry & Highlights)", false, 292)] public static void RunFromMenu()`
   - `public static void RunQAGateMT92()`
+
+#### `Assets/_Project/Editor/MT95MRMultiRoomWizardAndSyncQAVerification.cs` (407 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT95MRMultiRoomWizardAndSyncQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-95 (Multi-Room MR Wizard & NGO Sync)")] public static void RunQAGateMT95()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4049,11 +4057,13 @@ EditorBuildSettings:
   - `public void StopAll()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs` (460 lines)
+#### `Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs` (630 lines)
 - **Namespace:** `BarricadeGameQuest.Networking`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public struct NetPortalEntry : INetworkSerializable`
+  - `public struct NetMappedRoomCellEntry : INetworkSerializable`
+  - `public struct NetInteriorPassageEntry : INetworkSerializable`
   - `public struct NetRoomLayoutPayload : INetworkSerializable`
   - `public class MRRoomLayoutNetworkSync : NetworkBehaviour`
 - **NGO RPC Contracts:**
@@ -4072,6 +4082,17 @@ EditorBuildSettings:
   - `public Vector2 sizeMeters`
   - `public float sillHeightMeters`
   - `public bool isManualOverride`
+  - `public int cellId`
+  - `public string label`
+  - `public bool isHallway`
+  - `public float wallHeightMeters`
+  - `public Vector2[] floorPolygonXZ`
+  - `public string passageId`
+  - `public int cellIdA`
+  - `public int cellIdB`
+  - `public Vector3 localPosition`
+  - `public Quaternion localRotation`
+  - `public Vector2 sizeMeters`
   - `public string profileId`
   - `public string roomName`
   - `public float wallHeightMeters`
@@ -4080,6 +4101,8 @@ EditorBuildSettings:
   - `public Quaternion sharedMirrorLocalRot`
   - `public Vector2[] floorPolygonXZ`
   - `public NetPortalEntry[] portals`
+  - `public NetMappedRoomCellEntry[] additionalCells`
+  - `public NetInteriorPassageEntry[] interiorPassages`
   - `public static MRRoomLayoutNetworkSync Instance { get; private set; }`
   - `[Header("Scene References (Auto-Resolved if Left Blank)")] [SerializeField] private RoomPortalManager roomPortalManager`
   - `[SerializeField] private MRRoomBoundaryMeshBuilder boundaryMeshBuilder`
@@ -4091,6 +4114,12 @@ EditorBuildSettings:
   - `public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter`
   - `public static NetPortalEntry FromData(BreachPortalData data)`
   - `public BreachPortalData ToData()`
+  - `public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter`
+  - `public static NetMappedRoomCellEntry FromData(MRMappedRoomCell data)`
+  - `public MRMappedRoomCell ToData(int fallbackCellId)`
+  - `public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter`
+  - `public static NetInteriorPassageEntry FromData(MRInteriorPassageData data)`
+  - `public MRInteriorPassageData ToData()`
   - `public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter`
   - `public static NetRoomLayoutPayload FromProfile(RoomAnchorProfile profile)`
   - `public RoomAnchorProfile ToProfile()`
@@ -4796,9 +4825,9 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (1149 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (1551 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`
+- **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
   - `public class MRSpaceSetupWizardController : MonoBehaviour`
 - **Enums:**
@@ -4812,7 +4841,9 @@ EditorBuildSettings:
   - `public const float SharedMirrorHeightMeters = 2.02f`
   - `public const float SharedMirrorWallOffsetMeters = 0.08f`
   - `public const int MinFloorCorners = 3`
-  - `public const int MaxFloorCorners = 12`
+  - `public const int MaxFloorCorners = 32`
+  - `public const int MaxMappedCells = 6`
+  - `public const float InteriorPassageWallToleranceMeters = 0.60f`
   - `[Header("Dependencies (Auto-Resolved if Left Blank)")] public MRRoomBoundaryMeshBuilder boundaryBuilder`
   - `public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
@@ -4824,6 +4855,7 @@ EditorBuildSettings:
   - `public MRSpaceSetupStep CurrentStep { get; private set; } = MRSpaceSetupStep.Inactive`
   - `public PortalKind SelectedStampKind { get; private set; } = PortalKind.Window`
   - `public WindowStyleKind SelectedWindowStyle { get; private set; } = WindowStyleKind.MultiPane`
+  - `public int ActiveMappingCellIndex { get; private set; } = 0`
   - `public RoomAnchorProfile WorkingProfile { get; }`
   - `public bool IsWizardActive { get; }`
   - `public bool IsMirrorPreviewValid { get; }`
@@ -4839,12 +4871,18 @@ EditorBuildSettings:
   - `public void BeginWizard(RoomAnchorProfile seedProfile = null)`
   - `public static int ConvertGuardianBoundaryToFloorPolygonXZ( IReadOnlyList<Vector3> guardianLocalPoints, Transform xrOriginTransform, List<Vector2> outPolygonXZ)`
   - `public bool AutoFillFromGuardianOrDefault()`
+  - `public List<Vector2> GetActiveCellPolygon()`
+  - `public string GetActiveCellLabel()`
+  - `public bool BeginAdditionalRoomCell(bool isHallway, string customLabel = null)`
+  - `public bool SelectMappingCell(int cellIndex)`
   - `public bool AddFloorCorner(Vector2 cornerXZ)`
   - `public bool UndoLastCorner()`
   - `public void ClearCorners()`
   - `public bool AdvanceToStep2()`
   - `public void SelectStampKind(PortalKind kind, WindowStyleKind style = WindowStyleKind.MultiPane)`
   - `public BreachPortalData StampPortalFromTwoCorners( PortalKind kind, Vector3 bottomLeftWorld, Vector3 topRightWorld, WindowStyleKind style = WindowStyleKind.MultiPane)`
+  - `public MRInteriorPassageData? StampInteriorPassageFromTwoCorners(Vector3 bottomLeftWorld, Vector3 topRightWorld)`
+  - `public bool UndoLastInteriorPassage()`
   - `public bool UndoLastPortal()`
   - `public bool AdvanceToStep3()`
   - `public bool TrySetSharedMirrorPreview(Vector3 worldAimPoint, out bool isValid)`
@@ -5060,7 +5098,7 @@ EditorBuildSettings:
   - `public void ClearGeneratedRoom()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (582 lines)
+#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (602 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -5070,7 +5108,7 @@ EditorBuildSettings:
   - `[Serializable] public class SavedRoomProfile`
   - `public class RoomPortalManager : MonoBehaviour`
 - **Enums:**
-  - `public enum PortalKind { Window = 0, Door = 1, BreachRift = 2 }`
+  - `public enum PortalKind { Window = 0, Door = 1, BreachRift = 2, InteriorPassage = 3 }`
   - `public enum WindowStyleKind { Portrait = 0, DoubleWide = 1, BasementCrawl = 2, FloorToCeiling = 3, MultiPane = 4, BayWindow = 5 }`
 - **Events:**
   - `public event Action OnPortalsUpdated`
@@ -5103,6 +5141,7 @@ EditorBuildSettings:
   - `public RoomAnchorProfile ActiveProfile { get; private set; } = new RoomAnchorProfile()`
   - `public IReadOnlyList<BreachPortalData> Portals { get; }`
   - `public IReadOnlyList<GameObject> SpawnedPortalVisuals { get; }`
+  - `public int ExteriorEntryPointCount { get; }`
   - `public int MissingEntryPointsForBalance { get; }`
   - `public bool NeedsExtraBalancePortal { get; }`
 - **Public / Protected / Internal Methods:**
@@ -5127,11 +5166,13 @@ EditorBuildSettings:
   - `public static GameObject BuildSplinteredInwardNailingCasing( Transform portalRoot, Vector2 sizeMeters, bool isBreachRift, float inwardProudMeters = 0.02f)`
 - **Lifecycle Hooks Implemented:** `Awake`
 
-#### `Assets/_Project/Scripts/XR/RoomProfilePersistence.cs` (378 lines)
+#### `Assets/_Project/Scripts/XR/RoomProfilePersistence.cs` (532 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `UnityEngine`
 - **Types:**
   - `[Serializable] public struct SavedPortalData`
+  - `[Serializable] public class MRMappedRoomCell`
+  - `[Serializable] public struct MRInteriorPassageData`
   - `[Serializable] public class RoomAnchorProfile`
   - `[Serializable] public class RoomProfilesDatabase`
   - `[Serializable] internal class LegacyRoomAnchorProfileV1`
@@ -5146,6 +5187,19 @@ EditorBuildSettings:
   - `public Quaternion localRotation`
   - `public Vector2 size`
   - `public float safetyOffsetMeters`
+  - `public int cellId = 1`
+  - `public string label = "Room 2"`
+  - `public bool isHallway`
+  - `public float wallHeightMeters = 2.70f`
+  - `public List<Vector2> floorPolygonXZ = new List<Vector2>()`
+  - `public bool HasMappedBounds { get; }`
+  - `public static readonly Vector2 DefaultSizeMeters = new Vector2(1.00f, 2.13f)`
+  - `public string passageId`
+  - `public int cellIdA`
+  - `public int cellIdB`
+  - `public Vector3 localPosition`
+  - `public Quaternion localRotation`
+  - `public Vector2 sizeMeters`
   - `public string profileId = "default_living_room"`
   - `public string roomName = "Living Room"`
   - `public string sharedSpatialAnchorUuid = ""`
@@ -5153,6 +5207,8 @@ EditorBuildSettings:
   - `public float offlineYawDegrees`
   - `public float wallHeightMeters = 2.70f`
   - `public List<Vector2> floorPolygonXZ = new List<Vector2>()`
+  - `public List<MRMappedRoomCell> additionalCells = new List<MRMappedRoomCell>()`
+  - `public List<MRInteriorPassageData> interiorPassages = new List<MRInteriorPassageData>()`
   - `public bool hasCustomSharedMirrorPose`
   - `public Vector3 sharedMirrorLocalPos = new Vector3(0f, 1.05f, 1.80f)`
   - `public Quaternion sharedMirrorLocalRot = Quaternion.identity`
@@ -5178,6 +5234,12 @@ EditorBuildSettings:
   - `public RoomProfilesDatabase Database { get; private set; } = new RoomProfilesDatabase()`
   - `public string FilePath { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public void EnsureDefaults(int fallbackCellId)`
+  - `public static MRInteriorPassageData CreateDefault( int cellIdA, int cellIdB, Vector3 localPosition, Quaternion localRotation, Vector2? sizeMeters = null)`
+  - `public void EnsureDefaults()`
+  - `public int GetTotalCellCount()`
+  - `public int GetTotalCornerCount()`
+  - `public bool TryGetCellPolygonXZ( int cellIndex, out IReadOnlyList<Vector2> poly, out bool isHallway, out float wallHeight)`
   - `public void EnsureDefaults()`
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public static RoomProfilePersistence GetOrCreate()`
