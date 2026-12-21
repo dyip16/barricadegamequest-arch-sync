@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T11:48:08-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `60007f15de3b13efe688773a553297cd00293c9c`
+- **Generated:** `2026-12-21T11:49:40-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `8e8cee7e326343820537f3761c311d5b00f0304b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -57,6 +57,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `8e8cee7` — chore(backlog): add bl-73 holographic MR window hazard tunnel box & centered FRAGILE portal
+- **Commit SHA:** `8e8cee7e326343820537f3761c311d5b00f0304b`
+- **Timestamp:** `2026-12-21T11:49:36-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 18650 +++++++++++++++++++++++-----------------------
+ 1 file changed, 9229 insertions(+), 9421 deletions(-)
+```
 
 ### `60007f1` — MT-72 (bl-72): Re-staged 13-shot 1920x1080 GPU visual proof screencap suite and proud MR FRAGILE badge
 - **Commit SHA:** `60007f15de3b13efe688773a553297cd00293c9c`
@@ -478,15 +488,5 @@
  scripts/export_dashboard_glbs.py                   |  381 ++
  scripts/start-dashboard.ps1                        |   12 +
  50 files changed, 10281 insertions(+), 75 deletions(-)
-```
-
-### `7c3f801` — chore(backlog): seed bl-60..bl-62 (MT-60 GLB exporter, MT-61 3D hover/tab viewer, MT-62 backlog sort)
-- **Commit SHA:** `7c3f8010449a8af1cad59f3c43aac59126be33b1`
-- **Timestamp:** `2026-12-21T08:35:36-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 32 +++++++++++++++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
 ```
 
