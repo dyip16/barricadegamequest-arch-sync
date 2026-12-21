@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T15:05:12-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5878a567a5c09c1215c033f5dfc01882ca9fcf90`
+- **Generated:** `2026-12-21T15:12:34-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e452539dc2945fefac739ec32c57f1a62e9ca19d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e452539` — feat(network): implement bl-85 persistent playerGuid identity, cross-session Z-Token handshake & mid-match reconnect ledger
+- **Commit SHA:** `e452539dc2945fefac739ec32c57f1a62e9ca19d`
+- **Timestamp:** `2026-12-21T15:12:29-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ ...sistentPlayerIdentityAndWalletQAVerification.cs | 208 +++++++++++++++++++++
+ ...ntPlayerIdentityAndWalletQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/PlayerProfilePersistence.cs   |  97 +++++++++-
+ .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  | 203 +++++++++++++++++++-
+ .../Scripts/Gameplay/SharedZTokenDistributor.cs    |  27 ++-
+ .../Scripts/Networking/DualModeNetworkManager.cs   |   3 +-
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      | 161 +++++++++++++++-
+ 8 files changed, 690 insertions(+), 19 deletions(-)
+```
 
 ### `5878a56` — chore(backlog): seed bl-85..bl-94 persistent Z-token identity, Fredoka 3D text, dark oak frames, lobby/radio polish & Game Over highlights
 - **Commit SHA:** `5878a567a5c09c1215c033f5dfc01882ca9fcf90`
@@ -283,35 +300,5 @@
  docs/project-state.json     | 18494 +++++++++++++++++++++---------------------
  scripts/start-dashboard.ps1 |   330 +-
  5 files changed, 9818 insertions(+), 9153 deletions(-)
-```
-
-### `1e76343` — feat(MT-69): Custom BoardToDeath_Display & BoardToDeath_UI TrueType fonts + comic-outlined Occluded3DText (0 Arial fallbacks)
-- **Commit SHA:** `1e7634344590bc7bb787c8b373aebf8bb1bb5110`
-- **Timestamp:** `2026-12-21T11:38:29-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/generate_comic_horror_fonts.py         |   363 +
- docs/project-state.json                            |     8 +-
- .../_Project/Art/Fonts/BoardToDeath_Display.ttf    |   Bin 0 -> 12024 bytes
- .../Art/Fonts/BoardToDeath_Display.ttf.meta        |    21 +
- .../Assets/_Project/Art/Fonts/BoardToDeath_UI.ttf  |   Bin 0 -> 11848 bytes
- .../_Project/Art/Fonts/BoardToDeath_UI.ttf.meta    |    21 +
- .../Art/Materials/Mat_Occluded3DText_Display.mat   |    38 +
- .../Materials/Mat_Occluded3DText_Display.mat.meta  |     8 +
- .../Art/Materials/Mat_Occluded3DText_UI.mat        |    38 +
- .../Art/Materials/Mat_Occluded3DText_UI.mat.meta   |     8 +
- .../_Project/Art/Shaders/Occluded3DText.shader     |    35 +-
- .../MT69CustomComicHorrorFontsQAVerification.cs    |   221 +
- ...T69CustomComicHorrorFontsQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    94 +-
- .../Resources/Fonts/BoardToDeath_Display.ttf       |   Bin 0 -> 12024 bytes
- .../Resources/Fonts/BoardToDeath_Display.ttf.meta  |    21 +
- .../_Project/Resources/Fonts/BoardToDeath_UI.ttf   |   Bin 0 -> 11848 bytes
- .../Resources/Fonts/BoardToDeath_UI.ttf.meta       |    21 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 53558 +++++++++----------
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    79 +-
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |     7 +-
- 21 files changed, 27717 insertions(+), 26826 deletions(-)
 ```
 

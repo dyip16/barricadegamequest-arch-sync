@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `5878a567a5c09c1215c033f5dfc01882ca9fcf90`
-> - **Generated Timestamp:** `2026-12-21T15:05:12-05:00`
+> - **Parent Private Commit:** `e452539dc2945fefac739ec32c57f1a62e9ca19d`
+> - **Generated Timestamp:** `2026-12-21T15:12:34-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -280,7 +280,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`183` Scripts)
+### 2.2 Complete C# Script API Specifications (`184` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1017,6 +1017,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-73 (MR Holographic Hazard Tunnel)", false, 273)] public static void RunFromMenu()`
   - `public static void RunQAGateMT73()`
+
+#### `Assets/_Project/Editor/MT85PersistentPlayerIdentityAndWalletQAVerification.cs` (209 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT85PersistentPlayerIdentityAndWalletQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-85 (Persistent GUID & Wallet Reconnect)")] public static void RunQAGateMT85()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3151,7 +3159,7 @@ EditorBuildSettings:
   - `public void ReviveForShoppingBreak()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/PlayerProfilePersistence.cs` (141 lines)
+#### `Assets/_Project/Scripts/Gameplay/PlayerProfilePersistence.cs` (232 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `UnityEngine`
 - **Types:**
@@ -3162,6 +3170,7 @@ EditorBuildSettings:
 - **Events:**
   - `public event Action<LocalPlayerProfile> OnProfileUpdated`
 - **Public / Serialized Fields & Properties:**
+  - `public string playerGuid = ""`
   - `public string playerName = "Survivor"`
   - `public int zTokensBalance = 0`
   - `public int totalRoundsCompletedAllTime = 0`
@@ -3172,13 +3181,18 @@ EditorBuildSettings:
   - `public float playerHeightInches = 66f`
   - `public float beltWaistInches = 34f`
   - `public float beltDropFromHeadInches = 24f`
+  - `public const int MaxAuthoritativeZTokens = 999999`
   - `public static PlayerProfilePersistence Instance { get; private set; }`
   - `public LocalPlayerProfile Profile { get; private set; } = new LocalPlayerProfile()`
   - `public string FilePath { get; }`
 - **Public / Protected / Internal Methods:**
-  - `internal void InitializeSingleton()`
+  - `public void SetCustomFilePathOverride(string customPath)`
+  - `public void InitializeSingleton()`
   - `public void LoadFromDisk()`
+  - `public string EnsurePlayerGuid()`
+  - `public string GetEquippedCosmeticsCsv()`
   - `public void SaveToDisk()`
+  - `public void SetZTokensAuthoritative(int exactBalance)`
   - `public void AddZTokens(int amount)`
   - `public bool TrySpendZTokens(int cost)`
   - `public bool IsUnlocked(string itemId)`
@@ -3200,11 +3214,12 @@ EditorBuildSettings:
   - `[Header("3-Slot Toolbelt Anchors (Managed by VRWaistToolbeltHolsterSystem)")] public Transform waistToolbeltRoot`
   - `public Transform[] slotAnchors = new Transform[SlotCount]`
 
-#### `Assets/_Project/Scripts/Gameplay/PopUpShopEconomy.cs` (325 lines)
+#### `Assets/_Project/Scripts/Gameplay/PopUpShopEconomy.cs` (518 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
   - `[Serializable] public struct ShopCatalogItem`
+  - `[Serializable] public class PersistentSessionWalletRecord`
   - `public class PopUpShopEconomy : MonoBehaviour`
 - **Enums:**
   - `public enum ShopItemCategory { RangedWeapon, Tool, Currency, FurnitureCrate }`
@@ -3218,13 +3233,27 @@ EditorBuildSettings:
   - `public ShopItemCategory category`
   - `public int cashCost`
   - `public bool shareableHandToHand`
+  - `public string playerGuid = ""`
+  - `public ulong lastClientId = ulong.MaxValue`
+  - `public bool isDisconnected`
+  - `public string displayName = "Survivor"`
+  - `public int matchCash = 0`
+  - `public int zTokensBalance = 0`
+  - `public string equippedCosmeticsCsv = ""`
   - `public static PopUpShopEconomy Instance { get; private set; }`
   - `[Header("Default Shop Catalog")] public List<ShopCatalogItem> catalog = new List<ShopCatalogItem> { get; }`
   - `[Header("Match Cash Rewards (Host-Authoritative — HB-B1)")] public int killTeamAssistBonusCash = 5`
   - `public int waveClearBaseCash = 75`
   - `public int waveClearPerWaveBonusCash = 25`
+  - `public IReadOnlyDictionary<string, PersistentSessionWalletRecord> IdentityLedgerByGuid { get; }`
 - **Public / Protected / Internal Methods:**
-  - `internal void InitializeSingleton()`
+  - `public string GetPlayerGuidForClient(ulong clientId)`
+  - `public bool HasRegisteredIdentity(ulong clientId)`
+  - `public bool TryGetWalletRecordByGuid(string playerGuid, out PersistentSessionWalletRecord record)`
+  - `public void ClearIdentityLedger()`
+  - `public PersistentSessionWalletRecord RegisterOrRestorePlayerIdentity( ulong clientId, string playerGuid, string displayName, int reportedSavedZTokens, string equippedCosmeticsCsv, out bool wasReconnected)`
+  - `public void MarkClientDisconnected(ulong clientId)`
+  - `public void InitializeSingleton()`
   - `public int GetCash(ulong clientId)`
   - `public int GetZTokens(ulong clientId)`
   - `public int GetItemCost(string itemId)`
@@ -3357,13 +3386,13 @@ EditorBuildSettings:
   - `public void SetLobbyHeroTitleCardActive(bool visible, bool isFullVR = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SharedZTokenDistributor.cs` (180 lines)
+#### `Assets/_Project/Scripts/Gameplay/SharedZTokenDistributor.cs` (195 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
 - **Types:**
   - `public class SharedZTokenDistributor : NetworkBehaviour`
 - **NGO RPC Contracts:**
-  - `[ClientRpc] private void AwardSharedZTokensClientRpc(int amount, string reason, bool hasSfxPos, Vector3 sfxPos)`
+  - `[ClientRpc] private void AwardSharedZTokensClientRpc(int amount, string reason, bool hasSfxPos, Vector3 sfxPos, bool syncedViaEconomy)`
 - **Events:**
   - `public event Action<int, string> OnSharedZTokensAwarded`
 - **Public / Serialized Fields & Properties:**
@@ -3769,7 +3798,7 @@ EditorBuildSettings:
   - `public bool TryPurchaseItem(string itemId)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Networking/DualModeNetworkManager.cs` (409 lines)
+#### `Assets/_Project/Scripts/Networking/DualModeNetworkManager.cs` (410 lines)
 - **Namespace:** `BarricadeGameQuest.Networking`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4217,7 +4246,7 @@ EditorBuildSettings:
   - `public Quaternion ComputeStabilizedRotation(Quaternion rawHeadRotation)`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs` (934 lines)
+#### `Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs` (1093 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -4230,6 +4259,8 @@ EditorBuildSettings:
   - `public NetworkVariable<float> Health = new NetworkVariable<float>(100f)`
   - `public NetworkVariable<int> LifeStateNet = new NetworkVariable<int>(0)`
   - `public NetworkVariable<bool> IsReadyForNextWave = new NetworkVariable<bool>(false)`
+  - `public NetworkVariable<FixedString64Bytes> NetPlayerDisplayName = new NetworkVariable<FixedString64Bytes>( new FixedString64Bytes("Survivor"), NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server)`
+  - `public NetworkVariable<FixedString128Bytes> NetEquippedCosmeticsCsv = new NetworkVariable<FixedString128Bytes>( new FixedString128Bytes(""), NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server)`
   - `public NetworkVariable<Vector3> NetHeadPos = new NetworkVariable<Vector3>( new Vector3(0f, 1.65f, 0f), NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner)`
   - `public NetworkVariable<Quaternion> NetHeadRot = new NetworkVariable<Quaternion>( Quaternion.identity, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner)`
   - `public NetworkVariable<Vector3> NetLeftHandPos = new NetworkVariable<Vector3>( new Vector3(-0.26f, 1.05f, 0.25f), NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner)`
@@ -4237,6 +4268,8 @@ EditorBuildSettings:
   - `public NetworkVariable<Vector3> NetRightHandPos = new NetworkVariable<Vector3>( new Vector3(0.26f, 1.05f, 0.25f), NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner)`
   - `public NetworkVariable<Quaternion> NetRightHandRot = new NetworkVariable<Quaternion>( Quaternion.identity, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner)`
 - **NGO RPC Contracts:**
+  - `[ServerRpc(RequireOwnership = true)] public void RegisterPlayerProfileServerRpc(string playerGuid, string displayName, int savedZTokens, string equippedCosmeticsCsv)`
+  - `[ClientRpc] private void SyncAuthoritativeZTokenWalletClientRpc(int newBalance, ClientRpcParams rpcParams = default)`
   - `[ClientRpc] private void NotifyVictimDamagedClientRpc(ulong victimClientId, float amount, bool enteredDowned, ClientRpcParams rpcParams = default)`
   - `[ClientRpc] private void NotifyVictimRevivedClientRpc(ulong victimClientId, ClientRpcParams rpcParams = default)`
   - `[ClientRpc] private void NotifyVictimPinataHazeClientRpc(ulong victimClientId, float customDuration, ClientRpcParams rpcParams = default)`
@@ -4270,6 +4303,11 @@ EditorBuildSettings:
   - `[Header("MR Presence & Proximity Safety")] [SerializeField] private GameObject proximitySafetyRing`
   - `[SerializeField] private GameObject remoteAvatarVisualRoot`
   - `[SerializeField] private AudioSource bumpAudioSource`
+  - `public string PlayerGuid { get; private set; } = ""`
+  - `public string DisplayName { get; }`
+  - `public IReadOnlyList<string> EquippedCosmetics { get; }`
+  - `public int AuthoritativeZTokenSyncRpcCount { get; private set; }`
+  - `public int LastSyncedAuthoritativeZTokens { get; private set; }`
   - `public PlayerHealthAndRevive PlayerHealth { get; }`
   - `public PlayerFireStatus FireStatus { get; }`
   - `public PinataHallucinationManager PinataHaze { get; }`
@@ -4286,6 +4324,8 @@ EditorBuildSettings:
   - `public void EnsureStandardStarterToolbeltAndTacGloves()`
   - `public override void OnNetworkSpawn()`
   - `public override void OnNetworkDespawn()`
+  - `public void ApplyPlayerProfileOnServer( string playerGuid, string displayName, int savedZTokens, string equippedCosmeticsCsv, ulong? overrideClientId = null)`
+  - `internal void SyncAuthoritativeZTokenWalletFromServer(int newBalance)`
   - `internal void NotifyRemoteVictimDamagedOnServer(float amount, bool enteredDowned)`
   - `internal void NotifyRemoteVictimRevivedOnServer()`
   - `public void TriggerAuthoritativePinataHazeOnRig(float customDuration = -1f)`
