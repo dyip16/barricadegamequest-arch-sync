@@ -2,7 +2,7 @@
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
 > - **Parent Private Commit:** `e784f4464e9ba039583d5b5796c987b97522d3d7`
-> - **Generated Timestamp:** `2026-12-20T20:45:21-05:00`
+> - **Generated Timestamp:** `2026-12-20T20:46:07-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -247,7 +247,7 @@ EditorBuildSettings:
 | `MetaQuestTouchPlusControllerProfile Android` | **ENABLED (`1`)** | `Meta Quest Touch Plus Controller Profile` | `com.unity.openxr.feature.input.metaquestplus` | `XR_META_touch_controller_plus` |
 | `MetaQuestTouchProControllerProfile Android` | **ENABLED (`1`)** | `Meta Quest Touch Pro Controller Profile` | `com.unity.openxr.feature.input.metaquestpro` | `XR_FB_touch_controller_pro` |
 | `MicrosoftHandInteraction Android` | disabled (`0`) | `Microsoft Hand Interaction Profile` | `com.unity.openxr.feature.input.handtracking` | `XR_MSFT_hand_interaction` |
-| `OculusQuestFeature Android` | **ENABLED (`1`)** | `Oculus Quest Support` | `com.unity.openxr.feature.oculusquest` | `XR_OCULUS_android_initialize_loader` |
+| `OculusQuestFeature Android` | disabled (`0`) | `Oculus Quest Support` | `com.unity.openxr.feature.oculusquest` | `XR_OCULUS_android_initialize_loader` |
 | `OculusTouchControllerProfile Android` | **ENABLED (`1`)** | `Oculus Touch Controller Profile` | `com.unity.openxr.feature.input.oculustouch` | `` |
 | `OpenXRLifeCycleFeature Android` | **ENABLED (`1`)** | `` | `MetaOpenXR-OpenXRLifeCycle` | `` |
 | `SpaceWarpFeature Android` | disabled (`0`) | `Application SpaceWarp` | `com.unity.openxr.feature.spacewarp` | `XR_FB_space_warp` |
@@ -6013,131 +6013,7 @@ EditorBuildSettings:
 ### Scene: `Assets/_Project/Scenes/DevRoom.unity` (`583` GameObjects, `49` PrefabInstances, `2748` YAML Objects)
 - **RenderSettings:** `m_SkyboxMaterial=UnityBuiltin(fileID:10304)`, `m_Fog=0`, `m_AmbientMode=1`
 - **Hierarchy & Component Wiring:**
-  - **`DevRoom`** — `RoomPortalManager`, `SpatialAlignmentManager`, `ComicAudioManager`, `BGMusicManager`, `DualModeVFXManager`
-    - `RoomPortalManager`: `roomOriginRoot=null, windowPortalPrefab=null, doorPortalPrefab=null, breachRiftPortalPrefab=null, minRecommendedEntryPoints=3`
-    - `SpatialAlignmentManager`: `xrOriginTransform=null, roomOriginRoot=null, arAnchorManager=null`
-    - `ComicAudioManager`: `nailgunFire=null, nailgunPinWood=null, flashlightClick=null, chairSnap=null, tableOakSnap=null, plankReinforcedClank=null, revolverBang=null, shopChaChing=null, shopReadyBuzzer=null, shamblerBonk=null, miniShriek=null, poolSize=18, masterSfxVolume=1`
-    - `BGMusicManager`: `lobbyTrack=null, lobbyTrack2=null, shoppingTrack=null, roundEndUrgentTrack=null, gameOverTrack=null, vipRadioPrefab=null, vipRadioTransmitClip=null, musicVolume=0.55, duckedMultiplier=0.35, defaultFadeSeconds=1.5, urgentThresholdSeconds=30, localizedLobbyRadio=null, localizedGameOverRadio=null, localizedLobbyRadioVolume=0.325, localizedGameOverRadioVolume=0.74`
-    - `DualModeVFXManager`: `maxConcurrentVfxInstances=24`
-    - **`Floor_MainEntry`** `pos={x: 0, y: -0.05, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Floor_Left_Cosmetics`** `pos={x: -12, y: -0.05, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Floor_Right_Furniture`** `pos={x: 12, y: -0.05, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Floor_Front_Gallery`** `pos={x: 0, y: -0.05, z: 13}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_South_Main`** `pos={x: 0, y: 1.8, z: -6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_West_Cosmetics`** `pos={x: -18, y: 1.8, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_East_Furniture`** `pos={x: 18, y: 1.8, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_Cosmetics`** `pos={x: -13.5, y: 1.8, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_Furniture`** `pos={x: 13.5, y: 1.8, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_West_FrontRoom`** `pos={x: -9, y: 1.8, z: 13}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_East_FrontRoom`** `pos={x: 9, y: 1.8, z: 13}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_Left`** `pos={x: -5.2, y: 1.8, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_Right`** `pos={x: 5.2, y: 1.8, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_WindowSillWall`** `pos={x: 0, y: 0.425, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_WindowHeaderWall`** `pos={x: 0, y: 2.975, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Window_North_Frame`** `pos={x: 0, y: 1.6, z: 20}` — `MeshFilter`, `MeshRenderer`, `BarricadeGapAnalyzer`, `WindowSafetyZone`
-      - `BarricadeGapAnalyzer`: `openingSize={x: 2.2, y: 1.3}, miniZombieGapRadius=0.14, gridColumns=6, gridRows=4`
-      - `WindowSafetyZone`: `windowSize={x: 1.3, y: 1.1}, flushBarricadeOffsetMeters=0.02, cautionProximityMeters=0.4064, dangerProximityMeters=0.4064, inwardStandOffMeters=0.02, gentleTapZoneMeters=0.65, normalHammerSwingThreshold=1.4, gentleTapSwingThreshold=0.35`
-    - **`Div_Left_DoorHeader`** `pos={x: -6, y: 3.2, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Neg_Sill`** `pos={x: -6, y: 0.475, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Neg_Top`** `pos={x: -6, y: 3.075, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Neg_PillarA`** `pos={x: -6, y: 1.75, z: -5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Neg_PillarB`** `pos={x: -6, y: 1.75, z: -1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Neg_WindowGlass`** `pos={x: -6, y: 1.75, z: -3.8000002}` — `MeshFilter`, `MeshRenderer`
-    - **`Div_Left_Pos_Sill`** `pos={x: -6, y: 0.475, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Pos_Top`** `pos={x: -6, y: 3.075, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Pos_PillarA`** `pos={x: -6, y: 1.75, z: 1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Pos_PillarB`** `pos={x: -6, y: 1.75, z: 5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Pos_WindowGlass`** `pos={x: -6, y: 1.75, z: 3.8000002}` — `MeshFilter`, `MeshRenderer`
-    - **`Sign_COSMETICS & CHARMS`** `pos={x: -5.85, y: 3.15, z: 0}` — `MeshRenderer`, `TextMesh`
-    - **`Div_Right_DoorHeader`** `pos={x: 6, y: 3.2, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Neg_Sill`** `pos={x: 6, y: 0.475, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Neg_Top`** `pos={x: 6, y: 3.075, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Neg_PillarA`** `pos={x: 6, y: 1.75, z: -5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Neg_PillarB`** `pos={x: 6, y: 1.75, z: -1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Neg_WindowGlass`** `pos={x: 6, y: 1.75, z: -3.8000002}` — `MeshFilter`, `MeshRenderer`
-    - **`Div_Right_Pos_Sill`** `pos={x: 6, y: 0.475, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Pos_Top`** `pos={x: 6, y: 3.075, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Pos_PillarA`** `pos={x: 6, y: 1.75, z: 1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Pos_PillarB`** `pos={x: 6, y: 1.75, z: 5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Pos_WindowGlass`** `pos={x: 6, y: 1.75, z: 3.8000002}` — `MeshFilter`, `MeshRenderer`
-    - **`Sign_FURNITURE`** `pos={x: 5.85, y: 3.15, z: 0}` — `MeshRenderer`, `TextMesh`
-    - **`Div_Front_DoorHeader`** `pos={x: 0, y: 3.2, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Neg_Sill`** `pos={x: -5.3, y: 0.475, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Neg_Top`** `pos={x: -5.3, y: 3.075, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Neg_PillarA`** `pos={x: -8.700001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Neg_PillarB`** `pos={x: -1.9000001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Neg_WindowGlass`** `pos={x: -5.3, y: 1.75, z: 6}` — `MeshFilter`, `MeshRenderer`
-    - **`Div_Front_Pos_Sill`** `pos={x: 5.3, y: 0.475, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Pos_Top`** `pos={x: 5.3, y: 3.075, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Pos_PillarA`** `pos={x: 1.9000001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Pos_PillarB`** `pos={x: 8.700001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Pos_WindowGlass`** `pos={x: 5.3, y: 1.75, z: 6}` — `MeshFilter`, `MeshRenderer`
-    - **`Sign_ZOMBIES & WEAPONS`** `pos={x: 0, y: 3.15, z: 5.85}` — `MeshRenderer`, `TextMesh`
-    - **`ExteriorYard`**
-      - **`Yard_Ground`** `pos={x: 0, y: -0.14, z: 8}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
-        - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`InteractiveDevHub`** — `PlayerProfilePersistence`, `PopUpShopEconomy`, `ZTokenStoreController`, `SharedZTokenDistributor`, `DevRoomUsableAssetFactory`
-      - `PopUpShopEconomy`: `killTeamAssistBonusCash=5, waveClearBaseCash=75, waveClearPerWaveBonusCash=25`
-      - `SharedZTokenDistributor`: `zTokenCoinPrefab=null, zTokensPerRoundComplete=2, zombieDropChance=0.02, furnitureDropChance=0.03`
-      - `DevRoomUsableAssetFactory`: `shoppingMusicClip=Assets/_Project/Audio/Music/Shopping.mp3, damagedShamblerMat=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, damagedScreamerMat=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, damagedBruteMat=Assets/_Project/Art/Materials/Damaged_Brute_Limb.mat, damagedBloatMat=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, damagedMiniMat=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat`
-      - **`DevRoomPlayerCosmeticRig`** — `DevRoomPlayerCosmeticRig`
-        - `DevRoomPlayerCosmeticRig`: `crownPrefab=Assets/_Project/Art/Models/player_crown.fbx, catEarsPrefab=Assets/_Project/Art/Models/player_cat_ears.fbx, funnyGlassesPrefab=Assets/_Project/Art/Models/cosmetic_funny_glasses.fbx, partyHatPrefab=Assets/_Project/Art/Models/cosmetic_party_hat.fbx, pirateHatPrefab=Assets/_Project/Art/Models/cosmetic_pirate_hat.fbx, trafficConePrefab=Assets/_Project/Art/Models/cosmetic_traffic_cone.fbx, wristwatchPrefab=Assets/_Project/Art/Models/cosmetic_wristwatch.fbx, tacticalToolbeltPrefab=Assets/_Project/Art/Models/player_toolbelt_tactical.fbx, tacticalGloveLeftPrefab=Assets/_Project/Art/Models/player_gloves_tactical_left.fbx, tacticalGloveRightPrefab=Assets/_Project/Art/Models/player_gloves_tactical_right.fbx, hazardGloveLeftPrefab=Assets/_Project/Art/Models/player_gloves_hazard_left.fbx, hazardGloveRightPrefab=Assets/_Project/Art/Models/player_gloves_hazard_right.fbx, charmGoldenNailPrefab=Assets/_Project/Art/Models/charm_golden_nail.fbx, charmLuckyDicePrefab=Assets/_Project/Art/Models/charm_lucky_dice.fbx, charmMiniSkullPrefab=Assets/_Project/Art/Models/charm_mini_skull.fbx`
-      - **`FloatingInteractiveDevPanel`** `pos={x: -1.85, y: 1.42, z: 2.75}` — `DevRoomFloatingPanel`
-        - `DevRoomFloatingPanel`: `followPlayer=0, followDistanceMeters=1.55, followHeightMeters=1.38, followLerpSpeed=3.8`
-      - **`LiveCosmeticsMirrorStation`** `pos={x: -4.1, y: 0, z: 4.4}` — `DevRoomCosmeticsMirror`
-        - `DevRoomCosmeticsMirror`: `mirrorWidth=1.32, mirrorHeight=1.98, textureWidth=768, textureHeight=1024`
-      - **`UsablePopUpShopStation`** `pos={x: 3.15, y: 0, z: 3.85}` — `DevRoomUsableShopStation`
-        - `DevRoomUsableShopStation`: `popUpShopPrefab=Assets/_Project/Art/Models/popup_shop.fbx, miniVipRadioPrefab=Assets/_Project/Art/Models/vip_radio.fbx, shoppingMusicClip=Assets/_Project/Audio/Music/Shopping.mp3, infiniteCurrencyMode=1, infiniteFloorAmount=999999`
-      - **`DevRoom_EnterMainLobby_Portal`** `pos={x: 2.45, y: 1.55, z: 5.82}`
-        - **`PortalBacking`** — `MeshFilter`, `MeshRenderer`
-        - **`PortalAccentTop`** — `MeshFilter`, `MeshRenderer`
-        - **`PortalHeader`** — `MeshRenderer`, `TextMesh`
-        - **`Btn_EnterMainLobby`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomWorldButton`
-          - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-          - `DevRoomWorldButton`: `labelText=ENTER MAIN LOBBY, normalColor={r: 0.14, g: 0.68, b: 0.28, a: 1}, hoverColor={r: 0.3808, g: 0.76960003, b: 0.48160002, a: 1}, pressedColor={r: 0.26, g: 0.9, b: 0.4, a: 1}, cooldownSeconds=0.25, pokeRadiusMeters=0.065, clickSfxName=event_wave_start_horn, loadSceneOnClick=MainGameplay`
-          - **`ButtonLabel`** — `MeshRenderer`, `TextMesh`
+  - **`Directional Light`** `pos={x: 0, y: 3, z: 0}` — `Light`
   - **`DashboardAssetPedestals`**
     - **`Room_Main_Special`**
       - **`Exhibit_asset-SPECIAL-Drop_Crate`** `pos={x: -4.2, y: 0, z: -2}` — `MuseumExhibit`
@@ -6933,10 +6809,6 @@ EditorBuildSettings:
           - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
           - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
           - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-  - **`DesktopPlayerSimulator`** `pos={x: 0, y: 1.65, z: 1.2}` — `CharacterController`, `DesktopFpsSimulator`, `DevRoomSpawnerPanel`
-    - `DesktopFpsSimulator`: `forceDesktopModeInEditor=1, cameraPivot=null, moveSpeed=3.2, mouseSensitivity=0.14, interactRange=2.8, holdDistance=1.15, flashlightSpot=null, passthroughBootstrap=null`
-    - `DevRoomSpawnerPanel`: `spawnPadTransform=null, chairPrefab=Assets/_Project/Art/Models/furn_chair.fbx, tablePrefab=Assets/_Project/Art/Models/furn_side_table.fbx, dresserPrefab=Assets/_Project/Art/Models/furn_dresser.fbx, bedPrefab=Assets/_Project/Art/Models/furn_bed.fbx, shelfPrefab=Assets/_Project/Art/Models/furn_shelf.fbx, diningTablePrefab=Assets/_Project/Art/Models/furn_dining_table.fbx, loveseatPrefab=Assets/_Project/Art/Models/furn_loveseat.fbx, armchairPrefab=Assets/_Project/Art/Models/furn_armchair.fbx, furnitureDropCratePrefab=Assets/_Project/Art/Models/drop_crate.fbx, plankPinePrefab=Assets/_Project/Art/Models/plank_pine.fbx, plankOakPrefab=Assets/_Project/Art/Models/plank_oak.fbx, plankReinforcedPrefab=Assets/_Project/Art/Models/plank_reinforced.fbx, popupShopPrefab=Assets/_Project/Art/Models/popup_shop.fbx, shamblerPrefab=Assets/_Project/Art/Models/shambler.fbx, screamerPrefab=Assets/_Project/Art/Models/screamer.fbx, brutePrefab=Assets/_Project/Art/Models/brute.fbx, bloatPrefab=Assets/_Project/Art/Models/bloat.fbx, miniZombiePrefab=Assets/_Project/Art/Models/mini_zombie.fbx, flashlightPrefab=Assets/_Project/Art/Models/flashlight.fbx, revolverPrefab=Assets/_Project/Art/Models/revolver.fbx, pumpShotgunPrefab=Assets/_Project/Art/Models/pump_shotgun.fbx, nailGunPrefab=Assets/_Project/Art/Models/nail_gun.fbx, flareLauncherPrefab=Assets/_Project/Art/Models/flare_launcher.fbx, damagedShamblerMat=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, damagedScreamerMat=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, damagedBruteMat=Assets/_Project/Art/Materials/Damaged_Brute_Limb.mat, damagedBloatMat=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, damagedMiniMat=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat`
-  - **`Directional Light`** `pos={x: 0, y: 3, z: 0}` — `Light`
   - **`XR Origin (OpenXR & Meta VR)`** `pos={x: 0, y: 0, z: 1.2}` — `XROrigin`, `PlayerHealthAndRevive`, `PlayerFireStatus`, `PinataHallucinationManager`, `VRStereoScreenOverlay`, `XRFloorHeightGuard`, `XRRefreshRatePhysicsSync`, `VRDevRoomTeleporter`, `DevRoomVRPointerInteractor`
     - `PlayerHealthAndRevive`: `maxHealth=100, bleedOutSeconds=30, teammateReviveHoldSeconds=3, reviveHealthFraction=0.5, enableLocalDamageFeedback=1, damageHazeFadeSeconds=0.9, maxDamageHazeAlpha=0.46, lowHealthThreshold01=0.3, clientId=0`
     - `PlayerFireStatus`: `enableLocalScreenFeedback=1`
@@ -6968,4 +6840,132 @@ EditorBuildSettings:
         - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
       - **`Holster_Slot3_Ranged`** `pos={x: 0.19139196, y: 0, z: 0.020116098}`
         - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
+  - **`DevRoom`** — `RoomPortalManager`, `SpatialAlignmentManager`, `ComicAudioManager`, `BGMusicManager`, `DualModeVFXManager`
+    - `RoomPortalManager`: `roomOriginRoot=null, windowPortalPrefab=null, doorPortalPrefab=null, breachRiftPortalPrefab=null, minRecommendedEntryPoints=3`
+    - `SpatialAlignmentManager`: `xrOriginTransform=null, roomOriginRoot=null, arAnchorManager=null`
+    - `ComicAudioManager`: `nailgunFire=null, nailgunPinWood=null, flashlightClick=null, chairSnap=null, tableOakSnap=null, plankReinforcedClank=null, revolverBang=null, shopChaChing=null, shopReadyBuzzer=null, shamblerBonk=null, miniShriek=null, poolSize=18, masterSfxVolume=1`
+    - `BGMusicManager`: `lobbyTrack=null, lobbyTrack2=null, shoppingTrack=null, roundEndUrgentTrack=null, gameOverTrack=null, vipRadioPrefab=null, vipRadioTransmitClip=null, musicVolume=0.55, duckedMultiplier=0.35, defaultFadeSeconds=1.5, urgentThresholdSeconds=30, localizedLobbyRadio=null, localizedGameOverRadio=null, localizedLobbyRadioVolume=0.325, localizedGameOverRadioVolume=0.74`
+    - `DualModeVFXManager`: `maxConcurrentVfxInstances=24`
+    - **`Floor_MainEntry`** `pos={x: 0, y: -0.05, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Floor_Left_Cosmetics`** `pos={x: -12, y: -0.05, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Floor_Right_Furniture`** `pos={x: 12, y: -0.05, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Floor_Front_Gallery`** `pos={x: 0, y: -0.05, z: 13}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_South_Main`** `pos={x: 0, y: 1.8, z: -6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_West_Cosmetics`** `pos={x: -18, y: 1.8, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_East_Furniture`** `pos={x: 18, y: 1.8, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_North_Cosmetics`** `pos={x: -13.5, y: 1.8, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_North_Furniture`** `pos={x: 13.5, y: 1.8, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_West_FrontRoom`** `pos={x: -9, y: 1.8, z: 13}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_East_FrontRoom`** `pos={x: 9, y: 1.8, z: 13}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_North_Left`** `pos={x: -5.2, y: 1.8, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_North_Right`** `pos={x: 5.2, y: 1.8, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_North_WindowSillWall`** `pos={x: 0, y: 0.425, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Wall_North_WindowHeaderWall`** `pos={x: 0, y: 2.975, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Window_North_Frame`** `pos={x: 0, y: 1.6, z: 20}` — `MeshFilter`, `MeshRenderer`, `BarricadeGapAnalyzer`, `WindowSafetyZone`
+      - `BarricadeGapAnalyzer`: `openingSize={x: 2.2, y: 1.3}, miniZombieGapRadius=0.14, gridColumns=6, gridRows=4`
+      - `WindowSafetyZone`: `windowSize={x: 1.3, y: 1.1}, inwardStandOffMeters=0.4, dangerProximityMeters=0.35, gentleTapZoneMeters=0.95, normalHammerSwingThreshold=1.4, gentleTapSwingThreshold=0.35`
+    - **`Div_Left_DoorHeader`** `pos={x: -6, y: 3.2, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Left_Neg_Sill`** `pos={x: -6, y: 0.475, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Left_Neg_Top`** `pos={x: -6, y: 3.075, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Left_Neg_PillarA`** `pos={x: -6, y: 1.75, z: -5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Left_Neg_PillarB`** `pos={x: -6, y: 1.75, z: -1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Left_Neg_WindowGlass`** `pos={x: -6, y: 1.75, z: -3.8000002}` — `MeshFilter`, `MeshRenderer`
+    - **`Div_Left_Pos_Sill`** `pos={x: -6, y: 0.475, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Left_Pos_Top`** `pos={x: -6, y: 3.075, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Left_Pos_PillarA`** `pos={x: -6, y: 1.75, z: 1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Left_Pos_PillarB`** `pos={x: -6, y: 1.75, z: 5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Left_Pos_WindowGlass`** `pos={x: -6, y: 1.75, z: 3.8000002}` — `MeshFilter`, `MeshRenderer`
+    - **`Sign_COSMETICS & CHARMS`** `pos={x: -5.85, y: 3.15, z: 0}` — `MeshRenderer`, `TextMesh`
+    - **`Div_Right_DoorHeader`** `pos={x: 6, y: 3.2, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Right_Neg_Sill`** `pos={x: 6, y: 0.475, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Right_Neg_Top`** `pos={x: 6, y: 3.075, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Right_Neg_PillarA`** `pos={x: 6, y: 1.75, z: -5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Right_Neg_PillarB`** `pos={x: 6, y: 1.75, z: -1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Right_Neg_WindowGlass`** `pos={x: 6, y: 1.75, z: -3.8000002}` — `MeshFilter`, `MeshRenderer`
+    - **`Div_Right_Pos_Sill`** `pos={x: 6, y: 0.475, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Right_Pos_Top`** `pos={x: 6, y: 3.075, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Right_Pos_PillarA`** `pos={x: 6, y: 1.75, z: 1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Right_Pos_PillarB`** `pos={x: 6, y: 1.75, z: 5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Right_Pos_WindowGlass`** `pos={x: 6, y: 1.75, z: 3.8000002}` — `MeshFilter`, `MeshRenderer`
+    - **`Sign_FURNITURE`** `pos={x: 5.85, y: 3.15, z: 0}` — `MeshRenderer`, `TextMesh`
+    - **`Div_Front_DoorHeader`** `pos={x: 0, y: 3.2, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Front_Neg_Sill`** `pos={x: -5.3, y: 0.475, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Front_Neg_Top`** `pos={x: -5.3, y: 3.075, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Front_Neg_PillarA`** `pos={x: -8.700001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Front_Neg_PillarB`** `pos={x: -1.9000001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Front_Neg_WindowGlass`** `pos={x: -5.3, y: 1.75, z: 6}` — `MeshFilter`, `MeshRenderer`
+    - **`Div_Front_Pos_Sill`** `pos={x: 5.3, y: 0.475, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Front_Pos_Top`** `pos={x: 5.3, y: 3.075, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Front_Pos_PillarA`** `pos={x: 1.9000001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Front_Pos_PillarB`** `pos={x: 8.700001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`Div_Front_Pos_WindowGlass`** `pos={x: 5.3, y: 1.75, z: 6}` — `MeshFilter`, `MeshRenderer`
+    - **`Sign_ZOMBIES & WEAPONS`** `pos={x: 0, y: 3.15, z: 5.85}` — `MeshRenderer`, `TextMesh`
+    - **`ExteriorYard`**
+      - **`Yard_Ground`** `pos={x: 0, y: -0.14, z: 8}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+    - **`InteractiveDevHub`** — `PlayerProfilePersistence`, `PopUpShopEconomy`, `ZTokenStoreController`, `SharedZTokenDistributor`, `DevRoomUsableAssetFactory`
+      - `PopUpShopEconomy`: `killTeamAssistBonusCash=5, waveClearBaseCash=75, waveClearPerWaveBonusCash=25`
+      - `SharedZTokenDistributor`: `zTokenCoinPrefab=null, zTokensPerRoundComplete=2, zombieDropChance=0.02, furnitureDropChance=0.03`
+      - `DevRoomUsableAssetFactory`: `shoppingMusicClip=Assets/_Project/Audio/Music/Shopping.mp3, damagedShamblerMat=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, damagedScreamerMat=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, damagedBruteMat=Assets/_Project/Art/Materials/Damaged_Brute_Limb.mat, damagedBloatMat=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, damagedMiniMat=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat`
+      - **`DevRoomPlayerCosmeticRig`** — `DevRoomPlayerCosmeticRig`
+        - `DevRoomPlayerCosmeticRig`: `crownPrefab=Assets/_Project/Art/Models/player_crown.fbx, catEarsPrefab=Assets/_Project/Art/Models/player_cat_ears.fbx, funnyGlassesPrefab=Assets/_Project/Art/Models/cosmetic_funny_glasses.fbx, partyHatPrefab=Assets/_Project/Art/Models/cosmetic_party_hat.fbx, pirateHatPrefab=Assets/_Project/Art/Models/cosmetic_pirate_hat.fbx, trafficConePrefab=Assets/_Project/Art/Models/cosmetic_traffic_cone.fbx, wristwatchPrefab=Assets/_Project/Art/Models/cosmetic_wristwatch.fbx, tacticalToolbeltPrefab=Assets/_Project/Art/Models/player_toolbelt_tactical.fbx, tacticalGloveLeftPrefab=Assets/_Project/Art/Models/player_gloves_tactical_left.fbx, tacticalGloveRightPrefab=Assets/_Project/Art/Models/player_gloves_tactical_right.fbx, hazardGloveLeftPrefab=Assets/_Project/Art/Models/player_gloves_hazard_left.fbx, hazardGloveRightPrefab=Assets/_Project/Art/Models/player_gloves_hazard_right.fbx, charmGoldenNailPrefab=Assets/_Project/Art/Models/charm_golden_nail.fbx, charmLuckyDicePrefab=Assets/_Project/Art/Models/charm_lucky_dice.fbx, charmMiniSkullPrefab=Assets/_Project/Art/Models/charm_mini_skull.fbx`
+      - **`FloatingInteractiveDevPanel`** `pos={x: -1.85, y: 1.42, z: 2.75}` — `DevRoomFloatingPanel`
+        - `DevRoomFloatingPanel`: `followPlayer=0, followDistanceMeters=1.55, followHeightMeters=1.38, followLerpSpeed=3.8`
+      - **`LiveCosmeticsMirrorStation`** `pos={x: -4.1, y: 0, z: 4.4}` — `DevRoomCosmeticsMirror`
+        - `DevRoomCosmeticsMirror`: `mirrorWidth=1.32, mirrorHeight=1.98, textureWidth=768, textureHeight=1024`
+      - **`UsablePopUpShopStation`** `pos={x: 3.15, y: 0, z: 3.85}` — `DevRoomUsableShopStation`
+        - `DevRoomUsableShopStation`: `popUpShopPrefab=Assets/_Project/Art/Models/popup_shop.fbx, miniVipRadioPrefab=Assets/_Project/Art/Models/vip_radio.fbx, shoppingMusicClip=Assets/_Project/Audio/Music/Shopping.mp3, infiniteCurrencyMode=1, infiniteFloorAmount=999999`
+      - **`DevRoom_EnterMainLobby_Portal`** `pos={x: 2.45, y: 1.55, z: 5.82}`
+        - **`PortalBacking`** — `MeshFilter`, `MeshRenderer`
+        - **`PortalAccentTop`** — `MeshFilter`, `MeshRenderer`
+        - **`PortalHeader`** — `MeshRenderer`, `TextMesh`
+        - **`Btn_EnterMainLobby`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomWorldButton`
+          - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
+          - `DevRoomWorldButton`: `labelText=ENTER MAIN LOBBY, normalColor={r: 0.14, g: 0.68, b: 0.28, a: 1}, hoverColor={r: 0.3808, g: 0.76960003, b: 0.48160002, a: 1}, pressedColor={r: 0.26, g: 0.9, b: 0.4, a: 1}, cooldownSeconds=0.25, pokeRadiusMeters=0.065, clickSfxName=event_wave_start_horn, loadSceneOnClick=MainGameplay`
+          - **`ButtonLabel`** — `MeshRenderer`, `TextMesh`
+  - **`DesktopPlayerSimulator`** `pos={x: 0, y: 1.65, z: 1.2}` — `CharacterController`, `DesktopFpsSimulator`, `DevRoomSpawnerPanel`
+    - `DesktopFpsSimulator`: `forceDesktopModeInEditor=1, cameraPivot=null, moveSpeed=3.2, mouseSensitivity=0.14, interactRange=2.8, holdDistance=1.15, flashlightSpot=null, passthroughBootstrap=null`
+    - `DevRoomSpawnerPanel`: `spawnPadTransform=null, chairPrefab=Assets/_Project/Art/Models/furn_chair.fbx, tablePrefab=Assets/_Project/Art/Models/furn_side_table.fbx, dresserPrefab=Assets/_Project/Art/Models/furn_dresser.fbx, bedPrefab=Assets/_Project/Art/Models/furn_bed.fbx, shelfPrefab=Assets/_Project/Art/Models/furn_shelf.fbx, diningTablePrefab=Assets/_Project/Art/Models/furn_dining_table.fbx, loveseatPrefab=Assets/_Project/Art/Models/furn_loveseat.fbx, armchairPrefab=Assets/_Project/Art/Models/furn_armchair.fbx, furnitureDropCratePrefab=Assets/_Project/Art/Models/drop_crate.fbx, plankPinePrefab=Assets/_Project/Art/Models/plank_pine.fbx, plankOakPrefab=Assets/_Project/Art/Models/plank_oak.fbx, plankReinforcedPrefab=Assets/_Project/Art/Models/plank_reinforced.fbx, popupShopPrefab=Assets/_Project/Art/Models/popup_shop.fbx, shamblerPrefab=Assets/_Project/Art/Models/shambler.fbx, screamerPrefab=Assets/_Project/Art/Models/screamer.fbx, brutePrefab=Assets/_Project/Art/Models/brute.fbx, bloatPrefab=Assets/_Project/Art/Models/bloat.fbx, miniZombiePrefab=Assets/_Project/Art/Models/mini_zombie.fbx, flashlightPrefab=Assets/_Project/Art/Models/flashlight.fbx, revolverPrefab=Assets/_Project/Art/Models/revolver.fbx, pumpShotgunPrefab=Assets/_Project/Art/Models/pump_shotgun.fbx, nailGunPrefab=Assets/_Project/Art/Models/nail_gun.fbx, flareLauncherPrefab=Assets/_Project/Art/Models/flare_launcher.fbx, damagedShamblerMat=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, damagedScreamerMat=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, damagedBruteMat=Assets/_Project/Art/Materials/Damaged_Brute_Limb.mat, damagedBloatMat=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, damagedMiniMat=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat`
 
