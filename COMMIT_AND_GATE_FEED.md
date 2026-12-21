@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T18:07:31-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3af2e21e6fb104662c22eb54a18c1cfa7148b545`
+- **Generated:** `2026-12-21T18:19:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `28299599083c3fd8b05b96bfac7f0afa64b1815c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2829959` — chore(release): MT-105 fresh Quest 3 ARM64 Vulkan APK (166.45 MB) & post-build release guard
+- **Commit SHA:** `28299599083c3fd8b05b96bfac7f0afa64b1815c`
+- **Timestamp:** `2026-12-21T18:19:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+```
 
 ### `3af2e21` — test(qa): MT-104 15-shot Direct3D12 visual proof re-capture with Brutee stride, open-gap Squirts & dial-clear Radio
 - **Commit SHA:** `3af2e21e6fb104662c22eb54a18c1cfa7148b545`
@@ -333,23 +343,5 @@
  .../Gameplay/LobbyDoorLeaderboardStation.cs.meta   |     2 +
  .../Gameplay/LobbyInteractivePanelsController.cs   |     4 +-
  9 files changed, 27625 insertions(+), 22598 deletions(-)
-```
-
-### `c4e11c2` — feat(ui): implement MT-88 reusable 3D dark oak plank frame builder across hovering UI boxes
-- **Commit SHA:** `c4e11c23124a3c4448ff7cd9a687b9a5c883f927`
-- **Timestamp:** `2026-12-21T15:28:50-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- .../Editor/MT88DarkOakPlankFramesQAVerification.cs | 432 +++++++++++++++++++++
- .../MT88DarkOakPlankFramesQAVerification.cs.meta   |   2 +
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |  98 +++++
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  18 +-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  27 +-
- .../Gameplay/SessionLaunchGateController.cs        | 100 ++++-
- .../Scripts/UI/DarkOakPlankFrameBuilder.cs         | 244 ++++++++++++
- .../Scripts/UI/DarkOakPlankFrameBuilder.cs.meta    |   2 +
- 9 files changed, 901 insertions(+), 26 deletions(-)
 ```
 
