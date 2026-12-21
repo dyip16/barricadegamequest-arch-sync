@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T10:25:40-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `41ba45a7b771f31954004a244d2de5e747f4c251`
+- **Generated:** `2026-12-21T11:07:08-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `074c21e181789db1c46de6991c080e476e7beeca`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -45,6 +45,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `074c21e` — feat(MT-66): Pre-Lobby 3-Keylight isolated sign & Squirts rig (fades off on Lobby reveal/MR setup) + MT-66 GPU QA Gate 4/4 PASS
+- **Commit SHA:** `074c21e181789db1c46de6991c080e476e7beeca`
+- **Timestamp:** `2026-12-21T11:07:04-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     8 +-
+ ...atricalSpotlightAndCabinRevealQAVerification.cs |    46 +-
+ ...PreLobbyThreeKeylightsAndPinesQAVerification.cs |   490 +
+ ...bbyThreeKeylightsAndPinesQAVerification.cs.meta |     2 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 48812 +++++++++----------
+ .../Gameplay/SessionLaunchGateController.cs        |   199 +
+ 6 files changed, 25137 insertions(+), 24420 deletions(-)
+```
 
 ### `41ba45a` — chore(backlog): Upsert bl-66..bl-72 (3-keylight rig, die-cut Title Card, official VR controllers, comic fonts, music scanner, 44-GLB re-export, 13-shot screencaps)
 - **Commit SHA:** `41ba45a7b771f31954004a244d2de5e747f4c251`
@@ -414,22 +429,5 @@
  .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |    42 +-
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |    51 +-
  13 files changed, 23813 insertions(+), 23367 deletions(-)
-```
-
-### `3996c1d` — feat(xr,weapons): MT-53 starter Nail Gun handle grip calibration and 5-finger glove wrap alignment
-- **Commit SHA:** `3996c1d89030d4a0112ddc90f0bbde98da08fa08`
-- **Timestamp:** `2026-12-21T07:48:23-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   6 +-
- .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   2 +-
- .../MT53NailGunGripAlignmentQAVerification.cs      | 263 +++++++++++++++++++++
- .../MT53NailGunGripAlignmentQAVerification.cs.meta |   2 +
- .../Editor/WeaponDefinitionAssetGenerator.cs       |  14 +-
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   2 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 122 +++++-----
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  50 ++--
- 8 files changed, 368 insertions(+), 93 deletions(-)
 ```
 
