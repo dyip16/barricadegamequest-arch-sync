@@ -3327,6 +3327,78 @@
                                                   "notes":  "TC-01 complete: 4,002 tris FBX + SPECIAL_TitleCard_BoardToDeathMR.prefab + TitleCardIdleAnimator verified (0 lights, PART_MR_Badge pivot, QuestBudgetAuditor 82/82 PASS)."
                                               },
                        "modelUrl":  "/previews/models/asset-SPECIAL-TitleCard_BoardToDeathMR.glb"
+                   },
+                   {
+                       "id":  "asset-UI-Controller_Quest3_Touch",
+                       "prefix":  "UI",
+                       "name":  "UI: Meta Quest 3 Touch Plus Controller (Official WebXR)",
+                       "category":  "UI — UI \u0026 Controllers",
+                       "status":  "complete",
+                       "owner":  "art-modeling",
+                       "polyBudget":  3800,
+                       "actualTris":  3298,
+                       "file":  "unity/Assets/_Project/Art/Models/UI/controller_quest3_touch.fbx",
+                       "modelUrl":  "/previews/models/asset-UI-Controller_Quest3_Touch.glb",
+                       "notes":  "Official MIT @webxr-input-profiles/assets Meta Quest 3 Touch Plus 3D controller mesh with 1024px albedo atlas and 4 embedded Callout_* anchors (MT-68).",
+                       "pipeline":  {
+                                        "model":  {
+                                                      "status":  "done",
+                                                      "notes":  "Official MIT WebXR Touch Plus FBX (3,298 tris \u003c= 3,800, 4 Callout_* anchors)."
+                                                  },
+                                        "materialsTextures":  {
+                                                                  "status":  "done",
+                                                                  "preview":  "",
+                                                                  "notes":  "1024px tex_controller_quest3_touch_albedo.png on ComicHorrorToon"
+                                                              },
+                                        "animation":  {
+                                                          "status":  "n/a",
+                                                          "clips":  [
+
+                                                                    ]
+                                                      },
+                                        "sound":  {
+                                                      "status":  "n/a",
+                                                      "clips":  [
+
+                                                                ]
+                                                  }
+                                    }
+                   },
+                   {
+                       "id":  "asset-UI-Controller_Valve_Index",
+                       "prefix":  "UI",
+                       "name":  "UI: Valve Index Knuckles Controller (Official WebXR)",
+                       "category":  "UI — UI \u0026 Controllers",
+                       "status":  "complete",
+                       "owner":  "art-modeling",
+                       "polyBudget":  3800,
+                       "actualTris":  3499,
+                       "file":  "unity/Assets/_Project/Art/Models/UI/controller_valve_index_knuckles.fbx",
+                       "modelUrl":  "/previews/models/asset-UI-Controller_Valve_Index.glb",
+                       "notes":  "Official MIT @webxr-input-profiles/assets Valve Index Knuckles 3D controller mesh with 1024px albedo atlas and 4 embedded Callout_* anchors (MT-68).",
+                       "pipeline":  {
+                                        "model":  {
+                                                      "status":  "done",
+                                                      "notes":  "Official MIT WebXR Valve Index Knuckles FBX (3,499 tris \u003c= 3,800, 4 Callout_* anchors)."
+                                                  },
+                                        "materialsTextures":  {
+                                                                  "status":  "done",
+                                                                  "preview":  "",
+                                                                  "notes":  "1024px tex_controller_valve_index_albedo.png on ComicHorrorToon"
+                                                              },
+                                        "animation":  {
+                                                          "status":  "n/a",
+                                                          "clips":  [
+
+                                                                    ]
+                                                      },
+                                        "sound":  {
+                                                      "status":  "n/a",
+                                                      "clips":  [
+
+                                                                ]
+                                                  }
+                                    }
                    }
                ],
     "phases":  [
@@ -5266,9 +5338,11 @@
                         "category":  "DevOps",
                         "priority":  "medium",
                         "effort":  "small",
-                        "status":  "todo",
+                        "status":  "done",
                         "createdAt":  "2026-12-21 09:45",
-                        "notes":  "\u003e *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Never modify any `2048x2048` texture files inside `unity/Assets/` and never touch `E:\\Hunyuan3D` — resize/compress textures ONLY inside a temp folder or Blender memory while re-exporting `dashboard/previews/models/*.glb`. (3) Write 100% complete CSS, JS, \u0026 Python code with zero placeholders and save `docs/project-state.json` as UTF-8 **without BOM**.* * **Depends On:** `MT-66`, `MT-67`, `MT-68` | **AI Complexity:** Low (`Gemini Neon / Sonnet`) * **Read First:** `dashboard/index.html`, `dashboard/styles.css`, `scripts/export_dashboard_glbs.py`, `dashboard/previews/models/models-manifest.json`, `docs/project-state.json` * **Single Source of Truth:** `dashboard/styles.css` (subtask form CSS grid `min-width: 0` containment) + `scripts/export_dashboard_glbs.py` (`1024x1024` JPEG preview atlas baking into `dashboard/previews/models/*.glb`). * **Task:** (1) Apply `min-width: 0;` to all CSS grid/flex children inside the `+ Add Timestamped Subtask` form row and `width: 100%; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis;` on the Phase \u0026 Parent Task `\u003cselect\u003e` and Assigned Role controls in `dashboard/styles.css`. (2) Add/ensure Dashboard `assets` entries for `asset-UI-Controller_Quest3_Touch` (`controller_quest3_touch.fbx`) and `asset-UI-Controller_Valve_Index` (`controller_valve_index_knuckles.fbx`) alongside the existing `42` 3D assets (including the new `MT-67` die-cut illustrated `titlecard_board_to_death_mr.fbx` and `MT-66` conical `cabin_pine_tree.fbx`), downscale embedded preview diffuse maps \u003e `1024 px` to max `1024x1024` JPEG (`quality = 85` for opaque maps) during headless Blender 5.3 `.glb` export, and regenerate all `.glb` files + `models-manifest.json` so `asset-FURN-Armchair.glb` and all `FURN_*` `.glb`s shrink from `5.21 MB` to **`\u003c= 450 KB`** for instant `\u003c 100 ms` hover \u0026 `viewer3d.html` loading. * **Verification Gate (`QA Gate MT-71`):** Verify all `44/44` `.glb` files exist with valid `0x46546C67` `glTF` magic bytes AND every `.glb` is `\u003c= 650 KB` (`asset-FURN-Armchair.glb \u003c= 450 KB`), `GET http://localhost:8787/previews/models/asset-SPECIAL-TitleCard_BoardToDeathMR.glb` \u0026 `asset-UI-Controller_Valve_Index.glb` return `HTTP 200` (`strictly 1` listener on port `8787`), and `docs/project-state.json` `UTF-8 BOM = False`. Mark `bl-71` `done`, commit, push, and run `scripts/sync-gemini-spec.ps1`."
+                        "notes":  "\u003e *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Never modify any `2048x2048` texture files inside `unity/Assets/` and never touch `E:\\Hunyuan3D` — resize/compress textures ONLY inside a temp folder or Blender memory while re-exporting `dashboard/previews/models/*.glb`. (3) Write 100% complete CSS, JS, \u0026 Python code with zero placeholders and save `docs/project-state.json` as UTF-8 **without BOM**.* * **Depends On:** `MT-66`, `MT-67`, `MT-68` | **AI Complexity:** Low (`Gemini Neon / Sonnet`) * **Read First:** `dashboard/index.html`, `dashboard/styles.css`, `scripts/export_dashboard_glbs.py`, `dashboard/previews/models/models-manifest.json`, `docs/project-state.json` * **Single Source of Truth:** `dashboard/styles.css` (subtask form CSS grid `min-width: 0` containment) + `scripts/export_dashboard_glbs.py` (`1024x1024` JPEG preview atlas baking into `dashboard/previews/models/*.glb`). * **Task:** (1) Apply `min-width: 0;` to all CSS grid/flex children inside the `+ Add Timestamped Subtask` form row and `width: 100%; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis;` on the Phase \u0026 Parent Task `\u003cselect\u003e` and Assigned Role controls in `dashboard/styles.css`. (2) Add/ensure Dashboard `assets` entries for `asset-UI-Controller_Quest3_Touch` (`controller_quest3_touch.fbx`) and `asset-UI-Controller_Valve_Index` (`controller_valve_index_knuckles.fbx`) alongside the existing `42` 3D assets (including the new `MT-67` die-cut illustrated `titlecard_board_to_death_mr.fbx` and `MT-66` conical `cabin_pine_tree.fbx`), downscale embedded preview diffuse maps \u003e `1024 px` to max `1024x1024` JPEG (`quality = 85` for opaque maps) during headless Blender 5.3 `.glb` export, and regenerate all `.glb` files + `models-manifest.json` so `asset-FURN-Armchair.glb` and all `FURN_*` `.glb`s shrink from `5.21 MB` to **`\u003c= 450 KB`** for instant `\u003c 100 ms` hover \u0026 `viewer3d.html` loading. * **Verification Gate (`QA Gate MT-71`):** Verify all `44/44` `.glb` files exist with valid `0x46546C67` `glTF` magic bytes AND every `.glb` is `\u003c= 650 KB` (`asset-FURN-Armchair.glb \u003c= 450 KB`), `GET http://localhost:8787/previews/models/asset-SPECIAL-TitleCard_BoardToDeathMR.glb` \u0026 `asset-UI-Controller_Valve_Index.glb` return `HTTP 200` (`strictly 1` listener on port `8787`), and `docs/project-state.json` `UTF-8 BOM = False`. Mark `bl-71` `done`, commit, push, and run `scripts/sync-gemini-spec.ps1`.",
+                        "updatedAt":  "2026-12-21 11:44",
+                        "verificationSummary":  "QA Gate MT-71 PASS: Verified .subtask-form-grid min-width:0 / box-sizing:border-box / ellipsis containment in dashboard/styles.css; added UI — UI \u0026 Controllers filter + asset-UI-Controller_Quest3_Touch \u0026 asset-UI-Controller_Valve_Index entries; updated scripts/export_dashboard_glbs.py to bind MT-67 die-cut Title Card albedo+emission and both MT-68 official VR controllers with 1024px JPEG preview compression (zero unity/Assets/ texture edits). Exported 44/44 valid glTF GLBs (all \u003c= 650 KB, largest Drop_Crate 617.4 KB; FURN-Armchair 280.1 KB \u003c= 450 KB; TitleCard 333.6 KB; Conical Pine 50.7 KB; Quest3 Touch 362.9 KB; Valve Index 423.6 KB); verified HTTP 200 on http://localhost:8787/ (strictly 1 listener) and UTF-8 BOM = False."
                     },
                     {
                         "id":  "bl-72",
@@ -9342,5 +9416,5 @@
                          "gameOverMinRadiusFt":  11.5,
                          "gameOverMaxRadiusFt":  92
                      },
-    "lastUpdated":  "2026-12-21 11:42"
+    "lastUpdated":  "2026-12-21 11:44"
 }

@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T11:42:22-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `535c998ce0b92420a7d9287ac8ba108a2f5bbef6`
+- **Generated:** `2026-12-21T11:44:25-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `502656634ae5af30a7a309687cfcf3b8e6e3aa1f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -57,6 +57,34 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5026566` — MT-71 (bl-71): Subtask grid overflow fix and 44/44 fast compressed 1024px GLB previews (Title Card, Pines, Official VR Controllers)
+- **Commit SHA:** `502656634ae5af30a7a309687cfcf3b8e6e3aa1f`
+- **Timestamp:** `2026-12-21T11:44:20-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/index.html                               |   3 +-
+ dashboard/previews/models/asset-FURN-Armchair.glb  |   4 +-
+ dashboard/previews/models/asset-FURN-Bed.glb       |   4 +-
+ dashboard/previews/models/asset-FURN-Chair.glb     |   4 +-
+ .../previews/models/asset-FURN-Dining_Table.glb    |   4 +-
+ dashboard/previews/models/asset-FURN-Dresser.glb   |   4 +-
+ dashboard/previews/models/asset-FURN-Loveseat.glb  |   4 +-
+ dashboard/previews/models/asset-FURN-Shelf.glb     |   4 +-
+ .../previews/models/asset-FURN-Side_Table.glb      |   4 +-
+ dashboard/previews/models/asset-RANGED-Nailgun.glb |   4 +-
+ .../models/asset-SPECIAL-Cabin_Fireplace.glb       |   4 +-
+ .../asset-SPECIAL-TitleCard_BoardToDeathMR.glb     |   4 +-
+ .../models/asset-UI-Controller_Quest3_Touch.glb    |   3 +
+ .../models/asset-UI-Controller_Valve_Index.glb     |   3 +
+ dashboard/previews/models/asset-ZOM-BRUTEE.glb     |   4 +-
+ dashboard/previews/models/models-manifest.json     | 188 +++++++++++++++------
+ dashboard/styles.css                               |   1 +
+ docs/project-state.json                            |  80 ++++++++-
+ scripts/export_dashboard_glbs.py                   |  41 +++--
+ 19 files changed, 281 insertions(+), 86 deletions(-)
+```
 
 ### `535c998` — MT-70 (bl-70): Dashboard Music Manager automatic Scan music/ Directory API and UI sync
 - **Commit SHA:** `535c998ce0b92420a7d9287ac8ba108a2f5bbef6`
@@ -461,19 +489,5 @@
  .../Editor/MT59VisualProofScreencapRunner.cs       | 676 +++++++++++++++++++++
  .../Editor/MT59VisualProofScreencapRunner.cs.meta  |   2 +
  4 files changed, 733 insertions(+), 3 deletions(-)
-```
-
-### `995b5ad` — MT-58 (bl-58): Game Over scoreboard proud wall-mount clearance (0.095m + collider clamp) & QA gate
-- **Commit SHA:** `995b5ad2d528a2c40900ddc0934980f83830c218`
-- **Timestamp:** `2026-12-21T08:26:12-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- .../Editor/HardeningBatchHQAVerification.cs        |   6 +-
- ...MT58GameOverBoardWallClearanceQAVerification.cs | 392 +++++++++++++++++++++
- ...ameOverBoardWallClearanceQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  89 ++++-
- 5 files changed, 486 insertions(+), 11 deletions(-)
 ```
 
