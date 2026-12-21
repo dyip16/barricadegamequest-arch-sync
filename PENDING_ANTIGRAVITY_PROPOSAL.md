@@ -1,37 +1,33 @@
-# QA Gate `Seed-BL39-44` — Backlog Upsert Verification (`MT-39`–`MT-44` Ahead of `MT-38`)
+# QA Gate `MT-33` (`bl-33`) — Universal 'Barricade Anywhere' Backing & Multi-Room Interior Archway Zombie Breach/Flank AI
 
-- **Timestamp:** `2026-12-20 20:02 -05:00`
-- **Private Repo Commit:** `4591d18` (`main`)
-- **Single Source of Truth Updated:** `docs/project-state.json` (`backlog` array)
-- **Guardrails Enforced:** Unity was NOT launched, zero recompiles triggered, `E:\Hunyuan3D` untouched, no competing Dashboard server started (`http://localhost:8787/` live), UTF-8 **without BOM** preserved.
+- **Timestamp:** `2026-12-20 20:26 -05:00`
+- **Status:** **`17/17 PASS`** (`QA Gate MT-33` `5/5 PASS` + `MT-23` Suite 9 `6/6 PASS` + `QA Gate MT-32` Regression `6/6 PASS`), `0` CS errors, `0` warnings, `0 B` steady-state GC.
 
-## Summary of Changes
-1. Upserted 6 verbatim backlog items (`bl-39` / `MT-39`, `bl-40` / `MT-40`, `bl-41` / `MT-41`, `bl-42` / `MT-42`, `bl-43` / `MT-43`, `bl-44` / `MT-44`) immediately before `bl-38` in `docs/project-state.json`.
-2. Updated `bl-38` (`MT-38`) `**Depends On:**` list to include `MT-39`, `MT-40`, `MT-41`, `MT-42`, `MT-43`, `MT-44` so the final Quest 3 `.apk` + Valve Index `.exe` release build executes once at the end.
-3. Preserved `bl-24` (`in_progress`), `bl-31` (`done`), `bl-32` (`done`), `bl-33`..`bl-38` (`todo`), and Honest-Gate lock (`Phase 6 = in_progress`, `Phase 8 = in_progress`, `p7-2 = in_progress`).
+## Changes Implemented
+1. **Universal 'Barricade Anywhere' Backing (`ProceduralVRRoomGenerator.cs` & `NailableObject.cs`):**
+   - Added non-trigger static `BoxCollider`s (`ArchJambL_*`, `ArchJambR_*`, `ArchHeader_*`) strictly outside the `1.80m` clear archway width inside `AddInteriorArchwayTrim(...)` so players can nail planks cleanly onto any `1.80m` interior archway jamb or header without obstructing zombie/player traversal.
+   - Verified exterior walls (`Wall_*`), interior partition walls, floors (`FloorCol_*`), and MR room boundary walls/floors (`MR_WallCol_*`, `MR_PhysicsFloorSlab`) expose valid non-trigger static colliders.
+   - Hardened `NailableObject.PreviewNailPlacement` with `EnsureInitialized()`, preserved `fallbackDir` on flush seam overlaps in `FindNearestSeamBacking`, filtered non-nailable dynamic Rigidbodies out of `IsValidBackingCandidate`, and removed the hot-path `Debug.Log` allocation in `RemoveNailAtIndex`.
+2. **Zero-GC Interior Multi-Room Archway Zombie Breach, Squirts Gap & Tracksuit Flank AI (`ProceduralVRRoomGenerator.VRMultiRoomFloorplan` & `ZombieBreachAndLimbAI.cs`):**
+   - Added zero-GC `TryGetNextDoorwayLinkAndWaypointXZ(fromXZ, toXZ, blockedLinkMask, ...)` using preallocated static BFS scratch arrays (`<= 64` cells, `0 B` GC) plus `IsPointClearOfAllDoorwaysXZ` / `ComputeMinDistanceToAnyDoorwayXZ` on `VRMultiRoomFloorplan`.
+   - Added zero-GC `TryDetectInteriorArchwayBarricade` (`OverlapBoxNonAlloc`), `TryDetectInteriorPathBarricade` (`OverlapSphereNonAlloc` + forward `SphereCastNonAlloc`), and `EvaluateInteriorArchwaySquirtsClearance` (`>= 0.28m` / `11 in` vertical/horizontal clearance bands) on `ZombieBreachAndLimbAI`:
+     - `Watercooler` / `Brutee` / `Pinata`: detect and smash player-nailed interior archway planks and blocking furniture.
+     - `Squirts`: checks `>= 0.28m` (`11 in`) vertical/horizontal clearance across the interior archway to `DuckUnder` / `SqueezeThrough` / `JumpOver` partial boards, or attacks the sealing barricade if `< 0.28m` clearance remains.
+     - `Tracksuit`: scans interior archway links via zero-GC `ulong blockedLinkMask` to take an alternate unblocked `VRInteriorDoorwayLink` flank route whenever available, falling back to smashing only when all interior routes are sealed.
+3. **Pop-Up Shop Archway Clearance (`PerPlayerPopUpShopStation.cs`):**
+   - Enforced `MinInteriorArchwayClearanceMeters = 1.10f` inside `ComputeSafeStationPose` (room center + 2 concentric 16-point rings + cross-room spillover + max-clearance fallback) so Pop-Up Shops never plug `1.80m` interior archways.
 
-## Verification Gate (`QA Gate Seed-BL39-44`) — 100% PASS
-- **`ConvertFrom-Json` Parse:** `PASS`
-- **`UTF-8 BOM`:** `False` (`0` BOM bytes)
-- **Backlog Count & Duplicates:** `15` total entries (`0` duplicate IDs)
-- **Exact Backlog Execution Order (`ORDER_MATCH = True`):**
-  1. `bl-24` (`in_progress`) — `MT-24`
-  2. `bl-31` (`done`) — `MT-31`
-  3. `bl-32` (`done`) — `MT-32`
-  4. `bl-33` (`todo`) — `MT-33`
-  5. `bl-34` (`todo`) — `MT-34`
-  6. `bl-35` (`todo`) — `MT-35`
-  7. `bl-36` (`todo`) — `MT-36`
-  8. `bl-37` (`todo`) — `MT-37`
-  9. `bl-39` (`todo`) — `MT-39` *(NEW)*
-  10. `bl-40` (`todo`) — `MT-40` *(NEW)*
-  11. `bl-41` (`todo`) — `MT-41` *(NEW)*
-  12. `bl-42` (`todo`) — `MT-42` *(NEW)*
-  13. `bl-43` (`todo`) — `MT-43` *(NEW)*
-  14. `bl-44` (`todo`) — `MT-44` *(NEW)*
-  15. `bl-38` (`todo`) — `MT-38` (`Depends On` includes `MT-43`, `MT-44` -> `BL38_DEPENDS_OK = True`)
-- **Dataset Integrity:** `project.title = "Board to Death MR"`, `assets = 45`, `phases = 9`, `sfxStudio.entries = 139`.
-- **Live Dashboard API (`http://localhost:8787/api/state`):** `DASHBOARD_API_COUNT = 15`, `API_ORDER_MATCH = True`.
+## Headless Verification Output (`17/17 PASS`)
+- **`QA Gate MT-33` (`MT33_EXIT=0`, `builds/qa_mt33.log`) — `5/5 PASS`:**
+  - `[PASS] Test1_UniversalBarricadeAnywhereBacking`: `walls=51, floors=6, archJambs=12, archHeaders=6, invalidCols=0, obstructedArchways=0, wallNailed=True, archJambNailed=True, floorNailed=True, mrWallNailed=True, mrFloorNailed=True`
+  - `[PASS] Test2_WatercoolerInteriorArchwaySmashAndZeroGC`: `plankAnchored=True, detectedSmash=True, smashCount=1, damageDealt=24.0, steadyStateAllocBytes=0`
+  - `[PASS] Test3_TracksuitInteriorFlankAndSealedFallback`: `choseLink1=True, flankCount=1, zMoved=-1.90->-0.49, smashedWhileFlanking=False, smashedWhenAllSealed=True, sealedDamage=18.0`
+  - `[PASS] Test4_SquirtsInteriorArchwayGapAndSealedAttack`: `partialGap=True(DuckUnder), bypassedToRoomA=True, sealedGap=False, squirtsAttackedSealed=True, sealedDmg=12.0`
+  - `[PASS] Test5_PopUpShopArchwayClearance`: `stationsChecked=12, violationsWithin1.10m=0, minArchwayClearance=1.102m (>= 1.100m)`
+- **`MT-23` Suite 9 (`MT23_EXIT=0`, `builds/qa_mt33_mt23.log`) — `6/6 PASS`** (`uncleanedLeaks=0, testingImports=0, hotPathViolations=0, unguardedOVR=0, hoverGC=0B`)
+- **`QA Gate MT-32` Regression (`MT32_EXIT=0`, `builds/qa_mt33_mt32.log`) — `6/6 PASS`**
 
-## Status
-Ready to proceed with the next backlog item (`bl-33` / `MT-33` or `bl-39` / `MT-39`) upon approval.
+## Next Recommended Backlog Items
+- `bl-34` (`MT-34`): Theatrical Pre-Lobby Overhead Spotlight, Movement/Teleport Lock & Smooth Widening Cabin Reveal
+- `bl-36` (`MT-36`): Tactical Glove Isolated-Finger Vertex Weight Cleanup in Blender 5.3
+- `bl-39` (`MT-39`): Shared Blender 5.3 Constructive Carpentry Kit & Cycles 2048px Master Furniture Atlas

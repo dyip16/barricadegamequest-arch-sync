@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `4591d1811f5696a0845c772315ddf47e86b768e4`
-> - **Generated Timestamp:** `2026-12-20T20:02:53-05:00`
+> - **Parent Private Commit:** `b832d6f7ba48d78f5bb66213ddb3cac5a143ff82`
+> - **Generated Timestamp:** `2026-12-20T20:26:42-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`147` Scripts)
+### 2.2 Complete C# Script API Specifications (`148` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (382 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -595,6 +595,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-32 (Flush Barricades & MR FRAGILE Caution)", false, 232)] public static void RunQAGateMT32()`
 
+#### `Assets/_Project/Editor/MT33UniversalBarricadeAndInteriorArchwayQAVerification.cs` (691 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT33UniversalBarricadeAndInteriorArchwayQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-33 (Universal Barricade & Interior Archway AI)")] public static void RunQAGateMT33()`
+
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.XR`
@@ -766,7 +774,7 @@ EditorBuildSettings:
   - `public void DestroyAnimGraph()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (3354 lines)
+#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (3746 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -836,6 +844,9 @@ EditorBuildSettings:
   - `public float FootSoleToRootOffsetY { get; }`
   - `public int ExteriorObstacleAvoidanceSteerCount { get; private set; }`
   - `public int InteriorDoorwayWaypointsFollowed { get; private set; }`
+  - `public int CurrentInteriorDoorwayLinkIndex { get; private set; } = -1`
+  - `public int InteriorFlankRoutesTaken { get; private set; }`
+  - `public int InteriorBarricadeSmashCount { get; private set; }`
   - `public int ServerDetachFaceRpcCount { get; private set; }`
   - `public bool LeftArmBroken { get; }`
   - `public bool RightArmBroken { get; }`
@@ -880,6 +891,9 @@ EditorBuildSettings:
   - `public PortalEntryAnchor FindNearestUnprotectedOpening()`
   - `public static bool IsPortalProtectedByBarricade(PortalEntryAnchor portal)`
   - `public bool TryDetectPortalBarricade(PortalEntryAnchor portal, out GameObject blocker, out Collider blockerCol)`
+  - `public bool TryDetectInteriorArchwayBarricade( VRInteriorDoorwayLink link, Vector3 referencePos, out GameObject blocker, out Collider blockerCol, out float closestDistSq)`
+  - `public bool TryDetectInteriorPathBarricade(Vector3 currentPos, Vector3 moveDir, out GameObject blocker, out Collider blockerCol)`
+  - `public bool EvaluateInteriorArchwaySquirtsClearance( VRInteriorDoorwayLink link, Vector3 currentPos, out SquirtsBypassMode bypassMode, out Vector3 landingWorldPos)`
   - `public bool TryDetectBlockingBarricade(Vector3 moveDir, out GameObject blocker, out Collider blockerCol)`
   - `public bool ExecuteBarricadeSmashStep(GameObject blocker)`
   - `public SquirtsBypassMode ExecuteSquirtsBypass(Collider blockerCol, Vector3 moveDir)`
@@ -2213,7 +2227,7 @@ EditorBuildSettings:
   - `public override void OnDestroy()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `FixedUpdate`, `OnCollisionEnter`, `OnCollisionStay`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/NailableObject.cs` (1351 lines)
+#### `Assets/_Project/Scripts/Gameplay/NailableObject.cs` (1368 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2343,7 +2357,7 @@ EditorBuildSettings:
   - `public void ReturnNail(Transform nailTransform)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (1349 lines)
+#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (1461 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2376,6 +2390,7 @@ EditorBuildSettings:
   - `public bool LastClientPurchaseSucceeded { get; private set; }`
   - `public ulong LastSpawnedPurchasedWeaponNetId { get; private set; }`
   - `public GameObject LastHostSpawnedPurchasedItem { get; private set; }`
+  - `public const float MinInteriorArchwayClearanceMeters = 1.10f`
   - `[Header("Placement, Radio & Privacy Forcefield Settings")] public float spawnForwardDistanceMeters = 1.28f`
   - `public float minSpacingBetweenStationsMeters = 1.35f`
   - `public float miniRadioScale = 0.6f`
@@ -3934,7 +3949,7 @@ EditorBuildSettings:
   - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true)`
   - `public static Material CreateToonTrimMaterial(string name, Color col)`
 
-#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (2242 lines)
+#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (2395 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -4050,7 +4065,10 @@ EditorBuildSettings:
   - `public int FindContainingCellIndex(Vector2 worldXZ, float margin = 0f)`
   - `public bool ContainsInteriorPointXZ(Vector2 worldXZ, float wallInsetMeters = 0f)`
   - `public Vector2 ClampPointToNearestInteriorCellXZ(Vector2 worldXZ, float wallInsetMeters = 0.18f)`
+  - `public bool IsPointClearOfAllDoorwaysXZ(Vector2 worldXZ, float minClearanceMeters)`
+  - `public float ComputeMinDistanceToAnyDoorwayXZ(Vector2 worldXZ)`
   - `public bool TryGetNextDoorwayWaypointXZ(Vector2 fromXZ, Vector2 toXZ, out Vector2 waypointXZ)`
+  - `public bool TryGetNextDoorwayLinkAndWaypointXZ( Vector2 fromXZ, Vector2 toXZ, ulong blockedLinkMask, out int linkIndex, out Vector2 waypointXZ)`
   - `public int FindNearestOrContainingCellIndex(Vector2 worldXZ)`
   - `public BatchGeometryBuilder(Material mat, string meshName)`
   - `public void AddBox(Vector3 center, Vector3 size, Quaternion rotation, float uvTileMeters = 2.0f)`

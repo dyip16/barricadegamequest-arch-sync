@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T20:02:53-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `4591d1811f5696a0845c772315ddf47e86b768e4`
+- **Generated:** `2026-12-20T20:26:42-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b832d6f7ba48d78f5bb66213ddb3cac5a143ff82`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b832d6f` — feat(gameplay): MT-33 universal barricade backing, zero-GC interior archway zombie breach/flank AI & shop doorway clearance
+- **Commit SHA:** `b832d6f7ba48d78f5bb66213ddb3cac5a143ff82`
+- **Timestamp:** `2026-12-20T20:26:38-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            | 522 ++++++++--------
+ ...salBarricadeAndInteriorArchwayQAVerification.cs | 690 +++++++++++++++++++++
+ ...rricadeAndInteriorArchwayQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 422 ++++++++++++-
+ .../_Project/Scripts/Gameplay/NailableObject.cs    |  33 +-
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 142 ++++-
+ .../Scripts/XR/ProceduralVRRoomGenerator.cs        | 203 +++++-
+ 8 files changed, 1680 insertions(+), 335 deletions(-)
+```
 
 ### `4591d18` — chore(backlog): Seed-BL39-44 upsert MT-39..MT-44 modular Blender furniture rebuild ahead of MT-38
 - **Commit SHA:** `4591d1811f5696a0845c772315ddf47e86b768e4`
@@ -662,17 +679,5 @@
 ```text
  scripts/sync-gemini-spec.ps1 | 10 +++++++---
  1 file changed, 7 insertions(+), 3 deletions(-)
-```
-
-### `28a9209` — chore: add sync-gemini-spec.ps1, post-commit hook, and pre-pause architect sync rule
-- **Commit SHA:** `28a9209660aa40dfe829db8f80f2cd3d1fe68a8a`
-- **Timestamp:** `2026-12-20T09:28:37-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .agents/rules/anti-tunnel-vision.md    |    1 +
- .agents/rules/gemini-architect-sync.md |   19 +
- scripts/sync-gemini-spec.ps1           | 2457 ++++++++++++++++++++++++++++++++
- 3 files changed, 2477 insertions(+)
 ```
 
