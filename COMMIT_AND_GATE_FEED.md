@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T14:15:13-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8549717594c41a96bb1393e2de71e604a37b51d4`
+- **Generated:** `2026-12-21T14:23:47-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `6d4fbdcd9cc9fb896245f5084524be28d237f8cc`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `6d4fbdc` — feat(shop): implement MT-83 diegetic 1-item 3D carousel Pop-Up Market & tabletop purchase drop
+- **Commit SHA:** `6d4fbdcd9cc9fb896245f5084524be28d237f8cc`
+- **Timestamp:** `2026-12-21T14:23:43-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     4 +-
+ .../Editor/MT17ShopAndGrabOwnershipVerification.cs |   203 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |     1 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 45413 ++++++++++---------
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |   789 +-
+ .../Scripts/Testing/DevRoomUsableShopStation.cs    |   134 +-
+ 6 files changed, 23737 insertions(+), 22807 deletions(-)
+```
 
 ### `8549717` — feat(multiplayer): enforce unanimous Pop-Up Shop Ready-Vote quorum with live tally & unvote (MT-82 / bl-82)
 - **Commit SHA:** `8549717594c41a96bb1393e2de71e604a37b51d4`
@@ -334,20 +349,5 @@
  .../Scripts/Gameplay/TitleCardIdleAnimator.cs      |    44 +-
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |    17 +
  16 files changed, 25432 insertions(+), 23801 deletions(-)
-```
-
-### `074c21e` — feat(MT-66): Pre-Lobby 3-Keylight isolated sign & Squirts rig (fades off on Lobby reveal/MR setup) + MT-66 GPU QA Gate 4/4 PASS
-- **Commit SHA:** `074c21e181789db1c46de6991c080e476e7beeca`
-- **Timestamp:** `2026-12-21T11:07:04-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     8 +-
- ...atricalSpotlightAndCabinRevealQAVerification.cs |    46 +-
- ...PreLobbyThreeKeylightsAndPinesQAVerification.cs |   490 +
- ...bbyThreeKeylightsAndPinesQAVerification.cs.meta |     2 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 48812 +++++++++----------
- .../Gameplay/SessionLaunchGateController.cs        |   199 +
- 6 files changed, 25137 insertions(+), 24420 deletions(-)
 ```
 
