@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T07:12:21-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `cc83f407464ce4276a6392ff9358e576485e367f`
+- **Generated:** `2026-12-21T07:21:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3bd84c519c10b1478da06eadc5eb481ea41bd076`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,28 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3bd84c5` — feat(art,xr): MT-49 hazard gloves Blender 5.3 finger-weight isolation and live swap pose re-bind
+- **Commit SHA:** `3bd84c519c10b1478da06eadc5eb481ea41bd076`
+- **Timestamp:** `2026-12-21T07:21:37-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/blender/player_gloves_hazard_left.blend        |   4 +-
+ art/blender/player_gloves_hazard_right.blend       |   4 +-
+ art/blender/player_gloves_tactical_left.blend      |   4 +-
+ art/blender/player_gloves_tactical_right.blend     |   4 +-
+ art/scripts/fix_tactical_glove_finger_weights.py   | 150 ++++++++------
+ docs/project-state.json                            |   6 +-
+ .../Art/Models/player_gloves_hazard_left.fbx       |   4 +-
+ .../Art/Models/player_gloves_hazard_right.fbx      |   4 +-
+ .../Art/Models/player_gloves_tactical_left.fbx     |   4 +-
+ .../Art/Models/player_gloves_tactical_right.fbx    |   4 +-
+ .../Editor/GloveSkinningIsolationQAVerification.cs | 222 +++++++++++++++++----
+ .../Scripts/Testing/DevRoomPlayerCosmeticRig.cs    |  21 ++
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  49 +++++
+ 13 files changed, 366 insertions(+), 114 deletions(-)
+```
 
 ### `cc83f40` — feat(audio,editor): MT-48 default shoppingPlaylist to Shopping.mp3 and auto-sync VIPRadioPlaylistConfig on headless builds
 - **Commit SHA:** `cc83f407464ce4276a6392ff9358e576485e367f`
@@ -438,24 +460,5 @@
  .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   275 +-
  .../Gameplay/LobbyInteractivePanelsController.cs   |   457 +-
  9 files changed, 25964 insertions(+), 26654 deletions(-)
-```
-
-### `53ceed6` — feat(xr): MT-34 theatrical pre-lobby overhead spotlight, movement/teleport lock & smooth 1.8s widening Cabin reveal
-- **Commit SHA:** `53ceed6e0270deb976599087bcd5fb4ab710767b`
-- **Timestamp:** `2026-12-20T20:34:40-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |   6 +-
- .../Batch3LaunchGateAndRoomSchemaVerification.cs   |   8 +-
- ...atricalSpotlightAndCabinRevealQAVerification.cs | 276 ++++++++++++
- ...alSpotlightAndCabinRevealQAVerification.cs.meta |   2 +
- .../Editor/TitleCardAndRebrandQAVerification.cs    |  13 +-
- .../Gameplay/SessionLaunchGateController.cs        | 466 ++++++++++++++++++++-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   4 +-
- .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |   7 +
- .../_Project/Scripts/XR/XRFloorHeightGuard.cs      | 127 +++---
- 10 files changed, 828 insertions(+), 82 deletions(-)
 ```
 

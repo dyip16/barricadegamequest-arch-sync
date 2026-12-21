@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `cc83f407464ce4276a6392ff9358e576485e367f`
-> - **Generated Timestamp:** `2026-12-21T07:12:21-05:00`
+> - **Parent Private Commit:** `3bd84c519c10b1478da06eadc5eb481ea41bd076`
+> - **Generated Timestamp:** `2026-12-21T07:21:44-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -409,15 +409,16 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/3. Scenes/Rebuild Dev Room (Asset Gallery)", false, 32)] public static void CreateDevRoomScene()`
 
-#### `Assets/_Project/Editor/GloveSkinningIsolationQAVerification.cs` (384 lines)
+#### `Assets/_Project/Editor/GloveSkinningIsolationQAVerification.cs` (538 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
+- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class GloveSkinningIsolationQAVerification`
 - **Enums:**
   - `GloveSkinningIsolationQAVerification.private enum FingerDigit { Base = 0, Thumb = 1, Index = 2, Middle = 3, Ring = 4, Little = 5 }`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Tactical Glove Skinning Isolation Verification (QA Gate MT-36)", false, 76)] public static void RunQAGateMT36()`
+  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run All-4-Glove Skinning Isolation Verification (QA Gate MT-36 / MT-49)", false, 76)] public static void RunQAGateMT36()`
+  - `public static void RunQAGateMT49()`
 
 #### `Assets/_Project/Editor/HardeningBatchAQAVerification.cs` (690 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3653,7 +3654,7 @@ EditorBuildSettings:
   - `public void Press()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnTriggerEnter`, `Update`
 
-#### `Assets/_Project/Scripts/Testing/DevRoomPlayerCosmeticRig.cs` (580 lines)
+#### `Assets/_Project/Scripts/Testing/DevRoomPlayerCosmeticRig.cs` (601 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4693,7 +4694,7 @@ EditorBuildSettings:
   - `public void ReleaseHeld()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `LateUpdate`, `OnEnable`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/VRHandPoseBlender.cs` (1254 lines)
+#### `Assets/_Project/Scripts/XR/VRHandPoseBlender.cs` (1303 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**
@@ -4760,6 +4761,7 @@ EditorBuildSettings:
   - `public void SyncLegacyScalarsFromBonePoses()`
   - `public FingerBonePose GetTargetFingerBonePose(int fingerIndex, float liveTrigger01, float mcpCap, float pipCap, float dipCap)`
   - `public static HandPoseDataSO GetPreset(WeaponKind kind, bool isForegrip = false)`
+  - `public void SetVisualHandRoot(Transform newVisualHandRoot)`
   - `public void EnsureVisualHandAndJoints()`
   - `public Transform GetBoundJoint(int flatJointIndex)`
   - `public Vector3 GetCachedBindLocalPosition(int flatJointIndex)`

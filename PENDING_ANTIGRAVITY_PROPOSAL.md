@@ -1,20 +1,21 @@
-# QA Gate MT-48 (`bl-48`) — Verification Report
+# QA Gate MT-49 (`bl-49`) — Verification Report
 
-- **Ticket:** `bl-48` / `MT-48` — Default Shopping Playlist Strictly to `Shopping.mp3` & Auto-Sync `VIPRadioPlaylistConfig` on Headless APK/PCVR Builds
-- **Status:** **PASS (`13/13` checks across 3 headless suites, `0` CS errors, `0` CS warnings, `UTF-8 BOM = False`)**
+- **Ticket:** `bl-49` / `MT-49` — Hazmat / Hazard Gloves (`player_gloves_hazard_left/right.fbx`) Blender 5.3 Finger-Weight Isolation & Live Swap Pose Re-Bind
+- **Status:** **PASS (`12/12` glove checks + `QuestBudgetAuditor` `82/82` + `MT-23` Suite 9 `6/6`, `0` CS errors, `0` CS warnings, `UTF-8 BOM = False`)**
 
 ## Changes Implemented
-1. **`docs/project-state.json` & `unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset`:**
-   - Default `musicManager.shoppingPlaylist` set strictly to `["Shopping.mp3"]` (`ShoppingClipCount == 1`), keeping `lobbyPlaylist` at all 3 Lobby tracks (`Lobby.mp3`, `Lobby2.mp3`, `A Zombie's Heart.mp3`) and preserving the full 6-track selectable catalog in the Dashboard Music Manager UI.
-2. **`unity/Assets/_Project/Editor/DashboardTunableWatcher.cs`:**
-   - Added `DashboardTunableWatcher.ForceSyncAllFromProjectState()` to unconditionally re-read `docs/project-state.json` + `music/`, flush `VIPRadioPlaylistConfig.asset` via `AssetDatabase.SaveAssets()`, and reload `VIPRadioPlaylistConfig.LoadDefault(forceReload: true)`.
-   - Routed `SyncFromMenu()` through `ForceSyncAllFromProjectState()`.
-3. **`unity/Assets/_Project/Editor/QuestProjectConfigurator.cs` & `ValveIndexProjectConfigurator.cs`:**
-   - Wired `DashboardTunableWatcher.ForceSyncAllFromProjectState()` at the start of both `BuildQuestApk()` and `BuildValveIndexPcvrPackage()` so Dashboard edits saved while Unity Editor is closed are guaranteed baked into headless APK and PCVR builds.
-4. **`MT45MusicManagerAndPlaylistVerification.cs` & `MT47ShopAndGameOverVIPRadioVerification.cs`:**
-   - Aligned default shopping playlist assertions to `ShoppingClipCount == 1` (`Shopping.mp3` -> `FM Static` -> `Silence` -> `Shopping.mp3`).
+1. **Blender 5.3 Isolated-Finger Skinning (`art/scripts/fix_tactical_glove_finger_weights.py`):**
+   - Extended cleft-blocked multi-source geodesic Dijkstra weight isolation to process all 4 glove FBXs (`player_gloves_tactical_left/right.fbx` + `player_gloves_hazard_left/right.fbx`) with dedicated bone-aligned & mesh-gap-measured cleft profiles (`TACTICAL_CLEFT_PROFILE`, `HAZARD_CLEFT_PROFILE`), reducing Hazard glove cross-finger vertices from `729 -> 0` while preserving `.fbx.meta` GUIDs, `26`-bone / `19`-joint OpenXR armatures, and `Mat_Cos_player_gloves_hazard` material bindings.
+2. **Dynamic Live Swap Pose Re-Bind (`VRHandPoseBlender.cs` & `DevRoomPlayerCosmeticRig.cs`):**
+   - Added `VRHandPoseBlender.SetVisualHandRoot(Transform newVisualHandRoot)` to cleanly clear stale joint/renderer caches, re-bind all 19 finger joints and rest bind poses, recalibrate local hinge/splay/twist axes, preserve any active weapon anchor lock at unit scale, and immediately apply the active pose blend.
+   - Wired `DevRoomPlayerCosmeticRig.EquipGloves()` to call `VRHandPoseBlender.SetVisualHandRoot(...)` on Left and Right hand anchors whenever gloves are swapped.
+3. **All-4-Glove + Live Swap QA Suite (`GloveSkinningIsolationQAVerification.cs`):**
+   - Extended to audit all 4 glove FBXs (`Tactical Left/Right` + `Hazard Left/Right`) plus live runtime Tactical -> Hazard swap re-binding and 19-joint weapon grip presets (`Flashlight`, `Pistol`, `NailGun`) + live index trigger curl.
 
 ## Headless QA Gate Results
-- **`QA Gate MT-45`:** `3/3 PASS (0 FAIL)` — `lobby3=True (count=3)`, `shop1=True (count=1)`, `lockedClips=True`, `stops=True`, `radiiMetersOk=True`, `afterRemove=2`, `afterRestore=3`, `utf8Bom=False`.
-- **`QA Gate MT-47`:** `4/4 PASS (0 FAIL)` — Shop A `0.42 vol / 0.35m-1.65m / gainAt1.70m=0.0000`, non-owner `1UL` rejected, owner `0UL` cycles `Shopping -> FM Static -> Silence -> Shopping` without affecting Shop B, Game Over locked radio `0.52 vol / 3.50m-28.00m / 0 buttons`, `leakedMats=0`.
-- **`MT-23` Suite 9:** `6/6 PASS (0 FAIL)` — `uncleanedLeaks=0`, `testingImports=0`, `hotPathViolations=0`, `unguardedOVR=0`, `hoverGC=0B`.
+- **`QA Gate MT-49`:** `12/12 PASS (0 FAIL)`
+  - Tactical & Hazard `.fbx.meta` GUIDs preserved (`Hazard L=f86fe45a0891a980138c1c245c45b4de`, `Hazard R=96be5fd983f3d941bfb197f1b23360be`), `smrBones=26`, `boundJoints=19/19`.
+  - All 4 gloves: `crossFingerVerts=0`, `zeroVerts=0`, `nonUnit=0`, `maxIndexChainDisp=0.0000mm`, `maxGeoDistalIndexDisp=0.0000mm` (`<= 2.000mm`) at `85 deg` Middle/Ring/Little curl (`117.18mm` Hazard / `125.12mm` Tactical deformation).
+  - Live Swap Tactical -> Hazard (Left & Right): `tacBound=19/19`, `hazBound=19/19`, `hazardChildJoints=True`, `presetsAndTriggerOk=True`, `anchorLockOk=True`.
+- **`QuestBudgetAuditor`:** `82/82 PASS` (`OverBudget=0`, `MissingMats=0`).
+- **`MT-23` Suite 9:** `6/6 PASS` (`uncleanedLeaks=0`, `testingImports=0`, `hotPathViolations=0`, `unguardedOVR=0`, `hoverGC=0B`).
