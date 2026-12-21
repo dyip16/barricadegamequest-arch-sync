@@ -5276,7 +5276,7 @@
       "category": "XR",
       "priority": "high",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-21 13:13",
       "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Keep `WarningQuadRenderer != null` and `WarningQuadRenderer.enabled == true` in `MixedRealityPassthrough` (`false` in `FullVR` per `MT-32`) for 100% API compatibility — eliminate the faint rectangle strictly by setting its tint alpha to `0.0f`. (3) Keep `0` colliders and `Layer 2 (Ignore Raycast)` across all `WindowSafetyZone` visuals. (4) Write 100% complete C# code with zero placeholders and save `docs/project-state.json` as UTF-8 **without BOM**.* * **Depends On:** `MT-73`, `MT-74` | **AI Complexity:** Low (`Gemini Neon / Sonnet`) * **Read First:** `unity/Assets/_Project/Scripts/XR/WindowSafetyZone.cs`, `unity/Assets/_Project/Editor/MT73MRHolographicHazardTunnelQAVerification.cs`, `unity/Assets/_Project/Editor/MT32FlushBarricadeAndFragileCautionQAVerification.cs` * **Single Source of Truth:** `unity/Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (`WarningQuadRenderer` tint alpha `== 0.0f` across all proximity states). * **Task:** (1) **Zero-Alpha `WarningQuadRenderer` Backing (`WindowSafetyZone.cs`):** Remove the faint translucent rectangular backing glow (`alpha = 0.14` when proximity is active) behind the centered `FRAGILE` / `BE CAREFUL` holographic portal text by clamping `WarningQuadRenderer`'s `MaterialPropertyBlock` color/tint alpha (`_BaseColor` and `_Color`) strictly to **`0.0f`** at all times (both idle `CurrentProximityAlert01 == 0f` and active hand-proximity `CurrentProximityAlert01 == 1f`), while keeping `WarningQuadRenderer.enabled == true` during `MixedRealityPassthrough` (`false` in `FullVR`) so existing public API consumers remain 100% compatible and the holographic typography floats completely borderless inside the clear tunnel opening. (2) **QA Assertion Update (`MT73MRHolographicHazardTunnelQAVerification.cs`):** Assert in `RunQAGateMT73` that in `MixedRealityPassthrough`, `WarningQuadRenderer != null && WarningQuadRenderer.enabled == true`, and its applied `MaterialPropertyBlock` `_BaseColor.a == 0.0f` and `_Color.a == 0.0f` both at rest and when a hand enters `7.9 in` (`0.20 m`) danger proximity (`CurrentProximityAlert01 > 0.5f`). * **Verification Gate (`QA Gate MT-76`):** Check `Get-Process -Name Unity` first; run `RunQAGateMT73`, `RunQAGateMT32`, and `MT-23` Suite 9 (`0` CS warnings/errors). Mark `bl-76` `done` (UTF-8 no BOM), commit, push, and run `scripts/sync-gemini-spec.ps1`."
     },
@@ -9276,5 +9276,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-21 13:18:58"
+  "lastUpdated": "2026-12-21 13:22"
 }

@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `379b793a55cf8fef3ec8c3b2d732a2c7f8a23e08`
-> - **Generated Timestamp:** `2026-12-21T13:19:10-05:00`
+> - **Parent Private Commit:** `ad44ee057ffc4150baf6e7a57251bd9a499bd5fe`
+> - **Generated Timestamp:** `2026-12-21T13:22:33-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -1004,7 +1004,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-69 (Custom Comic-Horror Fonts & Outlined Occluded3DText)", false, 269)] public static void RunFromMenu()`
   - `public static void RunQAGateMT69()`
 
-#### `Assets/_Project/Editor/MT73MRHolographicHazardTunnelQAVerification.cs` (463 lines)
+#### `Assets/_Project/Editor/MT73MRHolographicHazardTunnelQAVerification.cs` (496 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -5309,7 +5309,7 @@ EditorBuildSettings:
   - `public void TickSpring(float deltaTime)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `Update`
 
-#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (767 lines)
+#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (774 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**

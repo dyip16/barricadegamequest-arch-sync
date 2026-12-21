@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T13:19:10-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `379b793a55cf8fef3ec8c3b2d732a2c7f8a23e08`
+- **Generated:** `2026-12-21T13:22:33-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ad44ee057ffc4150baf6e7a57251bd9a499bd5fe`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -11,6 +11,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ad44ee0` — feat(xr): MT-76 borderless zero-alpha MR WarningQuadRenderer backing
+- **Commit SHA:** `ad44ee057ffc4150baf6e7a57251bd9a499bd5fe`
+- **Timestamp:** `2026-12-21T13:22:29-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  4 +--
+ .../MT73MRHolographicHazardTunnelQAVerification.cs | 33 ++++++++++++++++++
+ .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 39 +++++++++++++---------
+ 3 files changed, 58 insertions(+), 18 deletions(-)
+```
 
 ### `379b793` — feat(mt-75): VIP Radio 180-deg front-grille orientation & physical spring-loaded 3D TUNE plunger
 - **Commit SHA:** `379b793a55cf8fef3ec8c3b2d732a2c7f8a23e08`
@@ -409,15 +421,5 @@
  .../Gameplay/SessionLaunchGateController.cs        |    16 +
  .../_Project/Scripts/XR/World3DPushButton.cs       |     8 +-
  11 files changed, 31941 insertions(+), 31264 deletions(-)
-```
-
-### `20d2400` — chore(backlog): update bl-66 3-keylight Squirts rig & bl-68 Shot 01 verification
-- **Commit SHA:** `20d2400dd4df8785294a6982e4ad0a33907cdbae`
-- **Timestamp:** `2026-12-21T09:41:13-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
 ```
 
