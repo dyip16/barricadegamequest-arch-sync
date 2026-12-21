@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T20:58:29-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `1f3d0caeabe9f8c391fabe694a14d982bc2bd11e`
+- **Generated:** `2026-12-20T21:09:00-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2fb2c4b15d0861263cf62818b31ae9d2dd1e8299`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2fb2c4b` — MT-37 (bl-37): Unstick exterior lobby zombies from pine trees & add 3D carved timber station frames
+- **Commit SHA:** `2fb2c4b15d0861263cf62818b31ae9d2dd1e8299`
+- **Timestamp:** `2026-12-20T21:08:56-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            |     6 +-
+ .../Art/Materials/Cabin/mat_cabin_wrought_iron.mat |    68 +
+ .../Cabin/mat_cabin_wrought_iron.mat.meta          |     8 +
+ ...MT37CabinLobbyZombiesAndFramesQAVerification.cs |   508 +
+ ...abinLobbyZombiesAndFramesQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |   306 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 59387 ++++++++++---------
+ .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |   129 +-
+ 9 files changed, 33797 insertions(+), 26618 deletions(-)
+```
 
 ### `1f3d0ca` — MT-36 (bl-36): Isolate tactical glove finger weights in Blender 5.3 + QA Gate MT-36
 - **Commit SHA:** `1f3d0caeabe9f8c391fabe694a14d982bc2bd11e`
@@ -485,51 +503,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |     4 +
  .../_Project/Scripts/XR/VRLeftHandHealthRingHUD.cs |   251 +-
  35 files changed, 70688 insertions(+), 68229 deletions(-)
-```
-
-### `884efa0` — Hardening Batch C (HB-C1..HB-C4): MR Wizard laser/clamp, synced VR rooms, opposite-wall portals, co-op detached planks/Drop Crate/FireExtinguisher, 1x Z-Tokens, URP stereo text shader, Brutee helmet pool & audio hardening (QA Gate HC 7/7 PASS)
-- **Commit SHA:** `884efa0429598a6cbb1fe9b2fe82dac0486d3baf`
-- **Timestamp:** `2026-12-20T13:45:30-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            |    39 +-
- unity/Assets/DefaultNetworkPrefabs.asset           |    39 +-
- .../_Project/Art/Shaders/Occluded3DText.shader     |    69 +-
- .../_Project/Data/DefaultNetworkPrefabsList.asset  |     5 +
- .../Editor/HardeningBatchCQAVerification.cs        |   671 +
- .../Editor/HardeningBatchCQAVerification.cs.meta   |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    15 +-
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |    91 +-
- .../Prefabs/Furniture/SPECIAL_Drop_Crate.prefab    |     4 +
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   364 +-
- .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |   500 +
- .../Weapons/Weapon_FireExtinguisher.prefab.meta    |     7 +
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   118 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   128 +-
- .../Prefabs/Weapons/Weapon_Revolver.prefab         |   112 +-
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   166 +-
- unity/Assets/_Project/Scenes/DevRoom.unity         | 76214 +++++++++----------
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 41961 +++++-----
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   159 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      |   179 +-
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |    31 +-
- .../_Project/Scripts/Audio/AudioOcclusionProbe.cs  |    64 +-
- .../_Project/Scripts/Audio/ComicAudioManager.cs    |    37 +-
- .../Scripts/Core/StaticRegistryResetter.cs         |     3 +
- .../Scripts/Gameplay/FireExtinguisherTool.cs       |    61 +-
- .../_Project/Scripts/Gameplay/FlammableSurface.cs  |    17 +-
- .../Scripts/Gameplay/FurnitureDropCrate.cs         |   245 +-
- .../Scripts/Gameplay/LoosePartCapManager.cs        |   102 +-
- .../Gameplay/MainGameplayMatchController.cs        |   140 +-
- .../Scripts/Gameplay/ModularBreakableFurniture.cs  |   322 +-
- .../Scripts/Gameplay/SharedZTokenDistributor.cs    |    22 +-
- .../_Project/Scripts/Gameplay/WaveManager.cs       |   144 +-
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |     2 +
- .../Scripts/XR/MRSpaceSetupWizardController.cs     |   338 +-
- .../Scripts/XR/ProceduralVRRoomGenerator.cs        |    10 +-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |    15 +-
- 37 files changed, 62544 insertions(+), 59853 deletions(-)
 ```
 
