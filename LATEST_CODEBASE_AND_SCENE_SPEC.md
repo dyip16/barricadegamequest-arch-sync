@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `ad44ee057ffc4150baf6e7a57251bd9a499bd5fe`
-> - **Generated Timestamp:** `2026-12-21T13:22:40-05:00`
+> - **Parent Private Commit:** `c2c74297a84337511883b0fc01e944755f75ae40`
+> - **Generated Timestamp:** `2026-12-21T13:27:20-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -878,9 +878,9 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Pre-Lobby Spotlight Shadow & Blackout Verification (QA Gate MT-57)", false, 257)] public static void RunQAGateMT57()`
 
-#### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (393 lines)
+#### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (572 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class MT58GameOverBoardWallClearanceQAVerification`
 - **Public / Protected / Internal Methods:**
@@ -2302,11 +2302,12 @@ EditorBuildSettings:
   - `public static GameObject CreateFallbackModularCrate(Vector3 position, GameObject[] furniturePool)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (1519 lines)
+#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (1845 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class GameOverLeaderboardUI : MonoBehaviour`
+  - `GameOverLeaderboardUI.private struct PortalObstacleXZ`
   - `GameOverLeaderboardUI.private sealed class SharedBoardEntry`
 - **Enums:**
   - `public enum GameOverKeyAction : byte { Character = 0, Backspace = 1, Clear = 2, Submit = 3, SkipTurn = 4 }`
@@ -2322,7 +2323,13 @@ EditorBuildSettings:
   - `public const float BackingRearLocalDepthFromRoot = BackingLocalCenterZ + (BackingThicknessZ * 0.5f)`
   - `public const float BoardMountHeightMeters = 1.38f`
   - `public const float MinWallWidthMeters = 1.15f`
+  - `public const float MinUninterruptedSolidSpanMeters = 1.40f`
+  - `public const float BoardPortalLateralMarginMeters = 0.92f`
+  - `public const float ViewingCorridorWidthMeters = 1.83f`
+  - `public const float ViewingCorridorDepthMeters = 1.98f`
   - `public const float RequiredFrontStandingClearanceMeters = 1.45f`
+  - `public Vector2 centerXZ`
+  - `public float halfWidth`
   - `[Header("Keyboard Settings")] public int maxNameLength = 12`
   - `public string currentEnteredName = "SURVIVOR"`
   - `public float boardForwardDistanceMeters = 1.55f`

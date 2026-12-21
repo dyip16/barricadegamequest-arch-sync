@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T13:22:40-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ad44ee057ffc4150baf6e7a57251bd9a499bd5fe`
+- **Generated:** `2026-12-21T13:27:20-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c2c74297a84337511883b0fc01e944755f75ae40`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -11,6 +11,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c2c7429` — feat(ui): MT-77 windowless solid-wall Game Over mount & viewing corridor furniture clearance
+- **Commit SHA:** `c2c74297a84337511883b0fc01e944755f75ae40`
+- **Timestamp:** `2026-12-21T13:27:16-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ ...MT58GameOverBoardWallClearanceQAVerification.cs | 205 +++++++++++-
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      | 372 +++++++++++++++++++--
+ 3 files changed, 543 insertions(+), 38 deletions(-)
+```
 
 ### `ad44ee0` — feat(xr): MT-76 borderless zero-alpha MR WarningQuadRenderer backing
 - **Commit SHA:** `ad44ee057ffc4150baf6e7a57251bd9a499bd5fe`
@@ -401,25 +413,5 @@
  .../_Project/Scripts/XR/VRHandPoseBlender.cs       |    35 +
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |    36 +-
  13 files changed, 23004 insertions(+), 22647 deletions(-)
-```
-
-### `48e5e2b` — feat(ui): hide Lobby pods/stations outside Lobby phase & enforce project-wide Occluded3DText (bl-63 / MT-63)
-- **Commit SHA:** `48e5e2bdcc8d5cd7841db8cff04ffabd55257124`
-- **Timestamp:** `2026-12-21T09:49:42-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   532 +-
- .../Art/Materials/Mat_Occluded3DText_Default.mat   |    35 +
- .../Materials/Mat_Occluded3DText_Default.mat.meta  |     8 +
- .../MT63LobbyHideAndOccludedTextQAVerification.cs  |   294 +
- ...3LobbyHideAndOccludedTextQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    97 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 61965 ++++++++++---------
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    88 +-
- .../Gameplay/MainGameplayMatchController.cs        |   160 +-
- .../Gameplay/SessionLaunchGateController.cs        |    16 +
- .../_Project/Scripts/XR/World3DPushButton.cs       |     8 +-
- 11 files changed, 31941 insertions(+), 31264 deletions(-)
 ```
 
