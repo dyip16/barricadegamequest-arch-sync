@@ -1,14 +1,47 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T08:19:12-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `854508634c05975d03ff79d4b17d901a2a76c493`
+- **Generated:** `2026-12-21T08:26:15-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `995b5ad2d528a2c40900ddc0934980f83830c218`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Dining_Table.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Dresser.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Loveseat.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Shelf.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Side_Table.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/Plank_Oak.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab
+ M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
+ M unity/Assets/_Project/Scenes/MainGameplay.unity
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `995b5ad` — MT-58 (bl-58): Game Over scoreboard proud wall-mount clearance (0.095m + collider clamp) & QA gate
+- **Commit SHA:** `995b5ad2d528a2c40900ddc0934980f83830c218`
+- **Timestamp:** `2026-12-21T08:26:12-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ .../Editor/HardeningBatchHQAVerification.cs        |   6 +-
+ ...MT58GameOverBoardWallClearanceQAVerification.cs | 392 +++++++++++++++++++++
+ ...ameOverBoardWallClearanceQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  89 ++++-
+ 5 files changed, 486 insertions(+), 11 deletions(-)
+```
 
 ### `8545086` — MT-57 (bl-57): Pre-lobby theatrical spotlight blackout, Forward+ 3-arg cast shadows & GPU QA gate
 - **Commit SHA:** `854508634c05975d03ff79d4b17d901a2a76c493`
@@ -312,27 +345,5 @@
 ```text
  docs/project-state.json | 32 +++++++++++++++++++++++++++++++-
  1 file changed, 31 insertions(+), 1 deletion(-)
-```
-
-### `3d4b10a` — MT-38: Cross-platform VR screenshot chord (Menu/Left Secondary+Trigger & F12), full regression & fresh Quest 3/PCVR release builds
-- **Commit SHA:** `3d4b10a9f56bd39a01880cbf0b48ab4acb012396`
-- **Timestamp:** `2026-12-20T22:30:10-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            |   638 +-
- .../MT38VRScreenshotAndReleaseQAVerification.cs    |   354 +
- ...T38VRScreenshotAndReleaseQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |     8 +-
- .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     7 +-
- unity/Assets/_Project/Scenes/DevRoom.unity         | 94508 ++++++++++---------
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 50134 +++++-----
- .../Scripts/Core/StaticRegistryResetter.cs         |     1 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |     9 +-
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |    22 +-
- .../Scripts/XR/VRScreenshotCaptureController.cs    |   427 +
- .../XR/VRScreenshotCaptureController.cs.meta       |     2 +
- 13 files changed, 73494 insertions(+), 72619 deletions(-)
 ```
 
