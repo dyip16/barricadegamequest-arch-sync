@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T07:26:40-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `94c41b5b27d716a0cef592396a1b93568a6eb4a3`
+- **Generated:** `2026-12-21T07:27:42-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `89dc57801c69b9ae61d36401aa5de926214e4c27`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `89dc578` — chore(backlog): seed bl-57 (spotlight shadows/blackout), bl-58 (Game Over board wall clearance), bl-59 (13-shot screencaps)
+- **Commit SHA:** `89dc57801c69b9ae61d36401aa5de926214e4c27`
+- **Timestamp:** `2026-12-21T07:27:38-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
+```
 
 ### `94c41b5` — feat(dashboard,devops): MT-50 Release Build Manager UI and API (build/delete Quest APK & Valve Index PCVR EXE)
 - **Commit SHA:** `94c41b5b27d716a0cef592396a1b93568a6eb4a3`
@@ -438,23 +448,5 @@
  unity/Assets/_Project/Scenes/MainGameplay.unity    | 59387 ++++++++++---------
  .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |   129 +-
  9 files changed, 33797 insertions(+), 26618 deletions(-)
-```
-
-### `1f3d0ca` — MT-36 (bl-36): Isolate tactical glove finger weights in Blender 5.3 + QA Gate MT-36
-- **Commit SHA:** `1f3d0caeabe9f8c391fabe694a14d982bc2bd11e`
-- **Timestamp:** `2026-12-20T20:58:17-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/blender/player_gloves_tactical_left.blend      |   4 +-
- art/blender/player_gloves_tactical_right.blend     |   4 +-
- art/scripts/fix_tactical_glove_finger_weights.py   | 656 +++++++++++++++++++++
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |   8 +-
- .../Art/Models/player_gloves_tactical_left.fbx     |   4 +-
- .../Art/Models/player_gloves_tactical_right.fbx    |   4 +-
- .../Editor/GloveSkinningIsolationQAVerification.cs | 383 ++++++++++++
- .../GloveSkinningIsolationQAVerification.cs.meta   |   2 +
- 9 files changed, 1055 insertions(+), 11 deletions(-)
 ```
 
