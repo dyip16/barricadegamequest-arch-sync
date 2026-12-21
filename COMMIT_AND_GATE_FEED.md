@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T21:31:29-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2f74d940cf8f404de2ddbd2711f2a54b0eba33a3`
+- **Generated:** `2026-12-20T21:36:19-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `9fdc73a353e397698643e991b151f6c003bd37bb`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,35 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `9fdc73a` — MT-41 (bl-41): Modular Blender 5.3 furn_shelf, furn_dresser & furn_bed + LOD1
+- **Commit SHA:** `9fdc73a353e397698643e991b151f6c003bd37bb`
+- **Timestamp:** `2026-12-20T21:36:15-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/build_modular_storage_and_bed.py       | 422 +++++++++++++++++++++
+ dashboard/previews/complete/FURN-Bed.png           |   4 +-
+ dashboard/previews/complete/FURN-Dresser.png       |   4 +-
+ dashboard/previews/complete/FURN-Shelf.png         |   4 +-
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |   6 +-
+ .../_Project/Art/Models/LOD1/furn_bed_LOD1.fbx     |   4 +-
+ .../Art/Models/LOD1/furn_bed_LOD1.fbx.meta         |   7 +-
+ .../_Project/Art/Models/LOD1/furn_dresser_LOD1.fbx |   4 +-
+ .../Art/Models/LOD1/furn_dresser_LOD1.fbx.meta     |   7 +-
+ .../_Project/Art/Models/LOD1/furn_shelf_LOD1.fbx   |   4 +-
+ .../Art/Models/LOD1/furn_shelf_LOD1.fbx.meta       |   7 +-
+ unity/Assets/_Project/Art/Models/furn_bed.fbx      |   4 +-
+ unity/Assets/_Project/Art/Models/furn_bed.fbx.meta |  11 +-
+ unity/Assets/_Project/Art/Models/furn_dresser.fbx  |   4 +-
+ .../_Project/Art/Models/furn_dresser.fbx.meta      |  11 +-
+ unity/Assets/_Project/Art/Models/furn_shelf.fbx    |   4 +-
+ .../Assets/_Project/Art/Models/furn_shelf.fbx.meta |  11 +-
+ .../MT41ModularStorageAndBedQAVerification.cs      | 300 +++++++++++++++
+ .../MT41ModularStorageAndBedQAVerification.cs.meta |   2 +
+ 20 files changed, 789 insertions(+), 32 deletions(-)
+```
 
 ### `2f74d94` — MT-40 (bl-40): Modular Blender 5.3 furn_chair, furn_side_table & furn_dining_table + LOD1
 - **Commit SHA:** `2f74d940cf8f404de2ddbd2711f2a54b0eba33a3`
@@ -459,30 +488,5 @@
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |   109 +-
  .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |   110 +-
  37 files changed, 65983 insertions(+), 64142 deletions(-)
-```
-
-### `7d5e683` — Hardening Batch F (HB-F1..HB-F3): 3x plank HP, 0.5x zombie cadence, 5.5%/wave spawn curve, zero-GC exterior tree avoidance & QA Gate HF (4/4 PASS)
-- **Commit SHA:** `7d5e68377dd9c2bb7b5b81bea30a061fc8505819`
-- **Timestamp:** `2026-12-20T15:44:11-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |    13 +-
- docs/project-state.json                            | 17453 ++++++++++---------
- .../Editor/HardeningBatchFQAVerification.cs        |   570 +
- .../Editor/HardeningBatchFQAVerification.cs.meta   |     2 +
- .../_Project/Editor/MT14ZombieVerification.cs      |     8 +-
- .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |     8 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |     6 +-
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |     6 +-
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |     6 +-
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |     6 +-
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |     6 +-
- .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |   217 +-
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   407 +-
- .../_Project/Scripts/Core/GameTunablesConfig.cs    |    12 +-
- .../Gameplay/MainGameplayMatchController.cs        |    36 +-
- .../_Project/Scripts/Gameplay/NailableObject.cs    |    59 +-
- 16 files changed, 10160 insertions(+), 8655 deletions(-)
 ```
 

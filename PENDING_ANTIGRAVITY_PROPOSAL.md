@@ -1,33 +1,33 @@
-# QA Gate MT-40 Verification Report (`bl-40`)
+# QA Gate MT-41 Verification Report (`bl-41`)
 
-**Date:** `2026-12-20 21:31 -05:00`  
-**Ticket:** `bl-40` / `MT-40` — Modular Blender 5.3 Tables & Chair Rebuild (`furn_chair`, `furn_side_table`, `furn_dining_table` + `LOD1`) `[Art Modeling AI]`  
-**Status:** **PASS (`3/3` QA Gate MT-40 Checks + `QuestBudgetAuditor` PASS)** — Ready for user approval & `bl-41` (`MT-41`)
+**Date:** `2026-12-20 21:36 -05:00`  
+**Ticket:** `bl-41` / `MT-41` — Modular Blender 5.3 Storage & Bed Rebuild (`furn_shelf`, `furn_dresser`, `furn_bed` + `LOD1`) `[Art Modeling AI]`  
+**Status:** **PASS (`3/3` QA Gate MT-41 Checks + `QuestBudgetAuditor` PASS)** — Ready for user approval & `bl-42` (`MT-42`)
 
 ---
 
 ## Deliverables Built & Exported In Place
 
-1. **Generator Script:** `art/scripts/build_modular_tables_and_chair.py` (built on `blender_carpentry_kit.py` + `Mat_Furniture_MasterAtlas`, with >4-gon end-cap triangulation for zero FBX tangent warnings).
-2. **`furn_chair.fbx` + `LOD1/furn_chair_LOD1.fbx` + `FURN-Chair.png`:**
-   - `6` watertight `PART_*` meshes: `PART_Leg_FL`, `PART_Leg_FR`, `PART_Leg_BL`, `PART_Leg_BR`, `PART_Seat_Board`, `PART_Backrest_Tufted` (with turned finials & crimson tufted panel).
-   - `LOD0 = 900 tris` (`<= 1,200`), `LOD1 = 426 tris`, `minPivotDist = 0.320m >= 0.08m`, `.fbx.meta` GUIDs preserved (`bc8bc58dab63eb601d39163e8ad54029` / `6d9aa1f88d12c1e4faab9915af21d7e1`).
-3. **`furn_side_table.fbx` + `LOD1/furn_side_table_LOD1.fbx` + `FURN-Side_Table.png`:**
-   - `7` watertight `PART_*` meshes: `PART_Leg_FL`, `PART_Leg_FR`, `PART_Leg_BL`, `PART_Leg_BR`, `PART_Top_Plank_L`, `PART_Top_Plank_R`, `PART_Drawer_Box` (full 3D shaker drawer with turned brass knob, `0.620m` Lobby VIP Radio height).
-   - `LOD0 = 708 tris` (`<= 1,200`), `LOD1 = 336 tris`, `minPivotDist = 0.148m >= 0.08m`, `.fbx.meta` GUIDs preserved (`a30931343b1d85a186ff0f6ffb96f1db` / `f9aa6800659633c4f94a691daa38d532`).
-4. **`furn_dining_table.fbx` + `LOD1/furn_dining_table_LOD1.fbx` + `FURN-Dining_Table.png`:**
-   - `9` watertight `PART_*` meshes: `PART_Leg_FL`, `PART_Leg_FR`, `PART_Leg_BL`, `PART_Leg_BR`, `PART_Apron_Rail_L`, `PART_Apron_Rail_R` (mortise-and-tenon rails with forged wrought-iron corner brackets), `PART_Top_Board_1`, `PART_Top_Board_2`, `PART_Top_Board_3`.
-   - `LOD0 = 1,288 tris` (`<= 1,500`), `LOD1 = 614 tris`, `minPivotDist = 0.085m >= 0.08m`, `.fbx.meta` GUIDs preserved (`c0c9c83aebbc57ba788891bcf50509b8` / `6330f9b792003604da54e10d7934e165`).
-5. **Headless QA Gate Suite:** `unity/Assets/_Project/Editor/MT40ModularTablesAndChairQAVerification.cs`.
+1. **Generator Script:** `art/scripts/build_modular_storage_and_bed.py` (built on `blender_carpentry_kit.py` + `Mat_Furniture_MasterAtlas`).
+2. **`furn_shelf.fbx` + `LOD1/furn_shelf_LOD1.fbx` + `FURN-Shelf.png`:**
+   - `7` watertight `PART_*` meshes: `PART_Upright_L`, `PART_Upright_R`, `PART_Shelf_1`, `PART_Shelf_2`, `PART_Shelf_3`, `PART_Shelf_4`, `PART_Rear_CrossBrace` (with wrought-iron cross-gusset).
+   - `LOD0 = 980 tris` (`<= 2,000`), `LOD1 = 466 tris`, `minPivotDist = 0.320m >= 0.08m`, `.fbx.meta` GUIDs preserved (`80904f2f8896ffc3671c2de48c861d51` / `a91b8879952cc54459c3c75387514413`).
+3. **`furn_dresser.fbx` + `LOD1/furn_dresser_LOD1.fbx` + `FURN-Dresser.png`:**
+   - `6` watertight `PART_*` meshes: `PART_Top_Slab`, `PART_Side_L`, `PART_Side_R`, `PART_Drawer_Top`, `PART_Drawer_Mid`, `PART_Drawer_Bot` (full 3D shaker boxes with twin turned brass knobs).
+   - `LOD0 = 1,044 tris` (`<= 1,200`), `LOD1 = 498 tris`, `minPivotDist = 0.185m >= 0.08m`, `.fbx.meta` GUIDs preserved (`627e724aab37027b23eb64b0a061aa2d` / `4b65455b33313ac44a1ebaf4932c4203`).
+4. **`furn_bed.fbx` + `LOD1/furn_bed_LOD1.fbx` + `FURN-Bed.png`:**
+   - `7` watertight `PART_*` meshes: `PART_Headboard`, `PART_Footboard` (with turned finials), `PART_SideRail_L`, `PART_SideRail_R` (with iron straps), `PART_SlatDeck_Front`, `PART_SlatDeck_Rear`, `PART_Mattress_Tufted` (quilted `MattressTicking`).
+   - `LOD0 = 1,468 tris` (`<= 1,500`), `LOD1 = 698 tris`, `minPivotDist = 0.473m >= 0.08m`, `.fbx.meta` GUIDs preserved (`051c817f934139f008362ecc271ddc7f` / `8040e257b366b644387290ed995e29a0`).
+5. **Headless QA Gate Suite:** `unity/Assets/_Project/Editor/MT41ModularStorageAndBedQAVerification.cs`.
 
 ---
 
-## Verification Gate Results (`MT40_EXIT=0` — `3/3 PASS`)
-- `[PASS] MT40_01_MetaGuidPreservation`: All 3 LOD0 + 3 LOD1 `.fbx.meta` GUIDs unchanged.
-- `[PASS] MT40_02_PartsPivotsBudgetsAndMasterMat`: `furn_chair[p0=6/p1=6,names=True,tris=900/426,minDist=0.320m,nullMat=0,wrongMat=0,thumb=True]`; `furn_side_table[p0=7/p1=7,names=True,tris=708/336,minDist=0.148m,nullMat=0,wrongMat=0,thumb=True]`; `furn_dining_table[p0=9/p1=9,names=True,tris=1288/614,minDist=0.085m,nullMat=0,wrongMat=0,thumb=True]`.
-- `[PASS] MT40_03_QuestBudgetAuditorPass`: Total library triangles: `114,618` | Over-budget (>8k tris): `0` | Missing materials: `0`.
+## Verification Gate Results (`MT41_EXIT=0` — `3/3 PASS`)
+- `[PASS] MT41_01_MetaGuidPreservation`: All 3 LOD0 + 3 LOD1 `.fbx.meta` GUIDs unchanged.
+- `[PASS] MT41_02_PartsPivotsBudgetsAndMasterMat`: `furn_shelf[p0=7/p1=7,names=True,tris=980/466,minDist=0.320m,nullMat=0,wrongMat=0,thumb=True]`; `furn_dresser[p0=6/p1=6,names=True,tris=1044/498,minDist=0.185m,nullMat=0,wrongMat=0,thumb=True]`; `furn_bed[p0=7/p1=7,names=True,tris=1468/698,minDist=0.473m,nullMat=0,wrongMat=0,thumb=True]`.
+- `[PASS] MT41_03_QuestBudgetAuditorPass`: Total library triangles: `107,839` | Over-budget (>8k tris): `0` | Missing materials: `0`.
 
 ---
 
 ## Next Step Pending Approval
-- Ready to execute **`bl-41` (`MT-41` — Modular Blender 5.3 Storage & Bed Rebuild: `furn_shelf`, `furn_dresser`, `furn_bed` + `LOD1`)** on approval.
+- Ready to execute **`bl-42` (`MT-42` — Modular Blender 5.3 Upholstered Seating Rebuild: `furn_armchair`, `furn_loveseat` + `LOD1`)** on approval.
