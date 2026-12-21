@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T18:03:28-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `706cee92e298cbffdb597811c74b436893579100`
+- **Generated:** `2026-12-21T18:07:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3af2e21e6fb104662c22eb54a18c1cfa7148b545`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3af2e21` — test(qa): MT-104 15-shot Direct3D12 visual proof re-capture with Brutee stride, open-gap Squirts & dial-clear Radio
+- **Commit SHA:** `3af2e21e6fb104662c22eb54a18c1cfa7148b545`
+- **Timestamp:** `2026-12-21T18:07:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       | 155 ++++++++++++++++++---
+ 2 files changed, 138 insertions(+), 25 deletions(-)
+```
 
 ### `706cee9` — fix(anim,audio): MT-103 Brutee Walk A-pose quaternion rig repair & VIP Radio knob/dial clearance
 - **Commit SHA:** `706cee92e298cbffdb597811c74b436893579100`
@@ -340,20 +351,5 @@
  .../Scripts/UI/DarkOakPlankFrameBuilder.cs         | 244 ++++++++++++
  .../Scripts/UI/DarkOakPlankFrameBuilder.cs.meta    |   2 +
  9 files changed, 901 insertions(+), 26 deletions(-)
-```
-
-### `334b621` — feat(lighting): implement bl-87 anti-washout Screen 0 Title Card keylights & second hanging Title Card over Lobby Mirror
-- **Commit SHA:** `334b621817ffde2de9698872fe21e99cc3b61c95`
-- **Timestamp:** `2026-12-21T15:21:28-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     8 +-
- .../Art/Materials/Mat_TitleCard_Illustrated.mat    |     8 +-
- ...PreLobbyThreeKeylightsAndPinesQAVerification.cs |    63 +-
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    17 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 43255 ++++++++++---------
- .../Gameplay/SessionLaunchGateController.cs        |     6 +-
- 6 files changed, 21849 insertions(+), 21508 deletions(-)
 ```
 

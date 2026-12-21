@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `706cee92e298cbffdb597811c74b436893579100`
-> - **Generated Timestamp:** `2026-12-21T18:03:28-05:00`
+> - **Parent Private Commit:** `3af2e21e6fb104662c22eb54a18c1cfa7148b545`
+> - **Generated Timestamp:** `2026-12-21T18:07:26-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -886,7 +886,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Game Over Wall Clearance Verification (QA Gate MT-58)", false, 258)] public static void RunQAGateMT58()`
 
-#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1810 lines)
+#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1921 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
