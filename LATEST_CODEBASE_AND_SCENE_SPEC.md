@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `65777c5290c5a063db6d834271e8b54da1aa86e4`
-> - **Generated Timestamp:** `2026-12-21T17:01:03-05:00`
+> - **Parent Private Commit:** `43025f312a651358c616332bec3c3873890692c2`
+> - **Generated Timestamp:** `2026-12-21T17:10:43-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -878,7 +878,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Pre-Lobby Spotlight Shadow & Blackout Verification (QA Gate MT-57)", false, 257)] public static void RunQAGateMT57()`
 
-#### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (825 lines)
+#### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (863 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1781,7 +1781,7 @@ EditorBuildSettings:
   - `public static AcousticReverbProfile GetProfile(AcousticEnvironmentType env)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `Start`, `Update`
 
-#### `Assets/_Project/Scripts/Audio/VIPRadioInteractiveTuner.cs` (839 lines)
+#### `Assets/_Project/Scripts/Audio/VIPRadioInteractiveTuner.cs` (924 lines)
 - **Namespace:** `BarricadeGameQuest.Audio`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1796,6 +1796,7 @@ EditorBuildSettings:
   - `public const string TuneButtonBezelObjectName = "VIPRadio_TuneButtonBezel"`
   - `public const string DialNeedleObjectName = "VIPRadio_DialNeedle"`
   - `public const string StationLabelObjectName = "VIPRadio_StationLabel"`
+  - `public const string StationLabelBackingObjectName = "VIPRadio_StationLabelBacking"`
   - `public const string TunerRootObjectName = "VIPRadio_TunerUI"`
   - `public const float RadioChassisTopLocalY = 0.2569f`
   - `[Header("Tuning Mode & Authority")] public bool allowPlayerTuning = true`
@@ -1823,6 +1824,7 @@ EditorBuildSettings:
   - `public GameObject TuneButtonBezel { get; }`
   - `public Transform DialNeedle { get; }`
   - `public TextMesh StationLabel { get; }`
+  - `public GameObject StationLabelBacking { get; }`
   - `public RadioDialStopKind CurrentStopKind { get; }`
   - `public int CurrentStopIndex { get; }`
   - `public int TotalDialStops { get; }`
@@ -2413,7 +2415,7 @@ EditorBuildSettings:
   - `public static GameObject CreateFallbackModularCrate(Vector3 position, GameObject[] furniturePool)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (2352 lines)
+#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (2420 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2505,6 +2507,8 @@ EditorBuildSettings:
   - `public void PressReplay()`
   - `public void PressReturnToLobby()`
   - `public void RebuildFlankingHighlightCards()`
+  - `public static float ComputeWcagRelativeLuminance(Color srgb)`
+  - `public static float ComputeWcagContrastRatio(Color a, Color b)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/Gameplay/InteractiveStationReactiveAnimator.cs` (187 lines)
@@ -3166,7 +3170,7 @@ EditorBuildSettings:
   - `public void ReturnNail(Transform nailTransform)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2330 lines)
+#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2356 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3210,7 +3214,7 @@ EditorBuildSettings:
   - `public Vector3 radioCounterLocalEulerAngles = new Vector3(0f, -18f, 0f)`
   - `public float maxDriftBeforeResyncSeconds = 0.04f`
   - `public float forcefieldRadiusMeters = 1.15f`
-  - `public Color forcefieldIdleColor = new Color(0.25f, 0.85f, 1.0f, 0.045f)`
+  - `public Color forcefieldIdleColor = new Color(0.25f, 0.85f, 1.0f, 0.0f)`
   - `public Color forcefieldRepelColor = new Color(1.0f, 0.52f, 0.18f, 0.34f)`
   - `public bool IsShoppingActive { get; private set; }`
   - `public int ActiveStationCount { get; }`

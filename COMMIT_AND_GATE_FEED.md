@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T17:01:03-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `65777c5290c5a063db6d834271e8b54da1aa86e4`
+- **Generated:** `2026-12-21T17:10:43-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `43025f312a651358c616332bec3c3873890692c2`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `43025f3` — feat(ui): implement bl-99 Game Over ribbon contrast/badges & Pop-Up Shop mini-radio/seam polish
+- **Commit SHA:** `43025f312a651358c616332bec3c3873890692c2`
+- **Timestamp:** `2026-12-21T17:10:39-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   5 +-
+ ...MT58GameOverBoardWallClearanceQAVerification.cs |  40 ++++++-
+ .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |  91 ++++++++++++++-
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      | 128 ++++++++++++++++-----
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  52 ++++++---
+ 5 files changed, 267 insertions(+), 49 deletions(-)
+```
 
 ### `65777c5` — fix(ui): MT-98 Fredoka3DMeshText left-handed front-cap winding, clean hole triangulation & GPU pixel proof
 - **Commit SHA:** `65777c5290c5a063db6d834271e8b54da1aa86e4`
@@ -306,20 +320,5 @@
  .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |   789 +-
  .../Scripts/Testing/DevRoomUsableShopStation.cs    |   134 +-
  6 files changed, 23737 insertions(+), 22807 deletions(-)
-```
-
-### `8549717` — feat(multiplayer): enforce unanimous Pop-Up Shop Ready-Vote quorum with live tally & unvote (MT-82 / bl-82)
-- **Commit SHA:** `8549717594c41a96bb1393e2de71e604a37b51d4`
-- **Timestamp:** `2026-12-21T14:15:02-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- .../MT16NetworkedWaveAndCombatVerification.cs      |  36 +++-
- .../Editor/MT17ShopAndGrabOwnershipVerification.cs |  46 +++++
- .../Scripts/Core/VFXAndEntityPoolManager.cs        |   2 +-
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  68 ++++++--
- .../_Project/Scripts/Gameplay/WaveManager.cs       | 190 ++++++++++++++++++++-
- 6 files changed, 320 insertions(+), 30 deletions(-)
 ```
 
