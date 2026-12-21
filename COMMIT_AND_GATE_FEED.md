@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T07:42:41-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5e6c8a141fe55882a4cb9424c6b01f2c55d1ee7b`
+- **Generated:** `2026-12-21T07:48:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3996c1d89030d4a0112ddc90f0bbde98da08fa08`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3996c1d` — feat(xr,weapons): MT-53 starter Nail Gun handle grip calibration and 5-finger glove wrap alignment
+- **Commit SHA:** `3996c1d89030d4a0112ddc90f0bbde98da08fa08`
+- **Timestamp:** `2026-12-21T07:48:23-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   6 +-
+ .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   2 +-
+ .../MT53NailGunGripAlignmentQAVerification.cs      | 263 +++++++++++++++++++++
+ .../MT53NailGunGripAlignmentQAVerification.cs.meta |   2 +
+ .../Editor/WeaponDefinitionAssetGenerator.cs       |  14 +-
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   2 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 122 +++++-----
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  50 ++--
+ 8 files changed, 368 insertions(+), 93 deletions(-)
+```
 
 ### `5e6c8a1` — feat(gameplay,art): MT-52 flush barricade nail collar pivot, outer-face snapping, and 3-hit hammer progression
 - **Commit SHA:** `5e6c8a141fe55882a4cb9424c6b01f2c55d1ee7b`
@@ -413,35 +430,5 @@
  .../MT41ModularStorageAndBedQAVerification.cs      | 300 +++++++++++++++
  .../MT41ModularStorageAndBedQAVerification.cs.meta |   2 +
  20 files changed, 789 insertions(+), 32 deletions(-)
-```
-
-### `2f74d94` — MT-40 (bl-40): Modular Blender 5.3 furn_chair, furn_side_table & furn_dining_table + LOD1
-- **Commit SHA:** `2f74d940cf8f404de2ddbd2711f2a54b0eba33a3`
-- **Timestamp:** `2026-12-20T21:31:24-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/blender_carpentry_kit.py               |   9 +-
- art/scripts/build_modular_tables_and_chair.py      | 426 +++++++++++++++++++++
- dashboard/previews/complete/FURN-Chair.png         |   4 +-
- dashboard/previews/complete/FURN-Dining_Table.png  |   4 +-
- dashboard/previews/complete/FURN-Side_Table.png    |   4 +-
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |   6 +-
- .../_Project/Art/Models/LOD1/furn_chair_LOD1.fbx   |   4 +-
- .../Art/Models/LOD1/furn_chair_LOD1.fbx.meta       |   7 +-
- .../Art/Models/LOD1/furn_dining_table_LOD1.fbx     |   4 +-
- .../Models/LOD1/furn_dining_table_LOD1.fbx.meta    |   7 +-
- .../Art/Models/LOD1/furn_side_table_LOD1.fbx       |   4 +-
- .../Art/Models/LOD1/furn_side_table_LOD1.fbx.meta  |   7 +-
- unity/Assets/_Project/Art/Models/furn_chair.fbx    |   4 +-
- .../Assets/_Project/Art/Models/furn_chair.fbx.meta |  11 +-
- .../_Project/Art/Models/furn_dining_table.fbx      |   4 +-
- .../_Project/Art/Models/furn_dining_table.fbx.meta |  11 +-
- .../Assets/_Project/Art/Models/furn_side_table.fbx |   4 +-
- .../_Project/Art/Models/furn_side_table.fbx.meta   |  11 +-
- .../MT40ModularTablesAndChairQAVerification.cs     | 301 +++++++++++++++
- ...MT40ModularTablesAndChairQAVerification.cs.meta |   2 +
- 21 files changed, 800 insertions(+), 35 deletions(-)
 ```
 

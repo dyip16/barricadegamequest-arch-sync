@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `5e6c8a141fe55882a4cb9424c6b01f2c55d1ee7b`
-> - **Generated Timestamp:** `2026-12-21T07:42:41-05:00`
+> - **Parent Private Commit:** `3996c1d89030d4a0112ddc90f0bbde98da08fa08`
+> - **Generated Timestamp:** `2026-12-21T07:48:26-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`167` Scripts)
+### 2.2 Complete C# Script API Specifications (`168` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -824,6 +824,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Flush Barricade Nail Seating Verification (QA Gate MT-52)", false, 252)] public static void RunQAGateMT52()`
 
+#### `Assets/_Project/Editor/MT53NailGunGripAlignmentQAVerification.cs` (264 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT53NailGunGripAlignmentQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Nail Gun Handle Grip Alignment Verification (QA Gate MT-53)", false, 253)] public static void RunQAGateMT53()`
+
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.XR`
@@ -887,7 +895,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Valve Index PCVR Package", false, 54)] public static void BuildValveIndexPcvrPackage()`
   - `public static void CreateValveIndexTestScene()`
 
-#### `Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (523 lines)
+#### `Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (529 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4712,7 +4720,7 @@ EditorBuildSettings:
   - `public void ReleaseHeld()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `LateUpdate`, `OnEnable`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/VRHandPoseBlender.cs` (1303 lines)
+#### `Assets/_Project/Scripts/XR/VRHandPoseBlender.cs` (1305 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**
@@ -5414,7 +5422,7 @@ EditorBuildSettings:
   - `fireSfxName`: `nailgun_fire`
   - `dryFireSfxName`: `weapon_dry_fire`
   - `naturalWristTiltDegrees`: `13`
-  - `attachPointLocalPos`: `{x: 0, y: -0.022, z: -0.02}`
+  - `attachPointLocalPos`: `{x: 0, y: -0.028, z: -0.022}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0.065, z: 0.25}`
   - `ejectionPortLocalPos`: `{x: 0.045, y: 0.18, z: 0.14}`
@@ -5819,14 +5827,14 @@ EditorBuildSettings:
     - `VRHolsterableItem`: `definition=Assets/_Project/Data/Weapons/WeaponDef_NailGun.asset, weaponInstance=BarricadeGameQuest.Gameplay.Weapons.VRWeaponInstance on 'Weapon_NailGun', preferredSlot=0, canHolsterInAnyEmptySlot=1, isPermanentPersonalTool=1, ownerClientId=0, holsteredSocketLocalEuler={x: 76, y: 0, z: 0}`
     - **`WeaponVisualRecoilPivot`**
       - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/nail_gun.fbx`
-      - **`AttachPoint`** `pos={x: 0, y: -0.022, z: -0.02}`
+      - **`AttachPoint`** `pos={x: 0, y: -0.028, z: -0.022}`
       - **`MuzzlePoint`** `pos={x: 0, y: 0.065, z: 0.25}`
       - **`EjectionPort`** `pos={x: 0.045, y: 0.18, z: 0.14}`
     - **`CompoundColliders`**
       - **`Col_HousingNose`** `pos={x: 0, y: 0.105, z: 0.095}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.088, y: 0.15, z: 0.305}`
-      - **`Col_Grip`** `pos={x: 0, y: -0.018, z: -0.018}` — `BoxCollider`
-        - `BoxCollider`: `isTrigger=0, size={x: 0.048, y: 0.155, z: 0.064}`
+      - **`Col_Grip`** `pos={x: 0, y: -0.028, z: -0.022}` — `BoxCollider`
+        - `BoxCollider`: `isTrigger=0, size={x: 0.044, y: 0.145, z: 0.062}`
       - **`Col_Magazine`** `pos={x: 0, y: -0.055, z: 0.085}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.038, y: 0.052, z: 0.21}`
 
