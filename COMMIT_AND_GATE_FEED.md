@@ -1,33 +1,27 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T08:26:20-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `995b5ad2d528a2c40900ddc0934980f83830c218`
+- **Generated:** `2026-12-21T08:33:41-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ddb0f0f65007e4b64e5e237e4de2cc5aa9898ca3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Dining_Table.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Dresser.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Loveseat.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Shelf.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Side_Table.prefab
- M unity/Assets/_Project/Prefabs/Furniture/Plank_Oak.prefab
- M unity/Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab
- M unity/Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab
- M unity/Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab
- M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
- M unity/Assets/_Project/Scenes/MainGameplay.unity
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ddb0f0f` — MT-59 (bl-59): Automated 13-shot 1920x1080 GPU visual proof screencap suite & MANIFEST verification
+- **Commit SHA:** `ddb0f0f65007e4b64e5e237e4de2cc5aa9898ca3`
+- **Timestamp:** `2026-12-21T08:33:38-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ scripts/capture-qa-screencaps.ps1                  |  50 ++
+ .../Editor/MT59VisualProofScreencapRunner.cs       | 676 +++++++++++++++++++++
+ .../Editor/MT59VisualProofScreencapRunner.cs.meta  |   2 +
+ 4 files changed, 733 insertions(+), 3 deletions(-)
+```
 
 ### `995b5ad` — MT-58 (bl-58): Game Over scoreboard proud wall-mount clearance (0.095m + collider clamp) & QA gate
 - **Commit SHA:** `995b5ad2d528a2c40900ddc0934980f83830c218`
@@ -335,15 +329,5 @@
  .../Scripts/Audio/VIPRadioPlaylistConfig.cs        | 119 ++++
  .../Scripts/Audio/VIPRadioPlaylistConfig.cs.meta   |   2 +
  19 files changed, 1946 insertions(+), 23 deletions(-)
-```
-
-### `abc3496` — Seed-BL45-47: Insert VIP Radio playlist, Dashboard Music Manager & spatial radio backlog tasks (bl-45..bl-47) ahead of bl-38
-- **Commit SHA:** `abc349665e9cddbaa60fb9bdb4f8aa5084f05427`
-- **Timestamp:** `2026-12-20T22:31:43-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 32 +++++++++++++++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
 ```
 
