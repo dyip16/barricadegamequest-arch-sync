@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T07:21:44-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3bd84c519c10b1478da06eadc5eb481ea41bd076`
+- **Generated:** `2026-12-21T07:26:40-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `94c41b5b27d716a0cef592396a1b93568a6eb4a3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `94c41b5` — feat(dashboard,devops): MT-50 Release Build Manager UI and API (build/delete Quest APK & Valve Index PCVR EXE)
+- **Commit SHA:** `94c41b5b27d716a0cef592396a1b93568a6eb4a3`
+- **Timestamp:** `2026-12-21T07:26:36-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js            | 174 +++++++++++++++++++-
+ dashboard/index.html        |  79 ++++++++-
+ dashboard/styles.css        |  76 +++++++++
+ docs/project-state.json     |   6 +-
+ scripts/start-dashboard.ps1 | 390 +++++++++++++++++++++++++++++++++++++++++++-
+ 5 files changed, 710 insertions(+), 15 deletions(-)
+```
 
 ### `3bd84c5` — feat(art,xr): MT-49 hazard gloves Blender 5.3 finger-weight isolation and live swap pose re-bind
 - **Commit SHA:** `3bd84c519c10b1478da06eadc5eb481ea41bd076`
@@ -442,23 +456,5 @@
  .../Editor/GloveSkinningIsolationQAVerification.cs | 383 ++++++++++++
  .../GloveSkinningIsolationQAVerification.cs.meta   |   2 +
  9 files changed, 1055 insertions(+), 11 deletions(-)
-```
-
-### `e784f44` — feat(ui): MT-35 single-pod lobby UI deduplication, single active headset controller card & high-contrast framed readability
-- **Commit SHA:** `e784f4464e9ba039583d5b5796c987b97522d3d7`
-- **Timestamp:** `2026-12-20T20:45:10-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            |     6 +-
- .../Editor/MT21LobbyFireDevRoomVerification.cs     |     6 +-
- ...5SinglePodLobbyUIDeduplicationQAVerification.cs |   335 +
- ...lePodLobbyUIDeduplicationQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    22 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 51514 +++++++++----------
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   275 +-
- .../Gameplay/LobbyInteractivePanelsController.cs   |   457 +-
- 9 files changed, 25964 insertions(+), 26654 deletions(-)
 ```
 
