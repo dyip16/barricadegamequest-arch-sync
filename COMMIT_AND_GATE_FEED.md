@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-20T22:30:14-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3d4b10a9f56bd39a01880cbf0b48ab4acb012396`
+- **Generated:** `2026-12-20T22:31:47-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `abc349665e9cddbaa60fb9bdb4f8aa5084f05427`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -10,6 +10,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `abc3496` — Seed-BL45-47: Insert VIP Radio playlist, Dashboard Music Manager & spatial radio backlog tasks (bl-45..bl-47) ahead of bl-38
+- **Commit SHA:** `abc349665e9cddbaa60fb9bdb4f8aa5084f05427`
+- **Timestamp:** `2026-12-20T22:31:43-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 32 +++++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
+```
 
 ### `3d4b10a` — MT-38: Cross-platform VR screenshot chord (Menu/Left Secondary+Trigger & F12), full regression & fresh Quest 3/PCVR release builds
 - **Commit SHA:** `3d4b10a9f56bd39a01880cbf0b48ab4acb012396`
@@ -493,18 +503,5 @@
  docs/MASTER_GDD.md      |  7 ++++---
  docs/project-state.json | 19 +++++++++++++------
  2 files changed, 17 insertions(+), 9 deletions(-)
-```
-
-### `ebd630a` — Phase 8 RB-01/RB-02: Quest 3 ARM64 APK + Valve Index PCVR release packaging & OpenXR MetaQuestFeature fix
-- **Commit SHA:** `ebd630a6787e078b433f70ba8b3e36bfcede862a`
-- **Timestamp:** `2026-12-20T18:14:21-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     7 +-
- docs/project-state.json                            | 17686 ++++++++++---------
- .../XR/Settings/OpenXR Package Settings.asset      |     2 +-
- .../_Project/Editor/QuestProjectConfigurator.cs    |    14 +-
- 4 files changed, 8965 insertions(+), 8744 deletions(-)
 ```
 
