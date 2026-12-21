@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T06:20:19-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2692d2b80fe197d9607775dee657eb4c3789a229`
+- **Generated:** `2026-12-21T06:27:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5dbf81d89e62eca9a2be536396c618cca409306b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5dbf81d` — chore(backlog): seed bl-51 (MT-51 cast shadows) and bl-52 (MT-52 12-shot GPU screencaps)
+- **Commit SHA:** `5dbf81d89e62eca9a2be536396c618cca409306b`
+- **Timestamp:** `2026-12-21T06:27:40-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+```
 
 ### `2692d2b` — chore(backlog): seed bl-48, bl-49, and bl-50 (MT-48..MT-50)
 - **Commit SHA:** `2692d2b80fe197d9607775dee657eb4c3789a229`
@@ -458,21 +468,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |  49 +--
  .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 289 ++++++++++++++----
  11 files changed, 718 insertions(+), 153 deletions(-)
-```
-
-### `b932601` — feat(xr): MT-31 Full-VR interior lighting, front-face winding, ceiling shadow fix & generator wiring (bl-31)
-- **Commit SHA:** `b93260124c5dbb90a39c996774b8af0fed1281e8`
-- **Timestamp:** `2026-12-20T19:47:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    10 +-
- .../MT31InteriorLightingAndWiringQAVerification.cs |   390 +
- ...InteriorLightingAndWiringQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    20 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 43346 +++++++++----------
- .../Scripts/Gameplay/BonusObjectiveManager.cs      |   141 +-
- .../Scripts/XR/ProceduralVRRoomGenerator.cs        |   246 +-
- 7 files changed, 22437 insertions(+), 21718 deletions(-)
 ```
 
