@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `5e595ce1b9a3764e4860c74303678514dfb102b6`
-> - **Generated Timestamp:** `2026-12-21T08:01:30-05:00`
+> - **Parent Private Commit:** `7d83e45ba36a0ffe1c47da0eab1cc4407b535e73`
+> - **Generated Timestamp:** `2026-12-21T08:09:06-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -279,7 +279,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`170` Scripts)
+### 2.2 Complete C# Script API Specifications (`171` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -853,6 +853,19 @@ EditorBuildSettings:
   - `public static class MT55FlatPlanksAndSillFreeWindowsQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Verification/Run QA Gate MT-55 (Flat Planks & Sill-Free Windows)", false, 255)] public static void RunQAGateMT55()`
+
+#### `Assets/_Project/Editor/MT56StarterFurnitureStagingQAVerification.cs` (367 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT56StarterFurnitureStagingQAVerification`
+  - `MT56StarterFurnitureStagingQAVerification.private struct SeedScenario`
+- **Public / Serialized Fields & Properties:**
+  - `public int seed`
+  - `public VRRoomTheme theme`
+  - `public int playerCount`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Verification/Run QA Gate MT-56 (Staged Starter Furniture)", false, 256)] public static void RunQAGateMT56()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2408,7 +2421,7 @@ EditorBuildSettings:
   - `public static int CountStaleEntries()`
   - `public static void RegisterDetachedPart(NailableObject part)`
 
-#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2129 lines)
+#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2156 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3208,16 +3221,38 @@ EditorBuildSettings:
   - `public void InitializeCaches()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/VirtualFurnitureSpawner.cs` (307 lines)
+#### `Assets/_Project/Scripts/Gameplay/VirtualFurnitureSpawner.cs` (1121 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class VirtualFurnitureSpawner : MonoBehaviour`
+  - `VirtualFurnitureSpawner.private struct FurnitureFootprint`
+  - `VirtualFurnitureSpawner.private struct PlacedFurnitureRecord`
+- **Enums:**
+  - `VirtualFurnitureSpawner.private enum FurnitureKind { Chair = 0, SideTable = 1, Armchair = 2, Shelf = 3, Dresser = 4, DiningTable = 5, Loveseat = 6, Bed = 7 }`
 - **Public / Serialized Fields & Properties:**
   - `[Header("Canonical Modular Furniture Prefabs (FURN_*.prefab)")] public GameObject[] furniturePrefabs`
   - `[Header("Spawn Bounds (Relative to Room Origin)")] [SerializeField] private Vector2 roomHalfExtents = new Vector2(2.2f, 2.2f)`
   - `[SerializeField] private float clearanceRadius = 0.65f`
   - `[SerializeField] private int furniturePerWave = 3`
+  - `public const float PortalClearanceMeters = 1.15f`
+  - `public const float ArchwayClearanceMeters = 1.20f`
+  - `public const float KeepOutPointClearanceMeters = 1.25f`
+  - `public const float UnpairedFootprintGapMeters = 0.35f`
+  - `public FurnitureKind kind`
+  - `public GameObject prefab`
+  - `public float halfWidth`
+  - `public float halfDepth`
+  - `public float minLocalY`
+  - `public bool wallBacked`
+  - `public int cellId`
+  - `public int pairGroupId`
+  - `public Vector2 centerXZ`
+  - `public Vector2 rightXZ`
+  - `public Vector2 forwardXZ`
+  - `public float halfWidth`
+  - `public float halfDepth`
+  - `public FurnitureKind kind`
   - `public IReadOnlyList<GameObject> ActiveFurniture { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void SetMultiRoomFloorplan(VRMultiRoomFloorplan floorplan)`
@@ -3226,6 +3261,7 @@ EditorBuildSettings:
   - `public void SetMRFloorPolygonConstraint(IReadOnlyList<Vector2> polygonXZ)`
   - `public void ClearMRFloorPolygonConstraint()`
   - `public void ClearSpawnedFurniture()`
+  - `public int SpawnStarterPlayspaceFurniture( int matchSeed, VRRoomTheme theme, int playerCount, IReadOnlyList<Vector3> occupiedKeepOutPoints = null)`
   - `public void SpawnWaveFurniture(int countOverride = -1)`
 
 #### `Assets/_Project/Scripts/Gameplay/WaveManager.cs` (842 lines)

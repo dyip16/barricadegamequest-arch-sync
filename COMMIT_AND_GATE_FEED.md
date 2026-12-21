@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T08:01:30-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5e595ce1b9a3764e4860c74303678514dfb102b6`
+- **Generated:** `2026-12-21T08:09:06-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7d83e45ba36a0ffe1c47da0eab1cc4407b535e73`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7d83e45` — MT-56 (bl-56): Deterministic seeded 4-6 staged starter furniture across multi-room Full-VR & NGO server authority
+- **Commit SHA:** `7d83e45ba36a0ffe1c47da0eab1cc4407b535e73`
+- **Timestamp:** `2026-12-21T08:09:02-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  12 +-
+ .../MT56StarterFurnitureStagingQAVerification.cs   | 366 +++++++++
+ ...56StarterFurnitureStagingQAVerification.cs.meta |   2 +
+ .../Gameplay/MainGameplayMatchController.cs        |  33 +-
+ .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    | 886 ++++++++++++++++++++-
+ 5 files changed, 1255 insertions(+), 44 deletions(-)
+```
 
 ### `5e595ce` — MT-55 (bl-55): Flat loose floor starter planks, sill-free 4-sided window outlines & zero starter board drift
 - **Commit SHA:** `5e595ce1b9a3764e4860c74303678514dfb102b6`
@@ -388,31 +402,5 @@
  .../Scripts/Gameplay/SurfaceDecalManager.cs        |   106 +-
  .../Scripts/Gameplay/WoodDamageCrackVisualizer.cs  |    59 +-
  76 files changed, 75325 insertions(+), 75943 deletions(-)
-```
-
-### `e9162af` — MT-43: Localized piece-by-piece break + heavy shatter, 1:1 PART_* sync & LOD1 guard (33/33 PASS)
-- **Commit SHA:** `e9162afc063850e12a68be2bf5378ecf993121c0`
-- **Timestamp:** `2026-12-20T21:50:32-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |   6 +-
- .../Editor/BreakableFurniturePrefabBuilder.cs      | 102 +++--
- .../Editor/HardeningBatchGQAVerification.cs        |  44 +-
- .../MT43ModularFurnitureBreakQAVerification.cs     | 449 +++++++++++++++++++
- ...MT43ModularFurnitureBreakQAVerification.cs.meta |   2 +
- .../Prefabs/Furniture/FURN_Armchair.prefab         | 292 +++++++++----
- .../_Project/Prefabs/Furniture/FURN_Bed.prefab     | 370 ++++++++++++----
- .../_Project/Prefabs/Furniture/FURN_Chair.prefab   | 312 ++++++++++----
- .../Prefabs/Furniture/FURN_Dining_Table.prefab     | 480 +++++++++++++++++----
- .../_Project/Prefabs/Furniture/FURN_Dresser.prefab | 338 +++++++++++----
- .../Prefabs/Furniture/FURN_Loveseat.prefab         | 400 +++++++++++++----
- .../_Project/Prefabs/Furniture/FURN_Shelf.prefab   | 368 ++++++++++++----
- .../Prefabs/Furniture/FURN_Side_Table.prefab       | 414 ++++++++++++++----
- .../Prefabs/Furniture/SPECIAL_Drop_Crate.prefab    | 116 +++--
- .../Scripts/Gameplay/ModularBreakableFurniture.cs  | 361 ++++++++++++++--
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  12 +-
- 17 files changed, 3304 insertions(+), 763 deletions(-)
 ```
 
