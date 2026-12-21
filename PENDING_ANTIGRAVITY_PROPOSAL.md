@@ -1,34 +1,32 @@
-# QA Gate MT-56 — Randomized 4–6 Staged Starter Furniture (`bl-56`)
+# QA Gate MT-57 (`bl-57`) — Pre-Lobby Theatrical Spotlight Blackout & Real-Time Cast Shadows
 
-- **Status:** **PASS (`MT-56` `5/5`, `MT-33` `5/5`, `QuestBudgetAuditor` `82/82`, `MT-23` Suite 9 `6/6`, `0` CS Errors/Warnings)**
-- **Backlog Item:** `bl-56` (`MT-56`) — marked `"done"` in `docs/project-state.json` (`UTF-8 BOM = False`)
-- **Files Modified / Created:**
-  - `unity/Assets/_Project/Scripts/Gameplay/VirtualFurnitureSpawner.cs`
-  - `unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs`
-  - `unity/Assets/_Project/Editor/MT56StarterFurnitureStagingQAVerification.cs` *(NEW)*
-  - `docs/project-state.json`
+**Status:** `PASS` (`19/19` combined checks across `MT-57`, `MT-34`, `MT-51`, `QuestBudgetAuditor`, and `MT-23` Suite 9; `0` CS errors/warnings; `0` shader errors)
 
-## Key Changes
-1. **Seeded Interior Room-Staging Planner (`VirtualFurnitureSpawner.SpawnStarterPlayspaceFurniture`):**
-   - Picks `4` to `6` pieces (`rng.Next(4, 7)`) from the 8 canonical `FURN_*` prefabs with `FURN_Bed` strictly capped at `<= 1` per match and theme-sensible weights (`LivingRoom`/`Cabin` domestic vs. `Warehouse`/`Basement` storage/workbench/break-corner).
-   - Distributes pieces proportionally across non-hallway `VRMultiRoomFloorplan` cells (`2–3` pieces guaranteed in Room 0, remainder spread across connected multiplayer rooms).
-   - **Wall-Backed Placement:** Aligns `FURN_Shelf`, `FURN_Dresser`, `FURN_Bed`, and `FURN_Loveseat` flush & parallel against unobstructed `VRInteriorWallSegment`s (`backOffset = wallHalfThick + halfDepth + 0.08m`, aligned `0.00°` to `inwardNormal`).
-   - **Cohesive Functional Groupings:** Pairs `FURN_Dining_Table` with `1–2` tucked facing `FURN_Chair`s (`0.60–0.75m`) and pairs `FURN_Loveseat`/`FURN_Armchair` with adjacent `FURN_Side_Table`.
-   - **Strict Keep-Outs & OBB SAT Clearance:** Enforces `>= 1.15m` exterior portal clearance, `>= 1.20m` interior archway clearance, `>= 1.25m` player spawn & Room 0 loose starter plank/tool keep-out clearance, `>= 0.35m` unpaired OBB XZ gap, flush `floorY` resting height, and `ShadowCastingMode.On`.
-   - **Strict NGO Server Authority:** Enforces `if (NetworkManager.Singleton.IsListening && !NetworkManager.Singleton.IsServer) return 0;` and calls `netObj.Spawn(true)` on Server/Host so clients receive replicated `FURN_*` instances with `0` local duplicates.
-2. **Match-Start & Cleanup Wiring (`MainGameplayMatchController.cs`):**
-   - Wired Full-VR `HandleSpawnWave1StarterKit` to pass `_activeMatchRoomSeed`, `ActiveBlueprint.theme`, `playerCount`, and Room 0 keep-out points to `SpawnStarterPlayspaceFurniture`, with full `ClearSpawnedFurniture()` cleanup on Game Over / Return to Lobby.
+## Changes Implemented
+1. **`ComicHorrorToon.shader` (`BarricadeGameQuest/ComicHorrorToon`):**
+   - Added global `float _GlobalTheatricalDarkness;` (defaults to `0.0` when unset) scaling `_AmbientLift`, unlit self-shadow base, rim/crease ink, and `ComicInkOutline` pass by `(1.0 - saturate(_GlobalTheatricalDarkness))` so unlit Cabin surfaces outside the pre-lobby spotlight cone render at true `0.00000` pitch black while normal Lobby & Wave 1..N gameplay (`_GlobalTheatricalDarkness == 0`) remains 100% untouched.
+   - Upgraded `_ADDITIONAL_LIGHTS` loops (Mode 0/1 Comic/Smooth and Mode 2 Gritty) to URP 17.3 Forward+ / Forward unified `LIGHT_LOOP_BEGIN` / `LIGHT_LOOP_END` (`#pragma multi_compile _ _FORWARD_PLUS`) using the 3-argument `GetAdditionalLight(lightIndex, IN.positionWS, half4(1,1,1,1))` so real-time spotlight `shadowAttenuation` renders crisply on both Quest 3 Forward (`Mobile_Renderer`) and Valve Index PCVR Forward+ (`PC_Renderer`), clamping attenuated light color (`addLight.color * addAtten`) to `_MaxLightIntensity` so spotlight/point intensities propagate accurately across distance.
+   - Added `#pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW` and `_LightPosition` bias handling in `ShadowCaster` pass for accurate punctual spotlight shadow maps.
+2. **`SessionLaunchGateController.cs`:**
+   - Sets `_GlobalTheatricalDarkness = 1f`, `AmbientMode.Flat`, `ambientLight = Color.black`, `ambientIntensity = 0f`, `reflectionIntensity = 0f`, `skybox = null`, and hides distant Cabin emissives/outdoor yard props (`ExteriorYard_BeyondReach`, `GlowingEmbers`, `LanternGlow`) during `Screen 0..4`.
+   - Positions `GateTheatricalSpotlight` cleanly below `Cabin_Rafter` (`y = 3.15m`) above and in front of the 3D Title Card (`ShadowCastingMode.On` on all diorama renderers) with `LightShadows.Soft`, `shadowStrength = 0.92f`, `shadowNearPlane = 0.15f`, `shadowBias = 0.02f`, `shadowNormalBias = 0.25f`.
+   - Smoothly lerps `_GlobalTheatricalDarkness` `1f -> 0f` across `CabinRevealDurationSeconds` (`1.80s`) and forces `GateTheatricalSpotlight.shadows = LightShadows.None`, `enabled = false`, and `_GlobalTheatricalDarkness = 0f` upon completion, MR handoff, `OnDisable`, `OnDestroy`, and `ResetStaticState` (`0` active additional shadow casters in Lobby or Wave 1..N).
+3. **`Mobile_RPAsset.asset`:**
+   - Enabled `m_AdditionalLightShadowsSupported: 1` (`512` medium tier) and `m_PrefilteringModeAdditionalLightShadows: 2` strictly for the pre-lobby spotlight while `SessionLaunchGateController`, `MT-51`, and `MT-57` enforce `0` active additional shadow-casting lights in Lobby & Wave 1..N gameplay.
+4. **Verification Suites (`MT57PreLobbySpotlightShadowAndBlackoutQAVerification.cs`, `MT34`, `MT51`):**
+   - Added GPU `RunQAGateMT57` and aligned `MT-34` / `MT-51` additional-light shadow assertions.
 
-## Verification Gate Results
-- **`RunQAGateMT56` (`5/5 PASS` across `12` seeds, Singleplayer `1p` + Multiplayer `2p/4p`, all 4 themes, `60` physics steps each):**
-  - `MT56_1_CountRange4To6DiversityAndBedCap`: `prefabs=8/8`, `diversity(4,5,6)=True`, `bedCapOk=True`, counts `[5,4,5,6,6,5,5,5,5,6,6,5]`.
-  - `MT56_2_ZeroOverlapsAndZeroTippedAfter60PhysicsSteps`: `63` pieces, `0` overlaps, `0` tipped (`worstTilt = 0.00°`).
-  - `MT56_3_PortalArchwayAndPlayerSpawnKeepOutClearances`: `minPortal = 1.39m` (`>= 1.15m`), `minArchway = 1.23m` (`>= 1.20m`), `minSpawn = 1.31m` (`>= 1.25m`), `0` violations.
-  - `MT56_4_WallBackedAlignmentWithin5Degrees`: `15` wall-backed pieces checked, `0` violations (`worstAlign = 0.00°`).
-  - `MT56_5_NGOAuthorityNetworkPrefabsAndCleanDespawn`: `netObj=8/8`, `DefaultNetworkPrefabsList=8/8`, `cleanAfterClear=True`, `serverGuard=True`.
-- **`RunQAGateMT33`: `5/5 PASS`**
-- **`QuestBudgetAuditor`: `82/82 PASS` (`OverBudget=0, MissingMats=0`)**
-- **`MT-23` Suite 9: `6/6 PASS`**
+## Verification Results
+- **`QA Gate MT-57` (GPU Direct3D12 RTX 3060, without `-nographics`):** `3/3 PASS`
+  - `MT57_1_Screen0PitchBlackCabinBackgroundOutsideCone`: `darknessGlobal=1.00`, `bgMeanLum=0.00000 (<=0.008)`, `bgMaxLum=0.00000 (<=0.025)`
+  - `MT57_2_Screen0TitleCardSpotlightCastShadow`: `shadowFloorPos=(-0.02,-0.60)`, `shadowLum=0.0000`, `litLum=0.1945 (>=0.14)`, `drop=100.0% (>=35%)`
+  - `MT57_3_PostCabinRevealRestorationAndZeroGameplayAddShadowCasters`: `screen=Completed`, `darknessAfter=0.00`, `spotCleanedUp=True`, `activeAddShadowCasters=0`, `restoredBgMeanLum=0.3494 (>=0.10, max=0.734)`
+- **`QA Gate MT-34`:** `4/4 PASS`
+- **`QA Gate MT-51` (GPU Direct3D12):** `6/6 PASS` (`mobileAddShadows=True(medTier=512)`, `activeGameplayAddShadowCasters=0`, Furniture `39.8%`, Plank `36.2%`, Zombie `38.7%`)
+- **`QuestBudgetAuditor`:** `82/82 PASS` (`OverBudget=0, MissingMats=0`)
+- **`MT-23` Suite 9:** `6/6 PASS` (`uncleanedLeaks=0, testingImports=0, hotPathViolations=0, unguardedOVR=0`)
 
-## Next Queued Task
-- `bl-57` (`MT-57`): Pre-Lobby Theatrical Spotlight True Pitch-Black Cabin Surround & Real-Time Spotlight Cast Shadows.
+## Next Queued Backlog Items
+- `bl-58` (`MT-58`): Game Over Scoreboard Proud Wall-Mount Clearance Fix
+- `bl-59` (`MT-59`): Automated 13-Shot 1920x1080 GPU Visual Proof Screencap Suite
+- `bl-24` (`MT-24`) + `p7-2` remain `in_progress` pending physical Meta Quest 3 15-minute live hardware soak.
