@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T07:55:52-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b707a061a6ad1e1cde12d2a87596aa72d9189bae`
+- **Generated:** `2026-12-21T08:01:25-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5e595ce1b9a3764e4860c74303678514dfb102b6`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5e595ce` — MT-55 (bl-55): Flat loose floor starter planks, sill-free 4-sided window outlines & zero starter board drift
+- **Commit SHA:** `5e595ce1b9a3764e4860c74303678514dfb102b6`
+- **Timestamp:** `2026-12-21T08:01:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ ...55FlatPlanksAndSillFreeWindowsQAVerification.cs | 387 +++++++++++++++++++++
+ ...tPlanksAndSillFreeWindowsQAVerification.cs.meta |   2 +
+ .../Gameplay/MainGameplayMatchController.cs        |  65 +++-
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  27 +-
+ .../Scripts/XR/ProceduralVRRoomGenerator.cs        |  23 +-
+ 6 files changed, 469 insertions(+), 43 deletions(-)
+```
 
 ### `b707a06` — MT-54 (bl-54): Outer-hip sagittal-tangent waist holster alignment (barrels down, handles rearward, zero stomach poke)
 - **Commit SHA:** `b707a061a6ad1e1cde12d2a87596aa72d9189bae`
@@ -399,29 +414,5 @@
  .../Scripts/Gameplay/ModularBreakableFurniture.cs  | 361 ++++++++++++++--
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  12 +-
  17 files changed, 3304 insertions(+), 763 deletions(-)
-```
-
-### `0c465a0` — MT-42: Modular Blender 5.3 upholstered seating rebuild (armchair, loveseat + LOD1, 8/8 FURN sweep PASS)
-- **Commit SHA:** `0c465a073cbbf740cc87ce4a333a4c141130e97c`
-- **Timestamp:** `2026-12-20T21:41:58-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/build_modular_upholstered_seating.py   | 460 +++++++++++++++++++++
- dashboard/previews/complete/FURN-Armchair.png      |   4 +-
- dashboard/previews/complete/FURN-Loveseat.png      |   4 +-
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |  18 +-
- .../Art/Models/LOD1/furn_armchair_LOD1.fbx         |   4 +-
- .../Art/Models/LOD1/furn_armchair_LOD1.fbx.meta    |   7 +-
- .../Art/Models/LOD1/furn_loveseat_LOD1.fbx         |   4 +-
- .../Art/Models/LOD1/furn_loveseat_LOD1.fbx.meta    |   7 +-
- unity/Assets/_Project/Art/Models/furn_armchair.fbx |   4 +-
- .../_Project/Art/Models/furn_armchair.fbx.meta     |  11 +-
- unity/Assets/_Project/Art/Models/furn_loveseat.fbx |   4 +-
- .../_Project/Art/Models/furn_loveseat.fbx.meta     |  11 +-
- .../MT42ModularUpholsteredSeatingQAVerification.cs | 352 ++++++++++++++++
- ...ModularUpholsteredSeatingQAVerification.cs.meta |   2 +
- 15 files changed, 865 insertions(+), 28 deletions(-)
 ```
 
