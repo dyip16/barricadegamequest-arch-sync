@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T09:49:46-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `48e5e2bdcc8d5cd7841db8cff04ffabd55257124`
+- **Generated:** `2026-12-21T09:54:22-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3f405b7528baf3fe193048797346986fe1f33636`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -19,11 +19,15 @@
  M unity/Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab
  M unity/Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab
  M unity/Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab
- M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
  M unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset
 ?? "dashboard/previews/audio/Department Store.mp3"
 ?? "dashboard/previews/audio/Undead Aisles.mp3"
@@ -38,6 +42,28 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3f405b7` — feat(xr): force glove updateWhenOffscreen, hide idle belt hover spheres & crisp toolbelt outline (bl-64 / MT-64)
+- **Commit SHA:** `3f405b7528baf3fe193048797346986fe1f33636`
+- **Timestamp:** `2026-12-21T09:54:19-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     8 +-
+ .../Materials/Mat_Cos_player_toolbelt_tactical.mat |     4 +-
+ .../Art/Materials/Toolbelt_BrassBuckle.mat         |     4 +-
+ .../Art/Materials/Toolbelt_HazardYellow.mat        |     4 +-
+ .../_Project/Art/Materials/Toolbelt_Leather.mat    |     4 +-
+ .../Art/Materials/Toolbelt_TacticalGrey.mat        |     4 +-
+ ...4GloveBoundsAndBeltHoverPolishQAVerification.cs |   302 +
+ ...eBoundsAndBeltHoverPolishQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    22 +
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   368 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 44858 ++++++++++---------
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |    35 +
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |    36 +-
+ 13 files changed, 23004 insertions(+), 22647 deletions(-)
+```
 
 ### `48e5e2b` — feat(ui): hide Lobby pods/stations outside Lobby phase & enforce project-wide Occluded3DText (bl-63 / MT-63)
 - **Commit SHA:** `48e5e2bdcc8d5cd7841db8cff04ffabd55257124`
@@ -367,21 +393,5 @@
  .../Scripts/Testing/DevRoomPlayerCosmeticRig.cs    |  21 ++
  .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  49 +++++
  13 files changed, 366 insertions(+), 114 deletions(-)
-```
-
-### `cc83f40` — feat(audio,editor): MT-48 default shoppingPlaylist to Shopping.mp3 and auto-sync VIPRadioPlaylistConfig on headless builds
-- **Commit SHA:** `cc83f407464ce4276a6392ff9358e576485e367f`
-- **Timestamp:** `2026-12-21T07:12:17-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                                     |  6 ++++--
- unity/Assets/_Project/Editor/DashboardTunableWatcher.cs     | 13 +++++++++++++
- .../Editor/MT45MusicManagerAndPlaylistVerification.cs       | 11 ++++++-----
- .../Editor/MT47ShopAndGameOverVIPRadioVerification.cs       | 13 +++----------
- unity/Assets/_Project/Editor/QuestProjectConfigurator.cs    |  1 +
- .../Assets/_Project/Editor/ValveIndexProjectConfigurator.cs |  1 +
- .../Assets/_Project/Resources/VIPRadioPlaylistConfig.asset  |  9 ---------
- 7 files changed, 28 insertions(+), 26 deletions(-)
 ```
 

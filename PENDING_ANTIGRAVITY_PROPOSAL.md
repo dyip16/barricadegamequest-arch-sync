@@ -1,18 +1,20 @@
-# QA Gate MT-63 (`bl-63`) — Verification Report
+# QA Gate MT-64 (`bl-64`) — Verification Report
 
-- **Timestamp:** `2026-12-21 09:49 EST`
-- **Status:** **PASS (`15/15` checks across `MT-63`, `MT-35`, and `MT-23` Suite 9; `0` CS errors/warnings; `0` material leaks)**
+- **Timestamp:** `2026-12-21 09:54 EST`
+- **Status:** **PASS (`19/19` checks across `MT-64` GPU, `MT-53`, `MT-54`, and `MT-23` Suite 9; `0` CS errors/warnings; `hoverGC = 0 B`)**
 
 ## Changes Delivered
-1. **Phase-Gated Lobby Root Hiding (`MainGameplayMatchController.cs`, `SessionLaunchGateController.cs`, `MainGameplaySceneBuilder.cs`):**
-   - Added explicit serialized/auto-resolved references on `MainGameplayMatchController` for `lobbyFloatingPodsRoot`, `lobbyFoldableStationsRoot`, and `lobbyHeroTitleCard` alongside `cabinLobbyShellRoot`, wired in `MainGameplaySceneBuilder.cs`.
-   - Added `SetLobbyRootsVisibilityForPhase(bool inLobby, bool isFullVR)` in `SyncEnvironmentForCurrentState` (and `HandleGameOver`): whenever `WavePhase != WavePhase.Lobby` (`PrepWave1`, `ActiveWave`, `ShoppingBreak`, `GameOver`), `CabinLivingRoomLobby`, `LobbyFloatingPodsRoot`, `LobbyFoldableStations`, and `lobbyHeroTitleCard` (plus MR hero title card & `LobbyFloatingPodManager.SetLobbyStationsVisible(false)`) immediately deactivate (`activeInHierarchy == false`), and restore cleanly on `ReturnToLobby` (preserving pre-lobby Launch Gate blackout while `!IsGateCompleted`).
-2. **Project-Wide `Occluded3DText` Depth-Tested Labels (`RuntimeMaterialCache.cs`, `World3DPushButton.cs`, `MainGameplaySceneBuilder.cs`):**
-   - Enhanced `RuntimeMaterialCache.GetOccludedTextMaterial(Font)` to cache per-`Font` `BarricadeGameQuest/Occluded3DText` (`ZTest LEqual`) materials with `_Color = Color.white` (cleaned in `ReleaseAll()`) and added `RuntimeMaterialCache.ApplyOccludedTextMaterial(TextMesh)`.
-   - Created persistent serialized shared material asset `unity/Assets/_Project/Art/Materials/Mat_Occluded3DText_Default.mat` and bound it across all serialized `TextMesh`es in `MainGameplay.unity` (`StaticLabelText`, `HeaderPlaque_Text`, and scene-wide sweep).
+1. **Glove `SkinnedMeshRenderer.updateWhenOffscreen = true` & Immediate Pose Evaluation (`VRHandPoseBlender.cs`, `MainGameplaySceneBuilder.cs`, `NetworkPlayerRig.prefab`, `MainGameplay.unity`):**
+   - Forced `smr.updateWhenOffscreen = true` in `VRHandPoseBlender.EnsureVisualHandAndJoints()`, `SetVisualHandRoot()`, and `EnsureVisualHandVisible()`, plus serialized on `NetworkPlayerRig.prefab` (`2/2` glove SMRs) and `MainGameplay.unity`.
+   - Added `VRHandPoseBlender.ForceImmediatePoseEvaluation()` for deterministic EditMode & PlayMode 19-bone pose evaluation.
+2. **Idle-Hidden Belt Hover Spheres (`VRWaistToolbeltHolsterSystem.cs`):**
+   - `HoverZoneRenderers[0..2].enabled` now defaults to `false` on `Awake`, `HolsterItemIntoSlot`, and whenever unhovered (occupied or empty), turning `true` ONLY while a hand actively hovers within `holsterSnapRadiusMeters` (`hoverDrawZoneColor` / `hoverAttachZoneColor`) and returning to `false` on `ClearHandHover` with `0 B` GC.
+3. **Crisp Toolbelt Comic Ink Outline (`Mat_Cos_player_toolbelt_tactical.mat` + `Toolbelt_*.mat`):**
+   - Updated all 5 toolbelt materials to `_OutlineWidth = 0.0018` and `_CreaseInkStrength = 0.03`.
 
 ## Headless Verification Gates
 - `MainGameplaySceneBuilder.BuildMainGameplayScene`: **PASS** (`ExitCode=0`)
-- `MT63LobbyHideAndOccludedTextQAVerification.RunQAGateMT63`: **4/4 PASS** (`5/5` serialized scene `TextMesh`es occluded, `44/44` runtime `TextMesh`es occluded, `0` `GUI/Text Shader`, all 4 Lobby roots hidden in `PrepWave1`/`ActiveWave`/`ShoppingBreak`/`GameOver` and restored on `Lobby`)
-- `MT35SinglePodLobbyUIDeduplicationQAVerification.RunQAGateMT35`: **5/5 PASS** (`56` texts checked, `0` overflows, `0` overlapping colliders)
-- `MT23ArchitectureAndPerformanceGuard.RunSuite9ArchitectureAndPerformanceGuard`: **6/6 PASS** (`uncleanedLeaks=0`, `testingImports=0`, `hotPathViolations=0`, `hoverGC=0B`)
+- `MT64GloveBoundsAndBeltHoverPolishQAVerification.RunQAGateMT64` (GPU): **4/4 PASS** (`rigSmrCount=2, offscreenFalse=0`; `tacBounds=0.264m, hazBounds=0.256m, glovePixels=6511`; `idleHidden=True, occupiedHidden=True, activeHoverSlot0Only=True, clearedHidden=True, hoverGC=0B`; `5/5` toolbelt materials `_OutlineWidth=0.0018, _CreaseInkStrength=0.03`)
+- `MT53NailGunGripAlignmentQAVerification.RunQAGateMT53`: **5/5 PASS**
+- `MT54HolsterBackAlignmentQAVerification.RunQAGateMT54`: **4/4 PASS**
+- `MT23ArchitectureAndPerformanceGuard.RunSuite9ArchitectureAndPerformanceGuard`: **6/6 PASS** (`hoverGC=0B`, `uncleanedLeaks=0`)
