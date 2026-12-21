@@ -1,16 +1,63 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T09:41:16-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `20d2400dd4df8785294a6982e4ad0a33907cdbae`
+- **Generated:** `2026-12-21T09:49:46-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `48e5e2bdcc8d5cd7841db8cff04ffabd55257124`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Dining_Table.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Dresser.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Loveseat.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Shelf.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Side_Table.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/Plank_Oak.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab
+ M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
+ M unity/Assets/_Project/Resources/VIPRadioPlaylistConfig.asset
+?? "dashboard/previews/audio/Department Store.mp3"
+?? "dashboard/previews/audio/Undead Aisles.mp3"
+?? dashboard/previews/audio/department_store.mp3
+?? dashboard/previews/audio/undead_aisles.mp3
 ?? "music/Department Store.mp3"
 ?? "music/Undead Aisles.mp3"
+?? "unity/Assets/_Project/Audio/Music/Department Store.mp3"
+?? "unity/Assets/_Project/Audio/Music/Department Store.mp3.meta"
+?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3"
+?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3.meta"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `48e5e2b` — feat(ui): hide Lobby pods/stations outside Lobby phase & enforce project-wide Occluded3DText (bl-63 / MT-63)
+- **Commit SHA:** `48e5e2bdcc8d5cd7841db8cff04ffabd55257124`
+- **Timestamp:** `2026-12-21T09:49:42-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   532 +-
+ .../Art/Materials/Mat_Occluded3DText_Default.mat   |    35 +
+ .../Materials/Mat_Occluded3DText_Default.mat.meta  |     8 +
+ .../MT63LobbyHideAndOccludedTextQAVerification.cs  |   294 +
+ ...3LobbyHideAndOccludedTextQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    97 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 61965 ++++++++++---------
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    88 +-
+ .../Gameplay/MainGameplayMatchController.cs        |   160 +-
+ .../Gameplay/SessionLaunchGateController.cs        |    16 +
+ .../_Project/Scripts/XR/World3DPushButton.cs       |     8 +-
+ 11 files changed, 31941 insertions(+), 31264 deletions(-)
+```
 
 ### `20d2400` — chore(backlog): update bl-66 3-keylight Squirts rig & bl-68 Shot 01 verification
 - **Commit SHA:** `20d2400dd4df8785294a6982e4ad0a33907cdbae`
@@ -336,15 +383,5 @@
  .../Assets/_Project/Editor/ValveIndexProjectConfigurator.cs |  1 +
  .../Assets/_Project/Resources/VIPRadioPlaylistConfig.asset  |  9 ---------
  7 files changed, 28 insertions(+), 26 deletions(-)
-```
-
-### `48fba00` — chore(backlog): seed bl-53..bl-57 (nail gun grip, holsters, flat planks, starter furniture, 12-shot screencaps)
-- **Commit SHA:** `48fba00a4be37b7498c50718239fe066677ee6d4`
-- **Timestamp:** `2026-12-21T07:05:43-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 46 +++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 43 insertions(+), 3 deletions(-)
 ```
 

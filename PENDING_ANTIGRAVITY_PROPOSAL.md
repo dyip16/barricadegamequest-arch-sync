@@ -1,19 +1,18 @@
-# QA Gate MT-62 — Upgrade Backlog Multi-Key Sorting Toolbar (`bl-62`)
+# QA Gate MT-63 (`bl-63`) — Verification Report
 
-- **Ticket:** `bl-62` (`MT-62`) — *Upgrade Backlog Multi-Key Sorting Toolbar (Sort by Clean Name A–Z, Ticket Number, Status, Priority, Effort, Category & Date)*
-- **Status:** `PASS` (`bl-62` marked `done` in `docs/project-state.json`, UTF-8 `BOM = False`)
-- **Files Modified (`4`):**
-  1. `dashboard/index.html` — Added `.backlog-sort-cluster` (`#backlog-sort-by` with 7 keys: `id`, `name`, `status`, `priority`, `category`, `effort`, `createdAt`; `#backlog-sort-dir` `↑ Asc` / `↓ Desc` toggle; `#backlog-visible-count` badge; expanded category/status filter options to match all live backlog states).
-  2. `dashboard/styles.css` — Styled `.backlog-toolbar-controls`, `.backlog-sort-cluster`, `.backlog-sort-label`, and `.backlog-sort-dir-btn`.
-  3. `dashboard/app.js` — Implemented pure derived-view sorting (`extractCleanBacklogName`, `parseBacklogNumericId`, `parseBacklogTimestamp`, `compareBacklogItems`, `getSortedBacklogView`) on a shallow copy (`filtered.slice().sort(...)`) with `localStorage` persistence (`btd_backlog_sort_key`, `btd_backlog_sort_dir`), zero `state.backlog` mutation, and strict `item.id` lookup in all row action handlers (`bl-prio-btn`, `bl-status-btn`, `bl-copy-btn`, `bl-edit-btn`, `bl-del-btn`).
-  4. `docs/project-state.json` — Marked `bl-62` `done` with verification summary (`UTF-8 BOM = False`; Honest-Gate lock preserved on `bl-24`, `p7-2`, `Phase 6`, `Phase 8`).
+- **Timestamp:** `2026-12-21 09:49 EST`
+- **Status:** **PASS (`15/15` checks across `MT-63`, `MT-35`, and `MT-23` Suite 9; `0` CS errors/warnings; `0` material leaks)**
 
-## Verification Results (`QA Gate MT-62`)
-- **Live HTTP & DOM Checks (`http://localhost:8787/`):** `PASS` (`HTTP 200` on `/`, `/app.js`, `/styles.css`; `#backlog-sort-by`, `#backlog-sort-dir`, all 7 options, `btd_backlog_sort_key`/`btd_backlog_sort_dir`, `filtered.slice().sort`, `item.id` lookup bindings, and `.backlog-sort-cluster` verified).
-- **Single Listener Check:** `PASS` (`1` listener / `1` unique PID on port `8787`).
-- **Automated Comparator Matrix (`7` keys × `Asc`/`Desc` = `14` combinations across `20` live backlog items):** `PASS` (`0` dropped items, `0` input array mutations, `100%` `item.id` preservation).
-  - `Name (A–Z)` first: `bl-59` (`Automated 13-Shot 1920x1080 GPU Visual Proof Screencap...`)
-  - `Name (Z–A)` first: `bl-54` (`Waist Toolbelt Outer-Hip Holster Alignment...`)
-  - `ID (Asc)` range: `bl-24` → `bl-62`
-  - `Status (Asc)` top: `bl-24` (`in_progress`), `bl-62` (`todo` pre-completion)
-- **JSON Integrity:** `PASS` (`docs/project-state.json` valid JSON, `UTF-8 BOM = False`, `0` Unity files touched).
+## Changes Delivered
+1. **Phase-Gated Lobby Root Hiding (`MainGameplayMatchController.cs`, `SessionLaunchGateController.cs`, `MainGameplaySceneBuilder.cs`):**
+   - Added explicit serialized/auto-resolved references on `MainGameplayMatchController` for `lobbyFloatingPodsRoot`, `lobbyFoldableStationsRoot`, and `lobbyHeroTitleCard` alongside `cabinLobbyShellRoot`, wired in `MainGameplaySceneBuilder.cs`.
+   - Added `SetLobbyRootsVisibilityForPhase(bool inLobby, bool isFullVR)` in `SyncEnvironmentForCurrentState` (and `HandleGameOver`): whenever `WavePhase != WavePhase.Lobby` (`PrepWave1`, `ActiveWave`, `ShoppingBreak`, `GameOver`), `CabinLivingRoomLobby`, `LobbyFloatingPodsRoot`, `LobbyFoldableStations`, and `lobbyHeroTitleCard` (plus MR hero title card & `LobbyFloatingPodManager.SetLobbyStationsVisible(false)`) immediately deactivate (`activeInHierarchy == false`), and restore cleanly on `ReturnToLobby` (preserving pre-lobby Launch Gate blackout while `!IsGateCompleted`).
+2. **Project-Wide `Occluded3DText` Depth-Tested Labels (`RuntimeMaterialCache.cs`, `World3DPushButton.cs`, `MainGameplaySceneBuilder.cs`):**
+   - Enhanced `RuntimeMaterialCache.GetOccludedTextMaterial(Font)` to cache per-`Font` `BarricadeGameQuest/Occluded3DText` (`ZTest LEqual`) materials with `_Color = Color.white` (cleaned in `ReleaseAll()`) and added `RuntimeMaterialCache.ApplyOccludedTextMaterial(TextMesh)`.
+   - Created persistent serialized shared material asset `unity/Assets/_Project/Art/Materials/Mat_Occluded3DText_Default.mat` and bound it across all serialized `TextMesh`es in `MainGameplay.unity` (`StaticLabelText`, `HeaderPlaque_Text`, and scene-wide sweep).
+
+## Headless Verification Gates
+- `MainGameplaySceneBuilder.BuildMainGameplayScene`: **PASS** (`ExitCode=0`)
+- `MT63LobbyHideAndOccludedTextQAVerification.RunQAGateMT63`: **4/4 PASS** (`5/5` serialized scene `TextMesh`es occluded, `44/44` runtime `TextMesh`es occluded, `0` `GUI/Text Shader`, all 4 Lobby roots hidden in `PrepWave1`/`ActiveWave`/`ShoppingBreak`/`GameOver` and restored on `Lobby`)
+- `MT35SinglePodLobbyUIDeduplicationQAVerification.RunQAGateMT35`: **5/5 PASS** (`56` texts checked, `0` overflows, `0` overlapping colliders)
+- `MT23ArchitectureAndPerformanceGuard.RunSuite9ArchitectureAndPerformanceGuard`: **6/6 PASS** (`uncleanedLeaks=0`, `testingImports=0`, `hotPathViolations=0`, `hoverGC=0B`)
