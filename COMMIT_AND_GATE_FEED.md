@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T15:12:34-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e452539dc2945fefac739ec32c57f1a62e9ca19d`
+- **Generated:** `2026-12-21T15:16:23-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `d7a4f25fa9c265d35ce87262cac0ab88bbe691c3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,32 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `d7a4f25` — feat(ui): implement bl-86 SIL OFL Fredoka Bold/SemiBold fonts & Fredoka3DMeshText extruded 3D mesh typography
+- **Commit SHA:** `d7a4f25fa9c265d35ce87262cac0ab88bbe691c3`
+- **Timestamp:** `2026-12-21T15:16:18-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/build_fredoka_3d_glyph_atlas.py        | 536 +++++++++++++++++++++
+ art/sources/fonts/Fredoka_Variable.ttf             | Bin 0 -> 159184 bytes
+ art/sources/fonts/OFL_FREDOKA.txt                  |  93 ++++
+ docs/project-state.json                            |   8 +-
+ .../_Project/Art/Fonts/BoardToDeath_Display.ttf    | Bin 12024 -> 52220 bytes
+ .../Assets/_Project/Art/Fonts/BoardToDeath_UI.ttf  | Bin 11848 -> 52332 bytes
+ .../_Project/Art/Shaders/Fredoka3DText.shader      |  76 +++
+ .../_Project/Art/Shaders/Fredoka3DText.shader.meta |   9 +
+ .../MT69CustomComicHorrorFontsQAVerification.cs    |  56 ++-
+ .../Resources/Fonts/BoardToDeath_Display.ttf       | Bin 12024 -> 52220 bytes
+ .../_Project/Resources/Fonts/BoardToDeath_UI.ttf   | Bin 11848 -> 52332 bytes
+ .../Resources/Fonts/Fredoka3DGlyphContours.json    |   1 +
+ .../Fonts/Fredoka3DGlyphContours.json.meta         |   7 +
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |  25 +
+ unity/Assets/_Project/Scripts/UI.meta              |   8 +
+ .../_Project/Scripts/UI/Fredoka3DMeshText.cs       | 480 ++++++++++++++++++
+ .../_Project/Scripts/UI/Fredoka3DMeshText.cs.meta  |   2 +
+ 17 files changed, 1297 insertions(+), 4 deletions(-)
+```
 
 ### `e452539` — feat(network): implement bl-85 persistent playerGuid identity, cross-session Z-Token handshake & mid-match reconnect ledger
 - **Commit SHA:** `e452539dc2945fefac739ec32c57f1a62e9ca19d`
@@ -286,19 +312,5 @@
  docs/project-state.json                            |  80 ++++++++-
  scripts/export_dashboard_glbs.py                   |  41 +++--
  19 files changed, 281 insertions(+), 86 deletions(-)
-```
-
-### `535c998` — MT-70 (bl-70): Dashboard Music Manager automatic Scan music/ Directory API and UI sync
-- **Commit SHA:** `535c998ce0b92420a7d9287ac8ba108a2f5bbef6`
-- **Timestamp:** `2026-12-21T11:42:18-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js            |    92 +
- dashboard/index.html        |     4 +-
- dashboard/styles.css        |    51 +-
- docs/project-state.json     | 18494 +++++++++++++++++++++---------------------
- scripts/start-dashboard.ps1 |   330 +-
- 5 files changed, 9818 insertions(+), 9153 deletions(-)
 ```
 

@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `e452539dc2945fefac739ec32c57f1a62e9ca19d`
-> - **Generated Timestamp:** `2026-12-21T15:12:34-05:00`
+> - **Parent Private Commit:** `d7a4f25fa9c265d35ce87262cac0ab88bbe691c3`
+> - **Generated Timestamp:** `2026-12-21T15:16:23-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -280,7 +280,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`184` Scripts)
+### 2.2 Complete C# Script API Specifications (`185` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -990,9 +990,9 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-68 (Official VR Controller Meshes)", false, 268)] public static void RunFromMenu()`
   - `public static void RunQAGateMT68()`
 
-#### `Assets/_Project/Editor/MT69CustomComicHorrorFontsQAVerification.cs` (222 lines)
+#### `Assets/_Project/Editor/MT69CustomComicHorrorFontsQAVerification.cs` (276 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class MT69CustomComicHorrorFontsQAVerification`
   - `MT69CustomComicHorrorFontsQAVerification.private struct CheckResult`
@@ -1915,7 +1915,7 @@ EditorBuildSettings:
   - `public void ToggleOverlay()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `Update`, `OnGUI`
 
-#### `Assets/_Project/Scripts/Core/RuntimeMaterialCache.cs` (463 lines)
+#### `Assets/_Project/Scripts/Core/RuntimeMaterialCache.cs` (488 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Imports:** `System`, `System.Collections.Generic`, `UnityEngine`
 - **Types:**
@@ -1929,6 +1929,7 @@ EditorBuildSettings:
   - `public static Material ToonOpaque { get; }`
   - `public static Material PassthroughDepthOccluder { get; }`
   - `public static Material MRHazardWarningBox { get; }`
+  - `public static Material Fredoka3DText { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static Material GetTintedUnlit(Color color)`
   - `public static Material GetTintedToon(Color color)`
@@ -4194,6 +4195,47 @@ EditorBuildSettings:
   - `public void PlayClip(int index)`
 - **Lifecycle Hooks Implemented:** `Start`, `Update`, `OnEnable`, `OnDisable`, `OnDestroy`
 
+#### `Assets/_Project/Scripts/UI/Fredoka3DMeshText.cs` (481 lines)
+- **Namespace:** `BarricadeGameQuest.UI`
+- **Key Imports:** `BarricadeGameQuest.Core`
+- **Types:**
+  - `[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))] public class Fredoka3DMeshText : MonoBehaviour`
+  - `Fredoka3DMeshText.[Serializable] private struct ContourLoopData`
+  - `Fredoka3DMeshText.[Serializable] private struct Glyph3DData`
+  - `Fredoka3DMeshText.[Serializable] private class Fredoka3DAtlasData`
+- **Public / Serialized Fields & Properties:**
+  - `public bool isHole`
+  - `public float[] xy`
+  - `public int code`
+  - `public float adv`
+  - `public float[] v`
+  - `public int[] t`
+  - `public ContourLoopData[] loops`
+  - `public float ascent`
+  - `public float descent`
+  - `public Glyph3DData[] glyphs`
+  - `[Header("Text & Typography")] [SerializeField] private string text = "BOARD TO DEATH"`
+  - `[SerializeField] private float characterHeightMeters = 0.14f`
+  - `[SerializeField] private float extrusionDepthMeters = 0.014f`
+  - `[SerializeField] private float outlineExpandMeters = 0.004f`
+  - `[SerializeField] private float letterSpacing = 0.04f`
+  - `[SerializeField] private float lineSpacing = 1.28f`
+  - `[SerializeField] private TextAnchor alignment = TextAnchor.MiddleCenter`
+  - `[Header("Colors")] [SerializeField] private Color faceColor = new Color(1.0f, 0.86f, 0.16f, 1.0f)`
+  - `[SerializeField] private Color extrusionRimColor = new Color(0.14f, 0.08f, 0.22f, 1.0f)`
+  - `public string Text { get; set; }`
+  - `public float CharacterHeightMeters { get; set; }`
+  - `public float ExtrusionDepthMeters { get; set; }`
+  - `public float OutlineExpandMeters { get; set; }`
+  - `public Color FaceColor { get; set; }`
+  - `public Color ExtrusionRimColor { get; set; }`
+  - `public TextAnchor Alignment { get; set; }`
+  - `public Mesh GeneratedMesh { get; }`
+- **Public / Protected / Internal Methods:**
+  - `public void Configure( string newText, float heightMeters, Color newFaceColor, Color newExtrusionRimColor, TextAnchor newAlignment = TextAnchor.MiddleCenter, float depthMeters = 0.014f, float outlineMeters = 0.004f)`
+  - `public void RebuildMesh()`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
+
 #### `Assets/_Project/Scripts/XR/AndroidMRCameramanController.cs` (155 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Imports:** `System`, `UnityEngine`
@@ -5514,7 +5556,15 @@ EditorBuildSettings:
 
 ## 3. Custom Shaders, ScriptableObjects & Prefabs
 
-### 3.1 Custom Shaders (`4` Shaders)
+### 3.1 Custom Shaders (`5` Shaders)
+
+#### `Assets/_Project/Art/Shaders/Fredoka3DText.shader` — `Shader "BarricadeGameQuest/Fredoka3DText"` (77 lines)
+- **Properties (2):** `_Color ("Global Tint", Color) = (1,1,1,1)`; `_AmbientFloor ("Ambient Floor", Range(0.2, 1.0)) = 0.62`
+- **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" "RenderType" = "Opaque" }` | `{ "LightMode" = "UniversalForward" }`
+- **Pass & Render States:** `Cull Back`, `ZWrite On`, `ZTest LEqual`, `Name "Fredoka3DTextForward"`
+- **Program Blocks:** `HLSLPROGRAM` (URP)
+- **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
+- **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 
 #### `Assets/_Project/Art/Shaders/Occluded3DText.shader` — `Shader "BarricadeGameQuest/Occluded3DText"` (111 lines)
 - **Properties (5):** `_MainTex ("Font Texture", 2D) = "white" {}`; `_Color ("Text Color", Color) = (1,1,1,1)`; `[PerRendererData] _OutlineColor ("Comic Ink Outline Color", Color) = (0.05, 0.04, 0.07, 0.96)`; `[PerRendererData] _OutlineThickness ("Outline Texel Radius", Range(0.0, 4.0)) = 1.65`; `[PerRendererData] _DropShadowOffset ("Drop Edge Offset", Range(0.0, 4.0)) = 1.15`
