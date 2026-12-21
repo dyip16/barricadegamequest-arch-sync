@@ -1,19 +1,34 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T17:57:26-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5d270f6292a0b0cb19f5d531484656498dbe402c`
+- **Generated:** `2026-12-21T18:03:22-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `706cee92e298cbffdb597811c74b436893579100`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- D art/scripts/__pycache__/carve_sockets_and_seat_3d_eyes.cpython-313.pyc
- D art/scripts/__pycache__/env_pbr_common.cpython-313.pyc
- D art/scripts/__pycache__/hunyuan_unity_pipeline.cpython-313.pyc
- D art/scripts/__pycache__/rig_hunyuan_cosmetics.cpython-313.pyc
- D art/scripts/__pycache__/upgrade_zombie_eyes_mouths.cpython-313.pyc
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `706cee9` — fix(anim,audio): MT-103 Brutee Walk A-pose quaternion rig repair & VIP Radio knob/dial clearance
+- **Commit SHA:** `706cee92e298cbffdb597811c74b436893579100`
+- **Timestamp:** `2026-12-21T18:03:17-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/fix_brute_walk_animation.py            |   280 +
+ dashboard/previews/models/asset-ZOM-BRUTEE.glb     |     4 +-
+ dashboard/previews/models/models-manifest.json     |     6 +-
+ docs/project-state.json                            |     8 +-
+ unity/Assets/_Project/Art/Models/brute.fbx         |     4 +-
+ ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |    68 +-
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |     7 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |     6 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 55860 ++++++++++---------
+ .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |     5 +
+ .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |    25 +-
+ 11 files changed, 28351 insertions(+), 27922 deletions(-)
+```
 
 ### `5d270f6` — fix(typography): MT-102 watertight multi-hole Fredoka 3D glyph tessellation & per-glyph GPU coverage gate
 - **Commit SHA:** `5d270f6292a0b0cb19f5d531484656498dbe402c`
@@ -340,31 +355,5 @@
  unity/Assets/_Project/Scenes/MainGameplay.unity    | 43255 ++++++++++---------
  .../Gameplay/SessionLaunchGateController.cs        |     6 +-
  6 files changed, 21849 insertions(+), 21508 deletions(-)
-```
-
-### `d7a4f25` — feat(ui): implement bl-86 SIL OFL Fredoka Bold/SemiBold fonts & Fredoka3DMeshText extruded 3D mesh typography
-- **Commit SHA:** `d7a4f25fa9c265d35ce87262cac0ab88bbe691c3`
-- **Timestamp:** `2026-12-21T15:16:18-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/build_fredoka_3d_glyph_atlas.py        | 536 +++++++++++++++++++++
- art/sources/fonts/Fredoka_Variable.ttf             | Bin 0 -> 159184 bytes
- art/sources/fonts/OFL_FREDOKA.txt                  |  93 ++++
- docs/project-state.json                            |   8 +-
- .../_Project/Art/Fonts/BoardToDeath_Display.ttf    | Bin 12024 -> 52220 bytes
- .../Assets/_Project/Art/Fonts/BoardToDeath_UI.ttf  | Bin 11848 -> 52332 bytes
- .../_Project/Art/Shaders/Fredoka3DText.shader      |  76 +++
- .../_Project/Art/Shaders/Fredoka3DText.shader.meta |   9 +
- .../MT69CustomComicHorrorFontsQAVerification.cs    |  56 ++-
- .../Resources/Fonts/BoardToDeath_Display.ttf       | Bin 12024 -> 52220 bytes
- .../_Project/Resources/Fonts/BoardToDeath_UI.ttf   | Bin 11848 -> 52332 bytes
- .../Resources/Fonts/Fredoka3DGlyphContours.json    |   1 +
- .../Fonts/Fredoka3DGlyphContours.json.meta         |   7 +
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |  25 +
- unity/Assets/_Project/Scripts/UI.meta              |   8 +
- .../_Project/Scripts/UI/Fredoka3DMeshText.cs       | 480 ++++++++++++++++++
- .../_Project/Scripts/UI/Fredoka3DMeshText.cs.meta  |   2 +
- 17 files changed, 1297 insertions(+), 4 deletions(-)
 ```
 
