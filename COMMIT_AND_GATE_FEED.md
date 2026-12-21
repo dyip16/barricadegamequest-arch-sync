@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T15:34:34-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5c5250e25e6bb4cbf41233f58ff7570a433579ac`
+- **Generated:** `2026-12-21T15:41:55-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `41a06fc8c33cebe47084f267b192c0499b006b6f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `41a06fc` — feat(art): implement MT-90 Squirts alternating-stride Scurry walk cycle in Blender 5.3 & QA gate
+- **Commit SHA:** `41a06fc8c33cebe47084f267b192c0499b006b6f`
+- **Timestamp:** `2026-12-21T15:41:50-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/fix_squirts_scurry_walk.py             | 321 +++++++++++++++++
+ docs/project-state.json                            |   4 +-
+ unity/Assets/_Project/Art/Models/mini_zombie.fbx   |   4 +-
+ .../_Project/Art/Models/mini_zombie.fbx.meta       | 390 ++++++++++++++++++++-
+ .../MT90SquirtsWalkAnimationQAVerification.cs      | 383 ++++++++++++++++++++
+ .../MT90SquirtsWalkAnimationQAVerification.cs.meta |   2 +
+ .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |  16 +
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  20 ++
+ 8 files changed, 1134 insertions(+), 6 deletions(-)
+```
 
 ### `5c5250e` — feat(lobby): implement MT-89 South-door blocking Leaderboard, West-yard Brutee & 5 flat table Z-Tokens
 - **Commit SHA:** `5c5250e25e6bb4cbf41233f58ff7570a433579ac`
@@ -295,23 +312,5 @@
 ```text
  docs/project-state.json | 52 ++++++++++++++++++++++++++++++++++++++++++++++++-
  1 file changed, 51 insertions(+), 1 deletion(-)
-```
-
-### `df18963` — feat(mt-73): holographic 3D MR window hazard tunnel shader & centered FRAGILE / BE CAREFUL front portal
-- **Commit SHA:** `df18963ff7e6870a584d5f360bb89fd2c35db469`
-- **Timestamp:** `2026-12-21T12:11:40-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...lushBarricadeAndFragileCautionQAVerification.cs |   3 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       |  17 +-
- ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |  15 +-
- .../MT73MRHolographicHazardTunnelQAVerification.cs | 462 +++++++++++++++++++++
- ...MRHolographicHazardTunnelQAVerification.cs.meta |   2 +
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |   2 +-
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs | 273 ++++++++----
- .../_Project/Shaders/MRHazardWarningBox.shader     | 201 ++++++---
- 9 files changed, 842 insertions(+), 137 deletions(-)
 ```
 

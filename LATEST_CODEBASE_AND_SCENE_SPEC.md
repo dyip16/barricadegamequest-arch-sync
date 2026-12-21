@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `5c5250e25e6bb4cbf41233f58ff7570a433579ac`
-> - **Generated Timestamp:** `2026-12-21T15:34:34-05:00`
+> - **Parent Private Commit:** `41a06fc8c33cebe47084f267b192c0499b006b6f`
+> - **Generated Timestamp:** `2026-12-21T15:41:55-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -280,7 +280,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`189` Scripts)
+### 2.2 Complete C# Script API Specifications (`190` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1054,6 +1054,20 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-89 (Lobby Leaderboard, West Brutee & 5 Flat Coins)", false, 289)] public static void RunFromMenu()`
   - `public static void RunQAGateMT89()`
 
+#### `Assets/_Project/Editor/MT90SquirtsWalkAnimationQAVerification.cs` (384 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.AI`
+- **Types:**
+  - `public static class MT90SquirtsWalkAnimationQAVerification`
+  - `MT90SquirtsWalkAnimationQAVerification.private struct CheckResult`
+- **Public / Serialized Fields & Properties:**
+  - `public string id`
+  - `public bool passed`
+  - `public string details`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-90 (Squirts Scurry Walk Animation)", false, 290)] public static void RunFromMenu()`
+  - `public static void RunQAGateMT90()`
+
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.XR`
@@ -1168,7 +1182,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static XROrigin CreateOrReplaceXROrigin( Vector3 spawnPosition, Quaternion spawnRotation, bool attachWaistToolbelt = true, CameraClearFlags clearFlags = CameraClearFlags.Skybox, Color? backgroundColor = null, float nearClipPlane = 0.05f, float fieldOfView = 68f, bool enableFullVRTeleport = true, bool teleportOnlyInFullVRMode = true, bool attachVRPointer = true)`
 
-#### `Assets/_Project/Scripts/AI/LobbyExteriorZombieWanderer.cs` (620 lines)
+#### `Assets/_Project/Scripts/AI/LobbyExteriorZombieWanderer.cs` (636 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Imports:** `System`, `UnityEngine`, `UnityEngine.Animations`, `UnityEngine.Playables`
 - **Types:**
@@ -1199,6 +1213,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public void SetAnimationClips(AnimationClip[] clips, string preferredState = null)`
   - `public void DestroyAnimGraph()`
+  - `public void EvaluateAnimGraphAtNormalizedTimeForTesting(float normalized01)`
   - `public void SetWaypointForTesting(Vector3 worldWaypoint)`
   - `public void StepWanderUpdate(float dt)`
   - `public bool IsWaypointClearOfStaticObstacles(Vector3 candidateWorld, float minClearanceXZ)`
@@ -1236,7 +1251,7 @@ EditorBuildSettings:
   - `public void DestroyAnimGraph()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (3746 lines)
+#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (3766 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1300,6 +1315,7 @@ EditorBuildSettings:
   - `public PortalEntryAnchor AssignedEntryPortal { get; }`
   - `public string ActiveAnimStateName { get; private set; }`
   - `public AnimationClip ActivePlayableClip { get; }`
+  - `public bool IsAnimationGraphPlaying { get; }`
   - `public bool IsTargetingVipRadio { get; private set; }`
   - `public int VipRadioHitsDealt { get; private set; }`
   - `public Transform CurrentTargetPlayer { get; }`
@@ -1335,6 +1351,7 @@ EditorBuildSettings:
   - `public override void OnDestroy()`
   - `public void SetAnimationClips(AnimationClip[] clips)`
   - `public void PlayDefaultLocomotionClip()`
+  - `public void EvaluateAnimGraphAtNormalizedTimeForTesting(float normalized01)`
   - `public void TriggerHitFlinchAnimation()`
   - `public void PlayPortalTraversalClip(string stateName)`
   - `public void StopAnimationGraphForRagdoll()`
