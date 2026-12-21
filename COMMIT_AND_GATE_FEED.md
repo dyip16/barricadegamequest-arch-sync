@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T15:16:23-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `d7a4f25fa9c265d35ce87262cac0ab88bbe691c3`
+- **Generated:** `2026-12-21T15:21:32-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `334b621817ffde2de9698872fe21e99cc3b61c95`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `334b621` — feat(lighting): implement bl-87 anti-washout Screen 0 Title Card keylights & second hanging Title Card over Lobby Mirror
+- **Commit SHA:** `334b621817ffde2de9698872fe21e99cc3b61c95`
+- **Timestamp:** `2026-12-21T15:21:28-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     8 +-
+ .../Art/Materials/Mat_TitleCard_Illustrated.mat    |     8 +-
+ ...PreLobbyThreeKeylightsAndPinesQAVerification.cs |    63 +-
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    17 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 43255 ++++++++++---------
+ .../Gameplay/SessionLaunchGateController.cs        |     6 +-
+ 6 files changed, 21849 insertions(+), 21508 deletions(-)
+```
 
 ### `d7a4f25` — feat(ui): implement bl-86 SIL OFL Fredoka Bold/SemiBold fonts & Fredoka3DMeshText extruded 3D mesh typography
 - **Commit SHA:** `d7a4f25fa9c265d35ce87262cac0ab88bbe691c3`
@@ -284,33 +299,5 @@
  .../Editor/MT59VisualProofScreencapRunner.cs       | 135 +++++++++++++++++----
  .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |   7 +-
  3 files changed, 119 insertions(+), 31 deletions(-)
-```
-
-### `5026566` — MT-71 (bl-71): Subtask grid overflow fix and 44/44 fast compressed 1024px GLB previews (Title Card, Pines, Official VR Controllers)
-- **Commit SHA:** `502656634ae5af30a7a309687cfcf3b8e6e3aa1f`
-- **Timestamp:** `2026-12-21T11:44:20-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/index.html                               |   3 +-
- dashboard/previews/models/asset-FURN-Armchair.glb  |   4 +-
- dashboard/previews/models/asset-FURN-Bed.glb       |   4 +-
- dashboard/previews/models/asset-FURN-Chair.glb     |   4 +-
- .../previews/models/asset-FURN-Dining_Table.glb    |   4 +-
- dashboard/previews/models/asset-FURN-Dresser.glb   |   4 +-
- dashboard/previews/models/asset-FURN-Loveseat.glb  |   4 +-
- dashboard/previews/models/asset-FURN-Shelf.glb     |   4 +-
- .../previews/models/asset-FURN-Side_Table.glb      |   4 +-
- dashboard/previews/models/asset-RANGED-Nailgun.glb |   4 +-
- .../models/asset-SPECIAL-Cabin_Fireplace.glb       |   4 +-
- .../asset-SPECIAL-TitleCard_BoardToDeathMR.glb     |   4 +-
- .../models/asset-UI-Controller_Quest3_Touch.glb    |   3 +
- .../models/asset-UI-Controller_Valve_Index.glb     |   3 +
- dashboard/previews/models/asset-ZOM-BRUTEE.glb     |   4 +-
- dashboard/previews/models/models-manifest.json     | 188 +++++++++++++++------
- dashboard/styles.css                               |   1 +
- docs/project-state.json                            |  80 ++++++++-
- scripts/export_dashboard_glbs.py                   |  41 +++--
- 19 files changed, 281 insertions(+), 86 deletions(-)
 ```
 
