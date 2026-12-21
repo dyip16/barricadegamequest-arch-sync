@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T11:30:30-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `249d74498c72579c4c7e3d270562f0e451c8738b`
+- **Generated:** `2026-12-21T11:38:33-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `1e7634344590bc7bb787c8b373aebf8bb1bb5110`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -45,6 +45,7 @@
 ?? dashboard/previews/audio/undead_aisles.mp3
 ?? "music/Department Store.mp3"
 ?? "music/Undead Aisles.mp3"
+?? unity/Assets/_Project/Art/Fonts.meta
 ?? unity/Assets/_Project/Art/Materials/Mat_CabinPine_Bark.mat
 ?? unity/Assets/_Project/Art/Materials/Mat_CabinPine_Bark.mat.meta
 ?? unity/Assets/_Project/Art/Textures/UI.meta
@@ -52,9 +53,40 @@
 ?? "unity/Assets/_Project/Audio/Music/Department Store.mp3.meta"
 ?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3"
 ?? "unity/Assets/_Project/Audio/Music/Undead Aisles.mp3.meta"
+?? unity/Assets/_Project/Resources/Fonts.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `1e76343` — feat(MT-69): Custom BoardToDeath_Display & BoardToDeath_UI TrueType fonts + comic-outlined Occluded3DText (0 Arial fallbacks)
+- **Commit SHA:** `1e7634344590bc7bb787c8b373aebf8bb1bb5110`
+- **Timestamp:** `2026-12-21T11:38:29-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/generate_comic_horror_fonts.py         |   363 +
+ docs/project-state.json                            |     8 +-
+ .../_Project/Art/Fonts/BoardToDeath_Display.ttf    |   Bin 0 -> 12024 bytes
+ .../Art/Fonts/BoardToDeath_Display.ttf.meta        |    21 +
+ .../Assets/_Project/Art/Fonts/BoardToDeath_UI.ttf  |   Bin 0 -> 11848 bytes
+ .../_Project/Art/Fonts/BoardToDeath_UI.ttf.meta    |    21 +
+ .../Art/Materials/Mat_Occluded3DText_Display.mat   |    38 +
+ .../Materials/Mat_Occluded3DText_Display.mat.meta  |     8 +
+ .../Art/Materials/Mat_Occluded3DText_UI.mat        |    38 +
+ .../Art/Materials/Mat_Occluded3DText_UI.mat.meta   |     8 +
+ .../_Project/Art/Shaders/Occluded3DText.shader     |    35 +-
+ .../MT69CustomComicHorrorFontsQAVerification.cs    |   221 +
+ ...T69CustomComicHorrorFontsQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    94 +-
+ .../Resources/Fonts/BoardToDeath_Display.ttf       |   Bin 0 -> 12024 bytes
+ .../Resources/Fonts/BoardToDeath_Display.ttf.meta  |    21 +
+ .../_Project/Resources/Fonts/BoardToDeath_UI.ttf   |   Bin 0 -> 11848 bytes
+ .../Resources/Fonts/BoardToDeath_UI.ttf.meta       |    21 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 53558 +++++++++----------
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    79 +-
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |     7 +-
+ 21 files changed, 27717 insertions(+), 26826 deletions(-)
+```
 
 ### `249d744` — feat(MT-68): Official MIT WebXR Meta Quest 3 Touch Plus & Valve Index Knuckles 3D controller pairs + callout anchors
 - **Commit SHA:** `249d74498c72579c4c7e3d270562f0e451c8738b`
@@ -446,19 +478,5 @@
  .../Gameplay/SessionLaunchGateController.cs        | 101 ++++++-
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |  72 +++--
  8 files changed, 496 insertions(+), 46 deletions(-)
-```
-
-### `7d83e45` — MT-56 (bl-56): Deterministic seeded 4-6 staged starter furniture across multi-room Full-VR & NGO server authority
-- **Commit SHA:** `7d83e45ba36a0ffe1c47da0eab1cc4407b535e73`
-- **Timestamp:** `2026-12-21T08:09:02-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  12 +-
- .../MT56StarterFurnitureStagingQAVerification.cs   | 366 +++++++++
- ...56StarterFurnitureStagingQAVerification.cs.meta |   2 +
- .../Gameplay/MainGameplayMatchController.cs        |  33 +-
- .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    | 886 ++++++++++++++++++++-
- 5 files changed, 1255 insertions(+), 44 deletions(-)
 ```
 
