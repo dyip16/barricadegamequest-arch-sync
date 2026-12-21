@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T15:51:38-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8702eec72e1d2187a4bdcde8865b2e2a88dd2296`
+- **Generated:** `2026-12-21T15:59:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `aa67170ced48131db289e9e30bdc4264d33c568e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,29 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `aa67170` — feat(gameplay): MT-92 extensible MatchPlayerStatsTracker registry, 10 built-in stat hooks & NGO highlight sync
+- **Commit SHA:** `aa67170ced48131db289e9e30bdc4264d33c568e`
+- **Timestamp:** `2026-12-21T15:59:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     7 +-
+ ...T92MatchTelemetryAndHighlightsQAVerification.cs |   305 +
+ ...tchTelemetryAndHighlightsQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |     1 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 61687 ++++++++++---------
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |    14 +
+ .../Scripts/Gameplay/MatchPlayerStatsTracker.cs    |   771 +
+ .../Gameplay/MatchPlayerStatsTracker.cs.meta       |     2 +
+ .../_Project/Scripts/Gameplay/NailableObject.cs    |    19 +-
+ .../Scripts/Gameplay/PlayerHealthAndRevive.cs      |     5 +-
+ .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  |     4 +
+ .../_Project/Scripts/Gameplay/WaveManager.cs       |    22 +
+ .../_Project/Scripts/Gameplay/ZTokenCoinDrop.cs    |    18 +-
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |     2 +-
+ 14 files changed, 32009 insertions(+), 30850 deletions(-)
+```
 
 ### `8702eec` — feat(audio): MT-91 dual front-panel VIP Radio physical Prev/Next buttons, dial needle & directional tilt
 - **Commit SHA:** `8702eec72e1d2187a4bdcde8865b2e2a88dd2296`
@@ -290,36 +313,5 @@
  .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |    58 +-
  .../_Project/Scripts/XR/World3DPushButton.cs       |   212 +-
  6 files changed, 35483 insertions(+), 35190 deletions(-)
-```
-
-### `48e17e3` — chore(mt-74): commit MT-66..MT-70 music/material assets & clean incidental Unity YAML churn
-- **Commit SHA:** `48e17e3582377e6bd19b7ea9a20c862e571dd6e1`
-- **Timestamp:** `2026-12-21T13:15:13-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/previews/audio/department_store.mp3      |   3 +
- dashboard/previews/audio/undead_aisles.mp3         |   3 +
- docs/project-state.json                            |   4 +-
- music/Department Store.mp3                         |   3 +
- music/Undead Aisles.mp3                            |   3 +
- unity/Assets/_Project/Art/Fonts.meta               |   8 +
- .../_Project/Art/Materials/Mat_CabinPine_Bark.mat  |  68 ++++
- .../Art/Materials/Mat_CabinPine_Bark.mat.meta      |   8 +
- .../Art/Materials/Mat_CabinPine_Foliage.mat        |   6 +
- unity/Assets/_Project/Art/Textures/UI.meta         |   8 +
- .../_Project/Audio/Music/Department Store.mp3      |   3 +
- .../_Project/Audio/Music/Department Store.mp3.meta |  23 ++
- .../Assets/_Project/Audio/Music/Undead Aisles.mp3  |   3 +
- .../_Project/Audio/Music/Undead Aisles.mp3.meta    |  23 ++
- .../_Project/Prefabs/NetworkPlayerRig.prefab       | 364 ++++++++++-----------
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |  30 +-
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  18 +-
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  30 +-
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  18 +-
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  18 +-
- unity/Assets/_Project/Resources/Fonts.meta         |   8 +
- .../Resources/VIPRadioPlaylistConfig.asset         |   6 +
- 22 files changed, 455 insertions(+), 203 deletions(-)
 ```
 
