@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T08:35:44-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7c3f8010449a8af1cad59f3c43aac59126be33b1`
+- **Generated:** `2026-12-21T08:40:01-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a406389e695b5e950f775ab41c320b67d94e3201`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,65 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a406389` — feat(dashboard): MT-60 Blender 5.3 textured GLB exporter, offline Three.js bundle & GLB MIME support
+- **Commit SHA:** `a406389e695b5e950f775ab41c320b67d94e3201`
+- **Timestamp:** `2026-12-21T08:39:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../previews/models/asset-CHARM-Golden_Nail.glb    |    3 +
+ .../previews/models/asset-CHARM-Lucky_Dice.glb     |    3 +
+ .../previews/models/asset-CHARM-Mini_Skull.glb     |    3 +
+ .../previews/models/asset-COS-Funny_Glasses.glb    |    3 +
+ .../models/asset-COS-Hazard_Glove_Left.glb         |    3 +
+ dashboard/previews/models/asset-COS-Party_Hat.glb  |    3 +
+ dashboard/previews/models/asset-COS-Pirate_Hat.glb |    3 +
+ .../previews/models/asset-COS-Player_Cat_Ears.glb  |    3 +
+ .../previews/models/asset-COS-Player_Crown.glb     |    3 +
+ .../models/asset-COS-Tactical_Glove_Left.glb       |    3 +
+ .../models/asset-COS-Tactical_Toolbelt.glb         |    3 +
+ .../previews/models/asset-COS-Traffic_Cone.glb     |    3 +
+ dashboard/previews/models/asset-COS-Wristwatch.glb |    3 +
+ .../previews/models/asset-CURR-ZToken_Coin.glb     |    3 +
+ dashboard/previews/models/asset-FURN-Armchair.glb  |    3 +
+ dashboard/previews/models/asset-FURN-Bed.glb       |    3 +
+ dashboard/previews/models/asset-FURN-Chair.glb     |    3 +
+ .../previews/models/asset-FURN-Dining_Table.glb    |    3 +
+ dashboard/previews/models/asset-FURN-Dresser.glb   |    3 +
+ dashboard/previews/models/asset-FURN-Loveseat.glb  |    3 +
+ dashboard/previews/models/asset-FURN-Shelf.glb     |    3 +
+ .../previews/models/asset-FURN-Side_Table.glb      |    3 +
+ .../models/asset-HELD-Fire_Extinguisher.glb        |    3 +
+ .../previews/models/asset-HELD-Flashlight.glb      |    3 +
+ .../previews/models/asset-RANGED-Flaregun.glb      |    3 +
+ dashboard/previews/models/asset-RANGED-Nailgun.glb |    3 +
+ dashboard/previews/models/asset-RANGED-Pistol.glb  |    3 +
+ dashboard/previews/models/asset-RANGED-Shotgun.glb |    3 +
+ .../models/asset-SPECIAL-Cabin_Fireplace.glb       |    3 +
+ .../models/asset-SPECIAL-Cabin_Pine_Tree.glb       |    3 +
+ .../models/asset-SPECIAL-Cabin_Wall_Sconce.glb     |    3 +
+ .../previews/models/asset-SPECIAL-Drop_Crate.glb   |    3 +
+ .../previews/models/asset-SPECIAL-Fusebox.glb      |    3 +
+ .../previews/models/asset-SPECIAL-Popup_Shop.glb   |    3 +
+ .../asset-SPECIAL-TitleCard_BoardToDeathMR.glb     |    3 +
+ .../previews/models/asset-SPECIAL-VIPRadio.glb     |    3 +
+ .../previews/models/asset-SPECIAL-Wall_Mount.glb   |    3 +
+ dashboard/previews/models/asset-ZOM-BRUTEE.glb     |    3 +
+ dashboard/previews/models/asset-ZOM-PINATA.glb     |    3 +
+ dashboard/previews/models/asset-ZOM-SQUIRTS.glb    |    3 +
+ dashboard/previews/models/asset-ZOM-TRACKSUIT.glb  |    3 +
+ .../previews/models/asset-ZOM-WATERCOOLER.glb      |    3 +
+ dashboard/previews/models/models-manifest.json     | 2014 +++++++++
+ dashboard/vendor/three/BufferGeometryUtils.js      | 1373 ++++++
+ dashboard/vendor/three/GLTFLoader.js               | 4727 ++++++++++++++++++++
+ dashboard/vendor/three/OrbitControls.js            | 1523 +++++++
+ dashboard/vendor/three/three.module.min.js         |    6 +
+ docs/project-state.json                            |  194 +-
+ scripts/export_dashboard_glbs.py                   |  381 ++
+ scripts/start-dashboard.ps1                        |   12 +
+ 50 files changed, 10281 insertions(+), 75 deletions(-)
+```
 
 ### `7c3f801` — chore(backlog): seed bl-60..bl-62 (MT-60 GLB exporter, MT-61 3D hover/tab viewer, MT-62 backlog sort)
 - **Commit SHA:** `7c3f8010449a8af1cad59f3c43aac59126be33b1`
@@ -287,29 +346,5 @@
  .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |    48 +-
  .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |   133 +-
  11 files changed, 26188 insertions(+), 25691 deletions(-)
-```
-
-### `d3e21a2` — MT-46 (bl-46): Add interactive on-radio TUNE button and louder wide-radius Main Lobby VIP Radio
-- **Commit SHA:** `d3e21a20c58238952f2bd1423d6b7a3acbf5e968`
-- **Timestamp:** `2026-12-20T22:50:48-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            |     6 +-
- .../Editor/HardeningBatchBQAVerification.cs        |    39 +-
- .../MT19SpatialAudioAndOcclusionVerification.cs    |     2 +-
- .../MT46VIPRadioTunerAndLobbyAudioVerification.cs  |   349 +
- ...6VIPRadioTunerAndLobbyAudioVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    45 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 41561 ++++++++++---------
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |     2 +-
- .../_Project/Scripts/Audio/AudioOcclusionProbe.cs  |    78 +-
- .../_Project/Scripts/Audio/BGMusicManager.cs       |   356 +-
- .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |   619 +
- .../Scripts/Audio/VIPRadioInteractiveTuner.cs.meta |     2 +
- .../Gameplay/InteractiveStationReactiveAnimator.cs |    14 +
- .../_Project/Scripts/Gameplay/WaveManager.cs       |    19 +
- 15 files changed, 22292 insertions(+), 20803 deletions(-)
 ```
 

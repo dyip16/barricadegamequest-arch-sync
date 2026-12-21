@@ -350,7 +350,7 @@
       "name": "CHARM: Golden Nail",
       "category": "CHARM — Weapon Charms",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 550,
       "owner": "art-modeling",
       "file": "meshes/CHARM/CHARM-Golden_Nail/",
       "referenceFile": "art/references/CHARM-Golden_Nail.png",
@@ -386,7 +386,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-CHARM-Golden_Nail.glb"
     },
     {
       "id": "asset-CHARM-Lucky_Dice",
@@ -394,7 +395,7 @@
       "name": "CHARM: Lucky Dice",
       "category": "CHARM — Weapon Charms",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1260,
       "owner": "art-modeling",
       "file": "meshes/CHARM/CHARM-Lucky_Dice/",
       "referenceFile": "art/references/CHARM-Lucky_Dice.png",
@@ -430,7 +431,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-CHARM-Lucky_Dice.glb"
     },
     {
       "id": "asset-CHARM-Mini_Skull",
@@ -438,7 +440,7 @@
       "name": "CHARM: Mini Skull",
       "category": "CHARM — Weapon Charms",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1354,
       "owner": "art-modeling",
       "file": "meshes/CHARM/CHARM-Mini_Skull/",
       "referenceFile": "art/references/CHARM-Mini_Skull.png",
@@ -474,7 +476,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-CHARM-Mini_Skull.glb"
     },
     {
       "id": "asset-COS-Funny_Glasses",
@@ -482,7 +485,7 @@
       "name": "COS: Funny Glasses",
       "category": "COS — Cosmetics",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1200,
       "owner": "art-modeling",
       "file": "meshes/COS/COS-Funny_Glasses/",
       "referenceFile": "art/references/COS-Funny_Glasses.png",
@@ -518,7 +521,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-COS-Funny_Glasses.glb"
     },
     {
       "id": "asset-COS-Hazard_Glove_Left",
@@ -526,7 +530,7 @@
       "name": "COS: Hazard Glove Left",
       "category": "COS — Cosmetics",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1800,
       "owner": "art-modeling",
       "file": "meshes/COS/COS-Hazard_Glove_Left/",
       "referenceFile": "art/references/COS-Hazard_Glove_Left.png",
@@ -562,7 +566,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-COS-Hazard_Glove_Left.glb"
     },
     {
       "id": "asset-COS-Party_Hat",
@@ -570,7 +575,7 @@
       "name": "COS: Party Hat",
       "category": "COS — Cosmetics",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1000,
       "owner": "art-modeling",
       "file": "meshes/COS/COS-Party_Hat/",
       "referenceFile": "art/references/COS-Party_Hat.png",
@@ -606,7 +611,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-COS-Party_Hat.glb"
     },
     {
       "id": "asset-COS-Pirate_Hat",
@@ -614,7 +620,7 @@
       "name": "COS: Pirate Hat",
       "category": "COS — Cosmetics",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1512,
       "owner": "art-modeling",
       "file": "meshes/COS/COS-Pirate_Hat/",
       "referenceFile": "art/references/COS-Pirate_Hat.png",
@@ -650,7 +656,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-COS-Pirate_Hat.glb"
     },
     {
       "id": "asset-COS-Player_Cat_Ears",
@@ -658,7 +665,7 @@
       "name": "COS: Player Cat Ears",
       "category": "COS — Cosmetics",
       "polyBudget": 3500,
-      "actualTris": 0,
+      "actualTris": 1200,
       "owner": "art-modeling",
       "file": "meshes/COS/COS-Player_Cat_Ears/",
       "referenceFile": "art/references/COS-Player_Cat_Ears.png",
@@ -694,7 +701,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-COS-Player_Cat_Ears.glb"
     },
     {
       "id": "asset-COS-Player_Crown",
@@ -702,7 +710,7 @@
       "name": "COS: Player Crown",
       "category": "COS — Cosmetics",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1200,
       "owner": "art-modeling",
       "file": "meshes/COS/COS-Player_Crown/",
       "referenceFile": "art/references/COS-Player_Crown.png",
@@ -738,7 +746,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-COS-Player_Crown.glb"
     },
     {
       "id": "asset-COS-Tactical_Glove_Left",
@@ -746,7 +755,7 @@
       "name": "COS: Tactical Glove Left",
       "category": "COS — Cosmetics",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1796,
       "owner": "art-modeling",
       "file": "meshes/COS/COS-Tactical_Glove_Left/",
       "referenceFile": "art/references/COS-Tactical_Glove_Left.png",
@@ -782,7 +791,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-COS-Tactical_Glove_Left.glb"
     },
     {
       "id": "asset-COS-Tactical_Toolbelt",
@@ -790,7 +800,7 @@
       "name": "COS: Tactical Toolbelt",
       "category": "COS — Cosmetics",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1800,
       "owner": "art-modeling",
       "file": "meshes/COS/COS-Tactical_Toolbelt/",
       "referenceFile": "art/references/COS-Tactical_Toolbelt.png",
@@ -826,7 +836,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-COS-Tactical_Toolbelt.glb"
     },
     {
       "id": "asset-COS-Traffic_Cone",
@@ -834,7 +845,7 @@
       "name": "COS: Traffic Cone",
       "category": "COS — Cosmetics",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1478,
       "owner": "art-modeling",
       "file": "meshes/COS/COS-Traffic_Cone/",
       "referenceFile": "art/references/COS-Traffic_Cone.png",
@@ -870,7 +881,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-COS-Traffic_Cone.glb"
     },
     {
       "id": "asset-COS-Wristwatch",
@@ -878,7 +890,7 @@
       "name": "COS: Wristwatch",
       "category": "COS — Cosmetics",
       "polyBudget": 600,
-      "actualTris": 0,
+      "actualTris": 1390,
       "owner": "art-modeling",
       "file": "meshes/COS/COS-Wristwatch/",
       "referenceFile": "art/references/COS-Wristwatch.png",
@@ -914,7 +926,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-COS-Wristwatch.glb"
     },
     {
       "id": "asset-CURR-ZToken_Coin",
@@ -922,7 +935,7 @@
       "name": "CURR: ZToken Coin",
       "category": "CURR — Currency",
       "polyBudget": 300,
-      "actualTris": 0,
+      "actualTris": 1368,
       "owner": "art-modeling",
       "file": "meshes/CURR/CURR-ZToken_Coin/",
       "referenceFile": "art/references/CURR-ZToken_Coin.png",
@@ -978,7 +991,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-CURR-ZToken_Coin.glb"
     },
     {
       "id": "asset-FURN-Armchair",
@@ -1041,7 +1055,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": true,
         "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
-      }
+      },
+      "modelUrl": "/previews/models/asset-FURN-Armchair.glb"
     },
     {
       "id": "asset-FURN-Bed",
@@ -1104,7 +1119,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
-      }
+      },
+      "modelUrl": "/previews/models/asset-FURN-Bed.glb"
     },
     {
       "id": "asset-FURN-Chair",
@@ -1161,7 +1177,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
-      }
+      },
+      "modelUrl": "/previews/models/asset-FURN-Chair.glb"
     },
     {
       "id": "asset-FURN-Dining_Table",
@@ -1224,7 +1241,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
-      }
+      },
+      "modelUrl": "/previews/models/asset-FURN-Dining_Table.glb"
     },
     {
       "id": "asset-FURN-Dresser",
@@ -1281,7 +1299,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
-      }
+      },
+      "modelUrl": "/previews/models/asset-FURN-Dresser.glb"
     },
     {
       "id": "asset-FURN-Loveseat",
@@ -1344,7 +1363,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
-      }
+      },
+      "modelUrl": "/previews/models/asset-FURN-Loveseat.glb"
     },
     {
       "id": "asset-FURN-Shelf",
@@ -1388,7 +1408,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
-      }
+      },
+      "modelUrl": "/previews/models/asset-FURN-Shelf.glb"
     },
     {
       "id": "asset-FURN-Side_Table",
@@ -1445,7 +1466,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "Modular Blender 5.3 constructive carpentry PART_* + LOD1 rebuild on shared 2048px Mat_Furniture_MasterAtlas (MT-39..44)"
-      }
+      },
+      "modelUrl": "/previews/models/asset-FURN-Side_Table.glb"
     },
     {
       "id": "asset-HELD-Fire_Extinguisher",
@@ -1453,7 +1475,7 @@
       "name": "HELD: Fire Extinguisher",
       "category": "HELD — Held Tools",
       "polyBudget": 1200,
-      "actualTris": 0,
+      "actualTris": 1600,
       "owner": "art-modeling",
       "file": "meshes/HELD/HELD-Fire_Extinguisher/",
       "referenceFile": "art/references/HELD-Fire_Extinguisher.png",
@@ -1514,7 +1536,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-HELD-Fire_Extinguisher.glb"
     },
     {
       "id": "asset-HELD-Flashlight",
@@ -1522,7 +1545,7 @@
       "name": "HELD: Flashlight",
       "category": "HELD — Held Tools",
       "polyBudget": 1500,
-      "actualTris": 0,
+      "actualTris": 1000,
       "owner": "art-modeling",
       "file": "meshes/HELD/HELD-Flashlight/",
       "referenceFile": "art/references/HELD-Flashlight.png",
@@ -1565,7 +1588,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-HELD-Flashlight.glb"
     },
     {
       "id": "asset-RANGED-Flaregun",
@@ -1573,7 +1597,7 @@
       "name": "RANGED: Flaregun",
       "category": "RANGED — Ranged Weapons",
       "polyBudget": 2000,
-      "actualTris": 0,
+      "actualTris": 2428,
       "owner": "art-modeling",
       "file": "meshes/RANGED/RANGED-Flaregun/",
       "referenceFile": "art/references/RANGED-Flaregun.png",
@@ -1635,7 +1659,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-RANGED-Flaregun.glb"
     },
     {
       "id": "asset-RANGED-Nailgun",
@@ -1693,7 +1718,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-RANGED-Nailgun.glb"
     },
     {
       "id": "asset-RANGED-Pistol",
@@ -1701,7 +1727,7 @@
       "name": "RANGED: Pistol",
       "category": "RANGED — Ranged Weapons",
       "polyBudget": 2000,
-      "actualTris": 0,
+      "actualTris": 3004,
       "owner": "art-modeling",
       "file": "meshes/RANGED/RANGED-Pistol/",
       "referenceFile": "art/references/RANGED-Pistol.png",
@@ -1769,7 +1795,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-RANGED-Pistol.glb"
     },
     {
       "id": "asset-RANGED-Shotgun",
@@ -1777,7 +1804,7 @@
       "name": "RANGED: Shotgun",
       "category": "RANGED — Ranged Weapons",
       "polyBudget": 2000,
-      "actualTris": 0,
+      "actualTris": 2978,
       "owner": "art-modeling",
       "file": "meshes/RANGED/RANGED-Shotgun/",
       "referenceFile": "art/references/RANGED-Shotgun.png",
@@ -1851,7 +1878,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": true,
         "notes": "3-Asset Pilot Verified: clean multiview ref, atlas baked, and PART_*/Humanoid rig validated"
-      }
+      },
+      "modelUrl": "/previews/models/asset-RANGED-Shotgun.glb"
     },
     {
       "id": "asset-SPECIAL-Drop_Crate",
@@ -1859,7 +1887,7 @@
       "name": "SPECIAL: Drop Crate",
       "category": "SPECIAL — Special Props",
       "polyBudget": 1400,
-      "actualTris": 0,
+      "actualTris": 4672,
       "owner": "art-modeling",
       "file": "meshes/SPECIAL/SPECIAL-Drop_Crate/",
       "referenceFile": "art/references/SPECIAL-Drop_Crate.png",
@@ -1908,7 +1936,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-SPECIAL-Drop_Crate.glb"
     },
     {
       "id": "asset-SPECIAL-Fusebox",
@@ -1916,7 +1945,7 @@
       "name": "SPECIAL: Fusebox",
       "category": "SPECIAL — Special Props",
       "polyBudget": 2800,
-      "actualTris": 0,
+      "actualTris": 1400,
       "owner": "art-modeling",
       "file": "meshes/SPECIAL/SPECIAL-Fusebox/",
       "referenceFile": "art/references/SPECIAL-Fusebox.png",
@@ -1978,7 +2007,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-SPECIAL-Fusebox.glb"
     },
     {
       "id": "asset-SPECIAL-Popup_Shop",
@@ -1986,7 +2016,7 @@
       "name": "SPECIAL: Popup Shop",
       "category": "SPECIAL — Special Props",
       "polyBudget": 2800,
-      "actualTris": 0,
+      "actualTris": 2400,
       "owner": "art-modeling",
       "file": "meshes/SPECIAL/SPECIAL-Popup_Shop/",
       "referenceFile": "art/references/SPECIAL-Popup_Shop.png",
@@ -2060,7 +2090,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-SPECIAL-Popup_Shop.glb"
     },
     {
       "id": "asset-SPECIAL-VIPRadio",
@@ -2068,7 +2099,7 @@
       "name": "SPECIAL: VIP Radio",
       "category": "SPECIAL — Special Props",
       "polyBudget": 2800,
-      "actualTris": 0,
+      "actualTris": 1800,
       "owner": "art-modeling",
       "file": "meshes/SPECIAL/SPECIAL-VIPRadio/",
       "referenceFile": "art/references/SPECIAL-VIPRadio.png",
@@ -2124,7 +2155,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-SPECIAL-VIPRadio.glb"
     },
     {
       "id": "asset-SPECIAL-Wall_Mount",
@@ -2132,7 +2164,7 @@
       "name": "SPECIAL: Wall Mount",
       "category": "SPECIAL — Special Props",
       "polyBudget": 3500,
-      "actualTris": 0,
+      "actualTris": 898,
       "owner": "art-modeling",
       "file": "meshes/SPECIAL/SPECIAL-Wall_Mount/",
       "referenceFile": "art/references/SPECIAL-Wall_Mount.png",
@@ -2168,7 +2200,8 @@
         "slicedOrRigged": "n/a",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-SPECIAL-Wall_Mount.glb"
     },
     {
       "id": "asset-ZOM-BRUTEE",
@@ -2176,7 +2209,7 @@
       "name": "ZOM: Brutee (Heavy Brute)",
       "category": "ZOM — Zombies",
       "polyBudget": 4500,
-      "actualTris": 0,
+      "actualTris": 7358,
       "owner": "art-modeling",
       "file": "meshes/ZOM/ZOM-BRUTEE/",
       "referenceFile": "art/references/ZOM-BRUTEE.png",
@@ -2298,7 +2331,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "Dual-head ref audited (ZOM-BRUTEE-HELM + ZOM-BRUTEE-NOHELM); neck-seam swap rigged in brute.fbx"
-      }
+      },
+      "modelUrl": "/previews/models/asset-ZOM-BRUTEE.glb"
     },
     {
       "id": "asset-ZOM-PINATA",
@@ -2306,7 +2340,7 @@
       "name": "ZOM: Piñata (Exploding Bloat)",
       "category": "ZOM — Zombies",
       "polyBudget": 4500,
-      "actualTris": 0,
+      "actualTris": 4858,
       "owner": "art-modeling",
       "file": "meshes/ZOM/ZOM-PINATA/",
       "referenceFile": "art/references/ZOM-PINATA.png",
@@ -2422,7 +2456,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-ZOM-PINATA.glb"
     },
     {
       "id": "asset-ZOM-SQUIRTS",
@@ -2430,7 +2465,7 @@
       "name": "ZOM: Squirts (Mini Face-Hugger)",
       "category": "ZOM — Zombies",
       "polyBudget": 4500,
-      "actualTris": 0,
+      "actualTris": 3814,
       "owner": "art-modeling",
       "file": "meshes/ZOM/ZOM-SQUIRTS/",
       "referenceFile": "art/references/ZOM-SQUIRTS.png",
@@ -2564,7 +2599,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-ZOM-SQUIRTS.glb"
     },
     {
       "id": "asset-ZOM-TRACKSUIT",
@@ -2572,7 +2608,7 @@
       "name": "ZOM: Tracksuit (Screamer)",
       "category": "ZOM — Zombies",
       "polyBudget": 4500,
-      "actualTris": 0,
+      "actualTris": 4408,
       "owner": "art-modeling",
       "file": "meshes/ZOM/ZOM-TRACKSUIT/",
       "referenceFile": "art/references/ZOM-TRACKSUIT.png",
@@ -2694,7 +2730,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "2D ref audited & synced 1:1; Hunyuan3D/Blender 5.3 mesh + ComicHorrorToon atlas verified"
-      }
+      },
+      "modelUrl": "/previews/models/asset-ZOM-TRACKSUIT.glb"
     },
     {
       "id": "asset-ZOM-WATERCOOLER",
@@ -2702,7 +2739,7 @@
       "name": "ZOM: Watercooler (Shambler)",
       "category": "ZOM — Zombies",
       "polyBudget": 4500,
-      "actualTris": 0,
+      "actualTris": 4876,
       "owner": "art-modeling",
       "file": "meshes/ZOM/ZOM-WATERCOOLER/",
       "referenceFile": "art/references/ZOM-WATERCOOLER.png",
@@ -2830,7 +2867,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": true,
         "notes": "3-Asset Pilot Verified: clean multiview ref, atlas baked, and PART_*/Humanoid rig validated"
-      }
+      },
+      "modelUrl": "/previews/models/asset-ZOM-WATERCOOLER.glb"
     },
     {
       "id": "asset-MUSIC-Lobby",
@@ -3049,7 +3087,8 @@
       "referenceFile": "art/references/SPECIAL-Cabin_Fireplace.png",
       "polyBudget": 2000,
       "actualTris": 948,
-      "file": "meshes/SPECIAL/SPECIAL-Cabin_Fireplace/"
+      "file": "meshes/SPECIAL/SPECIAL-Cabin_Fireplace/",
+      "modelUrl": "/previews/models/asset-SPECIAL-Cabin_Fireplace.glb"
     },
     {
       "id": "asset-SPECIAL-Cabin_Pine_Tree",
@@ -3092,8 +3131,9 @@
       },
       "referenceFile": "art/references/SPECIAL-Cabin_Pine_Tree.png",
       "polyBudget": 1500,
-      "actualTris": 143,
-      "file": "meshes/SPECIAL/SPECIAL-Cabin_Pine_Tree/"
+      "actualTris": 164,
+      "file": "meshes/SPECIAL/SPECIAL-Cabin_Pine_Tree/",
+      "modelUrl": "/previews/models/asset-SPECIAL-Cabin_Pine_Tree.glb"
     },
     {
       "id": "asset-SPECIAL-Cabin_Wall_Sconce",
@@ -3137,7 +3177,8 @@
       "referenceFile": "art/references/SPECIAL-Cabin_Wall_Sconce.png",
       "polyBudget": 1000,
       "actualTris": 348,
-      "file": "meshes/SPECIAL/SPECIAL-Cabin_Wall_Sconce/"
+      "file": "meshes/SPECIAL/SPECIAL-Cabin_Wall_Sconce/",
+      "modelUrl": "/previews/models/asset-SPECIAL-Cabin_Wall_Sconce.glb"
     },
     {
       "id": "asset-SPECIAL-TitleCard_BoardToDeathMR",
@@ -3186,7 +3227,8 @@
         "slicedOrRigged": "done",
         "pilotAsset": false,
         "notes": "TC-01 complete: 4,002 tris FBX + SPECIAL_TitleCard_BoardToDeathMR.prefab + TitleCardIdleAnimator verified (0 lights, PART_MR_Badge pivot, QuestBudgetAuditor 82/82 PASS)."
-      }
+      },
+      "modelUrl": "/previews/models/asset-SPECIAL-TitleCard_BoardToDeathMR.glb"
     }
   ],
   "phases": [
@@ -5212,9 +5254,11 @@
       "category": "DevOps",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-21 08:08",
-      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Never touch `E:\\Hunyuan3D` and never modify `.fbx` or `.fbx.meta` files inside `unity/Assets/` — read `.fbx` & `.png` textures read-only and export self-contained `.glb` previews into `dashboard/previews/models/`. (3) Never run two competing listeners on port `8787` — update `scripts/start-dashboard.ps1` cleanly and cycle the single `localhost:8787` listener once at the end. (4) Write 100% complete Python & PowerShell code with zero placeholders and save `docs/project-state.json` as UTF-8 **without BOM**.* * **Depends On:** None | **AI Complexity:** Medium (`Sonnet / Gemini Pro`) * **Read First:** `docs/project-state.json`, `scripts/start-dashboard.ps1`, `dashboard/index.html`, `art/scripts/blender_carpentry_kit.py` * **Single Source of Truth:** `scripts/export_dashboard_glbs.py` -> `dashboard/previews/models/<assetId>.glb` + `dashboard/previews/models/models-manifest.json` + `docs/project-state.json` (`assets[*].modelUrl` & `actualTris`). * **Task:** (1) Create `scripts/export_dashboard_glbs.py` (invoked headlessly via Blender 5.3 `--background --python scripts/export_dashboard_glbs.py`) that resolves each of the `42` non-music 3D mesh entries in `docs/project-state.json`'s `assets` array (`CHARM`, `COS`, `CURR`, `FURN`, `HELD`, `RANGED`, `SPECIAL`, `ZOM`, including `titlecard_board_to_death_mr.fbx`) to its canonical Unity `.fbx` under `unity/Assets/_Project/Art/Models/`, automatically binds its matching diffuse albedo texture from `unity/Assets/_Project/Art/Textures/` (e.g., `tex_furniture_master_atlas_albedo.png` for all 8 `FURN_*` models, plus each weapon/zombie/cosmetic/prop albedo PNG or Principled BSDF baseColor on multi-material models like `TitleCard`) into a clean glTF-compatible `Principled BSDF` (`Roughness = 0.72`, `Metallic = 0.08` or steel/gold where appropriate), preserves `PART_*` child object names, and exports self-contained binary glTF 2.0 files to `dashboard/previews/models/<assetId>.glb` alongside `dashboard/previews/models/models-manifest.json` (recording `assetId`, `glbUrl`, `sourceFbx`, `triangles`, `vertices`, `partNames`, and Imperial bounding box dimensions `widthIn`, `heightIn`, `depthIn`, `widthFt`, `heightFt`, `depthFt`). Update each 3D asset in `docs/project-state.json` with `\"modelUrl\": \"/previews/models/<assetId>.glb\"` and populated `\"actualTris\"`. (2) Vendor-save local Three.js ES module files (`three.module.min.js`, `GLTFLoader.js`, `OrbitControls.js` with clean relative ES module imports) under `dashboard/vendor/three/` so the 3D viewer runs 100% offline on `http://localhost:8787/` with zero external CDN dependencies. (3) Update `scripts/start-dashboard.ps1` static file MIME mapping to serve `.glb` as `model/gltf-binary`, `.gltf` as `model/gltf+json`, and `.mjs`/`.js` as `application/javascript`, plus `GET /api/models/manifest` returning `models-manifest.json`, and cleanly restart the single `localhost:8787` listener (`strictly 1` listener on port `8787`). * **Verification Gate (`QA Gate MT-60`):** Verify `42/42` `.glb` files exist under `dashboard/previews/models/` (each `> 1 KB` with valid `glTF` magic bytes `0x46546C67`), `GET http://localhost:8787/previews/models/asset-FURN-Armchair.glb` returns `HTTP 200` (`Content-Type: model/gltf-binary`), `GET http://localhost:8787/vendor/three/three.module.min.js` returns `HTTP 200`, `42/42` 3D assets in `docs/project-state.json` have non-empty `modelUrl` & `actualTris > 0`, and `UTF-8 BOM = False`. Mark `bl-60` `done`, commit, push, and run `scripts/sync-gemini-spec.ps1`."
+      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) Never touch `E:\\Hunyuan3D` and never modify `.fbx` or `.fbx.meta` files inside `unity/Assets/` — read `.fbx` & `.png` textures read-only and export self-contained `.glb` previews into `dashboard/previews/models/`. (3) Never run two competing listeners on port `8787` — update `scripts/start-dashboard.ps1` cleanly and cycle the single `localhost:8787` listener once at the end. (4) Write 100% complete Python & PowerShell code with zero placeholders and save `docs/project-state.json` as UTF-8 **without BOM**.* * **Depends On:** None | **AI Complexity:** Medium (`Sonnet / Gemini Pro`) * **Read First:** `docs/project-state.json`, `scripts/start-dashboard.ps1`, `dashboard/index.html`, `art/scripts/blender_carpentry_kit.py` * **Single Source of Truth:** `scripts/export_dashboard_glbs.py` -> `dashboard/previews/models/<assetId>.glb` + `dashboard/previews/models/models-manifest.json` + `docs/project-state.json` (`assets[*].modelUrl` & `actualTris`). * **Task:** (1) Create `scripts/export_dashboard_glbs.py` (invoked headlessly via Blender 5.3 `--background --python scripts/export_dashboard_glbs.py`) that resolves each of the `42` non-music 3D mesh entries in `docs/project-state.json`'s `assets` array (`CHARM`, `COS`, `CURR`, `FURN`, `HELD`, `RANGED`, `SPECIAL`, `ZOM`, including `titlecard_board_to_death_mr.fbx`) to its canonical Unity `.fbx` under `unity/Assets/_Project/Art/Models/`, automatically binds its matching diffuse albedo texture from `unity/Assets/_Project/Art/Textures/` (e.g., `tex_furniture_master_atlas_albedo.png` for all 8 `FURN_*` models, plus each weapon/zombie/cosmetic/prop albedo PNG or Principled BSDF baseColor on multi-material models like `TitleCard`) into a clean glTF-compatible `Principled BSDF` (`Roughness = 0.72`, `Metallic = 0.08` or steel/gold where appropriate), preserves `PART_*` child object names, and exports self-contained binary glTF 2.0 files to `dashboard/previews/models/<assetId>.glb` alongside `dashboard/previews/models/models-manifest.json` (recording `assetId`, `glbUrl`, `sourceFbx`, `triangles`, `vertices`, `partNames`, and Imperial bounding box dimensions `widthIn`, `heightIn`, `depthIn`, `widthFt`, `heightFt`, `depthFt`). Update each 3D asset in `docs/project-state.json` with `\"modelUrl\": \"/previews/models/<assetId>.glb\"` and populated `\"actualTris\"`. (2) Vendor-save local Three.js ES module files (`three.module.min.js`, `GLTFLoader.js`, `OrbitControls.js` with clean relative ES module imports) under `dashboard/vendor/three/` so the 3D viewer runs 100% offline on `http://localhost:8787/` with zero external CDN dependencies. (3) Update `scripts/start-dashboard.ps1` static file MIME mapping to serve `.glb` as `model/gltf-binary`, `.gltf` as `model/gltf+json`, and `.mjs`/`.js` as `application/javascript`, plus `GET /api/models/manifest` returning `models-manifest.json`, and cleanly restart the single `localhost:8787` listener (`strictly 1` listener on port `8787`). * **Verification Gate (`QA Gate MT-60`):** Verify `42/42` `.glb` files exist under `dashboard/previews/models/` (each `> 1 KB` with valid `glTF` magic bytes `0x46546C67`), `GET http://localhost:8787/previews/models/asset-FURN-Armchair.glb` returns `HTTP 200` (`Content-Type: model/gltf-binary`), `GET http://localhost:8787/vendor/three/three.module.min.js` returns `HTTP 200`, `42/42` 3D assets in `docs/project-state.json` have non-empty `modelUrl` & `actualTris > 0`, and `UTF-8 BOM = False`. Mark `bl-60` `done`, commit, push, and run `scripts/sync-gemini-spec.ps1`.",
+      "updatedAt": "2026-12-21 08:40",
+      "verificationSummary": "QA Gate MT-60 PASS (6/6): Exported 42/42 self-contained binary glTF 2.0 (.glb) previews via headless Blender 5.3 (scripts/export_dashboard_glbs.py, all > 1 KB with valid 0x46546C67 glTF magic bytes, preserving PART_* hierarchy & Imperial dimensions in models-manifest.json); vendored offline Three.js v0.170.0 ES modules (three.module.min.js, GLTFLoader.js, OrbitControls.js, BufferGeometryUtils.js) under dashboard/vendor/three/; updated scripts/start-dashboard.ps1 with model/gltf-binary, model/gltf+json, .mjs MIME types & GET /api/models/manifest (strictly 1 listener on port 8787); HTTP 200 verified on asset-FURN-Armchair.glb (model/gltf-binary), Three.js modules, and manifest; 42/42 3D assets updated with modelUrl & actualTris > 0; UTF-8 BOM = False; 0 unity/ files modified."
     },
     {
       "id": "bl-61",
@@ -9196,5 +9240,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-21 08:35"
+  "lastUpdated": "2026-12-21 08:40"
 }
