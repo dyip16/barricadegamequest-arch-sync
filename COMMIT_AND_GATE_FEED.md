@@ -1,14 +1,29 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T21:40:27-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0bd269a2c5969f364fa6fab2ce5c1df5cd45eb45`
+- **Generated:** `2026-12-21T21:52:11-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ccb8e17089d5d9a3bdc639787e22af3253599b0b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/project-state.json
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ccb8e17` — fix(networking): MT-106 keep pooled NetworkObject zombies at scene root to eliminate NGO SpawnStateException
+- **Commit SHA:** `ccb8e17089d5d9a3bdc639787e22af3253599b0b`
+- **Timestamp:** `2026-12-21T21:52:07-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            | 580 ++++++++++-----------
+ .../MT16NetworkedWaveAndCombatVerification.cs      |  88 +++-
+ .../MT22ObjectPoolingAndLightCapVerification.cs    |  31 +-
+ .../Scripts/Core/VFXAndEntityPoolManager.cs        |  75 ++-
+ .../Gameplay/MainGameplayMatchController.cs        |  10 +
+ 5 files changed, 452 insertions(+), 332 deletions(-)
+```
 
 ### `0bd269a` — fix(quest): MT-110 resolve Quest 3S level0 serialization crash, harden IL2CPP stripping & link.xml, inject USE_SCENE manifest
 - **Commit SHA:** `0bd269a2c5969f364fa6fab2ce5c1df5cd45eb45`
@@ -309,28 +324,5 @@
  .../Scripts/Gameplay/GameOverLeaderboardUI.cs      | 525 +++++++++++++++++++--
  .../Scripts/Gameplay/MatchPlayerStatsTracker.cs    |   1 +
  4 files changed, 606 insertions(+), 37 deletions(-)
-```
-
-### `aa67170` — feat(gameplay): MT-92 extensible MatchPlayerStatsTracker registry, 10 built-in stat hooks & NGO highlight sync
-- **Commit SHA:** `aa67170ced48131db289e9e30bdc4264d33c568e`
-- **Timestamp:** `2026-12-21T15:59:22-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     7 +-
- ...T92MatchTelemetryAndHighlightsQAVerification.cs |   305 +
- ...tchTelemetryAndHighlightsQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |     1 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 61687 ++++++++++---------
- .../Scripts/AI/ZombiePhysicalHitController.cs      |    14 +
- .../Scripts/Gameplay/MatchPlayerStatsTracker.cs    |   771 +
- .../Gameplay/MatchPlayerStatsTracker.cs.meta       |     2 +
- .../_Project/Scripts/Gameplay/NailableObject.cs    |    19 +-
- .../Scripts/Gameplay/PlayerHealthAndRevive.cs      |     5 +-
- .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  |     4 +
- .../_Project/Scripts/Gameplay/WaveManager.cs       |    22 +
- .../_Project/Scripts/Gameplay/ZTokenCoinDrop.cs    |    18 +-
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |     2 +-
- 14 files changed, 32009 insertions(+), 30850 deletions(-)
 ```
 

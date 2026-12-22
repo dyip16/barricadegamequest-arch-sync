@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `0bd269a2c5969f364fa6fab2ce5c1df5cd45eb45`
-> - **Generated Timestamp:** `2026-12-21T21:40:27-05:00`
+> - **Parent Private Commit:** `ccb8e17089d5d9a3bdc639787e22af3253599b0b`
+> - **Generated Timestamp:** `2026-12-21T21:52:11-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -544,9 +544,9 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static void VerifyMT15CrowdKnockbackAndPortalTraversal()`
 
-#### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (581 lines)
+#### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (657 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`
+- **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
   - `[InitializeOnLoad] public static class MT16NetworkedWaveAndCombatVerification`
   - `MT16NetworkedWaveAndCombatVerification.private sealed class MT16PlayModeRunner : MonoBehaviour`
@@ -610,7 +610,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/Verify/MT-21 Lobby Pods, Fire +Y & Dev Room")] public static void RunVerification()`
 
-#### `Assets/_Project/Editor/MT22ObjectPoolingAndLightCapVerification.cs` (591 lines)
+#### `Assets/_Project/Editor/MT22ObjectPoolingAndLightCapVerification.cs` (608 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -2090,7 +2090,7 @@ EditorBuildSettings:
   - `public static int PruneStaleEntries()`
   - `public static int CountStaleEntries()`
 
-#### `Assets/_Project/Scripts/Core/VFXAndEntityPoolManager.cs` (1191 lines)
+#### `Assets/_Project/Scripts/Core/VFXAndEntityPoolManager.cs` (1252 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -2773,7 +2773,7 @@ EditorBuildSettings:
   - `public static int CountStaleEntries()`
   - `public static void RegisterDetachedPart(NailableObject part)`
 
-#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2296 lines)
+#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2306 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Types:**
