@@ -1,25 +1,26 @@
-# QA Gate MT-141 Verification Report (`bl-141`)
+# QA Gate MT-142 Verification Report (`bl-142`)
 
-- **Ticket:** `bl-141` (`MT-141`) — Multi-Room Wide-Baseline (`>= 6–10 ft`) Calibration Core, Per-Room Local `ARAnchor` Lock & Synchronized Host/Joiner Controller-Tip Ring Beacon
+- **Ticket:** `bl-142` (`MT-142`) — Joiner Live Red->Green Imperial Footage Calibration Gauge & Guest Lobby Pod `[RE-ALIGN MR]` Button
 - **Date:** 2026-12-22
-- **Scope:** 2 runtime files (`SpatialAlignmentManager.cs`, `MRRoomLayoutNetworkSync.cs`) + 1 QA script (`MT141MultiRoomAnchorAndBeaconQAVerification.cs`). Zero edits to `SessionLaunchGateController.cs` or `LobbyFloatingPodManager.cs`; all existing public signatures preserved.
+- **Scope:** 2 runtime UI files (`SessionLaunchGateController.cs`, `LobbyFloatingPodManager.cs`) + 1 QA script (`MT142CalibrationGaugeAndPodRealignQAVerification.cs`).
 
 ## Changes Verified
-1. **`SpatialAlignmentManager.cs`:**
-   - Updated `OfflineTwoPointPromptStepA` (`STEP 1/2 (SET ZERO)`) and `OfflineTwoPointPromptStepB` (`STEP 2/2 (SET NORTH): Walk 6 to 10 ft away...`).
-   - Enforced `>= 4.0 ft` (`1.2192 m`) minimum baseline in `CompleteOfflinePointB` (preserving Point A on short-baseline rejection; optional `allowShortBaselineForLegacyTest = false`).
-   - Added `ComputeLiveBaselineFeet`, `LastBaselineDistanceFeet`, `EstimatedDriftInchesAt30Ft`, `EstimateDriftInchesAt30Ft`, `HasPointA`, and `CancelOfflineTwoPointCalibration`.
-   - Added `100%` offline local device per-room `ARAnchor` binding (`BindLocalRoomAnchorsForProfile`, `BindLocalRoomAnchorsForActiveProfile`, `ClearLocalRoomAnchors`, `ActiveLocalRoomAnchorCount`) for Cell 0 and every mapped cell in `RoomAnchorProfile.additionalCells` (`0` colliders, `0` renderers, `Layer 2`).
-2. **`MRRoomLayoutNetworkSync.cs`:**
-   - Added `NotifyCalibrationWalkthroughStateServerRpc(byte stepState, ulong calibratingClientId)` and `BroadcastCalibrationWalkthroughStateClientRpc(byte stepState, ulong calibratingClientId)` (`0 = Inactive`, `1 = Step1SetZero`, `2 = Step2SetNorth`, `3 = LockedFlash`).
-   - Added pooled collider-free (`0` colliders, `Layer 2`, zero `new Material()` in `Update`) glowing 3D Right Controller-tip target ring + floating world-space status tag synced across Host and calibrating Joiner, with automatic cleanup on disconnect/destroy.
-   - Wired `BindLocalRoomAnchorsForProfile` on Host broadcast and Client MR layout apply.
+1. **`SessionLaunchGateController.cs`:**
+   - Added `CalibrationGaugeBand` (`None`, `TooCloseRed`, `SingleRoomAmber`, `MultiRoomReadyGreen`) and `UpdateLiveCalibrationGauge(Vector3 localControllerPos)` polled during `LaunchGateScreen.JoinerTwoPointCalibration` Step 2:
+     - `< 4.0 ft`: Red `"Baseline: X.X ft — TOO CLOSE (Walk >= 6 ft apart!)"`
+     - `4.0..5.9 ft`: Amber `"Baseline: X.X ft — OK FOR 1 ROOM (Walk 6–10 ft for Multi-Room)"`
+     - `>= 6.0 ft`: Emerald Green `"Baseline: X.X ft — MULTI-ROOM LOCK READY (< X.X in drift at 30 ft)!"`
+   - Added `OpenInLobbyMRRealignment()` so MR Guest players can re-run 2-Point Calibration in-place from the Lobby without disconnecting; cancelling returns cleanly to the Lobby without calling `Disconnect()`, and completing returns cleanly to `LaunchGateScreen.Completed`.
+   - Enforced `>= 4.0 ft` (`SpatialAlignmentManager.MinBaselineMeters`) baseline with Point A preserved on short-baseline retry.
+2. **`LobbyFloatingPodManager.cs`:**
+   - Added 1-click `[RE-ALIGN MR]` (`Btn_RealignMR`) `World3DPushButton` on non-Host MR Guest pods (hidden on Host pods and Full-VR pods) calling `SessionLaunchGateController.Instance?.OpenInLobbyMRRealignment()`.
+   - Subscribed to `MRRoomLayoutNetworkSync.OnRoomLayoutReceived` (`HandleHostRoomLayoutReceived`) to display a brief non-blocking `PodHostRemapNotice` on MR Guest pods whenever the Host broadcasts an updated MR room layout.
 
-## Headless Unity Verification (`RunQAGateMT141`)
-- **Command:** `BarricadeGameQuest.EditorTools.MT141MultiRoomAnchorAndBeaconQAVerification.RunQAGateMT141` (`-batchmode -nographics -quit`)
-- **Exit Code:** `0` (`0` compile errors, `0` compile warnings)
-- **Result:** **4/4 PASSED**
-  - `[PASS] MT141-T1-ShortBaselineRejectedPreservingPointA (liveFeet=3.00, rejectedShort=True, keptPointA=True, notAligned=True)`
-  - `[PASS] MT141-T2-WideBaseline85FtLockAndDriftUnder18In (baselineFt=8.50, estDrift30FtIn=1.59, room2ErrIn=0.0001)`
-  - `[PASS] MT141-T3-PerRoomOfflineLocalARAnchors (anchorCount=3, allClean=True, room2CentroidOk=True)`
-  - `[PASS] MT141-T4-HostAndJoinerControllerTipBeaconLockstep (step1=True, clean=True, step2=True, step3=True, cleared=True, rpcs=True)`
+## Headless Unity Verification
+- **`QA Gate MT-142` (`RunQAGateMT142`):** **4/4 PASSED** (`EXIT_CODE=0`, `0` compile errors/warnings)
+  - `[PASS] MT142-T1-LiveCalibrationGaugeRedAmberGreen (capturedA=True, red=True, amber=True, green=True)`
+  - `[PASS] MT142-T2-GuestMRPodRealignButtonVisibility (hostHidden=True, guestMRVisible=True, guestVRHidden=True)`
+  - `[PASS] MT142-T3-HostRemapNoticeOnGuestMRPod (hasNotice=True, text='HOST UPDATED 'Upstairs Hallway' — Tap RE-ALIGN MR if shifted')`
+  - `[PASS] MT142-T4-FullInLobbyRealignCompletesToCompleted (opened=True, step1=True, shortRejected=True, wideCompleted=True, returnedCompleted=True)`
+- **Regression `QA Gate MT-120` (`RunQAGateMT120`):** **4/4 PASSED** (`EXIT_CODE=0`)
+- **Regression `QA Gate MT-141` (`RunQAGateMT141`):** **4/4 PASSED** (`EXIT_CODE=0`)

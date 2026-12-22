@@ -6302,7 +6302,7 @@
       "category": "UI",
       "priority": "high",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-22 11:17",
       "notes": "> *Rules for this turn: (1) **TOKEN-SAVER TARGETED READ:** Do **NOT** read all `2,261` lines of `SessionLaunchGateController.cs` — grep `JoinerTwoPointCalibration`, `TriggerCalibrationTap`, and `TryHandleCalibrationPrimaryPress` and read ONLY those calibration UI/input slices (~250 lines) plus `LobbyFloatingPodManager.cs` and `SpatialAlignmentManager.cs`! (2) **Live Red -> Amber -> Emerald Green Imperial Distance Gauge (`SessionLaunchGateController.cs`):** On `LaunchGateScreen.JoinerTwoPointCalibration` Step 2, query `spatialAlignmentManager.ComputeLiveBaselineFeet(localControllerPos)` each frame to display a live color-coded Imperial readout (`< 4.0 ft` Red `\"Baseline: X.X ft — TOO CLOSE (Walk >= 6 ft apart!)\"`, `4.0..5.9 ft` Amber `\"Baseline: X.X ft — OK FOR 1 ROOM (Walk 6–10 ft for Multi-Room)\"`, `>= 6.0 ft` Emerald Green `\"Baseline: X.X ft — MULTI-ROOM LOCK READY (< X.X in drift at 30 ft)!\"`). (3) **In-Lobby `[RE-ALIGN MR]` Guest Pod Button (`LobbyFloatingPodManager.cs`):** Add a visible 1-click **`[RE-ALIGN MR]`** 3D push-button on non-Host MR Client pods (`PlayspaceMode == MixedReality`) that re-opens `SessionLaunchGateController`'s `JoinerTwoPointCalibration` walkthrough in-place inside the Lobby without disconnecting, plus a brief non-blocking notice on MR Guest pods whenever `MRRoomLayoutNetworkSync.OnRoomLayoutReceived` broadcasts an updated Host room layout. Save `docs/project-state.json` strictly as UTF-8 **without BOM**.* * **Depends On:** `MT-141`, `MT-120` | **AI Complexity:** Low-Medium (`Sonnet / Gemini Pro`) * **Read First:** `unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs`, `unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` *(plus targeted grep around `JoinerTwoPointCalibration` / `TriggerCalibrationTap` in `unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs`)* * **Single Source of Truth:** `SessionLaunchGateController` (`JoinerTwoPointCalibration` live Imperial Red/Amber/Green footage readout + in-lobby re-align entry point) + `LobbyFloatingPodManager` (`[RE-ALIGN MR]` MR Client pod button). * **Task:** (1) Wire the live color-coded Imperial baseline footage & drift readout and an `OpenInLobbyMRRealignment()` entry method on `SessionLaunchGateController`. (2) Add the `[RE-ALIGN MR]` button on MR Guest Lobby Pods (hidden for Host and Full-VR players) + Host-remap notice in `LobbyFloatingPodManager`. (3) Author `unity/Assets/_Project/Editor/MT142CalibrationGaugeAndPodRealignQAVerification.cs` (`RunQAGateMT142`) verifying Red (`2.5 ft`), Amber (`4.8 ft`), and Emerald Green (`8.2 ft`) live gauge transitions, Guest MR Pod `[RE-ALIGN MR]` button visibility vs Host/VR, and full in-lobby re-align completion returning cleanly to `Completed`. * **Verification Gate (`QA Gate MT-142`):** Run `MT142CalibrationGaugeAndPodRealignQAVerification.RunQAGateMT142` (`4/4 PASS`, `0` compile errors/warnings) + `RunQAGateMT120` & `RunQAGateMT141`. Mark `bl-142` `done` (UTF-8 no BOM), commit, push, and run `scripts/sync-gemini-spec.ps1`."
     },
@@ -10245,9 +10245,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-22 11:00:34"
+      "lastScannedAt": "2026-12-22 13:00:00"
     },
-    "lastScannedAt": "2026-12-22 11:00:34"
+    "lastScannedAt": "2026-12-22 13:00:00"
   },
   "musicManager": {
     "catalog": [
@@ -10332,5 +10332,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-22 11:36:36"
+  "lastUpdated": "2026-12-22 13:04:45"
 }

@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `3f24723c3e278794219b2b16d7f49bae816a5fb8`
-> - **Generated Timestamp:** `2026-12-22T11:36:48-05:00`
+> - **Parent Private Commit:** `b2dcff4a7d53f33349d59fff5e444530427071a1`
+> - **Generated Timestamp:** `2026-12-22T13:04:49-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`217` Scripts)
+### 2.2 Complete C# Script API Specifications (`218` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -688,6 +688,14 @@ EditorBuildSettings:
   - `public static class MT141MultiRoomAnchorAndBeaconQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-141 (Multi-Room Anchor & Beacon)")] public static void RunQAGateMT141()`
+
+#### `Assets/_Project/Editor/MT142CalibrationGaugeAndPodRealignQAVerification.cs` (259 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT142CalibrationGaugeAndPodRealignQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-142 (Calibration Gauge & Pod Re-Align)")] public static void RunQAGateMT142()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2759,7 +2767,7 @@ EditorBuildSettings:
   - `public void RefreshDisplay(LeaderboardDatabase db)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (1482 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (1573 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2793,9 +2801,13 @@ EditorBuildSettings:
   - `public readonly Dictionary<string, World3DPushButton> buttons = new Dictionary<string, World3DPushButton>(16, StringComparer.Ordinal)`
   - `public IReadOnlyDictionary<ulong, LobbySettingsPopupMenu> PlayerPods { get; }`
   - `public IReadOnlyDictionary<ulong, GameObject> PodControllerDiagrams { get; }`
+  - `public string LastHostRemapNoticeText { get; }`
+  - `public bool HasActiveHostRemapNotice { get; }`
   - `public int ActivePodCount { get; }`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
+  - `public World3DPushButton GetPodRealignMRButton(ulong clientId)`
+  - `public void HandleHostRoomLayoutReceived(RoomAnchorProfile updatedProfile)`
   - `public DetectedHeadsetKind DetectActiveHeadsetKind()`
   - `public int CountActiveControllerDiagrams(DetectedHeadsetKind kind)`
   - `public void InitializeSharedLobbyMirror(Transform roomOrigin = null, RoomAnchorProfile profileOverride = null)`
@@ -3712,7 +3724,7 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2261 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2385 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3720,6 +3732,7 @@ EditorBuildSettings:
   - `SessionLaunchGateController.private struct CachedLightState`
 - **Enums:**
   - `public enum LaunchGateScreen { SoloOrMultiplayer = 0, MultiplayerHostOrJoin = 1, MultiplayerHostPolicy = 2, MRProfileOrMapPrompt = 3, MultiplayerJoinBrowser = 4, JoinerTwoPointCalibration = 5, AwaitingMRSpaceSetup = 6, Completed = 7 }`
+  - `public enum CalibrationGaugeBand { None = 0, TooCloseRed = 1, SingleRoomAmber = 2, MultiRoomReadyGreen = 3 }`
   - `public enum LaunchGateIntent { None = 0, Solo = 1, MultiplayerHost = 2, MultiplayerJoin = 3 }`
 - **Events:**
   - `public event Action<LaunchGateScreen> OnScreenChanged`
@@ -3794,6 +3807,11 @@ EditorBuildSettings:
   - `public Light light`
   - `public float origIntensity`
   - `public bool origEnabled`
+  - `public bool IsRealigningInLobby { get; }`
+  - `public CalibrationGaugeBand CurrentCalibrationGaugeBand { get; private set; } = CalibrationGaugeBand.None`
+  - `public string CurrentCalibrationGaugeText { get; private set; } = string.Empty`
+  - `public Color CurrentCalibrationGaugeColor { get; private set; } = new Color(0.65f, 0.96f, 0.72f, 1f)`
+  - `public float CurrentCalibrationLiveFeet { get; private set; }`
   - `public bool IsLocalPassthroughSupported { get; }`
   - `public bool HasSavedMappedRoom { get; }`
 - **Public / Protected / Internal Methods:**
@@ -3812,6 +3830,8 @@ EditorBuildSettings:
   - `public bool SelectUseSavedMRProfile()`
   - `public void SelectMapNewMRSpace()`
   - `public bool SelectJoinBeacon(LanRoomBeacon beacon)`
+  - `public void OpenInLobbyMRRealignment()`
+  - `public CalibrationGaugeBand UpdateLiveCalibrationGauge(Vector3 localControllerPos)`
   - `public void TriggerCalibrationTap()`
   - `public bool TryHandleCalibrationPrimaryPress(Vector3 localControllerPos, Vector3? hostReferenceOverride = null)`
   - `public void SimulateJoinerCalibrationComplete()`

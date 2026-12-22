@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T11:36:48-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3f24723c3e278794219b2b16d7f49bae816a5fb8`
+- **Generated:** `2026-12-22T13:04:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b2dcff4a7d53f33349d59fff5e444530427071a1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b2dcff4` — feat(ui): implement MT-142 live Imperial calibration gauge & Guest MR pod RE-ALIGN MR button
+- **Commit SHA:** `b2dcff4a7d53f33349d59fff5e444530427071a1`
+- **Timestamp:** `2026-12-22T13:04:45-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ ...2CalibrationGaugeAndPodRealignQAVerification.cs | 258 +++++++++++++++++++++
+ ...brationGaugeAndPodRealignQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  97 +++++++-
+ .../Gameplay/SessionLaunchGateController.cs        | 144 +++++++++++-
+ 5 files changed, 492 insertions(+), 17 deletions(-)
+```
 
 ### `3f24723` — feat(xr): implement MT-141 multi-room wide-baseline calibration, local ARAnchors & controller ring beacon
 - **Commit SHA:** `3f24723c3e278794219b2b16d7f49bae816a5fb8`
@@ -270,15 +284,5 @@
  .../Gameplay/SessionLaunchGateController.cs        |  44 +-
  .../Scripts/XR/MRSpaceSetupWizardController.cs     |  43 +-
  7 files changed, 760 insertions(+), 346 deletions(-)
-```
-
-### `58d4a76` — chore(backlog): seed bl-120..bl-128 playtest cosmetic/UX/belt/grip fixes before bl-119 Quest APK gate
-- **Commit SHA:** `58d4a7676287be9a1081e90e2976c0da9f82361d`
-- **Timestamp:** `2026-12-22T06:51:28-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 96 +++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 93 insertions(+), 3 deletions(-)
 ```
 
