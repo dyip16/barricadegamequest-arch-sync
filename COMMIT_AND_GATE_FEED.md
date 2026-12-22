@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T00:02:14-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3114c66b31209c7b74f37b1934d0a7b6ac63a4d9`
+- **Generated:** `2026-12-22T00:12:43-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `bfe45da0ff4ee7b3401f6f886a3867ac239e162a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `bfe45da` — feat(qa): MT-118 1-click Unity Editor Play Mode MR Space, Wrist-Dock & Dual-Hand/Finger-Laser simulator
+- **Commit SHA:** `bfe45da0ff4ee7b3401f6f886a3867ac239e162a`
+- **Timestamp:** `2026-12-22T00:12:39-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   2 +-
+ .../Assets/_Project/Editor/EditorMRPlaytestMenu.cs |  72 ++
+ .../_Project/Editor/EditorMRPlaytestMenu.cs.meta   |   2 +
+ ...MT118EditorMRPlaytestSimulatorQAVerification.cs | 210 +++++
+ ...EditorMRPlaytestSimulatorQAVerification.cs.meta |   2 +
+ .../Scripts/Testing/EditorMRPlaytestSimulator.cs   | 984 +++++++++++++++++++++
+ .../Testing/EditorMRPlaytestSimulator.cs.meta      |   2 +
+ .../_Project/Scripts/XR/PlayspaceModeManager.cs    |   8 +-
+ 8 files changed, 1280 insertions(+), 2 deletions(-)
+```
 
 ### `3114c66` — feat(xr): MT-117 45ft MetaHandTrackingAim/aimPose finger-pinch laser, sticky pinch-recoil magnetism & swept finger-poke
 - **Commit SHA:** `3114c66b31209c7b74f37b1934d0a7b6ac63a4d9`
@@ -267,16 +284,5 @@
 ```text
  docs/project-state.json | 12 +++++++-----
  1 file changed, 7 insertions(+), 5 deletions(-)
-```
-
-### `3af2e21` — test(qa): MT-104 15-shot Direct3D12 visual proof re-capture with Brutee stride, open-gap Squirts & dial-clear Radio
-- **Commit SHA:** `3af2e21e6fb104662c22eb54a18c1cfa7148b545`
-- **Timestamp:** `2026-12-21T18:07:22-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       | 155 ++++++++++++++++++---
- 2 files changed, 138 insertions(+), 25 deletions(-)
 ```
 

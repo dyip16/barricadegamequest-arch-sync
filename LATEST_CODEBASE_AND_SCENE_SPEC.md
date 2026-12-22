@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `3114c66b31209c7b74f37b1934d0a7b6ac63a4d9`
-> - **Generated Timestamp:** `2026-12-22T00:02:14-05:00`
+> - **Parent Private Commit:** `bfe45da0ff4ee7b3401f6f886a3867ac239e162a`
+> - **Generated Timestamp:** `2026-12-22T00:12:43-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`205` Scripts)
+### 2.2 Complete C# Script API Specifications (`208` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -410,6 +410,16 @@ EditorBuildSettings:
   - `public List<string> soundClips = new List<string>()`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/3. Scenes/Rebuild Dev Room (Asset Gallery)", false, 32)] public static void CreateDevRoomScene()`
+
+#### `Assets/_Project/Editor/EditorMRPlaytestMenu.cs` (73 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Testing`
+- **Types:**
+  - `public static class EditorMRPlaytestMenu`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem(ToggleMenuPath, false, 501)] public static void ToggleEditorMRPlaytestMode()`
+  - `[MenuItem(ToggleMenuPath, true)] public static bool ValidateToggleEditorMRPlaytestMode()`
+  - `[MenuItem(LaunchWizardMenuPath, false, 502)] public static void StartPlayModeDirectlyInMRWizard()`
 
 #### `Assets/_Project/Editor/GloveSkinningIsolationQAVerification.cs` (538 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -584,6 +594,14 @@ EditorBuildSettings:
   - `public static class MT117FingerLaserAndPinchMagnetismQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("Board to Death MR/QA/Run QA Gate MT-117 (45ft Finger-Pinch Laser & Pinch Magnetism)")] public static void RunQAGateMT117()`
+
+#### `Assets/_Project/Editor/MT118EditorMRPlaytestSimulatorQAVerification.cs` (211 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT118EditorMRPlaytestSimulatorQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-118 (Editor MR Playtest Simulator)")] public static void RunQAGateMT118()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4513,6 +4531,50 @@ EditorBuildSettings:
   - `public static void SetGlobalAiEnabled(bool enabled)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `Update`
 
+#### `Assets/_Project/Scripts/Testing/EditorMRPlaytestSimulator.cs` (985 lines)
+- **Namespace:** `BarricadeGameQuest.Testing`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `[DefaultExecutionOrder(-50)] public class EditorMRPlaytestSimulator : MonoBehaviour`
+- **Public / Serialized Fields & Properties:**
+  - `public const string PrefEnabledKey = "BarricadeGameQuest.EditorMRPlaytestEnabled"`
+  - `public const string PrefAutoLaunchWizardKey = "BarricadeGameQuest.EditorMRPlaytestAutoWizard"`
+  - `public const float FootToMeters = 0.3048f`
+  - `public const float LivingRoomWidthMeters = 16f * FootToMeters`
+  - `public const float LivingRoomDepthMeters = 13f * FootToMeters`
+  - `public const float HallwayLengthMeters = 10f * FootToMeters`
+  - `public const float HallwayWidthMeters = 4f * FootToMeters`
+  - `public const float FamilyRoomWidthMeters = 12f * FootToMeters`
+  - `public const float FamilyRoomDepthMeters = 11f * FootToMeters`
+  - `public const float MockCeilingHeightMeters = 9f * FootToMeters`
+  - `public const float StandingEyeHeightMeters = 1.58f`
+  - `public const float CrouchEyeHeightMeters = 1.05f`
+  - `public static EditorMRPlaytestSimulator Instance { get; private set; }`
+  - `[Header("Desktop Movement & Look")] [SerializeField] private float walkSpeedMetersPerSec = 3.0f`
+  - `[SerializeField] private float sprintSpeedMetersPerSec = 5.5f`
+  - `[SerializeField] private float mouseLookSensitivity = 0.18f`
+  - `[SerializeField] private float maxAimRayDistanceMeters = 14.0f`
+  - `public GameObject MockHouseRoot { get; }`
+  - `public int MockSpaceCount { get; }`
+  - `public int MockWindowFrameCount { get; }`
+  - `public bool IsDesktopControlActive { get; private set; }`
+  - `public bool IsTwoHandAltLockActive { get; }`
+  - `public bool IsWristForearmRaised { get; }`
+  - `public bool ShowCheatSheetOverlay { get; set; } = true`
+  - `public bool AutoLaunchWizardOnStart { get; set; }`
+  - `public Vector3 CurrentRightAimOrigin { get; }`
+  - `public Vector3 CurrentRightAimDirection { get; }`
+  - `public Vector3 CurrentLeftAimOrigin { get; }`
+  - `public Vector3 CurrentLeftAimDirection { get; }`
+- **Public / Protected / Internal Methods:**
+  - `public void InitializeSimulator(bool enablePassthroughOverride = true)`
+  - `public void QueueImmediateWizardLaunch()`
+  - `public bool LaunchWizardImmediately()`
+  - `public bool TriggerHotkey(string key)`
+  - `public bool SimulateAltTwoHandWindowFrame(Vector3 corner1World, Vector3 corner2World)`
+  - `public void CleanupSimulatorObjects()`
+- **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `Update`, `OnGUI`
+
 #### `Assets/_Project/Scripts/Testing/MuseumExhibit.cs` (159 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Imports:** `UnityEngine`, `UnityEngine.Animations`, `UnityEngine.Playables`
@@ -5264,7 +5326,7 @@ EditorBuildSettings:
   - `public void SetRoomDimming(float alpha)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (166 lines)
+#### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (172 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`
 - **Types:**
