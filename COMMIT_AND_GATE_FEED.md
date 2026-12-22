@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T10:44:12-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `61f6b89f11a0ccfda37415030096a6f87ba1c674`
+- **Generated:** `2026-12-22T10:50:08-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7620ce7d47d108929b53abb2573f4b4df4c80142`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7620ce7` — feat(dashboard): restore all 93 deleted DONE backlog items & hide DONE by default with Show Done toggle
+- **Commit SHA:** `7620ce7d47d108929b53abb2573f4b4df4c80142`
+- **Timestamp:** `2026-12-22T10:50:03-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js        |   45 +-
+ dashboard/index.html    |    4 +
+ docs/project-state.json | 1062 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 1106 insertions(+), 5 deletions(-)
+```
 
 ### `61f6b89` — feat(xr): implement MT-128 per-player torso-fitted toolbelts, unheld gear visibility, comic nametags & all-6-weapon vertex grip alignment
 - **Commit SHA:** `61f6b89f11a0ccfda37415030096a6f87ba1c674`
@@ -278,18 +290,5 @@
  ...T115MRPerimeterDirectEditQAVerification.cs.meta |   2 +
  .../Scripts/XR/MRSpaceSetupWizardController.cs     | 971 ++++++++++++++++++++-
  4 files changed, 1224 insertions(+), 22 deletions(-)
-```
-
-### `579195d` — feat(xr): implement MT-114 non-destructive MR Wizard navigation, 20-step Undo/Redo & in-place saved room editing
-- **Commit SHA:** `579195d9e2e5e07a33aa3cb031148e95c254ad55`
-- **Timestamp:** `2026-12-21T23:45:45-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...14MRWizardNavigationAndHistoryQAVerification.cs | 245 ++++++++++
- ...izardNavigationAndHistoryQAVerification.cs.meta |   2 +
- .../Scripts/XR/MRSpaceSetupWizardController.cs     | 536 ++++++++++++++++++---
- 4 files changed, 722 insertions(+), 65 deletions(-)
 ```
 
