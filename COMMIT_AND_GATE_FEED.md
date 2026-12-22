@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T22:48:44-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `9f26438f4aac93feed8f392e0dc83a1591a0cae6`
+- **Generated:** `2026-12-21T22:50:24-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `36918b39678674a4a22baeb81ecb3718219257b4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `36918b3` — chore(release): mark bl-111 done after verified 15s crash-free Meta Quest 3S boot (PID 11943, 0 crashes)
+- **Commit SHA:** `36918b39678674a4a22baeb81ecb3718219257b4`
+- **Timestamp:** `2026-12-21T22:50:20-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+```
 
 ### `9f26438` — chore(state): update bl-111 in_progress (APK built & gates passed, awaiting Quest 3S ADB auth) & restore bl-106/bl-110 done
 - **Commit SHA:** `9f26438f4aac93feed8f392e0dc83a1591a0cae6`
@@ -314,24 +324,5 @@
 ```text
  docs/project-state.json | 42 +++++++++++++++++++++++++++++++++++++++++-
  1 file changed, 41 insertions(+), 1 deletion(-)
-```
-
-### `05e8cb6` — feat(ai): MT-97 MR multi-room & hallway waypoint routing, same-room Pop-Up Shop & hallway-clear furniture
-- **Commit SHA:** `05e8cb6bfe4e453d73adcd3b0ed555802809d4eb`
-- **Timestamp:** `2026-12-21T16:54:44-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   5 +-
- ...97MRMultiRoomHallwayNavigationQAVerification.cs | 308 +++++++++++++++++++++
- ...ultiRoomHallwayNavigationQAVerification.cs.meta |   2 +
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  12 +-
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  23 +-
- .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    |  53 ++--
- .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 205 +++++++++++++-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 223 ++++++++++++++-
- .../_Project/Scripts/XR/PlayspaceModeManager.cs    |   1 +
- .../Scripts/XR/ProceduralVRRoomGenerator.cs        |  76 ++++-
- 10 files changed, 859 insertions(+), 49 deletions(-)
 ```
 
