@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T06:51:50-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `58d4a7676287be9a1081e90e2976c0da9f82361d`
+- **Generated:** `2026-12-22T07:02:07-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2c63fd5978b1bc3e88df8f038a9ae65cdd98c7e3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2c63fd5` — feat(ui): implement MT-120 half-size lowered inward-folded lobby pods, red [X] closeable controller help & host room-setup controls toggle
+- **Commit SHA:** `2c63fd5978b1bc3e88df8f038a9ae65cdd98c7e3`
+- **Timestamp:** `2026-12-22T07:02:03-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            | 568 +++++++++------------
+ ...MT120LobbyPodErgonomicsAndHelpQAVerification.cs | 257 ++++++++++
+ ...LobbyPodErgonomicsAndHelpQAVerification.cs.meta |   2 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    |   5 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 187 ++++++-
+ .../Gameplay/SessionLaunchGateController.cs        |  44 +-
+ .../Scripts/XR/MRSpaceSetupWizardController.cs     |  43 +-
+ 7 files changed, 760 insertions(+), 346 deletions(-)
+```
 
 ### `58d4a76` — chore(backlog): seed bl-120..bl-128 playtest cosmetic/UX/belt/grip fixes before bl-119 Quest APK gate
 - **Commit SHA:** `58d4a7676287be9a1081e90e2976c0da9f82361d`
@@ -278,15 +294,5 @@
 ```text
  docs/project-state.json | 20 +++++++++++++++-----
  1 file changed, 15 insertions(+), 5 deletions(-)
-```
-
-### `c4594b6` — chore(backlog): seed bl-106..bl-110 NGO pool despawn fix, transparent decals, 3-player MR shop spacing, HUD separation & Quest APK
-- **Commit SHA:** `c4594b6a3e900dd9a4045ef939338618fd437c46`
-- **Timestamp:** `2026-12-21T19:43:19-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 56 ++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 53 insertions(+), 3 deletions(-)
 ```
 

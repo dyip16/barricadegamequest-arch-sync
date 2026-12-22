@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `58d4a7676287be9a1081e90e2976c0da9f82361d`
-> - **Generated Timestamp:** `2026-12-22T06:51:50-05:00`
+> - **Parent Private Commit:** `2c63fd5978b1bc3e88df8f038a9ae65cdd98c7e3`
+> - **Generated Timestamp:** `2026-12-22T07:02:07-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`208` Scripts)
+### 2.2 Complete C# Script API Specifications (`209` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -602,6 +602,14 @@ EditorBuildSettings:
   - `public static class MT118EditorMRPlaytestSimulatorQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-118 (Editor MR Playtest Simulator)")] public static void RunQAGateMT118()`
+
+#### `Assets/_Project/Editor/MT120LobbyPodErgonomicsAndHelpQAVerification.cs` (258 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT120LobbyPodErgonomicsAndHelpQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-120 (Lobby Pod Ergonomics & Closeable Help)")] public static void RunQAGateMT120()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2672,7 +2680,7 @@ EditorBuildSettings:
   - `public void RefreshDisplay(LeaderboardDatabase db)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (1333 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (1482 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2683,10 +2691,13 @@ EditorBuildSettings:
   - `public enum DetectedHeadsetKind { MetaQuest3Touch = 0, ValveIndexKnuckles = 1 }`
 - **Public / Serialized Fields & Properties:**
   - `public static LobbyFloatingPodManager Instance { get; private set; }`
-  - `[Header("Placement Rules (Imperial Spec: 4 ft forward, 2.5 ft clearance)")] [Tooltip("4 ft = 1.22 meters forward from player head.")] public float podSpawnDistanceMeters = 1.22f`
+  - `[Header("Placement Rules (Imperial Spec: 4 ft forward, 2.5 ft clearance, MT-120 Ergonomics)")] [Tooltip("4 ft = 1.22 meters forward from player head.")] public float podSpawnDistanceMeters = 1.22f`
   - `[Tooltip("Minimum horizontal clearance between pods (2.5 ft = 0.76m).")] public float minPodSeparationMeters = 0.76f`
   - `[Tooltip("Wall clearance buffer (1.5 ft = 0.46m).")] public float wallClearanceMeters = 0.46f`
-  - `[Tooltip("Eye-level pod height (4.6 ft = 1.40m).")] public float podHeightMeters = 1.40f`
+  - `[Tooltip("MT-120: Waist/console pod height (3.45 ft = 1.05m, ~17 in below eye level).")] public float podHeightMeters = 1.05f`
+  - `[Tooltip("MT-120: Half-size scale factor (0.50x) for Lobby Pod and Controller Help panels.")] public float podScaleFactor = 0.50f`
+  - `[Tooltip("MT-120: Lectern pitch-back tilt (15 deg top away from player so face angles upward).")] public float podLecternTiltDegrees = 15f`
+  - `[Tooltip("MT-120: Concave inward fold angle (14 deg) so side wing panels angle toward player chest.")] public float wingInwardFoldDegrees = 14f`
   - `[Header("Headset 3D Controller Diagram Prefabs (p6-5b)")] public GameObject quest3TouchControllerPrefab`
   - `public GameObject valveIndexKnucklesControllerPrefab`
   - `[Header("Optional Test Override")] public bool useHeadsetOverride`
@@ -2713,8 +2724,12 @@ EditorBuildSettings:
   - `public LobbySettingsPopupMenu SpawnPlayerPod(ulong clientId, bool isHost, Transform playerHeadTransform)`
   - `public bool SelectPodSubTab(ulong clientId, PodSubTabKind subTab)`
   - `public World3DPushButton GetPodSubTabButton(ulong clientId, string buttonName)`
+  - `public bool IsControllerHelpVisible(ulong clientId)`
+  - `public bool SetControllerHelpVisible(ulong clientId, bool visible)`
+  - `public bool ToggleControllerHelp(ulong clientId)`
   - `public bool TryGetSpawnPoseInFrontOfPod(ulong clientId, out Vector3 worldPos, out Quaternion worldRot)`
-  - `public GameObject AttachControllerDiagramToPod( Transform podRoot, Vector3 localPosition, Quaternion localRotation, DetectedHeadsetKind? forceKind = null)`
+  - `public static GameObject CreateCloseableControllerHelpPopup( Transform parent, Vector3 localPosition, Quaternion localRotation, float scaleFactor = 0.50f, Action onCloseClicked = null, DetectedHeadsetKind? forceKind = null)`
+  - `public GameObject AttachControllerDiagramToPod( Transform podRoot, Vector3 localPosition, Quaternion localRotation, DetectedHeadsetKind? forceKind = null, Action onCloseClicked = null)`
   - `public void RemovePlayerPod(ulong clientId)`
   - `public void SyncPodsWithConnectedPlayers(IReadOnlyCollection<ulong> connectedClientIds, Transform localHeadTransform = null)`
   - `public void SetLobbyStationsVisible(bool visible)`
@@ -3618,7 +3633,7 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2116 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2156 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3690,6 +3705,8 @@ EditorBuildSettings:
   - `public int HostStartCallCount { get; private set; }`
   - `public string LastStatusMessage { get; private set; } = ""`
   - `public int ActiveButtonCount { get; }`
+  - `public bool IsControllerHelpOpen { get; }`
+  - `public GameObject ControllerHelpPopup { get; }`
   - `public Light light`
   - `public float origIntensity`
   - `public bool origEnabled`
@@ -3716,6 +3733,8 @@ EditorBuildSettings:
   - `public void SimulateJoinerCalibrationComplete()`
   - `public void NavigateBack()`
   - `public void SetLobbyHeroTitleCardActive(bool visible, bool isFullVR = true)`
+  - `public void SetControllerHelpVisible(bool visible)`
+  - `public void ToggleControllerHelp()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `OnDisable`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/Gameplay/SharedZTokenDistributor.cs` (195 lines)
@@ -5083,7 +5102,7 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5243 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5278 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -5198,6 +5217,8 @@ EditorBuildSettings:
   - `public int UndoStackCount { get; }`
   - `public int RedoStackCount { get; }`
   - `public bool IsClearCellConfirmArmed { get; }`
+  - `public bool IsControllerHelpOpen { get; }`
+  - `public GameObject ControllerHelpPopup { get; }`
   - `public RoomAnchorProfile profile`
   - `public int activeCellIndex`
   - `public bool hasMirrorPose`
@@ -5290,6 +5311,8 @@ EditorBuildSettings:
   - `public bool UpdateWizardAimRay(Vector3 rayOrigin, Vector3 rayDir, bool triggerPressed, CrossPlatformVRInput hapticInput = null)`
   - `public void PositionToolbarInFrontOfHmd()`
   - `public static Vector3 ComputeClampedToolbarPosition( Vector3 hmdPos, Vector3 hmdForward, IReadOnlyList<Vector2> floorPolygonXZ, float preferredDistance = 1.30f, float wallClearance = 0.68f)`
+  - `public void SetControllerHelpVisible(bool visible)`
+  - `public void ToggleControllerHelp()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
 #### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (484 lines)
@@ -7243,7 +7266,7 @@ EditorBuildSettings:
     - `GameOverLeaderboardUI`: `maxNameLength=12, currentEnteredName=SURVIVOR, boardForwardDistanceMeters=1.55, boardEyeHeightFallbackMeters=1.38, vipRadioPrefab=Assets/_Project/Art/Models/vip_radio.fbx, vipRadioTransmitClip=Assets/_Project/Art/Models/vip_radio.fbx`
     - `VirtualFurnitureSpawner`: `roomHalfExtents={x: 2.2, y: 2.2}, clearanceRadius=0.65, furniturePerWave=3`
     - **`LobbyFloatingPodsRoot`** — `LobbyFloatingPodManager`
-      - `LobbyFloatingPodManager`: `podSpawnDistanceMeters=1.22, minPodSeparationMeters=0.76, wallClearanceMeters=0.46, podHeightMeters=1.4, quest3TouchControllerPrefab=Assets/_Project/Art/Models/UI/controller_quest3_touch.fbx, valveIndexKnucklesControllerPrefab=Assets/_Project/Art/Models/UI/controller_valve_index_knuckles.fbx, useHeadsetOverride=0, headsetOverride=0, sharedMirrorOffset={x: 0, y: 1.1, z: 2.4}`
+      - `LobbyFloatingPodManager`: `podSpawnDistanceMeters=1.22, minPodSeparationMeters=0.76, wallClearanceMeters=0.46, podHeightMeters=1.05, podScaleFactor=0.5, podLecternTiltDegrees=15, wingInwardFoldDegrees=14, quest3TouchControllerPrefab=Assets/_Project/Art/Models/UI/controller_quest3_touch.fbx, valveIndexKnucklesControllerPrefab=Assets/_Project/Art/Models/UI/controller_valve_index_knuckles.fbx, useHeadsetOverride=0, headsetOverride=0, sharedMirrorOffset={x: 0, y: 1.1, z: 2.4}`
     - **`MRRoomLayoutNetworkSync`** — `NetworkObject`, `MRRoomLayoutNetworkSync`
       - `NetworkObject`: `GlobalObjectIdHash=530636458, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
       - `MRRoomLayoutNetworkSync`: `roomPortalManager=null, boundaryMeshBuilder=null, spatialAlignment=null`
