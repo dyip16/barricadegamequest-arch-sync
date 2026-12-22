@@ -1,35 +1,39 @@
-# QA Gate Report — `MT-128` (`bl-128`)
+# QA Gate MT-140 — COMPLETE (`PASS` 5/5) + Regression MT-134 (`PASS` 5/5)
 
+- **Ticket:** `bl-140` (`MT-140`) — Meta OpenXR `2.1.1` Stability Patch, Multi-Room Guardian Suppression (`BoundaryVisibilityFeature`), `USE_SCENE`/`USE_ANCHOR_API` Permissions & Strictly Local Window-Clipped `ARMesh` Physics
 - **Date:** 2026-12-22
-- **Ticket:** `bl-128` — Per-Player Torso-Fitted Toolbelts (Unheld Tools/Weapons Visible on Every Player), All-6-Weapon Grip Alignment Fix (Shotgun & Flaregun) & Comic-Font Player Nametags
-- **Status:** **PASS (`4/4`) + All Regression Gates PASS**
+- **Status:** `done`
 
 ## Summary of Changes
-1. **Per-Player Torso-Fitted Toolbelts (`VRWaistToolbeltHolsterSystem.cs`, `CoLocatedPlayerRig.cs`):**
-   - Added explicit `ownerPlayerRig` tracking and `ResolveTorsoHeadAnchor()` / `SyncBeltPoseToTorsoImmediate()` on `VRWaistToolbeltHolsterSystem` so remote teammate and simulator bot belts never fall back to `Camera.main` or strand at `(0, 1.04, 0)`.
-   - Locked `isRemoteRigBelt` belts onto each owning `CoLocatedPlayerRig`'s torso XZ, calibrated waist Y, and torso yaw every `LateUpdate`, preserving `MT-131` local-owner duplicate hand/belt culling (`0` visible duplicate local renderers).
-   - Added `NetBeltUnheldMask`, `NetSlot2WeaponKind`, `SetBeltSlotHeldState(...)`, `IsBeltSlotVisiblyMounted(...)`, and `RefreshBeltHolsterGearVisuals()` so Slot 0 (Nail Gun), Slot 1 (Flashlight), and Slot 2 (owned Pistol / Shotgun / Flaregun) visibly render on every player/bot toolbelt when unheld and hide the instant drawn/held.
-2. **Comic-Font Overhead Player Nametags (`CoLocatedPlayerRig.cs`):**
-   - Added `EnsureOverheadNametag()` / `RefreshOverheadNametagText()` / `BillboardOverheadNametag()` routed through `RuntimeMaterialCache.ApplyOccludedTextMaterial(tm, useDisplayFont: true)` so every remote/bot overhead nametag renders in `BoardToDeath_Display` (Fredoka comic font) with `BarricadeGameQuest/Occluded3DText`, never stock `Arial`.
-3. **All-6-Weapon Vertex-Verified Grip Alignment (`WeaponDefinitionAssetGenerator.cs`, `WeaponPrefabBuilder.cs`, regenerated `WeaponDef_*.asset` & `Weapon_*.prefab`):**
-   - Measured exact Unity-space handle/grip vertex centroids for all 6 weapon FBXs relative to `StandardTacGlove` `R_Palm`/`L_Palm` bone midpoint (`(0, 0, 0.0735)`):
-     - `Weapon_NailGun`: `(0, -0.0310, -0.0054)`
-     - `Weapon_Revolver`: `(0, 0.0157, -0.0342)`
-     - `Weapon_Shotgun`: rear grip `(0, 0.0148, -0.0581)`, `Mesh_Pump` `ForegripPoint` `(0, 0.0901, 0.3056)`
-     - `Weapon_Flaregun`: `(0, -0.0061, -0.0397)` (fixes 2.06 cm / 0.81 in forward grip error)
-     - `Weapon_Flashlight`: `(0, 0.0037, -0.0290)`
-     - `Weapon_FireExtinguisher`: `(0, 0.4045, 0.0067)`
-   - Added `CoLocatedPlayerRig.AttachWeaponToHandAnchor(...)` using canonical inverse-attach math (`ComputeHeldWorldPose`) onto `CanonicalGlovePalmLocalOffset`.
-   - Regenerated all 6 `WeaponDef_*.asset` and `Weapon_*.prefab` assets.
+1. **`unity/Packages/manifest.json` & `unity/Packages/packages-lock.json`**:
+   - Bumped `com.unity.xr.meta-openxr` from `2.1.0` to `2.1.1` (preserving `com.unity.xr.arfoundation` at `6.0.5`).
+2. **`unity/Assets/XR/Settings/OpenXR Package Settings.asset` & `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`**:
+   - Enabled `BoundaryVisibilityFeature` on Android (`m_enabled: 1`).
+   - Kept `OculusQuestFeature` on Android strictly `m_enabled: 0`.
+3. **`unity/Assets/_Project/Editor/QuestAndroidManifestPostProcessor.cs`**:
+   - Added `UseAnchorApiPermission` (`com.oculus.permission.USE_ANCHOR_API`) and idempotent `<uses-permission>` injection alongside `com.oculus.permission.USE_SCENE`, preserving `UnityPlayerGameActivity` and `@style/BaseUnityGameActivityTheme`.
+4. **`unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs`**:
+   - Added reflection-based `RequestGuardianBoundaryVisibility(bool suppress)` targeting `BoundaryVisibilityFeature.TryRequestBoundaryVisibility(XrBoundaryVisibility.VisibilitySuppressed / VisibilityNotSuppressed)` across MR Passthrough (`true`), Boot Black Void (`false`), and Full-VR (`false`).
+   - Wired local-only invisible `ARMeshManager` discovery (`meshPrefab = null`) inside `EnsureSceneTrackableManagers` and `ConfigureDepthAndSceneSession`.
+   - Added `ClipMeshOutsidePortalCutouts` and `ApplyPortalCutoutsToLocalARMesh` (`DefaultPortalCutoutMarginMeters = 0.1016f` / `4.0 in`) so local non-convex static `MeshCollider` chunks strip triangles inside open MR window/door cutouts while leaving unbarricaded MR window cutouts 100% open (`Gap A`).
+5. **`unity/Assets/_Project/Editor/MT140MetaOpenXR211AndBoundaryQAVerification.cs`**:
+   - Added automated 5-check QA Gate `RunQAGateMT140`.
 
-## Headless Verification Gates
-- **`QA Gate MT-128` (`MT128PlayerToolbeltsAndWeaponGripsQAVerification.RunQAGateMT128`):** **PASS (4/4)**
-  - `T1`: 4 players at distinct positions/yaws all have active belts locked at `0.79 in` XZ (`<= 1.6 in`), `0.0°` yaw error, `0` belts stranded at origin.
-  - `T2`: Unheld Slot 0/1/2 gear visible on all 4 players, hides immediately on draw, restores on re-holster.
-  - `T3`: All 4 overhead nametags use `BoardToDeath_Display` + `BarricadeGameQuest/Occluded3DText`.
-  - `T4`: All 6 weapons align `0.000 in` palm-to-grip (`<= 0.47 in`), `0.000 in` grip centroid, `0.00°` barrel skew (`<= 2.0°`), and `0.000 in` Shotgun pump foregrip error.
-- **Regression Gates:**
-  - `MT-54` (`RunQAGateMT54`): **PASS (4/4)**
-  - `MT-131` (`RunQAGateMT131`): **PASS (4/4)**
-  - `MT-11` (`VerifyMT11SplitWeaponsAndAnchors`): **PASS (24/24)**
-  - `MT-110` (`RunQAGateMT110`): **PASS (4/4)**
+## Verbatim QA Gate Results
+```text
+MT140_EXIT=0
+[MT-140] PASS | MT140-T1-MetaOpenXR211Package | metaOpenXR211=True, arFoundation605=True, manifestExists=True
+[MT-140] PASS | MT140-T2-AndroidBoundaryVisibilityFlag | BoundaryVisibility=True, OculusQuest=False, ARAnchor=True, ARMesh=True
+[MT-140] PASS | MT140-T3-ManifestPermissionsInjected | USE_SCENE=1, USE_ANCHOR_API=1, keepsUnityPlayerGameActivity=True
+[MT-140] PASS | MT140-T4-MRToVRBoundarySuppressionTransitions | suppressedInMR=True, clearedInVoid=True, restoredInVR=True
+[MT-140] PASS | MT140-T5-WindowClippedARMeshLeavesWindowOpen | srcTris=384, keptTris=312, removedTris=72, openWindowBlocked=False, solidWallHit=True
+[MT-140] SUMMARY: 5/5 checks PASSED.
+
+MT134_EXIT=0
+[MT-134] PASS | MT134-T1-AndroidARFeatureFlags | ARPlane=True, ARBoundingBox=True, ARMesh=True, ARRaycast=True, OculusQuest=False, HandAim=True, HandInteraction=True
+[MT-134] PASS | MT134-T2-OneClickRoomScanImportAndUndo | bootCapture=True, noSceneCaptureInEditor=True, button=True, preloaded=True, imported=True, corners=4, portals=3 (W2/D1), wallH=2.743, closed=True, obstacles=2, undo=True, redo=True
+[MT-134] PASS | MT134-T3-LaserStopsOnObstacleWithAmberOutline | couchHit=True (1.86 m < floor 2.97 m), blocked=True, laserLen=1.86, contour=True, wire=True, badge=True, colliderFree=True, tableHit=True, step2Blocked=True
+[MT-134] PASS | MT134-T4-SafePerimeterCornerRouting | corners=1, placed=(0.313,-0.726), outsideCouch=4.00 in, centerPush=4.00 in
+[MT-134] PASS | MT134-T5-SimulatorMockFurniture | provider=True, sizes=True, visuals=True
+[MT-134] SUMMARY: 5/5 checks PASSED.
+```

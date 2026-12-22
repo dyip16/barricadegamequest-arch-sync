@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `352b7ff549faed1c9f81207f20280c67b9a8b67a`
-> - **Generated Timestamp:** `2026-12-22T11:08:27-05:00`
+> - **Parent Private Commit:** `4a94157f9d1fe1694086eb60009b6a1ade922d72`
+> - **Generated Timestamp:** `2026-12-22T11:12:29-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -52,7 +52,7 @@ m_EditorVersionWithRevision: 6000.3.30f1 (2fdaaa454674)
     "com.unity.xr.hands": "1.5.0",
     "com.unity.xr.interaction.toolkit": "3.0.7",
     "com.unity.xr.management": "4.5.0",
-    "com.unity.xr.meta-openxr": "2.1.0",
+    "com.unity.xr.meta-openxr": "2.1.1",
     "com.unity.xr.openxr": "1.16.1",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
@@ -239,7 +239,7 @@ EditorBuildSettings:
 | `ARPlaneFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Planes'` | `com.unity.openxr.feature.arfoundation-meta-plane` | `XR_FB_spatial_entity XR_FB_scene XR_META_spatial_entity_discovery` |
 | `ARRaycastFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Raycasts'` | `com.unity.openxr.feature.arfoundation-meta-raycast` | `` |
 | `ARSessionFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Session'` | `com.unity.openxr.feature.arfoundation-meta-session` | `XR_FB_scene_capture` |
-| `BoundaryVisibilityFeature Android` | disabled (`0`) | `'Meta Quest: Boundary Visibility'` | `com.unity.openxr.feature.meta-boundary-visibility` | `XR_META_boundary_visibility` |
+| `BoundaryVisibilityFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Boundary Visibility'` | `com.unity.openxr.feature.meta-boundary-visibility` | `XR_META_boundary_visibility` |
 | `DisplayUtilitiesFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Display Utilities'` | `com.unity.openxr.feature.meta-display-utilities` | `XR_FB_display_refresh_rate` |
 | `HandCommonPosesInteraction Android` | disabled (`0`) | `Hand Interaction Poses` | `com.unity.openxr.feature.input.handinteractionposes` | `XR_EXT_hand_interaction` |
 | `HandInteractionProfile Android` | **ENABLED (`1`)** | `Hand Interaction Profile` | `com.unity.openxr.feature.input.handinteraction` | `XR_EXT_hand_interaction` |
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`215` Scripts)
+### 2.2 Complete C# Script API Specifications (`216` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -672,6 +672,14 @@ EditorBuildSettings:
   - `public static class MT134QuestScanAndObstacleTracerQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-134 (Quest Room Scan & Obstacle Tracer)")] public static void RunQAGateMT134()`
+
+#### `Assets/_Project/Editor/MT140MetaOpenXR211AndBoundaryQAVerification.cs` (215 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT140MetaOpenXR211AndBoundaryQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-140 (Meta OpenXR 2.1.1 & Boundary Visibility)")] public static void RunQAGateMT140()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1268,13 +1276,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Capture 4 Playspace Theme Screenshots", false, 72)] public static void CaptureAllPlayspaceThemes()`
 
-#### `Assets/_Project/Editor/QuestAndroidManifestPostProcessor.cs` (151 lines)
+#### `Assets/_Project/Editor/QuestAndroidManifestPostProcessor.cs` (159 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Imports:** `System`, `System.IO`, `System.Linq`, `System.Xml.Linq`, `UnityEditor.Android`, `UnityEngine`
 - **Types:**
   - `public class QuestAndroidManifestPostProcessor : IPostGenerateGradleAndroidProject`
 - **Public / Serialized Fields & Properties:**
   - `public const string UseScenePermission = "com.oculus.permission.USE_SCENE"`
+  - `public const string UseAnchorApiPermission = "com.oculus.permission.USE_ANCHOR_API"`
   - `public const string HeadtrackingFeature = "android.hardware.vr.headtracking"`
   - `public const string PassthroughFeature = "com.oculus.feature.PASSTHROUGH"`
   - `public const string SupportedDevicesMetaName = "com.oculus.supportedDevices"`
@@ -1292,7 +1301,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Audit Quest 3 Poly and Material Budget", false, 23)] public static void RunQuestBudgetAudit()`
 
-#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (215 lines)
+#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (217 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`
 - **Types:**
@@ -5470,7 +5479,7 @@ EditorBuildSettings:
   - `public void ToggleControllerHelp()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (815 lines)
+#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (1037 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`
 - **Types:**
@@ -5507,6 +5516,7 @@ EditorBuildSettings:
   - `[SerializeField] private AROcclusionManager arOcclusionManager`
   - `[Header("MT-134 Quest Scene Room Scan (invisible-by-default trackables)")] [SerializeField] private ARPlaneManager arPlaneManager`
   - `[SerializeField] private ARBoundingBoxManager arBoundingBoxManager`
+  - `[Header("MT-140 Local Window-Clipped ARMesh Static Physics (never synced over Wi-Fi)")] [SerializeField] private ARMeshManager arMeshManager`
   - `[Header("Ambient Dimming (Power Outage / Night Waves)")] [SerializeField] private Renderer dimmingDomeRenderer`
   - `[Range(0f, 0.92f)] [SerializeField] private float currentDimmingAlpha = 0f`
   - `public Camera XrMainCamera { get; }`
@@ -5518,6 +5528,10 @@ EditorBuildSettings:
   - `public bool IsBootBlackVoidActive { get; }`
   - `public bool IsSetupDepthOcclusionSuspended { get; }`
   - `public bool IsSubscribedToPlayspaceMode { get; }`
+  - `public const float DefaultPortalCutoutMarginMeters = 0.1016f`
+  - `public ARMeshManager ArMeshManager { get; }`
+  - `public bool IsGuardianBoundarySuppressionRequested { get; private set; }`
+  - `public int LastClippedMeshTrianglesRemoved { get; private set; }`
   - `public ARPlaneManager ArPlaneManager { get; }`
   - `public ARBoundingBoxManager ArBoundingBoxManager { get; }`
   - `public IMRRoomScanProvider RoomScanProviderOverride { get; }`
@@ -5529,6 +5543,9 @@ EditorBuildSettings:
   - `bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
   - `void SetPassthroughEnabled(bool enabled, ARCameraManager arCameraManager)`
   - `public void SetPassthroughEnabled(bool enabled, ARCameraManager arCameraManager)`
+  - `public bool RequestGuardianBoundaryVisibility(bool suppress)`
+  - `public static Mesh ClipMeshOutsidePortalCutouts( Mesh sourceMesh, Transform meshTransform, IReadOnlyList<Bounds> cutoutBoxesWorld, float marginMeters = DefaultPortalCutoutMarginMeters, Action<int> onTrianglesRemoved = null)`
+  - `public int ApplyPortalCutoutsToLocalARMesh( IReadOnlyList<Bounds> cutoutBoxesWorld, float marginMeters = DefaultPortalCutoutMarginMeters)`
   - `public void SetRoomScanProvider(IMRRoomScanProvider provider)`
   - `public bool EnsureSceneTrackableManagers(bool enable)`
   - `public bool TryCaptureRoomScan(MRRoomScanSnapshot snapshot)`

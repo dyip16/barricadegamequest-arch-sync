@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T11:08:27-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `352b7ff549faed1c9f81207f20280c67b9a8b67a`
+- **Generated:** `2026-12-22T11:12:29-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `4a94157f9d1fe1694086eb60009b6a1ade922d72`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `4a94157` — feat(xr): implement MT-140 Meta OpenXR 2.1.1, BoundaryVisibilityFeature suppression, USE_ANCHOR_API & window-clipped ARMesh physics
+- **Commit SHA:** `4a94157f9d1fe1694086eb60009b6a1ade922d72`
+- **Timestamp:** `2026-12-22T11:12:25-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   7 +-
+ .../XR/Settings/OpenXR Package Settings.asset      |   2 +-
+ .../MT140MetaOpenXR211AndBoundaryQAVerification.cs | 214 +++++++++++++++++++
+ ...0MetaOpenXR211AndBoundaryQAVerification.cs.meta |   2 +
+ .../Editor/QuestAndroidManifestPostProcessor.cs    |   8 +
+ .../_Project/Editor/QuestProjectConfigurator.cs    |   4 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 226 ++++++++++++++++++++-
+ unity/Packages/manifest.json                       |   2 +-
+ unity/Packages/packages-lock.json                  |   2 +-
+ 9 files changed, 458 insertions(+), 9 deletions(-)
+```
 
 ### `352b7ff` — chore(backlog): seed bl-140..142 Meta OpenXR 2.1.1, guided multi-room calibration & MR real-world furniture/tool physics
 - **Commit SHA:** `352b7ff549faed1c9f81207f20280c67b9a8b67a`
@@ -273,19 +291,5 @@
  .../Scripts/XR/MRSpaceSetupWizardController.cs     |  11 +-
  .../_Project/Scripts/XR/World3DPushButton.cs       |  67 +++-
  9 files changed, 908 insertions(+), 72 deletions(-)
-```
-
-### `9bfdf64` — feat(xr): MT-116 Passthrough precision (3.5ft ghost ribbon, 90deg snap, loop lock, Imperial tape & portal erase/slide)
-- **Commit SHA:** `9bfdf64bff26abc3ee4aa981925373fd0ba93da4`
-- **Timestamp:** `2026-12-21T23:58:08-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    7 +-
- .../MT116MRSnapTapeAndPortalEditQAVerification.cs  |  251 ++++
- ...16MRSnapTapeAndPortalEditQAVerification.cs.meta |    2 +
- .../Scripts/XR/MRSpaceSetupWizardController.cs     | 1333 +++++++++++++++++++-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |   33 +
- 5 files changed, 1569 insertions(+), 57 deletions(-)
 ```
 
