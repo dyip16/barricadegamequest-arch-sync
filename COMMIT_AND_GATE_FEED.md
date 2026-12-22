@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T22:48:24-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7a8c2b93759cee2ecc7a23d1eec8e3e130a09ae1`
+- **Generated:** `2026-12-21T22:48:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `9f26438f4aac93feed8f392e0dc83a1591a0cae6`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `9f26438` — chore(state): update bl-111 in_progress (APK built & gates passed, awaiting Quest 3S ADB auth) & restore bl-106/bl-110 done
+- **Commit SHA:** `9f26438f4aac93feed8f392e0dc83a1591a0cae6`
+- **Timestamp:** `2026-12-21T22:48:41-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 32 ++++++++++++++++++++++++--------
+ 1 file changed, 24 insertions(+), 8 deletions(-)
+```
 
 ### `7a8c2b9` — fix(quest): MT-111 extract PortalEntryAnchor.cs to clear embedded MonoScript, add tools:replace manifest fix & rebuild clean-cache Quest APK
 - **Commit SHA:** `7a8c2b93759cee2ecc7a23d1eec8e3e130a09ae1`
@@ -323,18 +333,5 @@
  .../_Project/Scripts/XR/PlayspaceModeManager.cs    |   1 +
  .../Scripts/XR/ProceduralVRRoomGenerator.cs        |  76 ++++-
  10 files changed, 859 insertions(+), 49 deletions(-)
-```
-
-### `0880e40` — feat(xr): MT-96 multi-room & hallway real-wall passthrough depth occlusion & dual-wall doorway cutouts
-- **Commit SHA:** `0880e40254f9b5fdcb884b293d33eb63dd415fa7`
-- **Timestamp:** `2026-12-21T16:48:28-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   5 +-
- .../MT96MRMultiRoomWallOcclusionQAVerification.cs  | 286 +++++++++++
- ...6MRMultiRoomWallOcclusionQAVerification.cs.meta |   2 +
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 521 ++++++++++++++++-----
- 4 files changed, 705 insertions(+), 109 deletions(-)
 ```
 
