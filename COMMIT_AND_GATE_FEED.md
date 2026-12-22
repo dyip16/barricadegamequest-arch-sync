@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T23:25:00-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2c260759b0c9db219545bf1ab1b288f5ff5bcdd0`
+- **Generated:** `2026-12-21T23:35:38-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `089c0c528d8cba557b8860bd0ff070817f2af8fc`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `089c0c5` — feat(xr): implement MT-112 MR zero-blackout walking & 3-mode non-blocking MR Wizard window
+- **Commit SHA:** `089c0c528d8cba557b8860bd0ff070817f2af8fc`
+- **Timestamp:** `2026-12-21T23:35:35-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ ...112MRZeroBlackoutAndPanelModesQAVerification.cs | 325 +++++++++++++++
+ ...ZeroBlackoutAndPanelModesQAVerification.cs.meta |   2 +
+ .../Gameplay/SessionLaunchGateController.cs        |  16 +-
+ .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |  60 ++-
+ .../Scripts/XR/MRSpaceSetupWizardController.cs     | 436 +++++++++++++++++++--
+ .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |  24 +-
+ 7 files changed, 825 insertions(+), 42 deletions(-)
+```
 
 ### `2c26075` — chore(backlog): add bl-117 45ft finger-pinch laser magnetism, bl-118 Editor MR playtest simulator & bl-119 Quest APK gate
 - **Commit SHA:** `2c260759b0c9db219545bf1ab1b288f5ff5bcdd0`
@@ -306,19 +322,5 @@
  ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |  12 +-
  .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |  30 +++--
  48 files changed, 290 insertions(+), 209 deletions(-)
-```
-
-### `43025f3` — feat(ui): implement bl-99 Game Over ribbon contrast/badges & Pop-Up Shop mini-radio/seam polish
-- **Commit SHA:** `43025f312a651358c616332bec3c3873890692c2`
-- **Timestamp:** `2026-12-21T17:10:39-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   5 +-
- ...MT58GameOverBoardWallClearanceQAVerification.cs |  40 ++++++-
- .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |  91 ++++++++++++++-
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      | 128 ++++++++++++++++-----
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  52 ++++++---
- 5 files changed, 267 insertions(+), 49 deletions(-)
 ```
 

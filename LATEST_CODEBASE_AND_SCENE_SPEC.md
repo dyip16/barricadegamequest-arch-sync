@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `2c260759b0c9db219545bf1ab1b288f5ff5bcdd0`
-> - **Generated Timestamp:** `2026-12-21T23:25:00-05:00`
+> - **Parent Private Commit:** `089c0c528d8cba557b8860bd0ff070817f2af8fc`
+> - **Generated Timestamp:** `2026-12-21T23:35:38-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`199` Scripts)
+### 2.2 Complete C# Script API Specifications (`200` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -536,6 +536,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/MT-110 Sanitize & Reserialize Scenes For Quest")] public static void SanitizeAndReserializeScenesForQuest()`
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run QA Gate MT-110 (Quest Level0 Serialization & Manifest)")] public static void RunQAGateMT110()`
+
+#### `Assets/_Project/Editor/MT112MRZeroBlackoutAndPanelModesQAVerification.cs` (326 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT112MRZeroBlackoutAndPanelModesQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-112 (MR Zero Blackout & 3-Mode Wizard Window)")] public static void RunQAGateMT112()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3552,7 +3560,7 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2114 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2116 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4770,7 +4778,7 @@ EditorBuildSettings:
   - `public static DevRoomWorldButton Create( Transform parent, string name, string label, Vector3 localPos, Vector3 localScale, Color color, Action onClick, float charSize = 0.013f, int fontSize = 32)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/HeadClipFadeBlocker.cs` (273 lines)
+#### `Assets/_Project/Scripts/XR/HeadClipFadeBlocker.cs` (331 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -4791,6 +4799,7 @@ EditorBuildSettings:
   - `public float HeadOutsidePenetrationMeters { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `public void SetHeadCamera(Transform camTransform)`
+  - `public static bool ShouldBypassBlackoutForMR()`
   - `public void StepHeadCheck(float dt)`
   - `public void ApplyOverlayImmediate()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDisable`, `Update`, `LateUpdate`
@@ -4932,15 +4941,17 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (1551 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (1925 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
   - `public class MRSpaceSetupWizardController : MonoBehaviour`
 - **Enums:**
   - `public enum MRSpaceSetupStep { Inactive = 0, MapFloorBounds = 1, StampWindowsAndDoors = 2, PlaceSharedMirror = 3 }`
+  - `public enum MRWizardDockMode { LecternFollow = 0, PinnedInWorld = 1, WristDocked = 2 }`
 - **Events:**
   - `public event Action<MRSpaceSetupStep> OnWizardStepChanged`
+  - `public event Action<MRWizardDockMode> OnDockModeChanged`
   - `public event Action<RoomAnchorProfile> OnSpaceSetupCompleted`
 - **Public / Serialized Fields & Properties:**
   - `public static MRSpaceSetupWizardController Instance { get; private set; }`
@@ -4951,6 +4962,13 @@ EditorBuildSettings:
   - `public const int MaxFloorCorners = 32`
   - `public const int MaxMappedCells = 6`
   - `public const float InteriorPassageWallToleranceMeters = 0.60f`
+  - `public const float LecternEyeDropMeters = 0.38f`
+  - `public const float LecternPitchUpDegrees = 20f`
+  - `public const float LecternPreferredDistanceMeters = 1.30f`
+  - `public const float LecternRetreatTriggerDistanceMeters = 1.05f`
+  - `public const float LecternFollowYawDeadzoneDegrees = 38f`
+  - `public const float WristDockScale = 0.34f`
+  - `public const float WristDockUpOffsetMeters = 0.081f`
   - `[Header("Dependencies (Auto-Resolved if Left Blank)")] public MRRoomBoundaryMeshBuilder boundaryBuilder`
   - `public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
@@ -4960,6 +4978,7 @@ EditorBuildSettings:
   - `public float defaultWallHeightMeters = 2.70f`
   - `public float aimLaserMaxDistanceMeters = 14.0f`
   - `public MRSpaceSetupStep CurrentStep { get; private set; } = MRSpaceSetupStep.Inactive`
+  - `public MRWizardDockMode CurrentDockMode { get; private set; } = MRWizardDockMode.LecternFollow`
   - `public PortalKind SelectedStampKind { get; private set; } = PortalKind.Window`
   - `public WindowStyleKind SelectedWindowStyle { get; private set; } = WindowStyleKind.MultiPane`
   - `public int ActiveMappingCellIndex { get; private set; } = 0`
@@ -4971,6 +4990,9 @@ EditorBuildSettings:
   - `public LineRenderer AimLaser { get; }`
   - `public GameObject AimReticle { get; }`
   - `public Transform ToolbarTransform { get; }`
+  - `public GameObject GripHandleBar { get; }`
+  - `public bool IsBeingGripDragged { get; }`
+  - `public IReadOnlyList<World3DPushButton> ToolbarButtons { get; }`
   - `public bool IsPointingAtWizardUI { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
@@ -4994,6 +5016,12 @@ EditorBuildSettings:
   - `public bool AdvanceToStep3()`
   - `public bool TrySetSharedMirrorPreview(Vector3 worldAimPoint, out bool isValid)`
   - `public bool ConfirmAndSaveMirrorAndLaunch()`
+  - `public void SetDockMode(MRWizardDockMode mode, bool immediate = false)`
+  - `public void SummonToolbarToFront()`
+  - `public void ToggleWristDock()`
+  - `public void BeginGripHandleDrag(Transform handTransform)`
+  - `public void EndGripHandleDrag()`
+  - `public void StepToolbarPoseUpdate(float dt, Vector3 hmdPos, Vector3 hmdForward, Transform leftHandTransform = null)`
   - `public bool UpdateWizardAimRay(Vector3 rayOrigin, Vector3 rayDir, bool triggerPressed, CrossPlatformVRInput hapticInput = null)`
   - `public void PositionToolbarInFrontOfHmd()`
   - `public static Vector3 ComputeClampedToolbarPosition( Vector3 hmdPos, Vector3 hmdForward, IReadOnlyList<Vector2> floorPolygonXZ, float preferredDistance = 1.30f, float wallClearance = 0.68f)`
@@ -5892,7 +5920,7 @@ EditorBuildSettings:
   - `public static World3DPushButton Create( Transform parent, string name, string label, Vector3 localPos, Vector3 localScale, Color color, Action onClick, float charSize = 0.013f, int fontSize = 32, bool interactable = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/XR/XRFloorHeightGuard.cs` (265 lines)
+#### `Assets/_Project/Scripts/XR/XRFloorHeightGuard.cs` (287 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Gameplay`
 - **Types:**
