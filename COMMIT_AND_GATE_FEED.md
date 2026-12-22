@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T14:49:19-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `d6789c99f0f17abaeb8ed740ad6303a67c02381a`
+- **Generated:** `2026-12-22T15:01:22-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `68cd206274c745fc173e0b33fd15780257adfdbe`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `68cd206` — chore(backlog): seed bl-144 Chaos Audit Studio UI tab and align bl-125/bl-119 post-MT-130
+- **Commit SHA:** `68cd206274c745fc173e0b33fd15780257adfdbe`
+- **Timestamp:** `2026-12-22T15:01:17-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+```
 
 ### `d6789c9` — feat(devops): implement MT-130 dashboard server controls, guided Wi-Fi ADB wizard & app version sync
 - **Commit SHA:** `d6789c99f0f17abaeb8ed740ad6303a67c02381a`
@@ -271,15 +281,5 @@
 ```text
  docs/project-state.json | 38 ++++++++++++++++++++++++++++++++++----
  1 file changed, 34 insertions(+), 4 deletions(-)
-```
-
-### `36af0dd` — chore(backlog): add bl-130 dashboard restart/stop controls and unified app/dashboard version display
-- **Commit SHA:** `36af0dd8d37e2a364e7a12befb6b702c8f82ced1`
-- **Timestamp:** `2026-12-22T07:32:17-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
 ```
 
