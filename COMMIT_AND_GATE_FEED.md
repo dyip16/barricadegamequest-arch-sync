@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T21:55:27-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0a67381cd881f3807e7214618e277d16a6a6f3ad`
+- **Generated:** `2026-12-21T22:03:45-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `39a8af442b2276b80da2ae116303ad39b2df041f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `39a8af4` — feat(xr): MT-108 3-4 player compact MR room Pop-Up Shop OBB anti-crowding solver & adaptive stall scaling
+- **Commit SHA:** `39a8af442b2276b80da2ae116303ad39b2df041f`
+- **Timestamp:** `2026-12-21T22:03:41-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   2 +-
+ .../Editor/MT17ShopAndGrabOwnershipVerification.cs | 251 +++++++++
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 105 +++-
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  20 +-
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 601 ++++++++++++++++++++-
+ 5 files changed, 958 insertions(+), 21 deletions(-)
+```
 
 ### `0a67381` — fix(rendering): MT-107 add stereo-safe SurfaceDecalAlpha shader and eliminate opaque white decal quads
 - **Commit SHA:** `0a67381cd881f3807e7214618e277d16a6a6f3ad`
@@ -319,18 +333,5 @@
 ```text
  docs/project-state.json | 32 +++++++++++++++++++++++++++++++-
  1 file changed, 31 insertions(+), 1 deletion(-)
-```
-
-### `65e9870` — chore(qa): MT-94 re-export Squirts GLB & 13/13 Direct3D12 GPU visual proof suite PASS
-- **Commit SHA:** `65e98700a849f394fb1a6b2662fb755da7449ddd`
-- **Timestamp:** `2026-12-21T16:10:10-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/previews/models/asset-ZOM-SQUIRTS.glb    |   4 +-
- dashboard/previews/models/models-manifest.json     |  30 +--
- docs/project-state.json                            |   7 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       | 226 +++++++++++++++++----
- 4 files changed, 204 insertions(+), 63 deletions(-)
 ```
 

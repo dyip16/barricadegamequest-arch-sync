@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `0a67381cd881f3807e7214618e277d16a6a6f3ad`
-> - **Generated Timestamp:** `2026-12-21T21:55:27-05:00`
+> - **Parent Private Commit:** `39a8af442b2276b80da2ae116303ad39b2df041f`
+> - **Generated Timestamp:** `2026-12-21T22:03:45-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -567,7 +567,7 @@ EditorBuildSettings:
   - `internal static void CleanupTempWaveManagerPrefab()`
 - **Lifecycle Hooks Implemented:** `Start`
 
-#### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (895 lines)
+#### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (1146 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `UnityEngine.XR`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3204,7 +3204,7 @@ EditorBuildSettings:
   - `public void ReturnNail(Transform nailTransform)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2362 lines)
+#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2433 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3242,7 +3242,7 @@ EditorBuildSettings:
   - `public const float MinInteriorArchwayClearanceMeters = 1.10f`
   - `public const float SameCellWallInsetMeters = 0.80f`
   - `[Header("Placement, Radio & Privacy Forcefield Settings")] public float spawnForwardDistanceMeters = 1.28f`
-  - `public float minSpacingBetweenStationsMeters = 1.35f`
+  - `public float minSpacingBetweenStationsMeters = 1.90f`
   - `public float miniRadioScale = 0.6f`
   - `public Vector3 radioCounterLocalOffset = new Vector3(0.56f, 0.96f, 0.36f)`
   - `public Vector3 radioCounterLocalEulerAngles = new Vector3(0f, -18f, 0f)`
@@ -3252,6 +3252,7 @@ EditorBuildSettings:
   - `public Color forcefieldRepelColor = new Color(1.0f, 0.52f, 0.18f, 0.34f)`
   - `public bool IsShoppingActive { get; private set; }`
   - `public int ActiveStationCount { get; }`
+  - `public float ActiveCompactRoomScale { get; private set; } = 1f`
   - `[NonSerialized] public ulong? LocalActorClientIdOverride`
   - `public ulong clientId`
   - `public GameObject shopRoot`
@@ -3274,6 +3275,9 @@ EditorBuildSettings:
   - `public Renderer forcefieldRenderer`
   - `public MaterialPropertyBlock forcefieldMpb`
   - `public bool forcefieldTriggered`
+  - `public float appliedCompactScale = 1f`
+  - `public float appliedHeightScale = 1f`
+  - `public float effectiveForcefieldRadius = 1.15f`
   - `public bool isReadyForNextWave`
   - `public int selectedCatalogIndex = 1`
   - `public string selectedItemId = "RANGED-Pistol"`
@@ -3291,6 +3295,7 @@ EditorBuildSettings:
   - `public ulong ResolveLocalActorClientId()`
   - `public bool HasStationForPlayer(ulong clientId)`
   - `public GameObject GetStationRoot(ulong clientId)`
+  - `public float GetStationScale(ulong clientId)`
   - `public void RemoveStationForPlayer(ulong clientId)`
   - `public World3DPushButton GetCatalogButton(ulong clientId, string itemId)`
   - `public World3DPushButton GetPrevButton(ulong clientId)`
@@ -4574,7 +4579,7 @@ EditorBuildSettings:
   - `public Quaternion ComputeStabilizedRotation(Quaternion rawHeadRotation)`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs` (1093 lines)
+#### `Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs` (1111 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -4610,6 +4615,8 @@ EditorBuildSettings:
   - `public ulong ownerClientId = ulong.MaxValue`
   - `public bool isHeadTarget`
   - `public static IReadOnlyList<CoLocatedPlayerRig> AllActivePlayers { get; }`
+  - `[NonSerialized] public ulong? OfflineClientIdOverride`
+  - `public ulong EffectiveClientId { get; }`
   - `[Header("Config")] [SerializeField] private GameTunablesConfig tunables`
   - `[Header("Tracked Synced Anchors")] [SerializeField] private Transform headAnchor`
   - `[SerializeField] private Transform leftHandAnchor`
@@ -4647,6 +4654,8 @@ EditorBuildSettings:
   - `internal static void ClearStaticRegistry()`
   - `internal static int PruneStaleStaticRegistry()`
   - `public static CoLocatedPlayerRig FindByClientId(ulong clientId)`
+  - `public void RegisterForOfflineLocalTest(ulong clientId)`
+  - `public void UnregisterForOfflineLocalTest()`
   - `public void SetTrackedAnchors(Transform head, Transform leftHand, Transform rightHand)`
   - `public void EnsureFriendlyFireHitTargets()`
   - `public void EnsureStandardStarterToolbeltAndTacGloves()`
@@ -4790,18 +4799,20 @@ EditorBuildSettings:
   - `public void CompleteCalibrationSnapshot()`
 - **Lifecycle Hooks Implemented:** `Update`
 
-#### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (714 lines)
+#### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (1311 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Imports:** `System`, `System.Collections.Generic`, `UnityEngine`
 - **Types:**
   - `public struct StationSlotPose`
   - `public class MRPlayspaceStationPlanner : MonoBehaviour`
+  - `MRPlayspaceStationPlanner.private struct ShopCandidatePose`
 - **Public / Serialized Fields & Properties:**
   - `public ulong clientId`
   - `public Vector3 position`
   - `public Quaternion rotation`
   - `public bool isValid`
   - `public float effectiveInterPlayerSpacing`
+  - `public float recommendedScale`
   - `public const float WallClearanceMeters = 0.55f`
   - `public const float DoorAndRiftClearanceMeters = 1.20f`
   - `public const float WindowClearanceMeters = 0.85f`
@@ -4809,6 +4820,15 @@ EditorBuildSettings:
   - `public const float IdealInterPlayerSpacingMeters = 1.45f`
   - `public const float MinRelaxedInterPlayerSpacingMeters = 0.95f`
   - `public const float CandidateGridStepMeters = 0.22f`
+  - `public const float ShopBaseHalfWidthMeters = 0.86f`
+  - `public const float ShopBaseHalfDepthMeters = 0.62f`
+  - `public const float ShopMinAisleGapMeters = 0.20f`
+  - `public const float ShopCustomerStandOffsetMeters = 0.82f`
+  - `public const float IdealShopCenterSpacingMeters = 1.90f`
+  - `public Vector2 pos`
+  - `public Vector2 fwd`
+  - `public int cellIndex`
+  - `public float wallDist`
   - `public static MRPlayspaceStationPlanner Instance { get; private set; }`
   - `public int ReservedSlotCount { get; }`
 - **Public / Protected / Internal Methods:**
@@ -4820,6 +4840,12 @@ EditorBuildSettings:
   - `public bool TryGetOrReserveSlotForPlayer(RoomAnchorProfile profile, ulong clientId, out StationSlotPose slot)`
   - `public bool TryPlanSlotNearPositionInNonHallwayCell( RoomAnchorProfile profile, ulong clientId, Vector3 preferredWorldPos, out StationSlotPose slot)`
   - `public bool PlanSlotsForPlayers(RoomAnchorProfile profile, IReadOnlyList<ulong> clientIds)`
+  - `public bool PlanPopUpShopSlotsForPlayers( RoomAnchorProfile profile, IReadOnlyList<ulong> clientIds, IReadOnlyList<Vector3> playerHeadPositions, out float chosenScale)`
+  - `public static float ComputeOBB2DSeparationXZ( Vector2 centerA, Vector2 forwardA, float halfWidthA, float halfDepthA, Vector2 centerB, Vector2 forwardB, float halfWidthB, float halfDepthB)`
+  - `public static bool AreOBBsClearWithAisleGapXZ( Vector2 centerA, Vector2 forwardA, float halfWidthA, float halfDepthA, Vector2 centerB, Vector2 forwardB, float halfWidthB, float halfDepthB, float aisleGapMeters = ShopMinAisleGapMeters)`
+  - `public static bool IsPointInsideOBBXZ(Vector2 pt, Vector2 center, Vector2 forward, float halfWidth, float halfDepth)`
+  - `public static bool IsOBBInsidePolygonXZ( IReadOnlyList<Vector2> poly, Vector2 center, Vector2 forward, float halfWidth, float halfDepth, float wallMargin = 0.01f)`
+  - `public static Vector2 ComputeInwardFacingDirectionXZ(IReadOnlyList<Vector2> ccwPoly, Vector2 center, Vector2 fallbackFocus)`
   - `public void CopyAssignedSlots(List<StationSlotPose> destination)`
   - `public static bool IsPointInsidePolygonXZ(IReadOnlyList<Vector2> poly, Vector2 pt)`
   - `public static float ComputeMinDistanceToPolygonEdges(IReadOnlyList<Vector2> poly, Vector2 pt)`
