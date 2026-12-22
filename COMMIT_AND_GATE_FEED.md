@@ -1,14 +1,28 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T00:12:48-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `bfe45da0ff4ee7b3401f6f886a3867ac239e162a`
+- **Generated:** `2026-12-22T06:51:35-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `58d4a7676287be9a1081e90e2976c0da9f82361d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M unity/Assets/Settings/Mobile_RPAsset.asset
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
+ M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `58d4a76` — chore(backlog): seed bl-120..bl-128 playtest cosmetic/UX/belt/grip fixes before bl-119 Quest APK gate
+- **Commit SHA:** `58d4a7676287be9a1081e90e2976c0da9f82361d`
+- **Timestamp:** `2026-12-22T06:51:28-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 96 +++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 93 insertions(+), 3 deletions(-)
+```
 
 ### `bfe45da` — feat(qa): MT-118 1-click Unity Editor Play Mode MR Space, Wrist-Dock & Dual-Hand/Finger-Laser simulator
 - **Commit SHA:** `bfe45da0ff4ee7b3401f6f886a3867ac239e162a`
@@ -274,15 +288,5 @@
 ```text
  docs/project-state.json | 56 ++++++++++++++++++++++++++++++++++++++++++++++---
  1 file changed, 53 insertions(+), 3 deletions(-)
-```
-
-### `2829959` — chore(release): MT-105 fresh Quest 3 ARM64 Vulkan APK (166.45 MB) & post-build release guard
-- **Commit SHA:** `28299599083c3fd8b05b96bfac7f0afa64b1815c`
-- **Timestamp:** `2026-12-21T18:19:22-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
 ```
 
