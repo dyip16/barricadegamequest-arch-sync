@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `399c794c7c32ea21f9432ea9d4989dff7ae45a7e`
-> - **Generated Timestamp:** `2026-12-22T13:23:35-05:00`
+> - **Parent Private Commit:** `d6789c99f0f17abaeb8ed740ad6303a67c02381a`
+> - **Generated Timestamp:** `2026-12-22T14:49:13-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -352,7 +352,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Reimport All Blender Models", false, 21)] public static void ReimportAllModels()`
 
-#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (745 lines)
+#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (869 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -389,6 +389,8 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/Audio/Sync VIP Radio Playlist From Dashboard")] public static void SyncFromMenu()`
   - `public static void ForceSyncAllFromProjectState()`
   - `public static void PollNowIfChanged()`
+  - `public static string SyncAppVersionFromProjectState(string fullProjectStateJson)`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-130 (Dashboard Controls & App Version)")] public static void RunQAGateMT130()`
   - `public static string BuildUrlSafePreviewFilename(string fileName)`
 
 #### `Assets/_Project/Editor/DevRoomPlayModeSelector.cs` (103 lines)
@@ -3724,7 +3726,7 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2385 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2416 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3807,6 +3809,8 @@ EditorBuildSettings:
   - `public Light light`
   - `public float origIntensity`
   - `public bool origEnabled`
+  - `public string DisplayedAppVersionText { get; }`
+  - `public TextMesh AppVersionLabel { get; }`
   - `public bool IsRealigningInLobby { get; }`
   - `public CalibrationGaugeBand CurrentCalibrationGaugeBand { get; private set; } = CalibrationGaugeBand.None`
   - `public string CurrentCalibrationGaugeText { get; private set; } = string.Empty`

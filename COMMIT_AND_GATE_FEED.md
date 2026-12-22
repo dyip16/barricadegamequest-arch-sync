@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T13:23:35-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `399c794c7c32ea21f9432ea9d4989dff7ae45a7e`
+- **Generated:** `2026-12-22T14:49:13-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `d6789c99f0f17abaeb8ed740ad6303a67c02381a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `d6789c9` — feat(devops): implement MT-130 dashboard server controls, guided Wi-Fi ADB wizard & app version sync
+- **Commit SHA:** `d6789c99f0f17abaeb8ed740ad6303a67c02381a`
+- **Timestamp:** `2026-12-22T14:49:09-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 156 ++++++++++++++++++--
+ dashboard/index.html                               |  34 +++--
+ docs/project-state.json                            |   8 +-
+ scripts/start-dashboard.ps1                        | 159 +++++++++++++++++++++
+ .../_Project/Editor/DashboardTunableWatcher.cs     | 124 ++++++++++++++++
+ .../Gameplay/SessionLaunchGateController.cs        |  31 ++++
+ 6 files changed, 488 insertions(+), 24 deletions(-)
+```
 
 ### `399c794` — chore(backlog): fold guided 1-click Wi-Fi ADB headset setup walkthrough into bl-130
 - **Commit SHA:** `399c794c7c32ea21f9432ea9d4989dff7ae45a7e`
@@ -266,18 +281,5 @@
 ```text
  docs/project-state.json | 23 ++++++++++++-----------
  1 file changed, 12 insertions(+), 11 deletions(-)
-```
-
-### `a1f5fb5` — fix(devops): implement MT-129 dashboard Unity/ADB path resolution, pre-flight build log & atomic APK swap
-- **Commit SHA:** `a1f5fb5401fdd8612fa4008447f5e355f2881fae`
-- **Timestamp:** `2026-12-22T07:22:57-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   7 +-
- scripts/deploy-quests.ps1                          |  15 +-
- scripts/start-dashboard.ps1                        | 200 +++++++++++++--------
- .../_Project/Editor/QuestProjectConfigurator.cs    |  25 ++-
- 4 files changed, 166 insertions(+), 81 deletions(-)
 ```
 
