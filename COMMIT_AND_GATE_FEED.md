@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T11:17:32-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `10a8577fb036901d507d168bb19be9bb63a06280`
+- **Generated:** `2026-12-22T11:36:41-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3f24723c3e278794219b2b16d7f49bae816a5fb8`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3f24723` — feat(xr): implement MT-141 multi-room wide-baseline calibration, local ARAnchors & controller ring beacon
+- **Commit SHA:** `3f24723c3e278794219b2b16d7f49bae816a5fb8`
+- **Timestamp:** `2026-12-22T11:36:36-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ .../MT141MultiRoomAnchorAndBeaconQAVerification.cs | 319 ++++++++++++++++++++
+ ...1MultiRoomAnchorAndBeaconQAVerification.cs.meta |   2 +
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  | 330 +++++++++++++++++++++
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 262 +++++++++++++++-
+ 5 files changed, 905 insertions(+), 12 deletions(-)
+```
 
 ### `10a8577` — chore(backlog): seed discrete playable MR tasks bl-140..143
 - **Commit SHA:** `10a8577fb036901d507d168bb19be9bb63a06280`
@@ -266,22 +280,5 @@
 ```text
  docs/project-state.json | 96 +++++++++++++++++++++++++++++++++++++++++++++++--
  1 file changed, 93 insertions(+), 3 deletions(-)
-```
-
-### `bfe45da` — feat(qa): MT-118 1-click Unity Editor Play Mode MR Space, Wrist-Dock & Dual-Hand/Finger-Laser simulator
-- **Commit SHA:** `bfe45da0ff4ee7b3401f6f886a3867ac239e162a`
-- **Timestamp:** `2026-12-22T00:12:39-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   2 +-
- .../Assets/_Project/Editor/EditorMRPlaytestMenu.cs |  72 ++
- .../_Project/Editor/EditorMRPlaytestMenu.cs.meta   |   2 +
- ...MT118EditorMRPlaytestSimulatorQAVerification.cs | 210 +++++
- ...EditorMRPlaytestSimulatorQAVerification.cs.meta |   2 +
- .../Scripts/Testing/EditorMRPlaytestSimulator.cs   | 984 +++++++++++++++++++++
- .../Testing/EditorMRPlaytestSimulator.cs.meta      |   2 +
- .../_Project/Scripts/XR/PlayspaceModeManager.cs    |   8 +-
- 8 files changed, 1280 insertions(+), 2 deletions(-)
 ```
 

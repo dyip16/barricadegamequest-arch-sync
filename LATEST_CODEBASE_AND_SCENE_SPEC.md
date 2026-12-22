@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `10a8577fb036901d507d168bb19be9bb63a06280`
-> - **Generated Timestamp:** `2026-12-22T11:17:32-05:00`
+> - **Parent Private Commit:** `3f24723c3e278794219b2b16d7f49bae816a5fb8`
+> - **Generated Timestamp:** `2026-12-22T11:36:41-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`216` Scripts)
+### 2.2 Complete C# Script API Specifications (`217` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -680,6 +680,14 @@ EditorBuildSettings:
   - `public static class MT140MetaOpenXR211AndBoundaryQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-140 (Meta OpenXR 2.1.1 & Boundary Visibility)")] public static void RunQAGateMT140()`
+
+#### `Assets/_Project/Editor/MT141MultiRoomAnchorAndBeaconQAVerification.cs` (320 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`, `UnityEngine.XR.ARFoundation`
+- **Types:**
+  - `public static class MT141MultiRoomAnchorAndBeaconQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-141 (Multi-Room Anchor & Beacon)")] public static void RunQAGateMT141()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4293,7 +4301,7 @@ EditorBuildSettings:
   - `public void StopAll()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs` (630 lines)
+#### `Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs` (960 lines)
 - **Namespace:** `BarricadeGameQuest.Networking`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4306,9 +4314,12 @@ EditorBuildSettings:
   - `[ClientRpc] private void ReceiveRoomLayoutClientRpc(NetRoomLayoutPayload payload, ClientRpcParams rpcParams = default)`
   - `[ServerRpc(RequireOwnership = false)] public void RequestHostCalibrationReferenceServerRpc(byte pointIndex, ServerRpcParams rpcParams = default)`
   - `[ClientRpc] private void ReceiveHostCalibrationReferenceClientRpc(byte pointIndex, Vector3 hostReferenceWorldPos, ClientRpcParams rpcParams = default)`
+  - `[ServerRpc(RequireOwnership = false)] public void NotifyCalibrationWalkthroughStateServerRpc(byte stepState, ulong calibratingClientId)`
+  - `[ClientRpc] private void BroadcastCalibrationWalkthroughStateClientRpc(byte stepState, ulong calibratingClientId)`
 - **Events:**
   - `public event Action<RoomAnchorProfile> OnRoomLayoutReceived`
   - `public event Action<byte, Vector3> OnHostCalibrationPointReceived`
+  - `public event Action<byte, ulong> OnCalibrationWalkthroughStateChanged`
 - **Public / Serialized Fields & Properties:**
   - `public string id`
   - `public byte kind`
@@ -4346,6 +4357,16 @@ EditorBuildSettings:
   - `public RoomAnchorProfile LastSyncedProfile { get; private set; }`
   - `public int LayoutBroadcastCount { get; private set; }`
   - `public int LayoutReceiveCount { get; private set; }`
+  - `public const byte CalibrationStepInactive = 0`
+  - `public const byte CalibrationStep1SetZero = 1`
+  - `public const byte CalibrationStep2SetNorth = 2`
+  - `public const byte CalibrationStepLockedFlash = 3`
+  - `public byte ActiveCalibrationStepState { get; private set; }`
+  - `public ulong ActiveCalibratingClientId { get; private set; }`
+  - `public int CalibrationBeaconBroadcastCount { get; private set; }`
+  - `public bool IsCalibrationBeaconActive { get; }`
+  - `public GameObject CalibrationBeaconRoot { get; }`
+  - `public string CalibrationBeaconPromptText { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter`
   - `public static NetPortalEntry FromData(BreachPortalData data)`
@@ -4367,7 +4388,10 @@ EditorBuildSettings:
   - `public void BroadcastHostRoomLayout(RoomAnchorProfile profile)`
   - `public void SendRoomLayoutToClient(ulong targetClientId, RoomAnchorProfile profile)`
   - `public RoomAnchorProfile ApplyReceivedPayloadOnClient(NetRoomLayoutPayload payload)`
-- **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`
+  - `public void SetCalibrationBeaconTargetOverrideForTests(Transform targetOverride)`
+  - `public void NotifyLocalCalibrationWalkthroughStep(byte stepState)`
+  - `public void ApplyCalibrationWalkthroughStateLocal(byte stepState, ulong calibratingClientId)`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`, `LateUpdate`
 
 #### `Assets/_Project/Scripts/Testing/DesktopFpsSimulator.cs` (1025 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
@@ -5907,30 +5931,55 @@ EditorBuildSettings:
   - `public bool DeleteProfile(string profileId)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (201 lines)
+#### `Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (443 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.Core`
+- **Key Imports:** `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`
 - **Types:**
   - `public class SpatialAlignmentManager : MonoBehaviour`
 - **Events:**
   - `public event Action<string> OnAlignmentStatusChanged`
   - `public event Action OnAlignmentCompleted`
+  - `public event Action<byte> OnCalibrationWalkthroughStepChanged`
 - **Public / Serialized Fields & Properties:**
   - `public static bool IsOnlineSharedAnchorAvailable { get; }`
-  - `public const string OfflineTwoPointPromptStepA = "Offline 2-Point Calibration (1/2): Touch controllers together at Spot A (e.g., table corner) and press Trigger."`
-  - `public const string OfflineTwoPointPromptStepB = "Offline 2-Point Calibration (2/2): Point A captured! Step ~1m away to Spot B, touch controllers together, and press Trigger."`
+  - `public const float MetersToFeet = 3.2808399f`
+  - `public const float MinBaselineFeet = 4.0f`
+  - `public const float MinBaselineMeters = 1.2192f`
+  - `public const float RecommendedMinBaselineFeet = 6.0f`
+  - `public const float RecommendedMaxBaselineFeet = 10.0f`
+  - `public const float LegacyShortBaselineMeters = 0.25f`
+  - `public const float ControllerTouchPositionNoiseInches = 0.45f`
+  - `public const byte WalkthroughStepInactive = 0`
+  - `public const byte WalkthroughStep1SetZero = 1`
+  - `public const byte WalkthroughStep2SetNorth = 2`
+  - `public const byte WalkthroughStepLockedFlash = 3`
+  - `public const string OfflineTwoPointPromptStepA = "STEP 1/2 (SET ZERO): Touch Right Controller ring to Host's Right Controller ring at Doorframe / Corner A & pull Trigger"`
+  - `public const string OfflineTwoPointPromptStepB = "STEP 2/2 (SET NORTH): Walk 6 to 10 ft away to Doorframe / Corner B, touch Right Controller rings & pull Trigger"`
   - `[Header("Scene Rig References")] [SerializeField] private Transform xrOriginTransform`
   - `[SerializeField] private Transform roomOriginRoot`
   - `[SerializeField] private ARAnchorManager arAnchorManager`
   - `public SpatialSyncMode CurrentMode { get; private set; } = SpatialSyncMode.OfflineTwoPointCalibration`
   - `public bool IsAligned { get; private set; }`
+  - `public bool HasPointA { get; }`
   - `public string CurrentCalibrationPrompt { get; private set; } = OfflineTwoPointPromptStepA`
+  - `public float LastBaselineDistanceFeet { get; private set; }`
+  - `public float EstimatedDriftInchesAt30Ft { get; private set; }`
+  - `public byte CurrentWalkthroughStepState { get; private set; } = WalkthroughStepInactive`
+  - `public int ActiveLocalRoomAnchorCount { get; }`
+  - `public IReadOnlyList<ARAnchor> ActiveLocalRoomAnchors { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public static float EstimateDriftInchesAt30Ft(float baselineFeet)`
+  - `public float ComputeLiveBaselineFeet(Vector3 currentLocalControllerPos)`
   - `public void SetSyncMode(SpatialSyncMode mode)`
   - `public void BeginOfflineTwoPointCalibration(string customPrompt = null)`
+  - `public void CancelOfflineTwoPointCalibration()`
   - `public bool BeginOnlineSharedAnchorAlignment(bool isHost, string savedAnchorUuid = "")`
   - `public void RecordOfflinePointA(Vector3 hostReferencePos, Vector3 localControllerPos)`
-  - `public bool CompleteOfflinePointB(Vector3 hostReferencePos, Vector3 localControllerPos)`
+  - `public bool CompleteOfflinePointB( Vector3 hostReferencePos, Vector3 localControllerPos, bool allowShortBaselineForLegacyTest = false)`
+  - `public int BindLocalRoomAnchorsForActiveProfile()`
+  - `public int BindLocalRoomAnchorsForProfile(RoomAnchorProfile profile)`
+  - `public void ClearLocalRoomAnchors()`
+- **Lifecycle Hooks Implemented:** `OnDestroy`
 
 #### `Assets/_Project/Scripts/XR/VRDevRoomTeleporter.cs` (453 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
