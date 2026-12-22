@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `39a8af442b2276b80da2ae116303ad39b2df041f`
-> - **Generated Timestamp:** `2026-12-21T22:03:45-05:00`
+> - **Parent Private Commit:** `dc55cc85ff615313565d55b30664a970da375e51`
+> - **Generated Timestamp:** `2026-12-21T22:10:19-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -581,7 +581,7 @@ EditorBuildSettings:
   - `internal static void CleanupTempShopStationPrefab()`
 - **Lifecycle Hooks Implemented:** `Update`, `Start`
 
-#### `Assets/_Project/Editor/MT18BonusObjectivesVerification.cs` (520 lines)
+#### `Assets/_Project/Editor/MT18BonusObjectivesVerification.cs` (728 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -2244,9 +2244,9 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public void EvaluateGaps()`
 
-#### `Assets/_Project/Scripts/Gameplay/BonusObjectiveManager.cs` (1303 lines)
+#### `Assets/_Project/Scripts/Gameplay/BonusObjectiveManager.cs` (1375 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class BonusObjectiveManager : NetworkBehaviour`
 - **Enums:**
@@ -2292,8 +2292,11 @@ EditorBuildSettings:
   - `public float VipRadioCurrentHp { get; private set; }`
   - `public float VipRadioHpFraction01 { get; }`
   - `public bool IsPowerOutageActive { get; }`
+  - `public const float SubBannerClearEdgeGapMeters = 0.15f`
+  - `public const float MinBeaconClearanceFromWaveHudMeters = 0.45f`
   - `public GameObject ActiveMissionProp { get; private set; }`
   - `public GameObject ActiveBeaconRoot { get; private set; }`
+  - `public GameObject ActiveBonusHudBannerRoot { get; }`
   - `public TextMesh DiegeticStatusText { get; private set; }`
   - `public Transform DiegeticProgressBarFill { get; private set; }`
   - `public InteractiveStationReactiveAnimator ActiveStationAnimator { get; private set; }`
@@ -2782,9 +2785,9 @@ EditorBuildSettings:
   - `public static int CountStaleEntries()`
   - `public static void RegisterDetachedPart(NailableObject part)`
 
-#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2306 lines)
+#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2362 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class MainGameplayMatchController : MonoBehaviour`
 - **Public / Serialized Fields & Properties:**
@@ -2825,9 +2828,12 @@ EditorBuildSettings:
   - `[HideInInspector] public NetworkManager networkManagerOverride`
   - `public int ActiveWaveZombieCount { get; }`
   - `public Vector2 ActiveMatchRoomSize { get; }`
+  - `public Transform ActiveWaveHudRoot { get; }`
 - **Public / Protected / Internal Methods:**
   - `public float GetEffectiveSpawnIntervalSeconds(int wave)`
   - `public int GetEffectiveMaxSimultaneousZombies(int wave)`
+  - `public bool TryGetWaveHudWorldBounds(out Bounds bounds)`
+  - `public void EnsureWaveHudActiveForMatch(Vector3? overrideWorldPosition = null, Quaternion? overrideWorldRotation = null)`
   - `public void SyncEnvironmentForCurrentState(bool recenterPlayer)`
   - `public void RequestReplayMatch()`
   - `public void RequestReturnToLobby()`
@@ -4472,7 +4478,7 @@ EditorBuildSettings:
   - `public void PlayClip(int index)`
 - **Lifecycle Hooks Implemented:** `Start`, `Update`, `OnEnable`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/UI/DarkOakPlankFrameBuilder.cs` (245 lines)
+#### `Assets/_Project/Scripts/UI/DarkOakPlankFrameBuilder.cs` (246 lines)
 - **Namespace:** `BarricadeGameQuest.UI`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**

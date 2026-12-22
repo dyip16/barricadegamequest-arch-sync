@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T22:03:45-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `39a8af442b2276b80da2ae116303ad39b2df041f`
+- **Generated:** `2026-12-21T22:10:19-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `dc55cc85ff615313565d55b30664a970da375e51`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `dc55cc8` — feat(ui): MT-109 non-overlapping Wave HUD & DarkOak-framed Bonus Objective sub-banner slot
+- **Commit SHA:** `dc55cc85ff615313565d55b30664a970da375e51`
+- **Timestamp:** `2026-12-21T22:10:14-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   2 +-
+ .../Editor/MT18BonusObjectivesVerification.cs      | 210 ++++++++++++++++++++-
+ .../Scripts/Gameplay/BonusObjectiveManager.cs      | 130 ++++++++++---
+ .../Gameplay/MainGameplayMatchController.cs        |  88 +++++++--
+ .../Scripts/UI/DarkOakPlankFrameBuilder.cs         |   1 +
+ 5 files changed, 384 insertions(+), 47 deletions(-)
+```
 
 ### `39a8af4` — feat(xr): MT-108 3-4 player compact MR room Pop-Up Shop OBB anti-crowding solver & adaptive stall scaling
 - **Commit SHA:** `39a8af442b2276b80da2ae116303ad39b2df041f`
@@ -323,15 +337,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |  48 +-
  .../_Project/Scripts/XR/RoomProfilePersistence.cs  | 154 ++++++
  7 files changed, 1252 insertions(+), 97 deletions(-)
-```
-
-### `f046c36` — chore(backlog): seed bl-95..bl-97 multi-room & hallway MR mapping, real-wall depth occlusion & doorway pathfinding
-- **Commit SHA:** `f046c3688f10bc2d8fe411c05a0a97b96efb3877`
-- **Timestamp:** `2026-12-21T16:15:07-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 32 +++++++++++++++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
 ```
 
