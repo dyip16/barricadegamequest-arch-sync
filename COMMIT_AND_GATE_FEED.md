@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T16:49:40-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `fb0678d16094a98bcc5d5cbd663f25c56c74d7fe`
+- **Generated:** `2026-12-22T17:41:33-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2a413e365738a21028dc06537d2802f42e0232af`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,10 +9,30 @@
  M unity/Assets/Settings/Mobile_RPAsset.asset
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
  M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2a413e3` — feat(xr): implement MT-143 compound obstacle colliders, O(1) 2D zombie steering, held-weapon pushback & dynamic fire extinguisher
+- **Commit SHA:** `2a413e365738a21028dc06537d2802f42e0232af`
+- **Timestamp:** `2026-12-22T17:41:29-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   6 +-
+ ...mpoundFurnitureAndHeldPushbackQAVerification.cs | 304 +++++++++++++++++++++
+ ...dFurnitureAndHeldPushbackQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  45 ++-
+ .../Scripts/Gameplay/FireExtinguisherTool.cs       |  22 +-
+ .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       | 118 +++++++-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 286 +++++++++++++++++++
+ 7 files changed, 773 insertions(+), 10 deletions(-)
+```
 
 ### `fb0678d` — refactor(xr): implement MT-147 purge deprecated MRSpaceSetupWizardController & 8 obsolete QA scripts, rewire MainGameplay.unity
 - **Commit SHA:** `fb0678d16094a98bcc5d5cbd663f25c56c74d7fe`
@@ -310,15 +330,5 @@
  .../Scripts/XR/MRSpaceSetupWizardController.cs     | 708 ++++++++++++++++++---
  .../_Project/Scripts/XR/RoomPortalManager.cs       | 292 ++++++++-
  7 files changed, 1544 insertions(+), 394 deletions(-)
-```
-
-### `c509de0` — chore(backlog): consolidate bl-121..bl-137 into 8 file-aligned todo turns to minimize token & recompile overhead
-- **Commit SHA:** `c509de0318cb5058ce105e2cd3316513c31a2ac2`
-- **Timestamp:** `2026-12-22T09:22:23-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 94 ++++++++++++++++++++++---------------------------
- 1 file changed, 42 insertions(+), 52 deletions(-)
 ```
 

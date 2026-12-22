@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `fb0678d16094a98bcc5d5cbd663f25c56c74d7fe`
-> - **Generated Timestamp:** `2026-12-22T16:49:40-05:00`
+> - **Parent Private Commit:** `2a413e365738a21028dc06537d2802f42e0232af`
+> - **Generated Timestamp:** `2026-12-22T17:41:33-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`213` Scripts)
+### 2.2 Complete C# Script API Specifications (`214` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -642,6 +642,14 @@ EditorBuildSettings:
   - `public static class MT142CalibrationGaugeAndPodRealignQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-142 (Calibration Gauge & Pod Re-Align)")] public static void RunQAGateMT142()`
+
+#### `Assets/_Project/Editor/MT143MRCompoundFurnitureAndHeldPushbackQAVerification.cs` (305 lines)
+- **Namespace:** `BarricadeGameQuest.Editor`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT143MRCompoundFurnitureAndHeldPushbackQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BoardToDeath/QA Gates/Run QA Gate MT-143 (Compound Obstacles & Held Pushback)")] public static void RunQAGateMT143()`
 
 #### `Assets/_Project/Editor/MT145MultiRoomNativeMeshAndSharedSyncQAVerification.cs` (215 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1466,7 +1474,7 @@ EditorBuildSettings:
   - `public void DestroyAnimGraph()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (3766 lines)
+#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (3809 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1592,6 +1600,8 @@ EditorBuildSettings:
   - `public bool ExecuteBarricadeSmashStep(GameObject blocker)`
   - `public SquirtsBypassMode ExecuteSquirtsBypass(Collider blockerCol, Vector3 moveDir)`
   - `public void StepFixedUpdate(float dt)`
+  - `public bool IsWaypointClearOfStaticObstacles(Vector3 worldWaypoint, float clearanceRadiusMeters = -1f)`
+  - `public Vector3 ComputeInteriorMRObstacleAvoidanceDirection(Vector3 currentPos, Vector3 desiredDir)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `LateUpdate`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `FixedUpdate`
 
 #### `Assets/_Project/Scripts/AI/ZombieEyeGazeTracker.cs` (139 lines)
@@ -2502,7 +2512,7 @@ EditorBuildSettings:
   - `public GameObject AttachPinataHeadCloud(Transform playerHead, float durationSeconds = 14f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/FireExtinguisherTool.cs` (290 lines)
+#### `Assets/_Project/Scripts/Gameplay/FireExtinguisherTool.cs` (302 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3118,7 +3128,7 @@ EditorBuildSettings:
   - `public static void FitLocalBoxCollider(GameObject partRoot, BoxCollider box)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnCollisionEnter`, `OnCollisionStay`
 
-#### `Assets/_Project/Scripts/Gameplay/MultiHandPhysicsGrab.cs` (1397 lines)
+#### `Assets/_Project/Scripts/Gameplay/MultiHandPhysicsGrab.cs` (1513 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3192,6 +3202,9 @@ EditorBuildSettings:
   - `public int CoopGripRpcSentCount { get; private set; }`
   - `public int CoopGripRpcReceivedCount { get; private set; }`
   - `public int OwnershipRejectionCount { get; private set; }`
+  - `public int StaticPushbackResolveCount { get; private set; }`
+  - `public float LastStaticPushbackDistanceMeters { get; private set; }`
+  - `public const float WallClunkHapticCooldownSeconds = 0.18f`
   - `public bool IsSingleOwnerWeapon { get; }`
   - `public bool UsesOwnerNetworkTransformAuthority { get; }`
 - **Public / Protected / Internal Methods:**
@@ -3214,6 +3227,7 @@ EditorBuildSettings:
   - `public static Quaternion DequantizeQuat(short x, short y, short z, short w)`
   - `public void SetPinnedForNailing(bool pinned)`
   - `public void StepPhysicsGrip(float dt)`
+  - `public bool ResolveHeldStaticEnvironmentPushback()`
   - `public override void OnDestroy()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `FixedUpdate`, `OnCollisionEnter`, `OnCollisionStay`, `OnDestroy`
 
@@ -5264,12 +5278,13 @@ EditorBuildSettings:
   - `public static Vector2 FindSafeInteriorPointXZ(IReadOnlyList<Vector2> poly, float minWallInset = 0.55f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (1369 lines)
+#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (1655 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
   - `public struct WallEdgeProjection`
   - `public class MRRoomBoundaryMeshBuilder : MonoBehaviour`
+  - `MRRoomBoundaryMeshBuilder.public struct MRFloorObstacleFootprint2D`
   - `MRRoomBoundaryMeshBuilder.private struct PortalCutoutSpan`
   - `MRRoomBoundaryMeshBuilder.private struct NormalizedCellInfo`
 - **Public / Serialized Fields & Properties:**
@@ -5301,6 +5316,7 @@ EditorBuildSettings:
   - `public const float InteriorPassageWallToleranceMeters = 0.55f`
   - `public GameObject MappedPlayspaceRoot { get; }`
   - `public GameObject ObstacleOccludersRoot { get; }`
+  - `public GameObject ObstacleCollidersRoot { get; }`
   - `public RoomAnchorProfile ActiveBuiltProfile { get; private set; }`
   - `public VRMultiRoomFloorplan ActiveMRFloorplan { get; private set; }`
   - `public int ActiveGeneratedMeshCount { get; }`
@@ -5309,9 +5325,23 @@ EditorBuildSettings:
   - `public int BuiltSolidWallColliderCount { get; }`
   - `public int ActiveMRWindowZombieCount { get; }`
   - `public int ActiveObstacleOccluderCount { get; }`
+  - `public int ActiveObstacleColliderCount { get; }`
+  - `public IReadOnlyList<MRFloorObstacleFootprint2D> FloorObstacleFootprints { get; }`
   - `public bool AreObstacleOccludersVisible { get; private set; }`
   - `public bool HasBuiltBoundary { get; }`
   - `public bool HasPhysicsOnlyFloorSlab { get; }`
+  - `public const float WalkUnderClearanceHeightMeters = 1.0668f`
+  - `public const float ArmrestMinWidthMeters = 1.3716f`
+  - `public const float TableLegThicknessMeters = 0.0762f`
+  - `public MRScannedObstacleKind kind`
+  - `public Vector2 centerXZ`
+  - `public Vector2 axisRightXZ`
+  - `public Vector2 axisForwardXZ`
+  - `public float halfWidthMeters`
+  - `public float halfDepthMeters`
+  - `public float bottomYMeters`
+  - `public float topYMeters`
+  - `public bool isElevatedWalkUnder`
   - `public float uMin`
   - `public float uMax`
   - `public float vMin`
@@ -5332,6 +5362,8 @@ EditorBuildSettings:
   - `public void SpawnExteriorWindowZombiesForLobby(RoomAnchorProfile profile)`
   - `public void ClearExteriorWindowZombies()`
   - `public void SetObstacleDepthOccludersSuspended(bool suspended)`
+  - `public bool IsPointClearOfFloorStandingObstaclesXZ(Vector3 worldPos, float clearanceRadiusMeters, float floorYMeters = 0f)`
+  - `public bool TryComputeFloorObstacleAvoidanceDirection( Vector3 worldPos, Vector3 desiredDir, float bodyRadiusMeters, float lookaheadMeters, out Vector3 steeredDir, float floorYMeters = 0f)`
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 

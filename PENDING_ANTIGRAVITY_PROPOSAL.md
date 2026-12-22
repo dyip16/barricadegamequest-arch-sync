@@ -1,50 +1,33 @@
-# QA Gates MT-146 & MT-147 Verification Report (`bl-146` & `bl-147`)
+# QA Gate MT-143 Verification Report (`bl-143`)
 
-- **Tickets:**
-  - `bl-146` (`MT-146` — `MRNativeSpaceSetupController` 3-Choice Native Mesh Flow & `PassthroughDepthOccluder` Obstacle Bounding Boxes) — committed at `f92b747`, **`4/4 PASSED`**
-  - `bl-147` (`MT-147` — Purge Deprecated `6,469`-Line `MRSpaceSetupWizardController` & `8` Obsolete Manual-Wizard QA Scripts, Rewire `MainGameplay.unity` & All Callers) — **`4/4 PASSED`**
-- **Status:** Both `bl-146` and `bl-147` marked `done` in `docs/project-state.json` (UTF-8 without BOM)
+- **Ticket:** `bl-143` (`MT-143`) — Native & Shared Quest Mesh Compound Obstacle Colliders (`Chair`/`Couch` `Seat+Backrest`, `Tabletop+4Legs`, Wall `TV` Slab), `O(1)` 2D Zombie Steering & Non-Penetrating Held-Weapon/Tool Pushback
+- **Status:** **PASSED (6/6)** + Regressions **MT-128 (4/4 PASS)** & **MT-146 (4/4 PASS)**
 
-## Purged Files (18 total: 9 scripts + 9 `.meta`)
-- `unity/Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (+ `.meta`)
-- `unity/Assets/_Project/Editor/Batch4MRMappingAndBoundaryVerification.cs` (+ `.meta`)
-- `unity/Assets/_Project/Editor/MT95MRMultiRoomWizardAndSyncQAVerification.cs` (+ `.meta`)
-- `unity/Assets/_Project/Editor/MT112MRZeroBlackoutAndPanelModesQAVerification.cs` (+ `.meta`)
-- `unity/Assets/_Project/Editor/MT113MRTwoHandedMappingQAVerification.cs` (+ `.meta`)
-- `unity/Assets/_Project/Editor/MT114MRWizardNavigationAndHistoryQAVerification.cs` (+ `.meta`)
-- `unity/Assets/_Project/Editor/MT115MRPerimeterDirectEditQAVerification.cs` (+ `.meta`)
-- `unity/Assets/_Project/Editor/MT116MRSnapTapeAndPortalEditQAVerification.cs` (+ `.meta`)
-- `unity/Assets/_Project/Editor/MT121MRWizardOverhaulQAVerification.cs` (+ `.meta`)
+## Changes Summary
+- `unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs`:
+  - Added `BuildScannedObstacleCompoundColliders` pairing every `RoomAnchorProfile.scannedObstacles` entry (`Couch`, `Chair`, `Table`, `TV`, `Bed`, `Storage`, `Other`) with invisible static (`0` Rigidbody) compound multi-box colliders under `MR_ScannedObstacleColliders`:
+    - `Couch` / `Chair`: `SeatSlab` (`bottom 45%` height, `100%` W/D) + `BackrestSlab` (`100%` height, rear `25%` depth) + `ArmrestSlab_L/R` (`65%` H x `14%` W when width `>= 4.5 ft`).
+    - `Table`: `TabletopSlab` (`top 20%` thickness) + `4` corner `3.0 in x 3.0 in` legs (`Leg_FL/FR/BL/BR`) leaving underside clear.
+    - `TV`: slim protective `TVScreenSlab` OBB.
+    - `Bed` / `Storage` / `Other`: fitted `ObstacleOBB`.
+  - Left **Gap A 100% open** (`0` glass-pane blocker across unbarricaded MR window cutouts).
+  - Registered zero-GC `MRFloorObstacleFootprint2D` footprints and added `IsPointClearOfFloorStandingObstaclesXZ` + `TryComputeFloorObstacleAvoidanceDirection` (skipping elevated wall-mounted `TV`s/shelves with `BottomY >= floorY + 3.5 ft`).
+- `unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs`:
+  - Added `IsWaypointClearOfStaticObstacles` and `ComputeInteriorMRObstacleAvoidanceDirection` wired into interior movement so zombies steer around floor-standing `Couch`/`Chair`/`Table` footprints while walking freely underneath wall-mounted `TV`s (`>= 3.5 ft`).
+- `unity/Assets/_Project/Scripts/Gameplay/MultiHandPhysicsGrab.cs`:
+  - Added zero-allocation `ResolveHeldStaticEnvironmentPushback` (`Physics.OverlapBoxNonAlloc` + `Physics.ComputePenetration` against static walls, compound furniture/TV colliders, local `ARMesh`, and `HostSharedQuestMeshRoot`) with clamped depenetration, grip retention, and throttled wall-clunk haptics (`>= 0.18 s` cooldown).
+- `unity/Assets/_Project/Scripts/Gameplay/FireExtinguisherTool.cs`:
+  - Upgraded Rigidbody collision detection to `CollisionDetectionMode.ContinuousDynamic` and ensured `isKinematic = true` applies strictly while mounted on the wall or on remote network proxies, switching to dynamic gravity-enabled `ContinuousDynamic` on drop/throw.
+- `unity/Assets/_Project/Editor/MT143MRCompoundFurnitureAndHeldPushbackQAVerification.cs`:
+  - Added `RunQAGateMT143` headless physics verification suite.
 
-## Rewired Scene & Callers
-- `unity/Assets/_Project/Scenes/MainGameplay.unity` — Removed `1` missing script on `XRAndPlayspaceRoot`, mounted `MRNativeSpaceSetupController`, wired `SessionLaunchGateController.mrNativeSpaceSetup` (`0` missing scripts).
-- Rewired `SessionLaunchGateController.cs`, `MRRoomLayoutNetworkSync.cs`, `DevRoomVRPointerInteractor.cs`, `HeadClipFadeBlocker.cs`, `XRFloorHeightGuard.cs`, `MRRoomBoundaryMeshBuilder.cs`, `LobbyFloatingPodManager.cs`, `WindowSafetyZone.cs`, `EditorMRPlaytestSimulator.cs`, `MainGameplaySceneBuilder.cs`, `HardeningBatchAQAVerification.cs`, `HardeningBatchCQAVerification.cs`, `MT118`, `MT120`, `MT131`, `MT132`, `MT133`, `MT134`, and `MT146`.
-
-## Verbatim QA Gate Output
-```text
-=== MT147 EXIT=0 ===
-[MT-147] PASS | MT147-T1-DeprecatedWizardAnd8QAScriptsDeleted | checked=18 paths, lingering=0 ()
-[MT-147] PASS | MT147-T2-ZeroReferencesInUnityAssets | matches=0 ()
-[MT-147] PASS | MT147-T3-MainGameplaySceneWiredZeroMissingScripts | missingScripts=0, nativeSetupOn='XRAndPlayspaceRoot', gateWired=True
-[MT-145] === QA GATE MT-145 SUMMARY: 4/4 PASSED ===
-[MT-146] === QA GATE MT-146 SUMMARY: 4/4 PASSED ===
-[MT-134] === QA GATE MT-134 SUMMARY: 3/3 PASSED ===
-[MT-147] PASS | MT147-T4-DownstreamNativeMeshQAGatesPass | MT-145 (4/4), MT-146 (4/4), and MT-134 (3/3) all executed cleanly.
-[MT-147] === QA GATE MT-147 SUMMARY: 4/4 PASSED ===
-
-=== MT110 EXIT=0 ===
-[QA Gate MT-110] PASS | MT110-T1-ZeroConditionalSerializedFields | Scanned 114 runtime scripts -> 0 conditional serialized fields.
-[QA Gate MT-110] PASS | MT110-T2-ZeroMissingScriptsAndEmbeddedMeshes | MainGameplay+DevRoom + 30 prefabs clean: missingScripts=0, embeddedMeshes=0, invalidClips=0, brokenConfigObjects=0.
-[QA Gate MT-110] PASS | MT110-T3-AndroidStrippingAndLinkXml | stripEngineCode=False, androidManagedStrip=Minimal, oculusQuestDisabled=True, linkXmlValid=True
-[QA Gate MT-110] PASS | MT110-T4-QuestAndroidManifestPostProcessorUnitTest | useScene=1, headtracking=1, passthrough=1, supportedDevices=1, keepsUnity6GameActivity=True
-[QA Gate MT-110] SUMMARY: 4/4 PASSED (ALL PASS)
-
-=== MT132 EXIT=0 ===
-=== [QA Gate MT-132] RESULT: PASS (3/3) ===
-
-=== MT131 EXIT=0 ===
-=== [QA Gate MT-131] RESULT: PASS (4/4) ===
-
-=== MT118 EXIT=0 ===
-[MT-118] SUMMARY: 4 PASSED, 0 FAILED.
-```
+## Headless QA Gate Output
+- **`RunQAGateMT143` (`EXIT_CODE=0`, `0` errors/warnings):**
+  - `[PASS] T1 OpenMRWindowCutoutPassThrough: built=True, windowBlocked=False, drywallHit=True (MR_WallCol_C0_E2_5)`
+  - `[PASS] T2 DroppedNailGunRestsOnSeatSlab: obsRbs=0, couchParts=True, chairParts=True, settledY=0.475m (expected ~0.475m)`
+  - `[PASS] T3 TableUnderClearAndTopSolid: parts=True, underBlocked=False (clear), topHit=True (y=0.700m)`
+  - `[PASS] T4 ZombieSteeringFloorCouchVsWallTV: couchClear=False, couchSteer=95.0deg, underTvClear=True, tvSteer=0.0deg`
+  - `[PASS] T5 HeldWeaponPushbackDrywallAndTV: wallPush=True (maxZ=2.500<=2.50), tvPush=True (minZ=-2.290>=-2.29), gripRetained=True, resolves=2`
+  - `[PASS] T6 FireExtinguisherDynamicDropBounce: mountedKin=True, droppedDyn=True, endPos=(-2.24,0.24,2.36)`
+- **`RunQAGateMT128` (`EXIT_CODE=0`):** `PASS (4/4)`
+- **`RunQAGateMT146` (`EXIT_CODE=0`):** `4/4 PASSED`
