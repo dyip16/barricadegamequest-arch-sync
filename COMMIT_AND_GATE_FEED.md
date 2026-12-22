@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T23:45:53-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `579195d9e2e5e07a33aa3cb031148e95c254ad55`
+- **Generated:** `2026-12-21T23:51:52-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `edf32da39dcd4fdd093c94592f3e8ef964cb3f41`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `edf32da` — feat(xr): MT-115 Step 1 direct perimeter editing (erase corner/line, move/split, cell tabs & delete)
+- **Commit SHA:** `edf32da39dcd4fdd093c94592f3e8ef964cb3f41`
+- **Timestamp:** `2026-12-21T23:51:48-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   7 +-
+ .../MT115MRPerimeterDirectEditQAVerification.cs    | 266 ++++++
+ ...T115MRPerimeterDirectEditQAVerification.cs.meta |   2 +
+ .../Scripts/XR/MRSpaceSetupWizardController.cs     | 971 ++++++++++++++++++++-
+ 4 files changed, 1224 insertions(+), 22 deletions(-)
+```
 
 ### `579195d` — feat(xr): implement MT-114 non-destructive MR Wizard navigation, 20-step Undo/Redo & in-place saved room editing
 - **Commit SHA:** `579195d9e2e5e07a33aa3cb031148e95c254ad55`
@@ -267,15 +280,5 @@
  .../Resources/Fonts/Fredoka3DGlyphContours.json    |   2 +-
  .../_Project/Scripts/UI/Fredoka3DMeshText.cs       | 100 ++++++
  5 files changed, 518 insertions(+), 144 deletions(-)
-```
-
-### `9ee152b` — chore(backlog): seed bl-102..bl-105 curved-hole 3D Fredoka fix, Brutee walk & radio dial margin, 15-shot proof & Quest APK
-- **Commit SHA:** `9ee152b7e6e4531166629525f8931cc44ba28bda`
-- **Timestamp:** `2026-12-21T17:45:51-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 42 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 41 insertions(+), 1 deletion(-)
 ```
 

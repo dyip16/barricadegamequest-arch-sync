@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `579195d9e2e5e07a33aa3cb031148e95c254ad55`
-> - **Generated Timestamp:** `2026-12-21T23:45:53-05:00`
+> - **Parent Private Commit:** `edf32da39dcd4fdd093c94592f3e8ef964cb3f41`
+> - **Generated Timestamp:** `2026-12-21T23:51:52-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`202` Scripts)
+### 2.2 Complete C# Script API Specifications (`203` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -560,6 +560,14 @@ EditorBuildSettings:
   - `public static class MT114MRWizardNavigationAndHistoryQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-114 (MR Wizard Navigation & 20-Step Undo-Redo)")] public static void RunQAGateMT114()`
+
+#### `Assets/_Project/Editor/MT115MRPerimeterDirectEditQAVerification.cs` (267 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT115MRPerimeterDirectEditQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("Board to Death MR/QA/Run QA Gate MT-115 (Step 1 Direct Perimeter Editing)")] public static void RunQAGateMT115()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4957,16 +4965,18 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (3080 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (4013 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
   - `public struct WizardHandFrameInput`
   - `public class MRSpaceSetupWizardController : MonoBehaviour`
   - `MRSpaceSetupWizardController.private struct WizardHistorySnapshot`
+  - `MRSpaceSetupWizardController.private struct PooledPostVisual`
 - **Enums:**
   - `public enum MRSpaceSetupStep { Inactive = 0, MapFloorBounds = 1, StampWindowsAndDoors = 2, PlaceSharedMirror = 3 }`
   - `public enum MRWizardDockMode { LecternFollow = 0, PinnedInWorld = 1, WristDocked = 2 }`
+  - `public enum MRStep1EditTool { DrawCorners = 0, EraseLineOrCorner = 1, AdjustAndSplit = 2 }`
 - **Events:**
   - `public event Action<MRSpaceSetupStep> OnWizardStepChanged`
   - `public event Action<MRWizardDockMode> OnDockModeChanged`
@@ -5000,6 +5010,10 @@ EditorBuildSettings:
   - `public const float CornerGripSnapRadiusMeters = 0.42f`
   - `public const int MaxHistoryDepth = 20`
   - `public const float ClearCellConfirmTimeoutSeconds = 4.0f`
+  - `public const float PerimeterHitRadiusMeters = 0.25f`
+  - `public const float CornerPostWidthMeters = 0.089f`
+  - `public const float CornerPostHeightMeters = 0.254f`
+  - `public const float MidpointSplitMinEdgeLengthMeters = 0.61f`
   - `[Header("Dependencies (Auto-Resolved if Left Blank)")] public MRRoomBoundaryMeshBuilder boundaryBuilder`
   - `public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
@@ -5010,10 +5024,17 @@ EditorBuildSettings:
   - `public float aimLaserMaxDistanceMeters = 14.0f`
   - `public MRSpaceSetupStep CurrentStep { get; private set; } = MRSpaceSetupStep.Inactive`
   - `public MRWizardDockMode CurrentDockMode { get; private set; } = MRWizardDockMode.LecternFollow`
+  - `public MRStep1EditTool ActiveStep1Tool { get; private set; } = MRStep1EditTool.DrawCorners`
   - `public XRNode WristDockHand { get; private set; } = XRNode.LeftHand`
   - `public PortalKind SelectedStampKind { get; private set; } = PortalKind.Window`
   - `public WindowStyleKind SelectedWindowStyle { get; private set; } = WindowStyleKind.MultiPane`
   - `public int ActiveMappingCellIndex { get; private set; } = 0`
+  - `public bool IsActiveCellLoopOpen { get; }`
+  - `public int HoveredStep1CellIndex { get; private set; } = -1`
+  - `public int HoveredStep1CornerIndex { get; private set; } = -1`
+  - `public int HoveredStep1EdgeIndex { get; private set; } = -1`
+  - `public int ActiveCornerPostVisualCount { get; }`
+  - `public int ActiveMidpointHandleVisualCount { get; }`
   - `public RoomAnchorProfile WorkingProfile { get; }`
   - `public bool IsWizardActive { get; }`
   - `public bool IsMirrorPreviewValid { get; }`
@@ -5045,6 +5066,12 @@ EditorBuildSettings:
   - `public Vector3 mirrorLocalPos`
   - `public Quaternion mirrorLocalRot`
   - `public bool isMirrorValid`
+  - `public List<int> openLoopCells`
+  - `public GameObject go`
+  - `public Renderer renderer`
+  - `public MaterialPropertyBlock mpb`
+  - `public int cellIndex`
+  - `public int itemIndex`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public void RecenterXROriginForMR()`
@@ -5065,6 +5092,18 @@ EditorBuildSettings:
   - `public bool BeginAdditionalRoomCell(bool isHallway, string customLabel = null)`
   - `public bool SelectMappingCell(int cellIndex)`
   - `public bool AddFloorCorner(Vector2 cornerXZ)`
+  - `public bool IsCellLoopOpen(int cellIndex)`
+  - `public void SetStep1EditTool(MRStep1EditTool tool)`
+  - `public List<Vector2> GetCellPolygonByIndex(int cellIndex)`
+  - `public string GetCellLabelByIndex(int cellIndex)`
+  - `public bool RemoveCornerAt(int cellIndex, int cornerIndex)`
+  - `public bool ErasePerimeterSegmentAt(int cellIndex, int edgeIndex)`
+  - `public bool MoveCornerAt(int cellIndex, int cornerIndex, Vector2 newPositionXZ, bool recordUndo = true)`
+  - `public bool InsertCornerOnEdge(int cellIndex, int edgeIndex, Vector2 pointXZ)`
+  - `public bool DeleteRoomCellAt(int cellIndex)`
+  - `public bool TryFindNearestCornerAcrossCells(Vector2 pointXZ, float maxRadius, out int cellIndex, out int cornerIndex, out float distance)`
+  - `public bool TryFindNearestEdgeAcrossCells(Vector2 pointXZ, float maxRadius, out int cellIndex, out int edgeIndex, out Vector2 projectedXZ, out float distance)`
+  - `public bool TryFindNearestMidpointHandleAcrossCells(Vector2 pointXZ, float maxRadius, out int cellIndex, out int edgeIndex, out Vector2 midpointXZ, out float distance)`
   - `public bool UndoLastCorner()`
   - `public void ClearCorners()`
   - `public bool AdvanceToStep2()`
