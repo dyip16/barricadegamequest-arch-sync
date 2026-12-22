@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T23:41:36-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `822f1ccd7177d0a90530f80088341f84ceb7541b`
+- **Generated:** `2026-12-21T23:45:48-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `579195d9e2e5e07a33aa3cb031148e95c254ad55`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `579195d` — feat(xr): implement MT-114 non-destructive MR Wizard navigation, 20-step Undo/Redo & in-place saved room editing
+- **Commit SHA:** `579195d9e2e5e07a33aa3cb031148e95c254ad55`
+- **Timestamp:** `2026-12-21T23:45:45-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ ...14MRWizardNavigationAndHistoryQAVerification.cs | 245 ++++++++++
+ ...izardNavigationAndHistoryQAVerification.cs.meta |   2 +
+ .../Scripts/XR/MRSpaceSetupWizardController.cs     | 536 ++++++++++++++++++---
+ 4 files changed, 722 insertions(+), 65 deletions(-)
+```
 
 ### `822f1cc` — feat(xr): implement MT-113 two-handed MR room & portal setup with wrist poke, bimanual edge drag & live ghost framing
 - **Commit SHA:** `822f1ccd7177d0a90530f80088341f84ceb7541b`
@@ -264,19 +277,5 @@
 ```text
  docs/project-state.json | 42 +++++++++++++++++++++++++++++++++++++++++-
  1 file changed, 41 insertions(+), 1 deletion(-)
-```
-
-### `b3bf9bf` — feat(qa): implement bl-101 expanded 15-shot Direct3D12 GPU visual proof suite
-- **Commit SHA:** `b3bf9bfb6efcbe3562d6e9c99bfa8e5e7c2a5dcf`
-- **Timestamp:** `2026-12-21T17:26:22-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   5 +-
- scripts/capture-qa-screencaps.ps1                  |  10 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       | 400 +++++++++++++++++++--
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |   6 +-
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  10 +-
- 5 files changed, 390 insertions(+), 41 deletions(-)
 ```
 

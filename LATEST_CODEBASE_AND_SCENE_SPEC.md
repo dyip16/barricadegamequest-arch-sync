@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `822f1ccd7177d0a90530f80088341f84ceb7541b`
-> - **Generated Timestamp:** `2026-12-21T23:41:36-05:00`
+> - **Parent Private Commit:** `579195d9e2e5e07a33aa3cb031148e95c254ad55`
+> - **Generated Timestamp:** `2026-12-21T23:45:48-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`201` Scripts)
+### 2.2 Complete C# Script API Specifications (`202` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -552,6 +552,14 @@ EditorBuildSettings:
   - `public static class MT113MRTwoHandedMappingQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-113 (Two-Handed MR Room & Portal Setup)")] public static void RunQAGateMT113()`
+
+#### `Assets/_Project/Editor/MT114MRWizardNavigationAndHistoryQAVerification.cs` (246 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT114MRWizardNavigationAndHistoryQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-114 (MR Wizard Navigation & 20-Step Undo-Redo)")] public static void RunQAGateMT114()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4949,12 +4957,13 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (2670 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (3080 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
   - `public struct WizardHandFrameInput`
   - `public class MRSpaceSetupWizardController : MonoBehaviour`
+  - `MRSpaceSetupWizardController.private struct WizardHistorySnapshot`
 - **Enums:**
   - `public enum MRSpaceSetupStep { Inactive = 0, MapFloorBounds = 1, StampWindowsAndDoors = 2, PlaceSharedMirror = 3 }`
   - `public enum MRWizardDockMode { LecternFollow = 0, PinnedInWorld = 1, WristDocked = 2 }`
@@ -4989,6 +4998,8 @@ EditorBuildSettings:
   - `public const float WristDockUpOffsetMeters = 0.081f`
   - `public const float WristDeckPokeRadiusMeters = 0.035f`
   - `public const float CornerGripSnapRadiusMeters = 0.42f`
+  - `public const int MaxHistoryDepth = 20`
+  - `public const float ClearCellConfirmTimeoutSeconds = 4.0f`
   - `[Header("Dependencies (Auto-Resolved if Left Blank)")] public MRRoomBoundaryMeshBuilder boundaryBuilder`
   - `public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
@@ -5023,10 +5034,30 @@ EditorBuildSettings:
   - `public bool IsBeingGripDragged { get; }`
   - `public IReadOnlyList<World3DPushButton> ToolbarButtons { get; }`
   - `public bool IsPointingAtWizardUI { get; private set; }`
+  - `public bool CanUndo { get; }`
+  - `public bool CanRedo { get; }`
+  - `public int UndoStackCount { get; }`
+  - `public int RedoStackCount { get; }`
+  - `public bool IsClearCellConfirmArmed { get; }`
+  - `public RoomAnchorProfile profile`
+  - `public int activeCellIndex`
+  - `public bool hasMirrorPose`
+  - `public Vector3 mirrorLocalPos`
+  - `public Quaternion mirrorLocalRot`
+  - `public bool isMirrorValid`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public void RecenterXROriginForMR()`
   - `public void BeginWizard(RoomAnchorProfile seedProfile = null)`
+  - `public static RoomAnchorProfile DeepCloneProfile(RoomAnchorProfile src)`
+  - `public bool UndoWizardEdit()`
+  - `public bool RedoWizardEdit()`
+  - `public bool HandleQuickUndoButtonPressed(CrossPlatformVRInput hapticInput = null)`
+  - `public bool GoBackOneStep()`
+  - `public bool JumpToStep(MRSpaceSetupStep targetStep)`
+  - `public void CancelAndExitWizard()`
+  - `public int ReprojectExistingPortalsOntoUpdatedWalls()`
+  - `public bool RequestClearActiveCell()`
   - `public static int ConvertGuardianBoundaryToFloorPolygonXZ( IReadOnlyList<Vector3> guardianLocalPoints, Transform xrOriginTransform, List<Vector2> outPolygonXZ)`
   - `public bool AutoFillFromGuardianOrDefault()`
   - `public List<Vector2> GetActiveCellPolygon()`
