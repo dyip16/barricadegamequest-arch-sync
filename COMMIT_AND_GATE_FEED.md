@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T23:58:12-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `9bfdf64bff26abc3ee4aa981925373fd0ba93da4`
+- **Generated:** `2026-12-22T00:02:14-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3114c66b31209c7b74f37b1934d0a7b6ac63a4d9`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3114c66` — feat(xr): MT-117 45ft MetaHandTrackingAim/aimPose finger-pinch laser, sticky pinch-recoil magnetism & swept finger-poke
+- **Commit SHA:** `3114c66b31209c7b74f37b1934d0a7b6ac63a4d9`
+- **Timestamp:** `2026-12-22T00:02:10-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   7 +-
+ .../XR/Settings/OpenXR Package Settings.asset      |   6 +-
+ ...17FingerLaserAndPinchMagnetismQAVerification.cs | 231 ++++++++++++++
+ ...gerLaserAndPinchMagnetismQAVerification.cs.meta |   2 +
+ .../_Project/Editor/QuestProjectConfigurator.cs    |  19 +-
+ .../_Project/Scripts/XR/CrossPlatformVRInput.cs    | 282 +++++++++++++++-
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       | 355 +++++++++++++++++----
+ .../Scripts/XR/MRSpaceSetupWizardController.cs     |  11 +-
+ .../_Project/Scripts/XR/World3DPushButton.cs       |  67 +++-
+ 9 files changed, 908 insertions(+), 72 deletions(-)
+```
 
 ### `9bfdf64` — feat(xr): MT-116 Passthrough precision (3.5ft ghost ribbon, 90deg snap, loop lock, Imperial tape & portal erase/slide)
 - **Commit SHA:** `9bfdf64bff26abc3ee4aa981925373fd0ba93da4`
@@ -260,25 +278,5 @@
  docs/project-state.json                            |   8 +-
  .../Editor/MT59VisualProofScreencapRunner.cs       | 155 ++++++++++++++++++---
  2 files changed, 138 insertions(+), 25 deletions(-)
-```
-
-### `706cee9` — fix(anim,audio): MT-103 Brutee Walk A-pose quaternion rig repair & VIP Radio knob/dial clearance
-- **Commit SHA:** `706cee92e298cbffdb597811c74b436893579100`
-- **Timestamp:** `2026-12-21T18:03:17-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/fix_brute_walk_animation.py            |   280 +
- dashboard/previews/models/asset-ZOM-BRUTEE.glb     |     4 +-
- dashboard/previews/models/models-manifest.json     |     6 +-
- docs/project-state.json                            |     8 +-
- unity/Assets/_Project/Art/Models/brute.fbx         |     4 +-
- ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |    68 +-
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |     7 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |     6 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 55860 ++++++++++---------
- .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |     5 +
- .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |    25 +-
- 11 files changed, 28351 insertions(+), 27922 deletions(-)
 ```
 

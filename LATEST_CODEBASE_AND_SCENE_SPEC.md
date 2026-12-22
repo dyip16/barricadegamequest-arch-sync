@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `9bfdf64bff26abc3ee4aa981925373fd0ba93da4`
-> - **Generated Timestamp:** `2026-12-21T23:58:12-05:00`
+> - **Parent Private Commit:** `3114c66b31209c7b74f37b1934d0a7b6ac63a4d9`
+> - **Generated Timestamp:** `2026-12-22T00:02:14-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -242,9 +242,9 @@ EditorBuildSettings:
 | `BoundaryVisibilityFeature Android` | disabled (`0`) | `'Meta Quest: Boundary Visibility'` | `com.unity.openxr.feature.meta-boundary-visibility` | `XR_META_boundary_visibility` |
 | `DisplayUtilitiesFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Display Utilities'` | `com.unity.openxr.feature.meta-display-utilities` | `XR_FB_display_refresh_rate` |
 | `HandCommonPosesInteraction Android` | disabled (`0`) | `Hand Interaction Poses` | `com.unity.openxr.feature.input.handinteractionposes` | `XR_EXT_hand_interaction` |
-| `HandInteractionProfile Android` | disabled (`0`) | `Hand Interaction Profile` | `com.unity.openxr.feature.input.handinteraction` | `XR_EXT_hand_interaction` |
+| `HandInteractionProfile Android` | **ENABLED (`1`)** | `Hand Interaction Profile` | `com.unity.openxr.feature.input.handinteraction` | `XR_EXT_hand_interaction` |
 | `HandTracking Android` | **ENABLED (`1`)** | `Hand Tracking Subsystem` | `com.unity.openxr.feature.input.handtracking` | `XR_EXT_hand_tracking` |
-| `MetaHandTrackingAim Android` | disabled (`0`) | `Meta Hand Tracking Aim` | `com.unity.openxr.feature.input.metahandtrackingaim` | `XR_FB_hand_tracking_aim` |
+| `MetaHandTrackingAim Android` | **ENABLED (`1`)** | `Meta Hand Tracking Aim` | `com.unity.openxr.feature.input.metahandtrackingaim` | `XR_FB_hand_tracking_aim` |
 | `MetaQuestFeature Android` | **ENABLED (`1`)** | `Meta Quest Support` | `com.unity.openxr.feature.metaquest` | `XR_OCULUS_android_initialize_loader` |
 | `MetaQuestTouchPlusControllerProfile Android` | **ENABLED (`1`)** | `Meta Quest Touch Plus Controller Profile` | `com.unity.openxr.feature.input.metaquestplus` | `XR_META_touch_controller_plus` |
 | `MetaQuestTouchProControllerProfile Android` | **ENABLED (`1`)** | `Meta Quest Touch Pro Controller Profile` | `com.unity.openxr.feature.input.metaquestpro` | `XR_FB_touch_controller_pro` |
@@ -267,7 +267,7 @@ EditorBuildSettings:
 | `ARSessionFeature Standalone` | disabled (`0`) | `'Meta Quest: Session'` | `com.unity.openxr.feature.arfoundation-meta-session` | `XR_FB_scene_capture` |
 | `BoundaryVisibilityFeature Standalone` | disabled (`0`) | `'Meta Quest: Boundary Visibility'` | `com.unity.openxr.feature.meta-boundary-visibility` | `XR_META_boundary_visibility` |
 | `HandCommonPosesInteraction Standalone` | disabled (`0`) | `Hand Interaction Poses` | `com.unity.openxr.feature.input.handinteractionposes` | `XR_EXT_hand_interaction` |
-| `HandInteractionProfile Standalone` | disabled (`0`) | `Hand Interaction Profile` | `com.unity.openxr.feature.input.handinteraction` | `XR_EXT_hand_interaction` |
+| `HandInteractionProfile Standalone` | **ENABLED (`1`)** | `Hand Interaction Profile` | `com.unity.openxr.feature.input.handinteraction` | `XR_EXT_hand_interaction` |
 | `HandTracking Standalone` | **ENABLED (`1`)** | `Hand Tracking Subsystem` | `com.unity.openxr.feature.input.handtracking` | `XR_EXT_hand_tracking` |
 | `MetaHandTrackingAim Standalone` | disabled (`0`) | `Meta Hand Tracking Aim` | `com.unity.openxr.feature.input.metahandtrackingaim` | `XR_FB_hand_tracking_aim` |
 | `MetaQuestTouchPlusControllerProfile Standalone` | **ENABLED (`1`)** | `Meta Quest Touch Plus Controller Profile` | `com.unity.openxr.feature.input.metaquestplus` | `XR_META_touch_controller_plus` |
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`204` Scripts)
+### 2.2 Complete C# Script API Specifications (`205` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -576,6 +576,14 @@ EditorBuildSettings:
   - `public static class MT116MRSnapTapeAndPortalEditQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("Board to Death MR/QA/Run QA Gate MT-116 (Passthrough Precision & Direct Portal Erase)")] public static void RunQAGateMT116()`
+
+#### `Assets/_Project/Editor/MT117FingerLaserAndPinchMagnetismQAVerification.cs` (232 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT117FingerLaserAndPinchMagnetismQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("Board to Death MR/QA/Run QA Gate MT-117 (45ft Finger-Pinch Laser & Pinch Magnetism)")] public static void RunQAGateMT117()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1196,7 +1204,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Audit Quest 3 Poly and Material Budget", false, 23)] public static void RunQuestBudgetAudit()`
 
-#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (176 lines)
+#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (193 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`
 - **Types:**
@@ -4725,9 +4733,9 @@ EditorBuildSettings:
   - `public bool EvaluateProximitySafetyRing(float cooldownSeconds = 1.25f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (502 lines)
+#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (778 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `UnityEngine.XR`
+- **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Hands`
 - **Types:**
   - `public class CrossPlatformVRInput : MonoBehaviour`
 - **Public / Serialized Fields & Properties:**
@@ -4735,13 +4743,21 @@ EditorBuildSettings:
   - `[Tooltip("When enabled, configures TrackedPoseDriver (UpdateAndBeforeRender) bound to OpenXR gripPose.")] public bool applyLocalPoseFromXR = true`
   - `[Header("Valve Index Knuckles Grip Tuning")] [Range(0.1f, 0.9f)] public float gripPressThreshold = 0.45f`
   - `[Range(0.05f, 0.8f)] public float gripReleaseThreshold = 0.25f`
+  - `[Header("MT-117 Bare-Hand Pinch Hysteresis")] public float indexPinchPressMeters = 0.022f`
+  - `public float indexPinchReleaseMeters = 0.032f`
+  - `public float middlePinchPressMeters = 0.024f`
+  - `public float middlePinchReleaseMeters = 0.034f`
   - `[Header("Optional InputActionProperty Overrides (auto-bound to OpenXR if empty)")] public InputActionProperty positionAction`
   - `public InputActionProperty rotationAction`
+  - `public InputActionProperty aimPositionAction`
+  - `public InputActionProperty aimRotationAction`
   - `public InputActionProperty trackingStateAction`
   - `public InputActionProperty gripAction`
   - `public InputActionProperty gripButtonAction`
   - `public InputActionProperty triggerAction`
   - `public InputActionProperty triggerButtonAction`
+  - `public InputActionProperty handIndexPinchAction`
+  - `public InputActionProperty handMiddlePinchAction`
   - `public InputActionProperty primaryButtonAction`
   - `public InputActionProperty secondaryButtonAction`
   - `public InputActionProperty menuButtonAction`
@@ -4762,23 +4778,55 @@ EditorBuildSettings:
   - `public bool menuPressedThisFrame`
   - `public Vector3 velocity`
   - `public Vector3 angularVelocity`
+  - `public bool IsHandTrackingActive { get; private set; }`
+  - `public bool IsUsingBareHandTracking { get; }`
+  - `public float IndexPinchProgress01 { get; private set; }`
+  - `public Vector3 AimWorldOrigin { get; private set; }`
+  - `public Vector3 AimWorldDirection { get; private set; } = Vector3.forward`
+  - `public Vector3 IndexTipWorldPosition { get; private set; }`
+  - `public bool HasValidIndexTipPose { get; private set; }`
+  - `public bool HasValidAimPose { get; private set; }`
   - `public TrackedPoseDriver PoseDriver { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void ConfigureDefaultSerializedActions()`
   - `public void EnsureInputActionsAndPoseDriver()`
+  - `public Ray GetStabilizedAimRay()`
+  - `public void InjectSimulatedHandTrackingFrame( Vector3 aimWorldOrigin, Vector3 aimWorldDirection, float indexThumbApertureMeters, float middleThumbApertureMeters = 0.08f, Vector3? indexTipWorldPos = null)`
+  - `public void ClearSimulatedHandTrackingOverride()`
   - `public void EvaluateGripHysteresis(float rawGripValue)`
   - `public void SendHapticImpulse(float amplitude = 0.5f, float duration = 0.08f)`
   - `public float GetNormalizedFingerCurl(int fingerIndex)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (135 lines)
+#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (378 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `BarricadeGameQuest.Core`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.UI`
 - **Types:**
   - `public class DevRoomVRPointerInteractor : MonoBehaviour`
+  - `DevRoomVRPointerInteractor.private struct HandPointerState`
 - **Public / Serialized Fields & Properties:**
-  - `public float maxRayDistance = 9.5f`
-  - `public Color pointerColor = new Color(0.28f, 0.90f, 1f, 0.85f)`
+  - `public const float DefaultMaxRayDistanceMeters = 14.0f`
+  - `public const float SphereCastMagnetRadiusMeters = 0.04f`
+  - `public const float StickyPinchMarginMeters = 0.045f`
+  - `public const float StickyPinchLockDurationSeconds = 0.18f`
+  - `public const float PinchAngularDampingFactor = 0.15f`
+  - `public float maxRayDistance = DefaultMaxRayDistanceMeters`
+  - `public Color pointerColor = new Color(0.28f, 0.90f, 1f, 0.88f)`
+  - `public Color handPinchPointerColor = new Color(1.0f, 0.84f, 0.24f, 0.92f)`
+  - `public LineRenderer ray`
+  - `public GameObject reticleDot`
+  - `public Renderer reticleRenderer`
+  - `public MaterialPropertyBlock reticleMpb`
+  - `public GameObject chargeRing`
+  - `public Renderer chargeRingRenderer`
+  - `public MaterialPropertyBlock chargeRingMpb`
+  - `public IWorldPointerHoverable hovered`
+  - `public Collider hoveredCollider`
+  - `public Vector3 stabilizedDir`
+  - `public bool hasStabilizedDir`
+  - `public float pinchLockRemaining`
+- **Public / Protected / Internal Methods:**
+  - `public bool EvaluateHandPointerForTest(Transform handTf, CrossPlatformVRInput input, bool isLeft, float dt)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
 #### `Assets/_Project/Scripts/XR/DevRoomWorldButton.cs` (257 lines)
@@ -4973,7 +5021,7 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5238 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5243 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -6033,7 +6081,7 @@ EditorBuildSettings:
   - `public static bool TryGetGentleTapSwingThreshold(Vector3 worldPos, out float threshold)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/World3DPushButton.cs` (529 lines)
+#### `Assets/_Project/Scripts/XR/World3DPushButton.cs` (590 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
 - **Types:**
@@ -6049,7 +6097,8 @@ EditorBuildSettings:
   - `public Color disabledColor = new Color(0.24f, 0.25f, 0.28f, 1f)`
   - `public bool isInteractable = true`
   - `public float cooldownSeconds = 0.25f`
-  - `public float pokeRadiusMeters = 0.065f`
+  - `public float pokeRadiusMeters = 0.085f`
+  - `public float sweptPokeDebounceSeconds = 0.14f`
   - `public string clickSfxName = "ui_button_click"`
   - `[Header("Physical 3D Push-Button Plunger (MT-75)")] public bool enablePhysicalPlunger = true`
   - `[Tooltip("Full inward travel distance in meters along local press axis (+Z) when pressed (0.009 m = 0.35 in).")] public float pressTravelMeters = 0.009f`
@@ -6073,6 +6122,7 @@ EditorBuildSettings:
   - `public void EvaluatePlungerStep(float deltaTime)`
   - `public string ResolveEffectiveClickSfxName()`
   - `public void Press()`
+  - `public bool EvaluateSweptFingertipPoke(Vector3 prevTipWorld, Vector3 currTipWorld, float nowTime)`
   - `public static void ApplyOccludedTextShader(TextMesh tm)`
   - `public static World3DPushButton Create( Transform parent, string name, string label, Vector3 localPos, Vector3 localScale, Color color, Action onClick, float charSize = 0.013f, int fontSize = 32, bool interactable = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
