@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `ccb8e17089d5d9a3bdc639787e22af3253599b0b`
-> - **Generated Timestamp:** `2026-12-21T21:52:18-05:00`
+> - **Parent Private Commit:** `0a67381cd881f3807e7214618e277d16a6a6f3ad`
+> - **Generated Timestamp:** `2026-12-21T21:55:21-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -159,6 +159,7 @@ EditorBuildSettings:
   8. `Assets/_Project/Art/Shaders/Occluded3DText.shader` — `{fileID: 4800000, guid: 226c37ec199e48948937553543d20367, type: 3}`
   9. `Assets/_Project/Shaders/ComicHorrorToon.shader` — `{fileID: 4800000, guid: f1f884fdec8e6a043aebd398f743c604, type: 3}`
   10. `Assets/_Project/Shaders/MRHazardWarningBox.shader` — `{fileID: 4800000, guid: c3323111ad387164cafac623831ef695, type: 3}`
+  11. `Assets/_Project/Shaders/SurfaceDecalAlpha.shader` — `{fileID: 4800000, guid: e7b4c91a3f284d5e8a6b2c1d0e9f7a31, type: 3}`
 
 ### 1.7 QualitySettings & URP Pipeline / Renderer Assets
 - `QualitySettings.m_CurrentQuality`: `1`
@@ -280,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`197` Scripts)
+### 2.2 Complete C# Script API Specifications (`198` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -518,6 +519,14 @@ EditorBuildSettings:
   - `public static void CaptureLobbyScreenshot()`
   - `public static void EnsureCustomComicFontsImported()`
   - `public static void EnsureOfficialControllerAssetsAndMaterials()`
+
+#### `Assets/_Project/Editor/MT107SurfaceDecalTransparencyQAVerification.cs` (282 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
+- **Types:**
+  - `public static class MT107SurfaceDecalTransparencyQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run QA Gate MT-107 (Transparent Surface Decals GPU Proof)")] public static void RunQAGateMT107()`
 
 #### `Assets/_Project/Editor/MT110QuestLevel0SerializationQAVerification.cs` (450 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3651,7 +3660,7 @@ EditorBuildSettings:
   - `public void AwardSharedZTokens(int amount, string reason, Vector3? sfxPosition = null)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnEnable`, `Start`, `OnDisable`
 
-#### `Assets/_Project/Scripts/Gameplay/SurfaceDecalManager.cs` (523 lines)
+#### `Assets/_Project/Scripts/Gameplay/SurfaceDecalManager.cs` (552 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3673,11 +3682,13 @@ EditorBuildSettings:
   - `public Texture2D pinataPurpleJellyTexture`
   - `public int ActiveDecalCount { get; }`
   - `public int PooledDecalCount { get; }`
+  - `public int CachedMaterialCount { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static SurfaceDecalManager GetOrCreate()`
   - `public void SetMaxRetainedDecals(int newMax, bool saveToPlayerPrefs = true)`
   - `public void ClearAllDecals()`
   - `public int RecycleDecalsUnder(Transform root)`
+  - `public void SetDecalOpacity(GameObject decalGo, float alpha)`
   - `public GameObject SpawnDecal( SurfaceDecalKind kind, Vector3 worldPosition, Vector3 surfaceNormal, Transform attachTarget = null, float sizeOverrideMeters = -1f)`
   - `public int SpawnPinataJellyBurst(Vector3 explosionOrigin, float radiusMeters = 3.0f, int splatRays = 12)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
@@ -5877,7 +5888,7 @@ EditorBuildSettings:
 
 ## 3. Custom Shaders, ScriptableObjects & Prefabs
 
-### 3.1 Custom Shaders (`5` Shaders)
+### 3.1 Custom Shaders (`6` Shaders)
 
 #### `Assets/_Project/Art/Shaders/Fredoka3DText.shader` — `Shader "BarricadeGameQuest/Fredoka3DText"` (77 lines)
 - **Properties (2):** `_Color ("Global Tint", Color) = (1,1,1,1)`; `_AmbientFloor ("Ambient Floor", Range(0.2, 1.0)) = 0.62`
@@ -5916,6 +5927,14 @@ EditorBuildSettings:
 - **Properties (0):** `(none)`
 - **Tags:** `{ "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry-20" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Name "MRPassthroughDepthPunch"`, `Cull Off`, `ZWrite On`, `ZTest LEqual`, `Blend One Zero`, `ColorMask RGBA`
+- **Program Blocks:** `HLSLPROGRAM` (URP)
+- **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
+- **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
+
+#### `Assets/_Project/Shaders/SurfaceDecalAlpha.shader` — `Shader "BarricadeGameQuest/SurfaceDecalAlpha"` (106 lines)
+- **Properties (3):** `_BaseMap ("Decal Texture", 2D) = "white" {}`; `[PerRendererData] _BaseColor ("Tint Color", Color) = (1, 1, 1, 1)`; `_UseLuminanceKeyAlpha ("Key Out White Matte", Float) = 0.0`
+- **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent-10" "RenderType" = "Transparent" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
+- **Pass & Render States:** `Cull Back`, `ZTest LEqual`, `ZWrite Off`, `Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha`, `Name "SurfaceDecalAlphaURP"`
 - **Program Blocks:** `HLSLPROGRAM` (URP)
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`

@@ -1,15 +1,36 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T21:52:18-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ccb8e17089d5d9a3bdc639787e22af3253599b0b`
+- **Generated:** `2026-12-21T21:55:21-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0a67381cd881f3807e7214618e277d16a6a6f3ad`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/project-state.json
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0a67381` — fix(rendering): MT-107 add stereo-safe SurfaceDecalAlpha shader and eliminate opaque white decal quads
+- **Commit SHA:** `0a67381cd881f3807e7214618e277d16a6a6f3ad`
+- **Timestamp:** `2026-12-21T21:55:16-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            | 449 +--------------------
+ .../Art/Textures/Decals/decal_bullet_hole.png.meta |   2 +-
+ .../Decals/decal_extinguisher_smudge.png.meta      |   2 +-
+ .../Art/Textures/Decals/decal_fire_burn.png.meta   |   2 +-
+ .../Textures/Decals/decal_flare_scorch.png.meta    |   2 +-
+ .../Art/Textures/Decals/decal_nail_hole.png.meta   |   2 +-
+ .../Textures/Decals/decal_pinata_jelly.png.meta    |   2 +-
+ .../MT107SurfaceDecalTransparencyQAVerification.cs | 281 +++++++++++++
+ ...7SurfaceDecalTransparencyQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/SurfaceDecalManager.cs        |  53 ++-
+ .../_Project/Shaders/SurfaceDecalAlpha.shader      | 105 +++++
+ .../_Project/Shaders/SurfaceDecalAlpha.shader.meta |  10 +
+ unity/ProjectSettings/GraphicsSettings.asset       |   1 +
+ 13 files changed, 453 insertions(+), 460 deletions(-)
+```
 
 ### `ccb8e17` — fix(networking): MT-106 keep pooled NetworkObject zombies at scene root to eliminate NGO SpawnStateException
 - **Commit SHA:** `ccb8e17089d5d9a3bdc639787e22af3253599b0b`
@@ -311,18 +332,5 @@
  docs/project-state.json                            |   7 +-
  .../Editor/MT59VisualProofScreencapRunner.cs       | 226 +++++++++++++++++----
  4 files changed, 204 insertions(+), 63 deletions(-)
-```
-
-### `e6843ee` — feat(ui): MT-93 Game Over extruded 3D ribbon banner & flanking P1..P4 cosmetic avatar highlight cards
-- **Commit SHA:** `e6843eeaec0df5b97b150e8dd0785e9afcf9edc0`
-- **Timestamp:** `2026-12-21T16:05:10-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   7 +-
- ...MT58GameOverBoardWallClearanceQAVerification.cs | 110 ++++-
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      | 525 +++++++++++++++++++--
- .../Scripts/Gameplay/MatchPlayerStatsTracker.cs    |   1 +
- 4 files changed, 606 insertions(+), 37 deletions(-)
 ```
 
