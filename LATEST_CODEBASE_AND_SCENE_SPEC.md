@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `089c0c528d8cba557b8860bd0ff070817f2af8fc`
-> - **Generated Timestamp:** `2026-12-21T23:35:44-05:00`
+> - **Parent Private Commit:** `822f1ccd7177d0a90530f80088341f84ceb7541b`
+> - **Generated Timestamp:** `2026-12-21T23:41:31-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`200` Scripts)
+### 2.2 Complete C# Script API Specifications (`201` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -544,6 +544,14 @@ EditorBuildSettings:
   - `public static class MT112MRZeroBlackoutAndPanelModesQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-112 (MR Zero Blackout & 3-Mode Wizard Window)")] public static void RunQAGateMT112()`
+
+#### `Assets/_Project/Editor/MT113MRTwoHandedMappingQAVerification.cs` (343 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT113MRTwoHandedMappingQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-113 (Two-Handed MR Room & Portal Setup)")] public static void RunQAGateMT113()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4941,10 +4949,11 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (1925 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (2670 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
+  - `public struct WizardHandFrameInput`
   - `public class MRSpaceSetupWizardController : MonoBehaviour`
 - **Enums:**
   - `public enum MRSpaceSetupStep { Inactive = 0, MapFloorBounds = 1, StampWindowsAndDoors = 2, PlaceSharedMirror = 3 }`
@@ -4954,6 +4963,15 @@ EditorBuildSettings:
   - `public event Action<MRWizardDockMode> OnDockModeChanged`
   - `public event Action<RoomAnchorProfile> OnSpaceSetupCompleted`
 - **Public / Serialized Fields & Properties:**
+  - `public bool isActive`
+  - `public XRNode handNode`
+  - `public Vector3 origin`
+  - `public Vector3 direction`
+  - `public bool triggerPressed`
+  - `public bool isTriggerHeld`
+  - `public bool isGripping`
+  - `public bool gripPressed`
+  - `public CrossPlatformVRInput hapticInput`
   - `public static MRSpaceSetupWizardController Instance { get; private set; }`
   - `public const float SharedMirrorWidthMeters = 1.24f`
   - `public const float SharedMirrorHeightMeters = 2.02f`
@@ -4969,6 +4987,8 @@ EditorBuildSettings:
   - `public const float LecternFollowYawDeadzoneDegrees = 38f`
   - `public const float WristDockScale = 0.34f`
   - `public const float WristDockUpOffsetMeters = 0.081f`
+  - `public const float WristDeckPokeRadiusMeters = 0.035f`
+  - `public const float CornerGripSnapRadiusMeters = 0.42f`
   - `[Header("Dependencies (Auto-Resolved if Left Blank)")] public MRRoomBoundaryMeshBuilder boundaryBuilder`
   - `public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
@@ -4979,6 +4999,7 @@ EditorBuildSettings:
   - `public float aimLaserMaxDistanceMeters = 14.0f`
   - `public MRSpaceSetupStep CurrentStep { get; private set; } = MRSpaceSetupStep.Inactive`
   - `public MRWizardDockMode CurrentDockMode { get; private set; } = MRWizardDockMode.LecternFollow`
+  - `public XRNode WristDockHand { get; private set; } = XRNode.LeftHand`
   - `public PortalKind SelectedStampKind { get; private set; } = PortalKind.Window`
   - `public WindowStyleKind SelectedWindowStyle { get; private set; } = WindowStyleKind.MultiPane`
   - `public int ActiveMappingCellIndex { get; private set; } = 0`
@@ -4989,6 +5010,14 @@ EditorBuildSettings:
   - `public string LastStatusMessage { get; private set; } = ""`
   - `public LineRenderer AimLaser { get; }`
   - `public GameObject AimReticle { get; }`
+  - `public LineRenderer LeftAimLaser { get; }`
+  - `public GameObject LeftAimReticle { get; }`
+  - `public GameObject TwoHandGhostPortalVisual { get; }`
+  - `public bool IsTwoHandPortalFramingActive { get; private set; }`
+  - `public string LastTwoHandDimensionLabel { get; private set; } = ""`
+  - `public bool IsDualGripEdgeDragging { get; private set; }`
+  - `public int DualGripEdgeCornerA { get; private set; } = -1`
+  - `public int DualGripEdgeCornerB { get; private set; } = -1`
   - `public Transform ToolbarTransform { get; }`
   - `public GameObject GripHandleBar { get; }`
   - `public bool IsBeingGripDragged { get; }`
@@ -5016,12 +5045,18 @@ EditorBuildSettings:
   - `public bool AdvanceToStep3()`
   - `public bool TrySetSharedMirrorPreview(Vector3 worldAimPoint, out bool isValid)`
   - `public bool ConfirmAndSaveMirrorAndLaunch()`
+  - `public void SwapWristDockHand()`
+  - `public static string FormatMetersAsImperialFeetInches(float meters)`
   - `public void SetDockMode(MRWizardDockMode mode, bool immediate = false)`
   - `public void SummonToolbarToFront()`
   - `public void ToggleWristDock()`
   - `public void BeginGripHandleDrag(Transform handTransform)`
   - `public void EndGripHandleDrag()`
   - `public void StepToolbarPoseUpdate(float dt, Vector3 hmdPos, Vector3 hmdForward, Transform leftHandTransform = null)`
+  - `public void StepToolbarPoseUpdate(float dt, Vector3 hmdPos, Vector3 hmdForward, Transform leftHandTransform, Transform rightHandTransform)`
+  - `public bool TryInteractWristDeckWithOppositeHand( Vector3 oppositeHandPos, Vector3 oppositeHandDir, bool triggerPressed, CrossPlatformVRInput oppositeInput = null, CrossPlatformVRInput wristHandInput = null)`
+  - `public void UpdateTwoHandedWizardInput(in WizardHandFrameInput leftHand, in WizardHandFrameInput rightHand, Vector3 hmdPos)`
+  - `public BreachPortalData TryPreviewAndStampTwoHandPortal( Vector3 leftWallHit, Vector3 rightWallHit, bool stampNow, PortalKind? kindOverride = null, WindowStyleKind? styleOverride = null)`
   - `public bool UpdateWizardAimRay(Vector3 rayOrigin, Vector3 rayDir, bool triggerPressed, CrossPlatformVRInput hapticInput = null)`
   - `public void PositionToolbarInFrontOfHmd()`
   - `public static Vector3 ComputeClampedToolbarPosition( Vector3 hmdPos, Vector3 hmdForward, IReadOnlyList<Vector2> floorPolygonXZ, float preferredDistance = 1.30f, float wallClearance = 0.68f)`
