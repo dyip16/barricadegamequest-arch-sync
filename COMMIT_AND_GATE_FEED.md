@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T10:50:15-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7620ce7d47d108929b53abb2573f4b4df4c80142`
+- **Generated:** `2026-12-22T11:08:21-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `352b7ff549faed1c9f81207f20280c67b9a8b67a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `352b7ff` — chore(backlog): seed bl-140..142 Meta OpenXR 2.1.1, guided multi-room calibration & MR real-world furniture/tool physics
+- **Commit SHA:** `352b7ff549faed1c9f81207f20280c67b9a8b67a`
+- **Timestamp:** `2026-12-22T11:08:18-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 526 +++++++++++++++++++++++++-----------------------
+ 1 file changed, 278 insertions(+), 248 deletions(-)
+```
 
 ### `7620ce7` — feat(dashboard): restore all 93 deleted DONE backlog items & hide DONE by default with Show Done toggle
 - **Commit SHA:** `7620ce7d47d108929b53abb2573f4b4df4c80142`
@@ -277,18 +287,5 @@
  .../Scripts/XR/MRSpaceSetupWizardController.cs     | 1333 +++++++++++++++++++-
  .../_Project/Scripts/XR/RoomPortalManager.cs       |   33 +
  5 files changed, 1569 insertions(+), 57 deletions(-)
-```
-
-### `edf32da` — feat(xr): MT-115 Step 1 direct perimeter editing (erase corner/line, move/split, cell tabs & delete)
-- **Commit SHA:** `edf32da39dcd4fdd093c94592f3e8ef964cb3f41`
-- **Timestamp:** `2026-12-21T23:51:48-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   7 +-
- .../MT115MRPerimeterDirectEditQAVerification.cs    | 266 ++++++
- ...T115MRPerimeterDirectEditQAVerification.cs.meta |   2 +
- .../Scripts/XR/MRSpaceSetupWizardController.cs     | 971 ++++++++++++++++++++-
- 4 files changed, 1224 insertions(+), 22 deletions(-)
 ```
 
