@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T18:19:32-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `28299599083c3fd8b05b96bfac7f0afa64b1815c`
+- **Generated:** `2026-12-21T19:43:25-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c4594b6a3e900dd9a4045ef939338618fd437c46`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c4594b6` — chore(backlog): seed bl-106..bl-110 NGO pool despawn fix, transparent decals, 3-player MR shop spacing, HUD separation & Quest APK
+- **Commit SHA:** `c4594b6a3e900dd9a4045ef939338618fd437c46`
+- **Timestamp:** `2026-12-21T19:43:19-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 56 ++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 53 insertions(+), 3 deletions(-)
+```
 
 ### `2829959` — chore(release): MT-105 fresh Quest 3 ARM64 Vulkan APK (166.45 MB) & post-build release guard
 - **Commit SHA:** `28299599083c3fd8b05b96bfac7f0afa64b1815c`
@@ -325,23 +335,5 @@
  .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |  16 +
  .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  20 ++
  8 files changed, 1134 insertions(+), 6 deletions(-)
-```
-
-### `5c5250e` — feat(lobby): implement MT-89 South-door blocking Leaderboard, West-yard Brutee & 5 flat table Z-Tokens
-- **Commit SHA:** `5c5250e25e6bb4cbf41233f58ff7570a433579ac`
-- **Timestamp:** `2026-12-21T15:34:26-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     4 +-
- ...MT37CabinLobbyZombiesAndFramesQAVerification.cs |    18 +-
- ...LobbyLeaderboardBruteeAndCoinsQAVerification.cs |   247 +
- ...LeaderboardBruteeAndCoinsQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |   103 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 49527 ++++++++++---------
- .../Gameplay/LobbyDoorLeaderboardStation.cs        |   316 +
- .../Gameplay/LobbyDoorLeaderboardStation.cs.meta   |     2 +
- .../Gameplay/LobbyInteractivePanelsController.cs   |     4 +-
- 9 files changed, 27625 insertions(+), 22598 deletions(-)
 ```
 
