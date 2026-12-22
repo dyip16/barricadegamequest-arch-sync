@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T21:31:43-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `28ed75e83d8553330fc62a39429bf07ec5455f66`
+- **Generated:** `2026-12-21T21:40:22-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0bd269a2c5969f364fa6fab2ce5c1df5cd45eb45`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,29 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0bd269a` — fix(quest): MT-110 resolve Quest 3S level0 serialization crash, harden IL2CPP stripping & link.xml, inject USE_SCENE manifest
+- **Commit SHA:** `0bd269a2c5969f364fa6fab2ce5c1df5cd45eb45`
+- **Timestamp:** `2026-12-21T21:40:19-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ .../MT110QuestLevel0SerializationQAVerification.cs | 449 +++++++++++++++++++++
+ ...0QuestLevel0SerializationQAVerification.cs.meta |   2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |  11 +
+ .../Editor/QuestAndroidManifestPostProcessor.cs    | 144 +++++++
+ .../QuestAndroidManifestPostProcessor.cs.meta      |   2 +
+ .../_Project/Editor/QuestProjectConfigurator.cs    |   6 +-
+ unity/Assets/_Project/Scenes/DevRoom.unity         |   6 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 194 +--------
+ .../_Project/Scripts/UI/Fredoka3DMeshText.cs       |  15 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  41 +-
+ unity/Assets/link.xml                              |  13 +
+ unity/Assets/link.xml.meta                         |   7 +
+ unity/ProjectSettings/ProjectSettings.asset        |   5 +-
+ 14 files changed, 706 insertions(+), 197 deletions(-)
+```
 
 ### `28ed75e` — chore(backlog): upsert bl-110 Quest 3S level0 crash fix & USE_SCENE manifest + bl-111 clean-cache APK & live boot gate
 - **Commit SHA:** `28ed75e83d8553330fc62a39429bf07ec5455f66`
@@ -309,24 +332,5 @@
  .../_Project/Scripts/Gameplay/ZTokenCoinDrop.cs    |    18 +-
  .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |     2 +-
  14 files changed, 32009 insertions(+), 30850 deletions(-)
-```
-
-### `8702eec` — feat(audio): MT-91 dual front-panel VIP Radio physical Prev/Next buttons, dial needle & directional tilt
-- **Commit SHA:** `8702eec72e1d2187a4bdcde8865b2e2a88dd2296`
-- **Timestamp:** `2026-12-21T15:51:34-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     7 +-
- .../MT46VIPRadioTunerAndLobbyAudioVerification.cs  |    82 +-
- .../MT47ShopAndGameOverVIPRadioVerification.cs     |    44 +-
- ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |   100 +-
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    12 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 48850 ++++++++++---------
- .../_Project/Scripts/Audio/BGMusicManager.cs       |    11 +-
- .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |   375 +-
- .../Gameplay/InteractiveStationReactiveAnimator.cs |    63 +-
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |     6 +-
- 10 files changed, 24925 insertions(+), 24625 deletions(-)
 ```
 
