@@ -1,27 +1,26 @@
-# BGQ Beta Tester — Headless QA & Visual Proof Findings (`bl-61` Through `bl-72`)
+# BarricadeGameQuest — BGQ Beta Tester MR Playspace Chaos Audit (`MT-133`)
 
-- **Timestamp (UTC):** `2026-12-21T16:19:00Z`
-- **Verification Scope:** Headless Unity `6000.3.30f1` Direct3D12 GPU QA Gates (`MT-63`, `MT-64`, `MT-65`, `MT-66`, `MT59VisualProofScreencapRunner` `13/13`) + Headless Chrome WebGL/CDP Dashboard Verification (`MT-61`, `MT-62`, `MT-70`, `MT-71`).
+- **Generated:** `2026-12-22 09:06:18` (Live Direct3D12 Unity Execution — NO `-nographics`)
+- **Hard Gate `MT-131` (Single Laser & Floating Hand Fix):** `PASS`
+- **Hard Gate `MT-132` (MR Setup Zero-Occlusion & Boot Origin Watchdog):** `PASS`
+- **Cataloged Defect / Polish Findings:** `3`
 
-## 1. Automated Gate Results (`bl-61`..`bl-72`)
-- **`bl-61` (`MT-61` — `done`):** **PASS** — `viewer3d.html` WebGL Three.js turntable rendered `asset-ZOM-SQUIRTS` (`3,814 / 4,500 tris`, `5` parts, Imperial scale HUD, `42` manifest GLBs).
-- **`bl-62` (`MT-62` — `done`):** **PASS** — Upgrade Backlog multi-key sorting toolbar (`id`, `name`, `status`, `priority`, `category`, `effort`, `createdAt` + `Asc`/`Desc`) verified without mutating `docs/project-state.json`.
-- **`bl-63` (`MT-63` — `done`):** **4/4 PASS** — All 4 Lobby roots (`CabinLivingRoomLobby`, `LobbyFloatingPodsRoot`, `LobbyFoldableStations`, `lobbyHeroTitleCard`) deactivate across `PrepWave1`, `ActiveWave`, `ShoppingBreak`, and `GameOver` and restore on `ReturnToLobby`; `5/5` serialized and `44/44` runtime `TextMesh` renderers use `BarricadeGameQuest/Occluded3DText` (`0` `GUI/Text Shader`).
-- **`bl-64` (`MT-64` — `done`):** **4/4 PASS** — `2/2` `NetworkPlayerRig` glove `SkinnedMeshRenderer`s enforce `updateWhenOffscreen == true` (`6,511` GPU pixels); `HoverZoneRenderers[0..2]` stay hidden when idle or occupied (`0 B` hover GC); `5/5` toolbelt materials have `_OutlineWidth == 0.0018` and `_CreaseInkStrength == 0.03`.
-- **`bl-65` (`MT-65` — `done`):** **4/4 Numeric PASS / 2 Visual Bugs Surfaced** — Stereo-safe `BarricadeGameQuest/MRHazardWarningBox` (`0` colliders, Layer 2, `0.020 m` flush plank pass-through) and `EnsureTunerVisualsBuilt()` pass numeric checks, but pixel inspection surfaced 2 visual bugs detailed in Section 2 below.
-- **`bl-66` (`MT-66` — `done`):** **4/4 PASS** — `3/3` isolated `BootTitleCardKeylights` (`<= 1.15 m` range) illuminate Screen 0 sign & Squirts in `0.00000` pitch-black Cabin (`98.1%` floor shadow drop), shut off (`0/3`) on Lobby Reveal & MR Space Setup, and `7/7` yard trees use conical 4-tier `cabin_pine_tree.fbx` (`536` tris, `0.339` taper, `0` cube foliage).
-- **`bl-67`..`bl-70` (`MT-67`..`MT-70` — `todo`):** Confirmed pending implementation (`0` die-cut title card textures, `0` WebXR Quest 3 Touch Plus FBX models, `0` custom `.ttf` fonts in `Assets/_Project`, and `HTTP 404` on `POST /api/music/scan`).
-- **`bl-71` (`MT-71` — `todo`, CSS landed in `e0737bb`):** `#subtask-form` `<select>` controls verified at `0` horizontal overflow (`471 <= 471 px`, `337 <= 337 px`); `40/42` existing GLBs are `<= 396.3 KB` while `asset-SPECIAL-Drop_Crate.glb` (`617.4 KB`), `asset-ZOM-BRUTEE.glb` (`515.6 KB`), and new Pine/Controller GLBs await the 44-GLB re-export.
-- **`bl-72` (`MT-72` — `todo`, initial runner in `0d1d0fb`):** `13/13` PNGs pass numeric thresholds, but Shot `12` and Shot `13` have visual staging defects detailed below.
+## Scenario Telemetry Summary (`S1`–`S8`)
 
-## 2. Visual Defects Requiring Follow-Up Fixes (No Code Bodies)
-1. **High — Cabin VIP Radio `TUNE` Button & Ticker Mounted `180°` Backwards Relative to Speaker Grille (`VIPRadioInteractiveTuner.cs`):**
-   - `EnsureTunerVisualsBuilt` orients `Btn_VIPRadio_TUNE` and the station ticker facing `+Z` (the radio's rear battery cover) while the Cabin VIP Radio's front speaker grille, knobs, and AM/FM dial face `-Z` toward the player. Standing in front of the speaker grille displays the station text mirrored backwards.
-   - *Recommended Fix:* Align the tuner button and ticker normal with the radio mesh's front speaker-grille axis (`-localForward` or auto-detect front face toward Cabin interior) and add a dot-product assertion between speaker-grille normal and button front normal.
-2. **High — MR Upper-Corner `FRAGILE — REAL GLASS` Badge Occluded Inside `0.14 m` Window Top Header (`WindowSafetyZone.cs`):**
-   - `UpdateCautionBadgeLayout` places `FragileGlassCautionBadge` at `localZ = -0.055 m` and `FragileGlassCautionLabel` (`ZTest LEqual`) at `localZ = -0.059 m` at `badgeY = +0.7025 m`. In real MR rooms built by `MRRoomBoundaryMeshBuilder`, the `0.14 m`-thick wooden top window header extends inward to `-0.070 m`, completely burying the label `1.1 cm` behind the header wood.
-   - *Recommended Fix:* Move the corner badge/label inward offset from `-0.055 m` / `-0.059 m` to `-0.092 m` / `-0.096 m` so it sits cleanly proud of `0.14 m` window headers while staying non-blocking (`0` colliders, Layer 2).
-3. **Medium — `MT59VisualProofScreencapRunner.cs` Camera Staging in Shots `03`, `05`, `12`, and `13` (Targeted by `bl-72`):**
-   - Shot `03` & `05`: `LobbyPod_LocalPlayer` spawned in Shot `02` remains active and blocks the camera view of the Lobby stations.
-   - Shot `12`: Camera uses `+shopStation.transform.forward` instead of the player-facing counter side, pointing away from the Pop-Up Shop.
-   - Shot `13`: Game Over scoreboard mounts across a window frame jamb so a vertical window mullion slices through the scoreboard text.
+1. **S1 (Boot & Menu Orientation Chaos):** Min gaze dot = `1.000` (`>= 0.92` PASS), max aim-origin drift = `1.18 in` (`<= 5.9 in` PASS), laser violations = `0`, button collider overlaps = `0`.
+2. **S2 (Through-the-Wall & Crouch 2.2 ft Reach Chaos):** Active depth occluders across Steps 1–3 = `0` (`0` PASS), `AROcclusionManager` enabled during setup = `False` (`False` PASS), max `HeadClipFadeAlpha` = `0.000` (`0.000` PASS).
+3. **S3 (Extreme & Weird Room Geometries):** `Tiny 7x8 Office: wallCols=4, meshes=1, floorSlab=True; Narrow 12x4 Hallway: wallCols=4, meshes=1, floorSlab=True; L-Shaped 16x14: wallCols=6, meshes=1, floorSlab=True; 3-Cell House 16x13+10x4+12x11: wallCols=23, meshes=1, floorSlab=True; ` Undo/Redo `4->3->4`, net leaked meshes = `0`.
+4. **S4 (Portal & Mirror Edge-Case Chaos):** Overlap accepted=`True` (tracked by `MT-121`), wide-portal on 4 ft wall clamped width=`3.67 ft`, mirror-over-window valid=`False` (`False` PASS), mirror-on-solid-wall valid=`True`.
+5. **S5 (MR Barricade Nailing & Window Safety):** Spawned portals=`3`, `WindowSafetyZone` count=`1`, flush barricade stand-off=`0.79 in` (`<= 1.4 in` PASS).
+6. **S6 (MR Zombie Spawn & Concave/Multi-Room Pathing):** L-shape reflex containment=`True` (`PASS`), 3-cell `ActiveMRFloorplan` cells=`3`, exterior lobby window zombies=`2`.
+7. **S7 (4-Player Co-Located MR Stations):** Tiny 7'x8' office -> LobbyPods=`False`, PopUpShops=`False` (scale `0.74`); L-shaped 16'x14' -> LobbyPods=`True`, PopUpShops=`True` (scale `0.90`).
+8. **S8 (Quest 3S Performance Budget Audit):** Active MeshRenderers=`151`, static mesh tris=`16,228` (budget `< 250,000`), active lights=`4`, active `ParticleSystem`s=`0`, Mono heap=`1110 MB`.
+
+## Prioritized MR Defect & UX Polish Findings
+
+| Severity | Scenario | Finding | Details | Root-Cause Pointer |
+|---|---|---|---|---|
+| **MEDIUM** | `S2` | Step 1 floor corner placement did not append corner when aiming through furniture obstacle | Corners stayed at 4 -> 4 (active cell may already be closed loop, blocking new corner append without Erase/Split). | `MRSpaceSetupWizardController.cs (AddFloorCorner on already-closed re-edit profile)` |
+| **HIGH** | `S4` | Overlapping Windows can currently be stamped on the same wall (confirms MT-121 priority) | Two overlapping 4 ft windows centered at X=0.0 ft and X=+0.66 ft on the north wall were both accepted (portals 0 -> 2) with 0 overlap rejection. | `RoomPortalManager.cs & MRSpaceSetupWizardController.cs (Scheduled for MT-121 >= 12 in portal non-overlap guard)` |
+| **UX-POLISH** | `S7` | 4-player Pop-Up Shop solver could not fit 4 non-overlapping shops inside a tiny 7' x 8' office | 7'x8' (56 sq ft) office returned PlanPopUpShopSlotsForPlayers=False (scale=0.74). Consider shared/rotating 2-station fallback for < 70 sq ft rooms with 4 players. | `MRPlayspaceStationPlanner.cs (PlanPopUpShopSlotsForPlayers adaptive fallback)` |
+

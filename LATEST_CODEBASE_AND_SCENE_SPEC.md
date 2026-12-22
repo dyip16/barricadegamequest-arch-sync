@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `18c5106169a700ba562b126e212a79c0f04f7e00`
-> - **Generated Timestamp:** `2026-12-22T09:02:50-05:00`
+> - **Parent Private Commit:** `55f552bb42f6db3420c424708c9ee81975401d79`
+> - **Generated Timestamp:** `2026-12-22T09:06:51-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`211` Scripts)
+### 2.2 Complete C# Script API Specifications (`212` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -626,6 +626,21 @@ EditorBuildSettings:
   - `public static class MT132MRSetupZeroOcclusionAndBootOriginQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-132 (MR Setup Zero-Occlusion & Boot Origin)")] public static void RunQAGateMT132()`
+
+#### `Assets/_Project/Editor/MT133MRPlayspaceChaosBetaTester.cs` (732 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.ARFoundation`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT133MRPlayspaceChaosBetaTester`
+  - `MT133MRPlayspaceChaosBetaTester.private struct AuditFinding`
+- **Public / Serialized Fields & Properties:**
+  - `public string severity`
+  - `public string scenario`
+  - `public string title`
+  - `public string details`
+  - `public string rootCauseHint`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run BGQ Beta Tester MR Playspace Chaos Audit (MT-133)")] public static void RunMRChaosBetaAudit()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`

@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T09:02:50-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `18c5106169a700ba562b126e212a79c0f04f7e00`
+- **Generated:** `2026-12-22T09:06:51-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `55f552bb42f6db3420c424708c9ee81975401d79`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `55f552b` — feat(qa): MT-133 BGQ Beta Tester autonomous MR playspace chaos fuzzing bot & defect audit
+- **Commit SHA:** `55f552bb42f6db3420c424708c9ee81975401d79`
+- **Timestamp:** `2026-12-22T09:06:47-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MR_BETA_TEST_FINDINGS.md                      |  26 +
+ docs/project-state.json                            |   4 +-
+ .../Editor/MT133MRPlayspaceChaosBetaTester.cs      | 731 +++++++++++++++++++++
+ .../Editor/MT133MRPlayspaceChaosBetaTester.cs.meta |   2 +
+ 4 files changed, 761 insertions(+), 2 deletions(-)
+```
 
 ### `18c5106` — feat(xr): MT-132 MR Setup zero-occlusion suspension & origin-anchored boot gaze-recenter watchdog
 - **Commit SHA:** `18c5106169a700ba562b126e212a79c0f04f7e00`
@@ -256,20 +269,5 @@
 ```text
  docs/project-state.json | 32 ++++++++++++++++++++++++--------
  1 file changed, 24 insertions(+), 8 deletions(-)
-```
-
-### `7a8c2b9` — fix(quest): MT-111 extract PortalEntryAnchor.cs to clear embedded MonoScript, add tools:replace manifest fix & rebuild clean-cache Quest APK
-- **Commit SHA:** `7a8c2b93759cee2ecc7a23d1eec8e3e130a09ae1`
-- **Timestamp:** `2026-12-21T22:48:20-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../Editor/QuestAndroidManifestPostProcessor.cs    |  8 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 25 ++----
- .../_Project/Scripts/AI/PortalEntryAnchor.cs       | 97 ++++++++++++++++++++++
- .../_Project/Scripts/AI/PortalEntryAnchor.cs.meta  |  2 +
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   | 89 --------------------
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  2 +
- 6 files changed, 113 insertions(+), 110 deletions(-)
 ```
 
