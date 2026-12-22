@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `7f2d999865c55a949526e02a755c01c8cc77fe35`
-> - **Generated Timestamp:** `2026-12-22T15:37:54-05:00`
+> - **Parent Private Commit:** `737b4d86bc13d274f3467e56ea510fe5ad4acfcd`
+> - **Generated Timestamp:** `2026-12-22T16:27:24-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`218` Scripts)
+### 2.2 Complete C# Script API Specifications (`219` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -698,6 +698,14 @@ EditorBuildSettings:
   - `public static class MT142CalibrationGaugeAndPodRealignQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-142 (Calibration Gauge & Pod Re-Align)")] public static void RunQAGateMT142()`
+
+#### `Assets/_Project/Editor/MT145MultiRoomNativeMeshAndSharedSyncQAVerification.cs` (215 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT145MultiRoomNativeMeshAndSharedSyncQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-145 (Multi-Room Native Mesh & Shared Sync)")] public static void RunQAGateMT145()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4325,13 +4333,14 @@ EditorBuildSettings:
   - `public void StopAll()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs` (960 lines)
+#### `Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs` (1629 lines)
 - **Namespace:** `BarricadeGameQuest.Networking`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public struct NetPortalEntry : INetworkSerializable`
   - `public struct NetMappedRoomCellEntry : INetworkSerializable`
   - `public struct NetInteriorPassageEntry : INetworkSerializable`
+  - `public struct NetScannedObstacleEntry : INetworkSerializable`
   - `public struct NetRoomLayoutPayload : INetworkSerializable`
   - `public class MRRoomLayoutNetworkSync : NetworkBehaviour`
 - **NGO RPC Contracts:**
@@ -4340,10 +4349,12 @@ EditorBuildSettings:
   - `[ClientRpc] private void ReceiveHostCalibrationReferenceClientRpc(byte pointIndex, Vector3 hostReferenceWorldPos, ClientRpcParams rpcParams = default)`
   - `[ServerRpc(RequireOwnership = false)] public void NotifyCalibrationWalkthroughStateServerRpc(byte stepState, ulong calibratingClientId)`
   - `[ClientRpc] private void BroadcastCalibrationWalkthroughStateClientRpc(byte stepState, ulong calibratingClientId)`
+  - `[ClientRpc] private void ReceiveSharedQuestMeshChunkClientRpc( int meshSessionId, ushort chunkIndex, ushort totalChunks, int totalBytes, byte[] chunkData, ClientRpcParams rpcParams = default)`
 - **Events:**
   - `public event Action<RoomAnchorProfile> OnRoomLayoutReceived`
   - `public event Action<byte, Vector3> OnHostCalibrationPointReceived`
   - `public event Action<byte, ulong> OnCalibrationWalkthroughStateChanged`
+  - `public event Action<GameObject, int> OnSharedQuestMeshReconstructed`
 - **Public / Serialized Fields & Properties:**
   - `public string id`
   - `public byte kind`
@@ -4364,6 +4375,11 @@ EditorBuildSettings:
   - `public Vector3 localPosition`
   - `public Quaternion localRotation`
   - `public Vector2 sizeMeters`
+  - `public byte kind`
+  - `public string label`
+  - `public Vector3 center`
+  - `public Quaternion rotation`
+  - `public Vector3 sizeMeters`
   - `public string profileId`
   - `public string roomName`
   - `public float wallHeightMeters`
@@ -4374,6 +4390,7 @@ EditorBuildSettings:
   - `public NetPortalEntry[] portals`
   - `public NetMappedRoomCellEntry[] additionalCells`
   - `public NetInteriorPassageEntry[] interiorPassages`
+  - `public NetScannedObstacleEntry[] scannedObstacles`
   - `public static MRRoomLayoutNetworkSync Instance { get; private set; }`
   - `[Header("Scene References (Auto-Resolved if Left Blank)")] [SerializeField] private RoomPortalManager roomPortalManager`
   - `[SerializeField] private MRRoomBoundaryMeshBuilder boundaryMeshBuilder`
@@ -4391,6 +4408,16 @@ EditorBuildSettings:
   - `public bool IsCalibrationBeaconActive { get; }`
   - `public GameObject CalibrationBeaconRoot { get; }`
   - `public string CalibrationBeaconPromptText { get; }`
+  - `public const int MaxSharedMeshTriangles = 4500`
+  - `public const int MaxSharedMeshChunkBytes = 11 * 1024`
+  - `public const float SharedMeshQuantizationScale = 200f`
+  - `public GameObject HostSharedQuestMeshRoot { get; }`
+  - `public int SharedQuestMeshBroadcastCount { get; private set; }`
+  - `public int SharedQuestMeshSentChunkCount { get; private set; }`
+  - `public int SharedQuestMeshReceivedChunkCount { get; private set; }`
+  - `public int ReconstructedSharedMeshTriangleCount { get; private set; }`
+  - `public int ReconstructedSharedMeshColliderCount { get; private set; }`
+  - `public byte[] LastEncodedSharedMeshPayload { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter`
   - `public static NetPortalEntry FromData(BreachPortalData data)`
@@ -4401,6 +4428,9 @@ EditorBuildSettings:
   - `public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter`
   - `public static NetInteriorPassageEntry FromData(MRInteriorPassageData data)`
   - `public MRInteriorPassageData ToData()`
+  - `public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter`
+  - `public static NetScannedObstacleEntry FromData(MRScannedObstacle data)`
+  - `public MRScannedObstacle ToData()`
   - `public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter`
   - `public static NetRoomLayoutPayload FromProfile(RoomAnchorProfile profile)`
   - `public RoomAnchorProfile ToProfile()`
@@ -4415,6 +4445,12 @@ EditorBuildSettings:
   - `public void SetCalibrationBeaconTargetOverrideForTests(Transform targetOverride)`
   - `public void NotifyLocalCalibrationWalkthroughStep(byte stepState)`
   - `public void ApplyCalibrationWalkthroughStateLocal(byte stepState, ulong calibratingClientId)`
+  - `public static byte[] BuildQuantizedSharedQuestMeshPayload( IReadOnlyList<Mesh> sourceMeshes, IReadOnlyList<Matrix4x4> sourceWorldMatrices, Transform roomOriginRoot, RoomAnchorProfile activeProfile, out int encodedTriangleCount, out int clippedTrianglesRemoved)`
+  - `public static Mesh DecodeQuantizedSharedQuestMeshPayload(byte[] payload)`
+  - `public static List<byte[]> SplitPayloadIntoChunks(byte[] payload, int maxChunkBytes = MaxSharedMeshChunkBytes)`
+  - `public bool BroadcastSharedQuestMeshToClients( IReadOnlyList<Mesh> sourceMeshes = null, IReadOnlyList<Matrix4x4> sourceMatrices = null, RoomAnchorProfile profile = null)`
+  - `public bool SendCachedSharedQuestMeshToClient(ulong targetClientId)`
+  - `public bool ApplySharedQuestMeshChunkLocal( int meshSessionId, ushort chunkIndex, ushort totalChunks, int totalBytes, byte[] chunkData, bool treatAsRemoteJoiner = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`, `LateUpdate`
 
 #### `Assets/_Project/Scripts/Testing/DesktopFpsSimulator.cs` (1025 lines)
@@ -4675,7 +4711,7 @@ EditorBuildSettings:
   - `public static void SetGlobalAiEnabled(bool enabled)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/Testing/EditorMRPlaytestSimulator.cs` (1101 lines)
+#### `Assets/_Project/Scripts/Testing/EditorMRPlaytestSimulator.cs` (1342 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4692,6 +4728,8 @@ EditorBuildSettings:
   - `public const float FamilyRoomWidthMeters = 12f * FootToMeters`
   - `public const float FamilyRoomDepthMeters = 11f * FootToMeters`
   - `public const float MockCeilingHeightMeters = 9f * FootToMeters`
+  - `public const float HallwayCeilingHeightMeters = 8f * FootToMeters`
+  - `public const float FamilyRoomCeilingHeightMeters = 10f * FootToMeters`
   - `public const float StandingEyeHeightMeters = 1.58f`
   - `public const float CrouchEyeHeightMeters = 1.05f`
   - `public const float MockCouchWidthMeters = 6.5f * FootToMeters`
@@ -4700,6 +4738,12 @@ EditorBuildSettings:
   - `public const float MockTableWidthMeters = 3.8f * FootToMeters`
   - `public const float MockTableDepthMeters = 2.0f * FootToMeters`
   - `public const float MockTableHeightMeters = 1.5f * FootToMeters`
+  - `public const float MockChairWidthMeters = 2.8f * FootToMeters`
+  - `public const float MockChairDepthMeters = 2.8f * FootToMeters`
+  - `public const float MockChairHeightMeters = 2.9f * FootToMeters`
+  - `public const float MockTVWidthMeters = 4.75f * FootToMeters`
+  - `public const float MockTVHeightMeters = 2.7f * FootToMeters`
+  - `public const float MockTVDepthMeters = 0.35f * FootToMeters`
   - `public static EditorMRPlaytestSimulator Instance { get; private set; }`
   - `[Header("Desktop Movement & Look")] [SerializeField] private float walkSpeedMetersPerSec = 3.0f`
   - `[SerializeField] private float sprintSpeedMetersPerSec = 5.5f`
@@ -4711,6 +4755,8 @@ EditorBuildSettings:
   - `public IMRRoomScanProvider MockRoomScanProvider { get; }`
   - `public MRScannedObstacle MockCouchObstacle { get; }`
   - `public MRScannedObstacle MockCoffeeTableObstacle { get; }`
+  - `public MRScannedObstacle MockChairObstacle { get; }`
+  - `public MRScannedObstacle MockTVObstacle { get; }`
   - `public bool IsDesktopControlActive { get; private set; }`
   - `public bool IsTwoHandAltLockActive { get; }`
   - `public bool IsWristForearmRaised { get; }`
@@ -4722,6 +4768,9 @@ EditorBuildSettings:
   - `public Vector3 CurrentLeftAimDirection { get; }`
   - `public readonly MRScannedObstacle Couch`
   - `public readonly MRScannedObstacle CoffeeTable`
+  - `public readonly MRScannedObstacle Chair`
+  - `public readonly MRScannedObstacle WallTV`
+  - `public Mesh MockSurfaceMesh { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void InitializeSimulator(bool enablePassthroughOverride = true)`
   - `public void QueueImmediateWizardLaunch()`
@@ -5527,7 +5576,7 @@ EditorBuildSettings:
   - `public void ToggleControllerHelp()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (1037 lines)
+#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (1658 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`
 - **Types:**
@@ -5540,7 +5589,7 @@ EditorBuildSettings:
   - `[DefaultExecutionOrder(-90)] public class PassthroughAndDepthBootstrap : MonoBehaviour`
 - **Enums:**
   - `public enum MRScannedSurfaceKind { Floor = 0, WallFace = 1, WindowFrame = 2, DoorFrame = 3, Ceiling = 4, Other = 5 }`
-  - `public enum MRScannedObstacleKind { Couch = 0, Table = 1, Bed = 2, Storage = 3, Other = 4 }`
+  - `public enum MRScannedObstacleKind { Couch = 0, Table = 1, Bed = 2, Storage = 3, Other = 4, Chair = 5, TV = 6 }`
 - **Public / Serialized Fields & Properties:**
   - `public MRScannedSurfaceKind kind`
   - `public Vector3 center`
@@ -5556,6 +5605,7 @@ EditorBuildSettings:
   - `public float BottomY { get; }`
   - `public readonly List<MRScannedSurface> surfaces = new List<MRScannedSurface>(16)`
   - `public readonly List<MRScannedObstacle> obstacles = new List<MRScannedObstacle>(8)`
+  - `public readonly List<Mesh> rawScanMeshes = new List<Mesh>(4)`
   - `public string sourceLabel = ""`
   - `public bool IsEmpty { get; }`
   - `[Header("References")] [SerializeField] private Camera xrMainCamera`
@@ -5577,9 +5627,14 @@ EditorBuildSettings:
   - `public bool IsSetupDepthOcclusionSuspended { get; }`
   - `public bool IsSubscribedToPlayspaceMode { get; }`
   - `public const float DefaultPortalCutoutMarginMeters = 0.1016f`
+  - `public const int MaxExtractedRooms = 6`
+  - `public const float DefaultExtractedWallHeightMeters = 2.70f`
+  - `public const float SharedWallDoorGapMeters = 0.6096f`
   - `public ARMeshManager ArMeshManager { get; }`
   - `public bool IsGuardianBoundarySuppressionRequested { get; private set; }`
   - `public int LastClippedMeshTrianglesRemoved { get; private set; }`
+  - `public bool IsNativeMeshWireframePreviewVisible { get; private set; }`
+  - `public bool AreLocalARMeshCollidersDisabledForSharedHost { get; }`
   - `public ARPlaneManager ArPlaneManager { get; }`
   - `public ARBoundingBoxManager ArBoundingBoxManager { get; }`
   - `public IMRRoomScanProvider RoomScanProviderOverride { get; }`
@@ -5594,9 +5649,14 @@ EditorBuildSettings:
   - `public bool RequestGuardianBoundaryVisibility(bool suppress)`
   - `public static Mesh ClipMeshOutsidePortalCutouts( Mesh sourceMesh, Transform meshTransform, IReadOnlyList<Bounds> cutoutBoxesWorld, float marginMeters = DefaultPortalCutoutMarginMeters, Action<int> onTrianglesRemoved = null)`
   - `public int ApplyPortalCutoutsToLocalARMesh( IReadOnlyList<Bounds> cutoutBoxesWorld, float marginMeters = DefaultPortalCutoutMarginMeters)`
+  - `public void SetNativeMeshWireframePreviewVisible(bool visible, GameObject sharedHostMeshRoot = null)`
+  - `public void SetLocalARMeshCollidersEnabled(bool enabled)`
+  - `public int CollectLocalARMeshSources(List<Mesh> outMeshes, List<Matrix4x4> outMatrices)`
   - `public void SetRoomScanProvider(IMRRoomScanProvider provider)`
   - `public bool EnsureSceneTrackableManagers(bool enable)`
   - `public bool TryCaptureRoomScan(MRRoomScanSnapshot snapshot)`
+  - `public bool TryExtractMultiRoomProfileFromQuestScan( out RoomAnchorProfile profile, Transform roomOriginRoot = null, MRRoomScanSnapshot snapshotOverride = null)`
+  - `public static bool ExtractFloorsFromRawMeshes( IReadOnlyList<Mesh> meshes, IReadOnlyList<Matrix4x4> worldMatrices, List<MRScannedSurface> outFloors, List<MRScannedSurface> outCeilings)`
   - `public bool RequestSceneCaptureIfEmpty()`
   - `public void SetSetupDepthOcclusionSuspended(bool suspended)`
   - `public void SetFallbackFullVRSkybox(Material skyboxMat)`
@@ -5869,7 +5929,7 @@ EditorBuildSettings:
   - `public static GameObject BuildSplinteredInwardNailingCasing( Transform portalRoot, Vector2 sizeMeters, bool isBreachRift, float inwardProudMeters = 0.02f)`
 - **Lifecycle Hooks Implemented:** `Awake`
 
-#### `Assets/_Project/Scripts/XR/RoomProfilePersistence.cs` (532 lines)
+#### `Assets/_Project/Scripts/XR/RoomProfilePersistence.cs` (556 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `UnityEngine`
 - **Types:**
@@ -5919,6 +5979,7 @@ EditorBuildSettings:
   - `public Quaternion popUpShopLocalRotation = Quaternion.identity`
   - `public string lastUpdatedUtc`
   - `public List<BreachPortalData> portals = new List<BreachPortalData>()`
+  - `public List<MRScannedObstacle> scannedObstacles = new List<MRScannedObstacle>()`
   - `public bool HasMappedBounds { get; }`
   - `public int schemaVersion = 2`
   - `public string activeProfileId`

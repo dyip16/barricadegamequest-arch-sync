@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T15:37:54-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7f2d999865c55a949526e02a755c01c8cc77fe35`
+- **Generated:** `2026-12-22T16:27:24-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `737b4d86bc13d274f3467e56ea510fe5ad4acfcd`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `737b4d8` — feat(xr): implement MT-145 multi-room native Quest mesh extractor & chunked Host-to-Joiner shared mesh sync
+- **Commit SHA:** `737b4d86bc13d274f3467e56ea510fe5ad4acfcd`
+- **Timestamp:** `2026-12-22T16:27:20-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   7 +-
+ ...ltiRoomNativeMeshAndSharedSyncQAVerification.cs | 214 +++++++
+ ...omNativeMeshAndSharedSyncQAVerification.cs.meta |   2 +
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  | 677 ++++++++++++++++++++-
+ .../Scripts/Testing/EditorMRPlaytestSimulator.cs   | 289 ++++++++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 639 ++++++++++++++++++-
+ .../_Project/Scripts/XR/RoomProfilePersistence.cs  |  24 +
+ 7 files changed, 1812 insertions(+), 40 deletions(-)
+```
 
 ### `7f2d999` — chore(backlog): replace manual MR wizard with Spatial-Zombies Native Multi-Room Quest Mesh & Shared Joiner Mesh (bl-145..148)
 - **Commit SHA:** `7f2d999865c55a949526e02a755c01c8cc77fe35`
@@ -265,21 +281,5 @@
  .../Scripts/XR/MRSpaceSetupWizardController.cs     |  47 ++++-
  .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  29 +++-
  6 files changed, 373 insertions(+), 13 deletions(-)
-```
-
-### `0750e11` — feat(xr): MT-131 Camera Offset aimPose world transform, single active laser & local rig glove culling
-- **Commit SHA:** `0750e116c799e65f3b60551ff57ebff07f443305`
-- **Timestamp:** `2026-12-22T08:57:55-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...1SingleLaserAndFloatingHandFixQAVerification.cs | 237 +++++++++++++++++++++
- ...leLaserAndFloatingHandFixQAVerification.cs.meta |   2 +
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  45 +++-
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |  83 +++++++-
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  59 ++++-
- .../Scripts/XR/MRSpaceSetupWizardController.cs     |  88 ++++++--
- 7 files changed, 473 insertions(+), 45 deletions(-)
 ```
 

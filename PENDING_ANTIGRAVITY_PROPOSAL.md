@@ -1,24 +1,22 @@
-# QA Gate MT-130 Verification Report (`bl-130`)
+# QA Gate MT-145 Verification Report (`bl-145`)
 
-- **Ticket:** `bl-130` (`MT-130`) — Dashboard Header `Restart / Stop Server` Controls, Unified `App` & `Dashboard` Version Badges, Guided 1-Click `Wi-Fi ADB` Headset Setup Wizard & In-Headset Screen-0 App Version Label
-- **Date:** 2026-12-22
+- **Ticket:** `bl-145` (`MT-145` — Multi-Room Native Quest Mesh Extractor & Host-to-Joiner Shared Quest Mesh NGO Sync)
+- **Result:** **4/4 PASSED** (`EXIT_CODE=0`, `0` compile errors, `0` warnings)
+- **Status:** Marked `done` in `docs/project-state.json` (UTF-8 without BOM)
 
-## Changes Verified
-1. **Dashboard Header & Server Controls (`dashboard/index.html`, `dashboard/app.js`, `scripts/start-dashboard.ps1`):**
-   - Added header pills `#badge-app-version` (`App v0.9.130`) and `#badge-dashboard-version` (`Dashboard v1.4.0`) driven from `docs/project-state.json`.
-   - Added `Restart Server` (`POST /api/server/restart`, detached 700 ms relaunch + browser auto-reconnect polling) and `Stop Server` (`POST /api/server/stop`, confirm dialog warning if a Unity build is running + clean `HttpListener` shutdown).
-2. **Guided 1-Click `Wi-Fi ADB` Headset Setup Walkthrough (`dashboard/index.html`, `dashboard/app.js`, `scripts/start-dashboard.ps1`):**
-   - Added `Connect Wi-Fi ADB` button + step-by-step walkthrough card for brand-new and repeat Meta Quest headsets (Meta Horizon Developer Mode -> USB-C `Allow USB Debugging` -> 1-click `Pair USB Headset to Wi-Fi` -> 1-click `Reconnect Saved Wi-Fi Quests` + manual IPv4 input).
-   - Added `POST /api/adb/pair-wifi` (runs `scripts/deploy-quests.ps1 -PairWifi`, saves discovered Quest Wi-Fi IPs into `project.savedQuestWifiIps` in `docs/project-state.json`) and `POST /api/adb/reconnect-wifi` (runs `adb connect <ip>:5555` for saved/entered IPs without USB).
-3. **Unity App Version Sync & Screen-0 Badge (`DashboardTunableWatcher.cs`, `SessionLaunchGateController.cs`):**
-   - `DashboardTunableWatcher.SyncAppVersionFromProjectState()` syncs `project.appVersion` (`0.9.130`) into `PlayerSettings.bundleVersion` when changed (without dirtying `OculusQuestFeature` or `stripEngineCode`).
-   - `SessionLaunchGateController` displays a comic-font (`RuntimeMaterialCache.ApplyOccludedTextMaterial(tm, useDisplayFont: true)`) version badge (`"v" + Application.version`) along the bottom footer of `LaunchGateScreen.SoloOrMultiplayer`, exposed via `DisplayedAppVersionText` and `AppVersionLabel`.
+## Files Changed
+- `unity/Assets/_Project/Scripts/XR/RoomProfilePersistence.cs` — Added `RoomAnchorProfile.scannedObstacles` persistence & defaults normalization.
+- `unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` — Extended `MRScannedObstacleKind` (`Chair = 5`, `TV = 6`, preserving `0..4`); added `TryExtractMultiRoomProfileFromQuestScan` (up to `6` rooms, per-room ceiling heights, shared-wall `DoorFrame -> MRInteriorPassageData` vs. non-overlapping exterior `Window`/`Door`, raw `ARMesh` normal-slicing fallback); added `SetNativeMeshWireframePreviewVisible`, `SetLocalARMeshCollidersEnabled`, and `CollectLocalARMeshSources`.
+- `unity/Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs` — Added `NetScannedObstacleEntry[]` in `NetRoomLayoutPayload` and quantized (`int16`, `0.5 cm`) decimated (`<= 4,500` tris) portal-clipped `<= 12 KB` chunked Host-to-Joiner Shared Quest Mesh broadcast (`BroadcastSharedQuestMeshToClients`, `SendCachedSharedQuestMeshToClient` late-join catch-up, `ReceiveSharedQuestMeshChunkClientRpc`, `ApplySharedQuestMeshChunkLocal`) reconstructing `HostSharedQuestMeshRoot`.
+- `unity/Assets/_Project/Scripts/Testing/EditorMRPlaytestSimulator.cs` — Upgraded `EditorMockRoomScanProvider` to 3 rooms (`Living Room 16'x13' @ 9'`, `Hallway 10'x4' @ 8'`, `Family Room 12'x11' @ 10'`), `2` shared interior doorways, `4` exterior windows, `1` exterior door, `Couch`, `Chair`, `Coffee Table`, wall-mounted `65 in TV`, and subdivided procedural `MockSurfaceMesh`.
+- `unity/Assets/_Project/Editor/MT145MultiRoomNativeMeshAndSharedSyncQAVerification.cs` — Automated QA Gate `RunQAGateMT145`.
 
-## Headless Unity Verification (`RunQAGateMT130`)
-- **Command:** `BarricadeGameQuest.EditorTools.DashboardTunableWatcher.RunQAGateMT130` (`-batchmode -nographics -quit`)
-- **Exit Code:** `0` (`0` compile errors, `0` compile warnings)
-- **Result:** **4/4 PASSED**
-  - `[PASS] MT130-T1-BundleVersionSyncedFromProjectState (expected='0.9.130', actual='0.9.130')`
-  - `[PASS] MT130-T2-Screen0ComicAppVersionBadge (screen=SoloOrMultiplayer, active=True, text='v0.9.130', expected='v0.9.130')`
-  - `[PASS] MT130-T3-DashboardVersionBadgesAndServerControls (t3=True)`
-  - `[PASS] MT130-T4-GuidedWifiAdbWalkthroughAndEndpoints (t4=True)`
+## Verbatim QA Gate Output
+```text
+EXIT_CODE=0
+[MT-145] PASS | MT145-T1-MultiRoom3CellAndCeilingHeights | extracted=True, cells=3 (extra=2), cell0H=9.00ft, has8ftHallway=True, has10ftFamily=True
+[MT-145] PASS | MT145-T2-InteriorPassagesExteriorPortalsAndChairTVObstacles | passages=2, exteriorWindows=4, exteriorDoors=1, enumOK=True, obstacles=4 (Couch=True,Table=True,Chair=True,TV=True)
+[MT-145] PASS | MT145-T3-RawARMeshNormalSliceFallbackAndWireframe | rawExtracted=True, rawCorners=4, rawWallH=2.74m, wireOn=True, wireOff=True
+[MT-145] PASS | MT145-T4-HostToJoinerChunkedSharedQuestMeshAndOpenCutout | obstaclesSynced=True, collected=1, encodedBytes=7692, chunks=1 (<=12KB=True), tris=706, clippedRemoved=326, joinerCol=True, windowBlocked=False
+[MT-145] === QA GATE MT-145 SUMMARY: 4/4 PASSED ===
+```
