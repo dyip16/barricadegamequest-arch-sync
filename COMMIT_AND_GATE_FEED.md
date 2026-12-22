@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T15:01:28-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `68cd206274c745fc173e0b33fd15780257adfdbe`
+- **Generated:** `2026-12-22T15:37:48-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7f2d999865c55a949526e02a755c01c8cc77fe35`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7f2d999` — chore(backlog): replace manual MR wizard with Spatial-Zombies Native Multi-Room Quest Mesh & Shared Joiner Mesh (bl-145..148)
+- **Commit SHA:** `7f2d999865c55a949526e02a755c01c8cc77fe35`
+- **Timestamp:** `2026-12-22T15:37:44-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 154 ++++++++++++++++++++++++++++++------------------
+ 1 file changed, 97 insertions(+), 57 deletions(-)
+```
 
 ### `68cd206` — chore(backlog): seed bl-144 Chaos Audit Studio UI tab and align bl-125/bl-119 post-MT-130
 - **Commit SHA:** `68cd206274c745fc173e0b33fd15780257adfdbe`
@@ -271,15 +281,5 @@
  .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  59 ++++-
  .../Scripts/XR/MRSpaceSetupWizardController.cs     |  88 ++++++--
  7 files changed, 473 insertions(+), 45 deletions(-)
-```
-
-### `119dcf1` — chore(backlog): prioritize bl-131..bl-133 single-laser/floating-hand fix, MR setup zero-occlusion/boot-origin fix & BGQ Beta Tester MR chaos audit
-- **Commit SHA:** `119dcf13a9e979740c6b62ebe83293e821f1c892`
-- **Timestamp:** `2026-12-22T08:49:44-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 38 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 34 insertions(+), 4 deletions(-)
 ```
 
