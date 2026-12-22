@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T22:50:24-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `36918b39678674a4a22baeb81ecb3718219257b4`
+- **Generated:** `2026-12-21T23:13:31-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `36503350b25a63be2cd4ada4cf15272ee41436e4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3650335` — chore(backlog): seed bl-112..bl-117 MR Wizard zero-blackout, wrist dock, 2-hand mapping & direct perimeter/portal editing
+- **Commit SHA:** `36503350b25a63be2cd4ada4cf15272ee41436e4`
+- **Timestamp:** `2026-12-21T23:13:28-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 82 ++++++++++++++++++++++---------------------------
+ 1 file changed, 37 insertions(+), 45 deletions(-)
+```
 
 ### `36918b3` — chore(release): mark bl-111 done after verified 15s crash-free Meta Quest 3S boot (PID 11943, 0 crashes)
 - **Commit SHA:** `36918b39678674a4a22baeb81ecb3718219257b4`
@@ -314,15 +324,5 @@
  .../Resources/Fonts/Fredoka3DGlyphContours.json    |   2 +-
  .../_Project/Scripts/UI/Fredoka3DMeshText.cs       |  78 ++++++++++-----
  5 files changed, 196 insertions(+), 43 deletions(-)
-```
-
-### `845efb1` — chore(backlog): seed bl-98..bl-101 Fredoka 3D winding fix, UI/radio/GLB polish & 15-shot GPU visual proof suite
-- **Commit SHA:** `845efb1f75dad8ff7975f8e6b926b091e6c0e515`
-- **Timestamp:** `2026-12-21T16:55:47-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 42 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 41 insertions(+), 1 deletion(-)
 ```
 
