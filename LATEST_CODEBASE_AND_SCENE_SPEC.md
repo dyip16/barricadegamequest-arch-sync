@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `737b4d86bc13d274f3467e56ea510fe5ad4acfcd`
-> - **Generated Timestamp:** `2026-12-22T16:27:30-05:00`
+> - **Parent Private Commit:** `f92b747bf60d2a0f5e6fa796afe0dd4c012602c3`
+> - **Generated Timestamp:** `2026-12-22T16:36:50-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`219` Scripts)
+### 2.2 Complete C# Script API Specifications (`221` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -706,6 +706,16 @@ EditorBuildSettings:
   - `public static class MT145MultiRoomNativeMeshAndSharedSyncQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-145 (Multi-Room Native Mesh & Shared Sync)")] public static void RunQAGateMT145()`
+
+#### `Assets/_Project/Editor/MT146NativeSpaceSetupAndOccluderBoxesQAVerification.cs` (187 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT146NativeSpaceSetupAndOccluderBoxesQAVerification`
+  - `MT146NativeSpaceSetupAndOccluderBoxesQAVerification.private sealed class EmptyRoomScanProvider : IMRRoomScanProvider`
+- **Public / Protected / Internal Methods:**
+  - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-146 (Native Space Setup & Occluder Boxes)")] public static void RunQAGateMT146()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3734,7 +3744,7 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2416 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2438 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3769,6 +3779,7 @@ EditorBuildSettings:
   - `public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
   - `public MRRoomBoundaryMeshBuilder mrBoundaryMeshBuilder`
+  - `public MRNativeSpaceSetupController mrNativeSpaceSetup`
   - `public MRSpaceSetupWizardController mrSpaceSetupWizard`
   - `[Header("Title Card & Boot Void References (p8-4b / p8-4c / MT-34)")] public GameObject titleCardPrefab`
   - `public GameObject lobbyHeroTitleCard`
@@ -5192,6 +5203,67 @@ EditorBuildSettings:
   - `public void CompleteCalibrationSnapshot()`
 - **Lifecycle Hooks Implemented:** `Update`
 
+#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (1222 lines)
+- **Namespace:** `BarricadeGameQuest.XR`
+- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
+- **Types:**
+  - `public class MRNativeSpaceSetupController : MonoBehaviour`
+- **Enums:**
+  - `public enum MRNativeSetupMode { Inactive = 0, ChoiceHub = 1, WalkAndAdjust = 2 }`
+  - `public enum MRNativeDockMode { LecternFollow = 0, PinnedInWorld = 1, WristDocked = 2 }`
+  - `public enum MRNativeStampToolKind { Window = 0, ExteriorDoor = 1, InteriorPassage = 2, BreachRift = 3, OccluderChair = 4, OccluderCouch = 5, OccluderTable = 6, OccluderTV = 7, OccluderStorage = 8 }`
+- **Events:**
+  - `public event Action<RoomAnchorProfile> OnSetupCompleted`
+  - `public event Action<MRNativeSetupMode> OnSetupModeChanged`
+  - `public event Action<RoomAnchorProfile> OnWorkingProfileUpdated`
+- **Public / Serialized Fields & Properties:**
+  - `public static MRNativeSpaceSetupController Instance { get; private set; }`
+  - `public const float DefaultQuickBoxWidthMeters = 3.6576f`
+  - `public const float DefaultQuickBoxDepthMeters = 3.0480f`
+  - `public const float DefaultQuickBoxHeightMeters = 2.7432f`
+  - `public const float ThumbstickResizeStepMeters = 0.0762f`
+  - `[Header("Scene References (Auto-Resolved if Left Blank)")] public RoomProfilePersistence roomProfilePersistence`
+  - `public RoomPortalManager roomPortalManager`
+  - `public MRRoomBoundaryMeshBuilder boundaryBuilder`
+  - `public PassthroughAndDepthBootstrap passthroughBootstrap`
+  - `public SessionLaunchGateController launchGate`
+  - `public SpatialAlignmentManager spatialAlignment`
+  - `public MRNativeSetupMode CurrentMode { get; private set; } = MRNativeSetupMode.Inactive`
+  - `public MRNativeDockMode CurrentDockMode { get; private set; } = MRNativeDockMode.LecternFollow`
+  - `public MRNativeStampToolKind ActiveStampTool { get; private set; } = MRNativeStampToolKind.Window`
+  - `public bool IsSetupActive { get; }`
+  - `public RoomAnchorProfile WorkingProfile { get; private set; }`
+  - `public string LastStatusMessage { get; private set; } = ""`
+  - `public string SelectedItemId { get; private set; } = ""`
+  - `public bool HasPendingCornerA { get; private set; }`
+  - `public Vector3 PendingCornerAWorld { get; private set; }`
+  - `public bool AwaitingSceneCaptureReturn { get; private set; }`
+  - `public int ActiveOutlineBoxCount { get; }`
+  - `public GameObject SetupPanelRoot { get; }`
+- **Public / Protected / Internal Methods:**
+  - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
+  - `public void ResolveDependencies()`
+  - `public void BeginNativeSetup(RoomAnchorProfile seedProfile = null)`
+  - `public void CancelNativeSetup()`
+  - `public bool UseQuestMeshAndPlayImmediate()`
+  - `public bool EnterWalkAndAdjustMode(RoomAnchorProfile seedProfile = null)`
+  - `public bool UseSavedOrQuickBoxAndPlay(Vector3? centerOverrideWorld = null)`
+  - `public bool SaveAndPlayFromWalkAndAdjust()`
+  - `public bool RequestScanMoreRoomsInQuestOS()`
+  - `public void RefreshWalkAndAdjustFromQuestScan()`
+  - `public MRNativeStampToolKind CycleActiveStampTool()`
+  - `public void SetActiveStampTool(MRNativeStampToolKind tool)`
+  - `public void SetDockMode(MRNativeDockMode mode)`
+  - `public void ToggleWristDock()`
+  - `public void SetControllerHelpVisible(bool visible)`
+  - `public bool StampOpeningOrOccluderFromTwoCorners( Vector3 cornerAWorld, Vector3 cornerBWorld, MRNativeStampToolKind? toolOverride = null)`
+  - `public bool ResizeSelectedOrAimedItem(Vector2 thumbstickDelta, string targetIdOverride = null)`
+  - `public bool ToggleDoorwayInteriorExterior(string targetId)`
+  - `public bool DeleteSelectedOrAimedItem(string targetIdOverride = null)`
+  - `public static void AutoPlaceSharedMirrorOnLongestWall(RoomAnchorProfile profile)`
+  - `public static RoomAnchorProfile CreateQuickBoxProfile(Vector3 centerLocal)`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnApplicationFocus`, `Update`
+
 #### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (1311 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Imports:** `System`, `System.Collections.Generic`, `UnityEngine`
@@ -5246,7 +5318,7 @@ EditorBuildSettings:
   - `public static Vector2 FindSafeInteriorPointXZ(IReadOnlyList<Vector2> poly, float minWallInset = 0.55f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (1266 lines)
+#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (1369 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -5280,7 +5352,9 @@ EditorBuildSettings:
   - `public AnimationClip[] bloatClips`
   - `public AnimationClip[] miniClips`
   - `[Range(1, 2)] public int wanderersPerMappedWindow = 2`
+  - `public const float InteriorPassageWallToleranceMeters = 0.55f`
   - `public GameObject MappedPlayspaceRoot { get; }`
+  - `public GameObject ObstacleOccludersRoot { get; }`
   - `public RoomAnchorProfile ActiveBuiltProfile { get; private set; }`
   - `public VRMultiRoomFloorplan ActiveMRFloorplan { get; private set; }`
   - `public int ActiveGeneratedMeshCount { get; }`
@@ -5288,6 +5362,8 @@ EditorBuildSettings:
   - `public int TotalMeshesDestroyed { get; private set; }`
   - `public int BuiltSolidWallColliderCount { get; }`
   - `public int ActiveMRWindowZombieCount { get; }`
+  - `public int ActiveObstacleOccluderCount { get; }`
+  - `public bool AreObstacleOccludersVisible { get; private set; }`
   - `public bool HasBuiltBoundary { get; }`
   - `public bool HasPhysicsOnlyFloorSlab { get; }`
   - `public float uMin`
@@ -5309,6 +5385,7 @@ EditorBuildSettings:
   - `public static VRMultiRoomFloorplan CompileMRMultiRoomFloorplan(RoomAnchorProfile profile)`
   - `public void SpawnExteriorWindowZombiesForLobby(RoomAnchorProfile profile)`
   - `public void ClearExteriorWindowZombies()`
+  - `public void SetObstacleDepthOccludersSuspended(bool suspended)`
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 

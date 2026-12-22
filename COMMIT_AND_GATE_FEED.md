@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T16:27:30-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `737b4d86bc13d274f3467e56ea510fe5ad4acfcd`
+- **Generated:** `2026-12-22T16:36:50-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `f92b747bf60d2a0f5e6fa796afe0dd4c012602c3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `f92b747` — feat(xr): implement MT-146 MRNativeSpaceSetupController 3-choice native mesh flow & PassthroughDepthOccluder obstacle boxes
+- **Commit SHA:** `f92b747bf60d2a0f5e6fa796afe0dd4c012602c3`
+- **Timestamp:** `2026-12-22T16:36:47-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    7 +-
+ ...tiveSpaceSetupAndOccluderBoxesQAVerification.cs |  186 +++
+ ...paceSetupAndOccluderBoxesQAVerification.cs.meta |    2 +
+ .../Gameplay/SessionLaunchGateController.cs        |   30 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     | 1221 ++++++++++++++++++++
+ .../XR/MRNativeSpaceSetupController.cs.meta        |    2 +
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  105 +-
+ 7 files changed, 1545 insertions(+), 8 deletions(-)
+```
 
 ### `737b4d8` — feat(xr): implement MT-145 multi-room native Quest mesh extractor & chunked Host-to-Joiner shared mesh sync
 - **Commit SHA:** `737b4d86bc13d274f3467e56ea510fe5ad4acfcd`
@@ -266,20 +282,5 @@
  .../Editor/MT133MRPlayspaceChaosBetaTester.cs      | 731 +++++++++++++++++++++
  .../Editor/MT133MRPlayspaceChaosBetaTester.cs.meta |   2 +
  4 files changed, 761 insertions(+), 2 deletions(-)
-```
-
-### `18c5106` — feat(xr): MT-132 MR Setup zero-occlusion suspension & origin-anchored boot gaze-recenter watchdog
-- **Commit SHA:** `18c5106169a700ba562b126e212a79c0f04f7e00`
-- **Timestamp:** `2026-12-22T09:02:46-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...etupZeroOcclusionAndBootOriginQAVerification.cs | 189 +++++++++++++++++++++
- ...eroOcclusionAndBootOriginQAVerification.cs.meta |   2 +
- .../Gameplay/SessionLaunchGateController.cs        | 115 ++++++++++++-
- .../Scripts/XR/MRSpaceSetupWizardController.cs     |  47 ++++-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  29 +++-
- 6 files changed, 373 insertions(+), 13 deletions(-)
 ```
 
