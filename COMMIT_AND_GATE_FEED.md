@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T17:41:39-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2a413e365738a21028dc06537d2802f42e0232af`
+- **Generated:** `2026-12-22T18:17:04-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ee73870198fa603085254ac741df8c1f8527729d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -17,6 +17,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ee73870` — fix(vfx,ai): implement MT-122 slime particle cleanup, Brutee exclusive LOD0/LOD1 helmet swap, hardhat ding SFX & limbs_broken stat
+- **Commit SHA:** `ee73870198fa603085254ac741df8c1f8527729d`
+- **Timestamp:** `2026-12-22T18:17:01-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   2 +-
+ .../MT122VfxAndBruteeHelmetQAVerification.cs       | 197 +++++++++++++++++++++
+ .../MT122VfxAndBruteeHelmetQAVerification.cs.meta  |   2 +
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |   2 +-
+ .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |   2 +
+ .../Scripts/AI/ZombiePhysicalHitController.cs      | 174 +++++++++++++-----
+ .../Scripts/Core/VFXAndEntityPoolManager.cs        |  60 ++++++-
+ .../Scripts/Gameplay/DualModeVFXManager.cs         | 110 +++++++++++-
+ 8 files changed, 494 insertions(+), 55 deletions(-)
+```
 
 ### `2a413e3` — feat(xr): implement MT-143 compound obstacle colliders, O(1) 2D zombie steering, held-weapon pushback & dynamic fire extinguisher
 - **Commit SHA:** `2a413e365738a21028dc06537d2802f42e0232af`
@@ -314,21 +331,5 @@
  .../Scripts/XR/MRSpaceSetupWizardController.cs     | 550 ++++++++++++++++++++-
  .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 306 ++++++++++++
  9 files changed, 1271 insertions(+), 11 deletions(-)
-```
-
-### `aa10c41` — feat(xr): implement MT-121 controller-first MR wizard overhaul (12 in portal non-overlap, framed timber breach, wall-space difficulty, DOORS/PORTALS steppers, stick resize, A/X erase, B/Y cycle, auto-mirror SAVE & PLAY, closed-loop edge insert)
-- **Commit SHA:** `aa10c41f60141f7329222016a8f503880416ca37`
-- **Timestamp:** `2026-12-22T09:50:08-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MR_BETA_TEST_FINDINGS.md                      |  10 +-
- docs/project-state.json                            | 536 ++++++++--------
- .../Editor/MT121MRWizardOverhaulQAVerification.cs  | 341 ++++++++++
- .../MT121MRWizardOverhaulQAVerification.cs.meta    |   2 +
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |  49 ++
- .../Scripts/XR/MRSpaceSetupWizardController.cs     | 708 ++++++++++++++++++---
- .../_Project/Scripts/XR/RoomPortalManager.cs       | 292 ++++++++-
- 7 files changed, 1544 insertions(+), 394 deletions(-)
 ```
 

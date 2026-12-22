@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `2a413e365738a21028dc06537d2802f42e0232af`
-> - **Generated Timestamp:** `2026-12-22T17:41:39-05:00`
+> - **Parent Private Commit:** `ee73870198fa603085254ac741df8c1f8527729d`
+> - **Generated Timestamp:** `2026-12-22T18:17:04-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`214` Scripts)
+### 2.2 Complete C# Script API Specifications (`215` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -564,6 +564,14 @@ EditorBuildSettings:
   - `public static class MT120LobbyPodErgonomicsAndHelpQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-120 (Lobby Pod Ergonomics & Closeable Help)")] public static void RunQAGateMT120()`
+
+#### `Assets/_Project/Editor/MT122VfxAndBruteeHelmetQAVerification.cs` (198 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
+- **Types:**
+  - `public static class MT122VfxAndBruteeHelmetQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BoardToDeath/QA Gates/Run QA Gate MT-122 (VFX Slime Clear & Brutee Helmet Swap)")] public static void RunQAGateMT122()`
 
 #### `Assets/_Project/Editor/MT128PlayerToolbeltsAndWeaponGripsQAVerification.cs` (339 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1388,7 +1396,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static XROrigin CreateOrReplaceXROrigin( Vector3 spawnPosition, Quaternion spawnRotation, bool attachWaistToolbelt = true, CameraClearFlags clearFlags = CameraClearFlags.Skybox, Color? backgroundColor = null, float nearClipPlane = 0.05f, float fieldOfView = 68f, bool enableFullVRTeleport = true, bool teleportOnlyInFullVRMode = true, bool attachVRPointer = true)`
 
-#### `Assets/_Project/Scripts/AI/LobbyExteriorZombieWanderer.cs` (641 lines)
+#### `Assets/_Project/Scripts/AI/LobbyExteriorZombieWanderer.cs` (643 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Imports:** `System`, `UnityEngine`, `UnityEngine.Animations`, `UnityEngine.Playables`
 - **Types:**
@@ -1637,7 +1645,7 @@ EditorBuildSettings:
   - `public void Initialize(ZombiePhysicalHitController controller, HitZoneKind kind, LimbSlot limb, int boneIndex)`
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, out string feedback)`
 
-#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (1995 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (2083 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1686,6 +1694,9 @@ EditorBuildSettings:
   - `public Vector3 RagdollHipsWorldPosition { get; }`
   - `public int ServerLocalizedHitRpcCount { get; private set; }`
   - `public int ClientHitReactionRpcCount { get; private set; }`
+  - `public int BruteHardHatDingPlayCount { get; private set; }`
+  - `public int ActiveBruteHelmetedHeadCount { get; }`
+  - `public int ActiveBruteUnhelmetedHeadCount { get; }`
   - `public bool IsFlinchStunned { get; }`
   - `public float FlinchStunRemaining { get; }`
   - `public float LastAppliedKnockbackMeters { get; private set; }`
@@ -1725,6 +1736,8 @@ EditorBuildSettings:
   - `public bool ReceiveLocalizedHit(ZombieHitZone zone, Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, out string feedback)`
   - `public void PlayHeadbuttBonk(Vector3 hitPos)`
   - `public void ResetForPoolReuse(bool bruteHardHat)`
+  - `public void ApplyBruteHelmetMeshState(bool helmetIntact)`
+  - `public static void EnforceExclusiveBruteHelmetedVisuals(Transform root, bool helmetIntact = true)`
   - `public void Begin(float duration)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnDestroy`, `FixedUpdate`, `LateUpdate`, `Update`
 
@@ -2242,7 +2255,7 @@ EditorBuildSettings:
   - `public static int PruneStaleEntries()`
   - `public static int CountStaleEntries()`
 
-#### `Assets/_Project/Scripts/Core/VFXAndEntityPoolManager.cs` (1252 lines)
+#### `Assets/_Project/Scripts/Core/VFXAndEntityPoolManager.cs` (1304 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -2310,6 +2323,9 @@ EditorBuildSettings:
   - `public void UpdatePointLight(int handle, Color color, float intensity, float range)`
   - `public void UnregisterPointLight(int handle)`
   - `public void RefreshActivePointLights()`
+  - `public void TickTimedVfxAtTime(float now)`
+  - `public void ClearAllActiveTimedVfx()`
+  - `public int CountAliveTimedVfxParticles()`
   - `public void PrewarmVfx(int smokeCount = 8, int splinterCount = 6, int burstCount = 10, int fireCount = 4)`
   - `public ParticleSystem SpawnPooledSmokePoof(Vector3 worldPos, bool isBlackBurnout, float scale = 1f, float duration = 1.1f)`
   - `public ParticleSystem SpawnPooledBurst( PooledVfxKind kind, Vector3 pos, Vector3 direction, Color color, int count, float size, float speed, float lifetime, float gravity)`
@@ -2483,7 +2499,7 @@ EditorBuildSettings:
   - `public void ForceInstantDetachVisuals(Vector3 hitPoint)`
   - `public void MarkDetached()`
 
-#### `Assets/_Project/Scripts/Gameplay/DualModeVFXManager.cs` (367 lines)
+#### `Assets/_Project/Scripts/Gameplay/DualModeVFXManager.cs` (465 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -2500,6 +2516,9 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public static DualModeVFXManager GetOrCreate()`
+  - `public void ClearAllActiveVfx()`
+  - `public void ClearAllPinataHeadClouds()`
+  - `public void StopAndClearPinataHeadCloud(GameObject cloudGo)`
   - `public ParticleSystem SpawnZombieHitGreenSpray(Vector3 hitPoint, Vector3 hitNormal, bool isCrit = false)`
   - `public void SpawnSmokePoof(Vector3 pos, bool isBlackBurnout, float scale = 1f)`
   - `public void SpawnFireEmbers(Vector3 pos, float scale = 1f)`
@@ -2510,7 +2529,7 @@ EditorBuildSettings:
   - `public void SpawnNailMetalSparks(Vector3 pos, Vector3 normal)`
   - `public void SpawnMuzzleFlash(Vector3 muzzlePos, Vector3 forward)`
   - `public GameObject AttachPinataHeadCloud(Transform playerHead, float durationSeconds = 14f)`
-- **Lifecycle Hooks Implemented:** `Awake`, `Update`, `OnDestroy`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `Update`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/Gameplay/FireExtinguisherTool.cs` (302 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
