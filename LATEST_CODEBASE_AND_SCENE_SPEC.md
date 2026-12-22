@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `aa10c41f60141f7329222016a8f503880416ca37`
-> - **Generated Timestamp:** `2026-12-22T09:50:12-05:00`
+> - **Parent Private Commit:** `32ac976b19a1fe2b822d30a71e4f735fc1bffe56`
+> - **Generated Timestamp:** `2026-12-22T10:06:16-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -232,12 +232,12 @@ EditorBuildSettings:
 | Feature Asset Name | Status | UI Name | Feature ID | OpenXR Extensions |
 | :--- | :--- | :--- | :--- | :--- |
 | `ARAnchorFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Anchors'` | `com.unity.openxr.feature.arfoundation-meta-anchor` | `XR_FB_spatial_entity XR_META_spatial_entity_discovery XR_META_spatial_entity_persistence` |
-| `ARBoundingBoxFeature Android` | disabled (`0`) | `'Meta Quest: Bounding Boxes'` | `com.unity.openxr.feature.arfoundation-meta-bounding-boxes` | `XR_FB_spatial_entity XR_FB_scene XR_META_spatial_entity_discovery` |
+| `ARBoundingBoxFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Bounding Boxes'` | `com.unity.openxr.feature.arfoundation-meta-bounding-boxes` | `XR_FB_spatial_entity XR_FB_scene XR_META_spatial_entity_discovery` |
 | `ARCameraFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Camera (Passthrough)'` | `com.unity.openxr.feature.arfoundation-meta-camera` | `XR_FB_passthrough` |
-| `ARMeshFeature Android` | disabled (`0`) | `'Meta Quest: Meshing'` | `com.unity.openxr.feature.arfoundation-meta-mesh` | `XR_FB_spatial_entity XR_FB_scene XR_META_spatial_entity_mesh` |
+| `ARMeshFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Meshing'` | `com.unity.openxr.feature.arfoundation-meta-mesh` | `XR_FB_spatial_entity XR_FB_scene XR_META_spatial_entity_mesh` |
 | `AROcclusionFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Occlusion'` | `com.unity.openxr.feature.arfoundation-meta-occlusion` | `XR_META_environment_depth` |
-| `ARPlaneFeature Android` | disabled (`0`) | `'Meta Quest: Planes'` | `com.unity.openxr.feature.arfoundation-meta-plane` | `XR_FB_spatial_entity XR_FB_scene XR_META_spatial_entity_discovery` |
-| `ARRaycastFeature Android` | disabled (`0`) | `'Meta Quest: Raycasts'` | `com.unity.openxr.feature.arfoundation-meta-raycast` | `` |
+| `ARPlaneFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Planes'` | `com.unity.openxr.feature.arfoundation-meta-plane` | `XR_FB_spatial_entity XR_FB_scene XR_META_spatial_entity_discovery` |
+| `ARRaycastFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Raycasts'` | `com.unity.openxr.feature.arfoundation-meta-raycast` | `` |
 | `ARSessionFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Session'` | `com.unity.openxr.feature.arfoundation-meta-session` | `XR_FB_scene_capture` |
 | `BoundaryVisibilityFeature Android` | disabled (`0`) | `'Meta Quest: Boundary Visibility'` | `com.unity.openxr.feature.meta-boundary-visibility` | `XR_META_boundary_visibility` |
 | `DisplayUtilitiesFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Display Utilities'` | `com.unity.openxr.feature.meta-display-utilities` | `XR_FB_display_refresh_rate` |
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`213` Scripts)
+### 2.2 Complete C# Script API Specifications (`214` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -649,6 +649,14 @@ EditorBuildSettings:
   - `public string rootCauseHint`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run BGQ Beta Tester MR Playspace Chaos Audit (MT-133)")] public static void RunMRChaosBetaAudit()`
+
+#### `Assets/_Project/Editor/MT134QuestScanAndObstacleTracerQAVerification.cs` (281 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT134QuestScanAndObstacleTracerQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-134 (Quest Room Scan & Obstacle Tracer)")] public static void RunQAGateMT134()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1269,7 +1277,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Audit Quest 3 Poly and Material Budget", false, 23)] public static void RunQuestBudgetAudit()`
 
-#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (210 lines)
+#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (215 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`
 - **Types:**
@@ -4595,11 +4603,12 @@ EditorBuildSettings:
   - `public static void SetGlobalAiEnabled(bool enabled)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/Testing/EditorMRPlaytestSimulator.cs` (985 lines)
+#### `Assets/_Project/Scripts/Testing/EditorMRPlaytestSimulator.cs` (1101 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
   - `[DefaultExecutionOrder(-50)] public class EditorMRPlaytestSimulator : MonoBehaviour`
+  - `public sealed class EditorMockRoomScanProvider : IMRRoomScanProvider`
 - **Public / Serialized Fields & Properties:**
   - `public const string PrefEnabledKey = "BarricadeGameQuest.EditorMRPlaytestEnabled"`
   - `public const string PrefAutoLaunchWizardKey = "BarricadeGameQuest.EditorMRPlaytestAutoWizard"`
@@ -4613,6 +4622,12 @@ EditorBuildSettings:
   - `public const float MockCeilingHeightMeters = 9f * FootToMeters`
   - `public const float StandingEyeHeightMeters = 1.58f`
   - `public const float CrouchEyeHeightMeters = 1.05f`
+  - `public const float MockCouchWidthMeters = 6.5f * FootToMeters`
+  - `public const float MockCouchDepthMeters = 2.8f * FootToMeters`
+  - `public const float MockCouchHeightMeters = 2.7f * FootToMeters`
+  - `public const float MockTableWidthMeters = 3.8f * FootToMeters`
+  - `public const float MockTableDepthMeters = 2.0f * FootToMeters`
+  - `public const float MockTableHeightMeters = 1.5f * FootToMeters`
   - `public static EditorMRPlaytestSimulator Instance { get; private set; }`
   - `[Header("Desktop Movement & Look")] [SerializeField] private float walkSpeedMetersPerSec = 3.0f`
   - `[SerializeField] private float sprintSpeedMetersPerSec = 5.5f`
@@ -4621,6 +4636,9 @@ EditorBuildSettings:
   - `public GameObject MockHouseRoot { get; }`
   - `public int MockSpaceCount { get; }`
   - `public int MockWindowFrameCount { get; }`
+  - `public IMRRoomScanProvider MockRoomScanProvider { get; }`
+  - `public MRScannedObstacle MockCouchObstacle { get; }`
+  - `public MRScannedObstacle MockCoffeeTableObstacle { get; }`
   - `public bool IsDesktopControlActive { get; private set; }`
   - `public bool IsTwoHandAltLockActive { get; }`
   - `public bool IsWristForearmRaised { get; }`
@@ -4630,13 +4648,18 @@ EditorBuildSettings:
   - `public Vector3 CurrentRightAimDirection { get; }`
   - `public Vector3 CurrentLeftAimOrigin { get; }`
   - `public Vector3 CurrentLeftAimDirection { get; }`
+  - `public readonly MRScannedObstacle Couch`
+  - `public readonly MRScannedObstacle CoffeeTable`
 - **Public / Protected / Internal Methods:**
   - `public void InitializeSimulator(bool enablePassthroughOverride = true)`
   - `public void QueueImmediateWizardLaunch()`
   - `public bool LaunchWizardImmediately()`
   - `public bool TriggerHotkey(string key)`
   - `public bool SimulateAltTwoHandWindowFrame(Vector3 corner1World, Vector3 corner2World)`
+  - `public void RegisterMockRoomScanProvider()`
   - `public void CleanupSimulatorObjects()`
+  - `public EditorMockRoomScanProvider()`
+  - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `Update`, `OnGUI`
 
 #### `Assets/_Project/Scripts/Testing/MuseumExhibit.cs` (159 lines)
@@ -5155,7 +5178,7 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5921 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (6469 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -5220,6 +5243,7 @@ EditorBuildSettings:
   - `public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
   - `public SessionLaunchGateController launchGateController`
+  - `public PassthroughAndDepthBootstrap passthroughBootstrap`
   - `[Header("Wizard Placement")] public float toolbarDistanceMeters = 1.30f`
   - `public float toolbarWallClearanceMeters = 0.68f`
   - `public float defaultWallHeightMeters = 2.70f`
@@ -5303,6 +5327,22 @@ EditorBuildSettings:
   - `public Vector3 start`
   - `public Vector3 dir`
   - `public float length`
+  - `public const float TripHazardMinHeightMeters = 0.0762f`
+  - `public const float ObstacleSafeCornerMarginMeters = 0.1016f`
+  - `public const float ObstacleRefreshIntervalSeconds = 1.5f`
+  - `public const string TripHazardWarningText = "PHYSICAL OBJECT (TRIP HAZARD) — TRACE AROUND"`
+  - `public IReadOnlyList<MRScannedObstacle> KnownPhysicalObstacles { get; }`
+  - `public bool IsLeftHandBlockedByObstacle { get; private set; }`
+  - `public bool IsRightHandBlockedByObstacle { get; private set; }`
+  - `public bool LastRoomScanImportSucceeded { get; private set; }`
+  - `public int LastImportedObstacleCount { get; private set; }`
+  - `public int LastImportedPortalCount { get; private set; }`
+  - `public float LastObstacleHitDistance { get; private set; } = -1f`
+  - `public float LastObstacleBehindSurfaceDistance { get; private set; } = -1f`
+  - `public LineRenderer ObstacleFloorContourRenderer { get; }`
+  - `public LineRenderer Obstacle3DWireRenderer { get; }`
+  - `public LineRenderer LeftObstacleFloorContourRenderer { get; }`
+  - `public TextMesh ObstacleWarningBadge { get; }`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public void RecenterXROriginForMR()`
@@ -5372,6 +5412,14 @@ EditorBuildSettings:
   - `public bool TryAutoPlaceOpeningOnClearWall(PortalKind kind)`
   - `public bool TryAutoPlaceSharedMirrorOnLongestClearWall()`
   - `public bool SaveAndLaunchDirectlyFromStep2()`
+  - `public void SetRoomScanProvider(IMRRoomScanProvider provider)`
+  - `public void RegisterPhysicalObstacle(MRScannedObstacle obstacle)`
+  - `public void ClearPhysicalObstacles()`
+  - `public int RefreshPhysicalObstaclesFromScan()`
+  - `public bool TryImportQuestRoomScan()`
+  - `public static bool RayIntersectsObstacle(Vector3 origin, Vector3 dir, MRScannedObstacle obstacle, out float tEnter)`
+  - `public bool IsAimingAtPhysicalObstacle(Vector3 origin, Vector3 dir, float maxDistance, out MRScannedObstacle obstacle, out Vector3 hitPoint, out float hitDistance)`
+  - `public static Vector2 ComputeSafeCornerOutsideObstacle(MRScannedObstacle obstacle, Vector2 pointXZ, float marginMeters = ObstacleSafeCornerMarginMeters)`
   - `public bool AdvanceToStep3()`
   - `public bool TrySetSharedMirrorPreview(Vector3 worldAimPoint, out bool isValid)`
   - `public bool ConfirmAndSaveMirrorAndLaunch()`
@@ -5394,18 +5442,43 @@ EditorBuildSettings:
   - `public void ToggleControllerHelp()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (509 lines)
+#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (815 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `UnityEngine.XR.ARFoundation`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`
 - **Types:**
+  - `[Serializable] public class MRScannedSurface`
+  - `[Serializable] public class MRScannedObstacle`
+  - `public class MRRoomScanSnapshot`
+  - `public interface IMRRoomScanProvider`
   - `public interface IHeadsetPassthroughProvider`
   - `public class DefaultOpenXRPassthroughProvider : IHeadsetPassthroughProvider`
   - `[DefaultExecutionOrder(-90)] public class PassthroughAndDepthBootstrap : MonoBehaviour`
+- **Enums:**
+  - `public enum MRScannedSurfaceKind { Floor = 0, WallFace = 1, WindowFrame = 2, DoorFrame = 3, Ceiling = 4, Other = 5 }`
+  - `public enum MRScannedObstacleKind { Couch = 0, Table = 1, Bed = 2, Storage = 3, Other = 4 }`
 - **Public / Serialized Fields & Properties:**
+  - `public MRScannedSurfaceKind kind`
+  - `public Vector3 center`
+  - `public Quaternion rotation = Quaternion.identity`
+  - `public Vector2 sizeMeters`
+  - `public List<Vector2> floorBoundaryXZ = new List<Vector2>()`
+  - `public MRScannedObstacleKind kind`
+  - `public string label = "Obstacle"`
+  - `public Vector3 center`
+  - `public Quaternion rotation = Quaternion.identity`
+  - `public Vector3 sizeMeters`
+  - `public float TopY { get; }`
+  - `public float BottomY { get; }`
+  - `public readonly List<MRScannedSurface> surfaces = new List<MRScannedSurface>(16)`
+  - `public readonly List<MRScannedObstacle> obstacles = new List<MRScannedObstacle>(8)`
+  - `public string sourceLabel = ""`
+  - `public bool IsEmpty { get; }`
   - `[Header("References")] [SerializeField] private Camera xrMainCamera`
   - `[SerializeField] private ARSession arSession`
   - `[SerializeField] private ARCameraManager arCameraManager`
   - `[SerializeField] private AROcclusionManager arOcclusionManager`
+  - `[Header("MT-134 Quest Scene Room Scan (invisible-by-default trackables)")] [SerializeField] private ARPlaneManager arPlaneManager`
+  - `[SerializeField] private ARBoundingBoxManager arBoundingBoxManager`
   - `[Header("Ambient Dimming (Power Outage / Night Waves)")] [SerializeField] private Renderer dimmingDomeRenderer`
   - `[Range(0f, 0.92f)] [SerializeField] private float currentDimmingAlpha = 0f`
   - `public Camera XrMainCamera { get; }`
@@ -5417,9 +5490,21 @@ EditorBuildSettings:
   - `public bool IsBootBlackVoidActive { get; }`
   - `public bool IsSetupDepthOcclusionSuspended { get; }`
   - `public bool IsSubscribedToPlayspaceMode { get; }`
+  - `public ARPlaneManager ArPlaneManager { get; }`
+  - `public ARBoundingBoxManager ArBoundingBoxManager { get; }`
+  - `public IMRRoomScanProvider RoomScanProviderOverride { get; }`
+  - `public bool LastSceneCaptureRequested { get; private set; }`
 - **Public / Protected / Internal Methods:**
+  - `public void Clear()`
+  - `public MRScannedSurface FindLargestFloor()`
+  - `public static float SignedAreaXZ(IReadOnlyList<Vector2> poly)`
+  - `bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
   - `void SetPassthroughEnabled(bool enabled, ARCameraManager arCameraManager)`
   - `public void SetPassthroughEnabled(bool enabled, ARCameraManager arCameraManager)`
+  - `public void SetRoomScanProvider(IMRRoomScanProvider provider)`
+  - `public bool EnsureSceneTrackableManagers(bool enable)`
+  - `public bool TryCaptureRoomScan(MRRoomScanSnapshot snapshot)`
+  - `public bool RequestSceneCaptureIfEmpty()`
   - `public void SetSetupDepthOcclusionSuspended(bool suspended)`
   - `public void SetFallbackFullVRSkybox(Material skyboxMat)`
   - `public void SetBootBlackVoid(bool active, Material fallbackFullVRSkybox = null, bool restoreSkyboxImmediately = true)`

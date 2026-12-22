@@ -1,21 +1,19 @@
-# QA Gate MT-121 — 2-Step Controller-First MR Wizard Overhaul (2026-12-22)
+# QA Gate MT-134 — 1-Click Quest Room Scan & Physical Trip-Hazard Obstacle Tracer (2026-12-22)
 
-**Result: `RunQAGateMT121` 7/7 PASS** (headless, EXIT=0, 0 CS errors/warnings)
+**Result: `RunQAGateMT134` 5/5 PASS** (headless, EXIT=0, 0 CS errors/warnings)
 
 | Check | Result | Details |
 |---|---|---|
-| T1 Portal non-overlap ≥ 12 in (MT-133 S4) | PASS | overlap & 8 in gap rejected, 16 in gap accepted, ghost red + `OVERLAPS EXISTING OPENING`, RoomPortalManager rejects overlapping door |
-| T2 Framed timber Breach Rift | PASS | 0 capsules, 0 purple glow apertures, dark void + splintered frame, 19 renderers |
-| T3 Wall-space formula + difficulty | PASS | 10'x10'→4, 16'x13'→6, 24'x18'→9; VERY EASY / EASY / MEDIUM (BALANCED) / HARD / VERY HARD (REC. MAX) |
-| T4 DOORS / PORTALS steppers | PASS | 2 doors + 1 portal auto-placed, 0 overlaps (also at cap), capped at rec. max, balance nag disabled |
-| T5 Stick resize / [A/X] erase / [B/Y] cycle | PASS | ±3 in W/H, aimed erase + Undo, Window→Door→Breach Portal→Window, badge text |
-| T6 Step 2 SAVE & PLAY auto-mirror | PASS | mirror on longest clear wall, clear of all portals, wizard closed |
-| T7 Closed-loop edge insert (MT-133 S2) | PASS | 4→5 corners on nearest wall; mid-room stray click still rejected |
+| T1 Android OpenXR flags | PASS | ARPlane / ARBoundingBox / ARMesh / ARRaycast = 1; OculusQuestFeature Android = 0; MetaHandTrackingAim & HandInteraction = 1 |
+| T2 1-click room scan import + Undo | PASS | 4-corner closed floor, 9 ft ceiling, 2 windows + 1 door, 2 obstacles; whole import = 1 Undo/Redo step; `[USE QUEST ROOM SCAN]` button present |
+| T3 Laser stops on furniture | PASS | Couch hit at 1.86 m vs floor 2.97 m; amber floor contour + 3D wireframe match bounds; collider-free trip-hazard badge; Coffee Table also blocks; Step 2 stamps through furniture blocked |
+| T4 Safe perimeter corner | PASS | Trigger on Couch placed the corner exactly 4.00 in outside |
+| T5 Simulator furniture | PASS | 6.5'×2.8'×2.7' Couch + 3.8'×2.0'×1.5' Coffee Table, collider-free |
 
-**Regression:** MT-112 6/6, MT-113 5/5, MT-114 4/4, MT-116 5/5, MT-120 4/4, MT-131 4/4, MT-132 3/3, MT-32 6/6, MT-95 PASS, Batch 4 10/10, MT-133 chaos audit PASS (findings 3 → 1).
+**Regression:** MT-121 7/7, MT-118 4/4, MT-116 5/5, MT-114 4/4, MT-113 5/5, MT-112 6/6, MT-131 4/4, MT-132 3/3, MT-110 4/4, Batch 4 10/10, MT-133 chaos PASS.
 
-**Pre-existing (not caused by MT-121):** Hardening Batch A 4/5 — `HBA2_WindowSafetyZoneMinusZ outdoorIgnored=False`; identical failure on a baseline run with the MT-121 changes stashed.
+**Pre-existing (not MT-134):** Hardening Batch A 4/5 — `HBA2_WindowSafetyZoneMinusZ outdoorIgnored=False` (same on baseline before MT-121).
 
-**Behavior notes:** [A/X] deletes only when aimed at a portal/corner/wall (otherwise keeps MT-112 summon / wrist-dock); [B/Y] cycles tools in Step 2 and keeps MT-114 quick-undo in Step 1/3; W/H ±6 in buttons replaced by thumbstick resize.
+**On-device note:** Quest import uses live ARPlane/ARBoundingBox trackables; if none exist the wizard requests Quest Scene Capture (Space Setup). Real-headset behavior still needs verification in the `bl-119` APK pass.
 
-Next queued: `bl-134` (`MT-134`).
+Next queued: `bl-128` (`MT-128`).
