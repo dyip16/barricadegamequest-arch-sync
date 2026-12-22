@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `c509de0318cb5058ce105e2cd3316513c31a2ac2`
-> - **Generated Timestamp:** `2026-12-22T09:31:38-05:00`
+> - **Parent Private Commit:** `aa10c41f60141f7329222016a8f503880416ca37`
+> - **Generated Timestamp:** `2026-12-22T09:50:12-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`212` Scripts)
+### 2.2 Complete C# Script API Specifications (`213` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -610,6 +610,14 @@ EditorBuildSettings:
   - `public static class MT120LobbyPodErgonomicsAndHelpQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-120 (Lobby Pod Ergonomics & Closeable Help)")] public static void RunQAGateMT120()`
+
+#### `Assets/_Project/Editor/MT121MRWizardOverhaulQAVerification.cs` (342 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT121MRWizardOverhaulQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-121 (MR Wizard Overhaul)")] public static void RunQAGateMT121()`
 
 #### `Assets/_Project/Editor/MT131SingleLaserAndFloatingHandFixQAVerification.cs` (238 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4851,7 +4859,7 @@ EditorBuildSettings:
   - `public bool EvaluateProximitySafetyRing(float cooldownSeconds = 1.25f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (843 lines)
+#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (892 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Hands`
 - **Types:**
@@ -4880,6 +4888,7 @@ EditorBuildSettings:
   - `public InputActionProperty primaryButtonAction`
   - `public InputActionProperty secondaryButtonAction`
   - `public InputActionProperty menuButtonAction`
+  - `public InputActionProperty thumbstickAction`
   - `public InputActionProperty velocityAction`
   - `public InputActionProperty angularVelocityAction`
   - `[Header("Live Input State (Read-Only)")] public float gripValue`
@@ -4895,6 +4904,7 @@ EditorBuildSettings:
   - `public bool secondaryPressedThisFrame`
   - `public bool menuButton`
   - `public bool menuPressedThisFrame`
+  - `public Vector2 thumbstickAxis`
   - `public Vector3 velocity`
   - `public Vector3 angularVelocity`
   - `public bool IsHandTrackingActive { get; private set; }`
@@ -4907,6 +4917,8 @@ EditorBuildSettings:
   - `public bool HasValidAimPose { get; private set; }`
   - `public TrackedPoseDriver PoseDriver { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public void InjectSimulatedThumbstick(Vector2 axis)`
+  - `public void ClearSimulatedThumbstick()`
   - `public void ConfigureDefaultSerializedActions()`
   - `public void EnsureInputActionsAndPoseDriver()`
   - `public bool EvaluateTrackingLocalAimPose( Vector3 localAimPos, Quaternion localAimRot, out Vector3 worldOrigin, out Vector3 worldDirection)`
@@ -5143,7 +5155,7 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5365 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5921 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -5152,6 +5164,7 @@ EditorBuildSettings:
   - `MRSpaceSetupWizardController.private struct WizardHistorySnapshot`
   - `MRSpaceSetupWizardController.private struct PooledPostVisual`
   - `MRSpaceSetupWizardController.private struct PooledDimensionBadge`
+  - `MRSpaceSetupWizardController.private struct AutoPlaceEdgeCandidate`
 - **Enums:**
   - `public enum MRSpaceSetupStep { Inactive = 0, MapFloorBounds = 1, StampWindowsAndDoors = 2, PlaceSharedMirror = 3 }`
   - `public enum MRWizardDockMode { LecternFollow = 0, PinnedInWorld = 1, WristDocked = 2 }`
@@ -5198,6 +5211,11 @@ EditorBuildSettings:
   - `public const float Snap90AngleToleranceDegrees = 7.0f`
   - `public const float LoopCloseMagnetRadiusMeters = 0.254f`
   - `public const float PortalNudgeStepMeters = 0.1524f`
+  - `public const float ThumbstickResizeStepMeters = 0.0762f`
+  - `public const float ThumbstickResizeDeadzone = 0.65f`
+  - `public const float ThumbstickResizeRepeatSeconds = 0.22f`
+  - `public const float ClosedLoopEdgeInsertMaxDistanceMeters = 0.61f`
+  - `public const float AimedTargetPortalRadiusMeters = 0.15f`
   - `[Header("Dependencies (Auto-Resolved if Left Blank)")] public MRRoomBoundaryMeshBuilder boundaryBuilder`
   - `public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
@@ -5237,6 +5255,13 @@ EditorBuildSettings:
   - `public bool IsWizardActive { get; }`
   - `public bool IsMirrorPreviewValid { get; }`
   - `public bool ShouldHighlightBreachRift { get; }`
+  - `public bool ExplicitOpeningTargetChosen { get; private set; }`
+  - `public int RecommendedMaxOpenings { get; }`
+  - `public int ExteriorOpeningCount { get; }`
+  - `public string CurrentOpeningDifficultyLabel { get; }`
+  - `public string StampToolBadgeText { get; }`
+  - `public GameObject StampToolBadgeVisual { get; }`
+  - `public string LastOverlapRejectionMessage { get; private set; } = ""`
   - `public string LastStatusMessage { get; private set; } = ""`
   - `public LineRenderer AimLaser { get; }`
   - `public GameObject AimReticle { get; }`
@@ -5275,6 +5300,9 @@ EditorBuildSettings:
   - `public int itemIndex`
   - `public GameObject go`
   - `public TextMesh textMesh`
+  - `public Vector3 start`
+  - `public Vector3 dir`
+  - `public float length`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public void RecenterXROriginForMR()`
@@ -5334,6 +5362,16 @@ EditorBuildSettings:
   - `public MRInteriorPassageData? StampInteriorPassageFromTwoCorners(Vector3 bottomLeftWorld, Vector3 topRightWorld)`
   - `public bool UndoLastInteriorPassage()`
   - `public bool UndoLastPortal()`
+  - `public static string GetStampKindDisplayName(PortalKind kind)`
+  - `public PortalKind CycleStampKind()`
+  - `public bool TryEraseAimedTarget(Vector3 origin, Vector3 direction)`
+  - `public bool TryResizeAimedPortalWithThumbstick(Vector3 origin, Vector3 direction, Vector2 stick)`
+  - `public int CountWorkingPortalsOfKind(PortalKind kind)`
+  - `public bool AdjustTargetOpeningCount(PortalKind kind, int delta)`
+  - `public bool SetTargetOpeningCount(PortalKind kind, int target)`
+  - `public bool TryAutoPlaceOpeningOnClearWall(PortalKind kind)`
+  - `public bool TryAutoPlaceSharedMirrorOnLongestClearWall()`
+  - `public bool SaveAndLaunchDirectlyFromStep2()`
   - `public bool AdvanceToStep3()`
   - `public bool TrySetSharedMirrorPreview(Vector3 worldAimPoint, out bool isValid)`
   - `public bool ConfirmAndSaveMirrorAndLaunch()`
@@ -5567,7 +5605,7 @@ EditorBuildSettings:
   - `public void ClearGeneratedRoom()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (635 lines)
+#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (877 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -5613,8 +5651,24 @@ EditorBuildSettings:
   - `public int ExteriorEntryPointCount { get; }`
   - `public int MissingEntryPointsForBalance { get; }`
   - `public bool NeedsExtraBalancePortal { get; }`
+  - `public const float MinOpeningGapMeters = 0.3048f`
+  - `public const float MinEligibleWallFeet = 4.5f`
+  - `public const float ReservedMirrorWallFeet = 5.0f`
+  - `public const float FeetPerRecommendedOpening = 8.0f`
+  - `public const int MinRecommendedOpenings = 2`
+  - `public const int MaxRecommendedOpenings = 12`
+  - `public bool ExplicitOpeningTargetChosen { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `public static WindowStyleSpec GetSpec(WindowStyleKind style)`
+  - `public void SetExplicitOpeningTargetChosen(bool chosen)`
+  - `public static int ComputeRecommendedMaxExteriorOpenings(RoomAnchorProfile profile)`
+  - `public static float ComputeUsableWallFeet(float sumEligibleWallsFt, float interiorPassagesFt)`
+  - `public static int ComputeRecommendedMaxFromUsableFeet(float sumEligibleWallsFt, float interiorPassagesFt)`
+  - `public static string EvaluateOpeningDifficultyLabel(int openingCount, int recommendedMax)`
+  - `public static bool WouldOpeningOverlapExisting( RoomAnchorProfile profile, Vector3 segA, Vector3 segB, float yMin, float yMax, string ignoreId = null, float minGapMeters = MinOpeningGapMeters)`
+  - `public static bool WouldPortalOverlapExisting( RoomAnchorProfile profile, Vector3 localCenter, Quaternion localRotation, Vector2 sizeMeters, string ignoreId = null, float minGapMeters = MinOpeningGapMeters)`
+  - `public bool WouldPortalOverlapExisting(Vector3 worldPos, Quaternion worldRot, Vector2 sizeMeters, string ignoreId = null)`
+  - `public static float SegmentDistance2D(Vector2 a1, Vector2 b1, Vector2 a2, Vector2 b2)`
   - `public static Vector3 GetInwardWorldDirection(Transform portalTransform)`
   - `public static Vector3 GetExteriorWorldDirection(Transform portalTransform)`
   - `public static Quaternion CreatePortalRotationFromInwardNormal(Vector3 inwardRoomNormal)`

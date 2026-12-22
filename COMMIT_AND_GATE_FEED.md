@@ -1,12 +1,11 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T09:31:38-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c509de0318cb5058ce105e2cd3316513c31a2ac2`
+- **Generated:** `2026-12-22T09:50:12-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `aa10c41f60141f7329222016a8f503880416ca37`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/project-state.json
  M unity/Assets/Settings/Mobile_RPAsset.asset
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
@@ -14,6 +13,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `aa10c41` — feat(xr): implement MT-121 controller-first MR wizard overhaul (12 in portal non-overlap, framed timber breach, wall-space difficulty, DOORS/PORTALS steppers, stick resize, A/X erase, B/Y cycle, auto-mirror SAVE & PLAY, closed-loop edge insert)
+- **Commit SHA:** `aa10c41f60141f7329222016a8f503880416ca37`
+- **Timestamp:** `2026-12-22T09:50:08-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MR_BETA_TEST_FINDINGS.md                      |  10 +-
+ docs/project-state.json                            | 536 ++++++++--------
+ .../Editor/MT121MRWizardOverhaulQAVerification.cs  | 341 ++++++++++
+ .../MT121MRWizardOverhaulQAVerification.cs.meta    |   2 +
+ .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |  49 ++
+ .../Scripts/XR/MRSpaceSetupWizardController.cs     | 708 ++++++++++++++++++---
+ .../_Project/Scripts/XR/RoomPortalManager.cs       | 292 ++++++++-
+ 7 files changed, 1544 insertions(+), 394 deletions(-)
+```
 
 ### `c509de0` — chore(backlog): consolidate bl-121..bl-137 into 8 file-aligned todo turns to minimize token & recompile overhead
 - **Commit SHA:** `c509de0318cb5058ce105e2cd3316513c31a2ac2`
@@ -260,15 +275,5 @@
 ```text
  docs/project-state.json | 82 ++++++++++++++++++++++---------------------------
  1 file changed, 37 insertions(+), 45 deletions(-)
-```
-
-### `36918b3` — chore(release): mark bl-111 done after verified 15s crash-free Meta Quest 3S boot (PID 11943, 0 crashes)
-- **Commit SHA:** `36918b39678674a4a22baeb81ecb3718219257b4`
-- **Timestamp:** `2026-12-21T22:50:20-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 ```
 
