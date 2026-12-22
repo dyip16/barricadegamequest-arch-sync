@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `b2dcff4a7d53f33349d59fff5e444530427071a1`
-> - **Generated Timestamp:** `2026-12-22T13:04:55-05:00`
+> - **Parent Private Commit:** `a82b420793be8d4c622c203e5eb9667a6e68fa7e`
+> - **Generated Timestamp:** `2026-12-22T13:21:49-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -232,11 +232,11 @@ EditorBuildSettings:
 | Feature Asset Name | Status | UI Name | Feature ID | OpenXR Extensions |
 | :--- | :--- | :--- | :--- | :--- |
 | `ARAnchorFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Anchors'` | `com.unity.openxr.feature.arfoundation-meta-anchor` | `XR_FB_spatial_entity XR_META_spatial_entity_discovery XR_META_spatial_entity_persistence` |
-| `ARBoundingBoxFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Bounding Boxes'` | `com.unity.openxr.feature.arfoundation-meta-bounding-boxes` | `XR_FB_spatial_entity XR_FB_scene XR_META_spatial_entity_discovery` |
+| `ARBoundingBoxFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Bounding Boxes'` | `com.unity.openxr.feature.arfoundation-meta-bounding-boxes` | `XR_FB_scene XR_FB_spatial_entity XR_META_spatial_entity_discovery` |
 | `ARCameraFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Camera (Passthrough)'` | `com.unity.openxr.feature.arfoundation-meta-camera` | `XR_FB_passthrough` |
-| `ARMeshFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Meshing'` | `com.unity.openxr.feature.arfoundation-meta-mesh` | `XR_FB_spatial_entity XR_FB_scene XR_META_spatial_entity_mesh` |
+| `ARMeshFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Meshing'` | `com.unity.openxr.feature.arfoundation-meta-mesh` | `XR_FB_scene XR_FB_spatial_entity XR_META_spatial_entity_discovery` |
 | `AROcclusionFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Occlusion'` | `com.unity.openxr.feature.arfoundation-meta-occlusion` | `XR_META_environment_depth` |
-| `ARPlaneFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Planes'` | `com.unity.openxr.feature.arfoundation-meta-plane` | `XR_FB_spatial_entity XR_FB_scene XR_META_spatial_entity_discovery` |
+| `ARPlaneFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Planes'` | `com.unity.openxr.feature.arfoundation-meta-plane` | `XR_FB_scene XR_FB_spatial_entity XR_META_spatial_entity_discovery` |
 | `ARRaycastFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Raycasts'` | `com.unity.openxr.feature.arfoundation-meta-raycast` | `` |
 | `ARSessionFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Session'` | `com.unity.openxr.feature.arfoundation-meta-session` | `XR_FB_scene_capture` |
 | `BoundaryVisibilityFeature Android` | **ENABLED (`1`)** | `'Meta Quest: Boundary Visibility'` | `com.unity.openxr.feature.meta-boundary-visibility` | `XR_META_boundary_visibility` |
