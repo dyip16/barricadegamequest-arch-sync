@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T10:29:20-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8fac7361b06d7d461a5fb1cf76904a19e5f82b4f`
+- **Generated:** `2026-12-22T10:44:05-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `61f6b89f11a0ccfda37415030096a6f87ba1c674`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,34 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `61f6b89` — feat(xr): implement MT-128 per-player torso-fitted toolbelts, unheld gear visibility, comic nametags & all-6-weapon vertex grip alignment
+- **Commit SHA:** `61f6b89f11a0ccfda37415030096a6f87ba1c674`
+- **Timestamp:** `2026-12-22T10:44:00-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   9 +-
+ .../Data/Weapons/WeaponDef_FireExtinguisher.asset  |   2 +-
+ .../_Project/Data/Weapons/WeaponDef_Flaregun.asset |   2 +-
+ .../Data/Weapons/WeaponDef_Flashlight.asset        |   2 +-
+ .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   2 +-
+ .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |   2 +-
+ .../_Project/Data/Weapons/WeaponDef_Shotgun.asset  |   4 +-
+ ...8PlayerToolbeltsAndWeaponGripsQAVerification.cs | 338 ++++++++++++++++++
+ ...erToolbeltsAndWeaponGripsQAVerification.cs.meta |   2 +
+ .../Editor/WeaponDefinitionAssetGenerator.cs       |  20 +-
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   6 +-
+ .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |   2 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |  94 ++---
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       |   2 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 184 +++++-----
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         | 160 ++++-----
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 118 +++----
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      | 385 ++++++++++++++++++++-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 100 +++++-
+ 19 files changed, 1109 insertions(+), 325 deletions(-)
+```
 
 ### `8fac736` — chore(backlog): seed bl-138..bl-139 + upsert bl-130 10-min zero-token Chaos Audit Studio & fold WindowSafetyZone HBA2 fix into bl-123
 - **Commit SHA:** `8fac7361b06d7d461a5fb1cf76904a19e5f82b4f`
@@ -263,18 +291,5 @@
  ...izardNavigationAndHistoryQAVerification.cs.meta |   2 +
  .../Scripts/XR/MRSpaceSetupWizardController.cs     | 536 ++++++++++++++++++---
  4 files changed, 722 insertions(+), 65 deletions(-)
-```
-
-### `822f1cc` — feat(xr): implement MT-113 two-handed MR room & portal setup with wrist poke, bimanual edge drag & live ghost framing
-- **Commit SHA:** `822f1ccd7177d0a90530f80088341f84ceb7541b`
-- **Timestamp:** `2026-12-21T23:41:27-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            | 496 ++++++-------
- .../MT113MRTwoHandedMappingQAVerification.cs       | 342 +++++++++
- .../MT113MRTwoHandedMappingQAVerification.cs.meta  |   2 +
- .../Scripts/XR/MRSpaceSetupWizardController.cs     | 787 ++++++++++++++++++++-
- 4 files changed, 1358 insertions(+), 269 deletions(-)
 ```
 

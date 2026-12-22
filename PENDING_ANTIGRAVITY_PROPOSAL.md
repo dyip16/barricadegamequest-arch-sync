@@ -1,19 +1,35 @@
-# QA Gate MT-134 — 1-Click Quest Room Scan & Physical Trip-Hazard Obstacle Tracer (2026-12-22)
+# QA Gate Report — `MT-128` (`bl-128`)
 
-**Result: `RunQAGateMT134` 5/5 PASS** (headless, EXIT=0, 0 CS errors/warnings)
+- **Date:** 2026-12-22
+- **Ticket:** `bl-128` — Per-Player Torso-Fitted Toolbelts (Unheld Tools/Weapons Visible on Every Player), All-6-Weapon Grip Alignment Fix (Shotgun & Flaregun) & Comic-Font Player Nametags
+- **Status:** **PASS (`4/4`) + All Regression Gates PASS**
 
-| Check | Result | Details |
-|---|---|---|
-| T1 Android OpenXR flags | PASS | ARPlane / ARBoundingBox / ARMesh / ARRaycast = 1; OculusQuestFeature Android = 0; MetaHandTrackingAim & HandInteraction = 1 |
-| T2 1-click room scan import + Undo | PASS | 4-corner closed floor, 9 ft ceiling, 2 windows + 1 door, 2 obstacles; whole import = 1 Undo/Redo step; `[USE QUEST ROOM SCAN]` button present |
-| T3 Laser stops on furniture | PASS | Couch hit at 1.86 m vs floor 2.97 m; amber floor contour + 3D wireframe match bounds; collider-free trip-hazard badge; Coffee Table also blocks; Step 2 stamps through furniture blocked |
-| T4 Safe perimeter corner | PASS | Trigger on Couch placed the corner exactly 4.00 in outside |
-| T5 Simulator furniture | PASS | 6.5'×2.8'×2.7' Couch + 3.8'×2.0'×1.5' Coffee Table, collider-free |
+## Summary of Changes
+1. **Per-Player Torso-Fitted Toolbelts (`VRWaistToolbeltHolsterSystem.cs`, `CoLocatedPlayerRig.cs`):**
+   - Added explicit `ownerPlayerRig` tracking and `ResolveTorsoHeadAnchor()` / `SyncBeltPoseToTorsoImmediate()` on `VRWaistToolbeltHolsterSystem` so remote teammate and simulator bot belts never fall back to `Camera.main` or strand at `(0, 1.04, 0)`.
+   - Locked `isRemoteRigBelt` belts onto each owning `CoLocatedPlayerRig`'s torso XZ, calibrated waist Y, and torso yaw every `LateUpdate`, preserving `MT-131` local-owner duplicate hand/belt culling (`0` visible duplicate local renderers).
+   - Added `NetBeltUnheldMask`, `NetSlot2WeaponKind`, `SetBeltSlotHeldState(...)`, `IsBeltSlotVisiblyMounted(...)`, and `RefreshBeltHolsterGearVisuals()` so Slot 0 (Nail Gun), Slot 1 (Flashlight), and Slot 2 (owned Pistol / Shotgun / Flaregun) visibly render on every player/bot toolbelt when unheld and hide the instant drawn/held.
+2. **Comic-Font Overhead Player Nametags (`CoLocatedPlayerRig.cs`):**
+   - Added `EnsureOverheadNametag()` / `RefreshOverheadNametagText()` / `BillboardOverheadNametag()` routed through `RuntimeMaterialCache.ApplyOccludedTextMaterial(tm, useDisplayFont: true)` so every remote/bot overhead nametag renders in `BoardToDeath_Display` (Fredoka comic font) with `BarricadeGameQuest/Occluded3DText`, never stock `Arial`.
+3. **All-6-Weapon Vertex-Verified Grip Alignment (`WeaponDefinitionAssetGenerator.cs`, `WeaponPrefabBuilder.cs`, regenerated `WeaponDef_*.asset` & `Weapon_*.prefab`):**
+   - Measured exact Unity-space handle/grip vertex centroids for all 6 weapon FBXs relative to `StandardTacGlove` `R_Palm`/`L_Palm` bone midpoint (`(0, 0, 0.0735)`):
+     - `Weapon_NailGun`: `(0, -0.0310, -0.0054)`
+     - `Weapon_Revolver`: `(0, 0.0157, -0.0342)`
+     - `Weapon_Shotgun`: rear grip `(0, 0.0148, -0.0581)`, `Mesh_Pump` `ForegripPoint` `(0, 0.0901, 0.3056)`
+     - `Weapon_Flaregun`: `(0, -0.0061, -0.0397)` (fixes 2.06 cm / 0.81 in forward grip error)
+     - `Weapon_Flashlight`: `(0, 0.0037, -0.0290)`
+     - `Weapon_FireExtinguisher`: `(0, 0.4045, 0.0067)`
+   - Added `CoLocatedPlayerRig.AttachWeaponToHandAnchor(...)` using canonical inverse-attach math (`ComputeHeldWorldPose`) onto `CanonicalGlovePalmLocalOffset`.
+   - Regenerated all 6 `WeaponDef_*.asset` and `Weapon_*.prefab` assets.
 
-**Regression:** MT-121 7/7, MT-118 4/4, MT-116 5/5, MT-114 4/4, MT-113 5/5, MT-112 6/6, MT-131 4/4, MT-132 3/3, MT-110 4/4, Batch 4 10/10, MT-133 chaos PASS.
-
-**Pre-existing (not MT-134):** Hardening Batch A 4/5 — `HBA2_WindowSafetyZoneMinusZ outdoorIgnored=False` (same on baseline before MT-121).
-
-**On-device note:** Quest import uses live ARPlane/ARBoundingBox trackables; if none exist the wizard requests Quest Scene Capture (Space Setup). Real-headset behavior still needs verification in the `bl-119` APK pass.
-
-Next queued: `bl-128` (`MT-128`).
+## Headless Verification Gates
+- **`QA Gate MT-128` (`MT128PlayerToolbeltsAndWeaponGripsQAVerification.RunQAGateMT128`):** **PASS (4/4)**
+  - `T1`: 4 players at distinct positions/yaws all have active belts locked at `0.79 in` XZ (`<= 1.6 in`), `0.0°` yaw error, `0` belts stranded at origin.
+  - `T2`: Unheld Slot 0/1/2 gear visible on all 4 players, hides immediately on draw, restores on re-holster.
+  - `T3`: All 4 overhead nametags use `BoardToDeath_Display` + `BarricadeGameQuest/Occluded3DText`.
+  - `T4`: All 6 weapons align `0.000 in` palm-to-grip (`<= 0.47 in`), `0.000 in` grip centroid, `0.00°` barrel skew (`<= 2.0°`), and `0.000 in` Shotgun pump foregrip error.
+- **Regression Gates:**
+  - `MT-54` (`RunQAGateMT54`): **PASS (4/4)**
+  - `MT-131` (`RunQAGateMT131`): **PASS (4/4)**
+  - `MT-11` (`VerifyMT11SplitWeaponsAndAnchors`): **PASS (24/24)**
+  - `MT-110` (`RunQAGateMT110`): **PASS (4/4)**
