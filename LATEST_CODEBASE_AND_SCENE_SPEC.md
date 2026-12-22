@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `0750e116c799e65f3b60551ff57ebff07f443305`
-> - **Generated Timestamp:** `2026-12-22T08:57:58-05:00`
+> - **Parent Private Commit:** `18c5106169a700ba562b126e212a79c0f04f7e00`
+> - **Generated Timestamp:** `2026-12-22T09:02:50-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`210` Scripts)
+### 2.2 Complete C# Script API Specifications (`211` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -618,6 +618,14 @@ EditorBuildSettings:
   - `public static class MT131SingleLaserAndFloatingHandFixQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-131 (Single Laser & Floating Hand Fix)")] public static void RunQAGateMT131()`
+
+#### `Assets/_Project/Editor/MT132MRSetupZeroOcclusionAndBootOriginQAVerification.cs` (190 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR.ARFoundation`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT132MRSetupZeroOcclusionAndBootOriginQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-132 (MR Setup Zero-Occlusion & Boot Origin)")] public static void RunQAGateMT132()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3641,7 +3649,7 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2156 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2261 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3656,7 +3664,11 @@ EditorBuildSettings:
   - `public event Action<PlayspaceMode, SessionHeadsetPolicy> OnLaunchGateCompleted`
 - **Public / Serialized Fields & Properties:**
   - `public static SessionLaunchGateController Instance { get; private set; }`
-  - `[Header("Gate Placement")] public float panelDistanceMeters = 1.35f`
+  - `[Header("Gate Placement")] public const float GazeRecenterDistanceMeters = 1.22f`
+  - `public const float BehindPlayerDotThreshold = -0.10f`
+  - `public const float BehindPlayerHoldSeconds = 0.45f`
+  - `public const float FirstTrackedPoseTimeoutSeconds = 1.50f`
+  - `public float panelDistanceMeters = 1.35f`
   - `public float fallbackEyeHeightMeters = 1.48f`
   - `public bool autoOpenOnStart = true`
   - `[Header("Scene References (Auto-Resolved if Left Blank)")] public GameObject cabinLivingRoomLobbyRoot`
@@ -3715,6 +3727,7 @@ EditorBuildSettings:
   - `public int ActiveButtonCount { get; }`
   - `public bool IsControllerHelpOpen { get; }`
   - `public GameObject ControllerHelpPopup { get; }`
+  - `public Transform PanelRootTransform { get; }`
   - `public Light light`
   - `public float origIntensity`
   - `public bool origEnabled`
@@ -3741,6 +3754,7 @@ EditorBuildSettings:
   - `public void SimulateJoinerCalibrationComplete()`
   - `public void NavigateBack()`
   - `public void SetLobbyHeroTitleCardActive(bool visible, bool isFullVR = true)`
+  - `public bool EvaluateGazeRecenterWatchdog(float dt, bool snapImmediate = false)`
   - `public void SetControllerHelpVisible(bool visible)`
   - `public void ToggleControllerHelp()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `OnDisable`, `OnDestroy`
@@ -5114,7 +5128,7 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5326 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5365 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -5327,7 +5341,7 @@ EditorBuildSettings:
   - `public void ToggleControllerHelp()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (484 lines)
+#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (509 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR.ARFoundation`
 - **Types:**
@@ -5348,10 +5362,12 @@ EditorBuildSettings:
   - `public bool IsPassthroughActive { get; private set; }`
   - `public bool IsCameraAlphaPassthroughSafe { get; private set; }`
   - `public bool IsBootBlackVoidActive { get; }`
+  - `public bool IsSetupDepthOcclusionSuspended { get; }`
   - `public bool IsSubscribedToPlayspaceMode { get; }`
 - **Public / Protected / Internal Methods:**
   - `void SetPassthroughEnabled(bool enabled, ARCameraManager arCameraManager)`
   - `public void SetPassthroughEnabled(bool enabled, ARCameraManager arCameraManager)`
+  - `public void SetSetupDepthOcclusionSuspended(bool suspended)`
   - `public void SetFallbackFullVRSkybox(Material skyboxMat)`
   - `public void SetBootBlackVoid(bool active, Material fallbackFullVRSkybox = null, bool restoreSkyboxImmediately = true)`
   - `public void SetPassthroughProvider(IHeadsetPassthroughProvider provider)`

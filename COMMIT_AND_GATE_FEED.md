@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T08:57:58-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0750e116c799e65f3b60551ff57ebff07f443305`
+- **Generated:** `2026-12-22T09:02:50-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `18c5106169a700ba562b126e212a79c0f04f7e00`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `18c5106` — feat(xr): MT-132 MR Setup zero-occlusion suspension & origin-anchored boot gaze-recenter watchdog
+- **Commit SHA:** `18c5106169a700ba562b126e212a79c0f04f7e00`
+- **Timestamp:** `2026-12-22T09:02:46-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ ...etupZeroOcclusionAndBootOriginQAVerification.cs | 189 +++++++++++++++++++++
+ ...eroOcclusionAndBootOriginQAVerification.cs.meta |   2 +
+ .../Gameplay/SessionLaunchGateController.cs        | 115 ++++++++++++-
+ .../Scripts/XR/MRSpaceSetupWizardController.cs     |  47 ++++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  29 +++-
+ 6 files changed, 373 insertions(+), 13 deletions(-)
+```
 
 ### `0750e11` — feat(xr): MT-131 Camera Offset aimPose world transform, single active laser & local rig glove culling
 - **Commit SHA:** `0750e116c799e65f3b60551ff57ebff07f443305`
@@ -256,19 +271,5 @@
  .../_Project/Scripts/AI/ZombiePortalTraversal.cs   | 89 --------------------
  .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  2 +
  6 files changed, 113 insertions(+), 110 deletions(-)
-```
-
-### `dc55cc8` — feat(ui): MT-109 non-overlapping Wave HUD & DarkOak-framed Bonus Objective sub-banner slot
-- **Commit SHA:** `dc55cc85ff615313565d55b30664a970da375e51`
-- **Timestamp:** `2026-12-21T22:10:14-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   2 +-
- .../Editor/MT18BonusObjectivesVerification.cs      | 210 ++++++++++++++++++++-
- .../Scripts/Gameplay/BonusObjectiveManager.cs      | 130 ++++++++++---
- .../Gameplay/MainGameplayMatchController.cs        |  88 +++++++--
- .../Scripts/UI/DarkOakPlankFrameBuilder.cs         |   1 +
- 5 files changed, 384 insertions(+), 47 deletions(-)
 ```
 
