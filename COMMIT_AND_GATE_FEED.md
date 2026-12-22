@@ -1,14 +1,28 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T07:32:27-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `36af0dd8d37e2a364e7a12befb6b702c8f82ced1`
+- **Generated:** `2026-12-22T08:49:50-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `119dcf13a9e979740c6b62ebe83293e821f1c892`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M unity/Assets/Settings/Mobile_RPAsset.asset
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
+ M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `119dcf1` — chore(backlog): prioritize bl-131..bl-133 single-laser/floating-hand fix, MR setup zero-occlusion/boot-origin fix & BGQ Beta Tester MR chaos audit
+- **Commit SHA:** `119dcf13a9e979740c6b62ebe83293e821f1c892`
+- **Timestamp:** `2026-12-22T08:49:44-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 38 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 34 insertions(+), 4 deletions(-)
+```
 
 ### `36af0dd` — chore(backlog): add bl-130 dashboard restart/stop controls and unified app/dashboard version display
 - **Commit SHA:** `36af0dd8d37e2a364e7a12befb6b702c8f82ced1`
@@ -254,27 +268,5 @@
  .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  20 +-
  .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 601 ++++++++++++++++++++-
  5 files changed, 958 insertions(+), 21 deletions(-)
-```
-
-### `0a67381` — fix(rendering): MT-107 add stereo-safe SurfaceDecalAlpha shader and eliminate opaque white decal quads
-- **Commit SHA:** `0a67381cd881f3807e7214618e277d16a6a6f3ad`
-- **Timestamp:** `2026-12-21T21:55:16-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            | 449 +--------------------
- .../Art/Textures/Decals/decal_bullet_hole.png.meta |   2 +-
- .../Decals/decal_extinguisher_smudge.png.meta      |   2 +-
- .../Art/Textures/Decals/decal_fire_burn.png.meta   |   2 +-
- .../Textures/Decals/decal_flare_scorch.png.meta    |   2 +-
- .../Art/Textures/Decals/decal_nail_hole.png.meta   |   2 +-
- .../Textures/Decals/decal_pinata_jelly.png.meta    |   2 +-
- .../MT107SurfaceDecalTransparencyQAVerification.cs | 281 +++++++++++++
- ...7SurfaceDecalTransparencyQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/SurfaceDecalManager.cs        |  53 ++-
- .../_Project/Shaders/SurfaceDecalAlpha.shader      | 105 +++++
- .../_Project/Shaders/SurfaceDecalAlpha.shader.meta |  10 +
- unity/ProjectSettings/GraphicsSettings.asset       |   1 +
- 13 files changed, 453 insertions(+), 460 deletions(-)
 ```
 
