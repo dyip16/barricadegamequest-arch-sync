@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `2c63fd5978b1bc3e88df8f038a9ae65cdd98c7e3`
-> - **Generated Timestamp:** `2026-12-22T07:02:12-05:00`
+> - **Parent Private Commit:** `ddf6e9bd4215cd91d3c4a3b03b66785119339a9c`
+> - **Generated Timestamp:** `2026-12-22T07:14:26-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents

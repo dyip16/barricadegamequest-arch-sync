@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T07:02:12-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2c63fd5978b1bc3e88df8f038a9ae65cdd98c7e3`
+- **Generated:** `2026-12-22T07:14:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ddf6e9bd4215cd91d3c4a3b03b66785119339a9c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ddf6e9b` — chore(backlog): add bl-129 dashboard 1-click APK/PCVR build path & log fix before bl-119
+- **Commit SHA:** `ddf6e9bd4215cd91d3c4a3b03b66785119339a9c`
+- **Timestamp:** `2026-12-22T07:14:21-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 504 ++++++++++++++++++++++++------------------------
+ 1 file changed, 257 insertions(+), 247 deletions(-)
+```
 
 ### `2c63fd5` — feat(ui): implement MT-120 half-size lowered inward-folded lobby pods, red [X] closeable controller help & host room-setup controls toggle
 - **Commit SHA:** `2c63fd5978b1bc3e88df8f038a9ae65cdd98c7e3`
@@ -284,15 +294,5 @@
  unity/Assets/link.xml.meta                         |   7 +
  unity/ProjectSettings/ProjectSettings.asset        |   5 +-
  14 files changed, 706 insertions(+), 197 deletions(-)
-```
-
-### `28ed75e` — chore(backlog): upsert bl-110 Quest 3S level0 crash fix & USE_SCENE manifest + bl-111 clean-cache APK & live boot gate
-- **Commit SHA:** `28ed75e83d8553330fc62a39429bf07ec5455f66`
-- **Timestamp:** `2026-12-21T21:30:16-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
 ```
 
