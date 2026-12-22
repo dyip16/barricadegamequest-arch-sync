@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T10:27:43-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2a79cf5a189c2571e81167743abc5bce5ed046f0`
+- **Generated:** `2026-12-22T10:29:14-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `8fac7361b06d7d461a5fb1cf76904a19e5f82b4f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `8fac736` — chore(backlog): seed bl-138..bl-139 + upsert bl-130 10-min zero-token Chaos Audit Studio & fold WindowSafetyZone HBA2 fix into bl-123
+- **Commit SHA:** `8fac7361b06d7d461a5fb1cf76904a19e5f82b4f`
+- **Timestamp:** `2026-12-22T10:29:10-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+```
 
 ### `2a79cf5` — chore(backlog): seed bl-138..bl-139 + upsert bl-130 10-min zero-token Chaos Audit Studio & fold WindowSafetyZone HBA2 fix into bl-123
 - **Commit SHA:** `2a79cf5a189c2571e81167743abc5bce5ed046f0`
@@ -266,21 +276,5 @@
  .../MT113MRTwoHandedMappingQAVerification.cs.meta  |   2 +
  .../Scripts/XR/MRSpaceSetupWizardController.cs     | 787 ++++++++++++++++++++-
  4 files changed, 1358 insertions(+), 269 deletions(-)
-```
-
-### `089c0c5` — feat(xr): implement MT-112 MR zero-blackout walking & 3-mode non-blocking MR Wizard window
-- **Commit SHA:** `089c0c528d8cba557b8860bd0ff070817f2af8fc`
-- **Timestamp:** `2026-12-21T23:35:35-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...112MRZeroBlackoutAndPanelModesQAVerification.cs | 325 +++++++++++++++
- ...ZeroBlackoutAndPanelModesQAVerification.cs.meta |   2 +
- .../Gameplay/SessionLaunchGateController.cs        |  16 +-
- .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |  60 ++-
- .../Scripts/XR/MRSpaceSetupWizardController.cs     | 436 +++++++++++++++++++--
- .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |  24 +-
- 7 files changed, 825 insertions(+), 42 deletions(-)
 ```
 
