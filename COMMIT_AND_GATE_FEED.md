@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T09:06:51-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `55f552bb42f6db3420c424708c9ee81975401d79`
+- **Generated:** `2026-12-22T09:22:27-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c509de0318cb5058ce105e2cd3316513c31a2ac2`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c509de0` — chore(backlog): consolidate bl-121..bl-137 into 8 file-aligned todo turns to minimize token & recompile overhead
+- **Commit SHA:** `c509de0318cb5058ce105e2cd3316513c31a2ac2`
+- **Timestamp:** `2026-12-22T09:22:23-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 94 ++++++++++++++++++++++---------------------------
+ 1 file changed, 42 insertions(+), 52 deletions(-)
+```
 
 ### `55f552b` — feat(qa): MT-133 BGQ Beta Tester autonomous MR playspace chaos fuzzing bot & defect audit
 - **Commit SHA:** `55f552bb42f6db3420c424708c9ee81975401d79`
@@ -259,15 +269,5 @@
 ```text
  docs/project-state.json | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
-```
-
-### `9f26438` — chore(state): update bl-111 in_progress (APK built & gates passed, awaiting Quest 3S ADB auth) & restore bl-106/bl-110 done
-- **Commit SHA:** `9f26438f4aac93feed8f392e0dc83a1591a0cae6`
-- **Timestamp:** `2026-12-21T22:48:41-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 32 ++++++++++++++++++++++++--------
- 1 file changed, 24 insertions(+), 8 deletions(-)
 ```
 
