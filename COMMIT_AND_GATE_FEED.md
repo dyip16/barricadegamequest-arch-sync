@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T10:06:16-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `32ac976b19a1fe2b822d30a71e4f735fc1bffe56`
+- **Generated:** `2026-12-22T10:27:43-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2a79cf5a189c2571e81167743abc5bce5ed046f0`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2a79cf5` — chore(backlog): seed bl-138..bl-139 + upsert bl-130 10-min zero-token Chaos Audit Studio & fold WindowSafetyZone HBA2 fix into bl-123
+- **Commit SHA:** `2a79cf5a189c2571e81167743abc5bce5ed046f0`
+- **Timestamp:** `2026-12-22T10:27:40-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 36 ++++++++++++++++++++++++++++--------
+ 1 file changed, 28 insertions(+), 8 deletions(-)
+```
 
 ### `32ac976` — feat(xr): implement MT-134 1-click Quest room scan import (ARPlane/BoundingBox/Mesh/Raycast Android) & physical trip-hazard laser blocking with amber 3D outline tracer
 - **Commit SHA:** `32ac976b19a1fe2b822d30a71e4f735fc1bffe56`
@@ -272,15 +282,5 @@
  .../Scripts/XR/MRSpaceSetupWizardController.cs     | 436 +++++++++++++++++++--
  .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |  24 +-
  7 files changed, 825 insertions(+), 42 deletions(-)
-```
-
-### `2c26075` — chore(backlog): add bl-117 45ft finger-pinch laser magnetism, bl-118 Editor MR playtest simulator & bl-119 Quest APK gate
-- **Commit SHA:** `2c260759b0c9db219545bf1ab1b288f5ff5bcdd0`
-- **Timestamp:** `2026-12-21T23:24:51-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
 ```
 
