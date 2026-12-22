@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T22:10:19-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `dc55cc85ff615313565d55b30664a970da375e51`
+- **Generated:** `2026-12-21T22:48:24-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7a8c2b93759cee2ecc7a23d1eec8e3e130a09ae1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7a8c2b9` — fix(quest): MT-111 extract PortalEntryAnchor.cs to clear embedded MonoScript, add tools:replace manifest fix & rebuild clean-cache Quest APK
+- **Commit SHA:** `7a8c2b93759cee2ecc7a23d1eec8e3e130a09ae1`
+- **Timestamp:** `2026-12-21T22:48:20-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../Editor/QuestAndroidManifestPostProcessor.cs    |  8 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 25 ++----
+ .../_Project/Scripts/AI/PortalEntryAnchor.cs       | 97 ++++++++++++++++++++++
+ .../_Project/Scripts/AI/PortalEntryAnchor.cs.meta  |  2 +
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   | 89 --------------------
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |  2 +
+ 6 files changed, 113 insertions(+), 110 deletions(-)
+```
 
 ### `dc55cc8` — feat(ui): MT-109 non-overlapping Wave HUD & DarkOak-framed Bonus Objective sub-banner slot
 - **Commit SHA:** `dc55cc85ff615313565d55b30664a970da375e51`
@@ -321,21 +336,5 @@
  ...6MRMultiRoomWallOcclusionQAVerification.cs.meta |   2 +
  .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 521 ++++++++++++++++-----
  4 files changed, 705 insertions(+), 109 deletions(-)
-```
-
-### `59764aa` — feat(xr): MT-95 multi-room & hallway MR schema, wizard mapping & NGO layout sync
-- **Commit SHA:** `59764aab08a101716e3e46be4bd15a46a115bdb6`
-- **Timestamp:** `2026-12-21T16:44:15-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   5 +-
- .../MT95MRMultiRoomWizardAndSyncQAVerification.cs  | 406 +++++++++++++++
- ...5MRMultiRoomWizardAndSyncQAVerification.cs.meta |   2 +
- .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  | 178 ++++++-
- .../Scripts/XR/MRSpaceSetupWizardController.cs     | 556 ++++++++++++++++++---
- .../_Project/Scripts/XR/RoomPortalManager.cs       |  48 +-
- .../_Project/Scripts/XR/RoomProfilePersistence.cs  | 154 ++++++
- 7 files changed, 1252 insertions(+), 97 deletions(-)
 ```
 

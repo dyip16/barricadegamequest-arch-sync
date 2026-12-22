@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `dc55cc85ff615313565d55b30664a970da375e51`
-> - **Generated Timestamp:** `2026-12-21T22:10:19-05:00`
+> - **Parent Private Commit:** `7a8c2b93759cee2ecc7a23d1eec8e3e130a09ae1`
+> - **Generated Timestamp:** `2026-12-21T22:48:24-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`198` Scripts)
+### 2.2 Complete C# Script API Specifications (`199` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1132,7 +1132,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Capture 4 Playspace Theme Screenshots", false, 72)] public static void CaptureAllPlayspaceThemes()`
 
-#### `Assets/_Project/Editor/QuestAndroidManifestPostProcessor.cs` (145 lines)
+#### `Assets/_Project/Editor/QuestAndroidManifestPostProcessor.cs` (151 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Imports:** `System`, `System.IO`, `System.Linq`, `System.Xml.Linq`, `UnityEditor.Android`, `UnityEngine`
 - **Types:**
@@ -1290,6 +1290,23 @@ EditorBuildSettings:
   - `public void StepWanderUpdate(float dt)`
   - `public bool IsWaypointClearOfStaticObstacles(Vector3 candidateWorld, float minClearanceXZ)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
+
+#### `Assets/_Project/Scripts/AI/PortalEntryAnchor.cs` (98 lines)
+- **Namespace:** `BarricadeGameQuest.AI`
+- **Key Imports:** `BarricadeGameQuest.XR`
+- **Types:**
+  - `public class PortalEntryAnchor : MonoBehaviour`
+- **Public / Serialized Fields & Properties:**
+  - `public static readonly List<PortalEntryAnchor> AllPortals = new List<PortalEntryAnchor>()`
+  - `public bool isDoor`
+  - `public float portalWidthMeters = 1.25f`
+  - `public float sillHeightMeters = 0.95f`
+  - `public Vector3 inwardDirection = Vector3.back`
+  - `public Vector3 WorldInwardDirection { get; }`
+  - `public Vector3 ExteriorApproachPoint { get; }`
+  - `public Vector3 SillTopPoint { get; }`
+  - `public Vector3 InteriorLandingPoint { get; }`
+- **Lifecycle Hooks Implemented:** `OnEnable`, `OnDisable`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/AI/SquirtsWornFaceProxy.cs` (480 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
@@ -1575,26 +1592,16 @@ EditorBuildSettings:
   - `public void Begin(float duration)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnDestroy`, `FixedUpdate`, `LateUpdate`, `Update`
 
-#### `Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs` (498 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs` (409 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class ZombieGroundProbe`
-  - `public class PortalEntryAnchor : MonoBehaviour`
   - `public class ZombiePortalTraversal : MonoBehaviour`
 - **Events:**
   - `public event Action<PortalEntryAnchor> OnPortalTraversalStarted`
   - `public event Action<PortalEntryAnchor> OnPortalTraversalCompleted`
 - **Public / Serialized Fields & Properties:**
-  - `public static readonly List<PortalEntryAnchor> AllPortals = new List<PortalEntryAnchor>()`
-  - `public bool isDoor`
-  - `public float portalWidthMeters = 1.25f`
-  - `public float sillHeightMeters = 0.95f`
-  - `public Vector3 inwardDirection = Vector3.back`
-  - `public Vector3 WorldInwardDirection { get; }`
-  - `public Vector3 ExteriorApproachPoint { get; }`
-  - `public Vector3 SillTopPoint { get; }`
-  - `public Vector3 InteriorLandingPoint { get; }`
   - `[Header("Window Climb Tuning")] public float baseClimbDurationSeconds = 1.4f`
   - `public float climbTriggerDistanceMeters = 0.85f`
   - `public float archetypeSpeedMultiplier = 1.0f`
@@ -1608,7 +1615,7 @@ EditorBuildSettings:
   - `public bool TryBeginPortalEntry(PortalEntryAnchor portal)`
   - `public void StepTraversalFixedUpdate(float dt)`
   - `public void ResetForPoolReuse()`
-- **Lifecycle Hooks Implemented:** `OnEnable`, `OnDisable`, `OnDestroy`, `Awake`, `FixedUpdate`
+- **Lifecycle Hooks Implemented:** `Awake`, `FixedUpdate`
 
 #### `Assets/_Project/Scripts/Audio/AudioOcclusionProbe.cs` (396 lines)
 - **Namespace:** `BarricadeGameQuest.Audio`
@@ -2452,7 +2459,7 @@ EditorBuildSettings:
   - `public static GameObject CreateFallbackModularCrate(Vector3 position, GameObject[] furniturePool)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (2420 lines)
+#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (2422 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -6734,7 +6741,7 @@ EditorBuildSettings:
 
 ## 4. Scene Hierarchies & Component Wiring
 
-### Scene: `Assets/_Project/Scenes/MainGameplay.unity` (`325` GameObjects, `49` PrefabInstances, `1482` YAML Objects)
+### Scene: `Assets/_Project/Scenes/MainGameplay.unity` (`325` GameObjects, `49` PrefabInstances, `1481` YAML Objects)
 - **RenderSettings:** `m_SkyboxMaterial=Assets/_Project/Art/Materials/Cabin/mat_evening_sunset_skybox.mat`, `m_Fog=0`, `m_AmbientMode=1`
 - **Hierarchy & Component Wiring:**
   - **`AudioVFXAndProfilerRoot`** — `ComicAudioManager`, `EnvironmentAcousticsController`, `BGMusicManager`, `DualModeVFXManager`, `VFXAndEntityPoolManager`, `SurfaceDecalManager`, `QuestPerformanceProfilerHUD`
