@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `edf32da39dcd4fdd093c94592f3e8ef964cb3f41`
-> - **Generated Timestamp:** `2026-12-21T23:51:56-05:00`
+> - **Parent Private Commit:** `9bfdf64bff26abc3ee4aa981925373fd0ba93da4`
+> - **Generated Timestamp:** `2026-12-21T23:58:12-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`203` Scripts)
+### 2.2 Complete C# Script API Specifications (`204` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -568,6 +568,14 @@ EditorBuildSettings:
   - `public static class MT115MRPerimeterDirectEditQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("Board to Death MR/QA/Run QA Gate MT-115 (Step 1 Direct Perimeter Editing)")] public static void RunQAGateMT115()`
+
+#### `Assets/_Project/Editor/MT116MRSnapTapeAndPortalEditQAVerification.cs` (252 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT116MRSnapTapeAndPortalEditQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("Board to Death MR/QA/Run QA Gate MT-116 (Passthrough Precision & Direct Portal Erase)")] public static void RunQAGateMT116()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4965,7 +4973,7 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (4013 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5238 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -4973,6 +4981,7 @@ EditorBuildSettings:
   - `public class MRSpaceSetupWizardController : MonoBehaviour`
   - `MRSpaceSetupWizardController.private struct WizardHistorySnapshot`
   - `MRSpaceSetupWizardController.private struct PooledPostVisual`
+  - `MRSpaceSetupWizardController.private struct PooledDimensionBadge`
 - **Enums:**
   - `public enum MRSpaceSetupStep { Inactive = 0, MapFloorBounds = 1, StampWindowsAndDoors = 2, PlaceSharedMirror = 3 }`
   - `public enum MRWizardDockMode { LecternFollow = 0, PinnedInWorld = 1, WristDocked = 2 }`
@@ -5014,6 +5023,11 @@ EditorBuildSettings:
   - `public const float CornerPostWidthMeters = 0.089f`
   - `public const float CornerPostHeightMeters = 0.254f`
   - `public const float MidpointSplitMinEdgeLengthMeters = 0.61f`
+  - `public const float GhostWallRibbonHeightMeters = 1.07f`
+  - `public const float BaseboardStripHeightMeters = 0.254f`
+  - `public const float Snap90AngleToleranceDegrees = 7.0f`
+  - `public const float LoopCloseMagnetRadiusMeters = 0.254f`
+  - `public const float PortalNudgeStepMeters = 0.1524f`
   - `[Header("Dependencies (Auto-Resolved if Left Blank)")] public MRRoomBoundaryMeshBuilder boundaryBuilder`
   - `public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
@@ -5035,6 +5049,20 @@ EditorBuildSettings:
   - `public int HoveredStep1EdgeIndex { get; private set; } = -1`
   - `public int ActiveCornerPostVisualCount { get; }`
   - `public int ActiveMidpointHandleVisualCount { get; }`
+  - `public bool Snap90Enabled { get; private set; } = true`
+  - `public bool IsCellLoopClosed { get; }`
+  - `public bool IsAimingAtStartCornerClose { get; private set; }`
+  - `public bool IsAimingCeilingSampleMode { get; private set; }`
+  - `public bool IsStep2ErasePortalMode { get; private set; }`
+  - `public string SelectedPortalId { get; private set; } = ""`
+  - `public string HoveredPortalId { get; private set; } = ""`
+  - `public bool HoveredPortalIsInteriorPassage { get; private set; }`
+  - `public GameObject GhostWallRibbonVisual { get; }`
+  - `public GameObject Step2GhostPortalVisual { get; }`
+  - `public bool IsStep2GhostPortalValid { get; private set; }`
+  - `public string LastStep2GhostLabel { get; private set; } = ""`
+  - `public string LastMirrorClearanceLabel { get; private set; } = ""`
+  - `public int ActiveDimensionBadgeCount { get; }`
   - `public RoomAnchorProfile WorkingProfile { get; }`
   - `public bool IsWizardActive { get; }`
   - `public bool IsMirrorPreviewValid { get; }`
@@ -5067,11 +5095,14 @@ EditorBuildSettings:
   - `public Quaternion mirrorLocalRot`
   - `public bool isMirrorValid`
   - `public List<int> openLoopCells`
+  - `public List<int> closedLoopCells`
   - `public GameObject go`
   - `public Renderer renderer`
   - `public MaterialPropertyBlock mpb`
   - `public int cellIndex`
   - `public int itemIndex`
+  - `public GameObject go`
+  - `public TextMesh textMesh`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public void RecenterXROriginForMR()`
@@ -5092,6 +5123,17 @@ EditorBuildSettings:
   - `public bool BeginAdditionalRoomCell(bool isHallway, string customLabel = null)`
   - `public bool SelectMappingCell(int cellIndex)`
   - `public bool AddFloorCorner(Vector2 cornerXZ)`
+  - `public bool IsCellLoopClosedAt(int cellIndex)`
+  - `public void ToggleSnap90()`
+  - `public void SetSnap90Enabled(bool enabled)`
+  - `public Vector2 ApplySnap90ToFloorPoint(Vector2 candidateXZ, out bool didSnap)`
+  - `public bool TryCloseActiveCellLoop()`
+  - `public static float ComputePolygonAreaSqMeters(IReadOnlyList<Vector2> poly)`
+  - `public static string FormatAreaAsImperialSqFt(float sqMeters)`
+  - `public void CycleCeilingHeightPreset()`
+  - `public void ToggleAimCeilingMode()`
+  - `public bool SampleCeilingHeightAtWorldY(float ceilingWorldY)`
+  - `public float GetActiveCellWallHeightMeters()`
   - `public bool IsCellLoopOpen(int cellIndex)`
   - `public void SetStep1EditTool(MRStep1EditTool tool)`
   - `public List<Vector2> GetCellPolygonByIndex(int cellIndex)`
@@ -5108,6 +5150,14 @@ EditorBuildSettings:
   - `public void ClearCorners()`
   - `public bool AdvanceToStep2()`
   - `public void SelectStampKind(PortalKind kind, WindowStyleKind style = WindowStyleKind.MultiPane)`
+  - `public void SetStep2ErasePortalMode(bool enabled)`
+  - `public bool TryFindStampedPortalAtPoint(Vector3 worldPoint, float maxDistanceMeters, out string id, out bool isInteriorPassage)`
+  - `public bool RemoveWorkingPortalById(string portalId)`
+  - `public bool RemoveWorkingInteriorPassageById(string passageId)`
+  - `public bool SlidePortalAlongWall(string portalId, Vector3 targetWorldPos, bool recordUndo = true)`
+  - `public bool NudgeSelectedPortalSize(float deltaWidthMeters, float deltaHeightMeters, string portalIdOverride = null)`
+  - `public bool TryPreviewStep2GhostPortal(Vector3 wallHit, out bool isValid)`
+  - `public BreachPortalData StampPresetPortalAtWallPoint(Vector3 wallHit, PortalKind? kindOverride = null, WindowStyleKind? styleOverride = null)`
   - `public BreachPortalData StampPortalFromTwoCorners( PortalKind kind, Vector3 bottomLeftWorld, Vector3 topRightWorld, WindowStyleKind style = WindowStyleKind.MultiPane)`
   - `public MRInteriorPassageData? StampInteriorPassageFromTwoCorners(Vector3 bottomLeftWorld, Vector3 topRightWorld)`
   - `public bool UndoLastInteriorPassage()`
@@ -5341,7 +5391,7 @@ EditorBuildSettings:
   - `public void ClearGeneratedRoom()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (602 lines)
+#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (635 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -5401,6 +5451,8 @@ EditorBuildSettings:
   - `public void RegisterDetectedPortal(string anchorId, PortalKind kind, Vector3 worldPos, Quaternion worldRot, Vector2 sizeMeters)`
   - `public void SetPopUpShopLocation(Vector3 worldPos, Quaternion worldRot)`
   - `public void ClearSpawnedVisualsOnly()`
+  - `public bool RemovePortalById(string portalId, bool saveToDisk = true)`
+  - `public bool RemoveInteriorPassageById(string passageId, bool saveToDisk = true)`
   - `public void ClearAllPortals()`
   - `public void SaveProfile()`
   - `public bool LoadSavedProfile()`

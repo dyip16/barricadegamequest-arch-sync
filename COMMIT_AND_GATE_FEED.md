@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T23:51:56-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `edf32da39dcd4fdd093c94592f3e8ef964cb3f41`
+- **Generated:** `2026-12-21T23:58:12-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `9bfdf64bff26abc3ee4aa981925373fd0ba93da4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `9bfdf64` — feat(xr): MT-116 Passthrough precision (3.5ft ghost ribbon, 90deg snap, loop lock, Imperial tape & portal erase/slide)
+- **Commit SHA:** `9bfdf64bff26abc3ee4aa981925373fd0ba93da4`
+- **Timestamp:** `2026-12-21T23:58:08-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    7 +-
+ .../MT116MRSnapTapeAndPortalEditQAVerification.cs  |  251 ++++
+ ...16MRSnapTapeAndPortalEditQAVerification.cs.meta |    2 +
+ .../Scripts/XR/MRSpaceSetupWizardController.cs     | 1333 +++++++++++++++++++-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |   33 +
+ 5 files changed, 1569 insertions(+), 57 deletions(-)
+```
 
 ### `edf32da` — feat(xr): MT-115 Step 1 direct perimeter editing (erase corner/line, move/split, cell tabs & delete)
 - **Commit SHA:** `edf32da39dcd4fdd093c94592f3e8ef964cb3f41`
@@ -266,19 +280,5 @@
  .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |     5 +
  .../Scripts/Audio/VIPRadioInteractiveTuner.cs      |    25 +-
  11 files changed, 28351 insertions(+), 27922 deletions(-)
-```
-
-### `5d270f6` — fix(typography): MT-102 watertight multi-hole Fredoka 3D glyph tessellation & per-glyph GPU coverage gate
-- **Commit SHA:** `5d270f6292a0b0cb19f5d531484656498dbe402c`
-- **Timestamp:** `2026-12-21T17:57:15-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/build_fredoka_3d_glyph_atlas.py        | 388 +++++++++++++--------
- docs/project-state.json                            |   8 +-
- .../MT69CustomComicHorrorFontsQAVerification.cs    | 164 ++++++++-
- .../Resources/Fonts/Fredoka3DGlyphContours.json    |   2 +-
- .../_Project/Scripts/UI/Fredoka3DMeshText.cs       | 100 ++++++
- 5 files changed, 518 insertions(+), 144 deletions(-)
 ```
 
