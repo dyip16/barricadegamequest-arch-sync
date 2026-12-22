@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T07:23:06-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a1f5fb5401fdd8612fa4008447f5e355f2881fae`
+- **Generated:** `2026-12-22T07:32:21-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `36af0dd8d37e2a364e7a12befb6b702c8f82ced1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `36af0dd` — chore(backlog): add bl-130 dashboard restart/stop controls and unified app/dashboard version display
+- **Commit SHA:** `36af0dd8d37e2a364e7a12befb6b702c8f82ced1`
+- **Timestamp:** `2026-12-22T07:32:17-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+```
 
 ### `a1f5fb5` — fix(devops): implement MT-129 dashboard Unity/ADB path resolution, pre-flight build log & atomic APK swap
 - **Commit SHA:** `a1f5fb5401fdd8612fa4008447f5e355f2881fae`
@@ -266,19 +276,5 @@
  .../_Project/Shaders/SurfaceDecalAlpha.shader.meta |  10 +
  unity/ProjectSettings/GraphicsSettings.asset       |   1 +
  13 files changed, 453 insertions(+), 460 deletions(-)
-```
-
-### `ccb8e17` — fix(networking): MT-106 keep pooled NetworkObject zombies at scene root to eliminate NGO SpawnStateException
-- **Commit SHA:** `ccb8e17089d5d9a3bdc639787e22af3253599b0b`
-- **Timestamp:** `2026-12-21T21:52:07-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            | 580 ++++++++++-----------
- .../MT16NetworkedWaveAndCombatVerification.cs      |  88 +++-
- .../MT22ObjectPoolingAndLightCapVerification.cs    |  31 +-
- .../Scripts/Core/VFXAndEntityPoolManager.cs        |  75 ++-
- .../Gameplay/MainGameplayMatchController.cs        |  10 +
- 5 files changed, 452 insertions(+), 332 deletions(-)
 ```
 
