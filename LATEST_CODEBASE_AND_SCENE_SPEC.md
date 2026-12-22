@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `119dcf13a9e979740c6b62ebe83293e821f1c892`
-> - **Generated Timestamp:** `2026-12-22T08:50:06-05:00`
+> - **Parent Private Commit:** `0750e116c799e65f3b60551ff57ebff07f443305`
+> - **Generated Timestamp:** `2026-12-22T08:57:58-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`209` Scripts)
+### 2.2 Complete C# Script API Specifications (`210` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -610,6 +610,14 @@ EditorBuildSettings:
   - `public static class MT120LobbyPodErgonomicsAndHelpQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-120 (Lobby Pod Ergonomics & Closeable Help)")] public static void RunQAGateMT120()`
+
+#### `Assets/_Project/Editor/MT131SingleLaserAndFloatingHandFixQAVerification.cs` (238 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT131SingleLaserAndFloatingHandFixQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-131 (Single Laser & Floating Hand Fix)")] public static void RunQAGateMT131()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4721,7 +4729,7 @@ EditorBuildSettings:
   - `public Quaternion ComputeStabilizedRotation(Quaternion rawHeadRotation)`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs` (1111 lines)
+#### `Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs` (1144 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -4814,7 +4822,7 @@ EditorBuildSettings:
   - `public bool EvaluateProximitySafetyRing(float cooldownSeconds = 1.25f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (778 lines)
+#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (843 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Hands`
 - **Types:**
@@ -4824,7 +4832,8 @@ EditorBuildSettings:
   - `[Tooltip("When enabled, configures TrackedPoseDriver (UpdateAndBeforeRender) bound to OpenXR gripPose.")] public bool applyLocalPoseFromXR = true`
   - `[Header("Valve Index Knuckles Grip Tuning")] [Range(0.1f, 0.9f)] public float gripPressThreshold = 0.45f`
   - `[Range(0.05f, 0.8f)] public float gripReleaseThreshold = 0.25f`
-  - `[Header("MT-117 Bare-Hand Pinch Hysteresis")] public float indexPinchPressMeters = 0.022f`
+  - `[Header("MT-117 Bare-Hand Pinch Hysteresis")] public const float MaxAimOriginDriftMeters = 0.18f`
+  - `public float indexPinchPressMeters = 0.022f`
   - `public float indexPinchReleaseMeters = 0.032f`
   - `public float middlePinchPressMeters = 0.024f`
   - `public float middlePinchReleaseMeters = 0.034f`
@@ -4871,6 +4880,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public void ConfigureDefaultSerializedActions()`
   - `public void EnsureInputActionsAndPoseDriver()`
+  - `public bool EvaluateTrackingLocalAimPose( Vector3 localAimPos, Quaternion localAimRot, out Vector3 worldOrigin, out Vector3 worldDirection)`
   - `public Ray GetStabilizedAimRay()`
   - `public void InjectSimulatedHandTrackingFrame( Vector3 aimWorldOrigin, Vector3 aimWorldDirection, float indexThumbApertureMeters, float middleThumbApertureMeters = 0.08f, Vector3? indexTipWorldPos = null)`
   - `public void ClearSimulatedHandTrackingOverride()`
@@ -4879,9 +4889,9 @@ EditorBuildSettings:
   - `public float GetNormalizedFingerCurl(int fingerIndex)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (378 lines)
+#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (421 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.UI`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`
 - **Types:**
   - `public class DevRoomVRPointerInteractor : MonoBehaviour`
   - `DevRoomVRPointerInteractor.private struct HandPointerState`
@@ -4906,6 +4916,8 @@ EditorBuildSettings:
   - `public Vector3 stabilizedDir`
   - `public bool hasStabilizedDir`
   - `public float pinchLockRemaining`
+  - `public LineRenderer LeftRay { get; }`
+  - `public LineRenderer RightRay { get; }`
 - **Public / Protected / Internal Methods:**
   - `public bool EvaluateHandPointerForTest(Transform handTf, CrossPlatformVRInput input, bool isLeft, float dt)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
@@ -5102,7 +5114,7 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5278 lines)
+#### `Assets/_Project/Scripts/XR/MRSpaceSetupWizardController.cs` (5326 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**

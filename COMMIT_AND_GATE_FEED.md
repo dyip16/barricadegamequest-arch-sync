@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T08:50:06-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `119dcf13a9e979740c6b62ebe83293e821f1c892`
+- **Generated:** `2026-12-22T08:57:58-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0750e116c799e65f3b60551ff57ebff07f443305`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0750e11` — feat(xr): MT-131 Camera Offset aimPose world transform, single active laser & local rig glove culling
+- **Commit SHA:** `0750e116c799e65f3b60551ff57ebff07f443305`
+- **Timestamp:** `2026-12-22T08:57:55-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ ...1SingleLaserAndFloatingHandFixQAVerification.cs | 237 +++++++++++++++++++++
+ ...leLaserAndFloatingHandFixQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  45 +++-
+ .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |  83 +++++++-
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  59 ++++-
+ .../Scripts/XR/MRSpaceSetupWizardController.cs     |  88 ++++++--
+ 7 files changed, 473 insertions(+), 45 deletions(-)
+```
 
 ### `119dcf1` — chore(backlog): prioritize bl-131..bl-133 single-laser/floating-hand fix, MR setup zero-occlusion/boot-origin fix & BGQ Beta Tester MR chaos audit
 - **Commit SHA:** `119dcf13a9e979740c6b62ebe83293e821f1c892`
@@ -254,19 +270,5 @@
  .../Gameplay/MainGameplayMatchController.cs        |  88 +++++++--
  .../Scripts/UI/DarkOakPlankFrameBuilder.cs         |   1 +
  5 files changed, 384 insertions(+), 47 deletions(-)
-```
-
-### `39a8af4` — feat(xr): MT-108 3-4 player compact MR room Pop-Up Shop OBB anti-crowding solver & adaptive stall scaling
-- **Commit SHA:** `39a8af442b2276b80da2ae116303ad39b2df041f`
-- **Timestamp:** `2026-12-21T22:03:41-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   2 +-
- .../Editor/MT17ShopAndGrabOwnershipVerification.cs | 251 +++++++++
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 105 +++-
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  20 +-
- .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 601 ++++++++++++++++++++-
- 5 files changed, 958 insertions(+), 21 deletions(-)
 ```
 
