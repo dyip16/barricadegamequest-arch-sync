@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T16:36:50-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `f92b747bf60d2a0f5e6fa796afe0dd4c012602c3`
+- **Generated:** `2026-12-22T16:49:34-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `fb0678d16094a98bcc5d5cbd663f25c56c74d7fe`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,57 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `fb0678d` — refactor(xr): implement MT-147 purge deprecated MRSpaceSetupWizardController & 8 obsolete QA scripts, rewire MainGameplay.unity
+- **Commit SHA:** `fb0678d16094a98bcc5d5cbd663f25c56c74d7fe`
+- **Timestamp:** `2026-12-22T16:49:30-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    7 +-
+ .../Batch4MRMappingAndBoundaryVerification.cs      |  285 -
+ .../Batch4MRMappingAndBoundaryVerification.cs.meta |    2 -
+ .../Editor/HardeningBatchAQAVerification.cs        |   25 +-
+ .../Editor/HardeningBatchCQAVerification.cs        |   84 +-
+ ...112MRZeroBlackoutAndPanelModesQAVerification.cs |  325 -
+ ...ZeroBlackoutAndPanelModesQAVerification.cs.meta |    2 -
+ .../MT113MRTwoHandedMappingQAVerification.cs       |  342 --
+ .../MT113MRTwoHandedMappingQAVerification.cs.meta  |    2 -
+ ...14MRWizardNavigationAndHistoryQAVerification.cs |  245 -
+ ...izardNavigationAndHistoryQAVerification.cs.meta |    2 -
+ .../MT115MRPerimeterDirectEditQAVerification.cs    |  266 -
+ ...T115MRPerimeterDirectEditQAVerification.cs.meta |    2 -
+ .../MT116MRSnapTapeAndPortalEditQAVerification.cs  |  251 -
+ ...16MRSnapTapeAndPortalEditQAVerification.cs.meta |    2 -
+ ...MT118EditorMRPlaytestSimulatorQAVerification.cs |   76 +-
+ ...MT120LobbyPodErgonomicsAndHelpQAVerification.cs |   26 +-
+ .../Editor/MT121MRWizardOverhaulQAVerification.cs  |  341 --
+ .../MT121MRWizardOverhaulQAVerification.cs.meta    |    2 -
+ ...1SingleLaserAndFloatingHandFixQAVerification.cs |   61 +-
+ ...etupZeroOcclusionAndBootOriginQAVerification.cs |   31 +-
+ .../Editor/MT133MRPlayspaceChaosBetaTester.cs      |  144 +-
+ ...T134QuestScanAndObstacleTracerQAVerification.cs |  212 +-
+ ...tiveSpaceSetupAndOccluderBoxesQAVerification.cs |    2 +
+ .../MT147DeprecatedMRWizardPurgeQAVerification.cs  |  197 +
+ ...47DeprecatedMRWizardPurgeQAVerification.cs.meta |    2 +
+ .../MT95MRMultiRoomWizardAndSyncQAVerification.cs  |  406 --
+ ...5MRMultiRoomWizardAndSyncQAVerification.cs.meta |    2 -
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |   11 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    |  187 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |    2 +-
+ .../Gameplay/SessionLaunchGateController.cs        |   12 +-
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |    6 +-
+ .../Scripts/Testing/EditorMRPlaytestSimulator.cs   |  110 +-
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       |    8 +-
+ .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |    4 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |    9 +-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |    4 +-
+ .../Scripts/XR/MRSpaceSetupWizardController.cs     | 6468 --------------------
+ .../XR/MRSpaceSetupWizardController.cs.meta        |    2 -
+ .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |    2 +-
+ .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |    4 +-
+ 42 files changed, 573 insertions(+), 9600 deletions(-)
+```
 
 ### `f92b747` — feat(xr): implement MT-146 MRNativeSpaceSetupController 3-choice native mesh flow & PassthroughDepthOccluder obstacle boxes
 - **Commit SHA:** `f92b747bf60d2a0f5e6fa796afe0dd4c012602c3`
@@ -269,18 +320,5 @@
 ```text
  docs/project-state.json | 94 ++++++++++++++++++++++---------------------------
  1 file changed, 42 insertions(+), 52 deletions(-)
-```
-
-### `55f552b` — feat(qa): MT-133 BGQ Beta Tester autonomous MR playspace chaos fuzzing bot & defect audit
-- **Commit SHA:** `55f552bb42f6db3420c424708c9ee81975401d79`
-- **Timestamp:** `2026-12-22T09:06:47-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MR_BETA_TEST_FINDINGS.md                      |  26 +
- docs/project-state.json                            |   4 +-
- .../Editor/MT133MRPlayspaceChaosBetaTester.cs      | 731 +++++++++++++++++++++
- .../Editor/MT133MRPlayspaceChaosBetaTester.cs.meta |   2 +
- 4 files changed, 761 insertions(+), 2 deletions(-)
 ```
 
