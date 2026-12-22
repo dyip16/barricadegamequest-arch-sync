@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-21T19:43:46-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c4594b6a3e900dd9a4045ef939338618fd437c46`
+- **Generated:** `2026-12-21T21:30:24-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `28ed75e83d8553330fc62a39429bf07ec5455f66`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `28ed75e` — chore(backlog): upsert bl-110 Quest 3S level0 crash fix & USE_SCENE manifest + bl-111 clean-cache APK & live boot gate
+- **Commit SHA:** `28ed75e83d8553330fc62a39429bf07ec5455f66`
+- **Timestamp:** `2026-12-21T21:30:16-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+```
 
 ### `c4594b6` — chore(backlog): seed bl-106..bl-110 NGO pool despawn fix, transparent decals, 3-player MR shop spacing, HUD separation & Quest APK
 - **Commit SHA:** `c4594b6a3e900dd9a4045ef939338618fd437c46`
@@ -318,22 +328,5 @@
  .../Gameplay/InteractiveStationReactiveAnimator.cs |    63 +-
  .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |     6 +-
  10 files changed, 24925 insertions(+), 24625 deletions(-)
-```
-
-### `41a06fc` — feat(art): implement MT-90 Squirts alternating-stride Scurry walk cycle in Blender 5.3 & QA gate
-- **Commit SHA:** `41a06fc8c33cebe47084f267b192c0499b006b6f`
-- **Timestamp:** `2026-12-21T15:41:50-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/fix_squirts_scurry_walk.py             | 321 +++++++++++++++++
- docs/project-state.json                            |   4 +-
- unity/Assets/_Project/Art/Models/mini_zombie.fbx   |   4 +-
- .../_Project/Art/Models/mini_zombie.fbx.meta       | 390 ++++++++++++++++++++-
- .../MT90SquirtsWalkAnimationQAVerification.cs      | 383 ++++++++++++++++++++
- .../MT90SquirtsWalkAnimationQAVerification.cs.meta |   2 +
- .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |  16 +
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  20 ++
- 8 files changed, 1134 insertions(+), 6 deletions(-)
 ```
 
