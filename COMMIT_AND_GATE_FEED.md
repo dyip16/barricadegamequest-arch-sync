@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T11:12:35-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `4a94157f9d1fe1694086eb60009b6a1ade922d72`
+- **Generated:** `2026-12-22T11:17:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `10a8577fb036901d507d168bb19be9bb63a06280`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `10a8577` — chore(backlog): seed discrete playable MR tasks bl-140..143
+- **Commit SHA:** `10a8577fb036901d507d168bb19be9bb63a06280`
+- **Timestamp:** `2026-12-22T11:17:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 28 +++++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
+```
 
 ### `4a94157` — feat(xr): implement MT-140 Meta OpenXR 2.1.1, BoundaryVisibilityFeature suppression, USE_ANCHOR_API & window-clipped ARMesh physics
 - **Commit SHA:** `4a94157f9d1fe1694086eb60009b6a1ade922d72`
@@ -273,23 +283,5 @@
  .../Testing/EditorMRPlaytestSimulator.cs.meta      |   2 +
  .../_Project/Scripts/XR/PlayspaceModeManager.cs    |   8 +-
  8 files changed, 1280 insertions(+), 2 deletions(-)
-```
-
-### `3114c66` — feat(xr): MT-117 45ft MetaHandTrackingAim/aimPose finger-pinch laser, sticky pinch-recoil magnetism & swept finger-poke
-- **Commit SHA:** `3114c66b31209c7b74f37b1934d0a7b6ac63a4d9`
-- **Timestamp:** `2026-12-22T00:02:10-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   7 +-
- .../XR/Settings/OpenXR Package Settings.asset      |   6 +-
- ...17FingerLaserAndPinchMagnetismQAVerification.cs | 231 ++++++++++++++
- ...gerLaserAndPinchMagnetismQAVerification.cs.meta |   2 +
- .../_Project/Editor/QuestProjectConfigurator.cs    |  19 +-
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    | 282 +++++++++++++++-
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       | 355 +++++++++++++++++----
- .../Scripts/XR/MRSpaceSetupWizardController.cs     |  11 +-
- .../_Project/Scripts/XR/World3DPushButton.cs       |  67 +++-
- 9 files changed, 908 insertions(+), 72 deletions(-)
 ```
 
