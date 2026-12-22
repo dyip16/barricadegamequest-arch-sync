@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `ddf6e9bd4215cd91d3c4a3b03b66785119339a9c`
-> - **Generated Timestamp:** `2026-12-22T07:14:32-05:00`
+> - **Parent Private Commit:** `a1f5fb5401fdd8612fa4008447f5e355f2881fae`
+> - **Generated Timestamp:** `2026-12-22T07:23:01-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -1230,7 +1230,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Audit Quest 3 Poly and Material Budget", false, 23)] public static void RunQuestBudgetAudit()`
 
-#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (193 lines)
+#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (210 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`
 - **Types:**
