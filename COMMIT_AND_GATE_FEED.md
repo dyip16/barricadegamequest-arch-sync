@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T20:46:18-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `adc331e1feaff06b9d3af2dd255c46d251d99750`
+- **Generated:** `2026-12-22T20:54:55-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `153379a215e7be92f0194f2776eb23d113492bc6`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -17,6 +17,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `153379a` — fix(xr): restore Quest 3S UI selection laser across Launch Gate, MRNativeSpaceSetup, Lobby & Shop (MT-149)
+- **Commit SHA:** `153379a215e7be92f0194f2776eb23d113492bc6`
+- **Timestamp:** `2026-12-22T20:54:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ ...1SingleLaserAndFloatingHandFixQAVerification.cs |  11 +-
+ ...MT149SelectionLaserRestorationQAVerification.cs | 288 +++++++++++++++++
+ ...SelectionLaserRestorationQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |  77 ++++-
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       | 344 ++++++++++++++++-----
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |  10 +-
+ 7 files changed, 626 insertions(+), 110 deletions(-)
+```
 
 ### `adc331e` — chore(backlog): prioritize bl-149 critical Quest 3S UI selection laser hotfix
 - **Commit SHA:** `adc331e1feaff06b9d3af2dd255c46d251d99750`
@@ -313,15 +329,5 @@
 ```text
  docs/project-state.json | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
-```
-
-### `2a79cf5` — chore(backlog): seed bl-138..bl-139 + upsert bl-130 10-min zero-token Chaos Audit Studio & fold WindowSafetyZone HBA2 fix into bl-123
-- **Commit SHA:** `2a79cf5a189c2571e81167743abc5bce5ed046f0`
-- **Timestamp:** `2026-12-22T10:27:40-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 36 ++++++++++++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 8 deletions(-)
 ```
 

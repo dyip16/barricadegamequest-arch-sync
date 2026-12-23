@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `adc331e1feaff06b9d3af2dd255c46d251d99750`
-> - **Generated Timestamp:** `2026-12-22T20:46:18-05:00`
+> - **Parent Private Commit:** `153379a215e7be92f0194f2776eb23d113492bc6`
+> - **Generated Timestamp:** `2026-12-22T20:54:55-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`215` Scripts)
+### 2.2 Complete C# Script API Specifications (`216` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -588,7 +588,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-128 (Player Toolbelts & 6-Weapon Grips)")] public static void RunQAGateMT128()`
 
-#### `Assets/_Project/Editor/MT131SingleLaserAndFloatingHandFixQAVerification.cs` (203 lines)
+#### `Assets/_Project/Editor/MT131SingleLaserAndFloatingHandFixQAVerification.cs` (204 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -685,6 +685,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Rewire MainGameplay.unity to MRNativeSpaceSetupController (MT-147)")] public static void RewireMainGameplaySceneToNativeSetup()`
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-147 (Deprecated MR Wizard Purge)")] public static void RunQAGateMT147()`
+
+#### `Assets/_Project/Editor/MT149SelectionLaserRestorationQAVerification.cs` (289 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT149SelectionLaserRestorationQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-149 (Selection Laser Restoration)")] public static void RunQAGateMT149()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -5004,7 +5012,7 @@ EditorBuildSettings:
   - `public bool EvaluateProximitySafetyRing(float cooldownSeconds = 1.25f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (892 lines)
+#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (937 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Hands`
 - **Types:**
@@ -5075,18 +5083,21 @@ EditorBuildSettings:
   - `public float GetNormalizedFingerCurl(int fingerIndex)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (421 lines)
+#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (599 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`
+- **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`
 - **Types:**
   - `public class DevRoomVRPointerInteractor : MonoBehaviour`
   - `DevRoomVRPointerInteractor.private struct HandPointerState`
 - **Public / Serialized Fields & Properties:**
+  - `public static DevRoomVRPointerInteractor Instance { get; private set; }`
   - `public const float DefaultMaxRayDistanceMeters = 14.0f`
+  - `public const float IdleVisualBeamLengthMeters = 6.0f`
   - `public const float SphereCastMagnetRadiusMeters = 0.04f`
   - `public const float StickyPinchMarginMeters = 0.045f`
   - `public const float StickyPinchLockDurationSeconds = 0.18f`
   - `public const float PinchAngularDampingFactor = 0.15f`
+  - `public const float MinBeamWidthMeters = 0.007f`
   - `public float maxRayDistance = DefaultMaxRayDistanceMeters`
   - `public Color pointerColor = new Color(0.28f, 0.90f, 1f, 0.88f)`
   - `public Color handPinchPointerColor = new Color(1.0f, 0.84f, 0.24f, 0.92f)`
@@ -5104,9 +5115,14 @@ EditorBuildSettings:
   - `public float pinchLockRemaining`
   - `public LineRenderer LeftRay { get; }`
   - `public LineRenderer RightRay { get; }`
+  - `public bool IsAnyHandHoveringUI { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public bool IsHandHoveringUI(bool isLeft)`
+  - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public bool EvaluateHandPointerForTest(Transform handTf, CrossPlatformVRInput input, bool isLeft, float dt)`
-- **Lifecycle Hooks Implemented:** `Awake`, `Update`
+  - `public static bool ShouldIgnoreNonUICollider(Collider col, Transform handTf)`
+  - `public static bool TryRaycastWorldSurface(Ray ray, float maxDistance, Transform handTf, out RaycastHit nearestHit)`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `Update`
 
 #### `Assets/_Project/Scripts/XR/DevRoomWorldButton.cs` (257 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
@@ -5180,7 +5196,7 @@ EditorBuildSettings:
   - `public void CompleteCalibrationSnapshot()`
 - **Lifecycle Hooks Implemented:** `Update`
 
-#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (1225 lines)
+#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (1227 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**

@@ -1,27 +1,39 @@
-# QA Gate MT-122 Verification Report (`bl-122`)
+# QA Gate MT-149 Verification Report — Quest 3S UI Selection Laser Restoration
 
-- **Ticket:** `bl-122` (`MT-122`) — Eliminate Floating Green Slime Particles, Fix Brutee Exclusive Helmet-On -> Unhelmeted Head Swap & Play `brute_hardhat_ding` SFX
-- **Status:** **PASSED (4/4)** (`EXIT_CODE=0`, `0` errors/warnings)
+**Ticket:** `bl-149` (`MT-149`)  
+**Status:** `PASS` (`0` compile errors, `0` warnings)  
+**Date:** 2026-12-22
 
-## Changes Summary
-- `unity/Assets/_Project/Scripts/Core/VFXAndEntityPoolManager.cs`:
-  - Enforced `loop = false`, `playOnAwake = false`, `duration = effectiveLifetime`, short `HitBurst` lifetime (`0.30..0.42 s`), and downward `gravityModifier >= 1.45f` in `SpawnPooledBurst`.
-  - Added explicit `Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear)` + `Clear(true)` on prewarm, rent, and timed return (`ReturnTimedVfxAtIndex`), plus `TickTimedVfxAtTime`, `ClearAllActiveTimedVfx`, and `CountAliveTimedVfxParticles`.
-- `unity/Assets/_Project/Scripts/Gameplay/DualModeVFXManager.cs`:
-  - Updated `SpawnZombieHitGreenSpray` (`lifetime: 0.34f / 0.40f`, `gravity: 1.45f`) and `SpawnHitBurst` (`lifetime: 0.36f`, `gravity: 1.45f`).
-  - Set `AttachPinataHeadCloud` to `loop = false`, tracked active clouds in `_activePinataClouds`, added `StopAndClearPinataHeadCloud` / `ClearAllPinataHeadClouds` / `ClearAllActiveVfx`, and subscribed to `WaveManager` phase transitions (`OnWaveStarted`, `OnShoppingBreakStarted`, `OnGameOver`) to clear all active VFX.
-- `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs`:
-  - Fixed LOD0+LOD1 dual-head overwrite bug by tracking all helmeted (`_bruteHeadHelmetedMeshes`) and unhelmeted (`_bruteHeadUnhelmetedMeshes`) head meshes via `ApplyBruteHelmetMeshState(bool helmetIntact)` across spawn, deflect, pop-off, network sync, and `ResetForPoolReuse`.
-  - Added `EnforceExclusiveBruteHelmetedVisuals(Transform, bool)` static helper, `BruteHardHatDingPlayCount` telemetry on both `HardHatDeflect` and `HardHatPopOff` (Server + ClientRpc), and `"limbs_broken"` stat recording (`MatchPlayerStatsTracker.Instance?.RecordStat(shooterClientId, "limbs_broken", 1)`) when a limb bit transitions `0 -> 1`.
-- `unity/Assets/_Project/Scripts/AI/LobbyExteriorZombieWanderer.cs` & `unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab`:
-  - Set `LOD1_Brute_Head_Unhelmeted` inactive (`m_IsActive: 0`) in `Zombie_Brutee.prefab` and enforced exclusive helmeted visuals in `LobbyExteriorZombieWanderer.Awake()` for `LobbyYard_Zombie_Brutee`.
-- `unity/Assets/_Project/Editor/MT122VfxAndBruteeHelmetQAVerification.cs`:
-  - Added `BarricadeGameQuest.EditorTools.MT122VfxAndBruteeHelmetQAVerification.RunQAGateMT122`.
+## Root Causes Resolved
 
-## Headless QA Gate Output
-- **`RunQAGateMT122` (`EXIT_CODE=0`, `0` errors/warnings):**
-  - `[PASS] T1 ZeroLingeringGreenParticles20Bursts: paramsValid=True, cloudNoLoop=True, activeTimed=0, aliveParticlesAt0.60s=0`
-  - `[PASS] T2 BruteeExclusiveSingleHeadSwap: spawn=(2/0), deflect=(2/0), popOff=(0/2), poolReuse=(2/0)`
-  - `[PASS] T3 BruteHardHatDingSfx: clipPresent=True, dingPlayCount=2 (expected 2)`
-  - `[PASS] T4 LimbsBrokenStatHook: crippledArm=True, limbs_broken=0->1 (expected +1)`
-  - `RESULT: 4/4 PASS`
+1. **Root Cause A — `MRNativeSpaceSetupController` vs `DevRoomVRPointerInteractor` Suppression Deadlock:**
+   - Removed `IsMRWizardOwningVisualLaser()` suppression from `DevRoomVRPointerInteractor.cs` so the unified cyan/gold selection laser and reticle remain active across `MRNativeSpaceSetupController` (`ChoiceHub` & `WalkAndAdjust`).
+   - Wired `MRNativeSpaceSetupController.PollControllerEditInputs()` to skip world-surface 2-corner stamping whenever `DevRoomVRPointerInteractor.Instance.IsAnyHandHoveringUI == true`, and to use `DevRoomVRPointerInteractor.TryRaycastWorldSurface(...)` otherwise (strictly `1` visible laser per active hand, never `0`, never `2`).
+2. **Root Cause B — `CrossPlatformVRInput.GetStabilizedAimRay()` Controller Pose Fallback:**
+   - Re-enables disabled OpenXR aim/trigger `InputAction`s automatically in `Update()` and initializes/falls back cleanly to the `TrackedPoseDriver`-driven `transform.position` and `transform.forward` (`HasValidAimPose = true` for active controller transforms) whenever OpenXR `aimPosition`/`aimRotation` is unbound, disabled, zero, NaN, or drifted `> 0.18 m`.
+3. **Root Cause C — `m_QueriesHitTriggers: 1`, Self/Belt Colliders & `ARMesh` Bypass:**
+   - Upgraded `DevRoomVRPointerInteractor` to zero-GC `Physics.RaycastNonAlloc` + `Physics.SphereCastNonAlloc` scanning all hits: ignores `XROrigin`, `CoLocatedPlayerRig`, `VRWaistToolbeltHolsterSystem`, `VRHandGrabber`, held `MultiHandPhysicsGrab` items, and non-UI trigger colliders, and unconditionally prioritizes the nearest interactable `IWorldPointerHoverable` even through overlapping `ARMesh` or obstacle colliders.
+4. **Root Cause D — Blacklist-Only Combat Hiding & Persistent Non-Combat Beam:**
+   - Keeps selection laser beams (`widthMultiplier >= 0.006f`, unstripped URP-safe shared material) enabled for empty hands across Launch Gate, `MRNativeSpaceSetupController`, Lobby, ShoppingBreak, GameOver, and DevRoom; hides idle beams only during `WavePhase.ActiveWave` when no 3D menu is open (or when that hand is holding an item).
+
+## Automated QA Gate Results
+
+- **`BarricadeGameQuest.EditorTools.MT149SelectionLaserRestorationQAVerification.RunQAGateMT149` — `PASS (3/3)` (`EXIT_CODE=0`):**
+  - `[MT-149 T1] PASS`: Uninitialized `aimPose` fell back to controller transform (`idleLen=6.00m`, `btnRayLen=1.78m`, `clicks=1`, `width=0.0070m`).
+  - `[MT-149 T2] PASS`: Active selection laser verified across `Gate=True`, `ChoiceHub=True`, `WalkAdjust=True`, `Lobby=True`, `Shop=True`, `GameOver=True`, `HiddenIdleInActiveWave=True`.
+  - `[MT-149 T3] PASS`: Bypassed Toolbelt (`0.05m`) + Trigger (`0.10m`) + ARMesh Wall Slab (`0.60m`) -> clicked button at `1.18m` (`clicks=1`).
+- **`BarricadeGameQuest.EditorTools.MT131SingleLaserAndFloatingHandFixQAVerification.RunQAGateMT131` — `PASS (4/4)` (`EXIT_CODE=0`):**
+  - `[MT-131 T1] PASS`: Offset `XROrigin` aim transform `dist=0.041m`, `dirDot=1.000`, `staleClampedDist=0.0000m`, `zeroRejected=True`.
+  - `[MT-131 T2] PASS`: Launch Gate active right-hand LineRenderers = `1`.
+  - `[MT-131 T3] PASS`: Strictly `1` unified selection laser active during `MRNativeSpaceSetupController` (`DevPointer.RightRay.enabled=True`, `total=1`).
+  - `[MT-131 T4] PASS`: Local `NetworkPlayerRig` visible duplicate glove/hand renderers = `0`.
+- **`BarricadeGameQuest.EditorTools.MT146NativeSpaceSetupAndOccluderBoxesQAVerification.RunQAGateMT146` — `PASS (4/4)` (`EXIT_CODE=0`):**
+  - `T1..T4` all passed (`4/4`).
+
+## Modified Files
+- `unity/Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs`
+- `unity/Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs`
+- `unity/Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs`
+- `unity/Assets/_Project/Editor/MT131SingleLaserAndFloatingHandFixQAVerification.cs`
+- `unity/Assets/_Project/Editor/MT149SelectionLaserRestorationQAVerification.cs`
+- `docs/project-state.json`
