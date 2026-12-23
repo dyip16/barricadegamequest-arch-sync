@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `62964f28993665227bca1cbe20d10bb32d657e05`
-> - **Generated Timestamp:** `2026-12-22T21:20:10-05:00`
+> - **Parent Private Commit:** `66f1e069c962411706bfdc71d88e1ea7a59a6ed5`
+> - **Generated Timestamp:** `2026-12-22T21:34:14-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`216` Scripts)
+### 2.2 Complete C# Script API Specifications (`217` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -701,6 +701,14 @@ EditorBuildSettings:
   - `public static class MT14ZombieVerification`
 - **Public / Protected / Internal Methods:**
   - `public static void VerifyMT14LimbCrippleAndSquirtsFaceLatch()`
+
+#### `Assets/_Project/Editor/MT150ControllerAndHandLaserAimFixQAVerification.cs` (286 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT150ControllerAndHandLaserAimFixQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-150 (Controller 1:1 & Bare-Hand Laser Aim Fix)")] public static void RunQAGateMT150()`
 
 #### `Assets/_Project/Editor/MT15ZombieCombatAndCrowdVerification.cs` (414 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -5012,7 +5020,7 @@ EditorBuildSettings:
   - `public bool EvaluateProximitySafetyRing(float cooldownSeconds = 1.25f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (937 lines)
+#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (982 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Hands`
 - **Types:**
@@ -5075,6 +5083,8 @@ EditorBuildSettings:
   - `public void ConfigureDefaultSerializedActions()`
   - `public void EnsureInputActionsAndPoseDriver()`
   - `public bool EvaluateTrackingLocalAimPose( Vector3 localAimPos, Quaternion localAimRot, out Vector3 worldOrigin, out Vector3 worldDirection)`
+  - `public bool IsPhysicalControllerTracked()`
+  - `public static void ComputeBareHandShoulderToPinchRay( Vector3 indexTipWorld, Vector3 thumbTipWorld, Vector3 hmdWorldPos, Vector3 hmdWorldRight, bool isLeftHand, out Vector3 aimOrigin, out Vector3 aimDirection)`
   - `public Ray GetStabilizedAimRay()`
   - `public void InjectSimulatedHandTrackingFrame( Vector3 aimWorldOrigin, Vector3 aimWorldDirection, float indexThumbApertureMeters, float middleThumbApertureMeters = 0.08f, Vector3? indexTipWorldPos = null)`
   - `public void ClearSimulatedHandTrackingOverride()`
@@ -5083,7 +5093,7 @@ EditorBuildSettings:
   - `public float GetNormalizedFingerCurl(int fingerIndex)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (599 lines)
+#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (681 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -5093,9 +5103,10 @@ EditorBuildSettings:
   - `public static DevRoomVRPointerInteractor Instance { get; private set; }`
   - `public const float DefaultMaxRayDistanceMeters = 14.0f`
   - `public const float IdleVisualBeamLengthMeters = 6.0f`
-  - `public const float SphereCastMagnetRadiusMeters = 0.04f`
+  - `public const float SphereCastMagnetRadiusMeters = 0.015f`
+  - `public const float MaxSphereCastConeCosine = 0.9986f`
   - `public const float StickyPinchMarginMeters = 0.045f`
-  - `public const float StickyPinchLockDurationSeconds = 0.18f`
+  - `public const float StickyPinchLockDurationSeconds = 0.14f`
   - `public const float PinchAngularDampingFactor = 0.15f`
   - `public const float MinBeamWidthMeters = 0.007f`
   - `public float maxRayDistance = DefaultMaxRayDistanceMeters`
@@ -5113,6 +5124,7 @@ EditorBuildSettings:
   - `public Vector3 stabilizedDir`
   - `public bool hasStabilizedDir`
   - `public float pinchLockRemaining`
+  - `public bool pinchLockConsumed`
   - `public LineRenderer LeftRay { get; }`
   - `public LineRenderer RightRay { get; }`
   - `public bool IsAnyHandHoveringUI { get; }`
@@ -5120,6 +5132,7 @@ EditorBuildSettings:
   - `public bool IsHandHoveringUI(bool isLeft)`
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public bool EvaluateHandPointerForTest(Transform handTf, CrossPlatformVRInput input, bool isLeft, float dt)`
+  - `public static bool IsCandidateAllowedByActiveModal(Collider col)`
   - `public static bool ShouldIgnoreNonUICollider(Collider col, Transform handTf)`
   - `public static bool TryRaycastWorldSurface(Ray ray, float maxDistance, Transform handTf, out RaycastHit nearestHit)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `Update`

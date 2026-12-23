@@ -1,39 +1,28 @@
-# QA Gate MT-149 Verification Report — Quest 3S UI Selection Laser Restoration
+# QA Gate Report — MT-150 (`bl-150`): Fix Stuck Off-Left Controller Laser & Ground-Tilted Bare-Hand Laser + Fresh Quest APK Build
 
-**Ticket:** `bl-149` (`MT-149`)  
-**Status:** `PASS` (`0` compile errors, `0` warnings)  
-**Date:** 2026-12-22
+## Summary of Changes
+1. **`unity/Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs`:**
+   - Added `IsPhysicalControllerTracked()` checking `InputDevices.GetDeviceAtXRNode(handNode)` (`InputDeviceCharacteristics.Controller` + `CommonUsages.isTracked`).
+   - Updated `EvaluateAimPoseAndBareHandPinch()` and `GetStabilizedAimRay()` so physical controllers (`!IsHandTrackingActive || IsPhysicalControllerTracked()`) unconditionally bypass `aimPositionAction`/`aimRotationAction`/`XRHandSubsystem`, force `IsUsingBareHandTracking = false` and `IndexPinchProgress01 = 0f`, and project the exact `1:1` `VRHandGrabber` `transform.position` + `transform.forward` ray.
+   - Added `ComputeBareHandShoulderToPinchRay(...)` for live bare-hand tracking so chest-height pinches aim horizontally forward (`shoulderWorld = hmdPos + down*0.16 + flatRight*(±0.15)` -> `pinchMid`) instead of downward into the floor.
+2. **`unity/Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs`:**
+   - Removed all controller sticky target locking (`0` `pinchLockRemaining`, `0` `StickyPinchMarginMeters` retention, `0` `stabilizedDir` angular damping) on physical controllers (`!isBareHand`), evaluating `new Ray(handTf.position, handTf.forward)` raw `1:1` every frame.
+   - Capped bare-hand-only sticky recoil lock to a one-shot `<= 0.14 s` rising-edge timer (`pinchLockConsumed`) that expires unconditionally even if fingers stay pinched.
+   - Enforced strictly colinear `LineRenderer` endpoints (`origin + evalDir * beamDist`) with `useWorldSpace = true`.
+   - Added `IsCandidateAllowedByActiveModal(Collider)` scoping UI hover/clicks strictly to `MRNativeSpaceSetupController.SetupPanelRoot` / `ControllerHelpPopup` when setup is active, or `SessionLaunchGateController.PanelRootTransform` / `ControllerHelpPopup` when Launch Gate is open (preventing background `Host_Control_Board` hijacks).
+   - Tightened `SphereCastMagnetRadiusMeters` to `0.015 m` (`0.6 in`) with a `<= 3.0°` cone check (`MaxSphereCastConeCosine = 0.9986f`).
+3. **`unity/Assets/_Project/Editor/MT150ControllerAndHandLaserAimFixQAVerification.cs`:**
+   - Authored `BarricadeGameQuest.EditorTools.MT150ControllerAndHandLaserAimFixQAVerification.RunQAGateMT150`.
 
-## Root Causes Resolved
+## Headless QA Gate Verification Results (`0` errors, `0` warnings)
+- **`RunQAGateMT150`:** **PASS (3/3)** (`EXIT_CODE=0`)
+  - `T1`: Poisoned `-90°` off-left `aimPose` 100% ignored in controller mode (`ctrlDirDot=1.00000`, `beamColinearDot=1.00000`, `useWorldSpace=True`).
+  - `T2`: Background `Host_Control_Board` at `(-3.35, 1.5, 3.65)` ignored during Launch Gate (`clicks=0`, `hovered=False`), gate button hovered, and sweep released on exact next frame (`released=True`).
+  - `T3`: Chest-height bare-hand Shoulder-to-Pinch `pitch=-7.59°` (within `±10°`), `forwardZ=0.991`, one-shot lock expired (`True`).
+- **`RunQAGateMT117`:** **PASS (4/4)** (`EXIT_CODE=0`) — `MetaHandTrackingAim=1`, `HandInteractionProfile=1`, `OculusQuestFeature=0`, 100/100 22 ft pinch clicks, 20/20 `8.0°` recoil clicks, 10/10 swept pokes.
+- **`RunQAGateMT131`:** **PASS (4/4)** (`EXIT_CODE=0`) — Camera Offset aim transform, strictly `1` active laser in Launch Gate & `MRNativeSpaceSetupController`, `0` local duplicate glove renderers.
+- **`RunQAGateMT149`:** **PASS (3/3)** (`EXIT_CODE=0`) — Fallback controller ray, active laser across Gate/ChoiceHub/WalkAdjust/Lobby/Shop/GameOver (hidden in `ActiveWave`), bypasses Toolbelt + Trigger + ARMesh slab.
 
-1. **Root Cause A — `MRNativeSpaceSetupController` vs `DevRoomVRPointerInteractor` Suppression Deadlock:**
-   - Removed `IsMRWizardOwningVisualLaser()` suppression from `DevRoomVRPointerInteractor.cs` so the unified cyan/gold selection laser and reticle remain active across `MRNativeSpaceSetupController` (`ChoiceHub` & `WalkAndAdjust`).
-   - Wired `MRNativeSpaceSetupController.PollControllerEditInputs()` to skip world-surface 2-corner stamping whenever `DevRoomVRPointerInteractor.Instance.IsAnyHandHoveringUI == true`, and to use `DevRoomVRPointerInteractor.TryRaycastWorldSurface(...)` otherwise (strictly `1` visible laser per active hand, never `0`, never `2`).
-2. **Root Cause B — `CrossPlatformVRInput.GetStabilizedAimRay()` Controller Pose Fallback:**
-   - Re-enables disabled OpenXR aim/trigger `InputAction`s automatically in `Update()` and initializes/falls back cleanly to the `TrackedPoseDriver`-driven `transform.position` and `transform.forward` (`HasValidAimPose = true` for active controller transforms) whenever OpenXR `aimPosition`/`aimRotation` is unbound, disabled, zero, NaN, or drifted `> 0.18 m`.
-3. **Root Cause C — `m_QueriesHitTriggers: 1`, Self/Belt Colliders & `ARMesh` Bypass:**
-   - Upgraded `DevRoomVRPointerInteractor` to zero-GC `Physics.RaycastNonAlloc` + `Physics.SphereCastNonAlloc` scanning all hits: ignores `XROrigin`, `CoLocatedPlayerRig`, `VRWaistToolbeltHolsterSystem`, `VRHandGrabber`, held `MultiHandPhysicsGrab` items, and non-UI trigger colliders, and unconditionally prioritizes the nearest interactable `IWorldPointerHoverable` even through overlapping `ARMesh` or obstacle colliders.
-4. **Root Cause D — Blacklist-Only Combat Hiding & Persistent Non-Combat Beam:**
-   - Keeps selection laser beams (`widthMultiplier >= 0.006f`, unstripped URP-safe shared material) enabled for empty hands across Launch Gate, `MRNativeSpaceSetupController`, Lobby, ShoppingBreak, GameOver, and DevRoom; hides idle beams only during `WavePhase.ActiveWave` when no 3D menu is open (or when that hand is holding an item).
-
-## Automated QA Gate Results
-
-- **`BarricadeGameQuest.EditorTools.MT149SelectionLaserRestorationQAVerification.RunQAGateMT149` — `PASS (3/3)` (`EXIT_CODE=0`):**
-  - `[MT-149 T1] PASS`: Uninitialized `aimPose` fell back to controller transform (`idleLen=6.00m`, `btnRayLen=1.78m`, `clicks=1`, `width=0.0070m`).
-  - `[MT-149 T2] PASS`: Active selection laser verified across `Gate=True`, `ChoiceHub=True`, `WalkAdjust=True`, `Lobby=True`, `Shop=True`, `GameOver=True`, `HiddenIdleInActiveWave=True`.
-  - `[MT-149 T3] PASS`: Bypassed Toolbelt (`0.05m`) + Trigger (`0.10m`) + ARMesh Wall Slab (`0.60m`) -> clicked button at `1.18m` (`clicks=1`).
-- **`BarricadeGameQuest.EditorTools.MT131SingleLaserAndFloatingHandFixQAVerification.RunQAGateMT131` — `PASS (4/4)` (`EXIT_CODE=0`):**
-  - `[MT-131 T1] PASS`: Offset `XROrigin` aim transform `dist=0.041m`, `dirDot=1.000`, `staleClampedDist=0.0000m`, `zeroRejected=True`.
-  - `[MT-131 T2] PASS`: Launch Gate active right-hand LineRenderers = `1`.
-  - `[MT-131 T3] PASS`: Strictly `1` unified selection laser active during `MRNativeSpaceSetupController` (`DevPointer.RightRay.enabled=True`, `total=1`).
-  - `[MT-131 T4] PASS`: Local `NetworkPlayerRig` visible duplicate glove/hand renderers = `0`.
-- **`BarricadeGameQuest.EditorTools.MT146NativeSpaceSetupAndOccluderBoxesQAVerification.RunQAGateMT146` — `PASS (4/4)` (`EXIT_CODE=0`):**
-  - `T1..T4` all passed (`4/4`).
-
-## Modified Files
-- `unity/Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs`
-- `unity/Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs`
-- `unity/Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs`
-- `unity/Assets/_Project/Editor/MT131SingleLaserAndFloatingHandFixQAVerification.cs`
-- `unity/Assets/_Project/Editor/MT149SelectionLaserRestorationQAVerification.cs`
-- `docs/project-state.json`
+## Fresh Quest APK Build
+- **`QuestProjectConfigurator.BuildQuestApk`:** **SUCCEEDED** (`BUILD_EXIT_CODE=0`, `OculusQuestFeature == 0`, `stripEngineCode == false`).
+- **Artifact on Disk:** `builds/BoardToDeathMR.apk` (`169.13 MB`, `LastWriteTime=2026-12-22 21:33:28`).
