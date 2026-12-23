@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T18:17:10-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ee73870198fa603085254ac741df8c1f8527729d`
+- **Generated:** `2026-12-22T20:45:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `adc331e1feaff06b9d3af2dd255c46d251d99750`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -17,6 +17,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `adc331e` — chore(backlog): prioritize bl-149 critical Quest 3S UI selection laser hotfix
+- **Commit SHA:** `adc331e1feaff06b9d3af2dd255c46d251d99750`
+- **Timestamp:** `2026-12-22T20:45:43-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+```
 
 ### `ee73870` — fix(vfx,ai): implement MT-122 slime particle cleanup, Brutee exclusive LOD0/LOD1 helmet swap, hardhat ding SFX & limbs_broken stat
 - **Commit SHA:** `ee73870198fa603085254ac741df8c1f8527729d`
@@ -313,23 +323,5 @@
 ```text
  docs/project-state.json | 36 ++++++++++++++++++++++++++++--------
  1 file changed, 28 insertions(+), 8 deletions(-)
-```
-
-### `32ac976` — feat(xr): implement MT-134 1-click Quest room scan import (ARPlane/BoundingBox/Mesh/Raycast Android) & physical trip-hazard laser blocking with amber 3D outline tracer
-- **Commit SHA:** `32ac976b19a1fe2b822d30a71e4f735fc1bffe56`
-- **Timestamp:** `2026-12-22T10:06:12-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MR_BETA_TEST_FINDINGS.md                      |   4 +-
- docs/project-state.json                            |   9 +-
- .../XR/Settings/OpenXR Package Settings.asset      |   8 +-
- ...T134QuestScanAndObstacleTracerQAVerification.cs | 280 +++++++++++
- ...uestScanAndObstacleTracerQAVerification.cs.meta |   2 +
- .../_Project/Editor/QuestProjectConfigurator.cs    |   7 +-
- .../Scripts/Testing/EditorMRPlaytestSimulator.cs   | 116 +++++
- .../Scripts/XR/MRSpaceSetupWizardController.cs     | 550 ++++++++++++++++++++-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 306 ++++++++++++
- 9 files changed, 1271 insertions(+), 11 deletions(-)
 ```
 
