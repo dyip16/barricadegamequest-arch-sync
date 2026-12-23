@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T20:55:01-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `153379a215e7be92f0194f2776eb23d113492bc6`
+- **Generated:** `2026-12-22T21:19:52-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `62964f28993665227bca1cbe20d10bb32d657e05`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -17,6 +17,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `62964f2` — chore(backlog): seed bl-150 controller 1:1 laser ray, sticky-lock removal & fresh APK build
+- **Commit SHA:** `62964f28993665227bca1cbe20d10bb32d657e05`
+- **Timestamp:** `2026-12-22T21:19:47-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+```
 
 ### `153379a` — fix(xr): restore Quest 3S UI selection laser across Launch Gate, MRNativeSpaceSetup, Lobby & Shop (MT-149)
 - **Commit SHA:** `153379a215e7be92f0194f2776eb23d113492bc6`
@@ -319,15 +329,5 @@
  .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      | 385 ++++++++++++++++++++-
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 100 +++++-
  19 files changed, 1109 insertions(+), 325 deletions(-)
-```
-
-### `8fac736` — chore(backlog): seed bl-138..bl-139 + upsert bl-130 10-min zero-token Chaos Audit Studio & fold WindowSafetyZone HBA2 fix into bl-123
-- **Commit SHA:** `8fac7361b06d7d461a5fb1cf76904a19e5f82b4f`
-- **Timestamp:** `2026-12-22T10:29:10-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 ```
 
