@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-22T21:34:20-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `66f1e069c962411706bfdc71d88e1ea7a59a6ed5`
+- **Generated:** `2026-12-23T14:04:51-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `61dea823f4795e60ec01ec8b0a8a4dcfadde53e2`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `61dea82` — chore(backlog): seed bl-151..153 clean ADB pre-check, Host Space Setup lifecycle & offline ARAnchor sleep/wake lock
+- **Commit SHA:** `61dea823f4795e60ec01ec8b0a8a4dcfadde53e2`
+- **Timestamp:** `2026-12-23T14:04:44-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 46 ++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 38 insertions(+), 8 deletions(-)
+```
 
 ### `66f1e06` — fix(xr): MT-150 1:1 controller laser ray, zero sticky lock, modal scoping & shoulder-to-pinch hand aim
 - **Commit SHA:** `66f1e069c962411706bfdc71d88e1ea7a59a6ed5`
@@ -299,17 +309,5 @@
 ```text
  docs/project-state.json | 526 +++++++++++++++++++++++++-----------------------
  1 file changed, 278 insertions(+), 248 deletions(-)
-```
-
-### `7620ce7` — feat(dashboard): restore all 93 deleted DONE backlog items & hide DONE by default with Show Done toggle
-- **Commit SHA:** `7620ce7d47d108929b53abb2573f4b4df4c80142`
-- **Timestamp:** `2026-12-22T10:50:03-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js        |   45 +-
- dashboard/index.html    |    4 +
- docs/project-state.json | 1062 ++++++++++++++++++++++++++++++++++++++++++++++-
- 3 files changed, 1106 insertions(+), 5 deletions(-)
 ```
 
