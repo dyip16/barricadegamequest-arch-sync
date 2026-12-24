@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T18:40:00-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b891da534a0a0e24e091aa2664a0d43f87478144`
+- **Generated:** `2026-12-24T18:50:53-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `447b0cbd4761cc5c462b523da6932f334700c22a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `447b0cb` — feat(xr): +18 deg controller pointer pitch, 31 deg Nail Gun ergonomics & local belt gear meshes (MT-154)
+- **Commit SHA:** `447b0cbd4761cc5c462b523da6932f334700c22a`
+- **Timestamp:** `2026-12-24T18:50:49-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   2 +-
+ ...erNailGunErgonomicsAndBeltGearQAVerification.cs | 313 +++++++++++++++
+ ...lGunErgonomicsAndBeltGearQAVerification.cs.meta |   2 +
+ .../Editor/WeaponDefinitionAssetGenerator.cs       |   3 +-
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   2 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 198 +++++-----
+ .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |  72 +++-
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  24 +-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 420 ++++++++++++++++++++-
+ 10 files changed, 920 insertions(+), 120 deletions(-)
+```
 
 ### `b891da5` — fix(deploy): gate legacy com.barricadegamequest.mr uninstall behind pm list packages pre-check (MT-151)
 - **Commit SHA:** `b891da534a0a0e24e091aa2664a0d43f87478144`
@@ -292,15 +311,5 @@
  .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  | 330 +++++++++++++++++++++
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 262 +++++++++++++++-
  5 files changed, 905 insertions(+), 12 deletions(-)
-```
-
-### `10a8577` — chore(backlog): seed discrete playable MR tasks bl-140..143
-- **Commit SHA:** `10a8577fb036901d507d168bb19be9bb63a06280`
-- **Timestamp:** `2026-12-22T11:17:22-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 28 +++++++++++++++++++---------
- 1 file changed, 19 insertions(+), 9 deletions(-)
 ```
 

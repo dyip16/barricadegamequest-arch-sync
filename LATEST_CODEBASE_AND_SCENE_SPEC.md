@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `b891da534a0a0e24e091aa2664a0d43f87478144`
-> - **Generated Timestamp:** `2026-12-24T18:40:00-05:00`
+> - **Parent Private Commit:** `447b0cbd4761cc5c462b523da6932f334700c22a`
+> - **Generated Timestamp:** `2026-12-24T18:50:53-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`217` Scripts)
+### 2.2 Complete C# Script API Specifications (`218` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -709,6 +709,14 @@ EditorBuildSettings:
   - `public static class MT150ControllerAndHandLaserAimFixQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-150 (Controller 1:1 & Bare-Hand Laser Aim Fix)")] public static void RunQAGateMT150()`
+
+#### `Assets/_Project/Editor/MT154PointerNailGunErgonomicsAndBeltGearQAVerification.cs` (314 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT154PointerNailGunErgonomicsAndBeltGearQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-154 (Pointer +18°, Nail Gun 31° & Local Belt Gear)")] public static void RunQAGateMT154()`
 
 #### `Assets/_Project/Editor/MT15ZombieCombatAndCrowdVerification.cs` (414 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1364,7 +1372,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Valve Index PCVR Package", false, 54)] public static void BuildValveIndexPcvrPackage()`
   - `public static void CreateValveIndexTestScene()`
 
-#### `Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (535 lines)
+#### `Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (536 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -5020,7 +5028,7 @@ EditorBuildSettings:
   - `public bool EvaluateProximitySafetyRing(float cooldownSeconds = 1.25f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (982 lines)
+#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (1036 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Hands`
 - **Types:**
@@ -5031,10 +5039,12 @@ EditorBuildSettings:
   - `[Header("Valve Index Knuckles Grip Tuning")] [Range(0.1f, 0.9f)] public float gripPressThreshold = 0.45f`
   - `[Range(0.05f, 0.8f)] public float gripReleaseThreshold = 0.25f`
   - `[Header("MT-117 Bare-Hand Pinch Hysteresis")] public const float MaxAimOriginDriftMeters = 0.18f`
+  - `public const float DefaultControllerPointerPitchDownDegrees = 18.0f`
   - `public float indexPinchPressMeters = 0.022f`
   - `public float indexPinchReleaseMeters = 0.032f`
   - `public float middlePinchPressMeters = 0.024f`
   - `public float middlePinchReleaseMeters = 0.034f`
+  - `[Header("MT-154 Physical Controller Pointer Ergonomics")] [Range(0f, 35f)] public float controllerPointerPitchDownDegrees = DefaultControllerPointerPitchDownDegrees`
   - `[Header("Optional InputActionProperty Overrides (auto-bound to OpenXR if empty)")] public InputActionProperty positionAction`
   - `public InputActionProperty rotationAction`
   - `public InputActionProperty aimPositionAction`
@@ -5077,13 +5087,16 @@ EditorBuildSettings:
   - `public bool HasValidIndexTipPose { get; private set; }`
   - `public bool HasValidAimPose { get; private set; }`
   - `public TrackedPoseDriver PoseDriver { get; }`
+  - `public bool ShouldApplyControllerPointerPitch { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public void SetSimulatedPhysicalControllerTrackedForTests(bool? tracked)`
   - `public void InjectSimulatedThumbstick(Vector2 axis)`
   - `public void ClearSimulatedThumbstick()`
   - `public void ConfigureDefaultSerializedActions()`
   - `public void EnsureInputActionsAndPoseDriver()`
   - `public bool EvaluateTrackingLocalAimPose( Vector3 localAimPos, Quaternion localAimRot, out Vector3 worldOrigin, out Vector3 worldDirection)`
   - `public bool IsPhysicalControllerTracked()`
+  - `public Vector3 GetControllerPointerDirection(Transform handTfOverride = null)`
   - `public static void ComputeBareHandShoulderToPinchRay( Vector3 indexTipWorld, Vector3 thumbTipWorld, Vector3 hmdWorldPos, Vector3 hmdWorldRight, bool isLeftHand, out Vector3 aimOrigin, out Vector3 aimDirection)`
   - `public Ray GetStabilizedAimRay()`
   - `public void InjectSimulatedHandTrackingFrame( Vector3 aimWorldOrigin, Vector3 aimWorldDirection, float indexThumbApertureMeters, float middleThumbApertureMeters = 0.08f, Vector3? indexTipWorldPos = null)`
@@ -5093,7 +5106,7 @@ EditorBuildSettings:
   - `public float GetNormalizedFingerCurl(int fingerIndex)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (681 lines)
+#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (695 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -5102,6 +5115,7 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public static DevRoomVRPointerInteractor Instance { get; private set; }`
   - `public const float DefaultMaxRayDistanceMeters = 14.0f`
+  - `public const float DefaultControllerPointerPitchDownDegrees = CrossPlatformVRInput.DefaultControllerPointerPitchDownDegrees`
   - `public const float IdleVisualBeamLengthMeters = 6.0f`
   - `public const float SphereCastMagnetRadiusMeters = 0.015f`
   - `public const float MaxSphereCastConeCosine = 0.9986f`
@@ -5110,6 +5124,7 @@ EditorBuildSettings:
   - `public const float PinchAngularDampingFactor = 0.15f`
   - `public const float MinBeamWidthMeters = 0.007f`
   - `public float maxRayDistance = DefaultMaxRayDistanceMeters`
+  - `[Range(0f, 35f)] public float controllerPointerPitchDownDegrees = DefaultControllerPointerPitchDownDegrees`
   - `public Color pointerColor = new Color(0.28f, 0.90f, 1f, 0.88f)`
   - `public Color handPinchPointerColor = new Color(1.0f, 0.84f, 0.24f, 0.92f)`
   - `public LineRenderer ray`
@@ -6189,9 +6204,9 @@ EditorBuildSettings:
   - `public void ApplyCompositedOverlay()`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs` (1115 lines)
+#### `Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs` (1531 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
+- **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**
   - `[DefaultExecutionOrder(20)] public class VRWaistToolbeltHolsterSystem : MonoBehaviour`
 - **Events:**
@@ -6219,6 +6234,7 @@ EditorBuildSettings:
   - `public readonly Transform[] HolsterSockets = new Transform[HolsterSlotCount]`
   - `public readonly Renderer[] HoverZoneRenderers = new Renderer[HolsterSlotCount]`
   - `public readonly VRHolsterableItem[] HolsteredItems = new VRHolsterableItem[HolsterSlotCount]`
+  - `public readonly GameObject[] LocalBeltSlotGearVisuals = new GameObject[HolsterSlotCount]`
   - `public static bool IsLobbyWeaponLockActive { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static VRWaistToolbeltHolsterSystem GetActiveLocalBelt()`
@@ -6240,6 +6256,9 @@ EditorBuildSettings:
   - `public int GetHoveredSlot(XRNode handNode, out bool isAttachHover)`
   - `public void UpdateHandHoverZone(XRNode handNode, Vector3 handWorldPos, bool isHoldingHolsterItem, ToolbeltSlotType heldSlot)`
   - `public void ClearHandHover(XRNode handNode)`
+  - `public void SetLocalOwnedRangedWeaponVisual(WeaponKind? rangedKind)`
+  - `public void SetLocalBeltSlotHeldOverride(int slotIndex, bool isHeld)`
+  - `public void RefreshLocalBeltGearVisuals()`
   - `public void SetBeltAndHeightSizing(float waistInches, float dropFromHeadInches, bool saveToProfile = true)`
   - `public void CalibrateHeightToHand(Transform handTransform)`
   - `public Vector3 ComputeWaistWorldPosition(Vector3 headWorldPos, float beltYawDeg)`
@@ -6722,7 +6741,7 @@ EditorBuildSettings:
   - `hapticDuration`: `0.06`
   - `fireSfxName`: `nailgun_fire`
   - `dryFireSfxName`: `weapon_dry_fire`
-  - `naturalWristTiltDegrees`: `13`
+  - `naturalWristTiltDegrees`: `31`
   - `attachPointLocalPos`: `{x: 0, y: -0.031, z: -0.0054}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0.065, z: 0.25}`

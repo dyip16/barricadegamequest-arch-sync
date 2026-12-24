@@ -1,10 +1,21 @@
-# QA Gate MT-151 Verification Report (`bl-151`)
+# QA Gate MT-154 Verification Report (`bl-154`)
 
-- **Ticket:** `bl-151` (`MT-151`) — Eliminate `DELETE_FAILED_INTERNAL_ERROR` Deploy Log Noise via `pm list packages` Pre-Check Before Legacy `com.barricadegamequest.mr` Uninstall
-- **Files Modified:**
-  - `scripts/deploy-quests.ps1`
+- **Ticket:** `bl-154` (`MT-154`) — Controller Pointer `+18°` Wrist Pitch, Nail Gun `31°` Barrel Ergonomics & Visible Local Waist-Belt Nail Gun / Gear Meshes
+- **Files Modified / Added:**
+  - `unity/Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs`
+  - `unity/Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs`
+  - `unity/Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs`
+  - `unity/Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs`
+  - `unity/Assets/_Project/Editor/WeaponPrefabBuilder.cs`
+  - `unity/Assets/_Project/Data/Weapons/WeaponDef_NailGun.asset`
+  - `unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab`
+  - `unity/Assets/_Project/Editor/MT154PointerNailGunErgonomicsAndBeltGearQAVerification.cs`
   - `docs/project-state.json`
-- **Verification Results (`QA Gate MT-151` — `3/3 PASS`):**
-  1. `MT151-T1`: PowerShell AST parser (`[System.Management.Automation.Language.Parser]::ParseFile`) passed with `0` syntax errors.
-  2. `MT151-T2`: Dry-run mock ADB verification when `com.barricadegamequest.mr` is absent (and when only a substring neighbor package exists) emitted `0` legacy uninstall log lines and `0` `DELETE_FAILED_INTERNAL_ERROR` strings, proceeding directly to `Installing com.dyip16.boardtodeathmr (keeping saved room/leaderboard data)...`.
-  3. `MT151-T3`: Dry-run mock ADB verification when `package:com.barricadegamequest.mr` is present detected and uninstalled the legacy package cleanly before installing `com.dyip16.boardtodeathmr`.
+- **Headless Unity QA Gate Results (`0` errors):**
+  - `BarricadeGameQuest.EditorTools.MT154PointerNailGunErgonomicsAndBeltGearQAVerification.RunQAGateMT154`: **3/3 PASS** (`EXIT_CODE=0`)
+    - `MT-154 T1`: Level physical controller (`Quaternion.identity`) pitches selection ray `18.00°` downward (`originDist = 0.0000 m`); bare-hand pinch ray stays unpitched (`0.000°`).
+    - `MT-154 T2`: `WeaponDef_NailGun` & `Weapon_NailGun` updated to `naturalWristTiltDegrees = 31.0°`; neutral OpenXR handshake pose aims `muzzlePoint.forward` at `0.00°` elevation (`<= 2.5°`), `31.00°` barrel-to-grip angle, `0.000 in` palm-to-handle error.
+    - `MT-154 T3`: `ActiveLocalBelt` `LocalBeltSlotGearVisuals[0]` renders unheld `nail_gun` `MeshRenderer` (`0` colliders, `Layer 2`) in both Lobby and ActiveWave, hides when drawn into hand, restores when unheld, supports Slot 2 owned Ranged weapon visuals, and keeps idle `HoverZoneRenderers[0].enabled == false`.
+  - `BarricadeGameQuest.EditorTools.MT128PlayerToolbeltsAndWeaponGripsQAVerification.RunQAGateMT128`: **4/4 PASS** (`EXIT_CODE=0`)
+  - `BarricadeGameQuest.EditorTools.MT131SingleLaserAndFloatingHandFixQAVerification.RunQAGateMT131`: **4/4 PASS** (`EXIT_CODE=0`)
+  - `BarricadeGameQuest.EditorTools.MT150ControllerAndHandLaserAimFixQAVerification.RunQAGateMT150`: **3/3 PASS** (`EXIT_CODE=0`)
