@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-23T14:05:14-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `61dea823f4795e60ec01ec8b0a8a4dcfadde53e2`
+- **Generated:** `2026-12-24T09:45:10-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `62e98e7930a11328a9f21e6fd1597be6cc873f0f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `62e98e7` — chore(backlog): seed MT-154..MT-158 Quest 3S playtest fixes & exterior vistas + upsert todo queue
+- **Commit SHA:** `62e98e7930a11328a9f21e6fd1597be6cc873f0f`
+- **Timestamp:** `2026-12-24T09:45:02-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 80 +++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 65 insertions(+), 15 deletions(-)
+```
 
 ### `61dea82` — chore(backlog): seed bl-151..153 clean ADB pre-check, Host Space Setup lifecycle & offline ARAnchor sleep/wake lock
 - **Commit SHA:** `61dea823f4795e60ec01ec8b0a8a4dcfadde53e2`
@@ -299,15 +309,5 @@
  unity/Packages/manifest.json                       |   2 +-
  unity/Packages/packages-lock.json                  |   2 +-
  9 files changed, 458 insertions(+), 9 deletions(-)
-```
-
-### `352b7ff` — chore(backlog): seed bl-140..142 Meta OpenXR 2.1.1, guided multi-room calibration & MR real-world furniture/tool physics
-- **Commit SHA:** `352b7ff549faed1c9f81207f20280c67b9a8b67a`
-- **Timestamp:** `2026-12-22T11:08:18-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 526 +++++++++++++++++++++++++-----------------------
- 1 file changed, 278 insertions(+), 248 deletions(-)
 ```
 
