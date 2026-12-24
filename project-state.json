@@ -9,7 +9,7 @@
     "spatialSyncMode": "Native Multi-Room Quest Mesh + Chunked Host-to-Joiner Shared Mesh + Wide-Baseline Offline 2-Point Calibration",
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-24",
     "appVersion": "0.9.130",
     "dashboardVersion": "1.4.0",
     "savedQuestWifiIps": [
@@ -6359,7 +6359,7 @@
       "category": "DevOps",
       "priority": "medium",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-23 14:04",
       "notes": "> *Rules for this turn: (1) Read `scripts/deploy-quests.ps1`, `scripts/start-dashboard.ps1`, and `dashboard/app.js` before editing (`<= 3` files, `0` Unity C# recompiles needed). (2) **Root Cause:** `scripts/deploy-quests.ps1` unconditionally runs `adb -s <serial> uninstall com.barricadegamequest.mr` on every push, causing Horizon OS to emit `Uninstalling legacy placeholder package (com.barricadegamequest.mr)... Legacy uninstall: Failure [DELETE_FAILED_INTERNAL_ERROR]` whenever that retired pre-rebrand package is absent. (3) **Clean Fix:** In `scripts/deploy-quests.ps1` (and any wrapper in `scripts/start-dashboard.ps1`), check `(& $adb -s $target shell pm list packages com.barricadegamequest.mr) 2>$null` FIRST — ONLY log and execute `adb -s $target uninstall com.barricadegamequest.mr` when output explicitly matches `^package:com\\.barricadegamequest\\.mr\\s*$`; when absent (the normal case), skip silently with **`0` log lines and `0` `DELETE_FAILED_INTERNAL_ERROR` strings** so `#deploy-log` goes straight to `Installing com.dyip16.boardtodeathmr (keeping saved room/leaderboard data)...`! Save `docs/project-state.json` strictly as UTF-8 **without BOM**.* * **Depends On:** `MT-129`, `MT-130` | **AI Complexity:** Low (`Gemini Neon / Sonnet`) * **Read First:** `scripts/deploy-quests.ps1`, `scripts/start-dashboard.ps1`, `dashboard/app.js` * **Single Source of Truth:** `scripts/deploy-quests.ps1` `pm list packages com.barricadegamequest.mr` pre-check gating legacy uninstall. * **Task:** (1) Gate legacy `com.barricadegamequest.mr` uninstall in `scripts/deploy-quests.ps1` behind an exact `pm list packages com.barricadegamequest.mr` presence check so clean headsets emit `0` legacy uninstall log lines or `DELETE_FAILED_INTERNAL_ERROR` errors. (2) Verify `scripts/deploy-quests.ps1` PowerShell syntax parses with `0` errors (`[System.Management.Automation.Language.Parser]::ParseFile`) and dry-run/test the package-absent vs package-present branch logic (`PASS`). * **Verification Gate (`QA Gate MT-151`):** PowerShell AST parse clean (`0` errors) and verified `pm list packages` guard skips uninstall silently when `com.barricadegamequest.mr` is not installed. Mark `bl-151` `done` (UTF-8 no BOM), commit, push, and run `scripts/sync-gemini-spec.ps1`."
     },
@@ -10402,9 +10402,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-23 15:56:47"
+      "lastScannedAt": "2026-12-24 10:30:07"
     },
-    "lastScannedAt": "2026-12-23 15:56:47"
+    "lastScannedAt": "2026-12-24 10:30:07"
   },
   "musicManager": {
     "catalog": [
@@ -10489,5 +10489,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-24T09:45:01-05:00"
+  "lastUpdated": "2026-12-24T18:39:51-05:00"
 }
