@@ -1,21 +1,17 @@
-# QA Gate MT-154 Verification Report (`bl-154`)
+# QA Gate MT-155 Verification Report (`bl-155`)
 
-- **Ticket:** `bl-154` (`MT-154`) — Controller Pointer `+18°` Wrist Pitch, Nail Gun `31°` Barrel Ergonomics & Visible Local Waist-Belt Nail Gun / Gear Meshes
+- **Ticket:** `bl-155` (`MT-155`) — Visible Protruding 3D Nails on Planks, Surfaces & Zombies (`96`-Nail Non-Barricade Cap), Pre-Game Decal/Debris Purge & Global Portal-Independent Spawn Rate
 - **Files Modified / Added:**
-  - `unity/Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs`
-  - `unity/Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs`
-  - `unity/Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs`
-  - `unity/Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs`
-  - `unity/Assets/_Project/Editor/WeaponPrefabBuilder.cs`
-  - `unity/Assets/_Project/Data/Weapons/WeaponDef_NailGun.asset`
-  - `unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab`
-  - `unity/Assets/_Project/Editor/MT154PointerNailGunErgonomicsAndBeltGearQAVerification.cs`
+  - `unity/Assets/_Project/Scripts/Gameplay/NailVisualPool.cs`
+  - `unity/Assets/_Project/Scripts/Gameplay/NailableObject.cs`
+  - `unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs`
+  - `unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs`
+  - `unity/Assets/_Project/Editor/MT155VisibleNailsCleanupAndGlobalSpawnQAVerification.cs`
   - `docs/project-state.json`
 - **Headless Unity QA Gate Results (`0` errors):**
-  - `BarricadeGameQuest.EditorTools.MT154PointerNailGunErgonomicsAndBeltGearQAVerification.RunQAGateMT154`: **3/3 PASS** (`EXIT_CODE=0`)
-    - `MT-154 T1`: Level physical controller (`Quaternion.identity`) pitches selection ray `18.00°` downward (`originDist = 0.0000 m`); bare-hand pinch ray stays unpitched (`0.000°`).
-    - `MT-154 T2`: `WeaponDef_NailGun` & `Weapon_NailGun` updated to `naturalWristTiltDegrees = 31.0°`; neutral OpenXR handshake pose aims `muzzlePoint.forward` at `0.00°` elevation (`<= 2.5°`), `31.00°` barrel-to-grip angle, `0.000 in` palm-to-handle error.
-    - `MT-154 T3`: `ActiveLocalBelt` `LocalBeltSlotGearVisuals[0]` renders unheld `nail_gun` `MeshRenderer` (`0` colliders, `Layer 2`) in both Lobby and ActiveWave, hides when drawn into hand, restores when unheld, supports Slot 2 owned Ranged weapon visuals, and keeps idle `HoverZoneRenderers[0].enabled == false`.
-  - `BarricadeGameQuest.EditorTools.MT128PlayerToolbeltsAndWeaponGripsQAVerification.RunQAGateMT128`: **4/4 PASS** (`EXIT_CODE=0`)
-  - `BarricadeGameQuest.EditorTools.MT131SingleLaserAndFloatingHandFixQAVerification.RunQAGateMT131`: **4/4 PASS** (`EXIT_CODE=0`)
-  - `BarricadeGameQuest.EditorTools.MT150ControllerAndHandLaserAimFixQAVerification.RunQAGateMT150`: **3/3 PASS** (`EXIT_CODE=0`)
+  - `BarricadeGameQuest.EditorTools.MT155VisibleNailsCleanupAndGlobalSpawnQAVerification.RunQAGateMT155`: **4/4 PASS** (`EXIT_CODE=0`)
+    - `MT-155 T1`: Driven structural plank nails protrude `0.98 in` (`0.025 m`), non-barricade wall & zombie bone impact nails protrude `1.65 in` (`0.042 m`), and zombie-embedded nails follow bone motion (`boneTrackErr = 0.00000 m`).
+    - `MT-155 T2`: Firing `130` non-barricade wall/zombie nails caps `ActiveNonBarricadeImpactNailCount == 96` while keeping `3/3` structural plank nails `100%` intact.
+    - `MT-155 T3`: `PurgeAllArenaDecalsDebrisAndNails()` resets `ActiveDecalCount == 0`, `LoosePartCapManager.ActiveRegisteredCount == 0`, `ActiveNonBarricadeImpactNailCount == 0`, and `NailVisualPool.CountActive == 0`.
+    - `MT-155 T4`: Simulated `18.0 s` active wave window (`baseSpawnIntervalSeconds = 6.0f`) spawned `3` zombies with `2` doors and `3` zombies with `4` doors (`100%` portal-count-independent).
+  - `BarricadeGameQuest.EditorTools.MT107SurfaceDecalTransparencyQAVerification.RunQAGateMT107`: **4/4 PASS** (`EXIT_CODE=0`)

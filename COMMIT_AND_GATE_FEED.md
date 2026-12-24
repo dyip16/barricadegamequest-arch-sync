@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T18:50:53-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `447b0cbd4761cc5c462b523da6932f334700c22a`
+- **Generated:** `2026-12-24T18:55:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ad1f26f2bb600751999c8e8bd79df641aeb4618f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ad1f26f` — feat(gameplay): proud 3D nails w/ 96-nail FIFO cap, pre-game arena purge & global 6.0s spawn cadence (MT-155)
+- **Commit SHA:** `ad1f26f2bb600751999c8e8bd79df641aeb4618f`
+- **Timestamp:** `2026-12-24T18:55:45-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ ...ibleNailsCleanupAndGlobalSpawnQAVerification.cs | 419 +++++++++++++++++++++
+ ...ailsCleanupAndGlobalSpawnQAVerification.cs.meta |   2 +
+ .../Gameplay/MainGameplayMatchController.cs        | 129 ++++++-
+ .../_Project/Scripts/Gameplay/NailVisualPool.cs    | 192 +++++++++-
+ .../_Project/Scripts/Gameplay/NailableObject.cs    | 130 +++++--
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  20 +
+ 7 files changed, 856 insertions(+), 40 deletions(-)
+```
 
 ### `447b0cb` — feat(xr): +18 deg controller pointer pitch, 31 deg Nail Gun ergonomics & local belt gear meshes (MT-154)
 - **Commit SHA:** `447b0cbd4761cc5c462b523da6932f334700c22a`
@@ -297,19 +313,5 @@
  .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  97 +++++++-
  .../Gameplay/SessionLaunchGateController.cs        | 144 +++++++++++-
  5 files changed, 492 insertions(+), 17 deletions(-)
-```
-
-### `3f24723` — feat(xr): implement MT-141 multi-room wide-baseline calibration, local ARAnchors & controller ring beacon
-- **Commit SHA:** `3f24723c3e278794219b2b16d7f49bae816a5fb8`
-- **Timestamp:** `2026-12-22T11:36:36-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- .../MT141MultiRoomAnchorAndBeaconQAVerification.cs | 319 ++++++++++++++++++++
- ...1MultiRoomAnchorAndBeaconQAVerification.cs.meta |   2 +
- .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  | 330 +++++++++++++++++++++
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 262 +++++++++++++++-
- 5 files changed, 905 insertions(+), 12 deletions(-)
 ```
 

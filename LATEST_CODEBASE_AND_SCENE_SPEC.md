@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `447b0cbd4761cc5c462b523da6932f334700c22a`
-> - **Generated Timestamp:** `2026-12-24T18:50:53-05:00`
+> - **Parent Private Commit:** `ad1f26f2bb600751999c8e8bd79df641aeb4618f`
+> - **Generated Timestamp:** `2026-12-24T18:55:49-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`218` Scripts)
+### 2.2 Complete C# Script API Specifications (`219` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -717,6 +717,14 @@ EditorBuildSettings:
   - `public static class MT154PointerNailGunErgonomicsAndBeltGearQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-154 (Pointer +18°, Nail Gun 31° & Local Belt Gear)")] public static void RunQAGateMT154()`
+
+#### `Assets/_Project/Editor/MT155VisibleNailsCleanupAndGlobalSpawnQAVerification.cs` (420 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT155VisibleNailsCleanupAndGlobalSpawnQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-155 (3D Nails, 96-Cap, Purge & Global Spawn)")] public static void RunQAGateMT155()`
 
 #### `Assets/_Project/Editor/MT15ZombieCombatAndCrowdVerification.cs` (414 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2982,7 +2990,7 @@ EditorBuildSettings:
   - `public static int CountStaleEntries()`
   - `public static void RegisterDetachedPart(NailableObject part)`
 
-#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2362 lines)
+#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2473 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3017,7 +3025,8 @@ EditorBuildSettings:
   - `[Header("Weapon Definitions (Single Source of Truth)")] public WeaponDefinitionSO nailGunDefinition`
   - `public WeaponDefinitionSO flashlightDefinition`
   - `public WeaponDefinitionSO pistolDefinition`
-  - `[Header("Wave Spawning Tuning")] public float baseSpawnIntervalSeconds = 5.5f`
+  - `[Header("Wave Spawning Tuning")] public const float DefaultBaseSpawnIntervalSeconds = 6.0f`
+  - `public float baseSpawnIntervalSeconds = DefaultBaseSpawnIntervalSeconds`
   - `[Range(0.03f, 0.08f)] public float spawnRateAccelerationPerWave = 0.055f`
   - `public float minSpawnIntervalSeconds = 2.20f`
   - `public int baseMaxSimultaneousZombies = 10`
@@ -3032,6 +3041,9 @@ EditorBuildSettings:
   - `public bool TryGetWaveHudWorldBounds(out Bounds bounds)`
   - `public void EnsureWaveHudActiveForMatch(Vector3? overrideWorldPosition = null, Quaternion? overrideWorldRotation = null)`
   - `public void SyncEnvironmentForCurrentState(bool recenterPlayer)`
+  - `public void ResetGlobalWaveSpawnCadence(int wave = 1)`
+  - `public int StepGlobalWaveSpawnCadence(int wave, float deltaTime)`
+  - `public void PurgeAllArenaDecalsDebrisAndNails()`
   - `public void RequestReplayMatch()`
   - `public void RequestReturnToLobby()`
   - `public void HandleAuthoritativeGameOverCleanup()`
@@ -3274,7 +3286,7 @@ EditorBuildSettings:
   - `public override void OnDestroy()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `FixedUpdate`, `OnCollisionEnter`, `OnCollisionStay`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/NailableObject.cs` (1489 lines)
+#### `Assets/_Project/Scripts/Gameplay/NailableObject.cs` (1565 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3320,6 +3332,9 @@ EditorBuildSettings:
   - `public Vector3 localDriveDir`
   - `public float shaftLength`
   - `public float depth`
+  - `public bool isNonBarricadeImpact`
+  - `public float fixedProtrusionMeters`
+  - `public bool HasMissingTrackedParent { get; }`
   - `public int SkippedSleepFrames { get; private set; }`
   - `[Header("Material & Toenailing Settings")] public NailMaterialTier materialTier = NailMaterialTier.Pine`
   - `[Header("Surface Audio Profile (MT-44)")] public NailableSurfaceAudioKind surfaceAudioKind = NailableSurfaceAudioKind.Wood`
@@ -3344,6 +3359,7 @@ EditorBuildSettings:
   - `public string LastDispatchedImpactClipName { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `public void Configure( NailVisualPool ownerPool, Transform parent, Rigidbody parentRigidbody, Vector3 localEntry, Vector3 localDrive, float nailDepth, float nailShaftLength)`
+  - `public void ConfigureImpactNail( NailVisualPool ownerPool, Transform attachParent, Vector3 worldHitPoint, Vector3 worldDriveDir, float protrusionMeters, float nailShaftLength)`
   - `public void UpdateDepth(float newDepth)`
   - `public void ClearTarget()`
   - `public void SyncTransformImmediate()`
@@ -3377,7 +3393,7 @@ EditorBuildSettings:
   - `public void PlayVelocityMappedImpactAudio(Vector3 hitPoint, float impactSpeedMs)`
 - **Lifecycle Hooks Implemented:** `LateUpdate`, `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnDestroy`, `OnCollisionEnter`
 
-#### `Assets/_Project/Scripts/Gameplay/NailVisualPool.cs` (364 lines)
+#### `Assets/_Project/Scripts/Gameplay/NailVisualPool.cs` (552 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -3388,16 +3404,21 @@ EditorBuildSettings:
   - `public const string CanonicalSteelMaterialPath = "Assets/_Project/Art/Materials/Mat_BarricadeNail_Steel.mat"`
   - `public const float CanonicalShaftLengthMeters = 0.145f`
   - `public const float FlushCountersinkMeters = 0.0012f`
+  - `public const float StructuralPlankProtrusionMeters = 0.025f`
+  - `public const float ImpactNailProtrusionMeters = 0.042f`
+  - `public const int DefaultMaxNonBarricadeImpactNails = 96`
   - `[Header("Canonical Pooled Nail Assets")] [SerializeField] private GameObject nailPrefab`
   - `[SerializeField] private Material sharedSteelMaterial`
-  - `[SerializeField] private int defaultCapacity = 32`
-  - `[SerializeField] private int maxPoolSize = 256`
+  - `[SerializeField] private int defaultCapacity = 48`
+  - `[SerializeField] private int maxPoolSize = 384`
+  - `[Header("MT-155 Non-Barricade Impact Nail FIFO Ring")] [Range(16, 160)] public int maxNonBarricadeImpactNails = DefaultMaxNonBarricadeImpactNails`
   - `public static NailVisualPool Instance { get; }`
   - `public GameObject NailPrefab { get; }`
   - `public Material SharedSteelMaterial { get; }`
   - `public int CountAll { get; }`
   - `public int CountActive { get; }`
   - `public int CountInactive { get; }`
+  - `public int ActiveNonBarricadeImpactNailCount { get; }`
   - `public int TotalRents { get; private set; }`
   - `public int TotalReturns { get; private set; }`
 - **Public / Protected / Internal Methods:**
@@ -3409,6 +3430,9 @@ EditorBuildSettings:
   - `public void Prewarm(int count)`
   - `public Transform RentNail( Transform targetParent, Rigidbody targetRigidbody, Vector3 localEntryPos, Vector3 localDriveDir, float depth, float shaftLength)`
   - `public void ReturnNail(Transform nailTransform)`
+  - `public Transform RentNonBarricadeImpactNail( Transform attachParent, Vector3 worldHitPoint, Vector3 worldShotDir, Vector3 surfaceNormal)`
+  - `public int ReturnImpactNailsUnder(Transform root)`
+  - `public void ReturnAllActiveNails()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2433 lines)
@@ -4111,7 +4135,7 @@ EditorBuildSettings:
   - `public void ReleaseToWorld(Vector3 worldLinearVelocity, Vector3 worldAngularVelocity)`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (874 lines)
+#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (894 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay.Weapons`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
