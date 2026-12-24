@@ -1,17 +1,21 @@
-# QA Gate MT-155 Verification Report (`bl-155`)
+# QA Gate MT-156 Verification Report (`bl-156`)
 
-- **Ticket:** `bl-155` (`MT-155`) — Visible Protruding 3D Nails on Planks, Surfaces & Zombies (`96`-Nail Non-Barricade Cap), Pre-Game Decal/Debris Purge & Global Portal-Independent Spawn Rate
+- **Ticket:** `bl-156` (`MT-156`) — Distant Zombie Full-Body `LODGroup` Fix, Watercooler Doorframe Speed-Boost Clamp, `1.44 ft/s` Walk Speed & `>= 2.40 s` Shared Attack Cooldown
 - **Files Modified / Added:**
-  - `unity/Assets/_Project/Scripts/Gameplay/NailVisualPool.cs`
-  - `unity/Assets/_Project/Scripts/Gameplay/NailableObject.cs`
-  - `unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs`
-  - `unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs`
-  - `unity/Assets/_Project/Editor/MT155VisibleNailsCleanupAndGlobalSpawnQAVerification.cs`
+  - `unity/Assets/_Project/Editor/MainGameplaySceneBuilder.cs`
+  - `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs`
+  - `unity/Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs`
+  - `unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs`
+  - `unity/Assets/_Project/Editor/DashboardTunableWatcher.cs`
+  - `unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab`
+  - `unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab`
+  - `unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab`
+  - `unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab`
+  - `unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab`
+  - `unity/Assets/_Project/Editor/MT156ZombieLodSpeedAndCooldownQAVerification.cs`
   - `docs/project-state.json`
 - **Headless Unity QA Gate Results (`0` errors):**
-  - `BarricadeGameQuest.EditorTools.MT155VisibleNailsCleanupAndGlobalSpawnQAVerification.RunQAGateMT155`: **4/4 PASS** (`EXIT_CODE=0`)
-    - `MT-155 T1`: Driven structural plank nails protrude `0.98 in` (`0.025 m`), non-barricade wall & zombie bone impact nails protrude `1.65 in` (`0.042 m`), and zombie-embedded nails follow bone motion (`boneTrackErr = 0.00000 m`).
-    - `MT-155 T2`: Firing `130` non-barricade wall/zombie nails caps `ActiveNonBarricadeImpactNailCount == 96` while keeping `3/3` structural plank nails `100%` intact.
-    - `MT-155 T3`: `PurgeAllArenaDecalsDebrisAndNails()` resets `ActiveDecalCount == 0`, `LoosePartCapManager.ActiveRegisteredCount == 0`, `ActiveNonBarricadeImpactNailCount == 0`, and `NailVisualPool.CountActive == 0`.
-    - `MT-155 T4`: Simulated `18.0 s` active wave window (`baseSpawnIntervalSeconds = 6.0f`) spawned `3` zombies with `2` doors and `3` zombies with `4` doors (`100%` portal-count-independent).
-  - `BarricadeGameQuest.EditorTools.MT107SurfaceDecalTransparencyQAVerification.RunQAGateMT107`: **4/4 PASS** (`EXIT_CODE=0`)
+  - `BarricadeGameQuest.EditorTools.MT156ZombieLodSpeedAndCooldownQAVerification.RunQAGateMT156`: **3/3 PASS** (`EXIT_CODE=0`)
+    - `MT-156 T1`: All 5 rebuilt `Zombie_*.prefab` assets keep `100%` of intact anatomical `Renderer`s enabled and rendering full-height bounds at `2 m`, `8 m`, `18 m`, and `30 m` (`0` broken `LOD1_*` proxies, `Brutee` `1` active head renderer).
+    - `MT-156 T2`: Watercooler `baseMoveSpeed = 0.44 m/s` (`1.44 ft/s`), peak frame speed while walking up to and through an open doorframe = `0.4402 m/s` (`<= 0.4620 m/s` / `1.52 ft/s`).
+    - `MT-156 T3`: Over a `20.0 s` continuous barricade-smash -> doorway breach -> player-melee test, `7` attacks fired with `minInterAttackInterval = 2.520 s` (`>= 2.40 s`), and embedded impact nails returned cleanly to `NailVisualPool` on pool reset.

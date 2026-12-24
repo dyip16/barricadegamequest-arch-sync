@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T18:55:49-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ad1f26f2bb600751999c8e8bd79df641aeb4618f`
+- **Generated:** `2026-12-24T18:59:42-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `766e1f4907a6a6cb8b9c1aca6ba06d850088a2fb`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,28 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `766e1f4` — fix(ai): unified full-body zombie visibility, 0.44 m/s Watercooler doorframe speed clamp & >=2.40s shared attack cooldown (MT-156)
+- **Commit SHA:** `766e1f4907a6a6cb8b9c1aca6ba06d850088a2fb`
+- **Timestamp:** `2026-12-24T18:59:38-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ .../_Project/Editor/DashboardTunableWatcher.cs     |  28 +
+ ...MT156ZombieLodSpeedAndCooldownQAVerification.cs | 388 +++++++++++
+ ...ZombieLodSpeedAndCooldownQAVerification.cs.meta |   2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    | 176 ++---
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 770 +--------------------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 510 +-------------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 758 +-------------------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 510 +-------------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 512 +-------------
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 125 +++-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |  67 +-
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  28 +-
+ 13 files changed, 712 insertions(+), 3166 deletions(-)
+```
 
 ### `ad1f26f` — feat(gameplay): proud 3D nails w/ 96-nail FIFO cap, pre-game arena purge & global 6.0s spawn cadence (MT-155)
 - **Commit SHA:** `ad1f26f2bb600751999c8e8bd79df641aeb4618f`
@@ -299,19 +321,5 @@
 ```text
  docs/project-state.json | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
-```
-
-### `b2dcff4` — feat(ui): implement MT-142 live Imperial calibration gauge & Guest MR pod RE-ALIGN MR button
-- **Commit SHA:** `b2dcff4a7d53f33349d59fff5e444530427071a1`
-- **Timestamp:** `2026-12-22T13:04:45-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- ...2CalibrationGaugeAndPodRealignQAVerification.cs | 258 +++++++++++++++++++++
- ...brationGaugeAndPodRealignQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  97 +++++++-
- .../Gameplay/SessionLaunchGateController.cs        | 144 +++++++++++-
- 5 files changed, 492 insertions(+), 17 deletions(-)
 ```
 
