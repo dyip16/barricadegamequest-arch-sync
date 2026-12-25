@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `bc7bce56a1102b7558329139c20c0b03ed6d6d7e`
-> - **Generated Timestamp:** `2026-12-24T20:39:23-05:00`
+> - **Parent Private Commit:** `cfe7807de18aba5cb92fcea6c9c5195c93263140`
+> - **Generated Timestamp:** `2026-12-24T20:58:35-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`231` Scripts)
+### 2.2 Complete C# Script API Specifications (`235` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -337,6 +337,21 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Build Breakable Furniture and Drop Crate Prefabs", false, 22)] public static void BuildAllBreakableFurniturePrefabs()`
 
+#### `Assets/_Project/Editor/ChaosAuditRunner.cs` (564 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Testing`
+- **Types:**
+  - `[InitializeOnLoad] public static class ChaosAuditRunner`
+- **Public / Protected / Internal Methods:**
+  - `public static string GetAuditsRootDir()`
+  - `public static string GetActiveRequestConfigPath()`
+  - `public static string GetWatchLiveTriggerFlagPath()`
+  - `public static ChaosAuditRunConfig LoadOrCreateActiveRunConfig()`
+  - `public static void WriteActiveRunConfig(ChaosAuditRunConfig config)`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Headless Chaos Audit From Config (Direct3D12)")] public static void RunHeadlessChaosFromConfig()`
+  - `public static ChaosFindingsEnvelope ExecuteHeadlessRun( ChaosAuditRunConfig config, bool paceToFullSliceDuration, string customAuditsRootOverride = null, string customRunIdOverride = null)`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-139 (8-Category Chaos Scenario Suite & Watch-Live Driver)")] public static void RunQAGateMT139()`
+
 #### `Assets/_Project/Editor/ChaosCatalogExporter.cs` (282 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
@@ -347,6 +362,47 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Export Chaos Audit Catalog (docs/chaos-catalog.json)")] public static void ExportCatalogMenu()`
   - `public static ChaosCatalogDocument ExportCatalogToDisk(string customOutputPath = null)`
   - `public static ChaosCatalogDocument BuildCatalogDocument()`
+
+#### `Assets/_Project/Editor/ChaosCombatPhysicsAndWaveScenarios.cs` (973 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `[ChaosScenario( "CombatAndGear", "weapons_belts_friendly_fire_and_revive", "All Auto-Discovered Weapons, Waist Belts, Friendly Fire & Revive", "Dynamically loops all WeaponDefinitionSOs (1H/2H grips, +18 deg pointer & 31 deg Nail Gun barrel, reloads, dry-fire, Flaregun fire, Extinguisher wash & bounce), 24..56 in 3-slot waist belts (visible local Nail Gun & 0 idle blue sphere), 5s Nail Gun return, Friendly Fire & revives.")] public sealed class ChaosCombatAndGearScenario : IChaosScenarioModule`
+  - `[ChaosScenario( "BarricadesAndPhysics", "barricade_nailing_mr_windows_and_shatter", "Barricade Nailing, 96-Nail Cap, MR WindowSafetyZone & 15+ Shattered Props", "Tests Pine/Oak/Reinforced planks + Drop Crates, 1-nail hinge vs 2+ nail lock, cross-bracing, >=0.9 in protruding 3D nails + 96 miss cap + new-game purge, open MR window + WindowSafetyZone outdoor ignore, 15+ shattered furniture props, 2P co-op plank grab & zombie mid-nail rip.")] public sealed class ChaosBarricadesAndPhysicsScenario : IChaosScenarioModule`
+  - `[ChaosScenario( "ZombiesAndWaves", "zombie_archetypes_lod_cadence_and_150x_pool", "All Auto-Discovered Zombies, 30 ft Full-Body Rendering, 150x NGO Pool & Multi-Room Steering", "Loops all NGO zombie prefabs (Watercooler 1.44 ft/s, Tracksuit, Brutee single-head swap, Pinata ghost phantoms, Squirts >=11 in gap squeeze & face-latch), 0 missing limbs at 30 ft, >=2.40s attack cadence, 2 vs 6 portal spawn invariance, 150x pool cycles, furniture vs TV steering & Power-Outage wave.")] public sealed class ChaosZombiesAndWavesScenario : IChaosScenarioModule`
+  - `[ChaosScenario( "EconomyAndPerf", "shop_marquees_profiles_mirror_vistas_and_budgets", "4P Pop-Up Shop, <75 sq ft Dual-Kiosk, Profiles, Mirror Zone, Stencil Vistas & Quest Budgets", "Stresses 4P Pop-Up Shop marquees & forcefields, 7'x8' Shared Dual-Kiosk, Login/Pod [+] name switch, Draggable Pods, Mirror 2.6 ft floor circle stats, Auto-Named Game Over, 10 ft-opaque stencil exterior vistas & Quest 3S <120 draw calls / <250k tris / <=2 point lights.")] public sealed class ChaosEconomyAndPerfScenario : IChaosScenarioModule`
+- **Public / Protected / Internal Methods:**
+  - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
+  - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
+  - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
+  - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
+
+#### `Assets/_Project/Editor/ChaosPlayspaceAndNetworkScenarios.cs` (822 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `internal static class ChaosPlayspaceHarnessUtil`
+  - `[ChaosScenario( "Space", "space_multiroom_geometry_and_occluders", "Multi-Room Space Geometry, Ceilings, Furniture Occluders & Wall Pushback", "Fuzzes 7'x8' office, 16'x3.5' hallway, L/U reflex corners, 35 deg acute wedge, 3-room scanned house (6.5..14 ft ceilings), 3.3 ft seated vs 6.4 ft tall eye heights, Chair/Couch/Table/TV compound colliders & occluders, MT-143 held weapon pushback & MT-140 Guardian suppression.")] public sealed class ChaosSpaceGeometryScenario : IChaosScenarioModule`
+  - `[ChaosScenario( "NativeMeshSetup", "native_quest_mesh_3choice_and_eraser", "MRNativeSpaceSetupController 3-Choice Flow, Occluder Stamps, 6-Face Windows & Eraser", "Fuzzes 1-Click Use Quest Mesh, 1.5s warmup & Quick Box fallback, Walk & Adjust cyan ARMesh wireframe, shared-wall InteriorPassages, <12 in overlap rejection, thumbstick resize, Chair/Couch/Table/65in TV occluder boxes, MT-157 Eraser & 6-face windows, 3 ft wall walk-through & 180 deg boot turn.")] public sealed class ChaosNativeMeshSetupScenario : IChaosScenarioModule`
+  - `ChaosNativeMeshSetupScenario.private sealed class EmptyScanProvider : IMRRoomScanProvider`
+  - `[ChaosScenario( "PlayersAndModes", "players_all_mr_vr_hybrid_and_shared_mesh", "1P..4P + Spectator Across All-MR Shared Mesh, All-VR & Hybrid Co-Op", "Verifies <=12 KB Host-to-Joiner Shared Quest Mesh + synced Chair/Table/TV occluders, 6-10 ft 2-point calibration + <4 ft reject + Red/Amber/Green gauge, Guest [RE-ALIGN MR], ARAnchor sleep/wake auto-snap, Y=0 floor leveling, 1.8s shimmer, Guest RAM wipe, All-VR & Hybrid Mixed.")] public sealed class ChaosPlayersAndModesScenario : IChaosScenarioModule`
+  - `[ChaosScenario( "Network", "network_jitter_drop_rejoin_and_shop_quorum", "40..150 ms Jitter, Mid-Wave Drop/Reconnect & Shopping Break 3/4 -> 3/3 Quorum", "Simulates 40..150 ms jitter, mid-wave client drop & name-keyed reconnect (shared mesh, wallet, Z-Tokens, belt & career stats), late-join across phases, drop while holding shared weapon, and Shopping Break 4th-player drop unanimous READY quorum recovery (3/4 -> 3/3).")] public sealed class ChaosNetworkResilienceScenario : IChaosScenarioModule`
+- **Public / Serialized Fields & Properties:**
+  - `public const float FeetToMeters = 0.3048f`
+  - `public const float MetersToFeet = 3.28084f`
+  - `public const float MetersToInches = 39.3701f`
+- **Public / Protected / Internal Methods:**
+  - `public static GameObject CreateLitStageRoot(string name)`
+  - `public static void ApplySafeColor(GameObject go, Color c)`
+  - `public static RoomAnchorProfile BuildPolygonRoom(string id, string label, float ceilingFeet, Vector2[] cornersXZ)`
+  - `public static void SetFieldOrProp(object target, string memberName, object value)`
+  - `public static void InvokeMethod(object target, string methodName, params object[] args)`
+  - `public static void DestroySafe(UnityEngine.Object obj)`
+  - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
+  - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
+  - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
+  - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
+  - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
 
 #### `Assets/_Project/Editor/ComicArtImporter.cs` (108 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4907,6 +4963,34 @@ EditorBuildSettings:
   - `public List<ChaosCategoryKind> GetEnabledCategoryKinds()`
   - `public float GetEffectiveDurationSeconds()`
   - `public float GetCategoryTimeSliceSeconds()`
+
+#### `Assets/_Project/Scripts/Testing/ChaosLivePlayModeDriver.cs` (375 lines)
+- **Namespace:** `BarricadeGameQuest.Testing`
+- **Imports:** `System`, `System.Collections`, `System.Collections.Generic`, `System.Reflection`, `UnityEngine`
+- **Types:**
+  - `public sealed class ChaosLivePlayModeDriver : MonoBehaviour`
+- **Public / Serialized Fields & Properties:**
+  - `public static ChaosLivePlayModeDriver Instance { get; private set; }`
+  - `public bool showLiveHud = true`
+  - `public bool IsRunning { get; private set; }`
+  - `public ChaosCategoryKind ActiveCategory { get; private set; }`
+  - `public float ElapsedSeconds { get; private set; }`
+  - `public float PlannedTotalSeconds { get; private set; } = ChaosAuditRunConfig.DefaultDurationSeconds`
+  - `public int CompletedCategoryCount { get; private set; }`
+  - `public int TotalCategoryCount { get; private set; }`
+  - `public int FindingsCount { get; }`
+  - `public int HeroPngCount { get; }`
+  - `public int WitnessPngCount { get; }`
+  - `public string StatusMessage { get; private set; } = "Idle"`
+  - `public ChaosFindingsEnvelope LastEnvelope { get; private set; }`
+- **Public / Protected / Internal Methods:**
+  - `public static ChaosLivePlayModeDriver AttachOrReuse( ChaosAuditRunConfig config, Action<ChaosFindingsEnvelope> onComplete = null, string customAuditsRootOverride = null, string customRunIdOverride = null, bool autoStartCoroutine = true)`
+  - `public bool StepSingleCategoryNow(ChaosCategoryKind category, float sliceBudgetSeconds)`
+  - `public bool ShouldStopEarly()`
+  - `public ChaosFindingsEnvelope RequestStopAndSavePartialReport()`
+  - `public void Teardown()`
+  - `public static List<IChaosScenarioModule> DiscoverModulesForCategory(ChaosCategoryKind targetCategory)`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnGUI`
 
 #### `Assets/_Project/Scripts/Testing/DesktopFpsSimulator.cs` (1025 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`

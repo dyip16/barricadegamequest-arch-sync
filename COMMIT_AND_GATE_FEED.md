@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T20:39:23-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `bc7bce56a1102b7558329139c20c0b03ed6d6d7e`
+- **Generated:** `2026-12-24T20:58:35-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `cfe7807de18aba5cb92fcea6c9c5195c93263140`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `cfe7807` — feat(qa): implement bl-139 8-category 10m Direct3D12 Chaos Scenario Suite & Watch-Live Play Mode driver
+- **Commit SHA:** `cfe7807de18aba5cb92fcea6c9c5195c93263140`
+- **Timestamp:** `2026-12-24T20:58:32-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/chaos-catalog.json                            |  82 +-
+ docs/project-state.json                            |   4 +-
+ unity/Assets/_Project/Editor/ChaosAuditRunner.cs   | 563 ++++++++++++
+ .../_Project/Editor/ChaosAuditRunner.cs.meta       |   2 +
+ .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   | 972 +++++++++++++++++++++
+ .../ChaosCombatPhysicsAndWaveScenarios.cs.meta     |   2 +
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    | 821 +++++++++++++++++
+ .../ChaosPlayspaceAndNetworkScenarios.cs.meta      |   2 +
+ .../Scripts/Testing/ChaosLivePlayModeDriver.cs     | 374 ++++++++
+ .../Testing/ChaosLivePlayModeDriver.cs.meta        |   2 +
+ 10 files changed, 2813 insertions(+), 11 deletions(-)
+```
 
 ### `bc7bce5` — feat(qa/chaos): implement bl-138 zero-token chaos audit core, chaos-catalog auto-discovery & 3-run D3D12 watchdog
 - **Commit SHA:** `bc7bce56a1102b7558329139c20c0b03ed6d6d7e`
@@ -292,22 +311,5 @@
 ```text
  docs/project-state.json | 26 ++++++++++++++++++++------
  1 file changed, 20 insertions(+), 6 deletions(-)
-```
-
-### `ee73870` — fix(vfx,ai): implement MT-122 slime particle cleanup, Brutee exclusive LOD0/LOD1 helmet swap, hardhat ding SFX & limbs_broken stat
-- **Commit SHA:** `ee73870198fa603085254ac741df8c1f8527729d`
-- **Timestamp:** `2026-12-22T18:17:01-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   2 +-
- .../MT122VfxAndBruteeHelmetQAVerification.cs       | 197 +++++++++++++++++++++
- .../MT122VfxAndBruteeHelmetQAVerification.cs.meta  |   2 +
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |   2 +-
- .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |   2 +
- .../Scripts/AI/ZombiePhysicalHitController.cs      | 174 +++++++++++++-----
- .../Scripts/Core/VFXAndEntityPoolManager.cs        |  60 ++++++-
- .../Scripts/Gameplay/DualModeVFXManager.cs         | 110 +++++++++++-
- 8 files changed, 494 insertions(+), 55 deletions(-)
 ```
 
