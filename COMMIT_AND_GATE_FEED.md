@@ -1,52 +1,29 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T20:28:01-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `4557404f60ebd6b04990426f0f75042854fa6979`
+- **Generated:** `2026-12-24T20:32:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `f0083369c8aca17719e2787180a155db04876100`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M unity/Assets/Settings/Mobile_RPAsset.asset
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_soft_particle.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_stone.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_trim_wood.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs_dark.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wrought_iron.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_evening_sunset_skybox.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_core.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Dining_Table.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Dresser.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Loveseat.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Shelf.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Side_Table.prefab
- M unity/Assets/_Project/Prefabs/Furniture/Plank_Oak.prefab
- M unity/Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab
- M unity/Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab
- M unity/Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab
- M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
- M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Burst.prefab
- M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Fire.prefab
- M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Smoke.prefab
- M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Splinters.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
- M unity/Assets/_Project/Scenes/MainGameplay.unity
- M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `f008336` — docs(arch/cleanup): complete bl-148 MASTER_GDD native multi-room mesh overhaul & working-tree YAML hygiene
+- **Commit SHA:** `f0083369c8aca17719e2787180a155db04876100`
+- **Timestamp:** `2026-12-24T20:32:23-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 | 437 ++++++---------------
+ docs/MR_BETA_TEST_FINDINGS.md                      |  35 +-
+ docs/project-state.json                            |   4 +-
+ .../XR/Settings/OpenXR Package Settings.asset      |   8 +-
+ .../MT147DeprecatedMRWizardPurgeQAVerification.cs  |  13 +-
+ unity/ProjectSettings/ProjectSettings.asset        |   2 +-
+ 6 files changed, 155 insertions(+), 344 deletions(-)
+```
 
 ### `4557404` — feat(ui/profile): implement bl-125 login & pod 3D name selector keyboard, screen-0 version badge & auto game-over
 - **Commit SHA:** `4557404f60ebd6b04990426f0f75042854fa6979`
@@ -329,56 +306,5 @@
  .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       | 118 +++++++-
  .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 286 +++++++++++++++++++
  7 files changed, 773 insertions(+), 10 deletions(-)
-```
-
-### `fb0678d` — refactor(xr): implement MT-147 purge deprecated MRSpaceSetupWizardController & 8 obsolete QA scripts, rewire MainGameplay.unity
-- **Commit SHA:** `fb0678d16094a98bcc5d5cbd663f25c56c74d7fe`
-- **Timestamp:** `2026-12-22T16:49:30-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    7 +-
- .../Batch4MRMappingAndBoundaryVerification.cs      |  285 -
- .../Batch4MRMappingAndBoundaryVerification.cs.meta |    2 -
- .../Editor/HardeningBatchAQAVerification.cs        |   25 +-
- .../Editor/HardeningBatchCQAVerification.cs        |   84 +-
- ...112MRZeroBlackoutAndPanelModesQAVerification.cs |  325 -
- ...ZeroBlackoutAndPanelModesQAVerification.cs.meta |    2 -
- .../MT113MRTwoHandedMappingQAVerification.cs       |  342 --
- .../MT113MRTwoHandedMappingQAVerification.cs.meta  |    2 -
- ...14MRWizardNavigationAndHistoryQAVerification.cs |  245 -
- ...izardNavigationAndHistoryQAVerification.cs.meta |    2 -
- .../MT115MRPerimeterDirectEditQAVerification.cs    |  266 -
- ...T115MRPerimeterDirectEditQAVerification.cs.meta |    2 -
- .../MT116MRSnapTapeAndPortalEditQAVerification.cs  |  251 -
- ...16MRSnapTapeAndPortalEditQAVerification.cs.meta |    2 -
- ...MT118EditorMRPlaytestSimulatorQAVerification.cs |   76 +-
- ...MT120LobbyPodErgonomicsAndHelpQAVerification.cs |   26 +-
- .../Editor/MT121MRWizardOverhaulQAVerification.cs  |  341 --
- .../MT121MRWizardOverhaulQAVerification.cs.meta    |    2 -
- ...1SingleLaserAndFloatingHandFixQAVerification.cs |   61 +-
- ...etupZeroOcclusionAndBootOriginQAVerification.cs |   31 +-
- .../Editor/MT133MRPlayspaceChaosBetaTester.cs      |  144 +-
- ...T134QuestScanAndObstacleTracerQAVerification.cs |  212 +-
- ...tiveSpaceSetupAndOccluderBoxesQAVerification.cs |    2 +
- .../MT147DeprecatedMRWizardPurgeQAVerification.cs  |  197 +
- ...47DeprecatedMRWizardPurgeQAVerification.cs.meta |    2 +
- .../MT95MRMultiRoomWizardAndSyncQAVerification.cs  |  406 --
- ...5MRMultiRoomWizardAndSyncQAVerification.cs.meta |    2 -
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |   11 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    |  187 +-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |    2 +-
- .../Gameplay/SessionLaunchGateController.cs        |   12 +-
- .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |    6 +-
- .../Scripts/Testing/EditorMRPlaytestSimulator.cs   |  110 +-
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |    8 +-
- .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |    4 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |    9 +-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |    4 +-
- .../Scripts/XR/MRSpaceSetupWizardController.cs     | 6468 --------------------
- .../XR/MRSpaceSetupWizardController.cs.meta        |    2 -
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |    2 +-
- .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |    4 +-
- 42 files changed, 573 insertions(+), 9600 deletions(-)
 ```
 
