@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T23:29:19-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5b31a2c7314b39bd3e47e61e86d944b484be80c6`
+- **Generated:** `2026-12-24T23:38:50-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c30812427700b5a9901412623cebf3fb299088c0`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c308124` — chore(backlog): seed MT-159..MT-169 Pure Passthrough MR pivot, Quest 3S playtest fixes & headset version/naming
+- **Commit SHA:** `c30812427700b5a9901412623cebf3fb299088c0`
+- **Timestamp:** `2026-12-24T23:38:46-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 137 ++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 126 insertions(+), 11 deletions(-)
+```
 
 ### `5b31a2c` — release(mt-24): complete 15-min 2P LAN soak, Quest 3S PSS audit & Quest/PCVR release packages
 - **Commit SHA:** `5b31a2c7314b39bd3e47e61e86d944b484be80c6`
@@ -303,19 +313,5 @@
 ```text
  docs/project-state.json | 46 ++++++++++++++++++++++++++++++++++++++--------
  1 file changed, 38 insertions(+), 8 deletions(-)
-```
-
-### `66f1e06` — fix(xr): MT-150 1:1 controller laser ray, zero sticky lock, modal scoping & shoulder-to-pinch hand aim
-- **Commit SHA:** `66f1e069c962411706bfdc71d88e1ea7a59a6ed5`
-- **Timestamp:** `2026-12-22T21:34:11-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...50ControllerAndHandLaserAimFixQAVerification.cs | 285 +++++++++++++++++++++
- ...trollerAndHandLaserAimFixQAVerification.cs.meta |   2 +
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    | 209 +++++++++------
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       | 148 ++++++++---
- 5 files changed, 531 insertions(+), 117 deletions(-)
 ```
 
