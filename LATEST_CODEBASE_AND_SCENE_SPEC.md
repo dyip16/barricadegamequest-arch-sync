@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `a1c3dbd92a08c5c5ca9807f6f046401ff6a654e2`
-> - **Generated Timestamp:** `2026-12-25T06:47:33-05:00`
+> - **Parent Private Commit:** `5906a78d526517abd41936e54ee7acd8098bf86d`
+> - **Generated Timestamp:** `2026-12-25T07:18:31-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`248` Scripts)
+### 2.2 Complete C# Script API Specifications (`250` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -575,6 +575,28 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate HP — Playtest Blocker Batch P Verification")] public static void RunFromMenu()`
   - `public static void RunAllChecks()`
   - `public static void RunQAGateHP()`
+
+#### `Assets/_Project/Editor/HeroPBRDetailMapBaker.cs` (755 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class HeroPBRDetailMapBaker`
+  - `HeroPBRDetailMapBaker.private struct HeroPrefabSpec`
+- **Public / Serialized Fields & Properties:**
+  - `public const string GeneratedDetailMapsFolder = "Assets/_Project/Art/Textures/GeneratedDetailMaps"`
+  - `public const int HeroDetailMapResolution = 512`
+  - `public const int MaxAllowedPortalFrameResolution = 1024`
+  - `public const long MaxTotalFootprintBytes = 14L * 1024L * 1024L`
+  - `public const float TargetBumpScale = 0.55f`
+  - `public const float TargetGrittySmoothness = 0.28f`
+  - `public const float TargetSpecStrength = 0.06f`
+  - `public string prefabPath`
+  - `public string fallbackMaterialPath`
+  - `public float sobelStrength`
+- **Public / Protected / Internal Methods:**
+  - `public static List<string> ResolveTargetHeroMaterialPaths()`
+  - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Bake Hero Weapon, Plank & Frame Detail Maps", false, 24)] public static void BakeAllHeroDetailMaps()`
+  - `public static long EstimateAstc6x6VramBytes(int width, int height, bool includeMipChain)`
 
 #### `Assets/_Project/Editor/MainGameplaySceneBuilder.cs` (2933 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1002,7 +1024,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-172 (Pure-MR GDD, 15-Shot Proofs & Release Gate)")] public static void RunQAGateMT172()`
 
-#### `Assets/_Project/Editor/MT173ShaderFilmicFresnelNoiseCausticsQAVerification.cs` (460 lines)
+#### `Assets/_Project/Editor/MT173ShaderFilmicFresnelNoiseCausticsQAVerification.cs` (464 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -1019,6 +1041,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-174 (36ft Soft Shadows & Passthrough Floor Shadow/AO Catcher)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT174()`
+
+#### `Assets/_Project/Editor/MT175HeroNormalMapsAndLobbyPlanarMirrorQAVerification.cs` (607 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT175HeroNormalMapsAndLobbyPlanarMirrorQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-175 (Hero ASTC 6x6 Detail Maps, 36 Hz Planar Mirror & v0.9.131 APK)")] public static void RunQAGateMT175()`
 
 #### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (1146 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1357,7 +1387,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Game Over Wall Clearance Verification (QA Gate MT-58)", false, 258)] public static void RunQAGateMT58()`
 
-#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1546 lines)
+#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1551 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -5876,9 +5906,9 @@ EditorBuildSettings:
   - `public void ApplyOverlayImmediate()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDisable`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs` (805 lines)
+#### `Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs` (1343 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
+- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.UI`
 - **Types:**
   - `public class LobbyMirrorCalibrationStation : MonoBehaviour`
 - **Events:**
@@ -5891,6 +5921,14 @@ EditorBuildSettings:
   - `public const float FloorCircleMirrorOffsetMeters = 1.22f`
   - `public const float FloorZoneActivationRadiusMeters = 0.46f`
   - `public const float MirrorGazeMinDotXZ = 0.55f`
+  - `public const string PlanarCameraChildName = "LobbyMirrorPlanarCamera"`
+  - `public const int PlanarReflectionWidth = 512`
+  - `public const int PlanarReflectionHeight = 768`
+  - `public const int PlanarReflectionDepthBits = 16`
+  - `public const float PlanarMirrorMaxDistanceMeters = 3.50f`
+  - `public const float PlanarMirrorMinGazeDot = 0.35f`
+  - `public const float DefaultMirrorGlassWidthMeters = 1.08f`
+  - `public const float DefaultMirrorGlassHeightMeters = 1.40f`
   - `[Header("Countdown Settings")] public float countdownSeconds = 5f`
   - `public TextMesh mirrorCountdownText`
   - `public bool IsCountingDown { get; private set; }`
@@ -5904,7 +5942,16 @@ EditorBuildSettings:
   - `public GameObject CareerStatsPlaqueRoot { get; }`
   - `public TextMesh CareerStatsHeaderText { get; }`
   - `public TextMesh CareerStatsBodyText { get; }`
+  - `public Camera PlanarReflectionCamera { get; }`
+  - `public RenderTexture PlanarReflectionTexture { get; }`
+  - `public Renderer MirrorGlassRenderer { get; }`
+  - `public bool IsPlanarReflectionGazeActive { get; private set; }`
+  - `public int TotalPlanarRenderCount { get; private set; }`
+  - `public int LastPlanarRenderFrame { get; private set; } = -1`
 - **Public / Protected / Internal Methods:**
+  - `public Camera EnsurePlanarReflectionCameraSetup()`
+  - `public void SuspendAndReleasePlanarReflection()`
+  - `public bool EvaluatePlanarReflection(Vector3 headWorldPos, Vector3 headForward, int frameIndex)`
   - `public void EnsureZoneAndCareerPlaqueVisuals()`
   - `public void SetExplicitRoomInwardNormal(Vector3 worldInwardNormal)`
   - `public void ClearExplicitRoomInwardNormal()`
@@ -5913,7 +5960,7 @@ EditorBuildSettings:
   - `public void ForceRefreshCareerStatsPlaque()`
   - `public void BeginMirrorCalibrationCountdown( Transform playerHead, Transform leftHand, Transform rightHand, VRWaistToolbeltHolsterSystem beltSystem)`
   - `public void CompleteCalibrationSnapshot()`
-- **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`, `LateUpdate`
 
 #### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (1920 lines)
 - **Namespace:** `BarricadeGameQuest.XR`

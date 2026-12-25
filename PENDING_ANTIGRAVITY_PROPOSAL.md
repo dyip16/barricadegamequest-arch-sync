@@ -1,18 +1,41 @@
-# QA Gate Verification Summary — Pair 1 (`bl-173` & `bl-174`)
+# QA Gate MT-175 & Post-MT-172 Visual Polish Batch Completion Report (`v0.9.131`)
 
-- **Repository Commit (`origin/main`):** `a1c3dbd` (`bl-173` @ `0c2d56f`, `bl-174` @ `a1c3dbd`)
-- **Backlog Counts (`docs/project-state.json`, UTF-8 no-BOM, LF):** `139` `done`, `1` `in_progress` (`bl-24`), `1` `todo` (`bl-175`)
+- **Timestamp (Local):** `2026-12-25 07:19 EST`
+- **App Version:** `0.9.131` (`PlayerSettings.bundleVersion == 0.9.131`)
+- **Dashboard Version:** `1.5.0`
+- **Completed Ticket:** `bl-175` (`MT-175` — Offline ASTC `6x6` Hero Weapon/Plank/Frame Normal+Roughness Auto-Bake, Gaze-Gated `36 Hz` Lobby Planar Mirror & `v0.9.131` APK Gate) -> **`done`**
+- **Backlog Totals:** `141` total (`140` `done`, `1` `in_progress` [`bl-24` Honest-Gate LOCK], `0` `todo`)
 
-## `bl-173` (`MT-173`) — Direct3D12 Verification (`4/4 PASS`)
-- `MT173-T1`: `ComicHorrorToon.shader` & `PortalVistaStencilFog.shader` compiled with `0` errors, `0` warnings, and full SRP Batcher compatibility (`code=1` across all 3 passes).
-- `MT173-T2`: `Mobile_Renderer.asset` `m_UseNativeRenderPass == 1`, `Mobile_RPAsset.asset` `m_AllowPostProcessAlphaOutput == 0`, `m_RequireDepthTexture == 0`, `m_RequireOpaqueTexture == 0`.
-- `MT173-T3`: `RuntimeMaterialCache` configured `DarkOakWood` & `DarkOakBevel` (`WoodGrain`, `scale=14.0`, `strength=0.15`), `WroughtIron` (`HammeredIron`, `scale=22.0`, `strength=0.12`, `_SpecStrength=0.08`), and `ConfigureWatercoolerJugMaterial` (`WaterCaustics`, `_SubsurfaceWrap=0.28`).
-- `MT173-T4`: Direct3D12 `256x256` GPU readback under `2.5x` directional light verified procedural grain (`oakStdDev=0.0577 > 0.012`, `ironStdDev=0.0581 > 0.012`), ACES highlight roll-off (`bright2p5x maxChannel=0.969 < 0.985`), and `0.000` corner passthrough alpha.
-- Regression Gates: `RunQAGateMT158` (`3/3 PASS`), `RunQAGateMT163` (`3/3 PASS`).
+## 1. `QA Gate MT-175` Direct3D12 Verification Results (`4/4 PASS`)
 
-## `bl-174` (`MT-174`) — Direct3D12 Verification (`4/4 PASS`)
-- `MT174-T1`: `Mobile_RPAsset.asset` configured to `m_ShadowDistance == 11` (`36.1 ft`), `m_SoftShadowsSupported == 1`, `m_ShadowCascadeCount == 1`, `m_RequireDepthTexture == 0`.
-- `MT174-T2`: `Resources.Load<Shader>("Shaders/MRPassthroughFloorShadowCatcher")` loaded with `0` errors/warnings, SRP Batcher `code=1`, Single-Pass Instanced Stereo macros, `Queue = AlphaTest+45`, and `Blend SrcAlpha OneMinusSrcAlpha, Zero One`.
-- `MT174-T3`: `MRRoomBoundaryMeshBuilder` spawned `1` merged `MR_Floor_ShadowAndAOCatcher` `MeshRenderer` (`+0.002 m` above floor `Y`, `IgnoreRaycast`, `14 < 120` active renderers, `6.0 in` baked wall/obstacle contact-AO gradient `255 -> 0`).
-- `MT174-T4`: Direct3D12 top-down readback confirmed linear floor luminance darkening (`0.238 -> 0.148` cast shadow, `0.197` wall-base contact-AO) while preserving `0.0000` framebuffer passthrough alpha across shadowed, AO, and unshadowed floor pixels.
-- Regression Gates: `RunQAGateMT161` (`3/3 PASS`), `RunQAGateMT164` (`4/4 PASS`).
+1. **`MT175-T1-Hero17Astc6x6NormalAndGrungeMapsUnder14MB` — PASS**
+   - `HeroPBRDetailMapBaker.BakeAllHeroDetailMaps()` generated `34` deterministic `512x512` PNG detail maps (`17` `*_HeroNormal.png` + `17` `*_HeroGrunge.png`) under `Assets/_Project/Art/Textures/GeneratedDetailMaps/`.
+   - All `17/17` close-up hero materials (`6` held weapons, `3` barricade plank tiers, `8` `MRPortalFrameMaterialCatalog` architectural trim/accent materials) bind `_BumpMap` (`_BumpScale = 0.55`, `TextureImporterType.NormalMap`, mipmaps enabled, Android `ASTC_6x6`) and `_GrungeMap` (`_GrittySmoothness = 0.28`, `_SpecStrength = 0.06`, `sRGBTexture = false`, mipmaps enabled, Android `ASTC_6x6`).
+   - Disk footprint: `11.56 MB` (`< 14.00 MB`); compressed ASTC `6x6` VRAM footprint: `5.14 MB` (`< 14.00 MB`).
+2. **`MT175-T2-GazeGated36HzLobbyPlanarMirrorAndZeroCostTeardown` — PASS**
+   - `LobbyMirrorCalibrationStation` (`1` `MonoBehaviour`, `0` single-sided Quads) manages a disabled-by-default child `Camera` (`LobbyMirrorPlanarCamera`, `enabled == false`, `allowXRRendering == false`) rendering into a pooled `512x768` `RenderTexture` (`depth = 16`, `antiAliasing = 1`, dark slate `SolidColor` backing) via `CalculateObliqueMatrix`.
+   - Verified non-uniform reflected pixel readback (`stdDev = 0.2077 > 0.04`), behind-mirror geometry clipped (`0.0%`), odd-frame `36 Hz` throttle skip, and `0` renders + immediate `RenderTexture` release on look-away (`dot < 0.35`), stepping beyond `11.5 ft` (`3.50 m`), or Wave-start `.SetActive(false)` teardown.
+3. **`MT175-T3-AppVersion09131And15ShotDirect3D12VisualProofs` — PASS**
+   - `project.appVersion` & `PlayerSettings.bundleVersion` synced to `0.9.131`; `docs/project-state.json` verified UTF-8 without BOM (`\n` LF).
+   - `15/15` refreshed `1920x1080` Direct3D12 Pure-MR PNGs in `builds/QA_Screencaps/` passed (`0` magenta pixels).
+4. **`MT175-T4-QuestBudgetOpenXrPinsAndBoardToDeathMrApk` — PASS**
+   - Single-scene `MainGameplay.unity` (`DevRoom.unity` disabled), `OculusQuestFeature Android == 0`, all `13` required Meta/AR/Hand/Boundary Android OpenXR features `== 1`, `PlayerSettings.stripEngineCode == false`.
+   - `MainGameplay.unity` active scene budget: `111` active renderers (`< 120`), `13,932` active triangles (`< 250,000`); `QuestBudgetAuditor`: `0` over-budget models, `0` missing materials.
+
+## 2. Regression Gates Passed (`EXIT_CODE = 0`)
+
+- `RunQAGateMT173` (`4/4 PASS`, Direct3D12)
+- `RunQAGateMT174` (`4/4 PASS`, Direct3D12)
+- `QuestBudgetAuditor.RunQuestBudgetAudit` (`0` over-budget FBXs, `0` missing materials)
+- `RunQAGateMT110` (`4/4 PASS`)
+- `RunQAGateMT124` (`4/4 PASS`)
+- `RunQAGateMT163` (`3/3 PASS`, `0` single-sided Quads, `11/11` closed 6-face rear cabinets)
+- `RunQAGateMT171` (`4/4 PASS`, Zero-VR Dashboard audit)
+- `RunQAGateMT172` (`4/4 PASS`, Pure-MR GDD & 15-shot GPU proof audit)
+
+## 3. Clean-Cache `v0.9.131` APK Artifact & `bl-24` Honest-Gate Status
+
+- **Artifact:** `builds/BoardToDeathMR.apk` (`com.dyip16.boardtodeathmr`, `v0.9.131`, ARM64 IL2CPP Vulkan, `BuildOptions.CleanBuildCache`)
+- **Byte Size:** `124,009,383` bytes (`118.26 MB`)
+- **SHA-256:** `43bdbf28abaf14cf6bec97c072e3706de19f3660fecdd0080452f10764af2140`
+- **Wireless ADB Check (`192.168.1.214:5555`, `192.168.1.216:5555`):** Both physical Meta Quest 3S headsets were asleep/offline (`10060` timeout), so `bl-24` remains `"in_progress"` under Honest-Gate LOCK ready for live `Push-to-All` deployment and 15-minute co-located Passthrough MR soak testing.
