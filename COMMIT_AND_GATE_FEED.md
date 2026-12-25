@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T11:41:52-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b0409f44e16c34f896d4f80b936c9ac6de027fa6`
+- **Generated:** `2026-12-25T11:44:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `933c9b1cffcf58beb5e12f0de7544d44a20e2bf5`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `933c9b1` — fix(shaders): MT-178 premultiplied passthrough floor shadow alpha & doorway mist alpha preservation
+- **Commit SHA:** `933c9b1cffcf58beb5e12f0de7544d44a20e2bf5`
+- **Timestamp:** `2026-12-25T11:44:46-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  15 +-
+ ...ssthroughSoftShadowsAndFloorAOQAVerification.cs |  26 +-
+ ...8PremultipliedPassthroughAlphaQAVerification.cs | 373 +++++++++++++++++++++
+ ...ultipliedPassthroughAlphaQAVerification.cs.meta |   2 +
+ .../Shaders/MRPassthroughFloorShadowCatcher.shader |   7 +-
+ .../_Project/Shaders/PortalVistaStencilFog.shader  |   2 +-
+ 6 files changed, 403 insertions(+), 22 deletions(-)
+```
 
 ### `b0409f4` — chore(qa): MT-177 purge 7 obsolete Cabin/VR QA scripts, scrub Editor MenuItems & wire MT-173..188
 - **Commit SHA:** `b0409f44e16c34f896d4f80b936c9ac6de027fa6`
@@ -447,51 +462,5 @@
  .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |  22 +-
  unity/ProjectSettings/EditorBuildSettings.asset    |   2 +-
  25 files changed, 715 insertions(+), 700 deletions(-)
-```
-
-### `62d2557` — feat(mr): strip CabinLivingRoomLobby/skybox, enforce 0%-dim MR Lobby & detach gameplay teleporter (MT-166)
-- **Commit SHA:** `62d2557f64cea4d605789f0f5fa7fe89b4cac4d5`
-- **Timestamp:** `2026-12-25T01:42:41-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |     9 +-
- .../Art/Materials/Cabin/mat_cabin_ceiling_wood.mat |     1 +
- .../Art/Materials/Cabin/mat_cabin_floor_planks.mat |     1 +
- .../Art/Materials/Cabin/mat_cabin_stone.mat        |     1 +
- .../Art/Materials/Cabin/mat_cabin_trim_wood.mat    |     1 +
- .../Art/Materials/Cabin/mat_cabin_wall_logs.mat    |     1 +
- .../Materials/Cabin/mat_cabin_wall_logs_dark.mat   |     1 +
- .../Art/Materials/Cabin/mat_cabin_wrought_iron.mat |     6 +
- .../Art/Materials/Cabin/mat_vfx_flame_outer.mat    |     6 +
- .../MT166PureMRSceneAndLocomotionQAVerification.cs |   345 +
- ...6PureMRSceneAndLocomotionQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |   351 +-
- .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     4 +-
- .../Prefabs/Furniture/FURN_Armchair.prefab         |     1 +
- .../_Project/Prefabs/Furniture/FURN_Bed.prefab     |     1 +
- .../_Project/Prefabs/Furniture/FURN_Chair.prefab   |     1 +
- .../Prefabs/Furniture/FURN_Dining_Table.prefab     |     1 +
- .../_Project/Prefabs/Furniture/FURN_Dresser.prefab |     1 +
- .../Prefabs/Furniture/FURN_Loveseat.prefab         |     1 +
- .../_Project/Prefabs/Furniture/FURN_Shelf.prefab   |     1 +
- .../Prefabs/Furniture/FURN_Side_Table.prefab       |     1 +
- .../_Project/Prefabs/Furniture/Plank_Oak.prefab    |     1 +
- .../_Project/Prefabs/Furniture/Plank_Pine.prefab   |     1 +
- .../Prefabs/Furniture/Plank_Reinforced.prefab      |     1 +
- .../Prefabs/Furniture/SPECIAL_Drop_Crate.prefab    |     1 +
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   576 +-
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   112 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   166 +-
- .../Prefabs/Weapons/Weapon_Revolver.prefab         |   160 +-
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   210 +-
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |     2 +-
- unity/Assets/_Project/Scenes/DevRoom.unity         |   165 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 46175 +++----------------
- .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |    62 +-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |    49 +-
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |    42 +-
- .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |    67 +-
- 37 files changed, 8785 insertions(+), 39742 deletions(-)
 ```
 

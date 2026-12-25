@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `b0409f44e16c34f896d4f80b936c9ac6de027fa6`
-> - **Generated Timestamp:** `2026-12-25T11:41:52-05:00`
+> - **Parent Private Commit:** `933c9b1cffcf58beb5e12f0de7544d44a20e2bf5`
+> - **Generated Timestamp:** `2026-12-25T11:44:49-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -284,7 +284,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`245` Scripts)
+### 2.2 Complete C# Script API Specifications (`246` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1037,7 +1037,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-173 (Inline ACES, Fresnel, Triplanar Grain & Breach Halos)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT173()`
 
-#### `Assets/_Project/Editor/MT174PassthroughSoftShadowsAndFloorAOQAVerification.cs` (474 lines)
+#### `Assets/_Project/Editor/MT174PassthroughSoftShadowsAndFloorAOQAVerification.cs` (476 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1094,6 +1094,15 @@ EditorBuildSettings:
   - `public static class MT177PureMREditorQAMenuCleanupQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-177 (Pure-MR Editor QA Housekeeping)")] public static void RunQAGateMT177()`
+
+#### `Assets/_Project/Editor/MT178PremultipliedPassthroughAlphaQAVerification.cs` (374 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT178PremultipliedPassthroughAlphaQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-178 (Premultiplied Passthrough Shadow & Mist Alpha)")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT178()`
 
 #### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (1146 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -7322,10 +7331,10 @@ EditorBuildSettings:
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 
-#### `Assets/_Project/Resources/Shaders/MRPassthroughFloorShadowCatcher.shader` — `Shader "BarricadeGameQuest/MRPassthroughFloorShadowCatcher"` (94 lines)
-- **Properties (3):** `_ShadowTint ("Passthrough Shadow Tint", Color) = (0.04, 0.05, 0.08, 1.0)`; `_ShadowMaxAlpha ("Realtime Shadow Max Opacity", Range(0.0, 0.85)) = 0.38`; `_ContactAOMaxAlpha ("Wall & Obstacle Contact AO Max Opacity", Range(0.0, 0.75)) = 0.24`
+#### `Assets/_Project/Resources/Shaders/MRPassthroughFloorShadowCatcher.shader` — `Shader "BarricadeGameQuest/MRPassthroughFloorShadowCatcher"` (95 lines)
+- **Properties (3):** `_ShadowTint ("Passthrough Shadow Tint", Color) = (0.02, 0.02, 0.03, 1.0)`; `_ShadowMaxAlpha ("Realtime Shadow Max Opacity", Range(0.0, 0.85)) = 0.38`; `_ContactAOMaxAlpha ("Wall & Obstacle Contact AO Max Opacity", Range(0.0, 0.75)) = 0.24`
 - **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "AlphaTest+45" "RenderType" = "Transparent" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
-- **Pass & Render States:** `Name "MRPassthroughFloorShadowCatcherForward"`, `Cull Back`, `ZWrite Off`, `ZTest LEqual`, `Blend SrcAlpha OneMinusSrcAlpha, Zero One`
+- **Pass & Render States:** `Name "MRPassthroughFloorShadowCatcherForward"`, `Cull Back`, `ZWrite Off`, `ZTest LEqual`, `Blend One OneMinusSrcAlpha`, `ColorMask RGBA`
 - **Program Blocks:** `HLSLPROGRAM` (URP)
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE`, `#pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
@@ -7359,7 +7368,7 @@ EditorBuildSettings:
 #### `Assets/_Project/Shaders/PortalVistaStencilFog.shader` — `Shader "BarricadeGameQuest/PortalVistaStencilFog"` (215 lines)
 - **Properties (24):** `[IntRange] _StencilRef ("Stencil Reference", Range(0, 255)) = 17`; `[Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp ("Stencil Comparison", Float) = 3`; `[Enum(UnityEngine.Rendering.StencilOp)] _StencilPass ("Stencil Pass Op", Float) = 0`; `_ColorMask ("Color Write Mask", Float) = 15`; `_ZWrite ("ZWrite", Float) = 1`; `[Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src Blend", Float) = 1`; `[Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst Blend", Float) = 0`; `[Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull Mode", Float) = 2`; `_VistaMode ("Vista Mode (0=ApertureMask, 1=MoodyPines, 2=BreachDimension, 3=MistCurtain)", Float) = 1`; `_SkyZenithColor ("Sky Zenith Color", Color) = (0.337, 0.369, 0.400, 1.0)`; `_SkyHorizonColor ("Sky Horizon Color", Color) = (0.467, 0.502, 0.537, 1.0)`; `_CloudColor ("Drifting Red Cloud Color", Color) = (0.769, 0.118, 0.239, 1.0)`; `_CloudStrength ("Cloud Band Strength", Range(0.0, 1.0)) = 0.0`; `_FogColor ("10ft Opaque Depth Fog Color", Color) = (0.431, 0.459, 0.490, 1.0)`; `_FogNearMeters ("Fog Near Start (Meters)", Float) = 0.35`; `_FogOpaqueMeters ("Fog 10ft Opaque Distance (Meters)", Float) = 3.05`; `_FogMaxOpacity ("Fog Max Opacity At 10ft", Range(0.90, 1.0)) = 0.985`; `_MistAlphaScale ("Mist Curtain Alpha Scale", Range(0.0, 1.0)) = 1.0`; `_BreachHaloColor ("Breach Edge Premultiplied Halo Color", Color) = (0.96, 0.22, 0.68, 1.0)`; `_BreachHaloStrength ("Breach Edge Halo Strength", Range(0.0, 1.0)) = 0.28`; `_BreachPulseSpeed ("Breach Edge Halo Pulse Speed", Range(0.0, 6.0)) = 2.1`; `_UseExplicitPortalPlane ("Use Explicit World Portal Plane", Float) = 0.0`; `_PortalPlaneOrigin ("Explicit Portal Plane Origin WS", Vector) = (0, 0, 0, 1)`; `_PortalExteriorNormal ("Explicit Portal Exterior Normal WS", Vector) = (0, 0, 1, 0)`
 - **Tags:** `{ "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry-8" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
-- **Pass & Render States:** `Name "PortalVistaStencilFogForward"`, `ZTest LEqual`, `Blend [_SrcBlend] [_DstBlend]`
+- **Pass & Render States:** `Name "PortalVistaStencilFogForward"`, `ZTest LEqual`, `Blend [_SrcBlend] [_DstBlend], One OneMinusSrcAlpha`
 - **Program Blocks:** `HLSLPROGRAM` (URP)
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`

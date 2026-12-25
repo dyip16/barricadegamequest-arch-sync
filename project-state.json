@@ -3522,7 +3522,7 @@
           "id": "p1-1",
           "title": "Configure Unity URP + Meta Quest 3/3S Passthrough + Depth API",
           "agent": "xr-net",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p1-1a",
@@ -3576,9 +3576,9 @@
             {
               "id": "bl-178",
               "title": "[bl-178] MT-178 — Premultiplied OpenXR Passthrough Floor Shadow-Catcher Alpha Fix (One OneMinusSrcAlpha) & Doorway Mist Alpha Hole-Punch Fix",
-              "timestamp": "2026-12-25",
+              "timestamp": "2026-12-25 11:44",
               "agent": "xr-net",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -7826,9 +7826,12 @@
       "category": "XR & Passthrough",
       "priority": "critical",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `0` abbreviations, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-174` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Resources/Shaders/MRPassthroughFloorShadowCatcher.shader`, `unity/Assets/_Project/Shaders/PortalVistaStencilFog.shader`, `unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs`, `unity/Assets/_Project/Editor/MT174PassthroughSoftShadowsAndFloorAOQAVerification.cs` * **Single Source of Truth:** Over a `(0,0,0,0)` cleared passthrough eye buffer, `MRPassthroughFloorShadowCatcher.shader` outputs premultiplied `(rgb * a, a)` with `Blend One OneMinusSrcAlpha` (`Eye.a == 0.0` on unlit floor, `Eye.a == 0.24..0.38` on shadowed/contact-AO pixels so OpenXR Premultiplied Underlay attenuates real passthrough floors by `24%–38%`), while `PortalVistaStencilFog.shader` (`VistaMode == 3` `MistCurtain`) uses `Blend [_SrcBlend] [_DstBlend], One OneMinusSrcAlpha` so opaque portal vistas retain `Eye.a >= 0.985`. * **Task:** (1) Update `MRPassthroughFloorShadowCatcher.shader` to `Blend One OneMinusSrcAlpha` (`ColorMask RGBA`), outputting `half4(_ShadowTint.rgb * alpha, alpha)` with dark neutral `_ShadowTint = (0.02, 0.02, 0.03, 1.0)`, and update `MT174PassthroughSoftShadowsAndFloorAOQAVerification.cs` to assert premultiplied `Eye.a > 0.20` on shadowed pixels and `Eye.a == 0.0` on unshadowed pixels. (2) Add `, One OneMinusSrcAlpha` separate alpha blend preservation to `PortalVistaStencilFog.shader` so doorway mist curtains never drop vista `Eye.a` below `0.985`. * **Verification Gate (`QA Gate MT-178`):** Run Direct3D12 `MT178PremultipliedPassthroughAlphaQAVerification.RunQAGateMT178`, `RunQAGateMT174`, and `RunQAGateMT158` WITHOUT `-nographics`."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `0` abbreviations, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-174` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Resources/Shaders/MRPassthroughFloorShadowCatcher.shader`, `unity/Assets/_Project/Shaders/PortalVistaStencilFog.shader`, `unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs`, `unity/Assets/_Project/Editor/MT174PassthroughSoftShadowsAndFloorAOQAVerification.cs` * **Single Source of Truth:** Over a `(0,0,0,0)` cleared passthrough eye buffer, `MRPassthroughFloorShadowCatcher.shader` outputs premultiplied `(rgb * a, a)` with `Blend One OneMinusSrcAlpha` (`Eye.a == 0.0` on unlit floor, `Eye.a == 0.24..0.38` on shadowed/contact-AO pixels so OpenXR Premultiplied Underlay attenuates real passthrough floors by `24%–38%`), while `PortalVistaStencilFog.shader` (`VistaMode == 3` `MistCurtain`) uses `Blend [_SrcBlend] [_DstBlend], One OneMinusSrcAlpha` so opaque portal vistas retain `Eye.a >= 0.985`. * **Task:** (1) Update `MRPassthroughFloorShadowCatcher.shader` to `Blend One OneMinusSrcAlpha` (`ColorMask RGBA`), outputting `half4(_ShadowTint.rgb * alpha, alpha)` with dark neutral `_ShadowTint = (0.02, 0.02, 0.03, 1.0)`, and update `MT174PassthroughSoftShadowsAndFloorAOQAVerification.cs` to assert premultiplied `Eye.a > 0.20` on shadowed pixels and `Eye.a == 0.0` on unshadowed pixels. (2) Add `, One OneMinusSrcAlpha` separate alpha blend preservation to `PortalVistaStencilFog.shader` so doorway mist curtains never drop vista `Eye.a` below `0.985`. * **Verification Gate (`QA Gate MT-178`):** Run Direct3D12 `MT178PremultipliedPassthroughAlphaQAVerification.RunQAGateMT178`, `RunQAGateMT174`, and `RunQAGateMT158` WITHOUT `-nographics`.",
+      "completedAt": "2026-12-25 11:44",
+      "updatedAt": "2026-12-25 11:44",
+      "verificationSummary": "MT-178 Premultiplied Passthrough Floor Shadow-Catcher & Doorway Mist Alpha Fixes passed Direct3D12 RunQAGateMT178 (2/2), RunQAGateMT174 (4/4), and RunQAGateMT158 (3/3): MRPassthroughFloorShadowCatcher uses Blend One OneMinusSrcAlpha + ColorMask RGBA + premultiplied (_ShadowTint.rgb * alpha, alpha) yielding unshadA=0.0000, shadA=0.3804, aoA=0.1804; PortalVistaStencilFog uses Blend [_SrcBlend] [_DstBlend], One OneMinusSrcAlpha retaining doorCenterA=1.0000 and breachCenterA=1.0000 with 0.0000 outside alpha."
     },
     {
       "id": "bl-179",
@@ -11910,5 +11913,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T11:41:41-05:00"
+  "lastUpdated": "2026-12-25T11:44:45-05:00"
 }
