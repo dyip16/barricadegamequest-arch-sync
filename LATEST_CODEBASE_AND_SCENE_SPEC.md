@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `62d2557f64cea4d605789f0f5fa7fe89b4cac4d5`
-> - **Generated Timestamp:** `2026-12-25T01:42:50-05:00`
+> - **Parent Private Commit:** `0095956f70b0f9b1c72f0b49465b251f01489fba`
+> - **Generated Timestamp:** `2026-12-25T01:53:40-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -104,7 +104,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/MainGameplay.unity
     guid: 9b49b9dc0a2a4334b9cac50999b843b9
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Project/Scenes/DevRoom.unity
     guid: 32d72eda225f17a4fa9f7fd0e0a475b1
   m_configObjects:
@@ -275,7 +275,7 @@ EditorBuildSettings:
 | `MetaQuestTouchProControllerProfile Standalone` | **ENABLED (`1`)** | `Meta Quest Touch Pro Controller Profile` | `com.unity.openxr.feature.input.metaquestpro` | `XR_FB_touch_controller_pro` |
 | `MicrosoftHandInteraction Standalone` | disabled (`0`) | `Microsoft Hand Interaction Profile` | `com.unity.openxr.feature.input.handtracking` | `XR_MSFT_hand_interaction` |
 | `OculusTouchControllerProfile Standalone` | **ENABLED (`1`)** | `Oculus Touch Controller Profile` | `com.unity.openxr.feature.input.oculustouch` | `` |
-| `ValveIndexControllerProfile Standalone` | **ENABLED (`1`)** | `Valve Index Controller Profile` | `com.unity.openxr.feature.input.valveindex` | `` |
+| `ValveIndexControllerProfile Standalone` | disabled (`0`) | `Valve Index Controller Profile` | `com.unity.openxr.feature.input.valveindex` | `` |
 
 ## 2. Assembly Definitions & C# Script API Index
 
@@ -576,7 +576,7 @@ EditorBuildSettings:
   - `public static void RunAllChecks()`
   - `public static void RunQAGateHP()`
 
-#### `Assets/_Project/Editor/MainGameplaySceneBuilder.cs` (2944 lines)
+#### `Assets/_Project/Editor/MainGameplaySceneBuilder.cs` (2933 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`, `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -963,6 +963,15 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-166 (Pure-MR Scene, Clear Lobby & Physical 1:1 Walking)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT166()`
 
+#### `Assets/_Project/Editor/MT167ValveIndexPurgeQAVerification.cs` (263 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Gameplay`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`
+- **Types:**
+  - `public static class MT167ValveIndexPurgeQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run QA Gate MT-167 (Valve Index Purge & Single-Scene APK)")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT167()`
+
 #### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (657 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
@@ -1021,7 +1030,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/Verify/MT-20 Foley SFX Pipeline")] public static void RunVerification()`
 
-#### `Assets/_Project/Editor/MT21LobbyFireDevRoomVerification.cs` (310 lines)
+#### `Assets/_Project/Editor/MT21LobbyFireDevRoomVerification.cs` (308 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1314,7 +1323,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Game Over Wall Clearance Verification (QA Gate MT-58)", false, 258)] public static void RunQAGateMT58()`
 
-#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1948 lines)
+#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1947 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1404,7 +1413,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-67 (Die-Cut Illustrated Title Card & Rope MR Plaque)", false, 267)] public static void RunFromMenu()`
   - `public static void RunQAGateMT67()`
 
-#### `Assets/_Project/Editor/MT68OfficialControllerMeshesQAVerification.cs` (250 lines)
+#### `Assets/_Project/Editor/MT68OfficialControllerMeshesQAVerification.cs` (228 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -1559,7 +1568,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Audit Quest 3 Poly and Material Budget", false, 23)] public static void RunQuestBudgetAudit()`
 
-#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (217 lines)
+#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (230 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`
 - **Types:**
@@ -1598,16 +1607,6 @@ EditorBuildSettings:
   - `public static class UnifiedRoadmapFinalQASuite`
 - **Public / Protected / Internal Methods:**
   - `public static void RunAllFinalChecks()`
-
-#### `Assets/_Project/Editor/ValveIndexProjectConfigurator.cs` (210 lines)
-- **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features.Interactions`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
-- **Types:**
-  - `public static class ValveIndexProjectConfigurator`
-- **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/4. Release Builds/Configure Valve Index Windows OpenXR", false, 53)] public static void ConfigureValveIndexOpenXR()`
-  - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Valve Index PCVR Package", false, 54)] public static void BuildValveIndexPcvrPackage()`
-  - `public static void CreateValveIndexTestScene()`
 
 #### `Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (536 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3029,7 +3028,7 @@ EditorBuildSettings:
   - `public void RefreshDisplay(LeaderboardDatabase db)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (3572 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (3555 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3038,7 +3037,7 @@ EditorBuildSettings:
   - `LobbyFloatingPodManager.private sealed class PodNameSelectorState`
 - **Enums:**
   - `public enum PodSubTabKind { Controls = 0, Access = 1, Audio = 2, ZTokens = 3 }`
-  - `public enum DetectedHeadsetKind { MetaQuest3Touch = 0, ValveIndexKnuckles = 1 }`
+  - `public enum DetectedHeadsetKind { MetaQuest3Touch = 0, MetaQuestBareHands = 1 }`
 - **Public / Serialized Fields & Properties:**
   - `public static LobbyFloatingPodManager Instance { get; private set; }`
   - `[Header("Placement Rules (Imperial Spec: 4 ft forward, 2.5 ft clearance, MT-120 Ergonomics)")] [Tooltip("4 ft = 1.22 meters forward from player head.")] public float podSpawnDistanceMeters = 1.22f`
@@ -3048,8 +3047,7 @@ EditorBuildSettings:
   - `[Tooltip("MT-120: Half-size scale factor (0.50x) for Lobby Pod and Controller Help panels.")] public float podScaleFactor = 0.50f`
   - `[Tooltip("MT-120: Lectern pitch-back tilt (15 deg top away from player so face angles upward).")] public float podLecternTiltDegrees = 15f`
   - `[Tooltip("MT-120: Concave inward fold angle (14 deg) so side wing panels angle toward player chest.")] public float wingInwardFoldDegrees = 14f`
-  - `[Header("Headset 3D Controller Diagram Prefabs (p6-5b)")] public GameObject quest3TouchControllerPrefab`
-  - `public GameObject valveIndexKnucklesControllerPrefab`
+  - `[Header("Headset 3D Controller Diagram Prefabs (p6-5b / MT-167 Pure MR)")] public GameObject quest3TouchControllerPrefab`
   - `[Header("Optional Test Override")] public bool useHeadsetOverride`
   - `public DetectedHeadsetKind headsetOverride = DetectedHeadsetKind.MetaQuest3Touch`
   - `[Header("Shared Full-Body Lobby Mirror & Host Pod Title Card (MT-157 / MT-163)")] public Vector3 sharedMirrorOffset = new Vector3(0f, 1.1f, 2.4f)`
@@ -5676,7 +5674,7 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public XRNode handNode = XRNode.RightHand`
   - `[Tooltip("When enabled, configures TrackedPoseDriver (UpdateAndBeforeRender) bound to OpenXR gripPose.")] public bool applyLocalPoseFromXR = true`
-  - `[Header("Valve Index Knuckles Grip Tuning")] [Range(0.1f, 0.9f)] public float gripPressThreshold = 0.45f`
+  - `[Header("Analog Grip Hysteresis Tuning")] [Range(0.1f, 0.9f)] public float gripPressThreshold = 0.45f`
   - `[Range(0.05f, 0.8f)] public float gripReleaseThreshold = 0.25f`
   - `[Header("MT-117 Bare-Hand Pinch Hysteresis")] public const float MaxAimOriginDriftMeters = 0.18f`
   - `public const float DefaultControllerPointerPitchDownDegrees = 18.0f`
@@ -8223,7 +8221,7 @@ EditorBuildSettings:
     - `GameOverLeaderboardUI`: `maxNameLength=12, currentEnteredName=SURVIVOR, autoSubmitLoggedInNamesOnOpen=1, boardForwardDistanceMeters=1.55, boardEyeHeightFallbackMeters=1.38, vipRadioPrefab=Assets/_Project/Art/Models/vip_radio.fbx, vipRadioTransmitClip=Assets/_Project/Art/Models/vip_radio.fbx`
     - `VirtualFurnitureSpawner`: `roomHalfExtents={x: 2.2, y: 2.2}, clearanceRadius=0.65, furniturePerWave=3`
     - **`LobbyFloatingPodsRoot`** — `LobbyFloatingPodManager`
-      - `LobbyFloatingPodManager`: `podSpawnDistanceMeters=1.22, minPodSeparationMeters=0.76, wallClearanceMeters=0.46, podHeightMeters=1.05, podScaleFactor=0.5, podLecternTiltDegrees=15, wingInwardFoldDegrees=14, quest3TouchControllerPrefab=Assets/_Project/Art/Models/UI/controller_quest3_touch.fbx, valveIndexKnucklesControllerPrefab=Assets/_Project/Art/Models/UI/controller_valve_index_knuckles.fbx, useHeadsetOverride=0, headsetOverride=0, sharedMirrorOffset={x: 0, y: 1.1, z: 2.4}, lobbyHeroTitleCard=null`
+      - `LobbyFloatingPodManager`: `podSpawnDistanceMeters=1.22, minPodSeparationMeters=0.76, wallClearanceMeters=0.46, podHeightMeters=1.05, podScaleFactor=0.5, podLecternTiltDegrees=15, wingInwardFoldDegrees=14, quest3TouchControllerPrefab=Assets/_Project/Art/Models/UI/controller_quest3_touch.fbx, useHeadsetOverride=0, headsetOverride=0, sharedMirrorOffset={x: 0, y: 1.1, z: 2.4}, lobbyHeroTitleCard=null`
     - **`MRRoomLayoutNetworkSync`** — `NetworkObject`, `MRRoomLayoutNetworkSync`
       - `NetworkObject`: `GlobalObjectIdHash=4030102444, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
       - `MRRoomLayoutNetworkSync`: `roomPortalManager=null, boundaryMeshBuilder=null, spatialAlignment=null`
