@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `0c5a8a6369367d05e0fab7ae31de2a25d78d3f90`
-> - **Generated Timestamp:** `2026-12-25T00:50:39-05:00`
+> - **Parent Private Commit:** `51cefee649a7243efdd6e66ab60bd7ca52c56472`
+> - **Generated Timestamp:** `2026-12-25T00:59:32-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`241` Scripts)
+### 2.2 Complete C# Script API Specifications (`243` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -935,6 +935,15 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-163 (MR Lobby Wall-Nestling & 360 Cabinets)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT163()`
+
+#### `Assets/_Project/Editor/MT164TexturedMRPortalFramesQAVerification.cs` (577 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT164TexturedMRPortalFramesQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-164 (4-Style 2048x2048 Textured MR Portal Frames)")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT164()`
 
 #### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (657 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -6047,6 +6056,40 @@ EditorBuildSettings:
   - `public static Vector2 FindSafeInteriorPointXZ(IReadOnlyList<Vector2> poly, float minWallInset = 0.55f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
+#### `Assets/_Project/Scripts/XR/MRPortalFrameMaterialCatalog.cs` (287 lines)
+- **Namespace:** `BarricadeGameQuest.XR`
+- **Key Imports:** `BarricadeGameQuest.Core`
+- **Types:**
+  - `[Serializable] public struct MRPortalFramePaletteSet`
+  - `public static class MRPortalFrameMaterialCatalog`
+- **Enums:**
+  - `public enum MRPortalFrameStyle { CabinTimber = 0, CraftsmanLiving = 1, IndustrialSteel = 2, CellarStone = 3 }`
+- **Public / Serialized Fields & Properties:**
+  - `public MRPortalFrameStyle style`
+  - `public string displayName`
+  - `public Material trimMat`
+  - `public Material sillAccentMat`
+  - `public Material DetailMat { get; }`
+  - `public bool IsValid { get; }`
+  - `public const int StyleCount = 4`
+  - `public const string CabinTrimMatAssetPath = "Assets/_Project/Art/Materials/Cabin/mat_cabin_trim_wood.mat"`
+  - `public const string CabinAccentMatAssetPath = "Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs_dark.mat"`
+  - `public const string CraftsmanTrimMatAssetPath = "Assets/_Project/Art/Materials/Environment/MAT_House_Hardwood_Planks.mat"`
+  - `public const string CraftsmanAccentMatAssetPath = "Assets/_Project/Art/Materials/Environment/MAT_House_Drywall_Plaster.mat"`
+  - `public const string IndustrialTrimMatAssetPath = "Assets/_Project/Art/Materials/Environment/MAT_Industrial_Dark_Steel.mat"`
+  - `public const string IndustrialAccentMatAssetPath = "Assets/_Project/Art/Materials/Environment/MAT_Industrial_Weathered_Brick.mat"`
+  - `public const string CellarTrimMatAssetPath = "Assets/_Project/Art/Materials/Environment/MAT_Cellar_Cinderblock_CMU.mat"`
+  - `public const string CellarAccentMatAssetPath = "Assets/_Project/Art/Materials/Environment/MAT_Cellar_Rough_Concrete.mat"`
+- **Public / Protected / Internal Methods:**
+  - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticCache()`
+  - `public static string GetStyleDisplayName(MRPortalFrameStyle style)`
+  - `public static MRPortalFrameStyle NextStyle(MRPortalFrameStyle current)`
+  - `public static void RegisterRuntimePalettes(MRPortalFramePaletteSet[] serializedSets)`
+  - `public static MRPortalFramePaletteSet GetPalette(MRPortalFrameStyle style)`
+  - `public static void GetMaterials(MRPortalFrameStyle style, out Material trimMat, out Material sillAccentMat)`
+  - `public static MRPortalFramePaletteSet[] BuildCompletePaletteArray()`
+  - `public static Texture GetPrimaryAlbedoTexture(Material mat)`
+
 #### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (1655 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
@@ -6269,13 +6312,14 @@ EditorBuildSettings:
   - `public void ForceSessionFullVR(bool forced)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (1099 lines)
+#### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (1148 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
   - `public static class PortalArchitecturalFrameBuilder`
 - **Public / Serialized Fields & Properties:**
   - `public const string PortalVistaShaderName = "BarricadeGameQuest/PortalVistaStencilFog"`
+  - `public const float DefaultWorldUvRepeatMeters = 2.0f`
   - `public const int StencilRefMoodyPines = 17`
   - `public const int StencilRefBreachDimension = 18`
   - `public const float VistaFogNearMeters = 0.35f`
@@ -6285,10 +6329,10 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticMeshCache()`
   - `public static void ReleaseAllCachedAssets()`
-  - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true, List<Mesh> meshRegistry = null)`
-  - `public static void AppendClosedSixFaceBoxGeometry( List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Vector3 center, Quaternion rot, Vector3 size)`
+  - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true, List<Mesh> meshRegistry = null, MRPortalFrameStyle fallbackStyle = MRPortalFrameStyle.CabinTimber, float uvRepeatMeters = DefaultWorldUvRepeatMeters)`
+  - `public static void AppendClosedSixFaceBoxGeometry( List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Vector3 center, Quaternion rot, Vector3 size, float uvRepeatMeters = DefaultWorldUvRepeatMeters)`
   - `public static Mesh EmitCombinedFrameBatch( string goName, Transform parent, List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Material sharedMat, List<Mesh> meshRegistry = null)`
-  - `public static GameObject BuildClosedWindowStampPreview( Transform parent, string previewName, float width, float height, float depth, Material frameMaterial, Material paneMaterial = null)`
+  - `public static GameObject BuildClosedWindowStampPreview( Transform parent, string previewName, float width, float height, float depth, Material frameMaterial, Material paneMaterial = null, List<Mesh> meshRegistry = null, float uvRepeatMeters = DefaultWorldUvRepeatMeters)`
   - `public static Mesh GetOrCreateUnitSixFaceBoxMesh()`
   - `public static Mesh GetOrCreateUnitDoubleSidedQuadMesh()`
   - `public static Mesh CreateClosedSixFaceBoxMesh(Vector3 size)`
@@ -6438,7 +6482,7 @@ EditorBuildSettings:
   - `public void ClearGeneratedRoom()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (938 lines)
+#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (1051 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -6451,6 +6495,7 @@ EditorBuildSettings:
   - `public enum PortalKind { Window = 0, Door = 1, BreachRift = 2, InteriorPassage = 3 }`
   - `public enum WindowStyleKind { Portrait = 0, DoubleWide = 1, BasementCrawl = 2, FloorToCeiling = 3, MultiPane = 4, BayWindow = 5 }`
 - **Events:**
+  - `public event Action<MRPortalFrameStyle> OnPortalFrameStyleChanged`
   - `public event Action OnPortalsUpdated`
 - **Public / Serialized Fields & Properties:**
   - `public float widthMeters`
@@ -6478,9 +6523,13 @@ EditorBuildSettings:
   - `[SerializeField] private GameObject doorPortalPrefab`
   - `[SerializeField] private GameObject breachRiftPortalPrefab`
   - `[Header("MR Difficulty Balance")] [Tooltip("Minimum entry points (Doors + Windows + BreachRifts) recommended so waves stay balanced even in windowless rooms.")] public int minRecommendedEntryPoints = 3`
+  - `[Header("MR Architectural Portal Frame Style (MT-164)")] [SerializeField] private MRPortalFrameStyle activeFrameStyle = MRPortalFrameStyle.CabinTimber`
+  - `[SerializeField] private MRPortalFramePaletteSet[] serializedFramePalettes`
+  - `public MRPortalFrameStyle ActiveFrameStyle { get; }`
   - `public RoomAnchorProfile ActiveProfile { get; private set; } = new RoomAnchorProfile()`
   - `public IReadOnlyList<BreachPortalData> Portals { get; }`
   - `public IReadOnlyList<GameObject> SpawnedPortalVisuals { get; }`
+  - `public IReadOnlyList<GameObject> SpawnedInteriorPassageVisuals { get; }`
   - `public int ExteriorEntryPointCount { get; }`
   - `public int MissingEntryPointsForBalance { get; }`
   - `public bool NeedsExtraBalancePortal { get; }`
@@ -6502,6 +6551,8 @@ EditorBuildSettings:
   - `public static bool WouldPortalOverlapExisting( RoomAnchorProfile profile, Vector3 localCenter, Quaternion localRotation, Vector2 sizeMeters, string ignoreId = null, float minGapMeters = MinOpeningGapMeters)`
   - `public bool WouldPortalOverlapExisting(Vector3 worldPos, Quaternion worldRot, Vector2 sizeMeters, string ignoreId = null)`
   - `public static float SegmentDistance2D(Vector2 a1, Vector2 b1, Vector2 a2, Vector2 b2)`
+  - `public void SetPortalFrameStyle(MRPortalFrameStyle style, bool rebuildVisuals = true)`
+  - `public MRPortalFrameStyle CyclePortalFrameStyle(bool rebuildVisuals = true)`
   - `public static Vector3 GetInwardWorldDirection(Transform portalTransform)`
   - `public static Vector3 GetExteriorWorldDirection(Transform portalTransform)`
   - `public static Quaternion CreatePortalRotationFromInwardNormal(Vector3 inwardRoomNormal)`
@@ -6521,8 +6572,8 @@ EditorBuildSettings:
   - `public bool LoadSavedProfile()`
   - `public void ApplyProfile(RoomAnchorProfile profile, bool saveToDisk = false)`
   - `public void RebuildPortalVisuals()`
-  - `public static GameObject BuildSplinteredInwardNailingCasing( Transform portalRoot, Vector2 sizeMeters, bool isBreachRift, float inwardProudMeters = 0.02f, List<Mesh> meshRegistry = null)`
-- **Lifecycle Hooks Implemented:** `OnDestroy`, `Awake`
+  - `public static GameObject BuildSplinteredInwardNailingCasing( Transform portalRoot, Vector2 sizeMeters, bool isBreachRift, float inwardProudMeters = 0.02f, List<Mesh> meshRegistry = null, MRPortalFrameStyle frameStyle = MRPortalFrameStyle.CabinTimber)`
+- **Lifecycle Hooks Implemented:** `OnValidate`, `OnDestroy`, `Awake`
 
 #### `Assets/_Project/Scripts/XR/RoomProfilePersistence.cs` (556 lines)
 - **Namespace:** `BarricadeGameQuest.XR`

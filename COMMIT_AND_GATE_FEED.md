@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T00:50:39-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0c5a8a6369367d05e0fab7ae31de2a25d78d3f90`
+- **Generated:** `2026-12-25T00:59:32-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `51cefee649a7243efdd6e66ab60bd7ca52c56472`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `51cefee` — feat(mr-portals): MT-164 repurpose 4 2048x2048 trim palettes with 2.0m world-UVs onto MR portal frames
+- **Commit SHA:** `51cefee649a7243efdd6e66ab60bd7ca52c56472`
+- **Timestamp:** `2026-12-25T00:59:28-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   9 +-
+ .../MT164TexturedMRPortalFramesQAVerification.cs   | 576 +++++++++++++++++++++
+ ...164TexturedMRPortalFramesQAVerification.cs.meta |   2 +
+ .../Scripts/XR/MRPortalFrameMaterialCatalog.cs     | 286 ++++++++++
+ .../XR/MRPortalFrameMaterialCatalog.cs.meta        |   2 +
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  91 +++-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       | 155 +++++-
+ 7 files changed, 1076 insertions(+), 45 deletions(-)
+```
 
 ### `0c5a8a6` — feat(mr-lobby): MT-163 Host Pod 3.6ft gaze spawn, distinct wall-nestled stations & 360-deg cabinets
 - **Commit SHA:** `0c5a8a6369367d05e0fab7ae31de2a25d78d3f90`
@@ -299,20 +315,5 @@
  .../Shaders/PortalVistaStencilFog.shader.meta      |   9 +
  unity/ProjectSettings/GraphicsSettings.asset       |   1 +
  9 files changed, 1488 insertions(+), 60 deletions(-)
-```
-
-### `fd6f448` — feat(mr-ux): implement MT-157 MR setup eraser tool, closed 6-face window stamps, draggable P1..P4 pods & Host-Pod title card
-- **Commit SHA:** `fd6f448f4e53dd0c3c3cae033b77c8b22acb62d6`
-- **Timestamp:** `2026-12-24T19:13:16-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- ...serWindowFacesAndDraggablePodsQAVerification.cs | 329 +++++++++++
- ...ndowFacesAndDraggablePodsQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 619 ++++++++++++++++++++-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     | 503 +++++++++++++++--
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 285 +++++++++-
- 6 files changed, 1664 insertions(+), 82 deletions(-)
 ```
 
