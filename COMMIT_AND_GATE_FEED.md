@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T07:18:37-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5906a78d526517abd41936e54ee7acd8098bf86d`
+- **Generated:** `2026-12-25T07:21:02-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ac2e2d030533ee98af07fbcb0c551448502c0694`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ac2e2d0` — chore(backlog): seed MT-176 OpenXR aim/palm weapon sight-in and MT-177 Pure-MR QA housekeeping
+- **Commit SHA:** `ac2e2d030533ee98af07fbcb0c551448502c0694`
+- **Timestamp:** `2026-12-25T07:20:58-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+```
 
 ### `5906a78` — feat(xr,art): MT-175 bake ASTC 6x6 hero normal/grunge maps, add 36 Hz lobby planar mirror & bump v0.9.131 APK
 - **Commit SHA:** `5906a78d526517abd41936e54ee7acd8098bf86d`
@@ -476,15 +486,5 @@
  ...T159HeadsetVersionAndNamedWifiQAVerification.cs | 276 +++++++++++
  ...eadsetVersionAndNamedWifiQAVerification.cs.meta |   2 +
  6 files changed, 1025 insertions(+), 125 deletions(-)
-```
-
-### `c308124` — chore(backlog): seed MT-159..MT-169 Pure Passthrough MR pivot, Quest 3S playtest fixes & headset version/naming
-- **Commit SHA:** `c30812427700b5a9901412623cebf3fb299088c0`
-- **Timestamp:** `2026-12-24T23:38:46-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 137 ++++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 126 insertions(+), 11 deletions(-)
 ```
 
