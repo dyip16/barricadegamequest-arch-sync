@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T18:59:42-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `766e1f4907a6a6cb8b9c1aca6ba06d850088a2fb`
+- **Generated:** `2026-12-24T19:13:20-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `fd6f448f4e53dd0c3c3cae033b77c8b22acb62d6`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `fd6f448` — feat(mr-ux): implement MT-157 MR setup eraser tool, closed 6-face window stamps, draggable P1..P4 pods & Host-Pod title card
+- **Commit SHA:** `fd6f448f4e53dd0c3c3cae033b77c8b22acb62d6`
+- **Timestamp:** `2026-12-24T19:13:16-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ ...serWindowFacesAndDraggablePodsQAVerification.cs | 329 +++++++++++
+ ...ndowFacesAndDraggablePodsQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 619 ++++++++++++++++++++-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     | 503 +++++++++++++++--
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 285 +++++++++-
+ 6 files changed, 1664 insertions(+), 82 deletions(-)
+```
 
 ### `766e1f4` — fix(ai): unified full-body zombie visibility, 0.44 m/s Watercooler doorframe speed clamp & >=2.40s shared attack cooldown (MT-156)
 - **Commit SHA:** `766e1f4907a6a6cb8b9c1aca6ba06d850088a2fb`
@@ -306,16 +321,6 @@
 ### `399c794` — chore(backlog): fold guided 1-click Wi-Fi ADB headset setup walkthrough into bl-130
 - **Commit SHA:** `399c794c7c32ea21f9432ea9d4989dff7ae45a7e`
 - **Timestamp:** `2026-12-22T13:23:26-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-```
-
-### `a82b420` — chore(backlog): fold 1-click Pair/Reconnect Wi-Fi ADB Quest button into bl-130
-- **Commit SHA:** `a82b420793be8d4c622c203e5eb9667a6e68fa7e`
-- **Timestamp:** `2026-12-22T13:21:45-05:00`
 - **Author:** `dyip16`
 - **Diff Stat (`git diff-tree --stat`):**
 ```text

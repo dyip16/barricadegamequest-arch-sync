@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `766e1f4907a6a6cb8b9c1aca6ba06d850088a2fb`
-> - **Generated Timestamp:** `2026-12-24T18:59:42-05:00`
+> - **Parent Private Commit:** `fd6f448f4e53dd0c3c3cae033b77c8b22acb62d6`
+> - **Generated Timestamp:** `2026-12-24T19:13:20-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -281,7 +281,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`220` Scripts)
+### 2.2 Complete C# Script API Specifications (`221` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -734,6 +734,14 @@ EditorBuildSettings:
   - `public static class MT156ZombieLodSpeedAndCooldownQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-156 (Zombie Full-Body LOD, 0.44 m/s Speed & >=2.40s Cooldown)")] public static void RunQAGateMT156()`
+
+#### `Assets/_Project/Editor/MT157MREraserWindowFacesAndDraggablePodsQAVerification.cs` (330 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT157MREraserWindowFacesAndDraggablePodsQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-157 (MR Eraser, 6-Face Window Stamps & Draggable Pods)")] public static void RunQAGateMT157()`
 
 #### `Assets/_Project/Editor/MT15ZombieCombatAndCrowdVerification.cs` (414 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2812,7 +2820,7 @@ EditorBuildSettings:
   - `public void RefreshDisplay(LeaderboardDatabase db)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (1573 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (2166 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2834,8 +2842,14 @@ EditorBuildSettings:
   - `public GameObject valveIndexKnucklesControllerPrefab`
   - `[Header("Optional Test Override")] public bool useHeadsetOverride`
   - `public DetectedHeadsetKind headsetOverride = DetectedHeadsetKind.MetaQuest3Touch`
-  - `[Header("Shared Full-Body Lobby Mirror")] public Vector3 sharedMirrorOffset = new Vector3(0f, 1.1f, 2.4f)`
+  - `[Header("Shared Full-Body Lobby Mirror & Host Pod Title Card (MT-157)")] public Vector3 sharedMirrorOffset = new Vector3(0f, 1.1f, 2.4f)`
+  - `public GameObject lobbyHeroTitleCard`
   - `public GameObject sharedMirrorInstance { get; private set; }`
+  - `public const float MinDraggablePodHeightMeters = 0.72f`
+  - `public const float MaxDraggablePodHeightMeters = 1.48f`
+  - `public const float HostPodTitleCardHeightOffsetMeters = 0.64f`
+  - `public const float HostPodTitleCardScale = 0.62f`
+  - `public const int MaxTrackedPodSlots = 8`
   - `public ulong clientId`
   - `public LobbySettingsPopupMenu menu`
   - `public Transform subTabRoot`
@@ -2852,6 +2866,10 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public World3DPushButton GetPodRealignMRButton(ulong clientId)`
+  - `public Transform GetPodTransformBySlot(int slotIndex)`
+  - `public Collider GetPodGrabHandleCollider(int slotIndex)`
+  - `public bool HasUserDraggedPodPose(int slotIndex)`
+  - `public void ResetUserDraggedPodPoses()`
   - `public void HandleHostRoomLayoutReceived(RoomAnchorProfile updatedProfile)`
   - `public DetectedHeadsetKind DetectActiveHeadsetKind()`
   - `public int CountActiveControllerDiagrams(DetectedHeadsetKind kind)`
@@ -2869,7 +2887,11 @@ EditorBuildSettings:
   - `public void RemovePlayerPod(ulong clientId)`
   - `public void SyncPodsWithConnectedPlayers(IReadOnlyCollection<ulong> connectedClientIds, Transform localHeadTransform = null)`
   - `public void SetLobbyStationsVisible(bool visible)`
-- **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
+  - `public bool MovePodToWorldPose(int slotIndex, Vector3 worldPos, Quaternion worldRot, bool markUserMoved = true)`
+  - `public bool DragPodViaGrabHandle(int slotIndex, Vector3 targetWorldPos, Vector3 draggingPlayerHeadWorldPos)`
+  - `public GameObject ResolveLobbyHeroTitleCard()`
+  - `public void SyncHostPodTitleCardPose()`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`, `LateUpdate`
 
 #### `Assets/_Project/Scripts/Gameplay/LobbyFloorTransition.cs` (174 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
@@ -5267,7 +5289,7 @@ EditorBuildSettings:
   - `public void CompleteCalibrationSnapshot()`
 - **Lifecycle Hooks Implemented:** `Update`
 
-#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (1227 lines)
+#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (1624 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -5275,7 +5297,7 @@ EditorBuildSettings:
 - **Enums:**
   - `public enum MRNativeSetupMode { Inactive = 0, ChoiceHub = 1, WalkAndAdjust = 2 }`
   - `public enum MRNativeDockMode { LecternFollow = 0, PinnedInWorld = 1, WristDocked = 2 }`
-  - `public enum MRNativeStampToolKind { Window = 0, ExteriorDoor = 1, InteriorPassage = 2, BreachRift = 3, OccluderChair = 4, OccluderCouch = 5, OccluderTable = 6, OccluderTV = 7, OccluderStorage = 8 }`
+  - `public enum MRNativeStampToolKind { Window = 0, ExteriorDoor = 1, InteriorPassage = 2, BreachRift = 3, OccluderChair = 4, OccluderCouch = 5, OccluderTable = 6, OccluderTV = 7, OccluderStorage = 8, Eraser = 9 }`
 - **Events:**
   - `public event Action<RoomAnchorProfile> OnSetupCompleted`
   - `public event Action<MRNativeSetupMode> OnSetupModeChanged`
@@ -5299,11 +5321,15 @@ EditorBuildSettings:
   - `public RoomAnchorProfile WorkingProfile { get; private set; }`
   - `public string LastStatusMessage { get; private set; } = ""`
   - `public string SelectedItemId { get; private set; } = ""`
+  - `public string HoveredItemId { get; private set; } = ""`
   - `public bool HasPendingCornerA { get; private set; }`
   - `public Vector3 PendingCornerAWorld { get; private set; }`
   - `public bool AwaitingSceneCaptureReturn { get; private set; }`
   - `public int ActiveOutlineBoxCount { get; }`
+  - `public int ActiveWindowStampPreviewCount { get; }`
   - `public GameObject SetupPanelRoot { get; }`
+  - `public World3DPushButton EraserToolButton { get; }`
+  - `public World3DPushButton DeleteHoveredButton { get; }`
   - `public bool IsControllerHelpOpen { get; }`
   - `public GameObject ControllerHelpPopup { get; }`
 - **Public / Protected / Internal Methods:**
@@ -5319,13 +5345,19 @@ EditorBuildSettings:
   - `public void RefreshWalkAndAdjustFromQuestScan()`
   - `public MRNativeStampToolKind CycleActiveStampTool()`
   - `public void SetActiveStampTool(MRNativeStampToolKind tool)`
+  - `public void ToggleEraserTool()`
   - `public void SetDockMode(MRNativeDockMode mode)`
   - `public void ToggleWristDock()`
   - `public void SetControllerHelpVisible(bool visible)`
   - `public bool StampOpeningOrOccluderFromTwoCorners( Vector3 cornerAWorld, Vector3 cornerBWorld, MRNativeStampToolKind? toolOverride = null)`
   - `public bool ResizeSelectedOrAimedItem(Vector2 thumbstickDelta, string targetIdOverride = null)`
   - `public bool ToggleDoorwayInteriorExterior(string targetId)`
+  - `public bool TryFindStampedItemAtRay(Ray worldRay, out string hitItemId, out float hitDistanceMeters)`
+  - `public bool UpdateHoveredItemFromRay(Ray worldRay, out string hoveredId)`
+  - `public bool TryDeleteStampedItemAtRay(Ray worldRay, out string deletedId)`
+  - `public bool DeleteHoveredOrSelectedItem()`
   - `public bool DeleteSelectedOrAimedItem(string targetIdOverride = null)`
+  - `public bool DeleteStampedItemById(string id)`
   - `public static void AutoPlaceSharedMirrorOnLongestWall(RoomAnchorProfile profile)`
   - `public static RoomAnchorProfile CreateQuickBoxProfile(Vector3 centerLocal)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnApplicationFocus`, `Update`
@@ -5591,13 +5623,19 @@ EditorBuildSettings:
   - `public void ForceSessionFullVR(bool forced)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (115 lines)
+#### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (376 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
   - `public static class PortalArchitecturalFrameBuilder`
 - **Public / Protected / Internal Methods:**
+  - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticMeshCache()`
   - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true)`
+  - `public static GameObject BuildClosedWindowStampPreview( Transform parent, string previewName, float width, float height, float depth, Material frameMaterial, Material paneMaterial = null)`
+  - `public static Mesh GetOrCreateUnitSixFaceBoxMesh()`
+  - `public static Mesh GetOrCreateUnitDoubleSidedQuadMesh()`
+  - `public static Mesh CreateClosedSixFaceBoxMesh(Vector3 size)`
+  - `public static Mesh CreateDoubleSidedApertureQuadMesh(float width, float height)`
   - `public static Material CreateToonTrimMaterial(string name, Color col)`
 
 #### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (2448 lines)

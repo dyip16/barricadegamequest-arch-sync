@@ -1,21 +1,22 @@
-# QA Gate MT-156 Verification Report (`bl-156`)
+# QA Gate MT-157 (`bl-157`) — Verification Report
 
-- **Ticket:** `bl-156` (`MT-156`) — Distant Zombie Full-Body `LODGroup` Fix, Watercooler Doorframe Speed-Boost Clamp, `1.44 ft/s` Walk Speed & `>= 2.40 s` Shared Attack Cooldown
-- **Files Modified / Added:**
-  - `unity/Assets/_Project/Editor/MainGameplaySceneBuilder.cs`
-  - `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs`
-  - `unity/Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs`
-  - `unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs`
-  - `unity/Assets/_Project/Editor/DashboardTunableWatcher.cs`
-  - `unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab`
-  - `unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab`
-  - `unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab`
-  - `unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab`
-  - `unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab`
-  - `unity/Assets/_Project/Editor/MT156ZombieLodSpeedAndCooldownQAVerification.cs`
-  - `docs/project-state.json`
-- **Headless Unity QA Gate Results (`0` errors):**
-  - `BarricadeGameQuest.EditorTools.MT156ZombieLodSpeedAndCooldownQAVerification.RunQAGateMT156`: **3/3 PASS** (`EXIT_CODE=0`)
-    - `MT-156 T1`: All 5 rebuilt `Zombie_*.prefab` assets keep `100%` of intact anatomical `Renderer`s enabled and rendering full-height bounds at `2 m`, `8 m`, `18 m`, and `30 m` (`0` broken `LOD1_*` proxies, `Brutee` `1` active head renderer).
-    - `MT-156 T2`: Watercooler `baseMoveSpeed = 0.44 m/s` (`1.44 ft/s`), peak frame speed while walking up to and through an open doorframe = `0.4402 m/s` (`<= 0.4620 m/s` / `1.52 ft/s`).
-    - `MT-156 T3`: Over a `20.0 s` continuous barricade-smash -> doorway breach -> player-melee test, `7` attacks fired with `minInterAttackInterval = 2.520 s` (`>= 2.40 s`), and embedded impact nails returned cleanly to `NailVisualPool` on pool reset.
+## Summary
+Completed **`MT-157` (`bl-157`) — MR Setup Quick-Delete Eraser Tool, Closed 6-Face Double-Sided Window Stamps, Draggable `P1..P4` Lobby Pods & Host-Pod Title Card**.
+
+## Architectural & UX Changes
+1. **MR Setup Quick-Delete / Eraser Tool (`MRNativeSpaceSetupController.cs`):**
+   - Added `MRNativeStampToolKind.Eraser = 9` plus `[ERASER / DELETE]` (`Btn_EraserTool`) and `[DELETE HOVERED]` (`Btn_DeleteHovered`) palette actions on `Walk & Adjust Space`.
+   - Implemented OBB ray picking (`TryFindStampedItemAtRay`), bright-red outline/frame hover highlighting with 3D `"CLICK TRIGGER TO DELETE"` prompt (`UpdateHoveredItemFromRay`), and targeted single-item deletion (`TryDeleteStampedItemAtRay`, `DeleteStampedItemById`) that immediately refreshes `RoomPortalManager` portals, `PassthroughAndDepthBootstrap` `ARMesh` portal cutouts, and `MRRoomLayoutNetworkSync` layout broadcast.
+2. **Closed 6-Face Outward-Normal Window Stamps & Double-Sided Inner Panes (`PortalArchitecturalFrameBuilder.cs` & `MRNativeSpaceSetupController.cs`):**
+   - Added `CreateClosedSixFaceBoxMesh` (`24` vertices, `12` outward-winding triangles covering `+X, -X, +Y, -Y, +Z, -Z`), `CreateDoubleSidedApertureQuadMesh` (`8` vertices, `4` front+back `-Z/+Z` triangles), and `BuildClosedWindowStampPreview`, eliminating missing faces on stamped MR windows from all indoor, exterior, and oblique angles.
+3. **Draggable `P1..P4` Lobby Pods & Host-Pod `Board to Death MR` Hero Title Card (`LobbyFloatingPodManager.cs`):**
+   - Attached ergonomic bottom `PodGrabHandle` colliders to every active player pod (`Slots 0..3`), supporting live controller Grip/Trigger and bare-hand Pinch 3D dragging (`DragPodViaGrabHandle`, `MovePodToWorldPose`) clamped inside safe room bounds and `[0.72 m .. 1.48 m]` height, auto-facing the dragging player's head XZ, and persisting across pod UI refreshes until room profile reset.
+   - Positioned `lobbyHeroTitleCard` directly centered `0.64 m` (`2.1 ft`) above Host Pod (`Slot 0`) at `0.62x` scale in both Mixed Reality and Full-VR Lobby (`SyncHostPodTitleCardPose`), tracking Host Pod moves live.
+
+## Automated Headless QA Gate Results
+- `MT157MREraserWindowFacesAndDraggablePodsQAVerification.RunQAGateMT157`: **3/3 PASSED** (`EXIT_CODE=0`)
+  - `MT157-T1-EraserRayTargetedDeletionPreservesNeighbors`: `buttons=True, stamped=True/True/True, eraser=True, hoverChair2=True (obs_0), deleted=obs_0, win1=True, win3=True, obsLeft=0, activePortals=2`
+  - `MT157-T2-WindowStampClosed6FacesAndDoubleSidedPane`: `preview6Faces=True [+X=16,-X=16,+Y=16,-Y=16,+Z=16,-Z=16], doubleSidedPane=True (front=4, back=4), archFrame6Faces=True [+X=22,-X=22,+Y=22,-Y=22,+Z=22,-Z=22]`
+  - `MT157-T3-DraggableFourPodsPersistenceAndHostTitleCardTracking`: `handles4=True, dragged4=True, persistedAcrossRefresh=True, titleMove1=(active=True, xzErr=0.000m, dY=0.640m), titleMove2=(xzErr=0.000m, dY=0.640m)`
+- `MT146NativeSpaceSetupAndOccluderBoxesQAVerification.RunQAGateMT146`: **4/4 PASSED** (`EXIT_CODE=0`)
+- `MT147DeprecatedMRWizardPurgeQAVerification.RunQAGateMT147`: **4/4 PASSED** (`EXIT_CODE=0`, including `MT-145` 4/4 and `MT-134` 3/3)
