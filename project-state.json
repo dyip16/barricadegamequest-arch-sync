@@ -3288,13 +3288,13 @@
     {
       "id": 0,
       "name": "Phase 0: Environment, Repo & Dashboard",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p0-1",
           "title": "Finalize GDD & project-state.json",
           "agent": "supervisor",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p0-1a",
@@ -3302,6 +3302,34 @@
               "timestamp": "2026-12-12 16:06",
               "agent": "supervisor",
               "status": "done"
+            },
+            {
+              "id": "bl-74",
+              "title": "[bl-74] MT-74 — Pre-Release Working-Tree Asset Commit & Incidental Unity YAML Hygiene",
+              "timestamp": "2026-12-21 13:13",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-148",
+              "title": "[bl-148] MT-148 — Repository & GitHub Deprecated-File Cleanup, Working-Tree YAML Hygiene & docs/MASTER_GDD.md Native Multi-Room Quest Mesh Overhaul",
+              "timestamp": "2026-12-22 15:37",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-172",
+              "title": "[bl-172] MT-172 — docs/MASTER_GDD.md Pure-MR Overhaul, Legacy MR Test Retirement, 15-Shot Pure-MR GPU Visual Proof & Clean-Cache Single-Scene builds/BoardToDeathMR.apk Push",
+              "timestamp": "2026-12-25 03:15",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-177",
+              "title": "[bl-177] MT-177 — Pure-MR Editor QA Housekeeping: Delete 7 Obsolete Cabin/ProceduralVR QA Scripts, Scrub Unity QA Menu Labels & Enforce Link-Safe Reports",
+              "timestamp": "2026-12-25",
+              "agent": "supervisor",
+              "status": "todo"
             }
           ]
         },
@@ -3324,6 +3352,111 @@
               "timestamp": "2026-12-13 07:38",
               "agent": "devops",
               "status": "done"
+            },
+            {
+              "id": "bl-45",
+              "title": "[bl-45] MT-45 — Import 'A Zombie's Heart.mp3', Build Dashboard Music Manager UI & Sync VIPRadioPlaylistConfig",
+              "timestamp": "2026-12-20 22:39",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-50",
+              "title": "[bl-50] MT-50 — Dashboard Release Build Manager UI & API (One-Click Build / Delete Latest Quest 3 APK & Desktop Tethered [Retired] EXE)",
+              "timestamp": "2026-12-21 07:28",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-60",
+              "title": "[bl-60] MT-60 — Headless Blender 5.3 Textured GLB 3D Mesh Exporter, Offline Three.js Bundle & Dashboard GLB MIME Support",
+              "timestamp": "2026-12-21 08:40",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-61",
+              "title": "[bl-61] MT-61 — Dashboard 3D Mesh Hover Spinning Turntable Pop-Out & Click-to-Open New-Tab 3D Inspector (viewer3d.html)",
+              "timestamp": "2026-12-21 08:44",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-62",
+              "title": "[bl-62] MT-62 — Upgrade Backlog Multi-Key Sorting Toolbar (Sort by Clean Name A–Z, Ticket Number, Status, Priority, Effort, Category & Date)",
+              "timestamp": "2026-12-21 08:16",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-70",
+              "title": "[bl-70] MT-70 — Dashboard Music Manager Automatic 'Scan music/ Directory' API & UI Sync",
+              "timestamp": "2026-12-21 11:42",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-71",
+              "title": "[bl-71] MT-71 — Dashboard Subtask Grid Select Overflow Fix & Fast <=450 KB 1024px Compressed GLB Re-Export (Including New Title Card, Pines & Official MR Controllers)",
+              "timestamp": "2026-12-21 11:44",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-79",
+              "title": "[bl-79] MT-79 — DashboardTunableWatcher URL-Safe-Only Audio Preview Sync (Stop Recreating Space-Named Duplicate MP3s)",
+              "timestamp": "2026-12-21 13:59",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-94",
+              "title": "[bl-94] MT-94 — Dashboard GLB Sync & 13-Shot 1920x1080 GPU Visual Proof Suite Re-Verification (Dark Oak Frames, Fredoka 3D Text, Lobby Door/Mirror/Brutee/Coins, Dual Front Radio Buttons & Game Over Highlights)",
+              "timestamp": "2026-12-21 15:04",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-129",
+              "title": "[bl-129] MT-129 — Fix Local Dashboard 1-Click Build Quest APK [Quest APK Only] (E:\\DevTools Unity 6000.3.30f1 Path, Pre-Flight dashboard_build.log & Atomic APK Swap)",
+              "timestamp": "2026-12-22 07:14",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-130",
+              "title": "[bl-130] MT-130 — Dashboard Header Restart / Stop Server Controls, Unified App & Dashboard Version Badges, Guided 1-Click Wi-Fi ADB Headset Setup Wizard & In-Headset Screen-0 App Version Label",
+              "timestamp": "2026-12-22 10:29",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-144",
+              "title": "[bl-144] MT-144 — Dashboard Chaos Audit Studio UI Tab: Dynamic chaos-catalog.json Checkboxes/Dropdowns, [Randomize Settings] + Seed, Zero-Token Headless & Watch-Live Launcher, Inline .md + PNG Report Viewer & 1-Click [+ Add Finding to Backlog]",
+              "timestamp": "2026-12-22 15:01",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-169",
+              "title": "[bl-169] MT-169 — Dashboard Pure-MR Cleanup Subtask 1/3: Backend Build API Pure-MR Cleanup (/api/builds/* Quest-APK-Only, Purge builds/PCVR_ValveIndex/ & Scrub Backend MR/Desktop Build [Retired] Strings)",
+              "timestamp": "2026-12-25 02:10",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-170",
+              "title": "[bl-170] MT-170 — Dashboard Pure-MR Cleanup Subtask 2/3: Frontend UI Tabs, Quest-APK-Only Release Build Card, Chaos Studio & Full Active Copy Pure-MR Scrub (0 MR Mentions)",
+              "timestamp": "2026-12-25 02:14",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-171",
+              "title": "[bl-171] MT-171 — Dashboard Pure-MR Cleanup Subtask 3/3 (Parent Gate): Scrub project-state.json Dashboard Catalogs, Delete Desktop Headset [Retired] .fbx/.glb Previews & Run Automated Pure-MR Dashboard QA Gate",
+              "timestamp": "2026-12-25 02:22",
+              "agent": "devops",
+              "status": "done"
             }
           ]
         },
@@ -3337,6 +3470,20 @@
               "id": "p0-3a",
               "title": "Store-free Dashboard Push-to-All wireless ADB update pipeline (no Meta Store)",
               "timestamp": "2026-12-12 19:43",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-151",
+              "title": "[bl-151] MT-151 — Eliminate DELETE_FAILED_INTERNAL_ERROR Deploy Log Noise via pm list packages Pre-Check Before Legacy com.barricadegamequest.mr Uninstall",
+              "timestamp": "2026-12-23 14:04",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-159",
+              "title": "[bl-159] MT-159 — Dashboard Attached-Headset Installed App Version (versionName) Inspector & Named Saved Wi-Fi Quest IP Roster",
+              "timestamp": "2026-12-24 23:46",
               "agent": "devops",
               "status": "done"
             }
@@ -3369,13 +3516,13 @@
     {
       "id": 1,
       "name": "Phase 1: Co-Located MR Foundation, Anchors & Dev Testing",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p1-1",
           "title": "Configure Unity URP + Meta Quest 3/3S Passthrough + Depth API",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p1-1a",
@@ -3390,6 +3537,48 @@
               "timestamp": "2026-12-12 22:01",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-112",
+              "title": "[bl-112] MT-112 — [CRITICAL] Eliminate MR Walking Screen Blackouts & Add 3-Mode Non-Blocking MR Wizard Window (Low-Lectern Follow w/ Walk-Retreat, Pin-in-Place & Wrist Dock)",
+              "timestamp": "2026-12-21 23:00",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-118",
+              "title": "[bl-118] MT-118 — 1-Click Unity Editor Play Mode MR Space, Wrist-Dock & Dual-Hand/Finger-Laser Simulator (EditorMRPlaytestSimulator)",
+              "timestamp": "2026-12-21 23:15",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-140",
+              "title": "[bl-140] MT-140 — Meta OpenXR 2.1.1 Stability Patch, Multi-Room Guardian Suppression (BoundaryVisibilityFeature), USE_SCENE/USE_ANCHOR_API Permissions & Strictly Local Window-Clipped ARMesh Physics",
+              "timestamp": "2026-12-22 11:08",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-160",
+              "title": "[bl-160] MT-160 — Pure Passthrough MR Mode Lock, Blocking Incompatible-Device Dialog (\"Your device is not compatible with this game as it requires full pass-through MR\") & Mandatory Horizon OS Built-In Meta Space Setup",
+              "timestamp": "2026-12-24 23:55",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-174",
+              "title": "[bl-174] MT-174 — 36 ft Quest 3S Soft Directional Shadows, Passthrough MR Floor Shadow-Catcher & Wall-Base Contact AO",
+              "timestamp": "2026-12-25 06:47",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-178",
+              "title": "[bl-178] MT-178 — Premultiplied OpenXR Passthrough Floor Shadow-Catcher Alpha Fix (One OneMinusSrcAlpha) & Doorway Mist Alpha Hole-Punch Fix",
+              "timestamp": "2026-12-25",
+              "agent": "xr-net",
+              "status": "todo"
             }
           ]
         },
@@ -3397,8 +3586,65 @@
           "id": "p1-2",
           "title": "MRUK Room/Window/Door detection + manual portal stamp tool",
           "agent": "xr-net",
-          "status": "done",
-          "subtasks": []
+          "status": "in_progress",
+          "subtasks": [
+            {
+              "id": "bl-132",
+              "title": "[bl-132] MT-132 — [CRITICAL] Eliminate MR Setup Disappearing Hands/Wizard Into Projected Walls (MRPassthroughDepthOccluder & AROcclusionManager Off in Setup) & Origin-Anchored Anti-Behind-Player Boot Menu",
+              "timestamp": "2026-12-22 08:49",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-134",
+              "title": "[bl-134] MT-134 — 1-Click USE QUEST ROOM SCAN (ARPlane/BoundingBox/Mesh/Raycast Android Features) & Physical Trip-Hazard Obstacle Laser Blocking + 3D Outline Tracer",
+              "timestamp": "2026-12-22 10:05:56",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-143",
+              "title": "[bl-143] MT-143 — Native & Shared Quest Mesh Compound Obstacle Colliders (Chair/Couch Seat+Backrest, Tabletop+4Legs, Wall TV Slab), O(1) 2D Zombie Steering & Non-Penetrating Held-Weapon/Tool Pushback",
+              "timestamp": "2026-12-22 15:37",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-146",
+              "title": "[bl-146] MT-146 — MRNativeSpaceSetupController: *Spatial Zombies* 3-Choice Native Mesh Flow (1-Click Play, Walk & Adjust Space, Saved / Quick Box) & PassthroughDepthOccluder Bounding Boxes (Chair/Couch/Table/TV)",
+              "timestamp": "2026-12-22 15:37",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-147",
+              "title": "[bl-147] MT-147 — Purge Deprecated 6,469-Line MRSpaceSetupWizardController & 8 Obsolete Manual-Wizard QA Scripts, Rebuild MainGameplay.unity Wiring & Rewire Editor/QA Callers",
+              "timestamp": "2026-12-22 15:37",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-152",
+              "title": "[bl-152] MT-152 — Host Offline Space Setup Lifecycle Hardening (USE_SCENE Permission-Before-Enable Gate, 1.5 s Cached-Scan Warm-Up, OnApplicationPause(false) 1-Frame Manager Refresh & Host Lobby Pod [RE-SCAN SPACE])",
+              "timestamp": "2026-12-23 14:04",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-157",
+              "title": "[bl-157] MT-157 — MR Setup Quick-Delete Eraser Tool, Closed 6-Face Double-Sided Window Stamps, Draggable P1..P4 Lobby Pods & Host-Pod Title Card",
+              "timestamp": "2026-12-24 09:45",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-179",
+              "title": "[bl-179] MT-179 — 13.8 ft High-Clearance Portal Vista Canopy, Exterior Zombie Stencil/Fog Jamb Clipping & Hollow Compound Furniture Depth Occluders",
+              "timestamp": "2026-12-25",
+              "agent": "xr-net",
+              "status": "todo"
+            }
+          ]
         },
         {
           "id": "p1-3",
@@ -3427,6 +3673,34 @@
               "timestamp": "2026-12-12 19:43",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-141",
+              "title": "[bl-141] MT-141 — Multi-Room Wide-Baseline (>= 6–10 ft) Calibration Core, Per-Room Local ARAnchor Lock & Synchronized Host/Joiner Controller-Tip Ring Beacon (2-File Standalone)",
+              "timestamp": "2026-12-22 11:17",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-142",
+              "title": "[bl-142] MT-142 — Joiner Live Red->Green Imperial Footage Calibration Gauge & Guest Lobby Pod [RE-ALIGN MR] Button (2-File Targeted UI Polish)",
+              "timestamp": "2026-12-22 11:17",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-153",
+              "title": "[bl-153] MT-153 — Continuous Offline ARAnchor Sleep/Wake & Recenter Auto-Snap, 2-Point Y = 0 Rug/Step Floor Leveling, 1.8 s Guest Shared-Mesh Lock-In Shimmer & Ephemeral Guest RAM Wipe",
+              "timestamp": "2026-12-23 14:04",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-161",
+              "title": "[bl-161] MT-161 — Fix OpenXR Origin Reset (XRInputSubsystem.trackingOriginUpdated -> roomOriginRoot-Only Rigid Re-Alignment Without Moving XROrigin)",
+              "timestamp": "2026-12-25 00:12",
+              "agent": "xr-net",
+              "status": "done"
             }
           ]
         },
@@ -3435,7 +3709,43 @@
           "title": "Synced virtual gear overlays + proximity bump safety ring",
           "agent": "xr-net",
           "status": "done",
-          "subtasks": []
+          "subtasks": [
+            {
+              "id": "bl-32",
+              "title": "[bl-32] MT-32 — Flush Passthrough MR Door & Window Barricading + MR Non-Blocking 'FRAGILE' Caution System",
+              "timestamp": "2026-12-20 19:59",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-65",
+              "title": "[bl-65] MT-65 — Non-Blocking MR Animated Red/Yellow/Black Slash Warning Box, Corner 'FRAGILE' Badge & Visible 3D Radio TUNE Buttons",
+              "timestamp": "2026-12-21 10:03",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-73",
+              "title": "[bl-73] MT-73 — Holographic 3D MR Window Hazard Tunnel (Clear-Center Yellow/Black Red-Rim Frame, Red Perspective Grid, Inward Chevrons & Centered 'FRAGILE / BE CAREFUL' Portal)",
+              "timestamp": "2026-12-21 11:38",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-76",
+              "title": "[bl-76] MT-76 — MR Holographic Portal 100% Borderless Floating Text (WarningQuadRenderer Alpha 0.0 Fix)",
+              "timestamp": "2026-12-21 13:13",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-80",
+              "title": "[bl-80] MT-80 — MR Holographic Portal 'FRAGILE / BE CAREFUL' Dark Comic-Ink Outline & Drop-Shadow Contrast Boost Over Bright Planks",
+              "timestamp": "2026-12-21 14:01",
+              "agent": "xr-net",
+              "status": "done"
+            }
+          ]
         }
       ]
     },
@@ -3449,7 +3759,15 @@
           "title": "MRUK floor-aware virtual furniture spawner",
           "agent": "gameplay",
           "status": "done",
-          "subtasks": []
+          "subtasks": [
+            {
+              "id": "bl-56",
+              "title": "[bl-56] MT-56 — Randomized 4–6 Staged Starter Furniture for Singleplayer & Multiplayer Procedural MR Playspaces",
+              "timestamp": "2026-12-21 08:09",
+              "agent": "gameplay",
+              "status": "done"
+            }
+          ]
         },
         {
           "id": "p2-2",
@@ -3461,6 +3779,20 @@
               "id": "p2-2a",
               "title": "Modular Single-Part Break (BreakablePart + ModularBreakableFurniture + 45 loose-piece cap; nailed barricades immune)",
               "timestamp": "2026-12-13 07:54",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-43",
+              "title": "[bl-43] MT-43 — Localized Piece-by-Piece Break + Heavy Full Shatter, 1:1 Detached PART_* Mesh/Collider Sync & LOD1 Guard",
+              "timestamp": "2026-12-20 21:50",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-44",
+              "title": "[bl-44] MT-44 — Purge Deprecated Hunyuan Furniture Files/Refs + Link All 18 Furniture SFX & Detached-Part Secondary Systems",
+              "timestamp": "2026-12-20 22:00",
               "agent": "gameplay",
               "status": "done"
             }
@@ -3521,6 +3853,34 @@
               "agent": "gameplay",
               "status": "done",
               "betaTested": true
+            },
+            {
+              "id": "bl-33",
+              "title": "[bl-33] MT-33 — Universal 'Barricade Anywhere' Backing & Multi-Room Interior Archway Zombie Breach/Flank AI",
+              "timestamp": "2026-12-20 20:26",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-52",
+              "title": "[bl-52] MT-52 — Flush Driven Barricade Nail Seating (Under-Head Collar Pivot & Zero-Protrusion Seating Across Starter Planks, Nail Gun & Final Hammer Strike)",
+              "timestamp": "2026-12-21 07:42",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-55",
+              "title": "[bl-55] MT-55 — Flat Loose Floor Starter Planks & Sill-Free 4-Sided Window Outline Framing",
+              "timestamp": "2026-12-21 08:01",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-155",
+              "title": "[bl-155] MT-155 — Visible Protruding 3D Nails on Planks, Surfaces & Zombies (96-Nail Non-Barricade Cap), Pre-Game Decal/Debris Purge & Global Portal-Independent Spawn Rate",
+              "timestamp": "2026-12-24 09:45",
+              "agent": "gameplay",
+              "status": "done"
             }
           ]
         },
@@ -3536,13 +3896,13 @@
     {
       "id": 3,
       "name": "Phase 3: Blender Comic-Horror Art, Shaders & Dev Room",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p3-1",
           "title": "Build Unity URP Comic-Horror Cel Shader + ink outline",
           "agent": "art-shaders",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p3-1a",
@@ -3571,6 +3931,76 @@
               "timestamp": "2026-12-13 08:28",
               "agent": "art-shaders",
               "status": "done"
+            },
+            {
+              "id": "bl-51",
+              "title": "[bl-51] MT-51 — Procedural Multi-Room Real-Time Cast Shadows (Directional Key Shadow Map, Wall-Shell Umbra Bypass & Toon Floor Contrast)",
+              "timestamp": "2026-12-21 07:35",
+              "agent": "art-shaders",
+              "status": "done"
+            },
+            {
+              "id": "bl-69",
+              "title": "[bl-69] MT-69 — Custom Comic-Horror Font Family (BoardToDeath_Display.ttf & BoardToDeath_UI.ttf) + Comic-Outlined Occluded3DText Across All Game UI",
+              "timestamp": "2026-12-21 11:39",
+              "agent": "art-shaders",
+              "status": "done"
+            },
+            {
+              "id": "bl-86",
+              "title": "[bl-86] MT-86 — Fredoka Rounded Font Family (BoardToDeath_Display.ttf & BoardToDeath_UI.ttf) & Extruded 3D Mesh Text Base (Fredoka3DMeshText)",
+              "timestamp": "2026-12-21 15:16:18",
+              "agent": "art-shaders",
+              "status": "done"
+            },
+            {
+              "id": "bl-88",
+              "title": "[bl-88] MT-88 — Reusable 3D Dark Oak Plank Frame Builder Around All Hovering UI Boxes (Start Menu, Pod & Controller Layouts, Leaderboard & Game Over)",
+              "timestamp": "2026-12-21 15:04",
+              "agent": "art-shaders",
+              "status": "done"
+            },
+            {
+              "id": "bl-98",
+              "title": "[bl-98] MT-98 — CRITICAL Fix: Fredoka3DMeshText Left-Handed Front-Cap Winding (Eliminate Hollow Back-Face Culling) & GPU Solid-Fill Pixel Gate",
+              "timestamp": "2026-12-21 16:55",
+              "agent": "art-shaders",
+              "status": "done"
+            },
+            {
+              "id": "bl-102",
+              "title": "[bl-102] MT-102 — CRITICAL Fix: Watertight Multi-Hole Curved Glyph Triangulation (B, D, O, R, P, Q, 0, 6, 8, 9) in Fredoka3DGlyphContours.json + 99.85% Area-Conservation & Per-Glyph GPU Pixel Proof",
+              "timestamp": "2026-12-21 17:57:15",
+              "agent": "art-shaders",
+              "status": "done"
+            },
+            {
+              "id": "bl-173",
+              "title": "[bl-173] MT-173 — Inline ACES Filmic Shoulder, Portal-Tinted Fresnel Rim, Triplanar Wood/Iron Noise, Watercooler Caustics & Premultiplied Neon Halos",
+              "timestamp": "2026-12-25 06:31",
+              "agent": "art-shaders",
+              "status": "done"
+            },
+            {
+              "id": "bl-175",
+              "title": "[bl-175] MT-175 — Offline ASTC 6x6 Hero Weapon/Plank/Frame Normal+Roughness Auto-Bake, Gaze-Gated 36 Hz Lobby Planar Mirror & v0.9.131 APK Gate",
+              "timestamp": "2026-12-25 07:18",
+              "agent": "art-shaders",
+              "status": "done"
+            },
+            {
+              "id": "bl-183",
+              "title": "[bl-183] MT-183 — Activate MT-175 Hero _BumpMap/_GrungeMap in Default Mode 0/1, Emit Portal Vertex Tangents, Fix CabinTimber World UVs & Migrate _RimStrength",
+              "timestamp": "2026-12-25",
+              "agent": "art-shaders",
+              "status": "todo"
+            },
+            {
+              "id": "bl-186",
+              "title": "[bl-186] MT-186 — Smooth-Normal Weapon Outlines, Starburst Muzzle Flash, Watercooler Jug Caustics, Hit/Limb/Plank Crack Visuals, Tile-Native 2x MSAA & Clean-Cache v0.9.132 APK Gate",
+              "timestamp": "2026-12-25",
+              "agent": "art-shaders",
+              "status": "todo"
             }
           ]
         },
@@ -3598,6 +4028,34 @@
               "id": "p3-2c",
               "title": "Model 5 new modular PART_* heavy furniture assets: Bed, Shelf, Dining Room Table, Love-Seat Couch, Single-Seater Couch",
               "timestamp": "2026-12-13 09:13",
+              "agent": "art-modeling",
+              "status": "done"
+            },
+            {
+              "id": "bl-39",
+              "title": "[bl-39] MT-39 — Shared Blender 5.3 Constructive Carpentry Kit & Cycles 2048px Master Furniture Atlas",
+              "timestamp": "2026-12-20 21:23",
+              "agent": "art-modeling",
+              "status": "done"
+            },
+            {
+              "id": "bl-40",
+              "title": "[bl-40] MT-40 — Modular Blender 5.3 Tables & Chair Rebuild (furn_chair, furn_side_table, furn_dining_table + LOD1)",
+              "timestamp": "2026-12-20 21:31",
+              "agent": "art-modeling",
+              "status": "done"
+            },
+            {
+              "id": "bl-41",
+              "title": "[bl-41] MT-41 — Modular Blender 5.3 Storage & Bed Rebuild (furn_shelf, furn_dresser, furn_bed + LOD1)",
+              "timestamp": "2026-12-20 21:36",
+              "agent": "art-modeling",
+              "status": "done"
+            },
+            {
+              "id": "bl-42",
+              "title": "[bl-42] MT-42 — Modular Blender 5.3 Upholstered Seating Rebuild (furn_armchair, furn_loveseat + LOD1)",
+              "timestamp": "2026-12-20 21:41",
               "agent": "art-modeling",
               "status": "done"
             }
@@ -3649,6 +4107,20 @@
               "id": "p3-4b",
               "title": "Model personal floating Body Cosmetics (Party Hats, Funny Glasses, Costumes), Weapon Skins, & Randomized Zombie Cosmetics (glasses, wristwatch, hats)",
               "timestamp": "2026-12-13 08:39",
+              "agent": "art-modeling",
+              "status": "done"
+            },
+            {
+              "id": "bl-36",
+              "title": "[bl-36] MT-36 — Tactical Glove Isolated-Finger Vertex Weight Cleanup in Blender 5.3",
+              "timestamp": "2026-12-20 20:57",
+              "agent": "art-modeling",
+              "status": "done"
+            },
+            {
+              "id": "bl-49",
+              "title": "[bl-49] MT-49 — Hazmat / Hazard Gloves (player_gloves_hazard_left/right.fbx) Blender 5.3 Finger-Weight Isolation & Live Swap Pose Re-Bind",
+              "timestamp": "2026-12-21 07:21",
               "agent": "art-modeling",
               "status": "done"
             }
@@ -3759,6 +4231,20 @@
               "timestamp": "2026-12-18 06:40",
               "agent": "Art AI + Gameplay AI",
               "status": "done"
+            },
+            {
+              "id": "bl-90",
+              "title": "[bl-90] MT-90 — Squirts (mini_zombie.fbx) Alternating-Stride Walk/Scurry Animation Audit, Blender Rig Fix & Locomotion Clip Binding",
+              "timestamp": "2026-12-21 15:04",
+              "agent": "Art AI + Gameplay AI",
+              "status": "done"
+            },
+            {
+              "id": "bl-103",
+              "title": "[bl-103] MT-103 — West-Yard Brutee Walk Animation A-Pose Fix (Shot 04) & VIP Radio '</>' Button Clearance Above Tuning Dial Window Border (Shot 05)",
+              "timestamp": "2026-12-21 18:03:17",
+              "agent": "Art AI + Gameplay AI",
+              "status": "done"
             }
           ]
         },
@@ -3767,20 +4253,57 @@
           "title": "Cycles 2048x2048 Procedural PBR Environments, Modular Trim, Bluestone Fireplace & PBR Wood Planks (4 MR Portal Frame Styles: CabinTimber, CraftsmanLiving, IndustrialSteel, CellarStone [Synthetic Room Themes Retired in Pure-MR Pivot])",
           "status": "done",
           "agent": "Art AI + Gameplay AI",
-          "notes": "19 Environment FBXs, 17 ComicHorrorToon PBR materials, 51 2K PBR maps wired into ProceduralVRRoomGenerator & MainGameplaySceneBuilder; verified with shadow + window-light renders."
+          "notes": "19 Environment FBXs, 17 ComicHorrorToon PBR materials, 51 2K PBR maps wired into ProceduralVRRoomGenerator & MainGameplaySceneBuilder; verified with shadow + window-light renders.",
+          "subtasks": [
+            {
+              "id": "bl-31",
+              "title": "[bl-31] MT-31 — Synthetic-Room [Retired] Multi-Room Interior Lighting, Ceiling Shadow Fix & Generator Wiring",
+              "timestamp": "2026-12-20 19:46",
+              "agent": "Art AI + Gameplay AI",
+              "status": "done"
+            },
+            {
+              "id": "bl-37",
+              "title": "[bl-37] MT-37 — Unstick Exterior Cabin Lobby Zombies from Pine Trees & Add 3D Carved Timber Mirror/Station Frames",
+              "timestamp": "2026-12-20 21:08",
+              "agent": "Art AI + Gameplay AI",
+              "status": "done"
+            },
+            {
+              "id": "bl-158",
+              "title": "[bl-158] MT-158 — Portal-Bounded 10 ft-Opaque Exterior Vistas: Moody Grey Foggy Pines (Doors/Windows) & Demonic Purple/Red-Cloud/Bent-Alien-Architecture/Pink-Fog (Breach Portals)",
+              "timestamp": "2026-12-24 09:45",
+              "agent": "Art AI + Gameplay AI",
+              "status": "done"
+            },
+            {
+              "id": "bl-164",
+              "title": "[bl-164] MT-164 — Repurpose All 4 2048x2048 Architectural Trim Palettes (Cabin, LivingRoom, Warehouse, Basement) onto MR Window Casings, Door Frames & Interior Passages",
+              "timestamp": "2026-12-25 00:59",
+              "agent": "Art AI + Gameplay AI",
+              "status": "done"
+            },
+            {
+              "id": "bl-165",
+              "title": "[bl-165] MT-165 — Retire ProceduralVRRoomGenerator, Wire Host Lobby Pod [FRAME STYLE] Cycler & Decouple Gameplay/Acoustics from Synthetic-Room [Retired]",
+              "timestamp": "2026-12-25 01:31",
+              "agent": "Art AI + Gameplay AI",
+              "status": "done"
+            }
+          ]
         }
       ]
     },
     {
       "id": 4,
       "name": "Phase 4: Gameflow, Economy, AI & Bonus Objectives",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p4-0",
           "title": "Live MR Living Room Hub Lobby & Multi-Room Anchor Profiles",
           "agent": "gameplay",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p4-0a",
@@ -3840,6 +4363,41 @@
               "timestamp": "2026-12-18 06:05",
               "agent": "Gameplay AI + Art AI",
               "status": "done"
+            },
+            {
+              "id": "bl-63",
+              "title": "[bl-63] MT-63 — Hide Lobby Pods/Stations Outside Lobby Phase & Project-Wide Occluded3DText Depth-Tested Labels",
+              "timestamp": "2026-12-21 09:49",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-89",
+              "title": "[bl-89] MT-89 — South-Door-Blocking Lobby Leaderboard, Left-Yard Walking Brutee Parade & 5 Flat Static Lobby Table Z-Tokens",
+              "timestamp": "2026-12-21 15:04",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-163",
+              "title": "[bl-163] MT-163 — MR Lobby Spatial Overhaul: Host Pod 3.6 ft Directly in Front of Host, 360° Solid Non-Culled Rear Cabinets, & Wall-Nestled Mirror / Kiosk / Leaderboard / Guest Pods Across Distinct MR Walls",
+              "timestamp": "2026-12-25 00:50",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-166",
+              "title": "[bl-166] MT-166 — Strip CabinLivingRoomLobby, Show Clear Undimmed Real-Room Passthrough MR Lobby & Remove Gameplay Teleportation",
+              "timestamp": "2026-12-25 01:42",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-184",
+              "title": "[bl-184] MT-184 — Upright Off-Axis Lobby Planar Mirror Frustum, roomOriginRoot-Aligned Shop/Pods & < 120-Renderer Furnished 8'x10' Lobby Budget",
+              "timestamp": "2026-12-25",
+              "agent": "gameplay",
+              "status": "todo"
             }
           ]
         },
@@ -3879,6 +4437,13 @@
               "agent": "gameplay",
               "status": "done",
               "notes": "Each player gets their own Pop-Up Shop ~4.2 ft forward with a scaled VIP Radio on the counter playing Shopping.mp3 in sample-accurate phase sync."
+            },
+            {
+              "id": "bl-82",
+              "title": "[bl-82] MT-82 — Multiplayer Unanimous 'NEXT WAVE / READY' Vote Quorum (All Active Players Must Vote Ready)",
+              "timestamp": "2026-12-21 14:15",
+              "agent": "gameplay",
+              "status": "done"
             }
           ]
         },
@@ -3886,7 +4451,7 @@
           "id": "p4-2",
           "title": "3-slot waist toolbelt (Nail Gun, Flashlight, Ranged) + hand-to-hand weapon drop-off + infinite ammo reserves",
           "agent": "gameplay",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p4-2-grabmodes",
@@ -3910,6 +4475,13 @@
               "timestamp": "2026-12-18 12:04",
               "agent": "XR AI + Gameplay AI",
               "notes": "VRWaistToolbeltHolsterSystem.cs (with barely-visible transparent hover zones & per-hand hover haptics) + VRHapticsManager.cs (cross-headset OpenXR haptics across combat, nailing, extinguisher spray, pickups, damage & calibration) + VRHandGrabber holster draw/snap + CoLocatedPlayerRig default player_toolbelt_tactical.fbx & player_gloves_tactical_left/right.fbx; sizing persisted in player_profile.json."
+            },
+            {
+              "id": "bl-182",
+              "title": "[bl-182] MT-182 — Diegetic On-Weapon Ammo/Reload Arc, Glanceable Wrist Cash/Timer HUD, Co-Op Downed 3D SOS Ring & Server-Synced Zombie Z-Coin Drops",
+              "timestamp": "2026-12-25",
+              "agent": "gameplay",
+              "status": "todo"
             }
           ]
         },
@@ -3996,6 +4568,13 @@
               "timestamp": "2026-12-19 06:47",
               "agent": "gameplay",
               "status": "done"
+            },
+            {
+              "id": "bl-109",
+              "title": "[bl-109] MT-109 — Non-Overlapping Wave HUD & Bonus Objective HUD Layout (FUSEBOX SCRAMBLE / DEFEND VIP RADIO / POWER OUTAGE Dedicated Sub-Banner Slot)",
+              "timestamp": "2026-12-21 19:43",
+              "agent": "gameplay",
+              "status": "done"
             }
           ]
         },
@@ -4016,6 +4595,48 @@
               "id": "p4-5b",
               "title": "Create wave start horn, Power-Outage breaker buzz, bonus mission alarm & Arcade Game Over sting",
               "timestamp": "2026-12-13 08:15",
+              "agent": "art-audio",
+              "status": "done"
+            },
+            {
+              "id": "bl-46",
+              "title": "[bl-46] MT-46 — Interactive On-Radio 'TUNE' Button (Songs -> Static -> Silence) & Louder Wide-Radius Main Lobby VIP Radio",
+              "timestamp": "2026-12-20 22:50",
+              "agent": "art-audio",
+              "status": "done"
+            },
+            {
+              "id": "bl-47",
+              "title": "[bl-47] MT-47 — Few-Feet Localized Tunable Shop VIP Radios & Very-Wide Medium-Volume Locked Game Over VIP Radio",
+              "timestamp": "2026-12-20 22:56",
+              "agent": "art-audio",
+              "status": "done"
+            },
+            {
+              "id": "bl-48",
+              "title": "[bl-48] MT-48 — Default Shopping Playlist Strictly to 'Shopping.mp3' & Auto-Sync VIPRadioPlaylistConfig on Headless APK/Desktop Build [Retired] Builds",
+              "timestamp": "2026-12-21 07:12",
+              "agent": "art-audio",
+              "status": "done"
+            },
+            {
+              "id": "bl-75",
+              "title": "[bl-75] MT-75 — VIP Radio Front-Grille 180° Orientation Fix & Physical Depressible 3D 'TUNE' Push-Button Plunger",
+              "timestamp": "2026-12-21 13:13",
+              "agent": "art-audio",
+              "status": "done"
+            },
+            {
+              "id": "bl-91",
+              "title": "[bl-91] MT-91 — VIP Radio Dual Front-Panel Physical Track Buttons (Left = Previous Track, Right = Next Track) + Matching Animations (Remove Top TUNE Button)",
+              "timestamp": "2026-12-21 15:04",
+              "agent": "art-audio",
+              "status": "done"
+            },
+            {
+              "id": "bl-100",
+              "title": "[bl-100] MT-100 — VIP Radio Front '</>' Buttons Clear of Painted Beige Knobs (Shot 05) & 48/48 <=450 KB Dashboard GLB Compression (Drop_Crate & BRUTEE)",
+              "timestamp": "2026-12-21 16:55",
               "agent": "art-audio",
               "status": "done"
             }
@@ -4062,6 +4683,20 @@
               "timestamp": "2026-12-17 22:40",
               "agent": "Art AI + Gameplay AI",
               "status": "done"
+            },
+            {
+              "id": "bl-106",
+              "title": "[bl-106] MT-106 — [HIGH] Fix Pooled Zombie SpawnStateException on Despawn (VFXAndEntityPoolManager.ReturnZombie Line 1042 NGO Root-Hierarchy Rule)",
+              "timestamp": "2026-12-21 21:52:07",
+              "agent": "Art AI + Gameplay AI",
+              "status": "done"
+            },
+            {
+              "id": "bl-122",
+              "title": "[bl-122] MT-122 — Eliminate Floating Green Slime Particles, Fix Brutee Exclusive Helmet-On -> Unhelmeted Head Swap & Play brute_hardhat_ding SFX",
+              "timestamp": "2026-12-22 09:22",
+              "agent": "Art AI + Gameplay AI",
+              "status": "done"
             }
           ]
         },
@@ -4106,27 +4741,60 @@
           "title": "Archetype Zombie Barricade-Breaking AI & 3D Localized Ambient/Footstep Audio (Watercooler, Brutee, Squirts, Screamer, Pinata)",
           "status": "done",
           "agent": "Gameplay AI + Audio AI",
-          "notes": "Watercooler smashes blocking barricades (gasping/moans); Brutee always smashes (heavy steel clang); Squirts ducks/jumps/squeezes without breaking (echoing demonic giggle + dog pitter-patter); Screamer seeks unprotected openings first (continuous localized 3D scream until downed); Pinata jelly-slosh steps."
+          "notes": "Watercooler smashes blocking barricades (gasping/moans); Brutee always smashes (heavy steel clang); Squirts ducks/jumps/squeezes without breaking (echoing demonic giggle + dog pitter-patter); Screamer seeks unprotected openings first (continuous localized 3D scream until downed); Pinata jelly-slosh steps.",
+          "subtasks": []
         },
         {
           "id": "p4-10",
           "title": "Pooled Surface Decals (Bullet Holes, Flare Scorch, Fire Burn, Nail Gun Holes, Extinguisher White Smudges, Pinata Purple Jelly) & Per-Player Adjustable Decal Cap",
           "status": "done",
           "agent": "Gameplay AI + Art AI",
-          "notes": "SurfaceDecalManager.cs + 6 stylized 512x512 RGBA PNG decals; per-player retention limit (0-250, presets 0/25/60/120/200) saved to PlayerPrefs in LobbySettingsPopupMenu."
+          "notes": "SurfaceDecalManager.cs + 6 stylized 512x512 RGBA PNG decals; per-player retention limit (0-250, presets 0/25/60/120/200) saved to PlayerPrefs in LobbySettingsPopupMenu.",
+          "subtasks": [
+            {
+              "id": "bl-107",
+              "title": "[bl-107] MT-107 — Transparent Alpha-Blended Surface Decals (BarricadeGameQuest/SurfaceDecalAlpha Shader — Eliminate Opaque White Square Quads on Bullet Holes & Piñata Slime)",
+              "timestamp": "2026-12-21 21:55:16",
+              "agent": "Gameplay AI + Art AI",
+              "status": "done"
+            }
+          ]
         },
         {
           "id": "p4-11",
           "title": "Economy & Lobby Polish: Cash-to-ZToken (), Halved Z-Token Gain Rate (~20/run max), Pop-Up Shop Live Balance & Privacy Forcefield, 3-Level Host Friendly Fire",
           "status": "done",
           "agent": "Gameplay AI",
-          "notes": "PerPlayerPopUpShopStation live 3D balance & anti-intrusion forcefield; LobbyHubManager/PlayerHealthAndRevive 3-level Host Friendly Fire (0%, 50%, 100%)."
+          "notes": "PerPlayerPopUpShopStation live 3D balance & anti-intrusion forcefield; LobbyHubManager/PlayerHealthAndRevive 3-level Host Friendly Fire (0%, 50%, 100%).",
+          "subtasks": [
+            {
+              "id": "bl-83",
+              "title": "[bl-83] MT-83 — Diegetic 1-Item 3D Carousel Pop-Up Market ('< PREVIOUS' / 'NEXT >', Comic Spec Card, Proud 'BUY NOW' Table-Drop & Unclipped Vote Mount)",
+              "timestamp": "2026-12-21 13:57",
+              "agent": "Gameplay AI",
+              "status": "done"
+            },
+            {
+              "id": "bl-108",
+              "title": "[bl-108] MT-108 — 3–4 Player Compact MR Room Pop-Up Shop Anti-Crowding Solver (Oriented Footprint OBB Separation & Adaptive Compact-Room Stall Scale)",
+              "timestamp": "2026-12-21 19:43",
+              "agent": "Gameplay AI",
+              "status": "done"
+            },
+            {
+              "id": "bl-123",
+              "title": "[bl-123] MT-123 — Pop-Up Shop Owner Marquee Signs, < 75 sq ft (7' x 8') 4-Player Compact Pod & Shared Dual-Kiosk Fallback (S7) & Ghost-Silhouette Piñata Phantoms",
+              "timestamp": "2026-12-22 09:22",
+              "agent": "Gameplay AI",
+              "status": "done"
+            }
+          ]
         },
         {
           "id": "p4-12",
           "title": "Zombie Crowd Collisions, Hit Reactions & Squirts Face-Leap AI",
           "agent": "gameplay",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p4-12a",
@@ -4151,6 +4819,20 @@
               "agent": "gameplay",
               "status": "done",
               "betaTested": true
+            },
+            {
+              "id": "bl-156",
+              "title": "[bl-156] MT-156 — Distant Zombie Full-Body LODGroup Fix, Watercooler Doorframe Speed-Boost Clamp, 1.44 ft/s Walk Speed & >= 2.40 s Shared Attack Cooldown",
+              "timestamp": "2026-12-24 09:45",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-180",
+              "title": "[bl-180] MT-180 — Zombie Melee Line-of-Sight Gate, 0.38 s Interruptible Windup Telegraph, Single-Occupant Portal Queueing & Prone Crawler Floor Height",
+              "timestamp": "2026-12-25",
+              "agent": "gameplay",
+              "status": "todo"
             }
           ],
           "timestamp": "2026-12-20 00:18"
@@ -4174,6 +4856,20 @@
               "status": "done",
               "timestamp": "2026-12-17 21:48",
               "notes": "Persists personal ZTokens, unlocked items/cosmetics, grab scheme & handedness."
+            },
+            {
+              "id": "bl-85",
+              "title": "[bl-85] MT-85 — Persistent Player GUID Identity, Cross-Session Z-Token Wallet Handshake & Mid-Match Reconnect Ledger",
+              "timestamp": "2026-12-21 15:12:28",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-124",
+              "title": "[bl-124] MT-124 — Name-Keyed Persistent Player Profile Roster, Lifetime Career Stats (Kills, Nails Shot, Limbs Broken, Rescues, Times Rescued) & Lobby Mirror 2.6 ft Glowing Floor Circle Stats Zone",
+              "timestamp": "2026-12-22 09:22",
+              "agent": "xr-net",
+              "status": "done"
             }
           ]
         },
@@ -4220,7 +4916,57 @@
           "title": "Game Over 3D MR keyboard name entry + full stat leaderboard",
           "agent": "gameplay",
           "status": "done",
-          "subtasks": []
+          "subtasks": [
+            {
+              "id": "bl-58",
+              "title": "[bl-58] MT-58 — Game Over Scoreboard Proud Wall-Mount Clearance Fix (0.045 m -> 0.095 m Against 0.14 m Walls)",
+              "timestamp": "2026-12-21 08:25",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-77",
+              "title": "[bl-77] MT-77 — Game Over Scoreboard Windowless Solid-Wall Selection & Floor VIP Radio Furniture Clearance",
+              "timestamp": "2026-12-21 13:13",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-81",
+              "title": "[bl-81] MT-81 — Game Over Scoreboard Helper-Text Row Y-Separation & Full Floor VIP Radio Bottom-Feet Framing",
+              "timestamp": "2026-12-21 14:03",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-92",
+              "title": "[bl-92] MT-92 — Extensible Multi-Round Match Telemetry Registry (MatchPlayerStatsTracker) & 10 Built-In Combat/Economy/Rescue Stat Hooks",
+              "timestamp": "2026-12-21 15:04",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-93",
+              "title": "[bl-93] MT-93 — Game Over Flanking Player Highlight Cards, Cosmetic MR Avatar Busts & Extruded 3D 'GAME OVER' Ribbon Banner",
+              "timestamp": "2026-12-21 15:04",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-99",
+              "title": "[bl-99] MT-99 — Game Over Highlight Header Contrast & Badge Scale Polish (Shot 13) + Pop-Up Shop Mini-Radio Ticker Scale & Seam Cleanup (Shot 12)",
+              "timestamp": "2026-12-21 16:55",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-125",
+              "title": "[bl-125] MT-125 — Login & Lobby Pod Player Name Selection Board ([+] 3D Keyboard), Auto-Named Game Over Submission & Screen-0 v{AppVersion} Badge",
+              "timestamp": "2026-12-22 09:22",
+              "agent": "gameplay",
+              "status": "done"
+            }
+          ]
         },
         {
           "id": "p5-6",
@@ -4324,6 +5070,90 @@
               "timestamp": "2026-12-19 13:50",
               "agent": "gameplay",
               "status": "done"
+            },
+            {
+              "id": "bl-38",
+              "title": "[bl-38] MT-38 — Cross-Platform MR Screenshot Chord (Quest 3 + F12) & Fresh Release Package Rebuild",
+              "timestamp": "2026-12-20 22:30",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-59",
+              "title": "[bl-59] MT-59 — Automated 13-Shot 1920x1080 GPU Visual Proof Screencap Suite (builds/QA_Screencaps/)",
+              "timestamp": "2026-12-21 08:33",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-72",
+              "title": "[bl-72] MT-72 — Re-Staged 13-Shot 1920x1080 GPU Visual Proof Screencap Suite & Zero-Glitch Verification (builds/QA_Screencaps/)",
+              "timestamp": "2026-12-21 11:48",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-78",
+              "title": "[bl-78] MT-78 — Pop-Up Shop Same-Cell Counter Visibility Fix & Spotless 13-Shot 1920x1080 GPU Screencap Suite Re-Run",
+              "timestamp": "2026-12-21 13:13",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-84",
+              "title": "[bl-84] MT-84 — Re-Staged 13-Shot 1920x1080 GPU Visual Proof Suite (Carousel Shop, High-Contrast MR Portal, Spotless Game Over & Clean Git Check)",
+              "timestamp": "2026-12-21 13:57",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-101",
+              "title": "[bl-101] MT-101 — Expanded 15-Shot 1920x1080 Direct3D12 Visual Proof Suite (Solid 3D Fredoka Pixel Proof, Unclipped Shot 02 Gloves, Dedicated South-Door & West-Brutee Shots & Multi-Room MR Wall Occlusion Shot)",
+              "timestamp": "2026-12-21 16:55",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-104",
+              "title": "[bl-104] MT-104 — Re-Capture 15-Shot 1920x1080 Direct3D12 Visual Proof Suite (Solid Holed B/D/O/R Headers, Mid-Stride Brutee + Unobstructed Window-Gap Squirts on Shot 04 & Dial-Clear Radio Buttons on Shot 05)",
+              "timestamp": "2026-12-21 18:07:22",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-119",
+              "title": "[bl-119] MT-119 — Final Active MT-117–MT-158 Regression (Native Multi-Room Quest Mesh, Combat Polish & Stencil Exterior Vistas), 15-Shot GPU Visual Proof, Clean-Cache builds/BoardToDeathMR.apk & Live Quest 3S Boot Gate",
+              "timestamp": "2026-12-24 21:52",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-133",
+              "title": "[bl-133] MT-133 — BGQ Beta Testing AI: Autonomous MR Playspace Chaos Fuzzing Bot & Deep MR UX / Gameplay Defect Audit",
+              "timestamp": "2026-12-22 08:49",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-138",
+              "title": "[bl-138] MT-138 — Zero-Token Chaos Audit Core: Future-Proof Asset/Scenario Auto-Discovery (chaos-catalog.json), Visual & Gameplay Artifact Screencapper & 3-Run Rolling Pruner",
+              "timestamp": "2026-12-22 10:29",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-139",
+              "title": "[bl-139] MT-139 — 8-Category 10-Minute Chaos Scenario Suite (Space, NativeMeshSetup, MR/MR/Hybrid, Net Drop/Rejoin, Weapons/FF, Barricade Physics, Zombies, Economy) with Headless & Watch-Live Play Mode Driver",
+              "timestamp": "2026-12-22 10:29",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-168",
+              "title": "[bl-168] MT-168 — Update Unity C# Chaos Audit Suite (docs/chaos-catalog.json & Categories 2/3/5/8) for Pure Passthrough MR",
+              "timestamp": "2026-12-25 02:04",
+              "agent": "supervisor",
+              "status": "done"
             }
           ]
         },
@@ -4354,7 +5184,7 @@
           "id": "p6-3",
           "title": "Half-Life: Alyx-Style Held Weapon & XR Hand Immersion Pipeline (Meta Quest 3 & Quest 3S)",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p6-3a",
@@ -4404,6 +5234,69 @@
               "timestamp": "2026-12-19 08:50",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-53",
+              "title": "[bl-53] MT-53 — Starter Nail Gun Handle Grip Calibration & 5-Finger Glove Wrap Alignment",
+              "timestamp": "2026-12-21 07:48",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-117",
+              "title": "[bl-117] MT-117 — [HIGH] Long-Range 45 ft Finger-Pinch (MetaHandTrackingAim) & Controller aimPose Laser + Sticky Pinch-Recoil Button Magnetism Across All 3D Menus",
+              "timestamp": "2026-12-21 23:15",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-131",
+              "title": "[bl-131] MT-131 — [CRITICAL] Fix Double-Laser & Improperly Positioned Floating Hand Across All Spaces (Camera Offset Aim Transform, Single Active Pointer & Local Owner Rig Glove Culling)",
+              "timestamp": "2026-12-22 08:49",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-149",
+              "title": "[bl-149] MT-149 — [CRITICAL] Restore UI Selection Laser Across Launch Gate, MRNativeSpaceSetupController, Lobby Pods & Shop (DevRoomVRPointerInteractor + CrossPlatformVRInput + ARMesh/Trigger Raycast Bypass)",
+              "timestamp": "2026-12-22 20:45",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-150",
+              "title": "[bl-150] MT-150 — [CRITICAL] Fix Stuck Off-Left Controller Laser & Ground-Tilted Bare-Hand Laser (1:1 VRHandGrabber Controller Transform Ray, Zero Sticky Target Lock, Panel-Scoped UI Raycast & Shoulder-to-Pinch Hand Aim + Fresh Quest APK Build)",
+              "timestamp": "2026-12-22 21:19",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-154",
+              "title": "[bl-154] MT-154 — Controller Pointer +18° Wrist Pitch, Nail Gun 31° Barrel Ergonomics & Visible Local Waist-Belt Nail Gun / Gear Meshes",
+              "timestamp": "2026-12-24 09:45",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-176",
+              "title": "[bl-176] MT-176 — Native OpenXR /input/aim/pose (0 deg Extra Pitch), PalmPoseInteraction (/input/palm_ext/pose) & Headless 6-Weapon Quest 3 Sight-In",
+              "timestamp": "2026-12-25",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-181",
+              "title": "[bl-181] MT-181 — Held-Weapon Solid-Wall Barrel Pushback (0 Wall-Poke Exploit), FireExtinguisherTool 30 s Wall-Respawn Wiring & Smooth 2H Foregrip",
+              "timestamp": "2026-12-25",
+              "agent": "xr-net",
+              "status": "todo"
+            },
+            {
+              "id": "bl-187",
+              "title": "[bl-187] MT-187 — 6-Weapon Sight-In v2: Trigger-Guard Saddles (1–4), Overhand-Side Thumb-On-Top Flashlight (5) & Over-the-Top Release-Valve Extinguisher (6)",
+              "timestamp": "2026-12-25",
+              "agent": "xr-net",
+              "status": "done"
             }
           ]
         },
@@ -4411,7 +5304,7 @@
           "id": "p6-4",
           "title": "MR Waist Toolbelt Free-Slot Holstering, Ergonomics & Unified Weapon System",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p6-4a",
@@ -4433,6 +5326,41 @@
               "timestamp": "2026-12-19 08:55",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-54",
+              "title": "[bl-54] MT-54 — Waist Toolbelt Outer-Hip Holster Alignment (Barrels Down, Handles Aligned Toward Player's Back, Zero Stomach Poke)",
+              "timestamp": "2026-12-21 07:55",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-64",
+              "title": "[bl-64] MT-64 — Glove SkinnedMesh updateWhenOffscreen Fix, Idle-Hidden Belt Hover Spheres & Crisp Toolbelt Ink Outline",
+              "timestamp": "2026-12-21 09:54",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-128",
+              "title": "[bl-128] MT-128 — Per-Player Torso-Fitted Toolbelts (Unheld Tools/Weapons Visible on Every Player), All-6-Weapon Grip Alignment Fix (Shotgun & Flaregun) & Comic-Font Player Nametags",
+              "timestamp": "2026-12-22 10:43",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-162",
+              "title": "[bl-162] MT-162 — Fix Waist Toolbelt Grab (ActiveLocalBelt Real VRHolsterableItem Binding in Lobby & Waves) & Hard .SetActive(false) Teardown of All Lobby Screens on Match Start",
+              "timestamp": "2026-12-25 00:27",
+              "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-185",
+              "title": "[bl-185] MT-185 — Zero-V-Fork Gravity-Glove Laser, Shop Auto-Holster (0 Duplicate Hip Ghost), MR Nail-Target Anchor Halo & Unstripped APK Belt Mesh",
+              "timestamp": "2026-12-25",
+              "agent": "xr-net",
+              "status": "todo"
             }
           ]
         },
@@ -4454,6 +5382,34 @@
               "title": "Display headset-matched floating 3D controller diagrams beside each player lobby pod (Meta Quest 3 Touch Plus & Bare Hands) with button callout lines",
               "timestamp": "2026-12-19 08:55",
               "agent": "xr-net",
+              "status": "done"
+            },
+            {
+              "id": "bl-35",
+              "title": "[bl-35] MT-35 — Single-Pod Lobby UI Deduplication, Single Active Headset Controller Card & High-Contrast Readability",
+              "timestamp": "2026-12-20 20:45",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-68",
+              "title": "[bl-68] MT-68 — Official Meta Quest 3 Touch Plus & Desktop Headset [Retired] Desktop Controller [Retired] 3D Controller Meshes (@webxr-input-profiles MIT GLBs -> Optimized FBX & Callouts)",
+              "timestamp": "2026-12-21 11:31",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-120",
+              "title": "[bl-120] MT-120 — Half-Size (0.50x) Lowered & Inward-Folded Lobby Pods, Red [X] Closeable Controller Help & Host Room-Setup Controls Toggle",
+              "timestamp": "2026-12-22 06:51",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-167",
+              "title": "[bl-167] MT-167 — Purge Desktop Tethered [Retired] Builder & Desktop Controller [Retired] Assets + Set DevRoom.unity to Editor-Only (enabled: 0 in APK Build)",
+              "timestamp": "2026-12-25 01:53",
+              "agent": "gameplay",
               "status": "done"
             }
           ]
@@ -4631,6 +5587,41 @@
               "status": "done",
               "notes": "Batch 5 of 5 (QA Gate 5 PASS): LaunchGateMatrixTest, LShapedPolygonCutoutAndMeshLeakTest (5/5 meshes destroyed, 0 leaks), SixPlayerMRStationClearanceFuzzTest (20/20 convex & L-shaped rooms, 120 slots, 0 violations, 0B GC), MT-23 Suite 9 (6/6 PASS, 0 Testing imports, 0 Material leaks), QuestBudgetAuditor (81/81 FBXs PASS, 0 over-budget, 0 missing mats).",
               "betaTested": true
+            },
+            {
+              "id": "bl-113",
+              "title": "[bl-113] MT-113 — Two-Handed MR Room & Portal Setup: Dual-Controller Aiming, Opposite-Hand Wrist-Deck Poke/Click & Simultaneous Two-Hand Window/Door Framing",
+              "timestamp": "2026-12-21 23:00",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-114",
+              "title": "[bl-114] MT-114 — MR Wizard Non-Destructive < BACK Step Navigation, 20-Step Undo/Redo Stack ([B/Y] Quick-Undo) & In-Place Saved Room Editing",
+              "timestamp": "2026-12-21 23:00",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-115",
+              "title": "[bl-115] MT-115 — MR Wizard Step 1 Direct Perimeter Editing: Point-and-Erase Specific Wall Lines/Corners, Grip-Drag Posts, Midpoint + Split & Per-Cell Delete",
+              "timestamp": "2026-12-21 23:00",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-116",
+              "title": "[bl-116] MT-116 — MR Wizard Passthrough Precision & Direct Portal Erase: 3.5 ft Ghost Wall Ribbon, Imperial Tape-Measure (ft / in), 90° Snap, Loop Lock & Portal Erase/Slide",
+              "timestamp": "2026-12-21 23:00",
+              "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-121",
+              "title": "[bl-121] MT-121 — 2-Step Controller-First MR Wizard Overhaul: >= 12 in Portal Non-Overlap (S4), Framed Timber Breach Rifts, Wall-Space Difficulty Gauge, Stick Resize / [A/X] Delete / [B/Y] Cycle, Auto-Mirror SAVE & PLAY & Closed-Loop Edge Insert (S2)",
+              "timestamp": "2026-12-22 09:49:42",
+              "agent": "supervisor",
+              "status": "done"
             }
           ]
         },
@@ -4958,6 +5949,34 @@
               "agent": "gameplay",
               "status": "done",
               "timestamp": "2026-12-20 17:45"
+            },
+            {
+              "id": "bl-95",
+              "title": "[bl-95] MT-95 — Multi-Room & Connecting Hallway MR Schema, NGO Layout Sync & Space Setup Wizard ('+ Add Room / Hallway' & Interior Doorways)",
+              "timestamp": "2026-12-21 16:15",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-96",
+              "title": "[bl-96] MT-96 — Real-Life Multi-Room & Hallway Wall Passthrough Depth Occlusion (MRPassthroughDepthOccluder Partition Slabs & Linked Doorway Cutouts)",
+              "timestamp": "2026-12-21 16:15",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-97",
+              "title": "[bl-97] MT-97 — MR Multi-Room & Hallway Waypoint Graph Routing (Zombie Doorway Pathfinding, Same-Room Pop-Up Shop & Hallway Clearance)",
+              "timestamp": "2026-12-21 16:15",
+              "agent": "gameplay",
+              "status": "done"
+            },
+            {
+              "id": "bl-145",
+              "title": "[bl-145] MT-145 — Multi-Room Native Quest Mesh Extractor (Up to 6 Rooms, Ceilings, Interior Doorways & Chair/TV Bounding Boxes) + Host-to-Joiner Shared Quest Mesh NGO Sync",
+              "timestamp": "2026-12-22 15:37",
+              "agent": "gameplay",
+              "status": "done"
             }
           ]
         }
@@ -5030,6 +6049,34 @@
               "agent": "devops",
               "status": "todo",
               "timestamp": ""
+            },
+            {
+              "id": "bl-24",
+              "title": "[bl-24] MT-24 — Untethered Meta Quest 3 / 3S Co-Located Passthrough MR Soak Test + Final APK Release Gate",
+              "timestamp": "2026-12-25 07:18",
+              "agent": "devops",
+              "status": "in_progress"
+            },
+            {
+              "id": "bl-105",
+              "title": "[bl-105] MT-105 — Rebuild Fresh Clean Meta Quest 3/3S ARM64 Vulkan APK (builds/BoardToDeathMR.apk) & Post-Build Release Guard",
+              "timestamp": "2026-12-21 18:19:22",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-110",
+              "title": "[bl-110] MT-110 — [CRITICAL] Fix Physical Meta Quest 3S level0 (MainGameplay.unity) [Position out of bounds!] Launch Crash & Inject USE_SCENE AndroidManifest",
+              "timestamp": "2026-12-21 22:48:41",
+              "agent": "devops",
+              "status": "done"
+            },
+            {
+              "id": "bl-111",
+              "title": "[bl-111] MT-111 — Re-Verify 15-Shot GPU Visual Proof, Clean-Cache Rebuild builds/BoardToDeathMR.apk & Verify Live 15s Crash-Free Boot on Connected Meta Quest 3S",
+              "timestamp": "2026-12-21 22:50:20",
+              "agent": "devops",
+              "status": "done"
             }
           ],
           "timestamp": "2026-12-20 22:30",
@@ -5090,6 +6137,41 @@
               "agent": "gameplay",
               "status": "done",
               "timestamp": "2026-12-20 18:48"
+            },
+            {
+              "id": "bl-34",
+              "title": "[bl-34] MT-34 — Theatrical Pre-Lobby Overhead Spotlight, Movement/Teleport Lock & Smooth Widening Cabin Reveal",
+              "timestamp": "2026-12-20 20:35",
+              "agent": "art-modeling",
+              "status": "done"
+            },
+            {
+              "id": "bl-57",
+              "title": "[bl-57] MT-57 — Pre-Lobby Theatrical Spotlight True Pitch-Black Cabin Surround & Real-Time Spotlight Cast Shadows",
+              "timestamp": "2026-12-21 08:18",
+              "agent": "art-modeling",
+              "status": "done"
+            },
+            {
+              "id": "bl-66",
+              "title": "[bl-66] MT-66 — Pre-Lobby 3-Keylight Isolated Sign Rig (Disappears on Lobby Reveal) & Stylized 4-Tier Conical Blender 5.3 Cabin Pines",
+              "timestamp": "2026-12-21 11:07",
+              "agent": "art-modeling",
+              "status": "done"
+            },
+            {
+              "id": "bl-67",
+              "title": "[bl-67] MT-67 — Die-Cut 3D Illustrated 'BOARD TO DEATH' Hero Board (SPECIAL-TitleCard_BoardToDeathMR.png) + Rope-Swinging 3D 'MR' Plaque",
+              "timestamp": "2026-12-21 11:25",
+              "agent": "art-modeling",
+              "status": "done"
+            },
+            {
+              "id": "bl-87",
+              "title": "[bl-87] MT-87 — Tamed Opening Title Card Brightness (Anti-Washout Screen 0 Keylights) & Second Hanging Title Card Over Lobby Mirror",
+              "timestamp": "2026-12-21 15:21:28",
+              "agent": "art-modeling",
+              "status": "done"
             }
           ]
         }
@@ -6816,7 +7898,7 @@
       "effort": "medium",
       "status": "todo",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` saving all visual proof PNGs in `unity/Builds/VisualProofs/`, UTF-8 without BOM).* * **Depends On:** `MT-173`..`MT-185`, `MT-187` | **AI Complexity:** High (`Gemini 2.5 Pro High / Thinking`) * **Read First:** `unity/Assets/_Project/Shaders/ComicHorrorToon.shader`, `unity/Assets/_Project/Scripts/XR/VRWeaponRecoilSpring.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs`, `unity/Assets/_Project/Scripts/Gameplay/WoodDamageCrackVisualizer.cs`, `unity/Assets/Settings/Mobile_RPAsset.asset` * **Single Source of Truth:** Hard-edged weapon/plank meshes suppress split-edge floating black outline shards; `VRWeaponRecoilSpring` uses a pooled crossed-quad premultiplied starburst muzzle flash; `Zombie_Watercooler` binds `WaterCaustics` + `_SubsurfaceWrap = 0.28`; `ComicHorrorToon.shader` evaluates `[PerRendererData]` hit-flash emission & `5/5` zombie prefabs bind valid `damagedLimbMaterial`; `WoodDamageCrackVisualizer` loads `3`-stage `Resources` `_CrackTex` in APK builds (`0` protruding crack cubes); `Mobile_RPAsset.asset` sets `m_MSAA: 2`; clean-cache single-scene `v0.9.132` `builds/BoardToDeathMR.apk` compiles and deploys cleanly. * **Task:** (1) Fix split-edge weapon outlines & hit-flash luma in `ComicHorrorToon.shader`, assign `damagedLimbMaterial` on all `5` `Zombie_*.prefab` assets, and wire `Zombie_Watercooler` caustics in `ZombiePhysicalHitController.cs`. (2) Replace sphere muzzle flash with crossed-quad premultiplied starburst in `VRWeaponRecoilSpring.cs`, bind `Resources` `PlankCrackStage_1..3` textures in `WoodDamageCrackVisualizer.cs`, and set `m_MSAA: 2` on `Mobile_RPAsset.asset`. (3) Bump `project.appVersion` & `PlayerSettings.bundleVersion` to `\"0.9.132\"`, register `MT-177`..`MT-187` in `MT172PureMRFullRegressionQAVerification.cs`, refresh `15/15` Direct3D12 Pure-MR PNGs in `unity/Builds/VisualProofs/`, pass `RunQAGateMT186`, `RunQAGateMT172`, `ChaosAuditRunner.RunQAGateMT139`, `QuestBudgetAuditor.RunQuestBudgetAudit`, and `RunQAGateMT110` (`4/4`), compile clean-cache single-scene ARM64 Vulkan `builds/BoardToDeathMR.apk` (`v0.9.132`), and deploy via `scripts/deploy-quests.ps1` if Quest 3S headsets (`192.168.1.214`, `192.168.1.216`) are online (closing `bl-24` to `\"done\"` if online and `< 2.2 GB` PSS + `0` `logcat` errors pass; otherwise updating `bl-24` with `v0.9.132` SHA-256). * **Verification Gate (`QA Gate MT-186`):** Direct3D12 `RunQAGateMT186`, `RunQAGateMT172`, `RunQAGateMT110` (`4/4`), `15/15` Pure-MR PNGs, and clean-cache `v0.9.132` `builds/BoardToDeathMR.apk` pass."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` saving all visual proof PNGs in `unity/Builds/VisualProofs/`, UTF-8 without BOM).* * **Depends On:** `MT-173`..`MT-185`, `MT-187` | **AI Complexity:** High (`Gemini 2.5 Pro High / Thinking`) * **Read First:** `unity/Assets/_Project/Shaders/ComicHorrorToon.shader`, `unity/Assets/_Project/Scripts/XR/VRWeaponRecoilSpring.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs`, `unity/Assets/_Project/Scripts/Gameplay/WoodDamageCrackVisualizer.cs`, `unity/Assets/Settings/Mobile_RPAsset.asset` * **Single Source of Truth:** Hard-edged weapon/plank meshes suppress split-edge floating black outline shards; `VRWeaponRecoilSpring` uses a pooled crossed-quad premultiplied starburst muzzle flash; `Zombie_Watercooler` binds `WaterCaustics` + `_SubsurfaceWrap = 0.28`; `ComicHorrorToon.shader` evaluates `[PerRendererData]` hit-flash emission & `5/5` zombie prefabs bind valid `damagedLimbMaterial`; `WoodDamageCrackVisualizer` loads `3`-stage `Resources` `_CrackTex` in APK builds (`0` protruding crack cubes); `Mobile_RPAsset.asset` sets `m_MSAA: 2`; clean-cache single-scene `v0.9.132` `builds/BoardToDeathMR.apk` compiles and deploys cleanly. * **Task:** (1) Fix split-edge weapon outlines & hit-flash luma in `ComicHorrorToon.shader`, assign `damagedLimbMaterial` on all `5` `Zombie_*.prefab` assets, and wire `Zombie_Watercooler` caustics in `ZombiePhysicalHitController.cs`. (2) Replace sphere muzzle flash with crossed-quad premultiplied starburst in `VRWeaponRecoilSpring.cs`, bind `Resources` `PlankCrackStage_1..3` textures in `WoodDamageCrackVisualizer.cs`, and set `m_MSAA: 2` on `Mobile_RPAsset.asset`. (3) Bump `project.appVersion` & `PlayerSettings.bundleVersion` to `\"0.9.132\"`, register `MT-177`..`MT-187` in `MT172PureMRFullRegressionQAVerification.cs`, refresh `15/15` Direct3D12 Pure-MR PNGs in `unity/Builds/VisualProofs/`, pass `RunQAGateMT186`, `RunQAGateMT172`, `ChaosAuditRunner.RunQAGateMT139`, `QuestBudgetAuditor.RunQuestBudgetAudit`, and `RunQAGateMT110` (`4/4`), compile clean-cache single-scene ARM64 Vulkan `builds/BoardToDeathMR.apk` (`v0.9.132`), and deploy via `scripts/deploy-quests.ps1` if Quest 3S headsets (`192.168.1.214`, `192.168.1.216`) are online (closing `bl-24` to `\"done\"` if online and `< 2.2 GB` PSS + `0` `logcat` errors pass; otherwise updating `bl-24` with `v0.9.132` SHA-256). * **Verification Gate (`QA Gate MT-186`):** Direct3D12 `RunQAGateMT186`, `RunQAGateMT172`, `RunQAGateMT110` (`4/4`), `15/15` Pure-MR PNGs, and clean-cache `v0.9.132` `builds/BoardToDeathMR.apk` pass. Before final commit, run `python scripts/sync_backlog_to_phases.py` so `phases` subtask statuses match `backlog`."
     },
     {
       "id": "bl-187",

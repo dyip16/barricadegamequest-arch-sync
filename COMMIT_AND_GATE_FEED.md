@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T11:19:36-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `bc185cbdcd9477331865c0b3427d1212a403744e`
+- **Generated:** `2026-12-25T11:20:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `372acba13e05e5850653678f46c51aef11417808`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -26,6 +26,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `372acba` — chore(roadmap): sort all 153 backlog items into Phase 0-8 roadmap subtasks
+- **Commit SHA:** `372acba13e05e5850653678f46c51aef11417808`
+- **Timestamp:** `2026-12-25T11:20:41-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 1126 ++++++++++++++++++++++++++++++++++++-
+ scripts/sync_backlog_to_phases.py |  130 +++++
+ 2 files changed, 1234 insertions(+), 22 deletions(-)
+```
 
 ### `bc185cb` — feat(MT-187): 6-weapon sight-in v2 trigger-guard saddles, overhand flashlight & over-top extinguisher
 - **Commit SHA:** `bc185cbdcd9477331865c0b3427d1212a403744e`
@@ -514,22 +525,5 @@
  .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |  54 +-
  .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 642 ++++++++++++++
  7 files changed, 2567 insertions(+), 78 deletions(-)
-```
-
-### `9e2a620` — feat(xr,gameplay): fix Lobby/Wave toolbelt grab & enforce .SetActive(false) Lobby teardown (MT-162)
-- **Commit SHA:** `9e2a62015b7d9bddfee7c0685b3cb5a75143ed9e`
-- **Timestamp:** `2026-12-25T00:27:49-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   9 +-
- ...62ToolbeltGrabAndLobbyTeardownQAVerification.cs | 404 +++++++++++++++++++
- ...lbeltGrabAndLobbyTeardownQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloorTransition.cs       | 155 +++++---
- .../Gameplay/MainGameplayMatchController.cs        | 438 +++++++++++++++++----
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  46 ++-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 126 +++---
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 226 +++++++++--
- 8 files changed, 1174 insertions(+), 232 deletions(-)
 ```
 
