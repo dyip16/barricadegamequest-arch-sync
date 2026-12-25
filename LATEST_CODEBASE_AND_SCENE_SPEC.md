@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `d27f0577b10eabcf98d3fe38500a78ba678162e3`
-> - **Generated Timestamp:** `2026-12-25T11:56:10-05:00`
+> - **Parent Private Commit:** `f4d20ab0a8255959ab17f9415ef07f682114032f`
+> - **Generated Timestamp:** `2026-12-25T12:02:24-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -284,7 +284,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`248` Scripts)
+### 2.2 Complete C# Script API Specifications (`249` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1135,6 +1135,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-180 (Zombie LOS, 0.38s Windup, Portal Queue & Crawler Y)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT180()`
+
+#### `Assets/_Project/Editor/MT181HeldWeaponWallPushbackAndExtinguisherRespawnQAVerification.cs` (296 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT181HeldWeaponWallPushbackAndExtinguisherRespawnQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-181 (Held Barrel Pushback & Extinguisher Respawn)")] public static void RunQAGateMT181()`
 
 #### `Assets/_Project/Editor/MT18BonusObjectivesVerification.cs` (728 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2889,7 +2897,7 @@ EditorBuildSettings:
   - `public GameObject AttachPinataHeadCloud(Transform playerHead, float durationSeconds = 14f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `Update`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/FireExtinguisherTool.cs` (302 lines)
+#### `Assets/_Project/Scripts/Gameplay/FireExtinguisherTool.cs` (312 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2914,6 +2922,7 @@ EditorBuildSettings:
   - `public bool TryPickUp(string holderId)`
   - `public void Drop(string holderId, Vector3 throwVelocity)`
   - `public void SprayFrame(Vector3 origin, Vector3 direction, float deltaTime)`
+  - `public void TickGroundRespawn(float deltaTime)`
   - `public void SnapToWallMount(bool playSound)`
   - `public static GameObject CreateFallbackExtinguisherVisual(Transform parent)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`, `OnCollisionEnter`
@@ -4611,7 +4620,7 @@ EditorBuildSettings:
   - `public void ReleaseToWorld(Vector3 worldLinearVelocity, Vector3 worldAngularVelocity)`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (956 lines)
+#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (1184 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay.Weapons`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4640,11 +4649,16 @@ EditorBuildSettings:
   - `[HideInInspector] public ulong shooterClientIdOverride = ulong.MaxValue`
   - `[HideInInspector] public Transform shooterIgnoreRoot`
   - `public float ReloadProgress01 { get; }`
+  - `public const float BarrelPushbackSphereRadiusMeters = 0.028f`
+  - `public const float BarrelPushbackClearanceMeters = 0.012f`
+  - `public const float TwoHandedForegripSmoothingHz = 18.0f`
   - `public bool IsOnGroundAwaitingReturn { get; private set; }`
   - `public float GroundReturnRemaining { get; private set; }`
   - `public bool IsTwoHandedStabilized { get; }`
   - `public Transform OffHandForegripTransform { get; }`
   - `public float CurrentTriggerPull01 { get; }`
+  - `public float LastBarrelPushbackMeters { get; private set; }`
+  - `public bool IsBarrelPushedBack { get; }`
   - `public static readonly List<VRWeaponInstance> ActiveWeaponInstances = new List<VRWeaponInstance>(16)`
   - `public bool IsBlockedInLobbyPhase { get; }`
 - **Public / Protected / Internal Methods:**
@@ -4653,7 +4667,9 @@ EditorBuildSettings:
   - `public void SetTriggerPull01(float trigger01)`
   - `public bool TryAttachOffHandForegrip(Transform offHandTransform)`
   - `public void DetachOffHandForegrip(Transform offHandTransform = null)`
-  - `public Quaternion ComputeTwoHandedWorldRotation(Transform dominantHand, Quaternion oneHandedWorldRot)`
+  - `public Quaternion ComputeTwoHandedWorldRotation(Transform dominantHand, Quaternion oneHandedWorldRot, float deltaTime = -1f)`
+  - `public Vector3 ComputeSolidWallBarrelPushbackPosition( Vector3 candidateWeaponWorldPos, Quaternion candidateWeaponWorldRot, out float pushbackMeters)`
+  - `public Vector3 ResolveInteriorClampedMuzzleOrigin(Vector3 rawMuzzleOrigin, Vector3 fireDir)`
   - `public void ComputeHandLocalPose(Vector3 handPalmLocalPos, Quaternion handPalmLocalRot, out Vector3 weaponLocalPos, out Quaternion weaponLocalRot)`
   - `public void ComputeHeldWorldPose( Transform handTransform, Vector3 handPalmLocalPos, Quaternion handPalmLocalRot, out Vector3 weaponWorldPos, out Quaternion weaponWorldRot)`
   - `public void ComputeHeldWorldPose( Transform handTransform, UnityEngine.XR.XRNode handNode, Vector3 handPalmLocalPos, Quaternion handPalmLocalRot, out Vector3 weaponWorldPos, out Quaternion weaponWorldRot)`
@@ -6818,7 +6834,7 @@ EditorBuildSettings:
   - `public bool IsPointInsideAllowedPlayspace(Vector3 worldPoint)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/VRHandGrabber.cs` (1555 lines)
+#### `Assets/_Project/Scripts/XR/VRHandGrabber.cs` (1626 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**
@@ -6844,10 +6860,13 @@ EditorBuildSettings:
   - `public bool IsHoldingAnything { get; }`
   - `public VRHandPoseBlender HandPoseBlender { get; }`
   - `public Vector3 TipWorldVelocity { get; }`
+  - `public FireExtinguisherTool HeldExtinguisher { get; }`
+  - `public float CurrentHeldBarrelPushbackMeters { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static bool IsGameObjectCurrentlyHeld(GameObject go)`
   - `public ulong ResolveLocalClientId()`
   - `public VRWaistToolbeltHolsterSystem ResolveEffectiveWaistHolster()`
+  - `public void ApplyHeldLockedWorldPose()`
   - `public void CycleGrabScheme()`
   - `public bool TryGrabItem(GameObject itemGo, Vector3 grabPoint)`
   - `public bool TryGrabForegrip(VRWeaponInstance weapon)`

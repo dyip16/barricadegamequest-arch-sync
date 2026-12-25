@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T11:56:10-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `d27f0577b10eabcf98d3fe38500a78ba678162e3`
+- **Generated:** `2026-12-25T12:02:24-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `f4d20ab0a8255959ab17f9415ef07f682114032f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `f4d20ab` — feat(MT-181): held-weapon solid-wall barrel pushback, 18 Hz 2H foregrip damping & FireExtinguisherTool 30s respawn wiring
+- **Commit SHA:** `f4d20ab0a8255959ab17f9415ef07f682114032f`
+- **Timestamp:** `2026-12-25T12:02:20-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  15 +-
+ ...PushbackAndExtinguisherRespawnQAVerification.cs | 295 +++++++++++++++++++++
+ ...ackAndExtinguisherRespawnQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/FireExtinguisherTool.cs       |  22 +-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 238 ++++++++++++++++-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  75 +++++-
+ 6 files changed, 628 insertions(+), 19 deletions(-)
+```
 
 ### `d27f057` — feat(ai): MT-180 zero-alloc melee LOS gate, 0.38s interruptible windup, portal throat queue & crawler Y
 - **Commit SHA:** `d27f0577b10eabcf98d3fe38500a78ba678162e3`
@@ -429,17 +444,5 @@
  dashboard/index.html    | 65 +++++++++++------------------------
  docs/project-state.json |  9 +++--
  3 files changed, 70 insertions(+), 95 deletions(-)
-```
-
-### `e2a1eb3` — feat(dashboard): MT-169 backend Quest-APK-only /api/builds/* cleanup & PCVR retirement
-- **Commit SHA:** `e2a1eb3f3322ec35da50c656e092976531820cb8`
-- **Timestamp:** `2026-12-25T02:10:32-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json          |  9 ++--
- scripts/export_dashboard_glbs.py |  3 +-
- scripts/start-dashboard.ps1      | 88 ++++++++--------------------------------
- 3 files changed, 24 insertions(+), 76 deletions(-)
 ```
 

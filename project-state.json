@@ -5184,7 +5184,7 @@
           "id": "p6-3",
           "title": "Half-Life: Alyx-Style Held Weapon & XR Hand Immersion Pipeline (Meta Quest 3 & Quest 3S)",
           "agent": "xr-net",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p6-3a",
@@ -5287,9 +5287,9 @@
             {
               "id": "bl-181",
               "title": "[bl-181] MT-181 — Held-Weapon Solid-Wall Barrel Pushback (0 Wall-Poke Exploit), FireExtinguisherTool 30 s Wall-Respawn Wiring & Smooth 2H Foregrip",
-              "timestamp": "2026-12-25",
+              "timestamp": "2026-12-25 12:02",
               "agent": "xr-net",
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "bl-187",
@@ -7865,9 +7865,12 @@
       "category": "Gameplay",
       "priority": "critical",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `0` per-frame physics GC allocations, preserve `MT-187` weapon grip offsets, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-143`, `MT-187` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs`, `unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs`, `unity/Assets/_Project/Scripts/Gameplay/FireExtinguisherTool.cs`, `unity/Assets/_Project/Scripts/XR/MultiHandPhysicsGrab.cs` * **Single Source of Truth:** Held weapons retract along their barrel axis via zero-alloc `Physics.SphereCast` (`0.028 m` radius) against solid MR walls/obstacles (`0.00 m` exterior barrel poke and interior-clamped ballistic raycast origin); grabbing/releasing `Weapon_FireExtinguisher` wires `FireExtinguisherTool.TryPickUp` / `Drop` (`30 s` wall respawn when dropped, cancelled while held); 2H `ForegripPoint` rotation blends with `18 Hz` critical damping. * **Task:** (1) Add held-weapon solid-wall barrel pushback + interior ballistic origin clamping in `VRHandGrabber.cs` and `VRWeaponInstance.cs`. (2) Wire `FireExtinguisherTool.TryPickUp` and `Drop` in `VRHandGrabber.cs` + `FireExtinguisherTool.cs` and smooth 2H `ForegripPoint` engagement. * **Verification Gate (`QA Gate MT-181`):** Run `MT181HeldWeaponWallPushbackAndExtinguisherRespawnQAVerification.RunQAGateMT181` and `RunQAGateMT143`."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `0` per-frame physics GC allocations, preserve `MT-187` weapon grip offsets, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-143`, `MT-187` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs`, `unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs`, `unity/Assets/_Project/Scripts/Gameplay/FireExtinguisherTool.cs`, `unity/Assets/_Project/Scripts/XR/MultiHandPhysicsGrab.cs` * **Single Source of Truth:** Held weapons retract along their barrel axis via zero-alloc `Physics.SphereCast` (`0.028 m` radius) against solid MR walls/obstacles (`0.00 m` exterior barrel poke and interior-clamped ballistic raycast origin); grabbing/releasing `Weapon_FireExtinguisher` wires `FireExtinguisherTool.TryPickUp` / `Drop` (`30 s` wall respawn when dropped, cancelled while held); 2H `ForegripPoint` rotation blends with `18 Hz` critical damping. * **Task:** (1) Add held-weapon solid-wall barrel pushback + interior ballistic origin clamping in `VRHandGrabber.cs` and `VRWeaponInstance.cs`. (2) Wire `FireExtinguisherTool.TryPickUp` and `Drop` in `VRHandGrabber.cs` + `FireExtinguisherTool.cs` and smooth 2H `ForegripPoint` engagement. * **Verification Gate (`QA Gate MT-181`):** Run `MT181HeldWeaponWallPushbackAndExtinguisherRespawnQAVerification.RunQAGateMT181` and `RunQAGateMT143`.",
+      "completedAt": "2026-12-25 12:02",
+      "updatedAt": "2026-12-25 12:02",
+      "verificationSummary": "Passed RunQAGateMT181 (4/4: zero-alloc r=0.028m SphereCast solid-wall barrel pushback with 0.00m exterior poke & 0B GC, interior ballistic raycast origin clamping, 18 Hz critically damped 2H ForegripPoint rotation, and FireExtinguisherTool TryPickUp/Drop 30s wall-respawn wiring) and RunQAGateMT143."
     },
     {
       "id": "bl-182",
@@ -11919,5 +11922,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T11:55:58-05:00"
+  "lastUpdated": "2026-12-25T12:02:20-05:00"
 }
