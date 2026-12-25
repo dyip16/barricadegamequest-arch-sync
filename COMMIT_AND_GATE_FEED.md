@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T23:47:02-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `274b6807370a12832024270295634c889386f3b4`
+- **Generated:** `2026-12-24T23:55:12-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7ecba3a6a8cb12031bf740d17731734a987b73be`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7ecba3a` — feat(mt-160): lock Pure Passthrough MR mode, incompatible-device lockout & mandatory Meta Space Setup
+- **Commit SHA:** `7ecba3a6a8cb12031bf740d17731734a987b73be`
+- **Timestamp:** `2026-12-24T23:55:08-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   9 +-
+ ...SelectorAutoGameOverAndVersionQAVerification.cs |  24 +-
+ ...160PureMRAndMandatoryMetaSpaceQAVerification.cs | 284 +++++++++++++++++
+ ...reMRAndMandatoryMetaSpaceQAVerification.cs.meta |   2 +
+ .../Gameplay/SessionLaunchGateController.cs        | 339 ++++++++++-----------
+ .../Scripts/Networking/DualModeNetworkManager.cs   |  38 ++-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     | 253 ++++++++++++---
+ .../_Project/Scripts/XR/PlayspaceModeManager.cs    | 141 +++++----
+ 8 files changed, 779 insertions(+), 311 deletions(-)
+```
 
 ### `274b680` — feat(mt-159): attached-headset installed app version inspector & named saved Wi-Fi Quest roster
 - **Commit SHA:** `274b6807370a12832024270295634c889386f3b4`
@@ -308,15 +325,5 @@
  docs/project-state.json   | 10 +++++-----
  scripts/deploy-quests.ps1 | 19 +++++++++++++++----
  2 files changed, 20 insertions(+), 9 deletions(-)
-```
-
-### `62e98e7` — chore(backlog): seed MT-154..MT-158 Quest 3S playtest fixes & exterior vistas + upsert todo queue
-- **Commit SHA:** `62e98e7930a11328a9f21e6fd1597be6cc873f0f`
-- **Timestamp:** `2026-12-24T09:45:02-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 80 +++++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 65 insertions(+), 15 deletions(-)
 ```
 

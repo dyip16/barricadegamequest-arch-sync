@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `274b6807370a12832024270295634c889386f3b4`
-> - **Generated Timestamp:** `2026-12-24T23:47:02-05:00`
+> - **Parent Private Commit:** `7ecba3a6a8cb12031bf740d17731734a987b73be`
+> - **Generated Timestamp:** `2026-12-24T23:55:12-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`237` Scripts)
+### 2.2 Complete C# Script API Specifications (`238` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -660,7 +660,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-124 — Name-Keyed Career Stats & Mirror Zone")] public static void RunFromMenu()`
   - `public static void RunQAGateMT124()`
 
-#### `Assets/_Project/Editor/MT125NameSelectorAutoGameOverAndVersionQAVerification.cs` (396 lines)
+#### `Assets/_Project/Editor/MT125NameSelectorAutoGameOverAndVersionQAVerification.cs` (414 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -898,6 +898,18 @@ EditorBuildSettings:
   - `public static class MT15ZombieCombatAndCrowdVerification`
 - **Public / Protected / Internal Methods:**
   - `public static void VerifyMT15CrowdKnockbackAndPortalTraversal()`
+
+#### `Assets/_Project/Editor/MT160PureMRAndMandatoryMetaSpaceQAVerification.cs` (285 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT160PureMRAndMandatoryMetaSpaceQAVerification`
+  - `MT160PureMRAndMandatoryMetaSpaceQAVerification.private sealed class ToggleableRoomScanProvider : IMRRoomScanProvider`
+- **Public / Serialized Fields & Properties:**
+  - `public IMRRoomScanProvider ActiveProvider`
+- **Public / Protected / Internal Methods:**
+  - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-160 (Pure MR Lock & Mandatory Meta Space)")] public static void RunQAGateMT160()`
 
 #### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (657 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4047,14 +4059,14 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2773 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2754 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
   - `[DefaultExecutionOrder(-20)] public class SessionLaunchGateController : MonoBehaviour`
   - `SessionLaunchGateController.private struct CachedLightState`
 - **Enums:**
-  - `public enum LaunchGateScreen { SoloOrMultiplayer = 0, MultiplayerHostOrJoin = 1, MultiplayerHostPolicy = 2, MRProfileOrMapPrompt = 3, MultiplayerJoinBrowser = 4, JoinerTwoPointCalibration = 5, AwaitingMRSpaceSetup = 6, Completed = 7 }`
+  - `public enum LaunchGateScreen { SoloOrMultiplayer = 0, MultiplayerHostOrJoin = 1, MultiplayerHostPolicy = 2, MRProfileOrMapPrompt = 3, MultiplayerJoinBrowser = 4, JoinerTwoPointCalibration = 5, AwaitingMRSpaceSetup = 6, Completed = 7, IncompatibleDeviceLockout = 8 }`
   - `public enum CalibrationGaugeBand { None = 0, TooCloseRed = 1, SingleRoomAmber = 2, MultiRoomReadyGreen = 3 }`
   - `public enum LaunchGateIntent { None = 0, Solo = 1, MultiplayerHost = 2, MultiplayerJoin = 3 }`
 - **Events:**
@@ -4063,7 +4075,8 @@ EditorBuildSettings:
   - `public event Action<PlayspaceMode, SessionHeadsetPolicy> OnLaunchGateCompleted`
 - **Public / Serialized Fields & Properties:**
   - `public static SessionLaunchGateController Instance { get; private set; }`
-  - `[Header("Gate Placement")] public const float GazeRecenterDistanceMeters = 1.22f`
+  - `[Header("Gate Placement")] public const string IncompatibleDeviceMessage = "Your device is not compatible with this game as it requires full pass-through MR"`
+  - `public const float GazeRecenterDistanceMeters = 1.22f`
   - `public const float BehindPlayerDotThreshold = -0.10f`
   - `public const float BehindPlayerHoldSeconds = 0.45f`
   - `public const float FirstTrackedPoseTimeoutSeconds = 1.50f`
@@ -4101,8 +4114,10 @@ EditorBuildSettings:
   - `[Header("Runtime State (Read-Only)")] [SerializeField] private LaunchGateScreen currentScreen = LaunchGateScreen.SoloOrMultiplayer`
   - `[SerializeField] private LaunchGateIntent selectedIntent = LaunchGateIntent.None`
   - `[SerializeField] private SessionHeadsetPolicy selectedPolicy = SessionHeadsetPolicy.SoloAuto`
-  - `[SerializeField] private PlayspaceMode resolvedPlayspaceMode = PlayspaceMode.FullVR`
+  - `[SerializeField] private PlayspaceMode resolvedPlayspaceMode = PlayspaceMode.MixedReality`
   - `public LaunchGateScreen CurrentScreen { get; }`
+  - `public string DisplayedIncompatibleDeviceText { get; }`
+  - `public int QuitGameRequestCount { get; private set; }`
   - `public LaunchGateIntent SelectedIntent { get; }`
   - `public SessionHeadsetPolicy SelectedPolicy { get; }`
   - `public PlayspaceMode ResolvedPlayspaceMode { get; }`
@@ -4147,7 +4162,8 @@ EditorBuildSettings:
   - `public void ResolveDependencies()`
   - `public void AdvanceCabinReveal(float dt)`
   - `public void BeginBootGate()`
-  - `public void CompleteGateImmediateForAutomatedTests(PlayspaceMode mode)`
+  - `public void QuitGameFromIncompatibleLockout()`
+  - `public void CompleteGateImmediateForAutomatedTests(PlayspaceMode mode = PlayspaceMode.MixedReality)`
   - `public void CompleteAfterMRSpaceSetup(RoomAnchorProfile savedProfile)`
   - `public void ReopenMRSpaceSetupFromLobby()`
   - `public void SelectSolo()`
@@ -4596,7 +4612,7 @@ EditorBuildSettings:
   - `public bool TryPurchaseItem(string itemId)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Networking/DualModeNetworkManager.cs` (410 lines)
+#### `Assets/_Project/Scripts/Networking/DualModeNetworkManager.cs` (406 lines)
 - **Namespace:** `BarricadeGameQuest.Networking`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4613,6 +4629,7 @@ EditorBuildSettings:
   - `[SerializeField] private LanDiscoveryService lanDiscovery`
   - `[SerializeField] private SpatialAlignmentManager spatialAlignment`
   - `[SerializeField] private GameTunablesConfig tunables`
+  - `public const string IncompatibleDeviceRejectReason = "Your device is not compatible with this game as it requires full pass-through MR"`
   - `[Header("Default Ports")] [SerializeField] private ushort defaultGamePort = 7777`
   - `public NetworkSessionMode ActiveNetworkMode { get; private set; } = NetworkSessionMode.OfflineLanInPerson`
   - `public SpatialSyncMode ActiveSpatialSyncMode { get; private set; } = SpatialSyncMode.OfflineTwoPointCalibration`
@@ -4627,7 +4644,7 @@ EditorBuildSettings:
   - `public static string GetHostModeExplanation(NetworkSessionMode mode)`
   - `public static string GetSpatialSyncExplanation(SpatialSyncMode mode)`
   - `public bool StartHosting( string roomName, NetworkSessionMode networkMode, SpatialSyncMode spatialMode = SpatialSyncMode.OfflineTwoPointCalibration, SessionHeadsetPolicy headsetPolicy = SessionHeadsetPolicy.SoloAuto)`
-  - `public bool JoinLanHost( string hostIp, ushort port, SpatialSyncMode spatialMode = SpatialSyncMode.OfflineTwoPointCalibration, bool targetRequiresPassthrough = false)`
+  - `public bool JoinLanHost( string hostIp, ushort port, SpatialSyncMode spatialMode = SpatialSyncMode.OfflineTwoPointCalibration, bool targetRequiresPassthrough = true)`
   - `public void Disconnect()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`
 
@@ -5787,13 +5804,13 @@ EditorBuildSettings:
   - `public void CompleteCalibrationSnapshot()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (1753 lines)
+#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (1920 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
   - `public class MRNativeSpaceSetupController : MonoBehaviour`
 - **Enums:**
-  - `public enum MRNativeSetupMode { Inactive = 0, ChoiceHub = 1, WalkAndAdjust = 2 }`
+  - `public enum MRNativeSetupMode { Inactive = 0, ChoiceHub = 1, WalkAndAdjust = 2, MetaSpaceRequired = 3 }`
   - `public enum MRNativeDockMode { LecternFollow = 0, PinnedInWorld = 1, WristDocked = 2 }`
   - `public enum MRNativeStampToolKind { Window = 0, ExteriorDoor = 1, InteriorPassage = 2, BreachRift = 3, OccluderChair = 4, OccluderCouch = 5, OccluderTable = 6, OccluderTV = 7, OccluderStorage = 8, Eraser = 9 }`
 - **Events:**
@@ -5807,6 +5824,8 @@ EditorBuildSettings:
   - `public const float DefaultQuickBoxHeightMeters = 2.7432f`
   - `public const float ThumbstickResizeStepMeters = 0.0762f`
   - `public const float TrackableWarmupGraceSeconds = 1.50f`
+  - `public const string MetaSpaceRequiredTitle = "META SPACE SETUP REQUIRED"`
+  - `public const string MetaSpaceRequiredPrompt = "Complete Space Setup in Meta Quest Settings to host in Mixed Reality."`
   - `[Header("Scene References (Auto-Resolved if Left Blank)")] public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
   - `public MRRoomBoundaryMeshBuilder boundaryBuilder`
@@ -5833,10 +5852,17 @@ EditorBuildSettings:
   - `public World3DPushButton DeleteHoveredButton { get; }`
   - `public bool IsControllerHelpOpen { get; }`
   - `public GameObject ControllerHelpPopup { get; }`
+  - `public World3DPushButton LaunchQuestSpaceSetupButton { get; }`
+  - `public World3DPushButton RecheckSavedSpaceButton { get; }`
+  - `public string DisplayedHeaderText { get; }`
+  - `public string DisplayedMetaSpacePromptText { get; }`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public void ResolveDependencies()`
   - `public void BeginNativeSetup(RoomAnchorProfile seedProfile = null)`
+  - `public bool TryExtractValidatedHorizonScan(out RoomAnchorProfile profile)`
+  - `public bool LaunchQuestSpaceSetupFromRequiredGate()`
+  - `public bool RecheckSavedMetaSpace()`
   - `public void CancelNativeSetup()`
   - `public bool UseQuestMeshAndPlayImmediate()`
   - `public bool TickTrackableWarmup(float deltaSeconds)`
@@ -6123,7 +6149,7 @@ EditorBuildSettings:
   - `public void SetRoomDimming(float alpha)`
 - **Lifecycle Hooks Implemented:** `OnApplicationPause`, `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (172 lines)
+#### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (189 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`
 - **Types:**
@@ -6136,18 +6162,18 @@ EditorBuildSettings:
   - `public static PlayspaceModeManager Instance { get; private set; }`
   - `[Header("References")] public PassthroughAndDepthBootstrap passthroughBootstrap`
   - `public ProceduralVRRoomGenerator vrRoomGenerator`
-  - `[Tooltip("Only enable in standalone room-only test scenes that have no Cabin Lobby. In MainGameplay, keep false so zero inner procedural room walls spawn inside the Main Lobby (MainGameplayMatchController generates the Chaperone room on LAUNCH GAME).")] public bool autoGenerateRoomOnFullVR = false`
+  - `[NonSerialized] public bool autoGenerateRoomOnFullVR = false`
   - `[Header("Runtime State (Read-Only)")] [SerializeField] private bool isPassthroughSupported`
   - `[SerializeField] private PlayspaceMode activeMode = PlayspaceMode.MixedReality`
-  - `[SerializeField] private bool sessionForcedFullVR`
   - `public bool IsPassthroughSupported { get; }`
   - `public PlayspaceMode ActiveMode { get; }`
   - `public bool SessionForcedFullVR { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void SetPassthroughSupportOverrideForTests(bool supported)`
+  - `public void ClearPassthroughSupportOverrideForTests()`
   - `public void SetPreferredMode(PlayspaceMode requestedMode)`
   - `public void ForceSessionFullVR(bool forced)`
-- **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
+- **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (1099 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
