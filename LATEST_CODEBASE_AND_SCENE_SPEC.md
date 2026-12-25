@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `0c2d56fbfd4c83380249212f34795eac9b72b9e1`
-> - **Generated Timestamp:** `2026-12-25T06:31:30-05:00`
+> - **Parent Private Commit:** `a1c3dbd92a08c5c5ca9807f6f046401ff6a654e2`
+> - **Generated Timestamp:** `2026-12-25T06:47:05-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -180,9 +180,9 @@ EditorBuildSettings:
 - `m_AdditionalLightsRenderingMode`: `1`
 - `m_AdditionalLightsPerObjectLimit`: `4`
 - `m_AdditionalLightShadowsSupported`: `1`
-- `m_ShadowDistance`: `26`
+- `m_ShadowDistance`: `11`
 - `m_ShadowCascadeCount`: `1`
-- `m_SoftShadowsSupported`: `0`
+- `m_SoftShadowsSupported`: `1`
 - `m_UseSRPBatcher`: `1`
 - `m_SupportsDynamicBatching`: `0`
 - `m_AllowPostProcessAlphaOutput`: `0`
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`247` Scripts)
+### 2.2 Complete C# Script API Specifications (`248` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -936,7 +936,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-163 (MR Lobby Wall-Nestling & 360 Cabinets)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT163()`
 
-#### `Assets/_Project/Editor/MT164TexturedMRPortalFramesQAVerification.cs` (577 lines)
+#### `Assets/_Project/Editor/MT164TexturedMRPortalFramesQAVerification.cs` (582 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1010,6 +1010,15 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-173 (Inline ACES, Fresnel, Triplanar Grain & Breach Halos)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT173()`
+
+#### `Assets/_Project/Editor/MT174PassthroughSoftShadowsAndFloorAOQAVerification.cs` (474 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT174PassthroughSoftShadowsAndFloorAOQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-174 (36ft Soft Shadows & Passthrough Floor Shadow/AO Catcher)")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT174()`
 
 #### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (1146 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -6133,7 +6142,7 @@ EditorBuildSettings:
   - `public static MRPortalFramePaletteSet[] BuildCompletePaletteArray()`
   - `public static Texture GetPrimaryAlbedoTexture(Material mat)`
 
-#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (2088 lines)
+#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (2663 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`
 - **Types:**
@@ -6146,6 +6155,7 @@ EditorBuildSettings:
   - `MRRoomBoundaryMeshBuilder.public struct MRFloorObstacleFootprint2D`
   - `MRRoomBoundaryMeshBuilder.private struct PortalCutoutSpan`
   - `MRRoomBoundaryMeshBuilder.private struct NormalizedCellInfo`
+  - `MRRoomBoundaryMeshBuilder.private struct SolidWallSegment2D`
 - **Public / Serialized Fields & Properties:**
   - `public int cellId`
   - `public bool isHallway`
@@ -6200,6 +6210,7 @@ EditorBuildSettings:
   - `[Range(1, 2)] public int wanderersPerMappedWindow = 2`
   - `public const float InteriorPassageWallToleranceMeters = 0.55f`
   - `public GameObject MappedPlayspaceRoot { get; }`
+  - `public GameObject FloorShadowAndAOCatcherObject { get; }`
   - `public GameObject ObstacleOccludersRoot { get; }`
   - `public GameObject ObstacleCollidersRoot { get; }`
   - `public RoomAnchorProfile ActiveBuiltProfile { get; private set; }`
@@ -6218,6 +6229,9 @@ EditorBuildSettings:
   - `public const float WalkUnderClearanceHeightMeters = 1.0668f`
   - `public const float ArmrestMinWidthMeters = 1.3716f`
   - `public const float TableLegThicknessMeters = 0.0762f`
+  - `public const float FloorShadowCatcherElevationMeters = 0.002f`
+  - `public const float FloorContactAOBandMeters = 0.15f`
+  - `public const string FloorShadowCatcherResourcePath = "Shaders/MRPassthroughFloorShadowCatcher"`
   - `public MRScannedObstacleKind kind`
   - `public Vector2 centerXZ`
   - `public Vector2 axisRightXZ`
@@ -6235,6 +6249,8 @@ EditorBuildSettings:
   - `public List<Vector2> ccwPoly`
   - `public bool isHallway`
   - `public float wallHeight`
+  - `public Vector2 a`
+  - `public Vector2 b`
 - **Public / Protected / Internal Methods:**
   - `public bool ContainsPointXZ(Vector2 worldXZ, float margin = 0f)`
   - `public int GetPrimarySpawnRoomCellIndex()`
@@ -6247,6 +6263,7 @@ EditorBuildSettings:
   - `public bool TryGetNextDoorwayLinkAndWaypointXZ( Vector2 fromXZ, Vector2 toXZ, ulong blockedLinkMask, out int linkIndex, out Vector2 waypointXZ)`
   - `public int FindNearestOrContainingCellIndex(Vector2 worldXZ)`
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
+  - `public static Material GetSharedFloorShadowCatcherMaterial()`
   - `public static float ComputeSignedAreaXZ(IReadOnlyList<Vector2> poly)`
   - `public static List<Vector2> NormalizePolygonCCW(IReadOnlyList<Vector2> poly)`
   - `public static WallEdgeProjection ProjectPointOntoNearestWallEdge(IReadOnlyList<Vector2> ccwPoly, Vector3 localPoint)`
@@ -7241,7 +7258,7 @@ EditorBuildSettings:
 
 ## 3. Custom Shaders, ScriptableObjects & Prefabs
 
-### 3.1 Custom Shaders (`7` Shaders)
+### 3.1 Custom Shaders (`8` Shaders)
 
 #### `Assets/_Project/Art/Shaders/Fredoka3DText.shader` — `Shader "BarricadeGameQuest/Fredoka3DText"` (77 lines)
 - **Properties (2):** `_Color ("Global Tint", Color) = (1,1,1,1)`; `_AmbientFloor ("Ambient Floor", Range(0.2, 1.0)) = 0.62`
@@ -7258,6 +7275,15 @@ EditorBuildSettings:
 - **Program Blocks:** `HLSLPROGRAM` (URP)
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
+
+#### `Assets/_Project/Resources/Shaders/MRPassthroughFloorShadowCatcher.shader` — `Shader "BarricadeGameQuest/MRPassthroughFloorShadowCatcher"` (94 lines)
+- **Properties (3):** `_ShadowTint ("Passthrough Shadow Tint", Color) = (0.04, 0.05, 0.08, 1.0)`; `_ShadowMaxAlpha ("Realtime Shadow Max Opacity", Range(0.0, 0.85)) = 0.38`; `_ContactAOMaxAlpha ("Wall & Obstacle Contact AO Max Opacity", Range(0.0, 0.75)) = 0.24`
+- **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "AlphaTest+45" "RenderType" = "Transparent" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
+- **Pass & Render States:** `Name "MRPassthroughFloorShadowCatcherForward"`, `Cull Back`, `ZWrite Off`, `ZTest LEqual`, `Blend SrcAlpha OneMinusSrcAlpha, Zero One`
+- **Program Blocks:** `HLSLPROGRAM` (URP)
+- **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE`, `#pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"`
+- **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
+- **FallBack:** `"Hidden/Universal Render Pipeline/FallbackError"`
 
 #### `Assets/_Project/Shaders/ComicHorrorToon.shader` — `Shader "BarricadeGameQuest/ComicHorrorToon"` (732 lines)
 - **Properties (36):** `_BaseColor ("Base Color", Color) = (1.0, 1.0, 1.0, 1.0)`; `_BaseMap ("Base Map", 2D) = "white" {}`; `_BaseMapStrength ("Base Map Strength", Range(0.0, 1.0)) = 1.0`; `_AmbientLift ("Visibility Ambient Lift", Range(0.0, 0.5)) = 0.14`; `_BumpMap ("Gritty Normal Map", 2D) = "bump" {}`; `_BumpScale ("Gritty Normal Strength", Range(0.0, 2.0)) = 0.45`; `_GrungeMap ("Gritty Grunge/Roughness Map", 2D) = "white" {}`; `_GrittyDesaturate ("Gritty Desaturation", Range(0.0, 0.8)) = 0.22`; `_GrittyGrungeStrength ("Gritty Weathering Strength", Range(0.0, 1.0)) = 0.35`; `_GrittySmoothness ("Gritty Specular Smoothness", Range(0.05, 0.95)) = 0.22`; `_ShadowColor ("Shadow Tint", Color) = (0.62, 0.58, 0.66, 1.0)`; `_ShadowThreshold ("Cel Shadow Threshold", Range(-0.5, 0.8)) = 0.05`; `_ShadowSmoothness ("Cel Edge Smoothness", Range(0.001, 0.25)) = 0.06`; `_SpecColor ("Comic Specular Color", Color) = (1.0, 0.98, 0.94, 1.0)`; `_SpecThreshold ("Specular Threshold", Range(0.85, 0.995)) = 0.985`; `_SpecStrength ("Specular Strength", Range(0.0, 0.5)) = 0.02`; `_RimColor ("Rim Highlight Color", Color) = (0.72, 0.80, 0.92, 1.0)`; `_RimPower ("Rim Power", Range(1.0, 8.0)) = 3.8`; `_RimStrength ("Rim Strength", Range(0.0, 1.0)) = 0.18`; `_MaxLightIntensity ("Max Light Intensity Clamp", Range(0.5, 4.0)) = 1.8`; `[Toggle] _UseFilmicShoulder ("Inline ACES Filmic Shoulder", Float) = 1.0`; `_FilmicExposure ("Filmic Pre-Exposure", Range(0.5, 2.0)) = 1.05`; `_SubsurfaceWrap ("Translucent Half-Lambert Wrap", Range(0.0, 0.5)) = 0.0`; `_SubsurfaceColor ("Subsurface Tint", Color) = (0.35, 0.85, 0.95, 1.0)`; `[Enum(Off,0,WoodGrain,1,HammeredIron,2,WaterCaustics,3)] _ProceduralDetailMode ("Procedural Detail Mode", Float) = 0.0`; `_ProceduralDetailScale ("Procedural Detail Scale", Range(1.0, 64.0)) = 14.0`; `_ProceduralDetailStrength ("Procedural Detail Strength", Range(0.0, 0.6)) = 0.0`; `_OutlineColor ("Ink Outline Color", Color) = (0.06, 0.05, 0.08, 1.0)`; `_OutlineWidth ("Outline Width (Meters)", Range(0.0, 0.03)) = 0.0055`; `_OutlineDistScale ("Distance Outline Boost", Range(0.0, 0.01)) = 0.0015`; `_CreaseInkStrength ("Grazing Ink Boost", Range(0.0, 1.0)) = 0.10`; `[HideInInspector] _DamageStage ("Damage Crack Stage (0-3)", Range(0.0, 3.0)) = 0.0`; `[HideInInspector] _CrackTex ("Damage Crack Overlay", 2D) = "black" {}`; `_EmissionMap ("Emission Map", 2D) = "black" {}`; `[HDR] _EmissionColor ("Emission Color", Color) = (0.0, 0.0, 0.0, 1.0)`; `[HideInInspector] _EmissionPulse ("Emission Pulse Multiplier", Range(0.0, 2.0)) = 1.0`

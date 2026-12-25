@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T06:31:30-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0c2d56fbfd4c83380249212f34795eac9b72b9e1`
+- **Generated:** `2026-12-25T06:47:05-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a1c3dbd92a08c5c5ca9807f6f046401ff6a654e2`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a1c3dbd` — feat(xr-rendering): MT-174 36ft soft directional shadows & single merged MR floor shadow/AO catcher
+- **Commit SHA:** `a1c3dbd92a08c5c5ca9807f6f046401ff6a654e2`
+- **Timestamp:** `2026-12-25T06:47:01-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   9 +-
+ unity/Assets/Settings/Mobile_RPAsset.asset         |   8 +-
+ .../MT164TexturedMRPortalFramesQAVerification.cs   |   5 +
+ ...ssthroughSoftShadowsAndFloorAOQAVerification.cs | 473 +++++++++++++++++
+ ...oughSoftShadowsAndFloorAOQAVerification.cs.meta |   2 +
+ unity/Assets/_Project/Resources/Shaders.meta       |   8 +
+ .../Shaders/MRPassthroughFloorShadowCatcher.shader |  93 ++++
+ .../MRPassthroughFloorShadowCatcher.shader.meta    |   9 +
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 575 +++++++++++++++++++++
+ 9 files changed, 1175 insertions(+), 7 deletions(-)
+```
 
 ### `0c2d56f` — feat(shaders): MT-173 inline ACES filmic shoulder, Fresnel rim, triplanar wood/iron/caustics & breach halos
 - **Commit SHA:** `0c2d56fbfd4c83380249212f34795eac9b72b9e1`
@@ -378,17 +396,5 @@
  .../Scripts/Testing/ChaosArtifactWatchdog.cs        | 12 +++++++++++-
  .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs     | 12 ++++++++----
  5 files changed, 44 insertions(+), 15 deletions(-)
-```
-
-### `38cf48d` — release(mt-119): pass 37/37 active QA gates, 15/15 GPU proofs, clean-cache Quest APK & deploy
-- **Commit SHA:** `38cf48d187dc9a84bec737073d284f3831ddcce1`
-- **Timestamp:** `2026-12-24T21:52:42-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            | 17 +++++++++-------
- scripts/deploy-quests.ps1                          | 17 ++++++++++++++--
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 23 ++++++++++++++++++++++
- 3 files changed, 48 insertions(+), 9 deletions(-)
 ```
 
