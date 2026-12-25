@@ -1,17 +1,47 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T12:26:33-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `60c18a08c7ac5caeab9ee9dea950931f41566029`
+- **Generated:** `2026-12-25T12:43:09-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b908ab110e40b9aaa72d7a86789e07bcbd695d95`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M unity/Assets/Settings/Mobile_RPAsset.asset
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M unity/Assets/_Project/Art/Materials/Mat_UI_Controller_Quest3Touch.mat
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b908ab1` — feat(MT-186): smooth outlines, starburst muzzle, caustics, hit-flash, 5/5 limb mats, Resources cracks, 2x MSAA & v0.9.132 APK
+- **Commit SHA:** `b908ab110e40b9aaa72d7a86789e07bcbd695d95`
+- **Timestamp:** `2026-12-25T12:43:05-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/chaos-catalog.json                            |   2 +-
+ docs/project-state.json                            |  24 +-
+ unity/Assets/Settings/Mobile_RPAsset.asset         |   8 +-
+ .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   |   3 +-
+ .../MT172PureMRFullRegressionQAVerification.cs     |  27 +-
+ ...MT186VisualPolishAndReleaseAPKQAVerification.cs | 281 +++++++++++++++++++++
+ ...VisualPolishAndReleaseAPKQAVerification.cs.meta |   2 +
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |   2 +-
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |   2 +-
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |   2 +-
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |   2 +-
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |   2 +-
+ unity/Assets/_Project/Resources/VFX.meta           |   8 +
+ .../_Project/Resources/VFX/PlankCrackStage_1.png   |   3 +
+ .../Resources/VFX/PlankCrackStage_1.png.meta       | 130 ++++++++++
+ .../_Project/Resources/VFX/PlankCrackStage_2.png   |   3 +
+ .../Resources/VFX/PlankCrackStage_2.png.meta       | 130 ++++++++++
+ .../_Project/Resources/VFX/PlankCrackStage_3.png   |   3 +
+ .../Resources/VFX/PlankCrackStage_3.png.meta       | 130 ++++++++++
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |  65 +++++
+ .../Scripts/Gameplay/WoodDamageCrackVisualizer.cs  |  49 ++--
+ .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    | 131 +++++++++-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |  43 +++-
+ unity/ProjectSettings/ProjectSettings.asset        |   2 +-
+ 24 files changed, 983 insertions(+), 71 deletions(-)
+```
 
 ### `60c18a0` — feat(MT-185): unify Gravity-Glove/UI aim ray, lock mid-wave B/Y, shop auto-holster, plank nail halos & unstripped belt mesh
 - **Commit SHA:** `60c18a08c7ac5caeab9ee9dea950931f41566029`
@@ -761,20 +791,5 @@
  .../MRPassthroughFloorShadowCatcher.shader.meta    |   9 +
  .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 575 +++++++++++++++++++++
  9 files changed, 1175 insertions(+), 7 deletions(-)
-```
-
-### `0c2d56f` — feat(shaders): MT-173 inline ACES filmic shoulder, Fresnel rim, triplanar wood/iron/caustics & breach halos
-- **Commit SHA:** `0c2d56fbfd4c83380249212f34795eac9b72b9e1`
-- **Timestamp:** `2026-12-25T06:31:21-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   9 +-
- ...aderFilmicFresnelNoiseCausticsQAVerification.cs | 459 +++++++++++++++++++++
- ...ilmicFresnelNoiseCausticsQAVerification.cs.meta |   2 +
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |  31 +-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader | 270 +++++++++++-
- .../_Project/Shaders/PortalVistaStencilFog.shader  |  23 +-
- 6 files changed, 767 insertions(+), 27 deletions(-)
 ```
 

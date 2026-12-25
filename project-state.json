@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-25",
-    "appVersion": "0.9.131",
+    "appVersion": "0.9.132",
     "dashboardVersion": "1.5.0",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -3896,13 +3896,13 @@
     {
       "id": 3,
       "name": "Phase 3: Blender Comic-Horror Art, Shaders & Dev Room",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p3-1",
           "title": "Build Unity URP Comic-Horror Cel Shader + ink outline",
           "agent": "art-shaders",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p3-1a",
@@ -3998,9 +3998,9 @@
             {
               "id": "bl-186",
               "title": "[bl-186] MT-186 — Smooth-Normal Weapon Outlines, Starburst Muzzle Flash, Watercooler Jug Caustics, Hit/Limb/Plank Crack Visuals, Tile-Native 2x MSAA & Clean-Cache v0.9.132 APK Gate",
-              "timestamp": "2026-12-25",
+              "timestamp": "2026-12-25 12:43",
               "agent": "art-shaders",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -6060,7 +6060,7 @@
             {
               "id": "bl-24",
               "title": "[bl-24] MT-24 — Untethered Meta Quest 3 / 3S Co-Located Passthrough MR Soak Test + Final APK Release Gate",
-              "timestamp": "2026-12-25 07:18",
+              "timestamp": "2026-12-25 12:43",
               "agent": "devops",
               "status": "in_progress"
             },
@@ -6195,8 +6195,8 @@
       "status": "in_progress",
       "createdAt": "2026-12-19 21:08",
       "notes": "> *Rules for this turn: (1) Read `Editor/QuestBudgetAuditor.cs` and `scripts/deploy-quests.ps1` before running. (2) Pure Passthrough MR release gate (`0` Valve Index / PCVR `.exe` builds; `OculusQuestFeature Android == 0`; `stripEngineCode == false`). (3) Save `docs/project-state.json` strictly as UTF-8 **without BOM**.* * **Depends On:** `MT-119`, `MT-159`..`MT-172` | **AI Complexity:** Low (`Gemini Neon / Sonnet`) * **Read First:** `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`, `scripts/deploy-quests.ps1` * **Single Source of Truth:** Clean-cache ARM64 Vulkan single-scene (`MainGameplay.unity`) `builds/BoardToDeathMR.apk` deployed via wireless ADB to both physical Meta Quest 3S headsets (`192.168.1.214` Host & `192.168.1.216` Joiner/TV-Caster) with Pure-MR Dashboard `v1.5.0` (`MT-159`, `MT-169`..`MT-171`) confirming `App v{project.appVersion} (Up to Date)`. * **Task:** Run `QuestBudgetAuditor.RunQuestBudgetAudit` (`0` over-budget assets), verify clean-cache `builds/BoardToDeathMR.apk` (`com.dyip16.boardtodeathmr`) on both Quest 3S headsets, and execute a 15-minute 2-player Offline LAN co-located Passthrough MR soak test capturing OVR Metrics / `adb shell dumpsys meminfo` + `adb logcat`. * **Verification Gate (`QA Gate MT-24`):** Sustained `>= 72 FPS`, `< 120` draw calls, `< 250,000` triangles, `< 2.2 GB` PSS RAM, and `0` errors/exceptions in `adb logcat`.",
-      "updatedAt": "2026-12-25 07:18",
-      "verificationSummary": "Honest-Gate LOCK preserved (in_progress): Clean-cache single-scene MainGameplay.unity ARM64 Vulkan builds/BoardToDeathMR.apk v0.9.131 compiled and verified on disk (124,009,383 bytes / 118.26 MB, SHA-256: 43bdbf28abaf14cf6bec97c072e3706de19f3660fecdd0080452f10764af2140; activeRenderers=111 < 120, activeTris=13,932 < 250,000, QuestBudgetAuditor 0 over-budget models, OculusQuestFeature Android == 0, stripEngineCode == false). Both physical Meta Quest 3S headsets (192.168.1.214:5555 Host & 192.168.1.216:5555 Joiner) were offline/asleep on wireless ADB during build verification; ready for live Push-to-All & 15-min co-located soak test."
+      "updatedAt": "2026-12-25 12:43",
+      "verificationSummary": "Honest-Gate LOCK: Clean-cache single-scene ARM64 Vulkan v0.9.132 builds/BoardToDeathMR.apk ready (124,214,485 bytes, SHA-256 483778F63BE1202CA751159C377E60F3C34DE6A52FF0FECFC370DB9E96C00C88; OculusQuestFeature Android == 0, stripEngineCode == false, m_MSAA == 2). Physical Quest 3S headsets (192.168.1.214 & 192.168.1.216) offline on wireless ADB (10060 timeout); awaiting live 2-headset deploy & 15-min soak telemetry."
     },
     {
       "id": "bl-31",
@@ -7930,9 +7930,11 @@
       "category": "Art & UI",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` saving all visual proof PNGs in `builds/VisualProofs/`, UTF-8 without BOM).* * **Depends On:** `MT-173`..`MT-185`, `MT-187`, `MT-188` | **AI Complexity:** High (`Gemini 2.5 Pro High / Thinking`) * **Read First:** `unity/Assets/_Project/Shaders/ComicHorrorToon.shader`, `unity/Assets/_Project/Scripts/XR/VRWeaponRecoilSpring.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs`, `unity/Assets/_Project/Scripts/Gameplay/WoodDamageCrackVisualizer.cs`, `unity/Assets/Settings/Mobile_RPAsset.asset` * **Single Source of Truth:** Hard-edged weapon/plank meshes suppress split-edge floating black outline shards; `VRWeaponRecoilSpring` uses a pooled crossed-quad premultiplied starburst muzzle flash; `Zombie_Watercooler` binds `WaterCaustics` + `_SubsurfaceWrap = 0.28`; `ComicHorrorToon.shader` evaluates `[PerRendererData]` hit-flash emission & `5/5` zombie prefabs bind valid `damagedLimbMaterial`; `WoodDamageCrackVisualizer` loads `3`-stage `Resources` `_CrackTex` in APK builds (`0` protruding crack cubes); `Mobile_RPAsset.asset` sets `m_MSAA: 2`; clean-cache single-scene `v0.9.132` `builds/BoardToDeathMR.apk` compiles and deploys cleanly. * **Task:** (1) Fix split-edge weapon outlines & hit-flash luma in `ComicHorrorToon.shader`, assign `damagedLimbMaterial` on all `5` `Zombie_*.prefab` assets, and wire `Zombie_Watercooler` caustics in `ZombiePhysicalHitController.cs`. (2) Replace sphere muzzle flash with crossed-quad premultiplied starburst in `VRWeaponRecoilSpring.cs`, bind `Resources` `PlankCrackStage_1..3` textures in `WoodDamageCrackVisualizer.cs`, and set `m_MSAA: 2` on `Mobile_RPAsset.asset`. (3) Bump `project.appVersion` & `PlayerSettings.bundleVersion` to `\"0.9.132\"`, register `MT-177`..`MT-187`, `MT-188` in `MT172PureMRFullRegressionQAVerification.cs`, refresh `15/15` Direct3D12 Pure-MR PNGs in `builds/VisualProofs/`, pass `RunQAGateMT186`, `RunQAGateMT172`, `ChaosAuditRunner.RunQAGateMT139`, `QuestBudgetAuditor.RunQuestBudgetAudit`, and `RunQAGateMT110` (`4/4`), compile clean-cache single-scene ARM64 Vulkan `builds/BoardToDeathMR.apk` (`v0.9.132`), and deploy via `scripts/deploy-quests.ps1` if Quest 3S headsets (`192.168.1.214`, `192.168.1.216`) are online (closing `bl-24` to `\"done\"` if online and `< 2.2 GB` PSS + `0` `logcat` errors pass; otherwise updating `bl-24` with `v0.9.132` SHA-256). * **Verification Gate (`QA Gate MT-186`):** Direct3D12 `RunQAGateMT186`, `RunQAGateMT172`, `RunQAGateMT110` (`4/4`), `15/15` Pure-MR PNGs, and clean-cache `v0.9.132` `builds/BoardToDeathMR.apk` pass. Before final commit, run `python scripts/sync_backlog_to_phases.py` so `phases` subtask statuses match `backlog`."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` saving all visual proof PNGs in `builds/VisualProofs/`, UTF-8 without BOM).* * **Depends On:** `MT-173`..`MT-185`, `MT-187`, `MT-188` | **AI Complexity:** High (`Gemini 2.5 Pro High / Thinking`) * **Read First:** `unity/Assets/_Project/Shaders/ComicHorrorToon.shader`, `unity/Assets/_Project/Scripts/XR/VRWeaponRecoilSpring.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs`, `unity/Assets/_Project/Scripts/Gameplay/WoodDamageCrackVisualizer.cs`, `unity/Assets/Settings/Mobile_RPAsset.asset` * **Single Source of Truth:** Hard-edged weapon/plank meshes suppress split-edge floating black outline shards; `VRWeaponRecoilSpring` uses a pooled crossed-quad premultiplied starburst muzzle flash; `Zombie_Watercooler` binds `WaterCaustics` + `_SubsurfaceWrap = 0.28`; `ComicHorrorToon.shader` evaluates `[PerRendererData]` hit-flash emission & `5/5` zombie prefabs bind valid `damagedLimbMaterial`; `WoodDamageCrackVisualizer` loads `3`-stage `Resources` `_CrackTex` in APK builds (`0` protruding crack cubes); `Mobile_RPAsset.asset` sets `m_MSAA: 2`; clean-cache single-scene `v0.9.132` `builds/BoardToDeathMR.apk` compiles and deploys cleanly. * **Task:** (1) Fix split-edge weapon outlines & hit-flash luma in `ComicHorrorToon.shader`, assign `damagedLimbMaterial` on all `5` `Zombie_*.prefab` assets, and wire `Zombie_Watercooler` caustics in `ZombiePhysicalHitController.cs`. (2) Replace sphere muzzle flash with crossed-quad premultiplied starburst in `VRWeaponRecoilSpring.cs`, bind `Resources` `PlankCrackStage_1..3` textures in `WoodDamageCrackVisualizer.cs`, and set `m_MSAA: 2` on `Mobile_RPAsset.asset`. (3) Bump `project.appVersion` & `PlayerSettings.bundleVersion` to `\"0.9.132\"`, register `MT-177`..`MT-187`, `MT-188` in `MT172PureMRFullRegressionQAVerification.cs`, refresh `15/15` Direct3D12 Pure-MR PNGs in `builds/VisualProofs/`, pass `RunQAGateMT186`, `RunQAGateMT172`, `ChaosAuditRunner.RunQAGateMT139`, `QuestBudgetAuditor.RunQuestBudgetAudit`, and `RunQAGateMT110` (`4/4`), compile clean-cache single-scene ARM64 Vulkan `builds/BoardToDeathMR.apk` (`v0.9.132`), and deploy via `scripts/deploy-quests.ps1` if Quest 3S headsets (`192.168.1.214`, `192.168.1.216`) are online (closing `bl-24` to `\"done\"` if online and `< 2.2 GB` PSS + `0` `logcat` errors pass; otherwise updating `bl-24` with `v0.9.132` SHA-256). * **Verification Gate (`QA Gate MT-186`):** Direct3D12 `RunQAGateMT186`, `RunQAGateMT172`, `RunQAGateMT110` (`4/4`), `15/15` Pure-MR PNGs, and clean-cache `v0.9.132` `builds/BoardToDeathMR.apk` pass. Before final commit, run `python scripts/sync_backlog_to_phases.py` so `phases` subtask statuses match `backlog`.",
+      "updatedAt": "2026-12-25 12:43",
+      "verificationSummary": "MT-186 PASS: RunQAGateMT186 (4/4), 15/15 Direct3D12 Pure-MR PNGs (v0.9.132, 0 magenta, synced to builds/VisualProofs/), RunQAGateMT172 (5/5, MT-173..MT-188 wired), ChaosAuditRunner.RunQAGateMT139 (5/5, 0 findings), QuestBudgetAuditor (EXIT_CODE=0), RunQAGateMT110 (4/4). Clean-cache single-scene ARM64 Vulkan v0.9.132 builds/BoardToDeathMR.apk compiled (124,214,485 bytes, SHA-256 483778F63BE1202CA751159C377E60F3C34DE6A52FF0FECFC370DB9E96C00C88)."
     },
     {
       "id": "bl-187",
@@ -11934,5 +11936,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T12:26:22-05:00"
+  "lastUpdated": "2026-12-25T12:43:04-05:00"
 }
