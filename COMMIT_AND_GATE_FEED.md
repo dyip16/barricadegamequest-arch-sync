@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T12:12:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `645cca25b06e3689b1d2015323dcdaaa52cd53dc`
+- **Generated:** `2026-12-25T12:19:10-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `90f191a5aa52531f5b3befca963225bc3f918350`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `90f191a` — feat(MT-184): upright off-axis planar mirror frustum, roomOriginRoot shop alignment, batched Lobby cabinets & 1.10m WindowSafetyZone gate
+- **Commit SHA:** `90f191a5aa52531f5b3befca963225bc3f918350`
+- **Timestamp:** `2026-12-25T12:19:07-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  17 +-
+ ...irrorAlignedShopAndLobbyBudgetQAVerification.cs | 295 +++++++++++++++++++++
+ ...AlignedShopAndLobbyBudgetQAVerification.cs.meta |   2 +
+ .../Gameplay/LobbyInteractivePanelsController.cs   |  81 ++++++
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 125 ++++++++-
+ .../Scripts/XR/LobbyMirrorCalibrationStation.cs    | 128 +++++++--
+ .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |  75 +++++-
+ 7 files changed, 675 insertions(+), 48 deletions(-)
+```
 
 ### `645cca2` — feat(MT-183): activate default Mode 0/1 hero normal+grunge maps, portal tangents, CabinTimber (1,1) UVs & RimStrength migration
 - **Commit SHA:** `645cca25b06e3689b1d2015323dcdaaa52cd53dc`
@@ -754,25 +770,5 @@
 ```text
  docs/project-state.json | 30 ++++++++++++++++++++++++++++++
  1 file changed, 30 insertions(+)
-```
-
-### `bf9b891` — feat(release): complete MT-172 Pure-MR MASTER_GDD overhaul, 15-shot D3D12 proofs & clean-cache Quest MR APK
-- **Commit SHA:** `bf9b89147200a35788564c35565c257a79ad4900`
-- **Timestamp:** `2026-12-25T03:15:22-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |  191 ++-
- docs/project-state.json                            |   11 +-
- .../Assets/_Project/Editor/DevRoomSceneBuilder.cs  |    5 +-
- ...MT120LobbyPodErgonomicsAndHelpQAVerification.cs |    3 +-
- .../MT140MetaOpenXR211AndBoundaryQAVerification.cs |   11 +-
- ...2CalibrationGaugeAndPodRealignQAVerification.cs |    8 +-
- ...tiveSpaceSetupAndOccluderBoxesQAVerification.cs |   15 +-
- .../MT172PureMRFullRegressionQAVerification.cs     |  199 +++
- ...MT172PureMRFullRegressionQAVerification.cs.meta |    2 +
- .../Editor/MT21LobbyFireDevRoomVerification.cs     |   22 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       | 1745 ++++++++------------
- 11 files changed, 1004 insertions(+), 1208 deletions(-)
 ```
 

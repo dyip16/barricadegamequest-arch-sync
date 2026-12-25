@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `645cca25b06e3689b1d2015323dcdaaa52cd53dc`
-> - **Generated Timestamp:** `2026-12-25T12:12:25-05:00`
+> - **Parent Private Commit:** `90f191a5aa52531f5b3befca963225bc3f918350`
+> - **Generated Timestamp:** `2026-12-25T12:19:10-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -284,7 +284,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`251` Scripts)
+### 2.2 Complete C# Script API Specifications (`252` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1162,6 +1162,14 @@ EditorBuildSettings:
   - `public static class MT183DefaultModeNormalMapsTangentsAndRimQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-183 (Default Normal Maps, Tangents & Rim)")] public static void RunQAGateMT183()`
+
+#### `Assets/_Project/Editor/MT184UprightMirrorAlignedShopAndLobbyBudgetQAVerification.cs` (296 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT184UprightMirrorAlignedShopAndLobbyBudgetQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-184 (Upright Mirror, Aligned Shop & <120 Lobby Budget)")] public static void RunQAGateMT184()`
 
 #### `Assets/_Project/Editor/MT18BonusObjectivesVerification.cs` (728 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3326,7 +3334,7 @@ EditorBuildSettings:
   - `public Vector2 GetNegotiatedPlayspaceBounds()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `Start`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyInteractivePanelsController.cs` (957 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyInteractivePanelsController.cs` (1038 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3344,6 +3352,7 @@ EditorBuildSettings:
   - `public void BuildAllInteractivePanels()`
   - `public static void UpgradeAnySingleSidedQuadsToClosedBoxes(Transform root, float thicknessMeters = 0.034f)`
   - `public static Mesh GetSharedUnityCubeMesh()`
+  - `public static int CombineStaticCabinetMeshesByMaterial(Transform root, string batchPrefix = "CabinetStaticBatch")`
   - `public static Transform AttachRearDarkOakCabinetBackplate( Transform parent, string cabinetName, float innerWidth, float innerHeight, float frontToBackDepth, float frontZOffset = 0f)`
   - `public static void EnsureLeaderboard360Cabinet(Transform leaderboardRoot)`
   - `public void BuildSharedMirrorStation(Transform root)`
@@ -3857,7 +3866,7 @@ EditorBuildSettings:
   - `public void ReturnAllActiveNails()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2987 lines)
+#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (3084 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3884,6 +3893,7 @@ EditorBuildSettings:
   - `public WeaponDefinitionSO shotgunDefinition`
   - `public WeaponDefinitionSO flaregunDefinition`
   - `[HideInInspector] public bool allowMultipleInstancesForLocalTest`
+  - `[Tooltip("MT-184: Optional explicit roomOriginRoot override for transforming room-local MR profiles into world space.")] public Transform roomOriginRootOverride`
   - `public int ServerPurchaseRpcCount { get; private set; }`
   - `public int ClientPurchaseResultRpcCount { get; private set; }`
   - `public int ClientZTokenPersistRpcCount { get; private set; }`
@@ -3998,6 +4008,7 @@ EditorBuildSettings:
   - `public bool IsPointBlockedByAnotherPlayersForcefield(ulong actorClientId, Vector3 worldPos)`
   - `public string GetStationBalanceLabel(ulong clientId)`
   - `public void EnsureStationsForAllActivePlayers(int completedWave, Vector2 fullVrRoomSize)`
+  - `public Transform ResolveRoomOriginRoot()`
   - `public GameObject SpawnStationForPlayer(ulong clientId, Transform playerHead)`
   - `public void TriggerPurchaseAnimation(ulong clientId)`
   - `public void TriggerPressReadyAnimation(ulong clientId)`
@@ -6002,7 +6013,7 @@ EditorBuildSettings:
   - `public void ApplyOverlayImmediate()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDisable`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs` (1343 lines)
+#### `Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs` (1425 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -6051,6 +6062,7 @@ EditorBuildSettings:
   - `public void EnsureZoneAndCareerPlaqueVisuals()`
   - `public void SetExplicitRoomInwardNormal(Vector3 worldInwardNormal)`
   - `public void ClearExplicitRoomInwardNormal()`
+  - `public bool ClampMirrorToRoomBounds(RoomAnchorProfile profile, Transform roomOriginRoot = null, float wallInsetMeters = 0.16f)`
   - `public void SyncVisualContainerPose(bool force = false)`
   - `public bool EvaluateFloorZoneAndGaze(Vector3 headWorldPos, Vector3 headForward)`
   - `public void ForceRefreshCareerStatsPlaque()`
@@ -7283,7 +7295,7 @@ EditorBuildSettings:
   - `public void TickSpring(float deltaTime)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `Update`
 
-#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (769 lines)
+#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (836 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -7292,6 +7304,7 @@ EditorBuildSettings:
   - `public const float DefaultCautionProximityMeters = 0.4064f`
   - `public const float FlushBarricadeSurfaceOffsetMeters = 0.02f`
   - `public const float MaxFlushBarricadeOffsetMeters = 0.035f`
+  - `public const float ProximityRendererGateMeters = 1.10f`
   - `public const int IgnoreRaycastLayer = 2`
   - `public static IReadOnlyList<WindowSafetyZone> AllActiveZones { get; }`
   - `[Header("Window Dimensions & Non-Blocking Caution Settings")] public Vector2 windowSize = new Vector2(1.3f, 1.1f)`
@@ -7306,6 +7319,7 @@ EditorBuildSettings:
   - `public Vector3 ExteriorWorldDirection { get; }`
   - `public Vector3 BarricadePlaneWorldPosition { get; }`
   - `public bool IsWarningActive { get; private set; }`
+  - `public bool IsWithinRendererProximityGate { get; private set; } = true`
   - `public Renderer WarningQuadRenderer { get; }`
   - `public TextMesh WarningLabelText { get; }`
   - `public TextMesh WarningSubLabelText { get; }`
@@ -7318,6 +7332,7 @@ EditorBuildSettings:
   - `public bool IsActiveForCurrentPlayspaceMode()`
   - `public static void SyncAllZonesForPlayspaceMode(PlayspaceMode _)`
   - `public void ConfigureWindowSize( Vector2 sizeMeters, float cautionRadiusMeters = DefaultCautionProximityMeters, float flushOffsetMeters = FlushBarricadeSurfaceOffsetMeters)`
+  - `public bool EvaluateProximityRendererGate(Vector3 viewerWorldPos)`
   - `public bool EvaluateProximityForPoint(Vector3 handWorldPos)`
   - `public bool IsPositionInDangerZone(Vector3 worldPos, out float inwardDistanceMeters)`
   - `public bool IsPositionInGentleTapZone(Vector3 worldPos)`

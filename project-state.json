@@ -4297,13 +4297,13 @@
     {
       "id": 4,
       "name": "Phase 4: Gameflow, Economy, AI & Bonus Objectives",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p4-0",
           "title": "Live MR Living Room Hub Lobby & Multi-Room Anchor Profiles",
           "agent": "gameplay",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p4-0a",
@@ -4395,9 +4395,9 @@
             {
               "id": "bl-184",
               "title": "[bl-184] MT-184 — Upright Off-Axis Lobby Planar Mirror Frustum, roomOriginRoot-Aligned Shop/Pods & < 120-Renderer Furnished 8'x10' Lobby Budget",
-              "timestamp": "2026-12-25",
+              "timestamp": "2026-12-25 12:19",
               "agent": "gameplay",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -7904,9 +7904,12 @@
       "category": "XR & Passthrough",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `<= 1` `MonoBehaviour` per `.cs` file, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-161`, `MT-163`, `MT-175` | **AI Complexity:** High (`Gemini 2.5 Pro High / Thinking`) * **Read First:** `unity/Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs`, `unity/Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs`, `unity/Assets/_Project/Scripts/Gameplay/LobbyInteractivePanelsController.cs`, `unity/Assets/_Project/Scripts/XR/WindowSafetyZone.cs` * **Single Source of Truth:** `LobbyMirrorCalibrationStation` renders upright (`+Y` head above torso, `0` vertical inversion) via off-axis mirror-plane frustum projection + horizontal UV flip and clamps inside compact `8 ft x 10 ft` (`2.44 m x 3.05 m`) walls; `PerPlayerPopUpShopStation` aligns through `roomOriginRoot` avoiding `scannedObstacles`; furnished `8 ft x 10 ft` Lobby + `4` portals stays `< 120` active renderers (`WindowSafetyZone` boxes proximity-gated `<= 3.6 ft` / `1.10 m`). * **Task:** (1) Fix upright `+Y` off-axis mirror frustum projection & `8'x10'` wall clamping in `LobbyMirrorCalibrationStation.cs`. (2) Transform `PerPlayerPopUpShopStation.cs` poses via `roomOriginRoot` avoiding `scannedObstacles`. (3) Combine static decorative Lobby cabinet sub-meshes in `LobbyInteractivePanelsController.cs` and proximity-gate `WindowSafetyZone.cs` `FRAGILE` renderers (`<= 1.10 m`). * **Verification Gate (`QA Gate MT-184`):** Run Direct3D12 `MT184UprightMirrorAlignedShopAndLobbyBudgetQAVerification.RunQAGateMT184`, `RunQAGateMT161`, `RunQAGateMT163`, and `RunQAGateMT175` WITHOUT `-nographics`."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `<= 1` `MonoBehaviour` per `.cs` file, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-161`, `MT-163`, `MT-175` | **AI Complexity:** High (`Gemini 2.5 Pro High / Thinking`) * **Read First:** `unity/Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs`, `unity/Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs`, `unity/Assets/_Project/Scripts/Gameplay/LobbyInteractivePanelsController.cs`, `unity/Assets/_Project/Scripts/XR/WindowSafetyZone.cs` * **Single Source of Truth:** `LobbyMirrorCalibrationStation` renders upright (`+Y` head above torso, `0` vertical inversion) via off-axis mirror-plane frustum projection + horizontal UV flip and clamps inside compact `8 ft x 10 ft` (`2.44 m x 3.05 m`) walls; `PerPlayerPopUpShopStation` aligns through `roomOriginRoot` avoiding `scannedObstacles`; furnished `8 ft x 10 ft` Lobby + `4` portals stays `< 120` active renderers (`WindowSafetyZone` boxes proximity-gated `<= 3.6 ft` / `1.10 m`). * **Task:** (1) Fix upright `+Y` off-axis mirror frustum projection & `8'x10'` wall clamping in `LobbyMirrorCalibrationStation.cs`. (2) Transform `PerPlayerPopUpShopStation.cs` poses via `roomOriginRoot` avoiding `scannedObstacles`. (3) Combine static decorative Lobby cabinet sub-meshes in `LobbyInteractivePanelsController.cs` and proximity-gate `WindowSafetyZone.cs` `FRAGILE` renderers (`<= 1.10 m`). * **Verification Gate (`QA Gate MT-184`):** Run Direct3D12 `MT184UprightMirrorAlignedShopAndLobbyBudgetQAVerification.RunQAGateMT184`, `RunQAGateMT161`, `RunQAGateMT163`, and `RunQAGateMT175` WITHOUT `-nographics`.",
+      "completedAt": "2026-12-25 12:19",
+      "updatedAt": "2026-12-25 12:19",
+      "verificationSummary": "Passed Direct3D12 RunQAGateMT184 (4/4: upright +Y Kooima off-axis planar mirror frustum with 0 vertical inversion & 8'x10' wall clamping, roomOriginRoot-aligned PerPlayerPopUpShopStation avoiding scannedObstacles, WindowSafetyZone <= 1.10 m proximity renderer gate, and batched static Lobby cabinets keeping furnished 8'x10' Lobby + 4 portals < 120 active renderers), RunQAGateMT161 (3/3), RunQAGateMT163 (3/3), and RunQAGateMT175."
     },
     {
       "id": "bl-185",
@@ -11928,5 +11931,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T12:12:12-05:00"
+  "lastUpdated": "2026-12-25T12:19:06-05:00"
 }
