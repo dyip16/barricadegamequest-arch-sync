@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T23:38:55-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c30812427700b5a9901412623cebf3fb299088c0`
+- **Generated:** `2026-12-24T23:46:54-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `274b6807370a12832024270295634c889386f3b4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `274b680` — feat(mt-159): attached-headset installed app version inspector & named saved Wi-Fi Quest roster
+- **Commit SHA:** `274b6807370a12832024270295634c889386f3b4`
+- **Timestamp:** `2026-12-24T23:46:50-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 324 +++++++++++--
+ dashboard/index.html                               |  11 +-
+ docs/project-state.json                            |   9 +-
+ scripts/start-dashboard.ps1                        | 528 +++++++++++++++++----
+ ...T159HeadsetVersionAndNamedWifiQAVerification.cs | 276 +++++++++++
+ ...eadsetVersionAndNamedWifiQAVerification.cs.meta |   2 +
+ 6 files changed, 1025 insertions(+), 125 deletions(-)
+```
 
 ### `c308124` — chore(backlog): seed MT-159..MT-169 Pure Passthrough MR pivot, Quest 3S playtest fixes & headset version/naming
 - **Commit SHA:** `c30812427700b5a9901412623cebf3fb299088c0`
@@ -303,15 +318,5 @@
 ```text
  docs/project-state.json | 80 +++++++++++++++++++++++++++++++++++++++----------
  1 file changed, 65 insertions(+), 15 deletions(-)
-```
-
-### `61dea82` — chore(backlog): seed bl-151..153 clean ADB pre-check, Host Space Setup lifecycle & offline ARAnchor sleep/wake lock
-- **Commit SHA:** `61dea823f4795e60ec01ec8b0a8a4dcfadde53e2`
-- **Timestamp:** `2026-12-23T14:04:44-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 46 ++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 38 insertions(+), 8 deletions(-)
 ```
 

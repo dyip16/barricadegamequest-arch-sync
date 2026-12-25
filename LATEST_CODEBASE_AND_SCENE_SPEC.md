@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `c30812427700b5a9901412623cebf3fb299088c0`
-> - **Generated Timestamp:** `2026-12-24T23:38:55-05:00`
+> - **Parent Private Commit:** `274b6807370a12832024270295634c889386f3b4`
+> - **Generated Timestamp:** `2026-12-24T23:46:54-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`236` Scripts)
+### 2.2 Complete C# Script API Specifications (`237` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -882,6 +882,14 @@ EditorBuildSettings:
   - `public static class MT158PortalExteriorVistasAndFogQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-158 (Portal Stencil Exterior Vistas & 10ft Fog)")] public static void RunQAGateMT158()`
+
+#### `Assets/_Project/Editor/MT159HeadsetVersionAndNamedWifiQAVerification.cs` (277 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Testing`
+- **Types:**
+  - `public static class MT159HeadsetVersionAndNamedWifiQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-159 (Headset App Version & Named Wi-Fi Quests)")] public static void RunQAGateMT159()`
 
 #### `Assets/_Project/Editor/MT15ZombieCombatAndCrowdVerification.cs` (414 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
