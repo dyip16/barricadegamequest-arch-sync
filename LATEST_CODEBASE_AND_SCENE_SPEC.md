@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `7ecba3a6a8cb12031bf740d17731734a987b73be`
-> - **Generated Timestamp:** `2026-12-24T23:55:18-05:00`
+> - **Parent Private Commit:** `caa6eee461dbcb8c9f0de59f66d3ec0c92f05154`
+> - **Generated Timestamp:** `2026-12-25T00:04:44-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`238` Scripts)
+### 2.2 Complete C# Script API Specifications (`239` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -910,6 +910,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-160 (Pure MR Lock & Mandatory Meta Space)")] public static void RunQAGateMT160()`
+
+#### `Assets/_Project/Editor/MT161OriginResetRoomLockQAVerification.cs` (257 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT161OriginResetRoomLockQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-161 (OpenXR Origin Reset Room Lock)")] public static void RunQAGateMT161()`
 
 #### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (657 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -6042,7 +6050,7 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (2016 lines)
+#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (2049 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`
 - **Types:**
@@ -6517,15 +6525,16 @@ EditorBuildSettings:
   - `public bool DeleteProfile(string profileId)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (708 lines)
+#### `Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (1058 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`
 - **Types:**
   - `public class SpatialAlignmentManager : MonoBehaviour`
 - **Events:**
   - `public event Action<string> OnAlignmentStatusChanged`
   - `public event Action OnAlignmentCompleted`
   - `public event Action<byte> OnCalibrationWalkthroughStepChanged`
+  - `public event Action<Transform> OnRoomOriginRealigned`
 - **Public / Serialized Fields & Properties:**
   - `public static bool IsOnlineSharedAnchorAvailable { get; }`
   - `public const float MetersToFeet = 3.2808399f`
@@ -6550,6 +6559,7 @@ EditorBuildSettings:
   - `[Header("Scene Rig References")] [SerializeField] private Transform xrOriginTransform`
   - `[SerializeField] private Transform roomOriginRoot`
   - `[SerializeField] private ARAnchorManager arAnchorManager`
+  - `[SerializeField] private ARPlaneManager arPlaneManager`
   - `public SpatialSyncMode CurrentMode { get; private set; } = SpatialSyncMode.OfflineTwoPointCalibration`
   - `public bool IsAligned { get; private set; }`
   - `public bool HasPointA { get; }`
@@ -6560,10 +6570,21 @@ EditorBuildSettings:
   - `public int ActiveLocalRoomAnchorCount { get; }`
   - `public IReadOnlyList<ARAnchor> ActiveLocalRoomAnchors { get; }`
   - `public int AutoSnapRecoveryCount { get; private set; }`
+  - `public int OriginResetRealignmentCount { get; private set; }`
   - `public float AppliedFloorHeightOffsetMeters { get; private set; }`
   - `public Transform SimulateAnchorTransformForTests { get; private set; }`
+  - `public Transform SimulatedPlaneTrackableForTests { get; private set; }`
+  - `public TrackableId LockedAnchorTrackableId { get; }`
+  - `public TrackableId LockedPlaneTrackableId { get; }`
+  - `public bool HasDualAuthorityReferenceLock { get; }`
+  - `public int SubscribedInputSubsystemCount { get; }`
+  - `public Transform RoomOriginRoot { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public void TrySubscribeInputSubsystemOriginUpdates()`
+  - `public bool SimulateOpenXRTrackingOriginUpdated()`
   - `public void SetSimulatedAnchorTransformForTests(Transform simulatedAnchor)`
+  - `public void SetSimulatedPlaneTrackableForTests(Transform simulatedPlane, TrackableId simulatedId = default)`
+  - `public void NotifyHostRoomProfileApplied(RoomAnchorProfile profile, Transform explicitRoomOrigin = null)`
   - `public static float EstimateDriftInchesAt30Ft(float baselineFeet)`
   - `public float ComputeLiveBaselineFeet(Vector3 currentLocalControllerPos)`
   - `public void SetSyncMode(SpatialSyncMode mode)`
@@ -6576,7 +6597,8 @@ EditorBuildSettings:
   - `public int BindLocalRoomAnchorsForProfile(RoomAnchorProfile profile)`
   - `public void ClearLocalRoomAnchors()`
   - `public void CaptureAnchorAlignmentLock()`
-  - `public bool EvaluateAndSnapAnchorDriftNow()`
+  - `public void CapturePlaneReferenceLock()`
+  - `public bool EvaluateAndSnapAnchorDriftNow(bool forceRoomOriginOnly = false)`
 - **Lifecycle Hooks Implemented:** `OnEnable`, `OnDisable`, `OnApplicationPause`, `LateUpdate`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/XR/VRDevRoomTeleporter.cs` (453 lines)

@@ -1,14 +1,28 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T23:55:18-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7ecba3a6a8cb12031bf740d17731734a987b73be`
+- **Generated:** `2026-12-25T00:04:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `caa6eee461dbcb8c9f0de59f66d3ec0c92f05154`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs
+ M unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs
+?? unity/Assets/_Project/Editor/MT161OriginResetRoomLockQAVerification.cs
+?? unity/Assets/_Project/Editor/MT161OriginResetRoomLockQAVerification.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `caa6eee` — chore(backlog): add MT-169..MT-171 full Dashboard VR/PCVR retirement subtasks & move final APK gate to MT-172
+- **Commit SHA:** `caa6eee461dbcb8c9f0de59f66d3ec0c92f05154`
+- **Timestamp:** `2026-12-25T00:04:41-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 46 ++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 38 insertions(+), 8 deletions(-)
+```
 
 ### `7ecba3a` — feat(mt-160): lock Pure Passthrough MR mode, incompatible-device lockout & mandatory Meta Space Setup
 - **Commit SHA:** `7ecba3a6a8cb12031bf740d17731734a987b73be`
@@ -314,16 +328,5 @@
  .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  24 +-
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 420 ++++++++++++++++++++-
  10 files changed, 920 insertions(+), 120 deletions(-)
-```
-
-### `b891da5` — fix(deploy): gate legacy com.barricadegamequest.mr uninstall behind pm list packages pre-check (MT-151)
-- **Commit SHA:** `b891da534a0a0e24e091aa2664a0d43f87478144`
-- **Timestamp:** `2026-12-24T18:39:54-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json   | 10 +++++-----
- scripts/deploy-quests.ps1 | 19 +++++++++++++++----
- 2 files changed, 20 insertions(+), 9 deletions(-)
 ```
 
