@@ -1,16 +1,11 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T03:15:26-05:00`
+- **Generated:** `2026-12-25T03:16:12-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `bf9b89147200a35788564c35565c257a79ad4900`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- D unity/Assets/XR/Temp.meta
- D unity/Assets/XR/Temp/XRSimulationPreferences.asset
- D unity/Assets/XR/Temp/XRSimulationPreferences.asset.meta
- D unity/Assets/XR/Temp/XRSimulationRuntimeSettings.asset
- D unity/Assets/XR/Temp/XRSimulationRuntimeSettings.asset.meta
 ```
 
 ## Last 20 Commits (Newest First)
