@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `5c9bff6e62da8e0ab27c2db99cc699b4957166be`
-> - **Generated Timestamp:** `2026-12-25T11:52:32-05:00`
+> - **Parent Private Commit:** `d27f0577b10eabcf98d3fe38500a78ba678162e3`
+> - **Generated Timestamp:** `2026-12-25T11:56:02-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -284,7 +284,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`247` Scripts)
+### 2.2 Complete C# Script API Specifications (`248` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1127,6 +1127,15 @@ EditorBuildSettings:
   - `internal static void CleanupTempShopStationPrefab()`
 - **Lifecycle Hooks Implemented:** `Update`, `Start`
 
+#### `Assets/_Project/Editor/MT180ZombieMeleeLOSWindupAndCrawlerQAVerification.cs` (291 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT180ZombieMeleeLOSWindupAndCrawlerQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-180 (Zombie LOS, 0.38s Windup, Portal Queue & Crawler Y)")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT180()`
+
 #### `Assets/_Project/Editor/MT18BonusObjectivesVerification.cs` (728 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
@@ -1808,7 +1817,7 @@ EditorBuildSettings:
   - `public void DestroyAnimGraph()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (3871 lines)
+#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (4027 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1829,6 +1838,7 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public const float MinAttackCooldownFloorSeconds = 2.40f`
   - `public const float PostTraversalAttackSettleDelaySeconds = 0.65f`
+  - `public const float MeleeWindupDurationSeconds = 0.38f`
   - `public static float DefaultWatercoolerMoveSpeedMps = 0.44f`
   - `public static float CanonicalSmashIntervalSeconds = 2.50f`
   - `public static float CanonicalPlayerAttackIntervalSeconds = 2.80f`
@@ -1891,6 +1901,9 @@ EditorBuildSettings:
   - `public float MonotonicCombatClockSeconds { get; }`
   - `public float NextAllowedAnyAttackTime { get; }`
   - `public int TotalAttacksExecuted { get; private set; }`
+  - `public bool IsWindingUpMeleeAttack { get; }`
+  - `public float MeleeWindupProgress01 { get; }`
+  - `public int MeleeWindupsInterruptedCount { get; private set; }`
   - `public bool LeftArmBroken { get; }`
   - `public bool RightArmBroken { get; }`
   - `public bool LeftLegBroken { get; }`
@@ -1924,6 +1937,8 @@ EditorBuildSettings:
   - `public void SetTargetPlayer(Transform playerHead)`
   - `public void StartLocalizedAmbientAudio()`
   - `public void StopAllZombieAudio()`
+  - `public void InterruptMeleeWindupFromStagger()`
+  - `public bool HasUnobstructedMeleeLineOfSight(Vector3 currentZombiePos, Transform targetTransform)`
   - `public void ApplyCrippledLimbMask(byte newMask)`
   - `public void OnLimbGrabbed(bool grabbedLeg, bool grabbedLeftArm, bool grabbedRightArm)`
   - `public void OnLimbReleased()`
@@ -1980,7 +1995,7 @@ EditorBuildSettings:
   - `public void Initialize(ZombiePhysicalHitController controller, HitZoneKind kind, LimbSlot limb, int boneIndex)`
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, out string feedback)`
 
-#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (2146 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (2220 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2062,6 +2077,7 @@ EditorBuildSettings:
   - `public bool IsLimbCrippled(LimbSlot limb)`
   - `public void EnsureAllAnatomicalRenderersVisible()`
   - `public void SyncRootSupportColliderToFootSole(float footSoleOffsetY)`
+  - `public void SetProneCrawlerColliderMode(bool prone)`
   - `public void ConfigureArchetype(string nextArchetypeName, float nextMaxHealth, bool bruteHardHat)`
   - `public override void OnNetworkSpawn()`
   - `public override void OnNetworkDespawn()`
@@ -2077,7 +2093,7 @@ EditorBuildSettings:
   - `public void Begin(float duration)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnDestroy`, `FixedUpdate`, `LateUpdate`, `Update`
 
-#### `Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs` (536 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs` (632 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2090,6 +2106,8 @@ EditorBuildSettings:
   - `[Header("Window Climb Tuning")] public float baseClimbDurationSeconds = 1.4f`
   - `public float climbTriggerDistanceMeters = 0.85f`
   - `public float archetypeSpeedMultiplier = 1.0f`
+  - `public const float MinExteriorQueueArcSpacingMeters = 0.56f`
+  - `public const float ExteriorQueueArcRadiusMeters = 0.95f`
   - `public bool IsTraversingPortal { get; private set; }`
   - `public bool IsClimbingWindow { get; private set; }`
   - `public bool IsExteriorPortalClipActive { get; private set; }`
@@ -2097,6 +2115,10 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static float SampleFloorY( Vector3 worldXZ, float fallbackY = 0f, float probeStartOffsetY = 1.05f, float maxProbeDistance = 3.5f, Transform ignoreRoot = null)`
   - `public static float MeasureFootSoleToRootOffsetY(Transform zombieRoot)`
+  - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticPortalReservations()`
+  - `public static bool IsPortalThroatOccupied(PortalEntryAnchor portal, ZombiePortalTraversal requester = null)`
+  - `public static int CountActiveOccupants(PortalEntryAnchor portal)`
+  - `public static Vector3 ComputeExteriorQueueSlotPosition( PortalEntryAnchor portal, int queueRank, float spacingMeters = MinExteriorQueueArcSpacingMeters)`
   - `public bool CanClimbWindow()`
   - `public bool TryBeginPortalEntry(PortalEntryAnchor portal)`
   - `public void ApplyExteriorPortalClip(PortalEntryAnchor portal)`
@@ -2104,7 +2126,7 @@ EditorBuildSettings:
   - `public void ClearExteriorPortalClip()`
   - `public void StepTraversalFixedUpdate(float dt)`
   - `public void ResetForPoolReuse()`
-- **Lifecycle Hooks Implemented:** `Awake`, `FixedUpdate`
+- **Lifecycle Hooks Implemented:** `Awake`, `FixedUpdate`, `OnDisable`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/Audio/AudioOcclusionProbe.cs` (396 lines)
 - **Namespace:** `BarricadeGameQuest.Audio`

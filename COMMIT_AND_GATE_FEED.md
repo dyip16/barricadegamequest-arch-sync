@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T11:52:32-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5c9bff6e62da8e0ab27c2db99cc699b4957166be`
+- **Generated:** `2026-12-25T11:56:02-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `d27f0577b10eabcf98d3fe38500a78ba678162e3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `d27f057` — feat(ai): MT-180 zero-alloc melee LOS gate, 0.38s interruptible windup, portal throat queue & crawler Y
+- **Commit SHA:** `d27f0577b10eabcf98d3fe38500a78ba678162e3`
+- **Timestamp:** `2026-12-25T11:55:58-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  15 +-
+ ...ZombieMeleeLOSWindupAndCrawlerQAVerification.cs | 290 +++++++++++++++++++++
+ ...eMeleeLOSWindupAndCrawlerQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 180 ++++++++++++-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |  82 +++++-
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  96 +++++++
+ 6 files changed, 643 insertions(+), 22 deletions(-)
+```
 
 ### `5c9bff6` — feat(xr): MT-179 4.20m vista canopy, MPB exterior zombie aperture clip & hollow furniture occluders
 - **Commit SHA:** `5c9bff6e62da8e0ab27c2db99cc699b4957166be`
@@ -426,24 +441,5 @@
  scripts/export_dashboard_glbs.py |  3 +-
  scripts/start-dashboard.ps1      | 88 ++++++++--------------------------------
  3 files changed, 24 insertions(+), 76 deletions(-)
-```
-
-### `59c6045` — feat(qa): MT-168 update Chaos Audit suite & catalog for Pure Passthrough MR
-- **Commit SHA:** `59c6045f3e457200d7a224437cd7798175918a7c`
-- **Timestamp:** `2026-12-25T02:04:22-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/chaos-catalog.json                            |  54 +++--
- docs/project-state.json                            |   9 +-
- unity/Assets/_Project/Editor/ChaosAuditRunner.cs   |   8 +-
- .../Assets/_Project/Editor/ChaosCatalogExporter.cs |  33 ++--
- .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   | 207 +++++++++++++++++--
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    | 219 +++++++++++++++------
- .../MT138ChaosCoreAndWatchdogQAVerification.cs     |  10 +-
- ...MT144ChaosAuditStudioDashboardQAVerification.cs |   2 +-
- .../Scripts/Testing/ChaosAuditContracts.cs         |  12 +-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   9 -
- 10 files changed, 408 insertions(+), 155 deletions(-)
 ```
 

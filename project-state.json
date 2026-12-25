@@ -4794,7 +4794,7 @@
           "id": "p4-12",
           "title": "Zombie Crowd Collisions, Hit Reactions & Squirts Face-Leap AI",
           "agent": "gameplay",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p4-12a",
@@ -4830,9 +4830,9 @@
             {
               "id": "bl-180",
               "title": "[bl-180] MT-180 — Zombie Melee Line-of-Sight Gate, 0.38 s Interruptible Windup Telegraph, Single-Occupant Portal Queueing & Prone Crawler Floor Height",
-              "timestamp": "2026-12-25",
+              "timestamp": "2026-12-25 11:55",
               "agent": "gameplay",
-              "status": "todo"
+              "status": "done"
             }
           ],
           "timestamp": "2026-12-20 00:18"
@@ -7852,9 +7852,12 @@
       "category": "Gameplay",
       "priority": "critical",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `0` per-frame physics GC allocations, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-156` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs`, `unity/Assets/_Project/Editor/MT156ZombieLodSpeedAndCooldownQAVerification.cs` * **Single Source of Truth:** Zombies require unobstructed torso-to-player Line-of-Sight (`0` melee hits through solid couches, walls, or intact barricades) and a `0.38 s` stagger-interruptible windup telegraph before landing damage; portals serialize entry (`<= 1` zombie in throat, `>= 22 in` / `0.56 m` exterior arc spacing); crippled floor-crawlers stay flush on floor `Y` (`[-0.015 m, +0.05 m]`). * **Task:** (1) Add zero-alloc `Physics.Linecast` LOS gating and a `0.38 s` interruptible windup state in `ZombieBreachAndLimbAI.cs`. (2) Add per-portal active-traverser slot reservation with `>= 22 in` (`0.56 m`) exterior arc spacing in `ZombiePortalTraversal.cs`, and fix crippled crawler collider/root `Y` offset in `ZombieBreachAndLimbAI.cs`. * **Verification Gate (`QA Gate MT-180`):** Run `MT180ZombieMeleeLOSWindupAndCrawlerQAVerification.RunQAGateMT180` and `RunQAGateMT156`."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `0` per-frame physics GC allocations, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-156` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs`, `unity/Assets/_Project/Editor/MT156ZombieLodSpeedAndCooldownQAVerification.cs` * **Single Source of Truth:** Zombies require unobstructed torso-to-player Line-of-Sight (`0` melee hits through solid couches, walls, or intact barricades) and a `0.38 s` stagger-interruptible windup telegraph before landing damage; portals serialize entry (`<= 1` zombie in throat, `>= 22 in` / `0.56 m` exterior arc spacing); crippled floor-crawlers stay flush on floor `Y` (`[-0.015 m, +0.05 m]`). * **Task:** (1) Add zero-alloc `Physics.Linecast` LOS gating and a `0.38 s` interruptible windup state in `ZombieBreachAndLimbAI.cs`. (2) Add per-portal active-traverser slot reservation with `>= 22 in` (`0.56 m`) exterior arc spacing in `ZombiePortalTraversal.cs`, and fix crippled crawler collider/root `Y` offset in `ZombieBreachAndLimbAI.cs`. * **Verification Gate (`QA Gate MT-180`):** Run `MT180ZombieMeleeLOSWindupAndCrawlerQAVerification.RunQAGateMT180` and `RunQAGateMT156`.",
+      "completedAt": "2026-12-25 11:55",
+      "updatedAt": "2026-12-25 11:55",
+      "verificationSummary": "MT-180 Zombie Melee LOS Gate, 0.38s Interruptible Windup, Single-Occupant Portal Queueing & Prone Crawler Floor Height passed RunQAGateMT180 (4/4) and RunQAGateMT156 (3/3): zero-alloc LOS blocks hits through solid couches/walls (0 B GC across 120 queries); 0.38s windup telegraph cancels on hit stagger and lands cleanly if uninterrupted; portal throat serializes entry (<=1 occupant, 0.560m exterior arc spacing); crippled 2-leg crawlers align flush at floor Y=0.0150m."
     },
     {
       "id": "bl-181",
@@ -11916,5 +11919,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T11:52:21-05:00"
+  "lastUpdated": "2026-12-25T11:55:58-05:00"
 }
