@@ -6824,7 +6824,7 @@
       "category": "XR & Passthrough",
       "priority": "high",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
       "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, obey `.agent/rules/windows-report-links.md`, `0` Android APK build in this turn, UTF-8 without BOM).* * **Depends On:** `MT-176` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs`, `unity/Assets/_Project/Scripts/XR/VRWeaponGripProfile.cs`, `unity/Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs`, `unity/Assets/_Project/Editor/WeaponPrefabBuilder.cs`, `unity/Assets/_Project/Editor/MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.cs` * **Single Source of Truth:** Widen `[Range(-90f, 90f)]` on `naturalWristTiltDegrees` in `WeaponDefinitionSO.cs` and `VRWeaponGripProfile.cs`; evaluate `naturalWristTiltDegrees` + `attachPointLocalEuler` identically at runtime and in `MT176`'s 6-panel renderer; save updated alignments to `WeaponDef_*.asset`, `Weapon_*.prefab`, `WeaponDefinitionAssetGenerator.cs`, and `WeaponPrefabBuilder.cs`, overwriting `unity/Builds/VisualProofs/MT176_Quest3_WeaponSightIn_6Panel.png`. * **Task:** (1) `Weapon_NailGun` (`WeaponDef_NailGun`): `naturalWristTiltDegrees = 18f` (`0.0 deg` `Red`-vs-`Cyan` pitch delta); `AttachPoint = {0f, -0.0120f, -0.0016f}` (`+0.75 in` up, `+0.15 in` forward). (2) `Weapon_Revolver` (`WeaponDef_Pistol`): `naturalWristTiltDegrees = 18f`; `AttachPoint = {0f, 0.0373f, -0.0278f}` (`+0.85 in` up, `+0.25 in` forward into trigger-guard saddle; expand `Col_Grip` to contain). (3) `Weapon_Shotgun` (`WeaponDef_Shotgun`): `naturalWristTiltDegrees = 18f`; `AttachPoint = {0f, 0.0389f, -0.0302f}` (`+0.95 in` up, `+1.10 in` forward onto wooden grip neck behind trigger guard); zoom Panel 3 preview camera out `25%` (`orthoHalfSize *= 1.25f`, shift `viewCenterOffset.z +0.08f`) so barrel tip & `Red` ray are uncropped. (4) `Weapon_Flaregun` (`WeaponDef_Flaregun`): `naturalWristTiltDegrees = 18f`; `AttachPoint = {0f, 0.0168f, -0.0321f}` (`+0.90 in` up, `+0.30 in` forward behind orange trigger). (5) `Weapon_Flashlight` (`WeaponDef_Flashlight`): overhand-side thumb-on-top torch hold — `AttachPoint = {0f, 0.006f, -0.042f}` inside rear black knurled tube behind red flare, `MuzzlePoint = {0f, 0f, 0.118f}` flush on front lens, `naturalWristTiltDegrees = -54f` (`~72 deg` clockwise handle pitch from `+18 deg` vertical stance) + `~30 deg` inward `+Z` side-grip roll (`mirrorAttachOffsetForLeftHand = true`) so Touch Plus handle pommel points toward `-Z` tailcap, thumbstick top-plate sits at `+Y` on top of barrel behind red flare, fingers/trigger curl under `-Y`, and `Red` beam fires horizontally `+Z`. (6) `Weapon_FireExtinguisher` (`WeaponDef_FireExtinguisher`): snap `MuzzlePoint` onto front-right physical yellow nozzle tip (`~{0f, 0.385f, 0.052f}`, `<= 0.25 in` from front nozzle vertices, `-8..-10 deg` spray wash); place `AttachPoint` on upper release-valve lever (`~{0f, 0.432f, -0.008f}`) with over-the-top pitch (`naturalWristTiltDegrees = -44f`) so Touch Plus thumbstick top-plate sits at `+Y` on top of release lever and handle pommel trails toward `-Z` behind valve neck with `0` controller vertices intersecting red tank (`y < 0.37 m`). * **Verification Gate (`QA Gate MT-187`):** Direct3D12 `RunQAGateMT176` (`RunQAGateMT187` alias), `RunQAGateMT150`, `RunQAGateMT154`, and `RunQAGateMT128` WITHOUT `-nographics` pass and overwrite `unity/Builds/VisualProofs/MT176_Quest3_WeaponSightIn_6Panel.png`."
     }
@@ -10718,9 +10718,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-25 10:51:29"
+      "lastScannedAt": "2026-12-25 11:17:35"
     },
-    "lastScannedAt": "2026-12-25 10:51:29"
+    "lastScannedAt": "2026-12-25 11:17:35"
   },
   "musicManager": {
     "catalog": [

@@ -1,13 +1,14 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T11:00:31-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7af359b6db56f35cec30965d672012d9ec2da998`
+- **Generated:** `2026-12-25T11:19:29-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `bc185cbdcd9477331865c0b3427d1212a403744e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M unity/Assets/Settings/Mobile_RPAsset.asset
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M unity/Assets/_Project/Art/Materials/Mat_UI_Controller_Quest3Touch.mat
  D unity/Assets/_Project/Editor/MT34TheatricalSpotlightAndCabinRevealQAVerification.cs
  D unity/Assets/_Project/Editor/MT34TheatricalSpotlightAndCabinRevealQAVerification.cs.meta
  D unity/Assets/_Project/Editor/MT37CabinLobbyZombiesAndFramesQAVerification.cs
@@ -25,6 +26,35 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `bc185cb` — feat(MT-187): 6-weapon sight-in v2 trigger-guard saddles, overhand flashlight & over-top extinguisher
+- **Commit SHA:** `bc185cbdcd9477331865c0b3427d1212a403744e`
+- **Timestamp:** `2026-12-25T11:19:24-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   6 +-
+ .../Data/Weapons/WeaponDef_FireExtinguisher.asset  |   6 +-
+ .../_Project/Data/Weapons/WeaponDef_Flaregun.asset |   2 +-
+ .../Data/Weapons/WeaponDef_Flashlight.asset        |   8 +-
+ .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   4 +-
+ .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |   2 +-
+ .../_Project/Data/Weapons/WeaponDef_Shotgun.asset  |   2 +-
+ ...8PlayerToolbeltsAndWeaponGripsQAVerification.cs |  20 +-
+ ...erNailGunErgonomicsAndBeltGearQAVerification.cs |  10 +-
+ ...iveAimPalmPoseAndWeaponSightInQAVerification.cs | 119 +++++++++---
+ .../Editor/WeaponDefinitionAssetGenerator.cs       |  42 ++--
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |  16 +-
+ .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |   8 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         | 148 +++++++-------
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       |  10 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |  80 ++++----
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         | 214 ++++++++++-----------
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 190 +++++++++---------
+ .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |  31 +--
+ .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |   4 +-
+ 20 files changed, 498 insertions(+), 424 deletions(-)
+```
 
 ### `7af359b` — chore(backlog): seed and sync MT-177..MT-187 Pure-MR polish & sight-in v2 tickets
 - **Commit SHA:** `7af359b6db56f35cec30965d672012d9ec2da998`
@@ -501,19 +531,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 126 +++---
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 226 +++++++++--
  8 files changed, 1174 insertions(+), 232 deletions(-)
-```
-
-### `096a423` — feat(xr): fix OpenXR origin reset via roomOriginRoot-only dual-authority lock (MT-161)
-- **Commit SHA:** `096a423e7b583da38035e1021e621e6623dff94b`
-- **Timestamp:** `2026-12-25T00:12:32-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   9 +-
- .../MT161OriginResetRoomLockQAVerification.cs      | 256 +++++++++++
- .../MT161OriginResetRoomLockQAVerification.cs.meta |   2 +
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  35 +-
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 508 +++++++++++++++++----
- 5 files changed, 727 insertions(+), 83 deletions(-)
 ```
 

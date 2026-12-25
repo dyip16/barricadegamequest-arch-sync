@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `7af359b6db56f35cec30965d672012d9ec2da998`
-> - **Generated Timestamp:** `2026-12-25T11:00:31-05:00`
+> - **Parent Private Commit:** `bc185cbdcd9477331865c0b3427d1212a403744e`
+> - **Generated Timestamp:** `2026-12-25T11:19:29-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -693,7 +693,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-125 — Name Selector, Auto Game Over & Version Badge")] public static void RunFromMenu()`
   - `public static void RunQAGateMT125()`
 
-#### `Assets/_Project/Editor/MT128PlayerToolbeltsAndWeaponGripsQAVerification.cs` (339 lines)
+#### `Assets/_Project/Editor/MT128PlayerToolbeltsAndWeaponGripsQAVerification.cs` (341 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1052,7 +1052,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-175 (Hero ASTC 6x6 Detail Maps, 36 Hz Planar Mirror & v0.9.131 APK)")] public static void RunQAGateMT175()`
 
-#### `Assets/_Project/Editor/MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.cs` (919 lines)
+#### `Assets/_Project/Editor/MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.cs` (994 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1064,11 +1064,13 @@ EditorBuildSettings:
   - `public string prefabPath`
   - `public string defPath`
   - `public float controllerStancePitchUpDeg`
+  - `public float controllerStanceRollDeg`
   - `public float expectedWristTiltDeg`
   - `public float targetMuzzleElevationDeg`
   - `public float orthoHalfSize`
   - `public Vector3 viewCenterOffset`
   - `public float rayLength`
+  - `public bool checkExtinguisherClearance`
   - `public string title`
   - `public float saddleDeltaInches`
   - `public bool gripContainsAttach`
@@ -1079,6 +1081,7 @@ EditorBuildSettings:
   - `public float targetPitchDeltaDeg`
   - `public bool passed`
 - **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-187 (6-Weapon Sight-In v2)")] public static void RunQAGateMT187()`
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-176 (OpenXR Aim/Palm Pose & 6-Weapon Sight-In)")] public static void RunQAGateMT176()`
 
 #### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (1146 lines)
@@ -1642,7 +1645,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Build Board to Death MR Title Card Prefab", false, 29)] public static void BuildTitleCardPrefab()`
 
-#### `Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (541 lines)
+#### `Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (535 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4610,7 +4613,7 @@ EditorBuildSettings:
   - `public bool TryStartReload(HapticHandTarget hand, out string feedback)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs` (353 lines)
+#### `Assets/_Project/Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs` (356 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay.Weapons`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4655,8 +4658,8 @@ EditorBuildSettings:
   - `public string reloadStartSfxName = "revolver_reload"`
   - `public string reloadCompleteSfxName = "revolver_spin"`
   - `public string dryFireSfxName = "weapon_dry_fire"`
-  - `[Header("Alyx-Style Anchor Calibration (Local Space)")] [Range(0f, 45f)] public float naturalWristTiltDegrees = 18f`
-  - `public Vector3 attachPointLocalPos = new Vector3(0f, 0.0157f, -0.0342f)`
+  - `[Header("Alyx-Style Anchor Calibration (Local Space)")] [Range(-90f, 90f)] public float naturalWristTiltDegrees = 18f`
+  - `public Vector3 attachPointLocalPos = new Vector3(0f, 0.0373f, -0.0278f)`
   - `public Vector3 attachPointLocalEuler = Vector3.zero`
   - `public Vector3 muzzlePointLocalPos = new Vector3(0f, 0.112f, 0.205f)`
   - `public Vector3 ejectionPortLocalPos = new Vector3(0.032f, 0.095f, 0.02f)`
@@ -7097,7 +7100,7 @@ EditorBuildSettings:
   - `[Header("Anchor Transforms (Auto-Created If Missing)")] public Transform attachPoint`
   - `public Transform muzzlePoint`
   - `public Transform ejectionPort`
-  - `[Header("Natural Wrist Aim Tuning")] [Tooltip("Downward pitch angle (degrees) applied to barrel relative to Meta Quest 3 / 3S Touch Plus OpenXR gripPose (~18 deg aligns barrel coaxially with OpenXR /input/aim/pose).")] [Range(0f, 45f)] public float naturalWristTiltDegrees = 18f`
+  - `[Header("Natural Wrist Aim Tuning")] [Tooltip("Downward pitch angle (degrees) applied to barrel relative to Meta Quest 3 / 3S Touch Plus OpenXR gripPose (+18 deg aligns pistol barrels coaxially with OpenXR /input/aim/pose; negative values support overhand torch/valve holds).")] [Range(-90f, 90f)] public float naturalWristTiltDegrees = 18f`
   - `[Tooltip("Local position of the palm grip anchor on this weapon (authored for Right Hand).")] public Vector3 attachLocalPosition = new Vector3(0f, 0f, -0.02f)`
   - `[Tooltip("Fine Euler alignment (degrees) applied at AttachPoint alongside naturalWristTiltDegrees (authored for Right Hand).")] public Vector3 attachLocalEuler = Vector3.zero`
   - `[Tooltip("Optional extra Left-Hand local position offset layered on top of automatic X-plane mirroring.")] public Vector3 leftHandAttachLocalPosOffset = Vector3.zero`
@@ -7447,10 +7450,10 @@ EditorBuildSettings:
   - `hapticAmplitude`: `0.3`
   - `hapticDuration`: `0.06`
   - `fireSfxName`: `extinguisher_spray_loop`
-  - `naturalWristTiltDegrees`: `26`
-  - `attachPointLocalPos`: `{x: 0, y: 0.4045, z: 0.0067}`
+  - `naturalWristTiltDegrees`: `-44`
+  - `attachPointLocalPos`: `{x: 0, y: 0.432, z: -0.008}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
-  - `muzzlePointLocalPos`: `{x: 0, y: 0.36, z: 0.16}`
+  - `muzzlePointLocalPos`: `{x: 0, y: 0.3773, z: 0.035}`
   - `ejectionPortLocalPos`: `{x: 0, y: 0, z: 0}`
   - `supportsTwoHandedForegrip`: `0`
   - `foregripPointLocalPos`: `{x: 0, y: 0, z: 0}`
@@ -7493,7 +7496,7 @@ EditorBuildSettings:
   - `reloadStartSfxName`: `flaregun_reload_latch`
   - `dryFireSfxName`: `weapon_dry_fire`
   - `naturalWristTiltDegrees`: `18`
-  - `attachPointLocalPos`: `{x: 0, y: -0.0061, z: -0.0397}`
+  - `attachPointLocalPos`: `{x: 0, y: 0.0168, z: -0.0321}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0.1313, z: 0.196}`
   - `ejectionPortLocalPos`: `{x: 0, y: 0.1313, z: 0.075}`
@@ -7535,10 +7538,10 @@ EditorBuildSettings:
   - `hapticAmplitude`: `0.25`
   - `hapticDuration`: `0.04`
   - `fireSfxName`: `flashlight_click`
-  - `naturalWristTiltDegrees`: `18`
-  - `attachPointLocalPos`: `{x: 0, y: 0.0037, z: -0.035}`
-  - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
-  - `muzzlePointLocalPos`: `{x: 0, y: 0, z: 0.145}`
+  - `naturalWristTiltDegrees`: `-54`
+  - `attachPointLocalPos`: `{x: 0, y: 0.006, z: -0.042}`
+  - `attachPointLocalEuler`: `{x: 0, y: 0, z: 30}`
+  - `muzzlePointLocalPos`: `{x: 0, y: 0, z: 0.118}`
   - `ejectionPortLocalPos`: `{x: 0, y: 0, z: 0}`
   - `supportsTwoHandedForegrip`: `0`
   - `foregripPointLocalPos`: `{x: 0, y: 0, z: 0}`
@@ -7579,8 +7582,8 @@ EditorBuildSettings:
   - `hapticDuration`: `0.06`
   - `fireSfxName`: `nailgun_fire`
   - `dryFireSfxName`: `weapon_dry_fire`
-  - `naturalWristTiltDegrees`: `31`
-  - `attachPointLocalPos`: `{x: 0, y: -0.031, z: -0.0054}`
+  - `naturalWristTiltDegrees`: `18`
+  - `attachPointLocalPos`: `{x: 0, y: -0.012, z: -0.0016}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0.065, z: 0.25}`
   - `ejectionPortLocalPos`: `{x: 0.045, y: 0.18, z: 0.14}`
@@ -7626,7 +7629,7 @@ EditorBuildSettings:
   - `reloadCompleteSfxName`: `revolver_spin`
   - `dryFireSfxName`: `weapon_dry_fire`
   - `naturalWristTiltDegrees`: `18`
-  - `attachPointLocalPos`: `{x: 0, y: 0.0157, z: -0.0342}`
+  - `attachPointLocalPos`: `{x: 0, y: 0.0373, z: -0.0278}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0.1124, z: 0.203}`
   - `ejectionPortLocalPos`: `{x: 0.032, y: 0.085, z: 0.0616}`
@@ -7673,7 +7676,7 @@ EditorBuildSettings:
   - `reloadCompleteSfxName`: `shotgun_pump`
   - `dryFireSfxName`: `weapon_dry_fire`
   - `naturalWristTiltDegrees`: `18`
-  - `attachPointLocalPos`: `{x: 0, y: 0.0148, z: -0.0581}`
+  - `attachPointLocalPos`: `{x: 0, y: 0.0389, z: -0.0302}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0.1522, z: 0.532}`
   - `ejectionPortLocalPos`: `{x: 0.05, y: 0.142, z: 0.085}`
@@ -7922,11 +7925,11 @@ EditorBuildSettings:
     - `VRWeaponInstance`: `definition=Assets/_Project/Data/Weapons/WeaponDef_FireExtinguisher.asset, attachPoint=Transform:AttachPoint, muzzlePoint=Transform:MuzzlePoint, ejectionPort=Transform:EjectionPort, foregripPoint=null, recoilSpring=BarricadeGameQuest.XR.VRWeaponRecoilSpring on 'Weapon_FireExtinguisher', triggerMesh=null, maxTriggerRotationDegrees=26, flashlightSpot=null, extinguisherTool=null, currentMagAmmo=0, isReloading=0, isFlashlightOn=0, shooterClientIdOverride=18446744073709551615, shooterIgnoreRoot=null`
     - **`WeaponVisualRecoilPivot`**
       - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/fire_extinguisher.fbx`
-      - **`AttachPoint`** `pos={x: 0, y: 0.4045, z: 0.0067}`
-      - **`MuzzlePoint`** `pos={x: 0, y: 0.36, z: 0.16}`
+      - **`AttachPoint`** `pos={x: 0, y: 0.432, z: -0.008}`
+      - **`MuzzlePoint`** `pos={x: 0, y: 0.3773, z: 0.035}`
       - **`EjectionPort`**
     - **`CompoundColliders`**
-      - **`Col_Grip`** `pos={x: 0, y: 0.4045, z: 0.0067}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0.432, z: -0.008}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.052, y: 0.082, z: 0.145}`
       - **`Col_TankBody`** `pos={x: 0, y: 0.02, z: 0}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.18, y: 0.5, z: 0.2}`
@@ -7944,13 +7947,13 @@ EditorBuildSettings:
     - `VRHolsterableItem`: `definition=Assets/_Project/Data/Weapons/WeaponDef_Flaregun.asset, weaponInstance=BarricadeGameQuest.Gameplay.Weapons.VRWeaponInstance on 'Weapon_Flaregun', preferredSlot=2, canHolsterInAnyEmptySlot=1, isPermanentPersonalTool=0, ownerClientId=0, holsteredSocketLocalEuler={x: 86, y: 0, z: 0}`
     - **`WeaponVisualRecoilPivot`**
       - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/flare_launcher.fbx`
-      - **`AttachPoint`** `pos={x: 0, y: -0.0061, z: -0.0397}`
+      - **`AttachPoint`** `pos={x: 0, y: 0.0168, z: -0.0321}`
       - **`MuzzlePoint`** `pos={x: 0, y: 0.1313, z: 0.196}`
       - **`EjectionPort`** `pos={x: 0, y: 0.1313, z: 0.075}`
     - **`CompoundColliders`**
       - **`Col_Barrel`** `pos={x: 0, y: 0.128, z: 0.085}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.064, y: 0.095, z: 0.22}`
-      - **`Col_Grip`** `pos={x: 0, y: -0.0061, z: -0.0397}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0.0168, z: -0.0321}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.048, y: 0.132, z: 0.07}`
 
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab` (`9` GameObjects, `1` Nested Prefabs)
@@ -7966,12 +7969,12 @@ EditorBuildSettings:
     - `VRHolsterableItem`: `definition=Assets/_Project/Data/Weapons/WeaponDef_Flashlight.asset, weaponInstance=BarricadeGameQuest.Gameplay.Weapons.VRWeaponInstance on 'Weapon_Flashlight', preferredSlot=1, canHolsterInAnyEmptySlot=1, isPermanentPersonalTool=0, ownerClientId=0, holsteredSocketLocalEuler={x: 86, y: 0, z: 0}`
     - **`WeaponVisualRecoilPivot`**
       - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/flashlight.fbx`
-      - **`FlashlightSpot`** `pos={x: 0, y: 0, z: 0.14}` — `Light[disabled]`
-      - **`AttachPoint`** `pos={x: 0, y: 0.0037, z: -0.035}`
-      - **`MuzzlePoint`** `pos={x: 0, y: 0, z: 0.145}`
+      - **`FlashlightSpot`** `pos={x: 0, y: 0, z: 0.118}` — `Light[disabled]`
+      - **`AttachPoint`** `pos={x: 0, y: 0.006, z: -0.042}`
+      - **`MuzzlePoint`** `pos={x: 0, y: 0, z: 0.118}`
       - **`EjectionPort`**
     - **`CompoundColliders`**
-      - **`Col_Grip`** `pos={x: 0, y: 0.0037, z: -0.035}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0.006, z: -0.042}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.05, y: 0.05, z: 0.125}`
       - **`Col_LensHead`** `pos={x: 0, y: 0.0037, z: 0.092}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.072, y: 0.072, z: 0.125}`
@@ -7989,13 +7992,13 @@ EditorBuildSettings:
     - `VRHolsterableItem`: `definition=Assets/_Project/Data/Weapons/WeaponDef_NailGun.asset, weaponInstance=BarricadeGameQuest.Gameplay.Weapons.VRWeaponInstance on 'Weapon_NailGun', preferredSlot=0, canHolsterInAnyEmptySlot=1, isPermanentPersonalTool=1, ownerClientId=0, holsteredSocketLocalEuler={x: 86, y: 0, z: 0}`
     - **`WeaponVisualRecoilPivot`**
       - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/nail_gun.fbx`
-      - **`AttachPoint`** `pos={x: 0, y: -0.031, z: -0.0054}`
+      - **`AttachPoint`** `pos={x: 0, y: -0.012, z: -0.0016}`
       - **`MuzzlePoint`** `pos={x: 0, y: 0.065, z: 0.25}`
       - **`EjectionPort`** `pos={x: 0.045, y: 0.18, z: 0.14}`
     - **`CompoundColliders`**
       - **`Col_HousingNose`** `pos={x: 0, y: 0.105, z: 0.095}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.088, y: 0.15, z: 0.305}`
-      - **`Col_Grip`** `pos={x: 0, y: -0.031, z: -0.0054}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: -0.012, z: -0.0016}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.044, y: 0.145, z: 0.062}`
       - **`Col_Magazine`** `pos={x: 0, y: -0.055, z: 0.085}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.038, y: 0.052, z: 0.21}`
@@ -8013,15 +8016,15 @@ EditorBuildSettings:
     - `VRHolsterableItem`: `definition=Assets/_Project/Data/Weapons/WeaponDef_Pistol.asset, weaponInstance=BarricadeGameQuest.Gameplay.Weapons.VRWeaponInstance on 'Weapon_Revolver', preferredSlot=2, canHolsterInAnyEmptySlot=1, isPermanentPersonalTool=0, ownerClientId=0, holsteredSocketLocalEuler={x: 86, y: 0, z: 0}`
     - **`WeaponVisualRecoilPivot`**
       - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/revolver.fbx`
-      - **`AttachPoint`** `pos={x: 0, y: 0.0157, z: -0.0342}`
+      - **`AttachPoint`** `pos={x: 0, y: 0.0373, z: -0.0278}`
       - **`MuzzlePoint`** `pos={x: 0, y: 0.1124, z: 0.203}`
       - **`EjectionPort`** `pos={x: 0.032, y: 0.085, z: 0.0616}`
       - **`ForegripPoint`** `pos={x: 0, y: -0.015, z: 0.045}`
     - **`CompoundColliders`**
       - **`Col_BarrelFrame`** `pos={x: 0, y: 0.1, z: 0.088}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.056, y: 0.072, z: 0.235}`
-      - **`Col_Grip`** `pos={x: 0, y: 0.0157, z: -0.0342}` — `BoxCollider`
-        - `BoxCollider`: `isTrigger=0, size={x: 0.044, y: 0.118, z: 0.068}`
+      - **`Col_Grip`** `pos={x: 0, y: 0.0373, z: -0.0278}` — `BoxCollider`
+        - `BoxCollider`: `isTrigger=0, size={x: 0.048, y: 0.128, z: 0.074}`
 
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab` (`11` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
@@ -8036,14 +8039,14 @@ EditorBuildSettings:
     - `VRHolsterableItem`: `definition=Assets/_Project/Data/Weapons/WeaponDef_Shotgun.asset, weaponInstance=BarricadeGameQuest.Gameplay.Weapons.VRWeaponInstance on 'Weapon_Shotgun', preferredSlot=2, canHolsterInAnyEmptySlot=1, isPermanentPersonalTool=0, ownerClientId=0, holsteredSocketLocalEuler={x: 86, y: 0, z: 0}`
     - **`WeaponVisualRecoilPivot`**
       - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/pump_shotgun.fbx`
-      - **`AttachPoint`** `pos={x: 0, y: 0.0148, z: -0.0581}`
+      - **`AttachPoint`** `pos={x: 0, y: 0.0389, z: -0.0302}`
       - **`MuzzlePoint`** `pos={x: 0, y: 0.1522, z: 0.532}`
       - **`EjectionPort`** `pos={x: 0.05, y: 0.142, z: 0.085}`
       - **`ForegripPoint`** `pos={x: 0, y: 0.0901, z: 0.3056}`
     - **`CompoundColliders`**
       - **`Col_BarrelReceiver`** `pos={x: 0, y: 0.135, z: 0.245}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.095, y: 0.11, z: 0.58}`
-      - **`Col_Grip`** `pos={x: 0, y: 0.0148, z: -0.0581}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0.0389, z: -0.0302}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.054, y: 0.112, z: 0.086}`
       - **`Col_Stock`** `pos={x: 0, y: 0.056, z: -0.176}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.076, y: 0.128, z: 0.17}`
