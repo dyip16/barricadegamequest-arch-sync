@@ -14,7 +14,8 @@
     "dashboardVersion": "1.4.0",
     "savedQuestWifiIps": [
       "192.168.1.214",
-      "192.168.1.216"
+      "192.168.1.216",
+      "192.168.1.218"
     ]
   },
   "tunables": {
@@ -6449,7 +6450,7 @@
       "category": "Gameplay",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-22 09:22",
       "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing (`5` cohesive files max). (2) **Name-Keyed Multi-Profile Roster & Career Stats:** Make manually entered **`playerName`** (trimmed, max `12` chars, case-insensitive key `normalizedName = playerName.Trim().ToUpperInvariant()`, `playerGuid = \"name:\" + normalizedName`) the unique persistent player identifier across `PlayerProfilePersistence` (`List<LocalPlayerProfile> savedProfiles` + `activePlayerName`, migrating legacy JSON seamlessly), Z-Tokens, unlocks, `PopUpShopEconomy` reconnect wallets, `ArcadeLeaderboardManager`, and lifetime **Career Stats** (`careerKills`, `careerHeadshots`, `careerNailsShot`, `careerPlanksAnchored`, `careerLimbsBroken`, `careerRescues`, `careerTimesRescued`, `careerRoundsCompleted`, `careerBestWave`). Register `StatLimbsBroken = \"limbs_broken\"` & `StatTimesRescued = \"times_rescued\"` in `MatchPlayerStatsTracker` and wire `PlayerHealthAndRevive` teammate/self revives to increment `rescues` (reviver) and `times_rescued` (victim). (3) **Shared Lobby Mirror `2.6 ft` Glowing Floor Circle & Gaze Career Stats Board:** On `LobbyMirrorCalibrationStation` (both Cabin Full-VR and MR Shared Mirror), spawn a **`2.6 ft` (`0.80 m`) glowing floor circle ring** (`Layer 2`, **`0` colliders**) centered `4.0 ft` (`1.22 m`) in front of the mirror; whenever the local player stands inside the circle (`XZ dist <= 1.5 ft` / `0.46 m`) **AND looks at the mirror** (`dot(headForwardXZ, toMirrorXZ) >= 0.55`), display a DarkOak-framed comic-font **`{PLAYERNAME}'S CAREER STATS`** plaque (**Kills**, **Nails Shot**, **Limbs Broken**, **Rescues**, **Times Rescued**, **Best Wave**, **Z-Tokens**), hiding cleanly when stepping out or looking away! Save `docs/project-state.json` strictly as UTF-8 **without BOM**.* * **Depends On:** `MT-120`, `MT-122` | **AI Complexity:** Medium (`Sonnet / Gemini Pro`) * **Read First:** `unity/Assets/_Project/Scripts/Gameplay/PlayerProfilePersistence.cs`, `unity/Assets/_Project/Scripts/Gameplay/MatchPlayerStatsTracker.cs`, `unity/Assets/_Project/Scripts/Gameplay/PopUpShopEconomy.cs`, `unity/Assets/_Project/Scripts/Gameplay/PlayerHealthAndRevive.cs`, `unity/Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs` * **Single Source of Truth:** `PlayerProfilePersistence` (`SelectOrCreateNamedProfile`, multi-profile JSON roster & career counters) + `MatchPlayerStatsTracker` / `PlayerHealthAndRevive` stat hooks + `LobbyMirrorCalibrationStation` glowing floor zone & gaze-triggered Career Stats plaque. * **Task:** (1) Implement name-keyed multi-profile roster & career stat persistence in `PlayerProfilePersistence`, `MatchPlayerStatsTracker`, `PopUpShopEconomy`, and `PlayerHealthAndRevive`. (2) Build the collider-free `2.6 ft` glowing floor circle (`4.0 ft` in front of mirror) and gaze-activated comic-font Career Stats plaque on `LobbyMirrorCalibrationStation`. (3) Author `unity/Assets/_Project/Editor/MT124NameKeyedCareerStatsAndMirrorZoneQAVerification.cs` (`RunQAGateMT124`) verifying `DANIEL` <-> `KADEN` profile switching, Z-Token & career stat persistence across reload, rescue/rescued stat increments, and mirror floor-circle + gaze activation/deactivation (`0` colliders). * **Verification Gate (`QA Gate MT-124`):** Run `BarricadeGameQuest.EditorTools.MT124NameKeyedCareerStatsAndMirrorZoneQAVerification.RunQAGateMT124` (`PASS`, `0` errors). Mark `bl-124` `done` (UTF-8 no BOM), commit, push, and run `scripts/sync-gemini-spec.ps1`."
     },
@@ -10402,9 +10403,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-24 20:08:09"
+      "lastScannedAt": "2026-12-24 20:17:12"
     },
-    "lastScannedAt": "2026-12-24 20:08:09"
+    "lastScannedAt": "2026-12-24 20:17:12"
   },
   "musicManager": {
     "catalog": [
@@ -10489,5 +10490,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-24T20:10:51-05:00"
+  "lastUpdated": "2026-12-24T20:19:45-05:00"
 }

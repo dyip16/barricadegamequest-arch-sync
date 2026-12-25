@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T20:11:01-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e4ffc322c92d2b0042f368032004525e5e418256`
+- **Generated:** `2026-12-24T20:19:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7a12cde2bc44d49bb11b598359a1c8dc4129825c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,10 +9,61 @@
  M unity/Assets/Settings/Mobile_RPAsset.asset
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_soft_particle.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_stone.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_trim_wood.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs_dark.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wrought_iron.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_evening_sunset_skybox.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_core.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Dining_Table.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Dresser.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Loveseat.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Shelf.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Side_Table.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/Plank_Oak.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab
+ M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
+ M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Burst.prefab
+ M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Fire.prefab
+ M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Smoke.prefab
+ M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Splinters.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
+ M unity/Assets/_Project/Scenes/MainGameplay.unity
  M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7a12cde` — feat(profile/lobby): implement bl-124 name-keyed profile roster, lifetime career stats & 2.6ft mirror gaze plaque
+- **Commit SHA:** `7a12cde2bc44d49bb11b598359a1c8dc4129825c`
+- **Timestamp:** `2026-12-24T20:19:45-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  11 +-
+ ...eKeyedCareerStatsAndMirrorZoneQAVerification.cs | 371 ++++++++++++
+ ...dCareerStatsAndMirrorZoneQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/MatchPlayerStatsTracker.cs    |  23 +
+ .../Scripts/Gameplay/PlayerHealthAndRevive.cs      |   3 +
+ .../Scripts/Gameplay/PlayerProfilePersistence.cs   | 550 +++++++++++++++++-
+ .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  |  21 +-
+ .../Scripts/XR/LobbyMirrorCalibrationStation.cs    | 641 ++++++++++++++++++++-
+ 8 files changed, 1584 insertions(+), 38 deletions(-)
+```
 
 ### `e4ffc32` — feat(co-op/xr): implement bl-123 shop owner marquees, 7x8 dual-kiosk fallback, ghost phantoms & outdoor window ignore
 - **Commit SHA:** `e4ffc322c92d2b0042f368032004525e5e418256`
@@ -329,21 +380,5 @@
  .../XR/MRNativeSpaceSetupController.cs.meta        |    2 +
  .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  105 +-
  7 files changed, 1545 insertions(+), 8 deletions(-)
-```
-
-### `737b4d8` — feat(xr): implement MT-145 multi-room native Quest mesh extractor & chunked Host-to-Joiner shared mesh sync
-- **Commit SHA:** `737b4d86bc13d274f3467e56ea510fe5ad4acfcd`
-- **Timestamp:** `2026-12-22T16:27:20-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   7 +-
- ...ltiRoomNativeMeshAndSharedSyncQAVerification.cs | 214 +++++++
- ...omNativeMeshAndSharedSyncQAVerification.cs.meta |   2 +
- .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  | 677 ++++++++++++++++++++-
- .../Scripts/Testing/EditorMRPlaytestSimulator.cs   | 289 ++++++++-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 639 ++++++++++++++++++-
- .../_Project/Scripts/XR/RoomProfilePersistence.cs  |  24 +
- 7 files changed, 1812 insertions(+), 40 deletions(-)
 ```
 
