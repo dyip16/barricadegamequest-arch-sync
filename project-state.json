@@ -5024,7 +5024,7 @@
     {
       "id": 6,
       "name": "Phase 6: Multi-Headset Playtesting & Optimization",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p6-1",
@@ -5311,7 +5311,7 @@
           "id": "p6-4",
           "title": "MR Waist Toolbelt Free-Slot Holstering, Ergonomics & Unified Weapon System",
           "agent": "xr-net",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p6-4a",
@@ -5365,9 +5365,9 @@
             {
               "id": "bl-185",
               "title": "[bl-185] MT-185 — Zero-V-Fork Gravity-Glove Laser, Shop Auto-Holster (0 Duplicate Hip Ghost), MR Nail-Target Anchor Halo & Unstripped APK Belt Mesh",
-              "timestamp": "2026-12-25",
+              "timestamp": "2026-12-25 12:26",
               "agent": "xr-net",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -7917,9 +7917,12 @@
       "category": "XR & Passthrough",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `0` `#if UNITY_EDITOR` runtime mesh stripping, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-162`, `MT-176`, `MT-184` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs`, `unity/Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs`, `unity/Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs`, `unity/Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` * **Single Source of Truth:** `VRHandGrabber` distant-pull targeting shares `DevRoomVRPointerInteractor` native OpenXR `aim/pose` (`0.0 deg` V-fork, `<= 1` visible beam per hand, `B/Y` grab-scheme toggle locked out of Waves); purchased shop weapons auto-holster into open `ActiveLocalBelt` slots with `0` duplicate `Layer 2` hip ghosts; holding a plank near a portal frame shows pooled 3D nail-target rings; tactical waist-belt mesh renders in Android IL2CPP builds. * **Task:** (1) Unify Gravity-Glove & UI pointer ray to OpenXR `aim/pose` (`<= 1` visible beam) and lock mid-wave `B/Y` grab-scheme cycling in `VRHandGrabber.cs` + `DevRoomVRPointerInteractor.cs`. (2) Auto-holster bought shop weapons with `0` `Layer 2` ghost duplicates and unstrip runtime waist-belt mesh in `PerPlayerPopUpShopStation.cs` + `VRWaistToolbeltHolsterSystem.cs`. (3) Display pooled 3D nail-target anchor rings when holding a plank within `11 in` (`0.28 m`) of a portal frame in `VRHandGrabber.cs`. * **Verification Gate (`QA Gate MT-185`):** Run `MT185UnifiedLaserShopHolsterAndNailHaloQAVerification.RunQAGateMT185`, `RunQAGateMT162`, and `RunQAGateMT131`."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `0` `#if UNITY_EDITOR` runtime mesh stripping, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-162`, `MT-176`, `MT-184` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs`, `unity/Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs`, `unity/Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs`, `unity/Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` * **Single Source of Truth:** `VRHandGrabber` distant-pull targeting shares `DevRoomVRPointerInteractor` native OpenXR `aim/pose` (`0.0 deg` V-fork, `<= 1` visible beam per hand, `B/Y` grab-scheme toggle locked out of Waves); purchased shop weapons auto-holster into open `ActiveLocalBelt` slots with `0` duplicate `Layer 2` hip ghosts; holding a plank near a portal frame shows pooled 3D nail-target rings; tactical waist-belt mesh renders in Android IL2CPP builds. * **Task:** (1) Unify Gravity-Glove & UI pointer ray to OpenXR `aim/pose` (`<= 1` visible beam) and lock mid-wave `B/Y` grab-scheme cycling in `VRHandGrabber.cs` + `DevRoomVRPointerInteractor.cs`. (2) Auto-holster bought shop weapons with `0` `Layer 2` ghost duplicates and unstrip runtime waist-belt mesh in `PerPlayerPopUpShopStation.cs` + `VRWaistToolbeltHolsterSystem.cs`. (3) Display pooled 3D nail-target anchor rings when holding a plank within `11 in` (`0.28 m`) of a portal frame in `VRHandGrabber.cs`. * **Verification Gate (`QA Gate MT-185`):** Run `MT185UnifiedLaserShopHolsterAndNailHaloQAVerification.RunQAGateMT185`, `RunQAGateMT162`, and `RunQAGateMT131`.",
+      "completedAt": "2026-12-25 12:26",
+      "updatedAt": "2026-12-25 12:26",
+      "verificationSummary": "MT-185 PASS: RunQAGateMT185 (4/4), RunQAGateMT162 (4/4), RunQAGateMT131 (4/4). Unified Gravity-Glove/UI OpenXR aim/pose (0.000 deg V-fork, <=1 visible beam), ActiveWave B/Y lock, shop auto-holster with 0 duplicate Layer 2 ghosts, pooled 0.28 m plank nail-target halos, and unstripped runtime waist-belt mesh fallback."
     },
     {
       "id": "bl-186",
@@ -11931,5 +11934,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T12:19:06-05:00"
+  "lastUpdated": "2026-12-25T12:26:22-05:00"
 }

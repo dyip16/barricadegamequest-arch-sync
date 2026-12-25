@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T12:19:16-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `90f191a5aa52531f5b3befca963225bc3f918350`
+- **Generated:** `2026-12-25T12:26:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `60c18a08c7ac5caeab9ee9dea950931f41566029`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `60c18a0` — feat(MT-185): unify Gravity-Glove/UI aim ray, lock mid-wave B/Y, shop auto-holster, plank nail halos & unstripped belt mesh
+- **Commit SHA:** `60c18a08c7ac5caeab9ee9dea950931f41566029`
+- **Timestamp:** `2026-12-25T12:26:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  17 +-
+ ...iedLaserShopHolsterAndNailHaloQAVerification.cs | 272 +++++++++++++++++++
+ ...serShopHolsterAndNailHaloQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  29 +++
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       |   7 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 288 +++++++++++++++++++--
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 140 ++++++++--
+ 7 files changed, 707 insertions(+), 48 deletions(-)
+```
 
 ### `90f191a` — feat(MT-184): upright off-axis planar mirror frustum, roomOriginRoot shop alignment, batched Lobby cabinets & 1.10m WindowSafetyZone gate
 - **Commit SHA:** `90f191a5aa52531f5b3befca963225bc3f918350`
@@ -760,15 +776,5 @@
  .../Assets/_Project/Shaders/ComicHorrorToon.shader | 270 +++++++++++-
  .../_Project/Shaders/PortalVistaStencilFog.shader  |  23 +-
  6 files changed, 767 insertions(+), 27 deletions(-)
-```
-
-### `25419a7` — chore(backlog): seed MT-173..MT-175 Quest 3S Passthrough MR visual polish batch
-- **Commit SHA:** `25419a726ba4e64b923f57e545483799586eda5c`
-- **Timestamp:** `2026-12-25T06:17:01-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
 ```
 

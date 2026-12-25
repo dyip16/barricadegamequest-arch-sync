@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `90f191a5aa52531f5b3befca963225bc3f918350`
-> - **Generated Timestamp:** `2026-12-25T12:19:16-05:00`
+> - **Parent Private Commit:** `60c18a08c7ac5caeab9ee9dea950931f41566029`
+> - **Generated Timestamp:** `2026-12-25T12:26:26-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -284,7 +284,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`252` Scripts)
+### 2.2 Complete C# Script API Specifications (`253` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1170,6 +1170,14 @@ EditorBuildSettings:
   - `public static class MT184UprightMirrorAlignedShopAndLobbyBudgetQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-184 (Upright Mirror, Aligned Shop & <120 Lobby Budget)")] public static void RunQAGateMT184()`
+
+#### `Assets/_Project/Editor/MT185UnifiedLaserShopHolsterAndNailHaloQAVerification.cs` (273 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT185UnifiedLaserShopHolsterAndNailHaloQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-185 (Unified Laser, Shop Auto-Holster & Nail Halo)")] public static void RunQAGateMT185()`
 
 #### `Assets/_Project/Editor/MT18BonusObjectivesVerification.cs` (728 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3866,7 +3874,7 @@ EditorBuildSettings:
   - `public void ReturnAllActiveNails()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (3084 lines)
+#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (3113 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -5915,7 +5923,7 @@ EditorBuildSettings:
   - `public float GetNormalizedFingerCurl(int fingerIndex)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (700 lines)
+#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (703 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -5954,6 +5962,7 @@ EditorBuildSettings:
   - `public bool IsAnyHandHoveringUI { get; }`
 - **Public / Protected / Internal Methods:**
   - `public bool IsHandHoveringUI(bool isLeft)`
+  - `public bool IsHandBeamVisible(bool isLeft)`
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public bool EvaluateHandPointerForTest(Transform handTf, CrossPlatformVRInput input, bool isLeft, float dt)`
   - `public static bool IsCandidateAllowedByActiveModal(Collider col)`
@@ -6883,7 +6892,7 @@ EditorBuildSettings:
   - `public bool IsPointInsideAllowedPlayspace(Vector3 worldPoint)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/VRHandGrabber.cs` (1626 lines)
+#### `Assets/_Project/Scripts/XR/VRHandGrabber.cs` (1876 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**
@@ -6898,6 +6907,7 @@ EditorBuildSettings:
   - `public LayerMask grabMask = ~0`
   - `public VRWaistToolbeltHolsterSystem waistHolsterSystem`
   - `[HideInInspector] public ulong localClientIdOverride = ulong.MaxValue`
+  - `public const float PlankNailHaloProximityMeters = 0.28f`
   - `public static readonly List<VRHandGrabber> AllActiveHands = new List<VRHandGrabber>(4)`
   - `public GameObject HeldItemRoot { get; }`
   - `public VRWeaponInstance HeldWeapon { get; }`
@@ -6911,12 +6921,20 @@ EditorBuildSettings:
   - `public Vector3 TipWorldVelocity { get; }`
   - `public FireExtinguisherTool HeldExtinguisher { get; }`
   - `public float CurrentHeldBarrelPushbackMeters { get; }`
+  - `public bool IsPsychicLaserVisible { get; }`
+  - `public Ray LastPsychicAimRay { get; private set; }`
+  - `public int ActiveNailTargetHaloCount { get; private set; }`
+  - `public bool IsGrabSchemeCycleBlockedByActiveWave { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static bool IsGameObjectCurrentlyHeld(GameObject go)`
   - `public ulong ResolveLocalClientId()`
   - `public VRWaistToolbeltHolsterSystem ResolveEffectiveWaistHolster()`
   - `public void ApplyHeldLockedWorldPose()`
+  - `public bool TryCycleGrabScheme()`
   - `public void CycleGrabScheme()`
+  - `public Ray GetUnifiedAimRay()`
+  - `public void EvaluatePsychicLaserForTest()`
+  - `public void EvaluatePlankNailTargetHalos()`
   - `public bool TryGrabItem(GameObject itemGo, Vector3 grabPoint)`
   - `public bool TryGrabForegrip(VRWeaponInstance weapon)`
   - `public bool TryWhackWornFaceProxy(Vector3 handWorldPos, Vector3 swingVelocity)`
@@ -7143,7 +7161,7 @@ EditorBuildSettings:
   - `public void ApplyCompositedOverlay()`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs` (1695 lines)
+#### `Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs` (1795 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**
@@ -7154,6 +7172,7 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `[Header("Tracked References")] public Transform headCamera`
   - `public Transform visualBeltMeshRoot`
+  - `[Tooltip("MT-185: Direct serialized tactical belt mesh prefab so Android IL2CPP builds never strip the waist-belt mesh.")] public GameObject beltMeshPrefab`
   - `[Tooltip("Optional explicit owner rig for remote teammates & simulator bots; auto-resolved from parent CoLocatedPlayerRig.")] public CoLocatedPlayerRig ownerPlayerRig`
   - `[Header("Player Belt & Height Sizing (Imperial Inches)")] [Range(24f, 56f)] [Tooltip("Waist circumference in inches (scales belt mesh and radial holster distance).")] public float beltWaistInches = 34f`
   - `[Range(14f, 36f)] [Tooltip("Vertical drop from headset eye-level down to player's hips in inches (supports kids, seated, and tall adults).")] public float beltDropFromHeadInches = 24f`
@@ -7182,6 +7201,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static VRWaistToolbeltHolsterSystem GetActiveLocalBelt()`
   - `public bool IsSlotDrawBlockedInLobby(int slotIndex)`
+  - `public GameObject EnsureVisualBeltMeshInitialized()`
   - `public int GetLeftHolsterSlotIndex()`
   - `public int FindAnyEmptySlotPreferring(int preferredSlotIndex)`
   - `public bool IsSlotOccupied(int slotIndex)`
