@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T00:59:38-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `51cefee649a7243efdd6e66ab60bd7ca52c56472`
+- **Generated:** `2026-12-25T01:31:20-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c595da8e4a74d33540de298139fd04a603a9513b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,58 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c595da8` — feat(mr): retire ProceduralVRRoomGenerator, wire Host Pod 4-style frame cycler & MR room-volume acoustics (MT-165)
+- **Commit SHA:** `c595da8e4a74d33540de298139fd04a603a9513b`
+- **Timestamp:** `2026-12-25T01:31:16-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    9 +-
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |   20 +-
+ .../Editor/HardeningBatchCQAVerification.cs        |   17 +-
+ .../Editor/HardeningBatchHQAVerification.cs        |  738 +-----
+ ...roceduralVRPurgeAndFrameCyclerQAVerification.cs |  532 +++++
+ ...uralVRPurgeAndFrameCyclerQAVerification.cs.meta |    2 +
+ .../MT19SpatialAudioAndOcclusionVerification.cs    |   58 +-
+ .../MT31InteriorLightingAndWiringQAVerification.cs |  385 +--
+ ...lushBarricadeAndFragileCautionQAVerification.cs |  328 +--
+ ...salBarricadeAndInteriorArchwayQAVerification.cs |  700 +-----
+ .../Editor/MT51ProceduralShadowsQAVerification.cs  |   49 +-
+ .../MT52FlushBarricadeNailsQAVerification.cs       |   30 +-
+ ...55FlatPlanksAndSillFreeWindowsQAVerification.cs |  382 +--
+ .../MT56StarterFurnitureStagingQAVerification.cs   |  110 +-
+ ...MT58GameOverBoardWallClearanceQAVerification.cs |   72 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       |   67 +-
+ ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |    3 -
+ .../MT73MRHolographicHazardTunnelQAVerification.cs |    3 -
+ ...97MRMultiRoomHallwayNavigationQAVerification.cs |    4 +-
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |   92 +-
+ .../_Project/Editor/PlayspaceThemeScreenshotter.cs |  128 +-
+ .../Editor/ValveIndexProjectConfigurator.cs        |    5 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    |   22 -
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |    7 +-
+ .../Audio/EnvironmentAcousticsController.cs        |  562 ++---
+ .../Scripts/Gameplay/BonusObjectiveManager.cs      |   11 +-
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |   49 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  101 +-
+ .../_Project/Scripts/Gameplay/LobbyHubManager.cs   |  112 +-
+ .../Gameplay/LobbyInteractivePanelsController.cs   |   13 +-
+ .../Gameplay/MainGameplayMatchController.cs        |  354 +--
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |    5 +-
+ .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    |   94 +-
+ .../_Project/Scripts/Gameplay/WaveManager.cs       |  101 +-
+ .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |   28 +-
+ .../Scripts/XR/MRPortalFrameMaterialCatalog.cs     |   12 +
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  444 +++-
+ .../_Project/Scripts/XR/PlayspaceModeManager.cs    |    7 -
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |    4 +-
+ .../Scripts/XR/ProceduralVRRoomGenerator.cs        | 2454 --------------------
+ .../Scripts/XR/ProceduralVRRoomGenerator.cs.meta   |    2 -
+ .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |   34 +-
+ .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |   16 -
+ 43 files changed, 2025 insertions(+), 6141 deletions(-)
+```
 
 ### `51cefee` — feat(mr-portals): MT-164 repurpose 4 2048x2048 trim palettes with 2.0m world-UVs onto MR portal frames
 - **Commit SHA:** `51cefee649a7243efdd6e66ab60bd7ca52c56472`
@@ -297,23 +349,5 @@
  .../Scripts/XR/MRNativeSpaceSetupController.cs     | 151 ++++++++-
  .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 364 +++++++++++++++++++--
  6 files changed, 829 insertions(+), 43 deletions(-)
-```
-
-### `c234556` — feat(vistas): implement MT-158 stencil-masked 10ft-opaque Moody Grey Pine & Demonic Breach Portal exterior vistas
-- **Commit SHA:** `c234556f19fdab96671885016a5bb966fd4afc2d`
-- **Timestamp:** `2026-12-24T19:25:03-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- ...T158PortalExteriorVistasAndFogQAVerification.cs | 451 +++++++++++++
- ...ortalExteriorVistasAndFogQAVerification.cs.meta |   2 +
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 736 ++++++++++++++++++++-
- .../Scripts/XR/ProceduralVRRoomGenerator.cs        |   7 +
- .../_Project/Scripts/XR/RoomPortalManager.cs       | 137 ++--
- .../_Project/Shaders/PortalVistaStencilFog.shader  | 197 ++++++
- .../Shaders/PortalVistaStencilFog.shader.meta      |   9 +
- unity/ProjectSettings/GraphicsSettings.asset       |   1 +
- 9 files changed, 1488 insertions(+), 60 deletions(-)
 ```
 

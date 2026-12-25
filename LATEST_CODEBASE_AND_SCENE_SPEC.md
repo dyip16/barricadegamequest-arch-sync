@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `51cefee649a7243efdd6e66ab60bd7ca52c56472`
-> - **Generated Timestamp:** `2026-12-25T00:59:38-05:00`
+> - **Parent Private Commit:** `c595da8e4a74d33540de298139fd04a603a9513b`
+> - **Generated Timestamp:** `2026-12-25T01:31:20-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -377,7 +377,7 @@ EditorBuildSettings:
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
 
-#### `Assets/_Project/Editor/ChaosPlayspaceAndNetworkScenarios.cs` (822 lines)
+#### `Assets/_Project/Editor/ChaosPlayspaceAndNetworkScenarios.cs` (816 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -513,7 +513,7 @@ EditorBuildSettings:
   - `public static void RunAllChecks()`
   - `public static void RunQAGateHB()`
 
-#### `Assets/_Project/Editor/HardeningBatchCQAVerification.cs` (616 lines)
+#### `Assets/_Project/Editor/HardeningBatchCQAVerification.cs` (607 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -558,9 +558,9 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Hardening Batch G + G.1 + G.2 Verification (QA Gate HG3)", false, 68)] public static void RunAllChecks()`
 
-#### `Assets/_Project/Editor/HardeningBatchHQAVerification.cs` (744 lines)
+#### `Assets/_Project/Editor/HardeningBatchHQAVerification.cs` (32 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Key Imports:** `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class HardeningBatchHQAVerification`
 - **Public / Protected / Internal Methods:**
@@ -576,7 +576,7 @@ EditorBuildSettings:
   - `public static void RunAllChecks()`
   - `public static void RunQAGateHP()`
 
-#### `Assets/_Project/Editor/MainGameplaySceneBuilder.cs` (3195 lines)
+#### `Assets/_Project/Editor/MainGameplaySceneBuilder.cs` (3119 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`, `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -945,6 +945,15 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-164 (4-Style 2048x2048 Textured MR Portal Frames)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT164()`
 
+#### `Assets/_Project/Editor/MT165ProceduralVRPurgeAndFrameCyclerQAVerification.cs` (533 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT165ProceduralVRPurgeAndFrameCyclerQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-165 (ProceduralVR Purge, Host Pod Frame Cycler & MR Volume Acoustics)")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT165()`
+
 #### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (657 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
@@ -987,7 +996,7 @@ EditorBuildSettings:
   - `internal static void CleanupTempBonusPrefab()`
 - **Lifecycle Hooks Implemented:** `Update`, `Start`
 
-#### `Assets/_Project/Editor/MT19SpatialAudioAndOcclusionVerification.cs` (306 lines)
+#### `Assets/_Project/Editor/MT19SpatialAudioAndOcclusionVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1034,29 +1043,29 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA/Run Suite 9 — Architecture & Performance Guard (MT-23)")] public static void RunFromMenu()`
   - `public static void RunSuite9ArchitectureAndPerformanceGuard()`
 
-#### `Assets/_Project/Editor/MT31InteriorLightingAndWiringQAVerification.cs` (391 lines)
+#### `Assets/_Project/Editor/MT31InteriorLightingAndWiringQAVerification.cs` (32 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Key Imports:** `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class MT31InteriorLightingAndWiringQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-31 (Full-VR Interior Lighting & Wiring)", false, 231)] public static void RunQAGateMT31()`
+  - `public static void RunQAGateMT31()`
 
-#### `Assets/_Project/Editor/MT32FlushBarricadeAndFragileCautionQAVerification.cs` (338 lines)
+#### `Assets/_Project/Editor/MT32FlushBarricadeAndFragileCautionQAVerification.cs` (44 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class MT32FlushBarricadeAndFragileCautionQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-32 (Flush Barricades & MR FRAGILE Caution)", false, 232)] public static void RunQAGateMT32()`
+  - `public static void RunQAGateMT32()`
 
-#### `Assets/_Project/Editor/MT33UniversalBarricadeAndInteriorArchwayQAVerification.cs` (691 lines)
+#### `Assets/_Project/Editor/MT33UniversalBarricadeAndInteriorArchwayQAVerification.cs` (71 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Key Imports:** `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class MT33UniversalBarricadeAndInteriorArchwayQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-33 (Universal Barricade & Interior Archway AI)")] public static void RunQAGateMT33()`
+  - `public static void RunQAGateMT33()`
 
 #### `Assets/_Project/Editor/MT34TheatricalSpotlightAndCabinRevealQAVerification.cs` (303 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1221,7 +1230,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-47 — Shop & Game Over VIP Radios")] public static void RunFromMenu()`
   - `public static void RunQAGateMT47()`
 
-#### `Assets/_Project/Editor/MT51ProceduralShadowsQAVerification.cs` (388 lines)
+#### `Assets/_Project/Editor/MT51ProceduralShadowsQAVerification.cs` (401 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1229,7 +1238,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Procedural Multi-Room Cast Shadows Verification (QA Gate MT-51)", false, 251)] public static void RunQAGateMT51()`
 
-#### `Assets/_Project/Editor/MT52FlushBarricadeNailsQAVerification.cs` (268 lines)
+#### `Assets/_Project/Editor/MT52FlushBarricadeNailsQAVerification.cs` (288 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1259,15 +1268,15 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Verification/Run QA Gate MT-54 (Holster Back Alignment)", false, 254)] public static void RunQAGateMT54()`
 
-#### `Assets/_Project/Editor/MT55FlatPlanksAndSillFreeWindowsQAVerification.cs` (388 lines)
+#### `Assets/_Project/Editor/MT55FlatPlanksAndSillFreeWindowsQAVerification.cs` (58 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Key Imports:** `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class MT55FlatPlanksAndSillFreeWindowsQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Verification/Run QA Gate MT-55 (Flat Planks & Sill-Free Windows)", false, 255)] public static void RunQAGateMT55()`
+  - `public static void RunQAGateMT55()`
 
-#### `Assets/_Project/Editor/MT56StarterFurnitureStagingQAVerification.cs` (367 lines)
+#### `Assets/_Project/Editor/MT56StarterFurnitureStagingQAVerification.cs` (423 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1275,7 +1284,7 @@ EditorBuildSettings:
   - `MT56StarterFurnitureStagingQAVerification.private struct SeedScenario`
 - **Public / Serialized Fields & Properties:**
   - `public int seed`
-  - `public VRRoomTheme theme`
+  - `public MRPortalFrameStyle frameStyle`
   - `public int playerCount`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Verification/Run QA Gate MT-56 (Staged Starter Furniture)", false, 256)] public static void RunQAGateMT56()`
@@ -1288,7 +1297,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Pre-Lobby Spotlight Shadow & Blackout Verification (QA Gate MT-57)", false, 257)] public static void RunQAGateMT57()`
 
-#### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (863 lines)
+#### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (889 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1296,7 +1305,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Game Over Wall Clearance Verification (QA Gate MT-58)", false, 258)] public static void RunQAGateMT58()`
 
-#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1921 lines)
+#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1948 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1330,7 +1339,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-64 (Glove Bounds & Belt Hover Polish)")] public static void RunQAGateMT64()`
 
-#### `Assets/_Project/Editor/MT65MRHazardBoxAndVisibleRadioTuneQAVerification.cs` (604 lines)
+#### `Assets/_Project/Editor/MT65MRHazardBoxAndVisibleRadioTuneQAVerification.cs` (601 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1414,7 +1423,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-69 (Custom Comic-Horror Fonts & Outlined Occluded3DText)", false, 269)] public static void RunFromMenu()`
   - `public static void RunQAGateMT69()`
 
-#### `Assets/_Project/Editor/MT73MRHolographicHazardTunnelQAVerification.cs` (581 lines)
+#### `Assets/_Project/Editor/MT73MRHolographicHazardTunnelQAVerification.cs` (578 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1508,13 +1517,13 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-97 (MR Multi-Room & Hallway Navigation)")] public static void RunQAGateMT97()`
 
-#### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (136 lines)
+#### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (18 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.XR`
 - **Types:**
   - `public static class PlayspaceThemeScreenshotter`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Capture 4 Playspace Theme Screenshots", false, 72)] public static void CaptureAllPlayspaceThemes()`
+  - `public static void CaptureAllPlayspaceThemes()`
 
 #### `Assets/_Project/Editor/QuestAndroidManifestPostProcessor.cs` (159 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1581,7 +1590,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static void RunAllFinalChecks()`
 
-#### `Assets/_Project/Editor/ValveIndexProjectConfigurator.cs` (213 lines)
+#### `Assets/_Project/Editor/ValveIndexProjectConfigurator.cs` (210 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features.Interactions`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1725,7 +1734,7 @@ EditorBuildSettings:
   - `public void DestroyAnimGraph()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (3872 lines)
+#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (3871 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2170,14 +2179,14 @@ EditorBuildSettings:
   - `public void PlayMiniShriek(Vector3 worldPos)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Audio/EnvironmentAcousticsController.cs` (635 lines)
+#### `Assets/_Project/Scripts/Audio/EnvironmentAcousticsController.cs` (465 lines)
 - **Namespace:** `BarricadeGameQuest.Audio`
-- **Key Imports:** `BarricadeGameQuest.XR`
+- **Key Imports:** `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Types:**
   - `[Serializable] public struct AcousticReverbProfile`
   - `public class EnvironmentAcousticsController : MonoBehaviour`
 - **Enums:**
-  - `public enum AcousticEnvironmentType { DryPassthrough = 0, CabinLivingRoom = 1, SuburbanLivingRoom = 2, BasementBunker = 3, WarehouseGarage = 4, ExteriorYard = 5 }`
+  - `public enum AcousticEnvironmentType { DryPassthrough = 0 }`
 - **Events:**
   - `public event Action<AcousticEnvironmentType> OnAcousticEnvironmentChanged`
 - **Public / Serialized Fields & Properties:**
@@ -2197,32 +2206,27 @@ EditorBuildSettings:
   - `[Range(0f, 100f)] public float density`
   - `public static EnvironmentAcousticsController Instance { get; private set; }`
   - `[Header("Scene References (Auto-Resolved if Unassigned)")] public PlayspaceModeManager playspaceModeManager`
-  - `public ProceduralVRRoomGenerator vrRoomGenerator`
-  - `[Header("Default Full-VR Lobby Space (Cabin Living Room)")] public AcousticEnvironmentType defaultFullVREnvironment = AcousticEnvironmentType.CabinLivingRoom`
-  - `public Vector3 defaultLobbyRoomCenter = new Vector3(0f, 1.75f, 0f)`
-  - `public Vector3 defaultLobbyRoomSize = new Vector3(12.0f, 3.5f, 10.0f)`
-  - `[Header("Crossfade & Exterior Detection")] [Tooltip("Seconds to smoothly blend reverb/echo parameters when switching rooms or leaning outside.")] [SerializeField] private float blendDuration = 0.45f`
-  - `[Tooltip("Extra margin (meters) outside interior walls before transitioning to ExteriorYard acoustics.")] [SerializeField] private float exteriorMargin = 0.25f`
-  - `[Header("Runtime State (Read-Only)")] [SerializeField] private AcousticEnvironmentType activeInteriorEnvironment = AcousticEnvironmentType.CabinLivingRoom`
-  - `[SerializeField] private AcousticEnvironmentType activeEnvironment = AcousticEnvironmentType.DryPassthrough`
-  - `[SerializeField] private bool isListenerOutside`
-  - `[SerializeField] private bool hasManualOverride`
-  - `[SerializeField] private AcousticEnvironmentType manualOverrideEnvironment = AcousticEnvironmentType.CabinLivingRoom`
+  - `[Header("Crossfade Tuning")] [Tooltip("Seconds to smoothly blend subtle early-reflection sizing when a new MR RoomAnchorProfile loads.")] [SerializeField] private float blendDuration = 0.35f`
+  - `[Header("Runtime State (Read-Only)")] [SerializeField] private AcousticEnvironmentType activeEnvironment = AcousticEnvironmentType.DryPassthrough`
+  - `[SerializeField] private float activeRoomFloorAreaSqMeters`
+  - `[SerializeField] private float activeCeilingHeightMeters`
+  - `[SerializeField] private float activeRoomVolumeCubicMeters`
   - `public AcousticEnvironmentType ActiveEnvironment { get; }`
-  - `public AcousticEnvironmentType ActiveInteriorEnvironment { get; }`
   - `public AcousticReverbProfile ActiveReverbProfile { get; }`
+  - `public float ActiveRoomFloorAreaSqMeters { get; }`
+  - `public float ActiveCeilingHeightMeters { get; }`
+  - `public float ActiveRoomVolumeCubicMeters { get; }`
   - `public bool IsReverbActive { get; }`
   - `public bool IsMetaXRSpatializerActive { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static AcousticReverbProfile Lerp(in AcousticReverbProfile a, in AcousticReverbProfile b, float t)`
   - `public void ApplyTo(AudioReverbZone zone)`
+  - `public void ApplyMRRoomProfile(RoomAnchorProfile profile, bool immediate = true)`
+  - `public void ClearExplicitMRRoomProfile(bool immediate = false)`
   - `public void RefreshFromCurrentState(bool immediate = false)`
-  - `public void SetEnvironmentOverride(AcousticEnvironmentType environment, bool immediate = false)`
-  - `public void ClearEnvironmentOverride(bool immediate = false)`
-  - `public void SetInteriorRoomBounds(Vector3 center, Vector3 size)`
-  - `public static AcousticEnvironmentType MapThemeToAcoustics(VRRoomTheme theme)`
-  - `public static AcousticReverbProfile GetProfile(AcousticEnvironmentType env)`
-- **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `Start`, `Update`
+  - `public static AcousticReverbProfile ComputeRoomVolumeEarlyReflectionProfile( RoomAnchorProfile profile, out float totalAreaSqMeters, out float weightedCeilingMeters, out float totalVolumeCubicMeters, out Vector3 centroid)`
+  - `public static AcousticReverbProfile GetDryPassthroughBaselineProfile()`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Start`, `Update`
 
 #### `Assets/_Project/Scripts/Audio/VIPRadioInteractiveTuner.cs` (937 lines)
 - **Namespace:** `BarricadeGameQuest.Audio`
@@ -2656,7 +2660,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public void EvaluateGaps()`
 
-#### `Assets/_Project/Scripts/Gameplay/BonusObjectiveManager.cs` (1375 lines)
+#### `Assets/_Project/Scripts/Gameplay/BonusObjectiveManager.cs` (1368 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2867,7 +2871,7 @@ EditorBuildSettings:
   - `public static GameObject CreateFallbackModularCrate(Vector3 position, GameObject[] furniturePool)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (2547 lines)
+#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (2514 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3016,7 +3020,7 @@ EditorBuildSettings:
   - `public void RefreshDisplay(LeaderboardDatabase db)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (3495 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (3572 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3079,6 +3083,9 @@ EditorBuildSettings:
   - `public static Vector3 GetStationReadableForwardXZ(Transform station)`
   - `public World3DPushButton GetPodRealignMRButton(ulong clientId)`
   - `public World3DPushButton GetPodRescanSpaceButton(ulong clientId)`
+  - `public World3DPushButton GetPodFrameStyleButton(ulong clientId)`
+  - `public World3DPushButton GetHostFrameStyleButton()`
+  - `public MRPortalFrameStyle CycleHostPortalFrameStyleFromPod()`
   - `public TextMesh GetPodRearNameplateText(ulong clientId)`
   - `public bool TriggerHostRescanSpaceFromPod()`
   - `public Transform GetPodTransformBySlot(int slotIndex)`
@@ -3137,9 +3144,9 @@ EditorBuildSettings:
   - `public void RestoreLobbyStations()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyHubManager.cs` (285 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyHubManager.cs` (323 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
+- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class LobbyHubManager : MonoBehaviour`
 - **Enums:**
@@ -3150,7 +3157,7 @@ EditorBuildSettings:
   - `public event Action<int> OnSharedVisualModeChanged`
   - `public event Action<FriendlyFireMode> OnFriendlyFireModeChanged`
   - `public event Action<MatchDifficulty> OnDifficultyChanged`
-  - `public event Action<VRRoomTheme> OnVRRoomThemeChanged`
+  - `public event Action<MRPortalFrameStyle> OnPortalFrameStyleChanged`
   - `public event Action OnReturnedToLobby`
   - `public event Action<ulong> OnPlayerRegistered`
   - `public event Action<ulong> OnPlayerUnregistered`
@@ -3158,7 +3165,7 @@ EditorBuildSettings:
   - `public static LobbyHubManager Instance { get; private set; }`
   - `[Header("Lobby Settings (Host-Controlled)")] public MatchDifficulty difficulty = MatchDifficulty.Standard`
   - `public FriendlyFireMode friendlyFireMode = FriendlyFireMode.None`
-  - `public VRRoomTheme selectedVRRoomTheme = VRRoomTheme.Cabin`
+  - `public MRPortalFrameStyle selectedPortalFrameStyle = MRPortalFrameStyle.CabinTimber`
   - `[Range(0, 2)] public int sharedVisualMode = 0`
   - `public string selectedRoomProfileId = "default_living_room"`
   - `public float startCountdownSeconds = 5f`
@@ -3177,9 +3184,12 @@ EditorBuildSettings:
   - `public FriendlyFireMode CycleFriendlyFireMode()`
   - `public void SetDifficulty(MatchDifficulty diff)`
   - `public MatchDifficulty CycleDifficulty()`
-  - `public void SetVRRoomTheme(VRRoomTheme theme)`
-  - `public VRRoomTheme CycleVRRoomTheme()`
-  - `public static string GetVRRoomThemeDisplayLabel(VRRoomTheme theme)`
+  - `public void SetPortalFrameStyle(MRPortalFrameStyle style)`
+  - `public MRPortalFrameStyle CyclePortalFrameStyle()`
+  - `internal void SyncFromReplicatedFrameStyle(MRPortalFrameStyle style)`
+  - `internal static void ApplyPortalFrameStyleToAllPortalManagers(MRPortalFrameStyle style)`
+  - `public static string GetPortalFrameStyleButtonLabel(MRPortalFrameStyle style)`
+  - `public static string GetPortalFrameStyleDisplayLabel(MRPortalFrameStyle style)`
   - `public bool IsPlayerReady(ulong clientId)`
   - `public void LaunchMatchNow()`
   - `public void ReturnToLobby()`
@@ -3188,7 +3198,7 @@ EditorBuildSettings:
   - `public Vector2 GetNegotiatedPlayspaceBounds()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `Start`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyInteractivePanelsController.cs` (960 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyInteractivePanelsController.cs` (957 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3270,7 +3280,7 @@ EditorBuildSettings:
   - `public static int CountStaleEntries()`
   - `public static void RegisterDetachedPart(NailableObject part)`
 
-#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2759 lines)
+#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2581 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3282,7 +3292,6 @@ EditorBuildSettings:
   - `public GameObject lobbyFoldableStationsRoot`
   - `public GameObject hostControlBoardRoot`
   - `public GameObject lobbyHeroTitleCard`
-  - `public ProceduralVRRoomGenerator proceduralRoomGenerator`
   - `public Vector3 lobbySpawnPosition = new Vector3(0f, 0f, -2.5f)`
   - `public Vector2 lobbyTeleportBoundsHalfXZ = new Vector2(5.30f, 4.60f)`
   - `public Vector2 lobbyHeadClampBoundsHalfXZ = new Vector2(5.42f, 4.72f)`
@@ -3720,7 +3729,7 @@ EditorBuildSettings:
   - `public void ReturnAllActiveNails()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2988 lines)
+#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2987 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4337,7 +4346,7 @@ EditorBuildSettings:
   - `public void EvaluateAtTime(float t)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/VirtualFurnitureSpawner.cs` (1130 lines)
+#### `Assets/_Project/Scripts/Gameplay/VirtualFurnitureSpawner.cs` (1170 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4377,10 +4386,11 @@ EditorBuildSettings:
   - `public void SetMRFloorPolygonConstraint(IReadOnlyList<Vector2> polygonXZ)`
   - `public void ClearMRFloorPolygonConstraint()`
   - `public void ClearSpawnedFurniture()`
-  - `public int SpawnStarterPlayspaceFurniture( int matchSeed, VRRoomTheme theme, int playerCount, IReadOnlyList<Vector3> occupiedKeepOutPoints = null)`
+  - `public int SpawnStarterPlayspaceFurniture( RoomAnchorProfile profile, int matchSeed, MRPortalFrameStyle frameStyle = MRPortalFrameStyle.CabinTimber, int playerCount = 1, IReadOnlyList<Vector3> occupiedKeepOutPoints = null)`
+  - `public int SpawnStarterPlayspaceFurniture( int matchSeed, MRPortalFrameStyle frameStyle, int playerCount, IReadOnlyList<Vector3> occupiedKeepOutPoints = null)`
   - `public void SpawnWaveFurniture(int countOverride = -1)`
 
-#### `Assets/_Project/Scripts/Gameplay/WaveManager.cs` (1036 lines)
+#### `Assets/_Project/Scripts/Gameplay/WaveManager.cs` (1093 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4394,12 +4404,13 @@ EditorBuildSettings:
   - `public NetworkVariable<double> NetPhaseEndServerTime = new NetworkVariable<double>(0.0)`
   - `public NetworkVariable<int> NetActiveSpawnPortalCount = new NetworkVariable<int>(1)`
   - `public NetworkVariable<int> NetMatchRoomSeed = new NetworkVariable<int>(0)`
-  - `public NetworkVariable<int> NetMatchRoomTheme = new NetworkVariable<int>((int)VRRoomTheme.Cabin)`
+  - `public NetworkVariable<int> NetMatchRoomTheme = new NetworkVariable<int>((int)MRPortalFrameStyle.CabinTimber)`
   - `public NetworkVariable<Vector2> NetNegotiatedRoomSize = new NetworkVariable<Vector2>(new Vector2(5.5f, 4.8f))`
   - `public NetworkVariable<int> NetMatchPlayerCount = new NetworkVariable<int>(1)`
   - `public NetworkVariable<int> NetShopReadyVoteCount = new NetworkVariable<int>(0)`
   - `public NetworkVariable<int> NetShopRequiredVoteCount = new NetworkVariable<int>(1)`
 - **NGO RPC Contracts:**
+  - `[ServerRpc(RequireOwnership = false)] public void SetAuthoritativePortalFrameStyleServerRpc(int styleInt)`
   - `[ServerRpc(RequireOwnership = false)] public void SetPlayerShopReadyServerRpc(bool ready, ServerRpcParams rpcParams = default)`
   - `[ClientRpc] private void BroadcastMatchHighlightsClientRpc(string payloadJson)`
   - `[ServerRpc(RequireOwnership = false)] public void SkipPrepServerRpc(ServerRpcParams rpcParams = default)`
@@ -4417,6 +4428,7 @@ EditorBuildSettings:
   - `public event Action OnSpawnWave1FreeFurniture`
   - `public event Action OnGameOver`
   - `public event Action<int, int> OnShopReadyVotesChanged`
+  - `public event Action<MRPortalFrameStyle> OnPortalFrameStyleChanged`
 - **Public / Serialized Fields & Properties:**
   - `public float watercoolerWeight`
   - `public float squirtsWeight`
@@ -4436,7 +4448,7 @@ EditorBuildSettings:
   - `public float PhaseTimeRemaining { get; private set; }`
   - `public int ActiveSpawnPortalCount { get; private set; } = 1`
   - `public int ActiveMatchRoomSeed { get; private set; }`
-  - `public VRRoomTheme ActiveMatchRoomTheme { get; private set; } = VRRoomTheme.Cabin`
+  - `public MRPortalFrameStyle ActivePortalFrameStyle { get; private set; } = MRPortalFrameStyle.CabinTimber`
   - `public Vector2 ActiveNegotiatedRoomSize { get; private set; } = new Vector2(5.5f, 4.8f)`
   - `public int ActiveMatchPlayerCount { get; private set; } = 1`
   - `public int ShopReadyVoteCount { get; }`
@@ -4449,7 +4461,8 @@ EditorBuildSettings:
   - `public override void OnDestroy()`
   - `public override void OnNetworkSpawn()`
   - `public override void OnNetworkDespawn()`
-  - `public void ConfigureAuthoritativeMatchRoomBlueprint(int seed, VRRoomTheme theme, Vector2 negotiatedSize, int playerCount = 1)`
+  - `public void SetAuthoritativePortalFrameStyle(MRPortalFrameStyle frameStyle)`
+  - `public void ConfigureAuthoritativeMatchRoomBlueprint(int seed, MRPortalFrameStyle frameStyle, Vector2 negotiatedSize, int playerCount = 1)`
   - `public double GetCurrentServerTimeSeconds()`
   - `public void BeginMatch(int connectedPlayerCount = -1)`
   - `public void SetPlayerShopReady(ulong clientId, bool ready)`
@@ -5799,7 +5812,7 @@ EditorBuildSettings:
   - `public static DevRoomWorldButton Create( Transform parent, string name, string label, Vector3 localPos, Vector3 localScale, Color color, Action onClick, float charSize = 0.013f, int fontSize = 32)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/HeadClipFadeBlocker.cs` (331 lines)
+#### `Assets/_Project/Scripts/XR/HeadClipFadeBlocker.cs` (305 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -5813,7 +5826,6 @@ EditorBuildSettings:
   - `public float instantBlackoutOutsideMeters = 0.14f`
   - `public Vector2 cabinLobbyMinXZ = new Vector2(-5.48f, -4.78f)`
   - `public Vector2 cabinLobbyMaxXZ = new Vector2(5.48f, 4.78f)`
-  - `public ProceduralVRRoomGenerator proceduralRoomGenerator`
   - `public float CurrentFadeAlpha { get; private set; }`
   - `public bool IsHeadClipping { get; private set; }`
   - `public bool IsHeadOutsideInteriorSpace { get; private set; }`
@@ -6056,7 +6068,7 @@ EditorBuildSettings:
   - `public static Vector2 FindSafeInteriorPointXZ(IReadOnlyList<Vector2> poly, float minWallInset = 0.55f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/MRPortalFrameMaterialCatalog.cs` (287 lines)
+#### `Assets/_Project/Scripts/XR/MRPortalFrameMaterialCatalog.cs` (299 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -6083,6 +6095,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticCache()`
   - `public static string GetStyleDisplayName(MRPortalFrameStyle style)`
+  - `public static string GetStyleUpperButtonName(MRPortalFrameStyle style)`
   - `public static MRPortalFrameStyle NextStyle(MRPortalFrameStyle current)`
   - `public static void RegisterRuntimePalettes(MRPortalFramePaletteSet[] serializedSets)`
   - `public static MRPortalFramePaletteSet GetPalette(MRPortalFrameStyle style)`
@@ -6090,16 +6103,48 @@ EditorBuildSettings:
   - `public static MRPortalFramePaletteSet[] BuildCompletePaletteArray()`
   - `public static Texture GetPrimaryAlbedoTexture(Material mat)`
 
-#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (1655 lines)
+#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (2097 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`
 - **Types:**
+  - `[Serializable] public struct VRInteriorCell`
+  - `[Serializable] public struct VRInteriorDoorwayLink`
+  - `[Serializable] public struct VRInteriorWallSegment`
+  - `public sealed class VRMultiRoomFloorplan`
   - `public struct WallEdgeProjection`
   - `public class MRRoomBoundaryMeshBuilder : MonoBehaviour`
   - `MRRoomBoundaryMeshBuilder.public struct MRFloorObstacleFootprint2D`
   - `MRRoomBoundaryMeshBuilder.private struct PortalCutoutSpan`
   - `MRRoomBoundaryMeshBuilder.private struct NormalizedCellInfo`
+- **Enums:**
+  - `public enum VRRoomTheme { LivingRoom = 0, Cabin = 1, Warehouse = 2, Basement = 3 }`
 - **Public / Serialized Fields & Properties:**
+  - `public int cellId`
+  - `public bool isHallway`
+  - `public Rect boundsXZ`
+  - `public float floorY`
+  - `public float ceilingY`
+  - `public Vector2[] polygonXZ`
+  - `public Vector2 CenterXZ { get; }`
+  - `public int cellIdA`
+  - `public int cellIdB`
+  - `public Vector2 centerXZ`
+  - `public Vector2 axisXZ`
+  - `public float clearWidthMeters`
+  - `public int cellId`
+  - `public Vector3 startWorld`
+  - `public Vector3 endWorld`
+  - `public Vector3 inwardNormal`
+  - `public float lengthMeters`
+  - `public bool hasWindow`
+  - `public bool hasOpenDoorway`
+  - `public VRInteriorCell[] cells`
+  - `public VRInteriorDoorwayLink[] links`
+  - `public VRInteriorWallSegment[] interiorWalls`
+  - `public sbyte[,] nextHopCellTable`
+  - `public Rect totalEnvelopeXZ`
+  - `public int roomCount`
+  - `public int hallwayCount`
   - `public bool isValid`
   - `public int edgeIndex`
   - `public Vector3 edgeStart`
@@ -6163,6 +6208,16 @@ EditorBuildSettings:
   - `public bool isHallway`
   - `public float wallHeight`
 - **Public / Protected / Internal Methods:**
+  - `public bool ContainsPointXZ(Vector2 worldXZ, float margin = 0f)`
+  - `public int GetPrimarySpawnRoomCellIndex()`
+  - `public int FindContainingCellIndex(Vector2 worldXZ, float margin = 0f)`
+  - `public bool ContainsInteriorPointXZ(Vector2 worldXZ, float wallInsetMeters = 0f)`
+  - `public Vector2 ClampPointToNearestInteriorCellXZ(Vector2 worldXZ, float wallInsetMeters = 0.18f)`
+  - `public bool IsPointClearOfAllDoorwaysXZ(Vector2 worldXZ, float minClearanceMeters)`
+  - `public float ComputeMinDistanceToAnyDoorwayXZ(Vector2 worldXZ)`
+  - `public bool TryGetNextDoorwayWaypointXZ(Vector2 fromXZ, Vector2 toXZ, out Vector2 waypointXZ)`
+  - `public bool TryGetNextDoorwayLinkAndWaypointXZ( Vector2 fromXZ, Vector2 toXZ, ulong blockedLinkMask, out int linkIndex, out Vector2 waypointXZ)`
+  - `public int FindNearestOrContainingCellIndex(Vector2 worldXZ)`
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public static float ComputeSignedAreaXZ(IReadOnlyList<Vector2> poly)`
   - `public static List<Vector2> NormalizePolygonCCW(IReadOnlyList<Vector2> poly)`
@@ -6170,6 +6225,7 @@ EditorBuildSettings:
   - `public static bool IsPointInsidePolygonXZ(IReadOnlyList<Vector2> poly, Vector2 pt)`
   - `public static bool IsPointInsideAnyMappedCellXZ(RoomAnchorProfile profile, Vector2 ptXZ, int excludeCellIndex = -1)`
   - `public bool BuildFromProfile(RoomAnchorProfile profile, bool spawnLobbyExteriorZombies = true, bool syncPortalManager = true)`
+  - `public static VRMultiRoomFloorplan GetActiveNavigationFloorplan()`
   - `public static VRMultiRoomFloorplan CompileMRMultiRoomFloorplan(RoomAnchorProfile profile)`
   - `public void SpawnExteriorWindowZombiesForLobby(RoomAnchorProfile profile)`
   - `public void ClearExteriorWindowZombies()`
@@ -6286,7 +6342,7 @@ EditorBuildSettings:
   - `public void SetRoomDimming(float alpha)`
 - **Lifecycle Hooks Implemented:** `OnApplicationPause`, `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (189 lines)
+#### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (182 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`
 - **Types:**
@@ -6298,7 +6354,6 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public static PlayspaceModeManager Instance { get; private set; }`
   - `[Header("References")] public PassthroughAndDepthBootstrap passthroughBootstrap`
-  - `public ProceduralVRRoomGenerator vrRoomGenerator`
   - `[NonSerialized] public bool autoGenerateRoomOnFullVR = false`
   - `[Header("Runtime State (Read-Only)")] [SerializeField] private bool isPassthroughSupported`
   - `[SerializeField] private PlayspaceMode activeMode = PlayspaceMode.MixedReality`
@@ -6341,146 +6396,6 @@ EditorBuildSettings:
   - `public static float EvaluateVistaFogOpacity(float depthPastPortalMeters)`
   - `public static GameObject BuildOrUpdateExteriorVistaPocket( Transform portalRoot, PortalKind kind, Vector2 openingSizeMeters, List<Mesh> meshRegistry = null)`
   - `public static void DestroyVistaPocketChildMeshes(Transform pocketRoot, List<Mesh> meshRegistry = null)`
-
-#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (2455 lines)
-- **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
-- **Types:**
-  - `[Serializable] public struct VRPortalPlacement`
-  - `[Serializable] public struct VRInteriorCell`
-  - `[Serializable] public struct VRInteriorDoorwayLink`
-  - `[Serializable] public struct VRInteriorWallSegment`
-  - `public sealed class VRMultiRoomFloorplan`
-  - `[Serializable] public struct VRRoomBlueprint`
-  - `[Serializable] public class VRThemeMaterialSet`
-  - `public class ProceduralVRRoomGenerator : MonoBehaviour`
-  - `ProceduralVRRoomGenerator.private sealed class BatchGeometryBuilder`
-  - `ProceduralVRRoomGenerator.private struct CandidateExteriorWall`
-  - `ProceduralVRRoomGenerator.private struct WallOpening`
-- **Enums:**
-  - `public enum VRRoomTheme { LivingRoom = 0, Cabin = 1, Warehouse = 2, Basement = 3 }`
-- **Events:**
-  - `public event Action<VRRoomBlueprint> OnRoomBuilt`
-  - `public event Action OnRoomCleared`
-- **Public / Serialized Fields & Properties:**
-  - `public int cellIndex`
-  - `public int wallIndex`
-  - `public bool isDoor`
-  - `public WindowStyleKind windowStyle`
-  - `public float offsetAlongWall`
-  - `public float width`
-  - `public float height`
-  - `public float sillHeight`
-  - `public float bayDepth`
-  - `public int cellId`
-  - `public bool isHallway`
-  - `public Rect boundsXZ`
-  - `public float floorY`
-  - `public float ceilingY`
-  - `public Vector2[] polygonXZ`
-  - `public Vector2 CenterXZ { get; }`
-  - `public int cellIdA`
-  - `public int cellIdB`
-  - `public Vector2 centerXZ`
-  - `public Vector2 axisXZ`
-  - `public float clearWidthMeters`
-  - `public int cellId`
-  - `public Vector3 startWorld`
-  - `public Vector3 endWorld`
-  - `public Vector3 inwardNormal`
-  - `public float lengthMeters`
-  - `public bool hasWindow`
-  - `public bool hasOpenDoorway`
-  - `public VRInteriorCell[] cells`
-  - `public VRInteriorDoorwayLink[] links`
-  - `public VRInteriorWallSegment[] interiorWalls`
-  - `public sbyte[,] nextHopCellTable`
-  - `public Rect totalEnvelopeXZ`
-  - `public int roomCount`
-  - `public int hallwayCount`
-  - `public int seed`
-  - `public VRRoomTheme theme`
-  - `public int playerCount`
-  - `public Vector2 roomSize`
-  - `public float wallHeight`
-  - `public VRInteriorCell[] cells`
-  - `public VRInteriorDoorwayLink[] doorwayLinks`
-  - `public VRPortalPlacement[] portals`
-  - `public Material floorMat`
-  - `public Material wallMat`
-  - `public Material ceilingMat`
-  - `public Material trimMat`
-  - `public Material apronMat`
-  - `public Material detailMat`
-  - `public static ProceduralVRRoomGenerator ActiveInstance { get; private set; }`
-  - `[Header("Playspace Defaults (Full-VR Multi-Room Never Shrinks to Guardian)")] public Vector2 fallbackRoomSize = new Vector2(5.5f, 4.8f)`
-  - `public Vector2 minPlayableSize = new Vector2(2.2f, 2.2f)`
-  - `public float defaultWallHeight = 2.75f`
-  - `public float minStudClearance = 0.45f`
-  - `public float exteriorApronDepth = 5.5f`
-  - `[Header("Art AI 2048x2048 PBR Environment Materials (Auto-Wired by SceneBuilder)")] public VRThemeMaterialSet cabinMaterials = new VRThemeMaterialSet()`
-  - `public VRThemeMaterialSet livingRoomMaterials = new VRThemeMaterialSet()`
-  - `public VRThemeMaterialSet warehouseMaterials = new VRThemeMaterialSet()`
-  - `public VRThemeMaterialSet basementMaterials = new VRThemeMaterialSet()`
-  - `[Header("Art AI Modular Theme Detail Prefabs (Assets/_Project/Art/Models/Environment/)")] public GameObject livingRoomRugPrefab`
-  - `public GameObject warehouseIBeamPrefab`
-  - `public GameObject basementPilasterPrefab`
-  - `[Header("Portal Dimensions")] public float doorWidth = 1.0f`
-  - `public float doorHeight = 2.1f`
-  - `public float windowWidth = 1.25f`
-  - `public float windowHeight = 1.1f`
-  - `public float windowSillHeight = 0.95f`
-  - `public float interiorArchwayWidth = 1.80f`
-  - `public float interiorArchwayHeight = 2.30f`
-  - `public bool HasGeneratedRoom { get; }`
-  - `public VRRoomBlueprint ActiveBlueprint { get; private set; }`
-  - `public VRMultiRoomFloorplan ActiveFloorplan { get; private set; }`
-  - `public int ActiveGeneratedMeshCount { get; }`
-  - `public MeshRenderer ActiveCeilingRenderer { get; private set; }`
-  - `public MeshRenderer ActiveCeilingLightFixturesRenderer { get; private set; }`
-  - `public int ActiveCeilingFixtureCount { get; private set; }`
-  - `public readonly Material Material`
-  - `public readonly string MeshName`
-  - `public readonly List<Vector3> Vertices = new List<Vector3>(256)`
-  - `public readonly List<Vector3> Normals = new List<Vector3>(256)`
-  - `public readonly List<Vector2> Uvs = new List<Vector2>(256)`
-  - `public readonly List<int> Triangles = new List<int>(384)`
-  - `public int cellIndex`
-  - `public int wallIndex`
-  - `public float wallLength`
-  - `public float offsetAlongWall`
-  - `public float width`
-  - `public float height`
-  - `public float sillHeight`
-  - `public bool isInteriorArchway`
-  - `public VRPortalPlacement portal`
-- **Public / Protected / Internal Methods:**
-  - `public bool ContainsPointXZ(Vector2 worldXZ, float margin = 0f)`
-  - `public int GetPrimarySpawnRoomCellIndex()`
-  - `public int FindContainingCellIndex(Vector2 worldXZ, float margin = 0f)`
-  - `public bool ContainsInteriorPointXZ(Vector2 worldXZ, float wallInsetMeters = 0f)`
-  - `public Vector2 ClampPointToNearestInteriorCellXZ(Vector2 worldXZ, float wallInsetMeters = 0.18f)`
-  - `public bool IsPointClearOfAllDoorwaysXZ(Vector2 worldXZ, float minClearanceMeters)`
-  - `public float ComputeMinDistanceToAnyDoorwayXZ(Vector2 worldXZ)`
-  - `public bool TryGetNextDoorwayWaypointXZ(Vector2 fromXZ, Vector2 toXZ, out Vector2 waypointXZ)`
-  - `public bool TryGetNextDoorwayLinkAndWaypointXZ( Vector2 fromXZ, Vector2 toXZ, ulong blockedLinkMask, out int linkIndex, out Vector2 waypointXZ)`
-  - `public int FindNearestOrContainingCellIndex(Vector2 worldXZ)`
-  - `public static VRMultiRoomFloorplan GetActiveNavigationFloorplan()`
-  - `public BatchGeometryBuilder(Material mat, string meshName)`
-  - `public void AddBox(Vector3 center, Vector3 size, Quaternion rotation, float uvTileMeters = 2.0f)`
-  - `public static VRRoomTheme PickRandomMatchTheme(int seed)`
-  - `public static string GetThemeDisplayName(VRRoomTheme theme)`
-  - `public static int GetTargetRoomCountForPlayers(int playerCount)`
-  - `public Vector2 GetLocalBoundarySize()`
-  - `public Vector2 NegotiateSmallestCommonPlayspace(IEnumerable<Vector2> playerBounds)`
-  - `public VRRoomBlueprint GenerateRoomFromLocalBoundary(int? overrideSeed = null, VRRoomTheme? overrideTheme = null, int playerCount = 1)`
-  - `public VRRoomBlueprint CreateMultiRoomBlueprint(int playerCount, int seed, VRRoomTheme? overrideTheme = null)`
-  - `public VRRoomBlueprint CreateBlueprint(Vector2 negotiatedSize, int seed, VRRoomTheme? overrideTheme = null, int playerCount = 1)`
-  - `public void BuildFromBlueprint(VRRoomBlueprint bp)`
-  - `public void SetCeilingFixturesDimFactor(float brightness01)`
-  - `public static float GetMaterialMaxColorComponent(Material mat)`
-  - `public void ClearGeneratedRoom()`
-- **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (1051 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
@@ -6738,7 +6653,7 @@ EditorBuildSettings:
   - `public bool EvaluateAndSnapAnchorDriftNow(bool forceRoomOriginOnly = false)`
 - **Lifecycle Hooks Implemented:** `OnEnable`, `OnDisable`, `OnApplicationPause`, `LateUpdate`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/VRDevRoomTeleporter.cs` (453 lines)
+#### `Assets/_Project/Scripts/XR/VRDevRoomTeleporter.cs` (437 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -6760,7 +6675,6 @@ EditorBuildSettings:
   - `[Header("Indoor Playspace Confinement")] [Tooltip("When true (MainGameplay Cabin), blocks teleporting onto exterior yard surfaces or outside the cabin interior XZ bounds.")] public bool enforceIndoorBounds = false`
   - `public Vector2 indoorBoundsMinXZ = new Vector2(-5.30f, -4.60f)`
   - `public Vector2 indoorBoundsMaxXZ = new Vector2(5.30f, 4.60f)`
-  - `public ProceduralVRRoomGenerator proceduralRoomGenerator`
 - **Public / Protected / Internal Methods:**
   - `public bool IsTeleportCurrentlyAllowed()`
   - `public bool IsPointInsideAllowedPlayspace(Vector3 worldPoint)`
@@ -7263,7 +7177,7 @@ EditorBuildSettings:
   - `public static World3DPushButton Create( Transform parent, string name, string label, Vector3 localPos, Vector3 localScale, Color color, Action onClick, float charSize = 0.013f, int fontSize = 32, bool interactable = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/XR/XRFloorHeightGuard.cs` (287 lines)
+#### `Assets/_Project/Scripts/XR/XRFloorHeightGuard.cs` (271 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -8120,7 +8034,7 @@ EditorBuildSettings:
 
 ## 4. Scene Hierarchies & Component Wiring
 
-### Scene: `Assets/_Project/Scenes/MainGameplay.unity` (`325` GameObjects, `49` PrefabInstances, `1481` YAML Objects)
+### Scene: `Assets/_Project/Scenes/MainGameplay.unity` (`325` GameObjects, `49` PrefabInstances, `1480` YAML Objects)
 - **RenderSettings:** `m_SkyboxMaterial=Assets/_Project/Art/Materials/Cabin/mat_evening_sunset_skybox.mat`, `m_Fog=0`, `m_AmbientMode=1`
 - **Hierarchy & Component Wiring:**
   - **`AudioVFXAndProfilerRoot`** — `ComicAudioManager`, `EnvironmentAcousticsController`, `BGMusicManager`, `DualModeVFXManager`, `VFXAndEntityPoolManager`, `SurfaceDecalManager`, `QuestPerformanceProfilerHUD`
@@ -8587,8 +8501,7 @@ EditorBuildSettings:
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
     - **`LogStrip_East_5`** `pos={x: 5.77, y: 3.1000001, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`SPECIAL_Cabin_Stone_Fireplace`** `pos={x: 5.35, y: 0, z: 0.9}` — `AudioSource`, `AudioOcclusionProbe`
-      - `AudioOcclusionProbe`: `clearCutoffHz=22000, occludedCutoffHz=900, probeRateHz=10, cutoffSmoothingRate=14, sourceHeightOffset=1.2, listenerTransformOverride=null`
+    - **`SPECIAL_Cabin_Stone_Fireplace`** `pos={x: 5.35, y: 0, z: 0.9}` — `AudioSource`
       - **`HearthBase`** `pos={x: 0, y: 0.1, z: 0.12}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
         - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
       - **`FireboxBack`** `pos={x: 0, y: 0.8, z: -0.25}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
