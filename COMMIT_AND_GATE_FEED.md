@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T19:13:26-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `fd6f448f4e53dd0c3c3cae033b77c8b22acb62d6`
+- **Generated:** `2026-12-24T19:25:07-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c234556f19fdab96671885016a5bb966fd4afc2d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c234556` — feat(vistas): implement MT-158 stencil-masked 10ft-opaque Moody Grey Pine & Demonic Breach Portal exterior vistas
+- **Commit SHA:** `c234556f19fdab96671885016a5bb966fd4afc2d`
+- **Timestamp:** `2026-12-24T19:25:03-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ ...T158PortalExteriorVistasAndFogQAVerification.cs | 451 +++++++++++++
+ ...ortalExteriorVistasAndFogQAVerification.cs.meta |   2 +
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 736 ++++++++++++++++++++-
+ .../Scripts/XR/ProceduralVRRoomGenerator.cs        |   7 +
+ .../_Project/Scripts/XR/RoomPortalManager.cs       | 137 ++--
+ .../_Project/Shaders/PortalVistaStencilFog.shader  | 197 ++++++
+ .../Shaders/PortalVistaStencilFog.shader.meta      |   9 +
+ unity/ProjectSettings/GraphicsSettings.asset       |   1 +
+ 9 files changed, 1488 insertions(+), 60 deletions(-)
+```
 
 ### `fd6f448` — feat(mr-ux): implement MT-157 MR setup eraser tool, closed 6-face window stamps, draggable P1..P4 pods & Host-Pod title card
 - **Commit SHA:** `fd6f448f4e53dd0c3c3cae033b77c8b22acb62d6`
@@ -316,15 +334,5 @@
  .../_Project/Editor/DashboardTunableWatcher.cs     | 124 ++++++++++++++++
  .../Gameplay/SessionLaunchGateController.cs        |  31 ++++
  6 files changed, 488 insertions(+), 24 deletions(-)
-```
-
-### `399c794` — chore(backlog): fold guided 1-click Wi-Fi ADB headset setup walkthrough into bl-130
-- **Commit SHA:** `399c794c7c32ea21f9432ea9d4989dff7ae45a7e`
-- **Timestamp:** `2026-12-22T13:23:26-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 ```
 

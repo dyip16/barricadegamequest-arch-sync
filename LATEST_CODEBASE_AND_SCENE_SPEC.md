@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `fd6f448f4e53dd0c3c3cae033b77c8b22acb62d6`
-> - **Generated Timestamp:** `2026-12-24T19:13:26-05:00`
+> - **Parent Private Commit:** `c234556f19fdab96671885016a5bb966fd4afc2d`
+> - **Generated Timestamp:** `2026-12-24T19:25:07-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -160,6 +160,7 @@ EditorBuildSettings:
   9. `Assets/_Project/Shaders/ComicHorrorToon.shader` — `{fileID: 4800000, guid: f1f884fdec8e6a043aebd398f743c604, type: 3}`
   10. `Assets/_Project/Shaders/MRHazardWarningBox.shader` — `{fileID: 4800000, guid: c3323111ad387164cafac623831ef695, type: 3}`
   11. `Assets/_Project/Shaders/SurfaceDecalAlpha.shader` — `{fileID: 4800000, guid: e7b4c91a3f284d5e8a6b2c1d0e9f7a31, type: 3}`
+  12. `Assets/_Project/Shaders/PortalVistaStencilFog.shader` — `{fileID: 4800000, guid: d6c7fd2c65fa8d64b9ed533e61eb7811, type: 3}`
 
 ### 1.7 QualitySettings & URP Pipeline / Renderer Assets
 - `QualitySettings.m_CurrentQuality`: `1`
@@ -281,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`221` Scripts)
+### 2.2 Complete C# Script API Specifications (`222` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -742,6 +743,14 @@ EditorBuildSettings:
   - `public static class MT157MREraserWindowFacesAndDraggablePodsQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-157 (MR Eraser, 6-Face Window Stamps & Draggable Pods)")] public static void RunQAGateMT157()`
+
+#### `Assets/_Project/Editor/MT158PortalExteriorVistasAndFogQAVerification.cs` (452 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT158PortalExteriorVistasAndFogQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-158 (Portal Stencil Exterior Vistas & 10ft Fog)")] public static void RunQAGateMT158()`
 
 #### `Assets/_Project/Editor/MT15ZombieCombatAndCrowdVerification.cs` (414 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -5623,22 +5632,35 @@ EditorBuildSettings:
   - `public void ForceSessionFullVR(bool forced)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (376 lines)
+#### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (1076 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
   - `public static class PortalArchitecturalFrameBuilder`
+- **Public / Serialized Fields & Properties:**
+  - `public const string PortalVistaShaderName = "BarricadeGameQuest/PortalVistaStencilFog"`
+  - `public const int StencilRefMoodyPines = 17`
+  - `public const int StencilRefBreachDimension = 18`
+  - `public const float VistaFogNearMeters = 0.35f`
+  - `public const float VistaFogOpaqueTenFeetMeters = 3.05f`
+  - `public const float VistaFogMaxOpacity = 0.985f`
+  - `public const float VistaPocketDepthMeters = 3.35f`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticMeshCache()`
-  - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true)`
+  - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true, List<Mesh> meshRegistry = null)`
+  - `public static void AppendClosedSixFaceBoxGeometry( List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Vector3 center, Quaternion rot, Vector3 size)`
+  - `public static Mesh EmitCombinedFrameBatch( string goName, Transform parent, List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Material sharedMat, List<Mesh> meshRegistry = null)`
   - `public static GameObject BuildClosedWindowStampPreview( Transform parent, string previewName, float width, float height, float depth, Material frameMaterial, Material paneMaterial = null)`
   - `public static Mesh GetOrCreateUnitSixFaceBoxMesh()`
   - `public static Mesh GetOrCreateUnitDoubleSidedQuadMesh()`
   - `public static Mesh CreateClosedSixFaceBoxMesh(Vector3 size)`
   - `public static Mesh CreateDoubleSidedApertureQuadMesh(float width, float height)`
   - `public static Material CreateToonTrimMaterial(string name, Color col)`
+  - `public static float EvaluateVistaFogOpacity(float depthPastPortalMeters)`
+  - `public static GameObject BuildOrUpdateExteriorVistaPocket( Transform portalRoot, PortalKind kind, Vector2 openingSizeMeters, List<Mesh> meshRegistry = null)`
+  - `public static void DestroyVistaPocketChildMeshes(Transform pocketRoot, List<Mesh> meshRegistry = null)`
 
-#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (2448 lines)
+#### `Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (2455 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -5778,7 +5800,7 @@ EditorBuildSettings:
   - `public void ClearGeneratedRoom()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (877 lines)
+#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (938 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -5861,8 +5883,8 @@ EditorBuildSettings:
   - `public bool LoadSavedProfile()`
   - `public void ApplyProfile(RoomAnchorProfile profile, bool saveToDisk = false)`
   - `public void RebuildPortalVisuals()`
-  - `public static GameObject BuildSplinteredInwardNailingCasing( Transform portalRoot, Vector2 sizeMeters, bool isBreachRift, float inwardProudMeters = 0.02f)`
-- **Lifecycle Hooks Implemented:** `Awake`
+  - `public static GameObject BuildSplinteredInwardNailingCasing( Transform portalRoot, Vector2 sizeMeters, bool isBreachRift, float inwardProudMeters = 0.02f, List<Mesh> meshRegistry = null)`
+- **Lifecycle Hooks Implemented:** `OnDestroy`, `Awake`
 
 #### `Assets/_Project/Scripts/XR/RoomProfilePersistence.cs` (556 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
@@ -6550,7 +6572,7 @@ EditorBuildSettings:
 
 ## 3. Custom Shaders, ScriptableObjects & Prefabs
 
-### 3.1 Custom Shaders (`6` Shaders)
+### 3.1 Custom Shaders (`7` Shaders)
 
 #### `Assets/_Project/Art/Shaders/Fredoka3DText.shader` — `Shader "BarricadeGameQuest/Fredoka3DText"` (77 lines)
 - **Properties (2):** `_Color ("Global Tint", Color) = (1,1,1,1)`; `_AmbientFloor ("Ambient Floor", Range(0.2, 1.0)) = 0.62`
@@ -6589,6 +6611,14 @@ EditorBuildSettings:
 - **Properties (0):** `(none)`
 - **Tags:** `{ "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry-20" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Name "MRPassthroughDepthPunch"`, `Cull Off`, `ZWrite On`, `ZTest LEqual`, `Blend One Zero`, `ColorMask RGBA`
+- **Program Blocks:** `HLSLPROGRAM` (URP)
+- **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
+- **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
+
+#### `Assets/_Project/Shaders/PortalVistaStencilFog.shader` — `Shader "BarricadeGameQuest/PortalVistaStencilFog"` (198 lines)
+- **Properties (21):** `[IntRange] _StencilRef ("Stencil Reference", Range(0, 255)) = 17`; `[Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp ("Stencil Comparison", Float) = 3`; `[Enum(UnityEngine.Rendering.StencilOp)] _StencilPass ("Stencil Pass Op", Float) = 0`; `_ColorMask ("Color Write Mask", Float) = 15`; `_ZWrite ("ZWrite", Float) = 1`; `[Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src Blend", Float) = 1`; `[Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst Blend", Float) = 0`; `[Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull Mode", Float) = 2`; `_VistaMode ("Vista Mode (0=ApertureMask, 1=MoodyPines, 2=BreachDimension, 3=MistCurtain)", Float) = 1`; `_SkyZenithColor ("Sky Zenith Color", Color) = (0.337, 0.369, 0.400, 1.0)`; `_SkyHorizonColor ("Sky Horizon Color", Color) = (0.467, 0.502, 0.537, 1.0)`; `_CloudColor ("Drifting Red Cloud Color", Color) = (0.769, 0.118, 0.239, 1.0)`; `_CloudStrength ("Cloud Band Strength", Range(0.0, 1.0)) = 0.0`; `_FogColor ("10ft Opaque Depth Fog Color", Color) = (0.431, 0.459, 0.490, 1.0)`; `_FogNearMeters ("Fog Near Start (Meters)", Float) = 0.35`; `_FogOpaqueMeters ("Fog 10ft Opaque Distance (Meters)", Float) = 3.05`; `_FogMaxOpacity ("Fog Max Opacity At 10ft", Range(0.90, 1.0)) = 0.985`; `_MistAlphaScale ("Mist Curtain Alpha Scale", Range(0.0, 1.0)) = 1.0`; `_UseExplicitPortalPlane ("Use Explicit World Portal Plane", Float) = 0.0`; `_PortalPlaneOrigin ("Explicit Portal Plane Origin WS", Vector) = (0, 0, 0, 1)`; `_PortalExteriorNormal ("Explicit Portal Exterior Normal WS", Vector) = (0, 0, 1, 0)`
+- **Tags:** `{ "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry-8" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
+- **Pass & Render States:** `Name "PortalVistaStencilFogForward"`, `ZTest LEqual`, `Blend [_SrcBlend] [_DstBlend]`
 - **Program Blocks:** `HLSLPROGRAM` (URP)
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`

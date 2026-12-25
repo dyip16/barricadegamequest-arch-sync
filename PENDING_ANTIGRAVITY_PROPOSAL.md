@@ -1,22 +1,23 @@
-# QA Gate MT-157 (`bl-157`) — Verification Report
+# QA Gate MT-158 (`bl-158`) — Direct3D12 Verification Report
 
 ## Summary
-Completed **`MT-157` (`bl-157`) — MR Setup Quick-Delete Eraser Tool, Closed 6-Face Double-Sided Window Stamps, Draggable `P1..P4` Lobby Pods & Host-Pod Title Card**.
+Completed **`MT-158` (`bl-158`) — Portal-Bounded `10 ft`-Opaque Exterior Vistas: Moody Grey Foggy Pines (Doors/Windows) & Demonic Purple/Red-Cloud/Bent-Alien-Architecture/Pink-Fog (Breach Portals)**.
 
-## Architectural & UX Changes
-1. **MR Setup Quick-Delete / Eraser Tool (`MRNativeSpaceSetupController.cs`):**
-   - Added `MRNativeStampToolKind.Eraser = 9` plus `[ERASER / DELETE]` (`Btn_EraserTool`) and `[DELETE HOVERED]` (`Btn_DeleteHovered`) palette actions on `Walk & Adjust Space`.
-   - Implemented OBB ray picking (`TryFindStampedItemAtRay`), bright-red outline/frame hover highlighting with 3D `"CLICK TRIGGER TO DELETE"` prompt (`UpdateHoveredItemFromRay`), and targeted single-item deletion (`TryDeleteStampedItemAtRay`, `DeleteStampedItemById`) that immediately refreshes `RoomPortalManager` portals, `PassthroughAndDepthBootstrap` `ARMesh` portal cutouts, and `MRRoomLayoutNetworkSync` layout broadcast.
-2. **Closed 6-Face Outward-Normal Window Stamps & Double-Sided Inner Panes (`PortalArchitecturalFrameBuilder.cs` & `MRNativeSpaceSetupController.cs`):**
-   - Added `CreateClosedSixFaceBoxMesh` (`24` vertices, `12` outward-winding triangles covering `+X, -X, +Y, -Y, +Z, -Z`), `CreateDoubleSidedApertureQuadMesh` (`8` vertices, `4` front+back `-Z/+Z` triangles), and `BuildClosedWindowStampPreview`, eliminating missing faces on stamped MR windows from all indoor, exterior, and oblique angles.
-3. **Draggable `P1..P4` Lobby Pods & Host-Pod `Board to Death MR` Hero Title Card (`LobbyFloatingPodManager.cs`):**
-   - Attached ergonomic bottom `PodGrabHandle` colliders to every active player pod (`Slots 0..3`), supporting live controller Grip/Trigger and bare-hand Pinch 3D dragging (`DragPodViaGrabHandle`, `MovePodToWorldPose`) clamped inside safe room bounds and `[0.72 m .. 1.48 m]` height, auto-facing the dragging player's head XZ, and persisting across pod UI refreshes until room profile reset.
-   - Positioned `lobbyHeroTitleCard` directly centered `0.64 m` (`2.1 ft`) above Host Pod (`Slot 0`) at `0.62x` scale in both Mixed Reality and Full-VR Lobby (`SyncHostPodTitleCardPose`), tracking Host Pod moves live.
+## Architectural & Rendering Changes
+1. **Single-Pass Instanced Stereo URP Stencil & Depth-Fog Shader (`PortalVistaStencilFog.shader`):**
+   - Authored `Shader "BarricadeGameQuest/PortalVistaStencilFog"` with full Quest 3S Single-Pass Instanced Stereo macros (`UNITY_VERTEX_INPUT_INSTANCE_ID`, `UNITY_VERTEX_OUTPUT_STEREO`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX`) and registered it in `ProjectSettings/GraphicsSettings.asset` (`m_AlwaysIncludedShaders`).
+   - Mode A (`Queue = Geometry - 10`, `ColorMask 0`, `ZWrite Off`): writes `StencilRef = 17` (Windows/Doors) or `StencilRef = 18` (Breach Portals) strictly across the open inner aperture without writing depth or touching indoor MR Passthrough RGBA `(0,0,0,0)`.
+   - Mode B (`Queue = Geometry - 8`, `Stencil Comp Equal`, `ZWrite On`): renders the recessed `3.35 m` (`11.0 ft`) exterior vista pocket with `10.0 ft` (`3.05 m`) `98.5%`-opaque depth fog (`smoothstep(0.35, 3.05, depthPastPortalMeters) * 0.985`) plus Mode C (`Queue = Transparent - 20`) 3-layer combined mist curtains at `1.20 m`, `2.10 m`, and `2.95 m`.
+2. **Two Distinct Combined-Mesh Exterior Worlds & Frame Draw-Call Batching (`PortalArchitecturalFrameBuilder.cs`, `RoomPortalManager.cs`, `ProceduralVRRoomGenerator.cs`):**
+   - **Windows & Exterior Doors (`StencilRef = 17`):** Moody overcast slate-grey sky gradient (`#565E66 -> #778089`), single combined mesh of `6` 4-tier conical pine tree silhouettes flanking the zombie approach lane, and `98.5%`-opaque `10 ft` slate-grey fog (`#6E757D`).
+   - **Breach Portals (`StencilRef = 18`):** Demonic deep-purple void sky (`#210536 -> #4B0E6E`) with drifting crimson-red cloud bands (`#C41E3D`), single combined mesh of `7` bent (`18°–44°`) non-Euclidean alien monoliths, canted arches, and floating portal ribs, and `98.5%`-opaque `10 ft` neon-pink fog (`#DF3B9F`).
+   - **`PortalKind.InteriorPassage`:** Skips exterior vista pockets (`0` pockets spawned) so indoor room-to-room doorways remain 100% open.
+   - Batched procedural portal trim, crown/sill accents, and splintered timber/shard meshes into single combined draw calls per material (`71` total active renderers across a `9`-portal arena, `< 120` Quest 3S budget).
 
-## Automated Headless QA Gate Results
+## Direct3D12 Automated QA Gate Results
+- `MT158PortalExteriorVistasAndFogQAVerification.RunQAGateMT158` (Direct3D12, without `-nographics`): **3/3 PASSED** (`EXIT_CODE=0`)
+  - `MT158-T1-ShaderCompileZeroErrorsAndStereoInstancing`: `found=True, zeroErrors=True, stereoMacros=True, alwaysIncluded=True`
+  - `MT158-T2-StencilRefs10FtFogInteriorSkipAndBudget`: `win17=True (fog10ft=0.985), door17=True, rift18=True (fog10ft=0.985), passageZeroPocket=True, activeRenderers=71 (<120)`
+  - `MT158-T3-D3D12WitnessChromaticSignatureAndZeroIndoorLeak`: `gpu=Direct3D12, winCenter=(0.39,0.42,0.44) [greyOk=True], riftCenter=(0.87,0.23,0.62) riftSky=(0.81,0.21,0.56) [breachOk=True], winIndoorBeside=(0.000,0.000,0.000,0.000), riftIndoorBeside=(0.000,0.000,0.000,0.000) [zeroLeak=True]`
+- `QuestBudgetAuditor.RunQuestBudgetAudit`: **PASS** (`EXIT_CODE=0`)
 - `MT157MREraserWindowFacesAndDraggablePodsQAVerification.RunQAGateMT157`: **3/3 PASSED** (`EXIT_CODE=0`)
-  - `MT157-T1-EraserRayTargetedDeletionPreservesNeighbors`: `buttons=True, stamped=True/True/True, eraser=True, hoverChair2=True (obs_0), deleted=obs_0, win1=True, win3=True, obsLeft=0, activePortals=2`
-  - `MT157-T2-WindowStampClosed6FacesAndDoubleSidedPane`: `preview6Faces=True [+X=16,-X=16,+Y=16,-Y=16,+Z=16,-Z=16], doubleSidedPane=True (front=4, back=4), archFrame6Faces=True [+X=22,-X=22,+Y=22,-Y=22,+Z=22,-Z=22]`
-  - `MT157-T3-DraggableFourPodsPersistenceAndHostTitleCardTracking`: `handles4=True, dragged4=True, persistedAcrossRefresh=True, titleMove1=(active=True, xzErr=0.000m, dY=0.640m), titleMove2=(xzErr=0.000m, dY=0.640m)`
-- `MT146NativeSpaceSetupAndOccluderBoxesQAVerification.RunQAGateMT146`: **4/4 PASSED** (`EXIT_CODE=0`)
-- `MT147DeprecatedMRWizardPurgeQAVerification.RunQAGateMT147`: **4/4 PASSED** (`EXIT_CODE=0`, including `MT-145` 4/4 and `MT-134` 3/3)
