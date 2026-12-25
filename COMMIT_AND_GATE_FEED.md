@@ -1,14 +1,36 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T02:15:05-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a731b0142f3847a26232f9e7d299852c792fc48a`
+- **Generated:** `2026-12-25T02:22:58-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `60cc4d22de1561ae8e54b581b962ee6f9ef021ed`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/chaos-catalog.json
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `60cc4d2` — feat(dashboard): complete MT-171 zero-VR catalog scrub, Valve Index preview purge & RunQAGateMT171
+- **Commit SHA:** `60cc4d22de1561ae8e54b581b962ee6f9ef021ed`
+- **Timestamp:** `2026-12-25T02:22:54-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../models/asset-UI-Controller_Valve_Index.glb     |   3 -
+ dashboard/previews/models/models-manifest.json     |  46 ---
+ docs/project-state.json                            | 139 ++++-----
+ .../Art/Materials/Mat_UI_Controller_ValveIndex.mat |  74 -----
+ .../Mat_UI_Controller_ValveIndex.mat.meta          |   8 -
+ .../Models/UI/controller_valve_index_knuckles.fbx  |   3 -
+ .../UI/controller_valve_index_knuckles.fbx.meta    | 116 --------
+ .../UI/tex_controller_valve_index_albedo.png       |   3 -
+ .../UI/tex_controller_valve_index_albedo.png.meta  | 130 --------
+ ...MT144ChaosAuditStudioDashboardQAVerification.cs |   3 +-
+ .../MT171DashboardPureMRCleanupQAVerification.cs   | 326 +++++++++++++++++++++
+ ...171DashboardPureMRCleanupQAVerification.cs.meta |   2 +
+ 12 files changed, 382 insertions(+), 471 deletions(-)
+```
 
 ### `a731b01` — feat(dashboard): MT-170 Quest-APK-only Release card, Pure-MR Chaos Studio & zero-VR frontend scrub
 - **Commit SHA:** `a731b0142f3847a26232f9e7d299852c792fc48a`
@@ -378,20 +400,5 @@
  .../Scripts/Testing/ChaosAuditContracts.cs         | 396 +++++++++
  .../Scripts/Testing/ChaosAuditContracts.cs.meta    |   2 +
  10 files changed, 2079 insertions(+), 2 deletions(-)
-```
-
-### `f008336` — docs(arch/cleanup): complete bl-148 MASTER_GDD native multi-room mesh overhaul & working-tree YAML hygiene
-- **Commit SHA:** `f0083369c8aca17719e2787180a155db04876100`
-- **Timestamp:** `2026-12-24T20:32:23-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 | 437 ++++++---------------
- docs/MR_BETA_TEST_FINDINGS.md                      |  35 +-
- docs/project-state.json                            |   4 +-
- .../XR/Settings/OpenXR Package Settings.asset      |   8 +-
- .../MT147DeprecatedMRWizardPurgeQAVerification.cs  |  13 +-
- unity/ProjectSettings/ProjectSettings.asset        |   2 +-
- 6 files changed, 155 insertions(+), 344 deletions(-)
 ```
 

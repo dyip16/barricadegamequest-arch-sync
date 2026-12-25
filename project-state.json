@@ -294,7 +294,7 @@
       "speed": "Lumbering (2.23 ft/s / 0.68 m/s)",
       "hp": 140,
       "cashReward": 45,
-      "ability": "Explodes into neon slime confetti + 12-15s VR-safe purple/green hallucination haze (washable early with Fire Extinguisher)"
+      "ability": "Explodes into neon slime confetti + 12-15s MR-safe purple/green hallucination haze (washable early with Fire Extinguisher)"
     },
     {
       "id": "ZOM-SQUIRTS",
@@ -3052,7 +3052,7 @@
       "name": "SPECIAL: Cabin Stone Fireplace",
       "category": "SPECIAL — Special Props",
       "prefix": "SPECIAL",
-      "status": "done",
+      "status": "retired_pure_mr",
       "notes": "Cozy stone-front cabin fireplace with hearth, timber mantel, chimney, active flickering fire, and billowing chimney smoke VFX for the Main Lobby.",
       "pipeline": {
         "model": {
@@ -3105,11 +3105,11 @@
     },
     {
       "id": "asset-SPECIAL-Cabin_Pine_Tree",
-      "name": "SPECIAL: Exterior Cabin Pine Tree",
+      "name": "SPECIAL: Exterior Vista Pine Tree",
       "category": "SPECIAL — Special Props",
       "prefix": "SPECIAL",
       "status": "done",
-      "notes": "Stylized exterior pine tree framing the cabin lobby windows where zombies wander comically beyond player reach.",
+      "notes": "Stylized exterior pine tree silhouette reference for MT-158 stencil-masked MR window & door exterior vistas.",
       "pipeline": {
         "model": {
           "status": "done",
@@ -3153,7 +3153,7 @@
       "name": "SPECIAL: Cabin Lantern Sconce",
       "category": "SPECIAL — Special Props",
       "prefix": "SPECIAL",
-      "status": "done",
+      "status": "retired_pure_mr",
       "notes": "Warm rustic lantern sconce illuminating the cabin timber walls in the Main Lobby.",
       "pipeline": {
         "model": {
@@ -3281,45 +3281,6 @@
         "atlasBaked": "done",
         "slicedOrRigged": "n/a"
       }
-    },
-    {
-      "id": "asset-UI-Controller_Valve_Index",
-      "prefix": "UI",
-      "name": "UI: Valve Index Knuckles Controller (Official WebXR)",
-      "category": "UI — UI & Controllers",
-      "status": "retired_pure_mr",
-      "owner": "art-modeling",
-      "polyBudget": 3800,
-      "actualTris": 3499,
-      "file": "unity/Assets/_Project/Art/Models/UI/controller_valve_index_knuckles.fbx",
-      "modelUrl": "/previews/models/asset-UI-Controller_Valve_Index.glb",
-      "notes": "Official MIT @webxr-input-profiles/assets Valve Index Knuckles 3D controller mesh with 1024px albedo atlas and 4 embedded Callout_* anchors (MT-68).",
-      "pipeline": {
-        "model": {
-          "status": "done",
-          "notes": "Official MIT WebXR Valve Index Knuckles FBX (3,499 tris <= 3,800, 4 Callout_* anchors)."
-        },
-        "materialsTextures": {
-          "status": "done",
-          "preview": "",
-          "notes": "1024px tex_controller_valve_index_albedo.png on ComicHorrorToon"
-        },
-        "animation": {
-          "status": "n/a",
-          "clips": []
-        },
-        "sound": {
-          "status": "n/a",
-          "clips": []
-        }
-      },
-      "referenceReadiness": {
-        "refAudited": "todo",
-        "viewsReady": "todo",
-        "meshGenerated": "done",
-        "atlasBaked": "done",
-        "slicedOrRigged": "n/a"
-      }
     }
   ],
   "phases": [
@@ -3417,7 +3378,7 @@
           "subtasks": [
             {
               "id": "p1-1a",
-              "title": "Desktop Keyboard + Mouse FPS Simulator mode (test gameplay without VR headset)",
+              "title": "Desktop Keyboard + Mouse FPS Simulator mode (test gameplay without MR headset)",
               "timestamp": "2026-12-12 21:32",
               "agent": "gameplay",
               "status": "done"
@@ -3533,7 +3494,7 @@
             },
             {
               "id": "p2-3d",
-              "title": "Hybrid Toenailing (angled nails + 12cm seam assist), VR Trigger/Desktop RMB Nail Halo, & Claw pry-out",
+              "title": "Hybrid Toenailing (angled nails + 12cm seam assist), XR Trigger/Desktop RMB Nail Halo, & Claw pry-out",
               "timestamp": "2026-12-12 22:07",
               "agent": "gameplay",
               "status": "done"
@@ -3802,7 +3763,7 @@
         },
         {
           "id": "p3-9",
-          "title": "Cycles 2048x2048 Procedural PBR Environments, Modular Trim, Bluestone Fireplace & PBR Wood Planks (4 Full-VR Themes: Cabin, Living Room, Warehouse, Basement)",
+          "title": "Cycles 2048x2048 Procedural PBR Environments, Modular Trim, Bluestone Fireplace & PBR Wood Planks (4 MR Portal Frame Styles: CabinTimber, CraftsmanLiving, IndustrialSteel, CellarStone [Synthetic Room Themes Retired in Pure-MR Pivot])",
           "status": "done",
           "agent": "Art AI + Gameplay AI",
           "notes": "19 Environment FBXs, 17 ComicHorrorToon PBR materials, 51 2K PBR maps wired into ProceduralVRRoomGenerator & MainGameplaySceneBuilder; verified with shadow + window-light renders."
@@ -3928,10 +3889,10 @@
           "subtasks": [
             {
               "id": "p4-2-grabmodes",
-              "title": "VR Grab Control Schemes: Auto-Hold (Toggle) & Short-Range Psychic Grab (Laser + SFX)",
+              "title": "XR Grab Control Schemes: Auto-Hold (Toggle) & Short-Range Psychic Grab (Laser + SFX)",
               "status": "done",
               "timestamp": "2026-12-17 21:40",
-              "notes": "Supports Hold-to-Grip, Toggle Auto-Hold, and Short-Range Psychic Grab with selection laser beam & pull SFX (works on Valve Index & Quest 3)."
+              "notes": "Supports Hold-to-Grip, Toggle Auto-Hold, and Short-Range Psychic Grab with selection laser beam & pull SFX (works on Meta Quest 3 & Quest 3S)."
             },
             {
               "id": "p4-2-ammo",
@@ -3943,7 +3904,7 @@
             },
             {
               "id": "p4-2-holsters",
-              "title": "MR & Full-VR 3-Slot Waist Holster System (Nail Gun, Flashlight, Ranged) + Belt/Height Sizing + 5s Nail Gun Ground Return + Starter Tactical Gear",
+              "title": "Passthrough MR 3-Slot Waist Holster System (Nail Gun, Flashlight, Ranged) + Belt/Height Sizing + 5s Nail Gun Ground Return + Starter Tactical Gear",
               "status": "done",
               "timestamp": "2026-12-18 12:04",
               "agent": "XR AI + Gameplay AI",
@@ -4009,14 +3970,14 @@
             },
             {
               "id": "p4-4b",
-              "title": "Spawn & place active mission props (fusebox.fbx breaker station & vip_radio.fbx defense station) inside MR/Full-VR rooms during bonus waves",
+              "title": "Spawn & place active mission props (fusebox.fbx breaker station & vip_radio.fbx defense station) inside Passthrough MR rooms during bonus waves",
               "timestamp": "2026-12-19 06:47",
               "agent": "gameplay",
               "status": "done"
             },
             {
               "id": "p4-4c",
-              "title": "Wire InteractiveStationReactiveAnimator & VR/Desktop hand interactions to drive BonusObjectiveManager.AddProgress() for Power Outage & Fusebox Scramble",
+              "title": "Wire InteractiveStationReactiveAnimator & XR/Desktop hand interactions to drive BonusObjectiveManager.AddProgress() for Power Outage & Fusebox Scramble",
               "timestamp": "2026-12-19 06:47",
               "agent": "gameplay",
               "status": "done"
@@ -4105,20 +4066,20 @@
         },
         {
           "id": "p4-8",
-          "title": "Piñata Zombie Explosion Haze & VR-Safe Hallucination System",
+          "title": "Piñata Zombie Explosion Haze & MR-Safe Hallucination System",
           "status": "done",
           "agent": "Gameplay AI + Art AI",
           "subtasks": [
             {
               "id": "p4-8-1",
-              "title": "VR-Safe Peripheral Purple/Green Haze Overlay (no screen wobble/FOV warp) lasting 12-15s on players caught in Piñata blast",
+              "title": "MR-Safe Peripheral Purple/Green Haze Overlay (no screen wobble/FOV warp) lasting 12-15s on players caught in Piñata blast",
               "timestamp": "2026-12-17 22:40",
               "agent": "Gameplay AI + Art AI",
               "status": "done"
             },
             {
               "id": "p4-8-2",
-              "title": "Swirling Purple/Green Haze Cloud around affected player head visible to teammates in MR/VR",
+              "title": "Swirling Purple/Green Haze Cloud around affected player head visible to teammates in Passthrough MR",
               "timestamp": "2026-12-17 22:40",
               "agent": "Art AI",
               "status": "done"
@@ -4255,7 +4216,7 @@
         },
         {
           "id": "p5-3",
-          "title": "Game Over VR keyboard name entry + full stat leaderboard",
+          "title": "Game Over 3D MR keyboard name entry + full stat leaderboard",
           "agent": "gameplay",
           "status": "done",
           "subtasks": []
@@ -4390,7 +4351,7 @@
         },
         {
           "id": "p6-3",
-          "title": "Half-Life: Alyx-Style Held Weapon & VR Hand Immersion Pipeline (Valve Index + Quest 3)",
+          "title": "Half-Life: Alyx-Style Held Weapon & XR Hand Immersion Pipeline (Meta Quest 3 & Quest 3S)",
           "agent": "xr-net",
           "status": "done",
           "subtasks": [
@@ -4410,7 +4371,7 @@
             },
             {
               "id": "p6-3c",
-              "title": "Calibrate per-weapon natural wrist pitch tilt (10-20 deg downward) & OpenXR grip/aim pose alignment for Valve Index Knuckles and Quest Touch",
+              "title": "Calibrate per-weapon natural wrist pitch tilt (10-20 deg downward) & OpenXR grip/aim pose alignment for Meta Quest Touch Plus",
               "timestamp": "2026-12-19 08:53",
               "agent": "xr-net",
               "status": "done"
@@ -4431,7 +4392,7 @@
             },
             {
               "id": "p6-3f",
-              "title": "Install com.unity.xr.hands (OpenXR), fix natural VR hand orientation (hanging at sides = pointing down, thumbs forward) & wire HandVisualizer / SteamVR skeletal 5-finger curl for Valve Index Knuckles & Quest Touch",
+              "title": "Install com.unity.xr.hands (OpenXR), fix natural XR hand orientation (hanging at sides = pointing down, thumbs forward) & wire HandVisualizer / OpenXR skeletal 5-finger curl for Meta Quest Touch Plus",
               "timestamp": "2026-12-19 08:50",
               "agent": "art-modeling",
               "status": "done"
@@ -4447,7 +4408,7 @@
         },
         {
           "id": "p6-4",
-          "title": "VR Waist Toolbelt Free-Slot Holstering, Ergonomics & Unified Weapon System",
+          "title": "MR Waist Toolbelt Free-Slot Holstering, Ergonomics & Unified Weapon System",
           "agent": "xr-net",
           "status": "done",
           "subtasks": [
@@ -4489,7 +4450,7 @@
             },
             {
               "id": "p6-5b",
-              "title": "Display headset-matched floating 3D controller diagrams beside each player lobby pod (Valve Index Knuckles vs Meta Quest 3 Touch) with button callout lines",
+              "title": "Display headset-matched floating 3D controller diagrams beside each player lobby pod (Meta Quest 3 Touch Plus & Bare Hands) with button callout lines",
               "timestamp": "2026-12-19 08:55",
               "agent": "xr-net",
               "status": "done"
@@ -4541,7 +4502,7 @@
         },
         {
           "id": "p6-8",
-          "title": "VR Feel Remediation & Playtest Bugfixes (MT-25–MT-30)",
+          "title": "XR Feel Remediation & Playtest Bugfixes (MT-25–MT-30)",
           "agent": "supervisor",
           "status": "done",
           "subtasks": [
@@ -4592,11 +4553,11 @@
             },
             {
               "id": "MT-30",
-              "title": "MT-30 — Headless QA Regression Suite for VR Feel & Playtest Fixes (5 Automated Checks)",
+              "title": "MT-30 — Headless QA Regression Suite for XR Feel & Playtest Fixes (5 Automated Checks)",
               "timestamp": "2026-12-20 04:18",
               "agent": "supervisor",
               "status": "done",
-              "notes": "Batch 5 of 5 (QA Gate 5 PASS): UnifiedRoadmapFinalQASuite verified 5/5 VR Feel checks (DropInSphereHolster, PlankZeroForcedSlip, HeldWeaponSwingBash, ZombieScaleLobbyAnimRaisedFloor 0B GC, ArticulatedRagdollUnderTwoSeconds 1.40s/1.55s).",
+              "notes": "Batch 5 of 5 (QA Gate 5 PASS): UnifiedRoadmapFinalQASuite verified 5/5 XR Feel checks (DropInSphereHolster, PlankZeroForcedSlip, HeldWeaponSwingBash, ZombieScaleLobbyAnimRaisedFloor 0B GC, ArticulatedRagdollUnderTwoSeconds 1.40s/1.55s).",
               "betaTested": true
             }
           ]
@@ -4618,7 +4579,7 @@
             },
             {
               "id": "p6-7b",
-              "title": "p6-7b — Pre-Lobby SessionLaunchGateController Boot State Machine (Solo/Multiplayer + Auto MR + MR-Only/VR-Only/Mixed)",
+              "title": "p6-7b — Pre-Lobby SessionLaunchGateController Boot State Machine (Solo/Multiplayer + Auto MR + Pure Passthrough MR)",
               "timestamp": "2026-12-20 04:06",
               "agent": "gameplay",
               "status": "done",
@@ -4684,7 +4645,7 @@
               "timestamp": "2026-12-20 09:02",
               "agent": "xr-net",
               "status": "done",
-              "notes": "QA Gate HA PASS: MRPassthroughDepthOccluder, Occluded3DText & ComicHorrorToon added to GraphicsSettings.asset m_AlwaysIncludedShaders (10 total, 0 stripped APK shaders); ARSession + ARCameraManager + AROcclusionManager wired disabled-by-default in MainGameplay.unity and governed exclusively by PassthroughAndDepthBootstrap (strictly OFF on Windows Standalone/Valve Index and in Full-VR; USE_SCENE permission guard on Android); OpenXR HandTracking enabled on Android & Standalone alongside OculusTouch/MetaQuestTouchPlus and ValveIndex controller profiles.",
+              "notes": "QA Gate HA PASS: MRPassthroughDepthOccluder, Occluded3DText & ComicHorrorToon added to GraphicsSettings.asset m_AlwaysIncludedShaders (10 total, 0 stripped APK shaders); ARSession + ARCameraManager + AROcclusionManager wired disabled-by-default in MainGameplay.unity and governed exclusively by PassthroughAndDepthBootstrap (strictly OFF on non-Android Editor Play Mode and outside active MR session; USE_SCENE permission guard on Android); OpenXR HandTracking enabled on Android & Standalone alongside OculusTouch/MetaQuestTouchPlus controller profiles.",
               "betaTested": true
             },
             {
@@ -4698,11 +4659,11 @@
             },
             {
               "id": "HB-A3",
-              "title": "HB-A3 (High #4) — MR Lobby Pod Registration, Joining-Client Wall Cutouts, Full-VR Mesh Teardown & Live EDIT MR SPACE",
+              "title": "HB-A3 (High #4) — MR Lobby Pod Registration, Joining-Client Wall Cutouts, Legacy Synthetic Room Teardown [Retired in Pure-MR Pivot] & Live EDIT MR SPACE",
               "timestamp": "2026-12-20 09:02",
               "agent": "gameplay",
               "status": "done",
-              "notes": "QA Gate HA PASS: Local + joining CoLocatedPlayerRig players register cleanly in LobbyHubManager (preserving MultiplayerMixedFullVR forced Full-VR) and plan deterministic sorted MRPlayspaceStationPlanner pod slots + Shared Mirror poses; MRRoomLayoutNetworkSync builds MRRoomBoundaryMeshBuilder wall cutouts on joining MR clients and tears down colliders + destroys 100% of _generatedMeshes (3/3, 0 leaks) on Full-VR transition; EDIT MR SPACE reopens MRSpaceSetupWizardController seeded in-session without calling StartHosting() twice.",
+              "notes": "QA Gate HA PASS: Local + joining CoLocatedPlayerRig players register cleanly in LobbyHubManager (preserving legacy multi-mode session [Retired in Pure-MR Pivot]) and plan deterministic sorted MRPlayspaceStationPlanner pod slots + Shared Mirror poses; MRRoomLayoutNetworkSync builds MRRoomBoundaryMeshBuilder wall cutouts on joining MR clients and tears down colliders + destroys 100% of _generatedMeshes (3/3, 0 leaks) on legacy mode transition [Retired in Pure-MR Pivot]; EDIT MR SPACE reopens MRSpaceSetupWizardController seeded in-session without calling StartHosting() twice.",
               "betaTested": true
             },
             {
@@ -4711,7 +4672,7 @@
               "timestamp": "2026-12-20 10:06",
               "agent": "gameplay",
               "status": "done",
-              "notes": "QA Gate HB PASS: Attached zero-leak BarricadeGameQuest.XR.World3DPushButton catalog buttons (Flashlight $50, Pistol $120, Shotgun $220, Flaregun $380, 1 Z-Token $150, Wave 2+ Drop Crate $60 disabled/labeled [WAVE 2+] on Wave 1 Break) + NEXT WAVE / READY button + RuntimeMaterialCache.UnlitTransparent privacy forcefield onto every spawned PerPlayerPopUpShopStation; EnsureStationsForAllActivePlayers spawns collision-free stations for every active player (0UL + connected CoLocatedPlayerRig.OwnerClientId) across MR and Full-VR; wired Host-authoritative archetype kill Cash + team assist bonus and Wave Clear Cash payouts replicating to CoLocatedPlayerRig.Cash.",
+              "notes": "QA Gate HB PASS: Attached zero-leak BarricadeGameQuest.XR.World3DPushButton catalog buttons (Flashlight $50, Pistol $120, Shotgun $220, Flaregun $380, 1 Z-Token $150, Wave 2+ Drop Crate $60 disabled/labeled [WAVE 2+] on Wave 1 Break) + NEXT WAVE / READY button + RuntimeMaterialCache.UnlitTransparent privacy forcefield onto every spawned PerPlayerPopUpShopStation; EnsureStationsForAllActivePlayers spawns collision-free stations for every active player (0UL + connected CoLocatedPlayerRig.OwnerClientId) across Passthrough MR; wired Host-authoritative archetype kill Cash + team assist bonus and Wave Clear Cash payouts replicating to CoLocatedPlayerRig.Cash.",
               "betaTested": true
             },
             {
@@ -4729,7 +4690,7 @@
               "timestamp": "2026-12-20 10:06",
               "agent": "gameplay",
               "status": "done",
-              "notes": "QA Gate HB PASS: Bound NetworkPlayerRig PlayerHealthAndRevive.clientId = OwnerClientId with enableLocalDamageFeedback = IsOwner, LocalInstance strictly on IsOwner, and targeted victim ClientRpcs for damage/revive/Piñata haze while deferring standalone XROrigin health/fire/haze components; extracted dedicated PlayerFireStatus.cs MonoBehaviour and attached PlayerFireStatus + PinataHallucinationManager to Solo XROrigin; wired VR teammate 3.0s hold revive & Z-Token self-revive ServerRpcs; converted networked Squirts face-latch to NetIsLatchedToFace/NetLatchedVictimClientId world-space head tracking + RequestDetachFromFaceServerRpc(RequireOwnership = false).",
+              "notes": "QA Gate HB PASS: Bound NetworkPlayerRig PlayerHealthAndRevive.clientId = OwnerClientId with enableLocalDamageFeedback = IsOwner, LocalInstance strictly on IsOwner, and targeted victim ClientRpcs for damage/revive/Piñata haze while deferring standalone XROrigin health/fire/haze components; extracted dedicated PlayerFireStatus.cs MonoBehaviour and attached PlayerFireStatus + PinataHallucinationManager to Solo XROrigin; wired MR teammate 3.0s hold revive & Z-Token self-revive ServerRpcs; converted networked Squirts face-latch to NetIsLatchedToFace/NetLatchedVictimClientId world-space head tracking + RequestDetachFromFaceServerRpc(RequireOwnership = false).",
               "betaTested": true
             },
             {
@@ -4770,7 +4731,7 @@
             },
             {
               "id": "HB-C1",
-              "title": "HB-C1 (Medium #1 & #2 + 5 SFX) — MR Wizard Continuous Aiming Laser/Reticle & Polygon-Clamped Toolbar, (0,0,0) MR XROrigin & Synced Full-VR Multiplayer Room Seed/Theme/Size",
+              "title": "HB-C1 (Medium #1 & #2 + 5 SFX) — MR Wizard Continuous Aiming Laser/Reticle & Polygon-Clamped Toolbar, (0,0,0) MR XROrigin & Synced MR Portal Frame Style & Layout",
               "timestamp": "2026-12-20 13:45",
               "agent": "xr-net",
               "status": "done",
@@ -4801,7 +4762,7 @@
               "timestamp": "2026-12-20 13:45",
               "agent": "gameplay",
               "status": "done",
-              "notes": "QA Gate HC PASS: Added IsServer guard to SharedZTokenDistributor.HandleWaveCompleted & AwardSharedZTokens so clients receive exact 1x (+2) wave Z-Tokens via AwardSharedZTokensClientRpc; built Weapon_FireExtinguisher.prefab (fire_extinguisher.fbx + WeaponDef_FireExtinguisher.asset + NetworkObject + Owner NetworkTransform + 30s auto-return FireExtinguisherTool), registered in BOTH Assets/_Project/Data/DefaultNetworkPrefabsList.asset and Assets/DefaultNetworkPrefabs.asset, and mounted in Full-VR & MR match rooms; added Server NetworkObject.Despawn on FlammableSurface burnout; wired extinguisher_pin_pull, wall_mount_latch, and flare_sizzle.",
+              "notes": "QA Gate HC PASS: Added IsServer guard to SharedZTokenDistributor.HandleWaveCompleted & AwardSharedZTokens so clients receive exact 1x (+2) wave Z-Tokens via AwardSharedZTokensClientRpc; built Weapon_FireExtinguisher.prefab (fire_extinguisher.fbx + WeaponDef_FireExtinguisher.asset + NetworkObject + Owner NetworkTransform + 30s auto-return FireExtinguisherTool), registered in BOTH Assets/_Project/Data/DefaultNetworkPrefabsList.asset and Assets/DefaultNetworkPrefabs.asset, and mounted in Passthrough MR match rooms; added Server NetworkObject.Despawn on FlammableSurface burnout; wired extinguisher_pin_pull, wall_mount_latch, and flare_sizzle.",
               "betaTested": true
             },
             {
@@ -4810,7 +4771,7 @@
               "timestamp": "2026-12-20 13:45",
               "agent": "art-shaders",
               "status": "done",
-              "notes": "QA Gate HC PASS: Ported Occluded3DText.shader to URP HLSLPROGRAM (Core.hlsl, CBUFFER_START(UnityPerMaterial), all 4 Single-Pass Instanced VR stereo macros); converted Brutee hard-hat pop-off in ZombiePhysicalHitController to non-destructive SetActive(false) + pooled <=1.5s debris (0 new Material()) with full restoration on ResetForPoolReuse + ConfigureArchetype; upgraded ComicAudioManager.PlayOneShot3D to prefer idle (!isPlaying) voices; hardened AudioOcclusionProbe with silent-source skip, staggered timers, static 48-hit RaycastNonAlloc buffer (0 B GC), and full zombie/player/ragdoll collider filtering.",
+              "notes": "QA Gate HC PASS: Ported Occluded3DText.shader to URP HLSLPROGRAM (Core.hlsl, CBUFFER_START(UnityPerMaterial), all 4 Single-Pass Instanced XR stereo macros); converted Brutee hard-hat pop-off in ZombiePhysicalHitController to non-destructive SetActive(false) + pooled <=1.5s debris (0 new Material()) with full restoration on ResetForPoolReuse + ConfigureArchetype; upgraded ComicAudioManager.PlayOneShot3D to prefer idle (!isPlaying) voices; hardened AudioOcclusionProbe with silent-source skip, staggered timers, static 48-hit RaycastNonAlloc buffer (0 B GC), and full zombie/player/ragdoll collider filtering.",
               "betaTested": true
             },
             {
@@ -4824,11 +4785,11 @@
             },
             {
               "id": "HB-D1",
-              "title": "HB-D1 (Low #1) — 3D VR Game Over Scoreboard + Per-Player 3D World3DPushButton Keyboard (A-Z, 0-9, BKSP, CLEAR, SUBMIT), Networked Replay/Return to Lobby & Primary-Button 2-Point Calibration",
+              "title": "HB-D1 (Low #1) — 3D MR Game Over Scoreboard + Per-Player 3D World3DPushButton Keyboard (A-Z, 0-9, BKSP, CLEAR, SUBMIT), Networked Replay/Return to Lobby & Primary-Button 2-Point Calibration",
               "timestamp": "2026-12-20 14:26",
               "agent": "gameplay",
               "status": "done",
-              "notes": "QA Gate HD PASS: Removed legacy desktop OnGUI() from GameOverLeaderboardUI and built per-player 3D world-space Game Over Scoreboard + compact 3D World3DPushButton tactile keyboard (A-Z, 0-9, BKSP, CLEAR, SUBMIT SCORE, REPLAY MATCH, RETURN TO LOBBY; 0 new Material(), 0 Testing imports, clamped inside MR floorPolygonXZ / Full-VR bounds, ui_key_tap & ui_leaderboard_fanfare SFX); wired live ArcadeLeaderboardManager hooks (RecordRoundSurvived, RecordRangedKill, RecordMeleeKill, RecordShot, RecordNailHammered, RecordFurnitureBroken); routed NGO-safe REPLAY & RETURN TO LOBBY through WaveManager ServerRpc/ClientRpc (0 SceneManager.LoadScene); wired Primary (A/X) button 2-Point Calibration capture in SessionLaunchGateController with MRRoomLayoutNetworkSync.IsSpawned guard, >=0.25m separation validation, and xr_calib_point_a/xr_calib_point_b_lock/xr_calib_error/xr_anchor_synced SFX.",
+              "notes": "QA Gate HD PASS: Removed legacy desktop OnGUI() from GameOverLeaderboardUI and built per-player 3D world-space Game Over Scoreboard + compact 3D World3DPushButton tactile keyboard (A-Z, 0-9, BKSP, CLEAR, SUBMIT SCORE, REPLAY MATCH, RETURN TO LOBBY; 0 new Material(), 0 Testing imports, clamped inside MR floorPolygonXZ / MR floor bounds, ui_key_tap & ui_leaderboard_fanfare SFX); wired live ArcadeLeaderboardManager hooks (RecordRoundSurvived, RecordRangedKill, RecordMeleeKill, RecordShot, RecordNailHammered, RecordFurnitureBroken); routed NGO-safe REPLAY & RETURN TO LOBBY through WaveManager ServerRpc/ClientRpc (0 SceneManager.LoadScene); wired Primary (A/X) button 2-Point Calibration capture in SessionLaunchGateController with MRRoomLayoutNetworkSync.IsSpawned guard, >=0.25m separation validation, and xr_calib_point_a/xr_calib_point_b_lock/xr_calib_error/xr_anchor_synced SFX.",
               "betaTested": true
             },
             {
@@ -4864,7 +4825,7 @@
     },
     {
       "id": 7,
-      "name": "Phase 7: Combat Balance, Ergonomic Hands & Multi-Room Full-VR Complex (Batches F–H)",
+      "name": "Phase 7: Combat Balance, Ergonomic Hands & Multi-Room Passthrough MR Space (Batches F–H)",
       "status": "done",
       "tasks": [
         {
@@ -4971,14 +4932,14 @@
         },
         {
           "id": "p7-batch-h",
-          "title": "Batch H: Multi-Room Full-VR Complex, Doorway Graph Pathing & Wall-Mounted Game Over Leaderboard (HB-H1–HB-H5)",
+          "title": "Batch H: Multi-Room Passthrough MR Space, Doorway Graph Pathing & Wall-Mounted Game Over Leaderboard (HB-H1–HB-H5)",
           "agent": "gameplay",
           "status": "done",
           "timestamp": "2026-12-20 17:45",
           "subtasks": [
             {
               "id": "hb-h1",
-              "title": "HB-H1: Pre-match Cozy Cabin Lobby -> Match-Start player-count-scaled (3–5 rooms + hallways) randomized Cabin / Basement / Suburban House Full-VR interior complex (combined leak-free meshes, O(1) BFS table, NGO NetMatchPlayerCount)",
+              "title": "HB-H1: Pre-match Cozy Cabin Lobby -> Match-Start player-count-scaled (3–5 rooms + hallways) randomized Cabin / Basement / Suburban House multi-room Passthrough MR space [Retired in Pure-MR Pivot] (combined leak-free meshes, O(1) BFS table, NGO NetMatchPlayerCount)",
               "agent": "gameplay",
               "status": "done",
               "timestamp": "2026-12-20 17:32"
@@ -5028,7 +4989,7 @@
             },
             {
               "id": "p7-1c",
-              "title": "Add priority/channel blending to VRStereoScreenOverlay (GameOver > HeadClip > Damage > Fire > PinataHaze) so simultaneous VR screen tints never overwrite each other",
+              "title": "Add priority/channel blending to VRStereoScreenOverlay (GameOver > HeadClip > Damage > Fire > PinataHaze) so simultaneous XR screen tints never overwrite each other",
               "timestamp": "2026-12-19 08:59",
               "agent": "xr-net",
               "status": "done"
@@ -5043,7 +5004,7 @@
           "subtasks": [
             {
               "id": "rb-01",
-              "title": "Build fresh Meta Quest 3/3S ARM64 Vulkan APK (153.21 MB) & Valve Index Win64 OpenXR PCVR package (369.01 MB) + ADB check",
+              "title": "Build fresh Meta Quest 3/3S ARM64 Vulkan APK (153.21 MB) & Retired Desktop Build Artifact [Retired in Pure-MR Pivot] + ADB check",
               "agent": "devops",
               "status": "done",
               "timestamp": "2026-12-20 18:13"
@@ -5071,7 +5032,7 @@
             }
           ],
           "timestamp": "2026-12-20 22:30",
-          "notes": "Fresh Post-MT-44/MT-38 release builds ready (Honest-Gate LOCK pending physical Quest 3 15-min soak): Quest 3/3S ARM64 Vulkan APK (builds/BoardToDeathMR.apk, com.dyip16.boardtodeathmr, 154.20 MB / 161,695,608 bytes, 2026-12-20 22:24:30 -05:00, SHA-256 3CEC7891858D0E2C8B0D30398EF04FF61130BB074D2461EEE9D47C244C26239C, OculusQuestFeature=disabled); Valve Index Win64 OpenXR PCVR (builds/PCVR_ValveIndex/BoardToDeathMR.exe, 372.64 MB across 219 files, .exe 0.64 MB / 667,136 bytes SHA-256 281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1, Assembly-CSharp.dll 2026-12-20 22:27:17 -05:00 SHA-256 B7F67CD542FDA0D5ADEF998D88EB14A7AE4BDB147DDF4A280F596FE1EDAFDA80). Post-build MT-23 6/6 PASS, MT-38 5/5 PASS, MT-31..MT-37 39/39 PASS, QuestBudgetAuditor 82/82 PASS. adb devices = 0 — deploy via scripts/deploy-quests.ps1 -UninstallLegacyPlaceholder -Launch and capture soak via scripts/capture-quest-soak-telemetry.ps1."
+          "notes": "Fresh Post-MT-44/MT-38 release builds ready (Honest-Gate LOCK pending physical Quest 3 15-min soak): Quest 3/3S ARM64 Vulkan APK (builds/BoardToDeathMR.apk, com.dyip16.boardtodeathmr, 154.20 MB / 161,695,608 bytes, 2026-12-20 22:24:30 -05:00, SHA-256 3CEC7891858D0E2C8B0D30398EF04FF61130BB074D2461EEE9D47C244C26239C, OculusQuestFeature=disabled); Retired Desktop Build [Retired in Pure-MR Pivot] (archived 372.64 MB across 219 files, .exe 0.64 MB / 667,136 bytes SHA-256 281A43F39D6083EAA0F2C2CB496EE53B62B62123DD20C1F52D7A4591CF615AE1, Assembly-CSharp.dll 2026-12-20 22:27:17 -05:00 SHA-256 B7F67CD542FDA0D5ADEF998D88EB14A7AE4BDB147DDF4A280F596FE1EDAFDA80). Post-build MT-23 6/6 PASS, MT-38 5/5 PASS, MT-31..MT-37 39/39 PASS, QuestBudgetAuditor 82/82 PASS. adb devices = 0 — deploy via scripts/deploy-quests.ps1 -UninstallLegacyPlaceholder -Launch and capture soak via scripts/capture-quest-soak-telemetry.ps1."
         },
         {
           "id": "p8-3",
@@ -5117,14 +5078,14 @@
             },
             {
               "id": "p8-4b",
-              "title": "Pitch-Black Launch Gate Void: Force SolidColor #000000 clear, null skybox, passthrough off & hide Cabin/yard/stations/toolbelt during LaunchGateScreen 0..4 showing ONLY Launch Gate dialog + 3D Title Card + VR pointers; auto-enable passthrough on Screens 5..6 for MR calibration/mapping",
+              "title": "Pitch-Black Launch Gate Void: Force SolidColor #000000 clear, null skybox, passthrough off & hide Cabin/yard/stations/toolbelt during LaunchGateScreen 0..4 showing ONLY Launch Gate dialog + 3D Title Card + MR pointers; auto-enable passthrough on Screens 5..6 for MR calibration/mapping",
               "agent": "xr-net",
               "status": "done",
               "timestamp": "2026-12-20 18:48"
             },
             {
               "id": "p8-4c",
-              "title": "Main Lobby Hero Mount & Idle Sway: Add zero-GC TitleCardIdleAnimator (gentle PART_MR_Badge pendulum swing + subtle neon pulse) and mount Lobby Hero Title Card above Host_Control_Board across Full-VR Cabin & MR Lobbies (auto-folds away on Wave 1 start)",
+              "title": "Main Lobby Hero Mount & Idle Sway: Add zero-GC TitleCardIdleAnimator (gentle PART_MR_Badge pendulum swing + subtle neon pulse) and mount Lobby Hero Title Card above Host_Control_Board across Passthrough MR Lobbies (auto-folds away on Wave 1 start)",
               "agent": "gameplay",
               "status": "done",
               "timestamp": "2026-12-20 18:48"
@@ -6685,9 +6646,12 @@
       "category": "DevOps",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-24",
-      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) **Delete Retired Valve Index Art & Dashboard 3D Preview Files:** Delete `unity/Assets/_Project/Art/Models/UI/controller_valve_index_knuckles.fbx` (+ `.meta`), any `tex_controller_valve_index*` texture (+ `.meta`), and `dashboard/previews/models/asset-UI-Controller_Valve_Index.glb` (plus any Valve Index PNG preview under `dashboard/previews/`) if present on disk (`never touch E:\\Hunyuan3D`!). (3) **Clean All Dashboard-Rendered Catalog Sections in `docs/project-state.json` (UTF-8 Without BOM):** (a) Remove `asset-UI-Controller_Valve_Index` from `assets`, mark `asset-SPECIAL-Cabin_Fireplace` and `asset-SPECIAL-Cabin_Wall_Sconce` as `status: \"retired_pure_mr\"` (updating `asset-SPECIAL-Cabin_Pine_Tree` notes to `\"Stylized exterior pine tree silhouette reference for MT-158 stencil-masked MR window & door exterior vistas.\"`), and mark `sfxStudio.cabin_fireplace_crackle_loop` retired/archived if unused; (b) in `zombies`, update Piñata's `\"VR-safe purple/green hallucination haze\"` -> `\"MR-safe purple/green hallucination haze\"`; (c) in `project`, verify `platform == \"Untethered Passthrough MR Headsets (Meta Quest 3 & Quest 3S)\"`, `networkingMode == \"Offline Local-LAN Co-Located Passthrough MR (1-4 Players + ARCore Spectator)\"`, and `dashboardVersion == \"1.5.0\"`; (d) in `phases` (Roadmap tab rendered on the Dashboard!), update phase/item titles and active notes to replace `Full-VR`, `Valve Index`, `PCVR`, and standalone `VR` wording with Pure Passthrough MR terminology (or clearly tag superseded milestones `[Retired in Pure-MR Pivot]` without using `VR`/`PCVR`/`Valve Index` labels if the Roadmap tab renders them directly!). (4) **Automated Zero-VR Dashboard Verification Gate (`MT171DashboardPureMRCleanupQAVerification.cs`):** Author `RunQAGateMT171` asserting: (a) `0` matches for `\\b(VR|Full-VR|PCVR|SteamVR|Valve\\s*Index|Knuckles)\\b` (case-insensitive) across `dashboard/index.html`, `dashboard/app.js`, `dashboard/styles.css`, `scripts/start-dashboard.ps1`, `docs/chaos-catalog.json`, and all non-`backlog` Dashboard sections of `docs/project-state.json` (`project`, `tunables`, `toolbeltSlots`, `unlockCatalog`, `zombies`, `agents`, `assets`, `phases`); (b) `asset-UI-Controller_Valve_Index.glb` and `controller_valve_index_knuckles.fbx` no longer exist on disk; and (c) `DashboardTunableWatcher.RunQAGateMT130` (`4/4`), `MT144ChaosAuditStudioDashboardQAVerification.RunQAGateMT144`, and `MT159HeadsetVersionAndNamedWifiQAVerification.RunQAGateMT159` all pass! Save `docs/project-state.json` strictly as UTF-8 **without BOM**.* * **Depends On:** `MT-159`, `MT-167`, `MT-168`, `MT-169`, `MT-170` | **AI Complexity:** Medium (`Sonnet / Gemini Pro`) * **Read First:** `docs/project-state.json`, `dashboard/index.html`, `dashboard/app.js`, `scripts/start-dashboard.ps1`, `unity/Assets/_Project/Editor/DashboardTunableWatcher.cs`, `unity/Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs` * **Single Source of Truth:** Zero-VR Dashboard `v1.5.0` (`dashboard/*`, `scripts/start-dashboard.ps1`, `docs/chaos-catalog.json`, and `docs/project-state.json` Dashboard catalogs) verified by `RunQAGateMT171`. * **Task:** (1) Delete retired Valve Index `.fbx`/texture/`.glb` preview assets. (2) Scrub all non-`backlog` Dashboard-rendered sections of `docs/project-state.json` (`project`, `zombies`, `assets`, `phases`, `sfxStudio`) of `VR`, `Full-VR`, `PCVR`, and `Valve Index` mentions. (3) Update `MT-130` / `MT-144` assertions if needed for Quest-APK-only build card & `mrPortalFrameStyle`, then author and pass `MT171DashboardPureMRCleanupQAVerification.RunQAGateMT171` alongside `RunQAGateMT130`, `RunQAGateMT144`, and `RunQAGateMT159`. * **Verification Gate (`QA Gate MT-171`):** `RunQAGateMT171` (`PASS` — `0` VR/PCVR/Valve Index mentions across Dashboard files & catalogs), `RunQAGateMT130` (`4/4 PASS`), `RunQAGateMT144` (`PASS`), `RunQAGateMT159` (`PASS`). Mark `bl-171` `done` (UTF-8 no BOM), commit, push, and run `scripts/sync-gemini-spec.ps1`."
+      "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing. (2) **Delete Retired Valve Index Art & Dashboard 3D Preview Files:** Delete `unity/Assets/_Project/Art/Models/UI/controller_valve_index_knuckles.fbx` (+ `.meta`), any `tex_controller_valve_index*` texture (+ `.meta`), and `dashboard/previews/models/asset-UI-Controller_Valve_Index.glb` (plus any Valve Index PNG preview under `dashboard/previews/`) if present on disk (`never touch E:\\Hunyuan3D`!). (3) **Clean All Dashboard-Rendered Catalog Sections in `docs/project-state.json` (UTF-8 Without BOM):** (a) Remove `asset-UI-Controller_Valve_Index` from `assets`, mark `asset-SPECIAL-Cabin_Fireplace` and `asset-SPECIAL-Cabin_Wall_Sconce` as `status: \"retired_pure_mr\"` (updating `asset-SPECIAL-Cabin_Pine_Tree` notes to `\"Stylized exterior pine tree silhouette reference for MT-158 stencil-masked MR window & door exterior vistas.\"`), and mark `sfxStudio.cabin_fireplace_crackle_loop` retired/archived if unused; (b) in `zombies`, update Piñata's `\"VR-safe purple/green hallucination haze\"` -> `\"MR-safe purple/green hallucination haze\"`; (c) in `project`, verify `platform == \"Untethered Passthrough MR Headsets (Meta Quest 3 & Quest 3S)\"`, `networkingMode == \"Offline Local-LAN Co-Located Passthrough MR (1-4 Players + ARCore Spectator)\"`, and `dashboardVersion == \"1.5.0\"`; (d) in `phases` (Roadmap tab rendered on the Dashboard!), update phase/item titles and active notes to replace `Full-VR`, `Valve Index`, `PCVR`, and standalone `VR` wording with Pure Passthrough MR terminology (or clearly tag superseded milestones `[Retired in Pure-MR Pivot]` without using `VR`/`PCVR`/`Valve Index` labels if the Roadmap tab renders them directly!). (4) **Automated Zero-VR Dashboard Verification Gate (`MT171DashboardPureMRCleanupQAVerification.cs`):** Author `RunQAGateMT171` asserting: (a) `0` matches for `\\b(VR|Full-VR|PCVR|SteamVR|Valve\\s*Index|Knuckles)\\b` (case-insensitive) across `dashboard/index.html`, `dashboard/app.js`, `dashboard/styles.css`, `scripts/start-dashboard.ps1`, `docs/chaos-catalog.json`, and all non-`backlog` Dashboard sections of `docs/project-state.json` (`project`, `tunables`, `toolbeltSlots`, `unlockCatalog`, `zombies`, `agents`, `assets`, `phases`); (b) `asset-UI-Controller_Valve_Index.glb` and `controller_valve_index_knuckles.fbx` no longer exist on disk; and (c) `DashboardTunableWatcher.RunQAGateMT130` (`4/4`), `MT144ChaosAuditStudioDashboardQAVerification.RunQAGateMT144`, and `MT159HeadsetVersionAndNamedWifiQAVerification.RunQAGateMT159` all pass! Save `docs/project-state.json` strictly as UTF-8 **without BOM**.* * **Depends On:** `MT-159`, `MT-167`, `MT-168`, `MT-169`, `MT-170` | **AI Complexity:** Medium (`Sonnet / Gemini Pro`) * **Read First:** `docs/project-state.json`, `dashboard/index.html`, `dashboard/app.js`, `scripts/start-dashboard.ps1`, `unity/Assets/_Project/Editor/DashboardTunableWatcher.cs`, `unity/Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs` * **Single Source of Truth:** Zero-VR Dashboard `v1.5.0` (`dashboard/*`, `scripts/start-dashboard.ps1`, `docs/chaos-catalog.json`, and `docs/project-state.json` Dashboard catalogs) verified by `RunQAGateMT171`. * **Task:** (1) Delete retired Valve Index `.fbx`/texture/`.glb` preview assets. (2) Scrub all non-`backlog` Dashboard-rendered sections of `docs/project-state.json` (`project`, `zombies`, `assets`, `phases`, `sfxStudio`) of `VR`, `Full-VR`, `PCVR`, and `Valve Index` mentions. (3) Update `MT-130` / `MT-144` assertions if needed for Quest-APK-only build card & `mrPortalFrameStyle`, then author and pass `MT171DashboardPureMRCleanupQAVerification.RunQAGateMT171` alongside `RunQAGateMT130`, `RunQAGateMT144`, and `RunQAGateMT159`. * **Verification Gate (`QA Gate MT-171`):** `RunQAGateMT171` (`PASS` — `0` VR/PCVR/Valve Index mentions across Dashboard files & catalogs), `RunQAGateMT130` (`4/4 PASS`), `RunQAGateMT144` (`PASS`), `RunQAGateMT159` (`PASS`). Mark `bl-171` `done` (UTF-8 no BOM), commit, push, and run `scripts/sync-gemini-spec.ps1`.",
+      "completedAt": "2026-12-25 02:22",
+      "updatedAt": "2026-12-25 02:22",
+      "verificationSummary": "Verified QA Gate MT-171 (4/4 PASS: 0 VR/Full-VR/PCVR/SteamVR/Valve Index/Knuckles matches across dashboard/index.html, dashboard/app.js, dashboard/styles.css, scripts/start-dashboard.ps1, docs/chaos-catalog.json, and all non-backlog sections of docs/project-state.json; retired controller_valve_index_knuckles.fbx, tex_controller_valve_index_albedo.png, Mat_UI_Controller_ValveIndex.mat, and asset-UI-Controller_Valve_Index.glb deleted and removed from models-manifest.json), RunQAGateMT130 (4/4 PASS), RunQAGateMT144 (4/4 PASS), and RunQAGateMT159 (4/4 PASS)."
     },
     {
       "id": "bl-172",
@@ -7075,7 +7039,8 @@
         "badges": [
           "A/B READY",
           "ACTIVE: FOLEY"
-        ]
+        ],
+        "status": "retired_pure_mr"
       },
       "fire_burnout_poof": {
         "key": "fire_burnout_poof",
@@ -10675,5 +10640,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T02:14:56-05:00"
+  "lastUpdated": "2026-12-25T02:22:53-05:00"
 }

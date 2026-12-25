@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `a731b0142f3847a26232f9e7d299852c792fc48a`
-> - **Generated Timestamp:** `2026-12-25T02:15:05-05:00`
+> - **Parent Private Commit:** `60cc4d22de1561ae8e54b581b962ee6f9ef021ed`
+> - **Generated Timestamp:** `2026-12-25T02:22:58-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`244` Scripts)
+### 2.2 Complete C# Script API Specifications (`245` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -764,7 +764,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BoardToDeath/QA Gates/Run QA Gate MT-143 (Compound Obstacles & Held Pushback)")] public static void RunQAGateMT143()`
 
-#### `Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs` (358 lines)
+#### `Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs` (359 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`
 - **Types:**
@@ -985,6 +985,14 @@ EditorBuildSettings:
   - `public static void RunLiveTwoClientVerificationAndExit()`
   - `internal static void CleanupTempWaveManagerPrefab()`
 - **Lifecycle Hooks Implemented:** `Start`
+
+#### `Assets/_Project/Editor/MT171DashboardPureMRCleanupQAVerification.cs` (327 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Testing`
+- **Types:**
+  - `public static class MT171DashboardPureMRCleanupQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-171 (Zero-VR Dashboard Cleanup)")] public static void RunQAGateMT171()`
 
 #### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (1146 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
