@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T08:58:30-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ea9cb53e0037f2d68a465efd1a0963d2e89f0276`
+- **Generated:** `2026-12-25T09:05:18-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e00b9c8fb16e09cfbab4a1cc051cd1f0beb0d4db`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e00b9c8` — chore(backlog): install Windows link-safety rule & seed MT-178..MT-186 AAA MR graphics/gameplay fix batch
+- **Commit SHA:** `e00b9c8fb16e09cfbab4a1cc051cd1f0beb0d4db`
+- **Timestamp:** `2026-12-25T09:05:15-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .agent/rules/windows-report-links.md |  5 ++
+ docs/project-state.json              | 94 +++++++++++++++++++++++++++++++++++-
+ 2 files changed, 97 insertions(+), 2 deletions(-)
+```
 
 ### `ea9cb53` — feat(xr): MT-176 native OpenXR aim/palm pose & headless 6-weapon Quest 3 sight-in
 - **Commit SHA:** `ea9cb53e0037f2d68a465efd1a0963d2e89f0276`
@@ -487,22 +498,5 @@
 ```text
  docs/project-state.json | 46 ++++++++++++++++++++++++++++++++++++++--------
  1 file changed, 38 insertions(+), 8 deletions(-)
-```
-
-### `7ecba3a` — feat(mt-160): lock Pure Passthrough MR mode, incompatible-device lockout & mandatory Meta Space Setup
-- **Commit SHA:** `7ecba3a6a8cb12031bf740d17731734a987b73be`
-- **Timestamp:** `2026-12-24T23:55:08-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   9 +-
- ...SelectorAutoGameOverAndVersionQAVerification.cs |  24 +-
- ...160PureMRAndMandatoryMetaSpaceQAVerification.cs | 284 +++++++++++++++++
- ...reMRAndMandatoryMetaSpaceQAVerification.cs.meta |   2 +
- .../Gameplay/SessionLaunchGateController.cs        | 339 ++++++++++-----------
- .../Scripts/Networking/DualModeNetworkManager.cs   |  38 ++-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     | 253 ++++++++++++---
- .../_Project/Scripts/XR/PlayspaceModeManager.cs    | 141 +++++----
- 8 files changed, 779 insertions(+), 311 deletions(-)
 ```
 
