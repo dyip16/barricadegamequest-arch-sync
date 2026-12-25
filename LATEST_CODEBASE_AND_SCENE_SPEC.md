@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `ac2e2d030533ee98af07fbcb0c551448502c0694`
-> - **Generated Timestamp:** `2026-12-25T08:09:39-05:00`
+> - **Parent Private Commit:** `ea9cb53e0037f2d68a465efd1a0963d2e89f0276`
+> - **Generated Timestamp:** `2026-12-25T08:58:24-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -253,6 +253,7 @@ EditorBuildSettings:
 | `OculusQuestFeature Android` | disabled (`0`) | `Oculus Quest Support` | `com.unity.openxr.feature.oculusquest` | `XR_OCULUS_android_initialize_loader` |
 | `OculusTouchControllerProfile Android` | **ENABLED (`1`)** | `Oculus Touch Controller Profile` | `com.unity.openxr.feature.input.oculustouch` | `` |
 | `OpenXRLifeCycleFeature Android` | **ENABLED (`1`)** | `` | `MetaOpenXR-OpenXRLifeCycle` | `` |
+| `PalmPoseInteraction Android` | **ENABLED (`1`)** | `Palm Pose` | `com.unity.openxr.feature.input.palmpose` | `XR_EXT_palm_pose` |
 | `SpaceWarpFeature Android` | disabled (`0`) | `Application SpaceWarp` | `com.unity.openxr.feature.spacewarp` | `XR_FB_space_warp` |
 
 #### Windows Standalone (Valve Index / SteamVR PCVR) OpenXR Features & Profiles
@@ -275,6 +276,7 @@ EditorBuildSettings:
 | `MetaQuestTouchProControllerProfile Standalone` | **ENABLED (`1`)** | `Meta Quest Touch Pro Controller Profile` | `com.unity.openxr.feature.input.metaquestpro` | `XR_FB_touch_controller_pro` |
 | `MicrosoftHandInteraction Standalone` | disabled (`0`) | `Microsoft Hand Interaction Profile` | `com.unity.openxr.feature.input.handtracking` | `XR_MSFT_hand_interaction` |
 | `OculusTouchControllerProfile Standalone` | **ENABLED (`1`)** | `Oculus Touch Controller Profile` | `com.unity.openxr.feature.input.oculustouch` | `` |
+| `PalmPoseInteraction Standalone` | **ENABLED (`1`)** | `Palm Pose` | `com.unity.openxr.feature.input.palmpose` | `XR_EXT_palm_pose` |
 | `ValveIndexControllerProfile Standalone` | disabled (`0`) | `Valve Index Controller Profile` | `com.unity.openxr.feature.input.valveindex` | `` |
 
 ## 2. Assembly Definitions & C# Script API Index
@@ -282,7 +284,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`250` Scripts)
+### 2.2 Complete C# Script API Specifications (`251` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -865,7 +867,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-153 (ARAnchor Resnap, Floor Leveling & Shimmer)")] public static void RunQAGateMT153()`
 
-#### `Assets/_Project/Editor/MT154PointerNailGunErgonomicsAndBeltGearQAVerification.cs` (314 lines)
+#### `Assets/_Project/Editor/MT154PointerNailGunErgonomicsAndBeltGearQAVerification.cs` (331 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1049,6 +1051,35 @@ EditorBuildSettings:
   - `public static class MT175HeroNormalMapsAndLobbyPlanarMirrorQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-175 (Hero ASTC 6x6 Detail Maps, 36 Hz Planar Mirror & v0.9.131 APK)")] public static void RunQAGateMT175()`
+
+#### `Assets/_Project/Editor/MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.cs` (919 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification`
+  - `MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.private struct WeaponSightInSpec`
+  - `MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.private struct CalibratedWeaponMetrics`
+- **Public / Serialized Fields & Properties:**
+  - `public string title`
+  - `public string prefabPath`
+  - `public string defPath`
+  - `public float controllerStancePitchUpDeg`
+  - `public float expectedWristTiltDeg`
+  - `public float targetMuzzleElevationDeg`
+  - `public float orthoHalfSize`
+  - `public Vector3 viewCenterOffset`
+  - `public float rayLength`
+  - `public string title`
+  - `public float saddleDeltaInches`
+  - `public bool gripContainsAttach`
+  - `public float yawErrorDeg`
+  - `public float leftYawErrorDeg`
+  - `public float leftRightPitchDiffDeg`
+  - `public float actualMuzzleElevDeg`
+  - `public float targetPitchDeltaDeg`
+  - `public bool passed`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-176 (OpenXR Aim/Palm Pose & 6-Weapon Sight-In)")] public static void RunQAGateMT176()`
 
 #### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (1146 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1633,7 +1664,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Audit Quest 3 Poly and Material Budget", false, 23)] public static void RunQuestBudgetAudit()`
 
-#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (230 lines)
+#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (237 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`
 - **Types:**
@@ -1673,7 +1704,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static void RunAllFinalChecks()`
 
-#### `Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (536 lines)
+#### `Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (541 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1684,7 +1715,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Generate 6 WeaponDefinitionSO Assets", false, 24)] public static void GenerateAllWeaponDefinitions()`
   - `public static void VerifyMT10UnifiedStarterWeapons()`
 
-#### `Assets/_Project/Editor/WeaponPrefabBuilder.cs` (908 lines)
+#### `Assets/_Project/Editor/WeaponPrefabBuilder.cs` (921 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4584,7 +4615,7 @@ EditorBuildSettings:
   - `public void ReleaseToWorld(Vector3 worldLinearVelocity, Vector3 worldAngularVelocity)`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (932 lines)
+#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (956 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay.Weapons`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4629,6 +4660,7 @@ EditorBuildSettings:
   - `public Quaternion ComputeTwoHandedWorldRotation(Transform dominantHand, Quaternion oneHandedWorldRot)`
   - `public void ComputeHandLocalPose(Vector3 handPalmLocalPos, Quaternion handPalmLocalRot, out Vector3 weaponLocalPos, out Quaternion weaponLocalRot)`
   - `public void ComputeHeldWorldPose( Transform handTransform, Vector3 handPalmLocalPos, Quaternion handPalmLocalRot, out Vector3 weaponWorldPos, out Quaternion weaponWorldRot)`
+  - `public void ComputeHeldWorldPose( Transform handTransform, UnityEngine.XR.XRNode handNode, Vector3 handPalmLocalPos, Quaternion handPalmLocalRot, out Vector3 weaponWorldPos, out Quaternion weaponWorldRot)`
   - `public void GetMuzzleRay(out Vector3 origin, out Vector3 direction)`
   - `public void TickReload(float deltaTime)`
   - `public void NotifyDroppedOnGround()`
@@ -4685,8 +4717,8 @@ EditorBuildSettings:
   - `public string reloadStartSfxName = "revolver_reload"`
   - `public string reloadCompleteSfxName = "revolver_spin"`
   - `public string dryFireSfxName = "weapon_dry_fire"`
-  - `[Header("Alyx-Style Anchor Calibration (Local Space)")] [Range(0f, 30f)] public float naturalWristTiltDegrees = 16f`
-  - `public Vector3 attachPointLocalPos = new Vector3(0f, 0f, -0.02f)`
+  - `[Header("Alyx-Style Anchor Calibration (Local Space)")] [Range(0f, 45f)] public float naturalWristTiltDegrees = 18f`
+  - `public Vector3 attachPointLocalPos = new Vector3(0f, 0.0157f, -0.0342f)`
   - `public Vector3 attachPointLocalEuler = Vector3.zero`
   - `public Vector3 muzzlePointLocalPos = new Vector3(0f, 0.112f, 0.205f)`
   - `public Vector3 ejectionPortLocalPos = new Vector3(0.032f, 0.095f, 0.02f)`
@@ -5730,7 +5762,7 @@ EditorBuildSettings:
   - `public bool EvaluateProximitySafetyRing(float cooldownSeconds = 1.25f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (1036 lines)
+#### `Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs` (1406 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Hands`
 - **Types:**
@@ -5742,13 +5774,16 @@ EditorBuildSettings:
   - `[Range(0.05f, 0.8f)] public float gripReleaseThreshold = 0.25f`
   - `[Header("MT-117 Bare-Hand Pinch Hysteresis")] public const float MaxAimOriginDriftMeters = 0.18f`
   - `public const float DefaultControllerPointerPitchDownDegrees = 18.0f`
+  - `public const float KnucklePinchLockStartApertureMeters = 0.045f`
   - `public float indexPinchPressMeters = 0.022f`
   - `public float indexPinchReleaseMeters = 0.032f`
   - `public float middlePinchPressMeters = 0.024f`
   - `public float middlePinchReleaseMeters = 0.034f`
-  - `[Header("MT-154 Physical Controller Pointer Ergonomics")] [Range(0f, 35f)] public float controllerPointerPitchDownDegrees = DefaultControllerPointerPitchDownDegrees`
+  - `[Header("MT-154 / MT-176 Physical Controller gripPose Fallback Pitch")] [Range(0f, 35f)] public float controllerPointerPitchDownDegrees = DefaultControllerPointerPitchDownDegrees`
   - `[Header("Optional InputActionProperty Overrides (auto-bound to OpenXR if empty)")] public InputActionProperty positionAction`
   - `public InputActionProperty rotationAction`
+  - `public InputActionProperty palmPositionAction`
+  - `public InputActionProperty palmRotationAction`
   - `public InputActionProperty aimPositionAction`
   - `public InputActionProperty aimRotationAction`
   - `public InputActionProperty trackingStateAction`
@@ -5788,18 +5823,30 @@ EditorBuildSettings:
   - `public Vector3 IndexTipWorldPosition { get; private set; }`
   - `public bool HasValidIndexTipPose { get; private set; }`
   - `public bool HasValidAimPose { get; private set; }`
+  - `public bool HasNativeControllerAimPose { get; private set; }`
+  - `public bool HasNativePalmPose { get; private set; }`
+  - `public Vector3 PalmWorldPosition { get; private set; }`
+  - `public Quaternion PalmWorldRotation { get; private set; } = Quaternion.identity`
   - `public TrackedPoseDriver PoseDriver { get; }`
   - `public bool ShouldApplyControllerPointerPitch { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void SetSimulatedPhysicalControllerTrackedForTests(bool? tracked)`
+  - `public void InjectSimulatedControllerOpenXRAimPoseWorld(Vector3 worldAimOrigin, Quaternion worldAimRotation)`
+  - `public void ClearSimulatedControllerOpenXRAimPose()`
+  - `public void InjectSimulatedOpenXRPalmPoseWorld(Vector3 worldPalmPos, Quaternion worldPalmRot)`
+  - `public void ClearSimulatedOpenXRPalmPose()`
   - `public void InjectSimulatedThumbstick(Vector2 axis)`
   - `public void ClearSimulatedThumbstick()`
   - `public void ConfigureDefaultSerializedActions()`
   - `public void EnsureInputActionsAndPoseDriver()`
   - `public bool EvaluateTrackingLocalAimPose( Vector3 localAimPos, Quaternion localAimRot, out Vector3 worldOrigin, out Vector3 worldDirection)`
   - `public bool IsPhysicalControllerTracked()`
+  - `public void EvaluatePalmPose()`
+  - `public void GetPalmWorldPose(out Vector3 palmWorldPos, out Quaternion palmWorldRot)`
   - `public Vector3 GetControllerPointerDirection(Transform handTfOverride = null)`
   - `public static void ComputeBareHandShoulderToPinchRay( Vector3 indexTipWorld, Vector3 thumbTipWorld, Vector3 hmdWorldPos, Vector3 hmdWorldRight, bool isLeftHand, out Vector3 aimOrigin, out Vector3 aimDirection)`
+  - `public static void ComputeBareHandKnuckleStabilizedRay( Vector3 wristWorld, Vector3 indexProximalWorld, Vector3 indexTipWorld, Vector3 thumbTipWorld, float indexThumbApertureMeters, Vector3 hmdWorldPos, Vector3 hmdWorldRight, bool isLeftHand, ref bool hasLatchedKnuckleOffset, ref Vector3 latchedKnuckleLocalOffset, out Vector3 aimOrigin, out Vector3 aimDirection)`
+  - `public void InjectSimulatedBareHandJointPinchFrame( Vector3 wristWorld, Vector3 indexProximalWorld, Vector3 indexTipWorld, Vector3 thumbTipWorld, Vector3 hmdWorldPos, Vector3 hmdWorldRight, float middleThumbApertureMeters = 0.08f)`
   - `public Ray GetStabilizedAimRay()`
   - `public void InjectSimulatedHandTrackingFrame( Vector3 aimWorldOrigin, Vector3 aimWorldDirection, float indexThumbApertureMeters, float middleThumbApertureMeters = 0.08f, Vector3? indexTipWorldPos = null)`
   - `public void ClearSimulatedHandTrackingOverride()`
@@ -5808,7 +5855,7 @@ EditorBuildSettings:
   - `public float GetNormalizedFingerCurl(int fingerIndex)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (695 lines)
+#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (700 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -7112,7 +7159,7 @@ EditorBuildSettings:
   - `[Header("Anchor Transforms (Auto-Created If Missing)")] public Transform attachPoint`
   - `public Transform muzzlePoint`
   - `public Transform ejectionPort`
-  - `[Header("Natural Wrist Aim Tuning")] [Tooltip("Downward pitch angle (degrees) applied to barrel relative to controller grip pose. Valve Index & Quest Touch feel most natural at 12-16 deg.")] [Range(0f, 30f)] public float naturalWristTiltDegrees = 15f`
+  - `[Header("Natural Wrist Aim Tuning")] [Tooltip("Downward pitch angle (degrees) applied to barrel relative to Meta Quest 3 / 3S Touch Plus OpenXR gripPose (~18 deg aligns barrel coaxially with OpenXR /input/aim/pose).")] [Range(0f, 45f)] public float naturalWristTiltDegrees = 18f`
   - `[Tooltip("Local position of the palm grip anchor on this weapon (authored for Right Hand).")] public Vector3 attachLocalPosition = new Vector3(0f, 0f, -0.02f)`
   - `[Tooltip("Fine Euler alignment (degrees) applied at AttachPoint alongside naturalWristTiltDegrees (authored for Right Hand).")] public Vector3 attachLocalEuler = Vector3.zero`
   - `[Tooltip("Optional extra Left-Hand local position offset layered on top of automatic X-plane mirroring.")] public Vector3 leftHandAttachLocalPosOffset = Vector3.zero`
@@ -7462,7 +7509,7 @@ EditorBuildSettings:
   - `hapticAmplitude`: `0.3`
   - `hapticDuration`: `0.06`
   - `fireSfxName`: `extinguisher_spray_loop`
-  - `naturalWristTiltDegrees`: `10`
+  - `naturalWristTiltDegrees`: `26`
   - `attachPointLocalPos`: `{x: 0, y: 0.4045, z: 0.0067}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0.36, z: 0.16}`
@@ -7507,7 +7554,7 @@ EditorBuildSettings:
   - `fireSfxName`: `flare_thump`
   - `reloadStartSfxName`: `flaregun_reload_latch`
   - `dryFireSfxName`: `weapon_dry_fire`
-  - `naturalWristTiltDegrees`: `16`
+  - `naturalWristTiltDegrees`: `18`
   - `attachPointLocalPos`: `{x: 0, y: -0.0061, z: -0.0397}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0.1313, z: 0.196}`
@@ -7550,8 +7597,8 @@ EditorBuildSettings:
   - `hapticAmplitude`: `0.25`
   - `hapticDuration`: `0.04`
   - `fireSfxName`: `flashlight_click`
-  - `naturalWristTiltDegrees`: `5`
-  - `attachPointLocalPos`: `{x: 0, y: 0.0037, z: -0.029}`
+  - `naturalWristTiltDegrees`: `18`
+  - `attachPointLocalPos`: `{x: 0, y: 0.0037, z: -0.035}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0, z: 0.145}`
   - `ejectionPortLocalPos`: `{x: 0, y: 0, z: 0}`
@@ -7640,7 +7687,7 @@ EditorBuildSettings:
   - `reloadStartSfxName`: `revolver_reload`
   - `reloadCompleteSfxName`: `revolver_spin`
   - `dryFireSfxName`: `weapon_dry_fire`
-  - `naturalWristTiltDegrees`: `16`
+  - `naturalWristTiltDegrees`: `18`
   - `attachPointLocalPos`: `{x: 0, y: 0.0157, z: -0.0342}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0.1124, z: 0.203}`
@@ -7687,7 +7734,7 @@ EditorBuildSettings:
   - `reloadStartSfxName`: `shotgun_reload_shell`
   - `reloadCompleteSfxName`: `shotgun_pump`
   - `dryFireSfxName`: `weapon_dry_fire`
-  - `naturalWristTiltDegrees`: `12`
+  - `naturalWristTiltDegrees`: `18`
   - `attachPointLocalPos`: `{x: 0, y: 0.0148, z: -0.0581}`
   - `attachPointLocalEuler`: `{x: 0, y: 0, z: 0}`
   - `muzzlePointLocalPos`: `{x: 0, y: 0.1522, z: 0.532}`
@@ -7924,7 +7971,7 @@ EditorBuildSettings:
 - **Hierarchy & Component Wiring:**
   - **`VFX_Pooled_Splinters`** — `ParticleSystem`, `ParticleSystemRenderer`
 
-#### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_FireExtinguisher.prefab` (`7` GameObjects, `1` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_FireExtinguisher.prefab` (`8` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Weapon_FireExtinguisher`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `FireExtinguisherTool`, `VRWeaponInstance`
@@ -7941,8 +7988,10 @@ EditorBuildSettings:
       - **`MuzzlePoint`** `pos={x: 0, y: 0.36, z: 0.16}`
       - **`EjectionPort`**
     - **`CompoundColliders`**
-      - **`Col_TankBody`** `pos={x: 0, y: 0.04, z: 0}` — `BoxCollider`
-        - `BoxCollider`: `isTrigger=0, size={x: 0.18, y: 0.54, z: 0.22}`
+      - **`Col_Grip`** `pos={x: 0, y: 0.4045, z: 0.0067}` — `BoxCollider`
+        - `BoxCollider`: `isTrigger=0, size={x: 0.052, y: 0.082, z: 0.145}`
+      - **`Col_TankBody`** `pos={x: 0, y: 0.02, z: 0}` — `BoxCollider`
+        - `BoxCollider`: `isTrigger=0, size={x: 0.18, y: 0.5, z: 0.2}`
 
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab` (`8` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
@@ -7963,10 +8012,10 @@ EditorBuildSettings:
     - **`CompoundColliders`**
       - **`Col_Barrel`** `pos={x: 0, y: 0.128, z: 0.085}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.064, y: 0.095, z: 0.22}`
-      - **`Col_Grip`** `pos={x: 0, y: -0.006, z: -0.04}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: -0.0061, z: -0.0397}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.048, y: 0.132, z: 0.07}`
 
-#### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab` (`8` GameObjects, `1` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab` (`9` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Weapon_Flashlight`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
@@ -7980,12 +8029,14 @@ EditorBuildSettings:
     - **`WeaponVisualRecoilPivot`**
       - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/flashlight.fbx`
       - **`FlashlightSpot`** `pos={x: 0, y: 0, z: 0.14}` — `Light[disabled]`
-      - **`AttachPoint`** `pos={x: 0, y: 0.0037, z: -0.029}`
+      - **`AttachPoint`** `pos={x: 0, y: 0.0037, z: -0.035}`
       - **`MuzzlePoint`** `pos={x: 0, y: 0, z: 0.145}`
       - **`EjectionPort`**
     - **`CompoundColliders`**
-      - **`Col_Body`** `pos={x: 0, y: 0, z: 0.04}` — `BoxCollider`
-        - `BoxCollider`: `isTrigger=0, size={x: 0.072, y: 0.072, z: 0.24}`
+      - **`Col_Grip`** `pos={x: 0, y: 0.0037, z: -0.035}` — `BoxCollider`
+        - `BoxCollider`: `isTrigger=0, size={x: 0.05, y: 0.05, z: 0.125}`
+      - **`Col_LensHead`** `pos={x: 0, y: 0.0037, z: 0.092}` — `BoxCollider`
+        - `BoxCollider`: `isTrigger=0, size={x: 0.072, y: 0.072, z: 0.125}`
 
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab` (`9` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
@@ -8006,7 +8057,7 @@ EditorBuildSettings:
     - **`CompoundColliders`**
       - **`Col_HousingNose`** `pos={x: 0, y: 0.105, z: 0.095}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.088, y: 0.15, z: 0.305}`
-      - **`Col_Grip`** `pos={x: 0, y: -0.031, z: -0.005}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: -0.031, z: -0.0054}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.044, y: 0.145, z: 0.062}`
       - **`Col_Magazine`** `pos={x: 0, y: -0.055, z: 0.085}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.038, y: 0.052, z: 0.21}`
@@ -8031,10 +8082,10 @@ EditorBuildSettings:
     - **`CompoundColliders`**
       - **`Col_BarrelFrame`** `pos={x: 0, y: 0.1, z: 0.088}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.056, y: 0.072, z: 0.235}`
-      - **`Col_Grip`** `pos={x: 0, y: 0.012, z: -0.036}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0.0157, z: -0.0342}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.044, y: 0.118, z: 0.068}`
 
-#### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab` (`10` GameObjects, `1` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab` (`11` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Weapon_Shotgun`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
@@ -8054,8 +8105,10 @@ EditorBuildSettings:
     - **`CompoundColliders`**
       - **`Col_BarrelReceiver`** `pos={x: 0, y: 0.135, z: 0.245}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.095, y: 0.11, z: 0.58}`
-      - **`Col_GripStock`** `pos={x: 0, y: 0.042, z: -0.115}` — `BoxCollider`
-        - `BoxCollider`: `isTrigger=0, size={x: 0.078, y: 0.135, z: 0.275}`
+      - **`Col_Grip`** `pos={x: 0, y: 0.0148, z: -0.0581}` — `BoxCollider`
+        - `BoxCollider`: `isTrigger=0, size={x: 0.054, y: 0.112, z: 0.086}`
+      - **`Col_Stock`** `pos={x: 0, y: 0.056, z: -0.176}` — `BoxCollider`
+        - `BoxCollider`: `isTrigger=0, size={x: 0.076, y: 0.128, z: 0.17}`
       - **`Col_PumpForend`** `pos={x: 0, y: 0.09, z: 0.306}` — `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.098, y: 0.076, z: 0.215}`
 

@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T08:09:39-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ac2e2d030533ee98af07fbcb0c551448502c0694`
+- **Generated:** `2026-12-25T08:58:24-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ea9cb53e0037f2d68a465efd1a0963d2e89f0276`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,39 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ea9cb53` — feat(xr): MT-176 native OpenXR aim/palm pose & headless 6-weapon Quest 3 sight-in
+- **Commit SHA:** `ea9cb53e0037f2d68a465efd1a0963d2e89f0276`
+- **Timestamp:** `2026-12-25T08:57:23-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   6 +-
+ .../XR/Settings/OpenXR Package Settings.asset      |   4 +-
+ .../Data/Weapons/WeaponDef_FireExtinguisher.asset  |   2 +-
+ .../_Project/Data/Weapons/WeaponDef_Flaregun.asset |   2 +-
+ .../Data/Weapons/WeaponDef_Flashlight.asset        |   4 +-
+ .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |   2 +-
+ .../_Project/Data/Weapons/WeaponDef_Shotgun.asset  |   2 +-
+ ...erNailGunErgonomicsAndBeltGearQAVerification.cs |  25 +-
+ ...iveAimPalmPoseAndWeaponSightInQAVerification.cs | 918 +++++++++++++++++++++
+ ...mPalmPoseAndWeaponSightInQAVerification.cs.meta |   2 +
+ .../_Project/Editor/QuestProjectConfigurator.cs    |  15 +-
+ .../Editor/WeaponDefinitionAssetGenerator.cs       |  19 +-
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |  41 +-
+ .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |  60 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         | 102 +--
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       | 132 ++-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 126 +--
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         | 166 ++--
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 222 +++--
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  30 +-
+ .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |  32 +-
+ .../_Project/Scripts/XR/CrossPlatformVRInput.cs    | 448 +++++++++-
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       |   9 +-
+ .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |   8 +-
+ 24 files changed, 1951 insertions(+), 426 deletions(-)
+```
 
 ### `ac2e2d0` — chore(backlog): seed MT-176 OpenXR aim/palm weapon sight-in and MT-177 Pure-MR QA housekeeping
 - **Commit SHA:** `ac2e2d030533ee98af07fbcb0c551448502c0694`
@@ -471,20 +504,5 @@
  .../Scripts/XR/MRNativeSpaceSetupController.cs     | 253 ++++++++++++---
  .../_Project/Scripts/XR/PlayspaceModeManager.cs    | 141 +++++----
  8 files changed, 779 insertions(+), 311 deletions(-)
-```
-
-### `274b680` — feat(mt-159): attached-headset installed app version inspector & named saved Wi-Fi Quest roster
-- **Commit SHA:** `274b6807370a12832024270295634c889386f3b4`
-- **Timestamp:** `2026-12-24T23:46:50-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 324 +++++++++++--
- dashboard/index.html                               |  11 +-
- docs/project-state.json                            |   9 +-
- scripts/start-dashboard.ps1                        | 528 +++++++++++++++++----
- ...T159HeadsetVersionAndNamedWifiQAVerification.cs | 276 +++++++++++
- ...eadsetVersionAndNamedWifiQAVerification.cs.meta |   2 +
- 6 files changed, 1025 insertions(+), 125 deletions(-)
 ```
 
