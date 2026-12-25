@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `e00b9c8fb16e09cfbab4a1cc051cd1f0beb0d4db`
-> - **Generated Timestamp:** `2026-12-25T09:05:24-05:00`
+> - **Parent Private Commit:** `7af359b6db56f35cec30965d672012d9ec2da998`
+> - **Generated Timestamp:** `2026-12-25T11:00:14-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -284,7 +284,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`251` Scripts)
+### 2.2 Complete C# Script API Specifications (`244` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1180,14 +1180,6 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static void RunQAGateMT33()`
 
-#### `Assets/_Project/Editor/MT34TheatricalSpotlightAndCabinRevealQAVerification.cs` (303 lines)
-- **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
-- **Types:**
-  - `public static class MT34TheatricalSpotlightAndCabinRevealQAVerification`
-- **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-34 (Theatrical Spotlight & Cabin Reveal)")] public static void RunQAGateMT34()`
-
 #### `Assets/_Project/Editor/MT35SinglePodLobbyUIDeduplicationQAVerification.cs` (336 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`
@@ -1195,14 +1187,6 @@ EditorBuildSettings:
   - `public static class MT35SinglePodLobbyUIDeduplicationQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-35 (Single-Pod Lobby UI & Readability)")] public static void RunQAGateMT35()`
-
-#### `Assets/_Project/Editor/MT37CabinLobbyZombiesAndFramesQAVerification.cs` (519 lines)
-- **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
-- **Types:**
-  - `public static class MT37CabinLobbyZombiesAndFramesQAVerification`
-- **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Cabin Lobby Zombies & 3D Frames Verification (QA Gate MT-37)", false, 77)] public static void RunQAGateMT37()`
 
 #### `Assets/_Project/Editor/MT38VRScreenshotAndReleaseQAVerification.cs` (355 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1343,14 +1327,6 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-47 — Shop & Game Over VIP Radios")] public static void RunFromMenu()`
   - `public static void RunQAGateMT47()`
 
-#### `Assets/_Project/Editor/MT51ProceduralShadowsQAVerification.cs` (401 lines)
-- **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
-- **Types:**
-  - `public static class MT51ProceduralShadowsQAVerification`
-- **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Procedural Multi-Room Cast Shadows Verification (QA Gate MT-51)", false, 251)] public static void RunQAGateMT51()`
-
 #### `Assets/_Project/Editor/MT52FlushBarricadeNailsQAVerification.cs` (288 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
@@ -1358,14 +1334,6 @@ EditorBuildSettings:
   - `public static class MT52FlushBarricadeNailsQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Flush Barricade Nail Seating Verification (QA Gate MT-52)", false, 252)] public static void RunQAGateMT52()`
-
-#### `Assets/_Project/Editor/MT53NailGunGripAlignmentQAVerification.cs` (264 lines)
-- **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
-- **Types:**
-  - `public static class MT53NailGunGripAlignmentQAVerification`
-- **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Nail Gun Handle Grip Alignment Verification (QA Gate MT-53)", false, 253)] public static void RunQAGateMT53()`
 
 #### `Assets/_Project/Editor/MT54HolsterBackAlignmentQAVerification.cs` (393 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1401,14 +1369,6 @@ EditorBuildSettings:
   - `public int playerCount`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Verification/Run QA Gate MT-56 (Staged Starter Furniture)", false, 256)] public static void RunQAGateMT56()`
-
-#### `Assets/_Project/Editor/MT57PreLobbySpotlightShadowAndBlackoutQAVerification.cs` (327 lines)
-- **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
-- **Types:**
-  - `public static class MT57PreLobbySpotlightShadowAndBlackoutQAVerification`
-- **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Pre-Lobby Spotlight Shadow & Blackout Verification (QA Gate MT-57)", false, 257)] public static void RunQAGateMT57()`
 
 #### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (889 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1479,20 +1439,6 @@ EditorBuildSettings:
   - `public string details`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-66 (Conical Pines & Title Card Polish)", false, 266)] public static void RunFromMenu()`
-  - `public static void RunQAGateMT66()`
-
-#### `Assets/_Project/Editor/MT66PreLobbyThreeKeylightsAndPinesQAVerification.cs` (552 lines)
-- **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
-- **Types:**
-  - `public static class MT66PreLobbyThreeKeylightsAndPinesQAVerification`
-  - `MT66PreLobbyThreeKeylightsAndPinesQAVerification.private struct CheckResult`
-- **Public / Serialized Fields & Properties:**
-  - `public string id`
-  - `public bool passed`
-  - `public string details`
-- **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-66 (3-Keylight Sign Rig & Conical Pines)", false, 266)] public static void RunFromMenu()`
   - `public static void RunQAGateMT66()`
 
 #### `Assets/_Project/Editor/MT67IllustratedTitleCardAndRopeMRQAVerification.cs` (295 lines)
@@ -1695,14 +1641,6 @@ EditorBuildSettings:
   - `public const string IllustratedMatPath = "Assets/_Project/Art/Materials/Mat_TitleCard_Illustrated.mat"`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Build Board to Death MR Title Card Prefab", false, 29)] public static void BuildTitleCardPrefab()`
-
-#### `Assets/_Project/Editor/UnifiedRoadmapFinalQASuite.cs` (737 lines)
-- **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
-- **Types:**
-  - `public static class UnifiedRoadmapFinalQASuite`
-- **Public / Protected / Internal Methods:**
-  - `public static void RunAllFinalChecks()`
 
 #### `Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (541 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`

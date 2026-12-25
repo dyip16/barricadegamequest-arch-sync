@@ -1,14 +1,41 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T09:05:24-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e00b9c8fb16e09cfbab4a1cc051cd1f0beb0d4db`
+- **Generated:** `2026-12-25T11:00:14-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7af359b6db56f35cec30965d672012d9ec2da998`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M unity/Assets/Settings/Mobile_RPAsset.asset
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ D unity/Assets/_Project/Editor/MT34TheatricalSpotlightAndCabinRevealQAVerification.cs
+ D unity/Assets/_Project/Editor/MT34TheatricalSpotlightAndCabinRevealQAVerification.cs.meta
+ D unity/Assets/_Project/Editor/MT37CabinLobbyZombiesAndFramesQAVerification.cs
+ D unity/Assets/_Project/Editor/MT37CabinLobbyZombiesAndFramesQAVerification.cs.meta
+ D unity/Assets/_Project/Editor/MT51ProceduralShadowsQAVerification.cs
+ D unity/Assets/_Project/Editor/MT51ProceduralShadowsQAVerification.cs.meta
+ D unity/Assets/_Project/Editor/MT53NailGunGripAlignmentQAVerification.cs
+ D unity/Assets/_Project/Editor/MT53NailGunGripAlignmentQAVerification.cs.meta
+ D unity/Assets/_Project/Editor/MT57PreLobbySpotlightShadowAndBlackoutQAVerification.cs
+ D unity/Assets/_Project/Editor/MT57PreLobbySpotlightShadowAndBlackoutQAVerification.cs.meta
+ D unity/Assets/_Project/Editor/MT66PreLobbyThreeKeylightsAndPinesQAVerification.cs
+ D unity/Assets/_Project/Editor/MT66PreLobbyThreeKeylightsAndPinesQAVerification.cs.meta
+ D unity/Assets/_Project/Editor/UnifiedRoadmapFinalQASuite.cs
+ D unity/Assets/_Project/Editor/UnifiedRoadmapFinalQASuite.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7af359b` — chore(backlog): seed and sync MT-177..MT-187 Pure-MR polish & sight-in v2 tickets
+- **Commit SHA:** `7af359b6db56f35cec30965d672012d9ec2da998`
+- **Timestamp:** `2026-12-25T11:00:09-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .agent/rules/windows-report-links.md |  4 ++--
+ docs/project-state.json              | 45 ++++++++++++++++++++++--------------
+ 2 files changed, 30 insertions(+), 19 deletions(-)
+```
 
 ### `e00b9c8` — chore(backlog): install Windows link-safety rule & seed MT-178..MT-186 AAA MR graphics/gameplay fix batch
 - **Commit SHA:** `e00b9c8fb16e09cfbab4a1cc051cd1f0beb0d4db`
@@ -488,15 +515,5 @@
  .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  35 +-
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 508 +++++++++++++++++----
  5 files changed, 727 insertions(+), 83 deletions(-)
-```
-
-### `caa6eee` — chore(backlog): add MT-169..MT-171 full Dashboard VR/PCVR retirement subtasks & move final APK gate to MT-172
-- **Commit SHA:** `caa6eee461dbcb8c9f0de59f66d3ec0c92f05154`
-- **Timestamp:** `2026-12-25T00:04:41-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 46 ++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 38 insertions(+), 8 deletions(-)
 ```
 
