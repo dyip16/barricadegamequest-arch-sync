@@ -1,29 +1,33 @@
-# Pair 3 (`bl-165` & `bl-166`) QA Gate Hard Stop Verification Report
+# Pair 4 (`bl-167` & `bl-168`) QA Gate Hard Stop Verification Report
 
-## 1. `bl-165` (`MT-165`) — Retire `ProceduralVRRoomGenerator`, Wire Host Pod `[FRAME STYLE]` Cycler & MR Room-Volume Acoustics
-- **Commit:** `c595da8` (pushed to `origin/main`)
+## 1. `bl-167` (`MT-167`) — Purge Valve Index PCVR Builder & Knuckles Assets + Set `DevRoom.unity` to Editor-Only (`enabled: 0` in APK Build)
+- **Commit:** `0095956` (pushed to `origin/main`)
 - **Summary of Architectural Changes:**
-  - Deleted `unity/Assets/_Project/Scripts/XR/ProceduralVRRoomGenerator.cs` (+ `.meta`) after migrating multi-room navigation polygon structs (`VRInteriorCell`, `VRInteriorDoorwayLink`, `VRInteriorWallSegment`, `VRMultiRoomFloorplan`) and `GetActiveNavigationFloorplan()` into `MRRoomBoundaryMeshBuilder.cs`.
-  - Wired Host Lobby Pod 1-tap `Btn_FrameStyle` (`[FRAME STYLE: CABIN TIMBER]` -> `CRAFTSMAN LIVING` -> `INDUSTRIAL STEEL` -> `CELLAR STONE`) on `LobbyFloatingPodManager` & `LobbyHubManager`, replicated across Host and Guests via `WaveManager.NetMatchRoomTheme` -> `RoomPortalManager.SetPortalFrameStyle`.
-  - Decoupled `MainGameplayMatchController`, `VirtualFurnitureSpawner`, `PerPlayerPopUpShopStation`, `GameOverLeaderboardUI`, `BonusObjectiveManager`, and `ZombieBreachAndLimbAI` strictly onto `RoomAnchorProfile` / `MRRoomBoundaryMeshBuilder`.
-  - Refactored `EnvironmentAcousticsController` to Pure-MR `AcousticEnvironmentType.DryPassthrough`, scaling subtle early-reflection spatialization strictly from active `RoomAnchorProfile` physical volume (`ActiveRoomVolumeCubicMeters`) and ceiling height (`ActiveCeilingHeightMeters`).
+  - Deleted `unity/Assets/_Project/Editor/ValveIndexProjectConfigurator.cs` (+ `.meta`) so zero PCVR `.exe` build menus or Valve Index configurators remain.
+  - Updated `LobbyFloatingPodManager.cs` (`DetectedHeadsetKind` now strictly `MetaQuest3Touch` and `MetaQuestBareHands`, removed `valveIndexKnucklesControllerPrefab`, updated 3D closeable `[X]` controller/hand diagrams) and `CrossPlatformVRInput.cs` (stripped Knuckles-specific headers/comments while preserving OpenXR Touch Plus, `XR Hands 1.5.0` bare-hand pinch, `+18°` controller pointer pitch, and test simulation hooks).
+  - Disabled `ValveIndexControllerProfile Standalone` (`m_enabled: 0`) in `OpenXR Package Settings.asset` while preserving `com.unity.xr.meta-openxr == 2.1.1`, `OculusQuestFeature Android == 0`, `PlayerSettings.stripEngineCode == false`, and all `13/13` required Meta/AR/Hand/Boundary Android OpenXR features (`== 1`).
+  - Set `Assets/_Project/Scenes/DevRoom.unity` to `enabled: 0` in `EditorBuildSettings.asset` (and `QuestProjectConfigurator.cs` / `MainGameplaySceneBuilder.cs`) so `DevRoom.unity` remains on disk for Unity Editor inspection while `MainGameplay.unity` is the sole scene compiled into `builds/BoardToDeathMR.apk`.
 - **Verification Gates:**
-  - `RunQAGateMT165`: `4/4 PASS` (`0` `ProceduralVRRoomGenerator` types in `Assembly-CSharp`, `0`Host Pod button overlaps, all 4 styles cycle & replicate, `6` starter furniture pieces staged strictly inside non-hallway MR room polygons, multi-hop zombie passage routing pass, monotonic `DryPassthrough` room-volume acoustics scaling).
-  - `RunQAGateMT155`: `4/4 PASS`
-  - `RunQAGateMT156`: `3/3 PASS`
-  - `RunQAGateMT163`: `3/3 PASS`
+  - `RunQAGateMT167`: `4/4 PASS` (`0` `ValveIndex`/`Knuckles` C# types, enums, or fields; `ValveIndexControllerProfile == 0`; `OculusQuestFeature Android == 0`; `13/13` Meta/AR/Hand Android features `== 1`; `MainGameplay.unity` sole enabled build scene; Quest Touch Plus & Bare-Hands diagrams verified).
+  - `RunQAGateMT110`: `4/4 PASS`
+  - `RunQAGateMT150`: `3/3 PASS`
+  - `RunQAGateMT154`: `3/3 PASS`
 
-## 2. `bl-166` (`MT-166`) — Strip `CabinLivingRoomLobby` & Skybox, Clear `0%`-Dim MR Lobby & Detach Gameplay `VRDevRoomTeleporter`
+## 2. `bl-168` (`MT-168`) — Update Unity C# Chaos Audit Suite (`docs/chaos-catalog.json` & Categories 2/3/5/8) for Pure Passthrough MR
+- **Commit:** `59c6045` (pushed to `origin/main`)
 - **Summary of Architectural Changes:**
-  - Updated `MainGameplaySceneBuilder.cs` & `XROriginSceneHelper.cs` (`enableFullVRTeleport = false` default) and rebuilt/sanitized `MainGameplay.unity`: completely removed `CabinLivingRoomLobby`, `Cabin_Floor`, `Cabin_Rug_*`, `Cabin_Ceiling`, `Cabin_Rafter_*`, `Cabin_Post_*`, `Wall_*`, `SPECIAL_Cabin_Stone_Fireplace`, `ExteriorYard_BeyondReach`, `Host_Control_Board`, `mat_evening_sunset_skybox.mat` wiring (`RenderSettings.skybox == null`), and gameplay `VRDevRoomTeleporter` (keeping `VRDevRoomTeleporter.cs` on disk for Editor-only `DevRoom.unity`).
-  - Updated `PassthroughAndDepthBootstrap.cs` so Screen-0 Launch Gate holds Boot Black Void (`IsBootBlackVoidActive == true`), and completing into the Lobby immediately clears room dimming (`CurrentDimmingAlpha == 0f`) and activates transparent `CameraClearFlags.SolidColor` RGBA `(0,0,0,0)` real-room Passthrough MR.
-  - Cleaned `HeadClipFadeBlocker.cs` (`0` `cabinLobbyMinXZ` field), `XRFloorHeightGuard.cs` (`0` synthetic Cabin XZ box clamping for physical 1:1 room-scale walking), and `WindowSafetyZone.cs` (`0` `FullVR` disable branch).
+  - Updated `ChaosAuditContracts.cs` & `ChaosCatalogExporter.cs` (`0` `MonoBehaviour`s): removed `headsetPolicies` / `headsetPolicy`, replaced `vrRoomTheme` / `vrRoomThemes` (`VRRoomTheme` temporary alias removed) with `mrPortalFrameStyle` / `mrPortalFrameStyles` (`ChaosCatalogFrameStyleEntry` auto-discovering all 4 `MRPortalFrameStyle` palettes: `CabinTimber`, `CraftsmanLiving`, `IndustrialSteel`, `CellarStone`), and re-exported `docs/chaos-catalog.json` (`0` BOM, `0` CRLF, `0` VR/PCVR regex matches).
+  - Updated `ChaosPlayspaceAndNetworkScenarios.cs` & `ChaosCombatPhysicsAndWaveScenarios.cs` (`0` `MonoBehaviour`s):
+    - **Category 2 (`NativeMeshSetup`):** Asserts `MT-160` Mandatory Meta Space Setup (`0` Quick-Box / Walk bypass on empty scan -> blocking `MRNativeSetupMode.MetaSpaceRequired` after `1.50 s` warm-up), 1-Click 3-room build, Walk & Adjust cyan wireframe, `< 12 in` overlap rejection, 65 in TV/Chair occluders & `MT-157` Eraser.
+    - **Category 3 (`PlayersAndModes`):** Replaced `All-VR` / `Hybrid` with `MT-160` Incompatible-Device Boot & NGO Lockout Dialog (`"Your device is not compatible with this game as it requires full pass-through MR"`), `MT-161` OpenXR Origin-Reset `roomOriginRoot`-only re-snap (`0.00 in` `XROrigin` shift), and `1P..4P` (+ Spectator) All-MR `<= 12 KB` Shared Quest Mesh + `8.2 ft` 2-point calibration + `1.5 in` rug floor leveling + `1.8 s` shimmer + Guest RAM wipe.
+    - **Category 5 (`CombatAndGear`):** Asserts `MT-162` Lobby & ActiveWave `ActiveLocalBelt` real `VRHolsterableItem` tool draws (`0.255 m` / `10.0 in` within `0.28 m` capture radius, dynamic null-belt `GetActiveLocalBelt()` resolution, `0` ghost proxy visuals while real tools are bound).
+    - **Category 8 (`EconomyAndPerf`):** Asserts `MT-163` Host Pod `3.61 ft` (`1.10 m`) in-front of Host HMD gaze + `360°` closed 6-face rear cabinets + rear nameplate + wall-nestled Mirror/Kiosk/Leaderboard/Guest Pods, `MT-165` Host Pod 4-style `[FRAME STYLE]` cycler, and `MT-162` `.SetActive(false)` hard Lobby teardown on Wave start within Quest 3S budgets (`41/120` batches, `24,516/250k` tris, `0/2` point lights).
 - **Verification Gates:**
-  - `RunQAGateMT166`: `4/4 PASS` (`0` forbidden Cabin/HostBoard/Yard/Teleporter objects, `0` `!u!115`/`!u!43` scene leaks, `CurrentDimmingAlpha == 0f`, RGBA `(0,0,0,0)`, Host Pod `1.100m` in front, wall-nestled stations active, waist belt Nail Gun grabbable).
-  - `RunQAGateMT110`: `4/4 PASS` (`OculusQuestFeature Android == 0`, `stripEngineCode == false`, `0` missing scripts, `0` embedded meshes).
-  - `RunQAGateMT162`: `4/4 PASS`
-  - `RunQAGateMT163`: `3/3 PASS`
+  - `RunQAGateMT138` (Direct3D12 without `-nographics`): `4/4 PASS`
+  - `ChaosAuditRunner.RunQAGateMT139` (Direct3D12 without `-nographics`): `5/5 PASS` (`8/8` `1920x1080` Direct3D12 Hero PNGs, `0` findings)
 
 ## 3. Next Queued Backlog Items (Paused for `/compact`)
-- `bl-167` (`MT-167` — Purge Valve Index PCVR Configurator & Set `DevRoom.unity` to Editor-Only `enabled: 0`)
-- `bl-168` (`MT-168` — Update Unity C# Chaos Audit Suite for Pure Passthrough MR)
+- `bl-169` (`MT-169` — Dashboard VR-Retirement Subtask 1/3: Backend Build API Pure-MR Cleanup)
+- `bl-170` (`MT-170` — Dashboard VR-Retirement Subtask 2/3: Frontend UI Tabs, Quest-APK-Only Release Build Card & Zero-VR Scrub)
+- `bl-171` (`MT-171` — Dashboard VR-Retirement Subtask 3/3: Scrub `project-state.json` Catalogs, Delete Valve Index Art/GLB & Run `RunQAGateMT171`)
+- `bl-172` (`MT-172` — `docs/MASTER_GDD.md` Pure-MR Overhaul, 15-Shot GPU Visual Proof & Clean-Cache Single-Scene `builds/BoardToDeathMR.apk` Push)
