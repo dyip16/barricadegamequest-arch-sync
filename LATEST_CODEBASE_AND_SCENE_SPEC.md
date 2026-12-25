@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `60cc4d22de1561ae8e54b581b962ee6f9ef021ed`
-> - **Generated Timestamp:** `2026-12-25T02:23:16-05:00`
+> - **Parent Private Commit:** `bf9b89147200a35788564c35565c257a79ad4900`
+> - **Generated Timestamp:** `2026-12-25T03:15:26-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`245` Scripts)
+### 2.2 Complete C# Script API Specifications (`246` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -459,7 +459,7 @@ EditorBuildSettings:
 - **Types:**
   - `[InitializeOnLoad] public static class DevRoomPlayModeSelector`
 
-#### `Assets/_Project/Editor/DevRoomSceneBuilder.cs` (946 lines)
+#### `Assets/_Project/Editor/DevRoomSceneBuilder.cs` (947 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -626,7 +626,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-118 (Editor MR Playtest Simulator)")] public static void RunQAGateMT118()`
 
-#### `Assets/_Project/Editor/MT120LobbyPodErgonomicsAndHelpQAVerification.cs` (258 lines)
+#### `Assets/_Project/Editor/MT120LobbyPodErgonomicsAndHelpQAVerification.cs` (259 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -732,7 +732,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-138 (Chaos Core, Catalog & 3-Run Watchdog)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT138()`
 
-#### `Assets/_Project/Editor/MT140MetaOpenXR211AndBoundaryQAVerification.cs` (215 lines)
+#### `Assets/_Project/Editor/MT140MetaOpenXR211AndBoundaryQAVerification.cs` (214 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -780,7 +780,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-145 (Multi-Room Native Mesh & Shared Sync)")] public static void RunQAGateMT145()`
 
-#### `Assets/_Project/Editor/MT146NativeSpaceSetupAndOccluderBoxesQAVerification.cs` (189 lines)
+#### `Assets/_Project/Editor/MT146NativeSpaceSetupAndOccluderBoxesQAVerification.cs` (186 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -994,6 +994,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-171 (Zero-VR Dashboard Cleanup)")] public static void RunQAGateMT171()`
 
+#### `Assets/_Project/Editor/MT172PureMRFullRegressionQAVerification.cs` (200 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Testing`
+- **Types:**
+  - `public static class MT172PureMRFullRegressionQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-172 (Pure-MR GDD, 15-Shot Proofs & Release Gate)")] public static void RunQAGateMT172()`
+
 #### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (1146 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `UnityEngine.XR`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
@@ -1038,7 +1046,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/Verify/MT-20 Foley SFX Pipeline")] public static void RunVerification()`
 
-#### `Assets/_Project/Editor/MT21LobbyFireDevRoomVerification.cs` (308 lines)
+#### `Assets/_Project/Editor/MT21LobbyFireDevRoomVerification.cs` (304 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1331,7 +1339,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Game Over Wall Clearance Verification (QA Gate MT-58)", false, 258)] public static void RunQAGateMT58()`
 
-#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1947 lines)
+#### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1546 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -1344,10 +1352,11 @@ EditorBuildSettings:
   - `public int height`
   - `public long fileBytes`
   - `public float meanLum`
+  - `public int magentaPixels`
   - `public string extraLabel`
   - `public bool passed`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Capture 15-Shot Visual Proof Screencaps (QA Gate MT-101)", false, 259)] public static void CaptureAllVisualProofs()`
+  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Capture 15-Shot Pure-MR Visual Proof Screencaps (QA Gate MT-172)", false, 259)] public static void CaptureAllVisualProofs()`
 
 #### `Assets/_Project/Editor/MT63LobbyHideAndOccludedTextQAVerification.cs` (295 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`

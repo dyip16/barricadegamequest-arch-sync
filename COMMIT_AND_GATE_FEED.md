@@ -1,15 +1,39 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T02:23:16-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `60cc4d22de1561ae8e54b581b962ee6f9ef021ed`
+- **Generated:** `2026-12-25T03:15:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `bf9b89147200a35788564c35565c257a79ad4900`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/chaos-catalog.json
+ D unity/Assets/XR/Temp.meta
+ D unity/Assets/XR/Temp/XRSimulationPreferences.asset
+ D unity/Assets/XR/Temp/XRSimulationPreferences.asset.meta
+ D unity/Assets/XR/Temp/XRSimulationRuntimeSettings.asset
+ D unity/Assets/XR/Temp/XRSimulationRuntimeSettings.asset.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `bf9b891` — feat(release): complete MT-172 Pure-MR MASTER_GDD overhaul, 15-shot D3D12 proofs & clean-cache Quest MR APK
+- **Commit SHA:** `bf9b89147200a35788564c35565c257a79ad4900`
+- **Timestamp:** `2026-12-25T03:15:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |  191 ++-
+ docs/project-state.json                            |   11 +-
+ .../Assets/_Project/Editor/DevRoomSceneBuilder.cs  |    5 +-
+ ...MT120LobbyPodErgonomicsAndHelpQAVerification.cs |    3 +-
+ .../MT140MetaOpenXR211AndBoundaryQAVerification.cs |   11 +-
+ ...2CalibrationGaugeAndPodRealignQAVerification.cs |    8 +-
+ ...tiveSpaceSetupAndOccluderBoxesQAVerification.cs |   15 +-
+ .../MT172PureMRFullRegressionQAVerification.cs     |  199 +++
+ ...MT172PureMRFullRegressionQAVerification.cs.meta |    2 +
+ .../Editor/MT21LobbyFireDevRoomVerification.cs     |   22 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       | 1745 ++++++++------------
+ 11 files changed, 1004 insertions(+), 1208 deletions(-)
+```
 
 ### `60cc4d2` — feat(dashboard): complete MT-171 zero-VR catalog scrub, Valve Index preview purge & RunQAGateMT171
 - **Commit SHA:** `60cc4d22de1561ae8e54b581b962ee6f9ef021ed`
@@ -381,24 +405,5 @@
  .../Scripts/Testing/ChaosLivePlayModeDriver.cs     | 374 ++++++++
  .../Testing/ChaosLivePlayModeDriver.cs.meta        |   2 +
  10 files changed, 2813 insertions(+), 11 deletions(-)
-```
-
-### `bc7bce5` — feat(qa/chaos): implement bl-138 zero-token chaos audit core, chaos-catalog auto-discovery & 3-run D3D12 watchdog
-- **Commit SHA:** `bc7bce56a1102b7558329139c20c0b03ed6d6d7e`
-- **Timestamp:** `2026-12-24T20:39:15-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/chaos-catalog.json                            | 187 ++++
- docs/project-state.json                            |   4 +-
- .../Assets/_Project/Editor/ChaosCatalogExporter.cs | 281 ++++++
- .../_Project/Editor/ChaosCatalogExporter.cs.meta   |   2 +
- .../MT138ChaosCoreAndWatchdogQAVerification.cs     | 239 +++++
- ...MT138ChaosCoreAndWatchdogQAVerification.cs.meta |   2 +
- .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 966 +++++++++++++++++++++
- .../Scripts/Testing/ChaosArtifactWatchdog.cs.meta  |   2 +
- .../Scripts/Testing/ChaosAuditContracts.cs         | 396 +++++++++
- .../Scripts/Testing/ChaosAuditContracts.cs.meta    |   2 +
- 10 files changed, 2079 insertions(+), 2 deletions(-)
 ```
 
