@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T12:02:33-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `f4d20ab0a8255959ab17f9415ef07f682114032f`
+- **Generated:** `2026-12-25T12:07:04-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5ee0ce4c481005dbabc5960965d47b3f837168ed`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5ee0ce4` — feat(MT-182): diegetic weapon ammo/reload arc, palm-up wrist HUD, downed 3D SOS ring & server zombie Z-coin drops
+- **Commit SHA:** `5ee0ce4c481005dbabc5960965d47b3f837168ed`
+- **Timestamp:** `2026-12-25T12:07:01-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  15 +-
+ ...egeticAmmoWristSOSAndCoinDropsQAVerification.cs | 288 +++++++++++++++++++++
+ ...cAmmoWristSOSAndCoinDropsQAVerification.cs.meta |   2 +
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |  10 +
+ .../Scripts/Gameplay/PlayerHealthAndRevive.cs      | 168 +++++++++++-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 146 +++++++++++
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      | 162 ++++++++++++
+ 7 files changed, 784 insertions(+), 7 deletions(-)
+```
 
 ### `f4d20ab` — feat(MT-181): held-weapon solid-wall barrel pushback, 18 Hz 2H foregrip damping & FireExtinguisherTool 30s respawn wiring
 - **Commit SHA:** `f4d20ab0a8255959ab17f9415ef07f682114032f`
@@ -432,17 +448,5 @@
  .../MT171DashboardPureMRCleanupQAVerification.cs   | 326 +++++++++++++++++++++
  ...171DashboardPureMRCleanupQAVerification.cs.meta |   2 +
  12 files changed, 382 insertions(+), 471 deletions(-)
-```
-
-### `a731b01` — feat(dashboard): MT-170 Quest-APK-only Release card, Pure-MR Chaos Studio & zero-VR frontend scrub
-- **Commit SHA:** `a731b0142f3847a26232f9e7d299852c792fc48a`
-- **Timestamp:** `2026-12-25T02:14:56-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js        | 91 ++++++++++++++++++++++++-------------------------
- dashboard/index.html    | 65 +++++++++++------------------------
- docs/project-state.json |  9 +++--
- 3 files changed, 70 insertions(+), 95 deletions(-)
 ```
 

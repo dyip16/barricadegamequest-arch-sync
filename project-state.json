@@ -4451,7 +4451,7 @@
           "id": "p4-2",
           "title": "3-slot waist toolbelt (Nail Gun, Flashlight, Ranged) + hand-to-hand weapon drop-off + infinite ammo reserves",
           "agent": "gameplay",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p4-2-grabmodes",
@@ -4479,9 +4479,9 @@
             {
               "id": "bl-182",
               "title": "[bl-182] MT-182 — Diegetic On-Weapon Ammo/Reload Arc, Glanceable Wrist Cash/Timer HUD, Co-Op Downed 3D SOS Ring & Server-Synced Zombie Z-Coin Drops",
-              "timestamp": "2026-12-25",
+              "timestamp": "2026-12-25 12:07",
               "agent": "gameplay",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -7878,9 +7878,12 @@
       "category": "Gameplay",
       "priority": "critical",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `<= 1` `MonoBehaviour` per `.cs` file, `0` screen-space HUD canvases, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-125`, `MT-187` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs`, `unity/Assets/_Project/Scripts/Gameplay/PlayerHealthAndRevive.cs`, `unity/Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs`, `unity/Assets/_Project/Scripts/Gameplay/SharedZTokenDistributor.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` * **Single Source of Truth:** Reloadable weapons show a held-only diegetic rear ammo/reload `Occluded3DText` badge (`disabled` when holstered/pooled); palm-up non-dominant wrist shows `$Cash / ZTokens / Wave`; `PlayerLifeState.Downed` projects a `3.2 ft` (`0.98 m`) 3D floor SOS & `0.0..1.0` revive-progress ring; server lethal zombie kills call `SharedZTokenDistributor.Instance.TryRollZombieDrop(transform.position)`. * **Task:** (1) Add held-only rear sightline ammo/reload readout on `VRWeaponInstance.cs` and palm-up glanceable wrist readout on `CoLocatedPlayerRig.cs`. (2) Add `Downed` 3D floor SOS + revive progress ring on `PlayerHealthAndRevive.cs` and server `TryRollZombieDrop` call in `ZombiePhysicalHitController.cs`. * **Verification Gate (`QA Gate MT-182`):** Run `MT182DiegeticAmmoWristSOSAndCoinDropsQAVerification.RunQAGateMT182`."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `<= 1` `MonoBehaviour` per `.cs` file, `0` screen-space HUD canvases, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-125`, `MT-187` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs`, `unity/Assets/_Project/Scripts/Gameplay/PlayerHealthAndRevive.cs`, `unity/Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs`, `unity/Assets/_Project/Scripts/Gameplay/SharedZTokenDistributor.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` * **Single Source of Truth:** Reloadable weapons show a held-only diegetic rear ammo/reload `Occluded3DText` badge (`disabled` when holstered/pooled); palm-up non-dominant wrist shows `$Cash / ZTokens / Wave`; `PlayerLifeState.Downed` projects a `3.2 ft` (`0.98 m`) 3D floor SOS & `0.0..1.0` revive-progress ring; server lethal zombie kills call `SharedZTokenDistributor.Instance.TryRollZombieDrop(transform.position)`. * **Task:** (1) Add held-only rear sightline ammo/reload readout on `VRWeaponInstance.cs` and palm-up glanceable wrist readout on `CoLocatedPlayerRig.cs`. (2) Add `Downed` 3D floor SOS + revive progress ring on `PlayerHealthAndRevive.cs` and server `TryRollZombieDrop` call in `ZombiePhysicalHitController.cs`. * **Verification Gate (`QA Gate MT-182`):** Run `MT182DiegeticAmmoWristSOSAndCoinDropsQAVerification.RunQAGateMT182`.",
+      "completedAt": "2026-12-25 12:07",
+      "updatedAt": "2026-12-25 12:07",
+      "verificationSummary": "Passed RunQAGateMT182 (4/4: held-only diegetic rear sightline Occluded3DText ammo/reload arc badge with 0 Canvas, palm-up non-dominant wrist Cash/ZTokens/Wave HUD, Co-Op Downed 3.2 ft / 0.98 m 3D floor SOS & 0.0..1.0 revive-progress ring, and server-authoritative zombie lethal-kill SharedZTokenDistributor.TryRollZombieDrop coin drops)."
     },
     {
       "id": "bl-183",
@@ -11922,5 +11925,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T12:02:20-05:00"
+  "lastUpdated": "2026-12-25T12:07:00-05:00"
 }

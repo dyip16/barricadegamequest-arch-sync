@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `f4d20ab0a8255959ab17f9415ef07f682114032f`
-> - **Generated Timestamp:** `2026-12-25T12:02:33-05:00`
+> - **Parent Private Commit:** `5ee0ce4c481005dbabc5960965d47b3f837168ed`
+> - **Generated Timestamp:** `2026-12-25T12:07:04-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -284,7 +284,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`249` Scripts)
+### 2.2 Complete C# Script API Specifications (`250` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1143,6 +1143,14 @@ EditorBuildSettings:
   - `public static class MT181HeldWeaponWallPushbackAndExtinguisherRespawnQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-181 (Held Barrel Pushback & Extinguisher Respawn)")] public static void RunQAGateMT181()`
+
+#### `Assets/_Project/Editor/MT182DiegeticAmmoWristSOSAndCoinDropsQAVerification.cs` (289 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT182DiegeticAmmoWristSOSAndCoinDropsQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-182 (Diegetic Ammo, Wrist HUD, SOS Ring & Z-Coin Drops)")] public static void RunQAGateMT182()`
 
 #### `Assets/_Project/Editor/MT18BonusObjectivesVerification.cs` (728 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2003,7 +2011,7 @@ EditorBuildSettings:
   - `public void Initialize(ZombiePhysicalHitController controller, HitZoneKind kind, LimbSlot limb, int boneIndex)`
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, out string feedback)`
 
-#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (2220 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (2230 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4029,7 +4037,7 @@ EditorBuildSettings:
   - `public void ApplyExtinguisherSprayOnPlayer(float deltaTime)`
 - **Lifecycle Hooks Implemented:** `OnEnable`, `OnDisable`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/PlayerHealthAndRevive.cs` (410 lines)
+#### `Assets/_Project/Scripts/Gameplay/PlayerHealthAndRevive.cs` (576 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4055,6 +4063,13 @@ EditorBuildSettings:
   - `public PlayerLifeState LifeState { get; private set; } = PlayerLifeState.Alive`
   - `public float BleedOutRemaining { get; private set; }`
   - `public float TeammateReviveProgress01 { get; private set; }`
+  - `public const float DownedSosRingDiameterMeters = 0.98f`
+  - `public const float DownedSosRingRadiusMeters = 0.49f`
+  - `public GameObject DownedSosRingRoot { get; }`
+  - `public LineRenderer DownedSosRingLine { get; }`
+  - `public LineRenderer DownedReviveArcLine { get; }`
+  - `public TextMesh DownedSosLabelText { get; }`
+  - `public bool IsDownedSosRingVisible { get; }`
   - `public float CurrentDamageFlashAlpha { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static void SetLocalInstance(PlayerHealthAndRevive instance)`
@@ -4068,6 +4083,7 @@ EditorBuildSettings:
   - `public void ApplyTeammateReviveProgress(float deltaTime, ulong reviverClientId = ulong.MaxValue)`
   - `public bool TrySelfReviveWithZTokens()`
   - `public void ReviveForShoppingBreak()`
+  - `public void RefreshDownedSosRingVisual()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
 #### `Assets/_Project/Scripts/Gameplay/PlayerProfilePersistence.cs` (736 lines)
@@ -4620,7 +4636,7 @@ EditorBuildSettings:
   - `public void ReleaseToWorld(Vector3 worldLinearVelocity, Vector3 worldAngularVelocity)`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (1184 lines)
+#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (1330 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay.Weapons`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4659,6 +4675,9 @@ EditorBuildSettings:
   - `public float CurrentTriggerPull01 { get; }`
   - `public float LastBarrelPushbackMeters { get; private set; }`
   - `public bool IsBarrelPushedBack { get; }`
+  - `public GameObject DiegeticAmmoRoot { get; }`
+  - `public TextMesh DiegeticAmmoText { get; }`
+  - `public bool IsDiegeticAmmoVisible { get; }`
   - `public static readonly List<VRWeaponInstance> ActiveWeaponInstances = new List<VRWeaponInstance>(16)`
   - `public bool IsBlockedInLobbyPhase { get; }`
 - **Public / Protected / Internal Methods:**
@@ -4674,6 +4693,7 @@ EditorBuildSettings:
   - `public void ComputeHeldWorldPose( Transform handTransform, Vector3 handPalmLocalPos, Quaternion handPalmLocalRot, out Vector3 weaponWorldPos, out Quaternion weaponWorldRot)`
   - `public void ComputeHeldWorldPose( Transform handTransform, UnityEngine.XR.XRNode handNode, Vector3 handPalmLocalPos, Quaternion handPalmLocalRot, out Vector3 weaponWorldPos, out Quaternion weaponWorldRot)`
   - `public void GetMuzzleRay(out Vector3 origin, out Vector3 direction)`
+  - `public void RefreshDiegeticAmmoReadout()`
   - `public void TickReload(float deltaTime)`
   - `public void NotifyDroppedOnGround()`
   - `public void CancelGroundReturn()`
@@ -5668,7 +5688,7 @@ EditorBuildSettings:
   - `public Quaternion ComputeStabilizedRotation(Quaternion rawHeadRotation)`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs` (1499 lines)
+#### `Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs` (1661 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**
@@ -5738,6 +5758,11 @@ EditorBuildSettings:
   - `public IReadOnlyList<string> EquippedCosmetics { get; }`
   - `public int AuthoritativeZTokenSyncRpcCount { get; private set; }`
   - `public int LastSyncedAuthoritativeZTokens { get; private set; }`
+  - `public const float WristGlancePalmUpDotThreshold = 0.45f`
+  - `public const float WristGlanceMaxHeadDistanceMeters = 0.92f`
+  - `public GameObject WristHudRoot { get; }`
+  - `public TextMesh WristHudText { get; }`
+  - `public bool IsWristHudVisible { get; }`
   - `public PlayerHealthAndRevive PlayerHealth { get; }`
   - `public PlayerFireStatus FireStatus { get; }`
   - `public PinataHallucinationManager PinataHaze { get; }`
@@ -5771,6 +5796,7 @@ EditorBuildSettings:
   - `public VRWaistToolbeltHolsterSystem GetEffectiveWaistBelt()`
   - `public void EquipCosmeticCatEars(bool equipped)`
   - `public void PlayCatEarsMeowEasterEgg()`
+  - `public bool RefreshGlanceableWristHud()`
   - `public bool EvaluateProximitySafetyRing(float cooldownSeconds = 1.25f)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
