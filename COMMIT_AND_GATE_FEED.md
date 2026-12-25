@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T01:31:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c595da8e4a74d33540de298139fd04a603a9513b`
+- **Generated:** `2026-12-25T01:42:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `62d2557f64cea4d605789f0f5fa7fe89b4cac4d5`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,52 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `62d2557` — feat(mr): strip CabinLivingRoomLobby/skybox, enforce 0%-dim MR Lobby & detach gameplay teleporter (MT-166)
+- **Commit SHA:** `62d2557f64cea4d605789f0f5fa7fe89b4cac4d5`
+- **Timestamp:** `2026-12-25T01:42:41-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |     9 +-
+ .../Art/Materials/Cabin/mat_cabin_ceiling_wood.mat |     1 +
+ .../Art/Materials/Cabin/mat_cabin_floor_planks.mat |     1 +
+ .../Art/Materials/Cabin/mat_cabin_stone.mat        |     1 +
+ .../Art/Materials/Cabin/mat_cabin_trim_wood.mat    |     1 +
+ .../Art/Materials/Cabin/mat_cabin_wall_logs.mat    |     1 +
+ .../Materials/Cabin/mat_cabin_wall_logs_dark.mat   |     1 +
+ .../Art/Materials/Cabin/mat_cabin_wrought_iron.mat |     6 +
+ .../Art/Materials/Cabin/mat_vfx_flame_outer.mat    |     6 +
+ .../MT166PureMRSceneAndLocomotionQAVerification.cs |   345 +
+ ...6PureMRSceneAndLocomotionQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |   351 +-
+ .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     4 +-
+ .../Prefabs/Furniture/FURN_Armchair.prefab         |     1 +
+ .../_Project/Prefabs/Furniture/FURN_Bed.prefab     |     1 +
+ .../_Project/Prefabs/Furniture/FURN_Chair.prefab   |     1 +
+ .../Prefabs/Furniture/FURN_Dining_Table.prefab     |     1 +
+ .../_Project/Prefabs/Furniture/FURN_Dresser.prefab |     1 +
+ .../Prefabs/Furniture/FURN_Loveseat.prefab         |     1 +
+ .../_Project/Prefabs/Furniture/FURN_Shelf.prefab   |     1 +
+ .../Prefabs/Furniture/FURN_Side_Table.prefab       |     1 +
+ .../_Project/Prefabs/Furniture/Plank_Oak.prefab    |     1 +
+ .../_Project/Prefabs/Furniture/Plank_Pine.prefab   |     1 +
+ .../Prefabs/Furniture/Plank_Reinforced.prefab      |     1 +
+ .../Prefabs/Furniture/SPECIAL_Drop_Crate.prefab    |     1 +
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   576 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |   112 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |   166 +-
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         |   160 +-
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |   210 +-
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |     2 +-
+ unity/Assets/_Project/Scenes/DevRoom.unity         |   165 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 46175 +++----------------
+ .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |    62 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |    49 +-
+ .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |    42 +-
+ .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |    67 +-
+ 37 files changed, 8785 insertions(+), 39742 deletions(-)
+```
 
 ### `c595da8` — feat(mr): retire ProceduralVRRoomGenerator, wire Host Pod 4-style frame cycler & MR room-volume acoustics (MT-165)
 - **Commit SHA:** `c595da8e4a74d33540de298139fd04a603a9513b`
@@ -334,20 +380,5 @@
  .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  36 +++
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 279 ++++++++++++++++++-
  6 files changed, 705 insertions(+), 15 deletions(-)
-```
-
-### `1dbb4b4` — feat(xr-lifecycle): implement MT-152 USE_SCENE gate, 1.5s cached-scan warm-up, pause manager refresh & Host RE-SCAN SPACE
-- **Commit SHA:** `1dbb4b4f4c399ea6acb6ff232aa036182b1ff96a`
-- **Timestamp:** `2026-12-24T19:32:16-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...T152OfflineSpaceSetupLifecycleQAVerification.cs | 268 +++++++++++++++
- ...fflineSpaceSetupLifecycleQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  83 ++++-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     | 151 ++++++++-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 364 +++++++++++++++++++--
- 6 files changed, 829 insertions(+), 43 deletions(-)
 ```
 
