@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `f0083369c8aca17719e2787180a155db04876100`
-> - **Generated Timestamp:** `2026-12-24T20:32:31-05:00`
+> - **Parent Private Commit:** `bc7bce56a1102b7558329139c20c0b03ed6d6d7e`
+> - **Generated Timestamp:** `2026-12-24T20:39:18-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`227` Scripts)
+### 2.2 Complete C# Script API Specifications (`231` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -336,6 +336,17 @@ EditorBuildSettings:
   - `public bool isDropCrate`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Build Breakable Furniture and Drop Crate Prefabs", false, 22)] public static void BuildAllBreakableFurniturePrefabs()`
+
+#### `Assets/_Project/Editor/ChaosCatalogExporter.cs` (282 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class ChaosCatalogExporter`
+- **Public / Protected / Internal Methods:**
+  - `public static string GetCatalogOutputPath()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Export Chaos Audit Catalog (docs/chaos-catalog.json)")] public static void ExportCatalogMenu()`
+  - `public static ChaosCatalogDocument ExportCatalogToDisk(string customOutputPath = null)`
+  - `public static ChaosCatalogDocument BuildCatalogDocument()`
 
 #### `Assets/_Project/Editor/ComicArtImporter.cs` (108 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -655,6 +666,15 @@ EditorBuildSettings:
   - `public static class MT134QuestScanAndObstacleTracerQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-134 (Quest Room Scan & Native Mesh Import)")] public static void RunQAGateMT134()`
+
+#### `Assets/_Project/Editor/MT138ChaosCoreAndWatchdogQAVerification.cs` (240 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Testing`
+- **Types:**
+  - `public static class MT138ChaosCoreAndWatchdogQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-138 (Chaos Core, Catalog & 3-Run Watchdog)")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT138()`
 
 #### `Assets/_Project/Editor/MT140MetaOpenXR211AndBoundaryQAVerification.cs` (215 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4691,6 +4711,202 @@ EditorBuildSettings:
   - `public bool SendCachedSharedQuestMeshToClient(ulong targetClientId)`
   - `public bool ApplySharedQuestMeshChunkLocal( int meshSessionId, ushort chunkIndex, ushort totalChunks, int totalBytes, byte[] chunkData, bool treatAsRemoteJoiner = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`, `LateUpdate`
+
+#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (967 lines)
+- **Namespace:** `BarricadeGameQuest.Testing`
+- **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `System.Text`, `UnityEngine`, `UnityEngine.Rendering`, `UnityEngine.Rendering.Universal`
+- **Types:**
+  - `public sealed class ChaosArtifactWatchdog : IDisposable`
+  - `ChaosArtifactWatchdog.private struct StuckTrackerState`
+- **Public / Serialized Fields & Properties:**
+  - `public const int ScreenshotWidth = 1920`
+  - `public const int ScreenshotHeight = 1080`
+  - `public const int MaxRetainedRuns = 3`
+  - `public const float MetersToFeet = 3.28084f`
+  - `public const float MetersToInches = 39.3701f`
+  - `public const float MaxMagentaPixelFraction = 0.0005f`
+  - `public const float MinIntendedFrameLuminance = 0.015f`
+  - `public const float MaxBurstParticleLingeringSeconds = 0.65f`
+  - `public const float MinMenuForwardGazeDot = 0.15f`
+  - `public const float MaxBeltTorsoDriftInches = 3.0f`
+  - `public const float MinZombieProgressFeetOverWindow = 0.5f`
+  - `public const float StuckZombieEvalWindowSeconds = 4.0f`
+  - `public const float MaxFloorFallBelowFeet = 1.5f`
+  - `public const int QuestMaxDrawCallEstimate = 120`
+  - `public const int QuestMaxTriangleBudget = 250000`
+  - `public const int QuestMaxDynamicPointLights = 2`
+  - `public string RepoRootPath { get; }`
+  - `public string AuditsRootDir { get; }`
+  - `public string RunId { get; }`
+  - `public string RunDirectory { get; }`
+  - `public string StatusJsonPath { get; }`
+  - `public string AbortSignalFlagPath { get; }`
+  - `public ChaosAuditRunConfig Config { get; }`
+  - `public IReadOnlyList<ChaosFindingRecord> Findings { get; }`
+  - `public IReadOnlyList<string> HeroScreenshots { get; }`
+  - `public IReadOnlyList<string> CategorySummaries { get; }`
+  - `public int WitnessScreenshotCount { get; private set; }`
+  - `public Vector3 anchorPos`
+  - `public float elapsed`
+- **Public / Protected / Internal Methods:**
+  - `public ChaosArtifactWatchdog(ChaosAuditRunConfig config, string customAuditsRootOverride = null, string customRunIdOverride = null)`
+  - `public static string ResolveRepoRootPath()`
+  - `public void SetActiveCategory(ChaosCategoryKind category)`
+  - `public void AddCategorySummary(ChaosCategoryKind category, string summaryLine)`
+  - `public bool IsAbortRequested()`
+  - `public void BindConsoleErrorInterception(bool enable)`
+  - `public string CaptureCategoryHeroPng( ChaosCategoryKind category, Vector3 cameraWorldPos, Vector3 lookTargetWorldPos, bool allowBootVoidBlackout = false, CameraClearFlags? clearFlagsOverride = null, Color? clearColorOverride = null)`
+  - `public string CaptureWitnessPng( string signatureKey, Vector3 worldFocusPoint, Vector3? customCameraPos = null, bool inspectPixelsForArtifacts = false, bool allowBootVoidBlackout = true)`
+  - `public static void AnalyzePixels(Texture2D tex, out float meanLuminance, out float magentaPixelFraction)`
+  - `public bool CheckLingeringBurstParticle(ParticleSystem ps, float elapsedSinceBurstSeconds, string suspectedScript = "VFXAndEntityPoolManager.cs")`
+  - `public bool CheckMenuGazeAlignment(Transform headTransform, Transform menuTransform, string menuLabel, string suspectedScript)`
+  - `public bool CheckWaistBeltTorsoDrift(Vector3 torsoOrHeadWorldPos, Vector3 beltWorldPos, string playerLabel = "LocalPlayer")`
+  - `public bool CheckDuplicateBruteeHeads(GameObject bruteeRoot)`
+  - `public bool EvaluateZombieStuckSample(int zombieInstanceId, string zombieName, Vector3 currentPos, bool isAlive, bool isAttackingOrLatched, float dt)`
+  - `public bool CheckEntityBelowFloor(Transform entity, float floorYMeters, string suspectedScript)`
+  - `public bool CheckObbOverlap(string pairLabel, float separationMeters, Vector3 midpointWorld, string suspectedScript)`
+  - `public bool AuditQuestPerformanceBudgets(out int estimatedBatches, out int activeTriangles, out int activeDynamicLights)`
+  - `public ChaosFindingRecord RecordFinding( string signatureKey, string severity, ChaosCategoryKind category, string scenarioId, string title, string details, string imperialTelemetry, string suspectedScript, Vector3 worldFocusPoint, bool captureWitnessPng = true, string preCapturedRelPath = null)`
+  - `public void WriteStatusHeartbeat( string state, float elapsedSeconds, float totalSeconds, string activeCategory, int completedCategories, int totalCategories, string message, bool aborted = false)`
+  - `public string FinalizeRunReport(float elapsedSeconds, bool abortedEarly = false)`
+  - `public static int PruneOldRunDirectories(string auditsRootDir = null, int maxKeep = MaxRetainedRuns)`
+  - `public void Dispose()`
+
+#### `Assets/_Project/Scripts/Testing/ChaosAuditContracts.cs` (397 lines)
+- **Namespace:** `BarricadeGameQuest.Testing`
+- **Imports:** `System`, `System.Collections.Generic`, `UnityEngine`
+- **Types:**
+  - `[AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)] public sealed class ChaosScenarioAttribute : Attribute`
+  - `public sealed class ChaosScenarioExecutionContext`
+  - `public interface IChaosScenarioModule`
+  - `public sealed class ChaosRng`
+  - `[Serializable] public class ChaosAuditRunConfig`
+  - `[Serializable] public class ChaosFindingRecord`
+  - `[Serializable] public class ChaosFindingsEnvelope`
+  - `[Serializable] public class ChaosRunStatusHeartbeat`
+  - `[Serializable] public class ChaosCatalogScenarioEntry`
+  - `[Serializable] public class ChaosCatalogCategoryEntry`
+  - `[Serializable] public class ChaosCatalogWeaponEntry`
+  - `[Serializable] public class ChaosCatalogZombieEntry`
+  - `[Serializable] public class ChaosCatalogThemeEntry`
+  - `[Serializable] public class ChaosCatalogDocument`
+- **Enums:**
+  - `public enum ChaosCategoryKind { Space = 0, NativeMeshSetup = 1, PlayersAndModes = 2, Network = 3, CombatAndGear = 4, BarricadesAndPhysics = 5, ZombiesAndWaves = 6, EconomyAndPerf = 7 }`
+- **Public / Serialized Fields & Properties:**
+  - `public string CategoryId { get; }`
+  - `public string ScenarioId { get; }`
+  - `public string DisplayName { get; }`
+  - `public string Description { get; }`
+  - `public ChaosAuditRunConfig Config { get; }`
+  - `public ChaosRng Rng { get; }`
+  - `public ChaosArtifactWatchdog Watchdog { get; }`
+  - `public ChaosCategoryKind Category { get; }`
+  - `public float SliceBudgetSeconds { get; }`
+  - `public Func<bool> ShouldAbortCallback { get; }`
+  - `public readonly List<string> TelemetryNotes = new List<string>(16)`
+  - `public bool ShouldAbort { get; }`
+  - `public int InitialSeed { get; }`
+  - `public const float DefaultDurationSeconds = 600f`
+  - `public float durationSeconds = DefaultDurationSeconds`
+  - `public int seed = 0`
+  - `public bool watchLiveInPlayMode = false`
+  - `public string[] enabledCategories = GetAllCanonicalCategoryIds()`
+  - `public string playspacePreset = "All"`
+  - `public string headsetPolicy = "All"`
+  - `public string playerCountMode = "All"`
+  - `public string friendlyFireMode = "All"`
+  - `public string focusWeaponId = "All"`
+  - `public string focusZombieId = "All"`
+  - `public string vrRoomTheme = "All"`
+  - `public string findingId = ""`
+  - `public string signatureKey = ""`
+  - `public string severity = "WARNING"`
+  - `public string category = ""`
+  - `public string scenarioId = ""`
+  - `public string title = ""`
+  - `public string details = ""`
+  - `public string imperialTelemetry = ""`
+  - `public string suspectedScript = ""`
+  - `public string screenshotRelPath = ""`
+  - `public Vector3 worldFocusPoint = Vector3.zero`
+  - `public string timestampUtc = ""`
+  - `public string runId = ""`
+  - `public int seed`
+  - `public float plannedDurationSeconds = ChaosAuditRunConfig.DefaultDurationSeconds`
+  - `public float elapsedSeconds`
+  - `public bool abortedEarly`
+  - `public string generatedAtUtc = ""`
+  - `public List<string> heroScreenshots = new List<string>()`
+  - `public List<string> categorySummaries = new List<string>()`
+  - `public List<ChaosFindingRecord> findings = new List<ChaosFindingRecord>()`
+  - `public string state = "idle"`
+  - `public string mode = "headless"`
+  - `public string runId = ""`
+  - `public int seed`
+  - `public float elapsedSeconds`
+  - `public float totalSeconds = ChaosAuditRunConfig.DefaultDurationSeconds`
+  - `public string activeCategory = ""`
+  - `public int completedCategories`
+  - `public int totalCategories = 8`
+  - `public int findingCount`
+  - `public int heroScreenshotCount`
+  - `public int witnessScreenshotCount`
+  - `public bool aborted`
+  - `public string message = ""`
+  - `public string reportRelPath = ""`
+  - `public string updatedAtUtc = ""`
+  - `public string scenarioId = ""`
+  - `public string categoryId = ""`
+  - `public string displayName = ""`
+  - `public string description = ""`
+  - `public string implementingType = ""`
+  - `public string categoryId = ""`
+  - `public string displayName = ""`
+  - `public string description = ""`
+  - `public List<ChaosCatalogScenarioEntry> scenarios = new List<ChaosCatalogScenarioEntry>()`
+  - `public string weaponId = ""`
+  - `public string displayName = ""`
+  - `public string weaponKind = ""`
+  - `public string assetPath = ""`
+  - `public bool requiresReload`
+  - `public int magazineCapacity`
+  - `public string zombieId = ""`
+  - `public string displayName = ""`
+  - `public string prefabName = ""`
+  - `public string assetPath = ""`
+  - `public string themeId = ""`
+  - `public string displayName = ""`
+  - `public int enumValue`
+  - `public int schemaVersion = 1`
+  - `public string generatedAtUtc = ""`
+  - `public int defaultDurationSeconds = 600`
+  - `public List<ChaosCatalogCategoryEntry> categories = new List<ChaosCatalogCategoryEntry>()`
+  - `public List<ChaosCatalogWeaponEntry> weapons = new List<ChaosCatalogWeaponEntry>()`
+  - `public List<ChaosCatalogZombieEntry> zombies = new List<ChaosCatalogZombieEntry>()`
+  - `public List<ChaosCatalogThemeEntry> vrRoomThemes = new List<ChaosCatalogThemeEntry>()`
+  - `public string[] playspacePresets = { get; }`
+  - `public string[] headsetPolicies = { get; }`
+  - `public string[] playerCounts = { get; }`
+  - `public string[] friendlyFireModes = { get; }`
+- **Public / Protected / Internal Methods:**
+  - `public ChaosScenarioAttribute(string categoryId, string scenarioId, string displayName, string description)`
+  - `public bool TryParseCategoryKind(out ChaosCategoryKind kind)`
+  - `public ChaosScenarioExecutionContext( ChaosAuditRunConfig config, ChaosRng rng, ChaosArtifactWatchdog watchdog, ChaosCategoryKind category, float sliceBudgetSeconds, Func<bool> shouldAbortCallback = null)`
+  - `void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
+  - `public ChaosRng(int seed)`
+  - `public ulong NextUInt64()`
+  - `public int NextInt(int minInclusive, int maxExclusive)`
+  - `public float NextFloat01()`
+  - `public float Range(float minInclusive, float maxInclusive)`
+  - `public bool NextBool(float trueProbability = 0.5f)`
+  - `public T Pick<T>(IReadOnlyList<T> items)`
+  - `public void Shuffle<T>(IList<T> list)`
+  - `public static string[] GetAllCanonicalCategoryIds()`
+  - `public static string GetCategoryDisplayName(ChaosCategoryKind kind)`
+  - `public int EnsureValidSeed()`
+  - `public List<ChaosCategoryKind> GetEnabledCategoryKinds()`
+  - `public float GetEffectiveDurationSeconds()`
+  - `public float GetCategoryTimeSliceSeconds()`
 
 #### `Assets/_Project/Scripts/Testing/DesktopFpsSimulator.cs` (1025 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`

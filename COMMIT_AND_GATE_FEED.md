@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T20:32:31-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `f0083369c8aca17719e2787180a155db04876100`
+- **Generated:** `2026-12-24T20:39:18-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `bc7bce56a1102b7558329139c20c0b03ed6d6d7e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `bc7bce5` — feat(qa/chaos): implement bl-138 zero-token chaos audit core, chaos-catalog auto-discovery & 3-run D3D12 watchdog
+- **Commit SHA:** `bc7bce56a1102b7558329139c20c0b03ed6d6d7e`
+- **Timestamp:** `2026-12-24T20:39:15-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/chaos-catalog.json                            | 187 ++++
+ docs/project-state.json                            |   4 +-
+ .../Assets/_Project/Editor/ChaosCatalogExporter.cs | 281 ++++++
+ .../_Project/Editor/ChaosCatalogExporter.cs.meta   |   2 +
+ .../MT138ChaosCoreAndWatchdogQAVerification.cs     | 239 +++++
+ ...MT138ChaosCoreAndWatchdogQAVerification.cs.meta |   2 +
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 966 +++++++++++++++++++++
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs.meta  |   2 +
+ .../Scripts/Testing/ChaosAuditContracts.cs         | 396 +++++++++
+ .../Scripts/Testing/ChaosAuditContracts.cs.meta    |   2 +
+ 10 files changed, 2079 insertions(+), 2 deletions(-)
+```
 
 ### `f008336` — docs(arch/cleanup): complete bl-148 MASTER_GDD native multi-room mesh overhaul & working-tree YAML hygiene
 - **Commit SHA:** `f0083369c8aca17719e2787180a155db04876100`
@@ -290,21 +309,5 @@
  .../Scripts/Core/VFXAndEntityPoolManager.cs        |  60 ++++++-
  .../Scripts/Gameplay/DualModeVFXManager.cs         | 110 +++++++++++-
  8 files changed, 494 insertions(+), 55 deletions(-)
-```
-
-### `2a413e3` — feat(xr): implement MT-143 compound obstacle colliders, O(1) 2D zombie steering, held-weapon pushback & dynamic fire extinguisher
-- **Commit SHA:** `2a413e365738a21028dc06537d2802f42e0232af`
-- **Timestamp:** `2026-12-22T17:41:29-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   6 +-
- ...mpoundFurnitureAndHeldPushbackQAVerification.cs | 304 +++++++++++++++++++++
- ...dFurnitureAndHeldPushbackQAVerification.cs.meta |   2 +
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  45 ++-
- .../Scripts/Gameplay/FireExtinguisherTool.cs       |  22 +-
- .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       | 118 +++++++-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 286 +++++++++++++++++++
- 7 files changed, 773 insertions(+), 10 deletions(-)
 ```
 
