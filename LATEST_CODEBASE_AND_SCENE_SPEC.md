@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `c234556f19fdab96671885016a5bb966fd4afc2d`
-> - **Generated Timestamp:** `2026-12-24T19:25:13-05:00`
+> - **Parent Private Commit:** `1dbb4b4f4c399ea6acb6ff232aa036182b1ff96a`
+> - **Generated Timestamp:** `2026-12-24T19:32:19-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`222` Scripts)
+### 2.2 Complete C# Script API Specifications (`223` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -711,6 +711,18 @@ EditorBuildSettings:
   - `public static class MT150ControllerAndHandLaserAimFixQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-150 (Controller 1:1 & Bare-Hand Laser Aim Fix)")] public static void RunQAGateMT150()`
+
+#### `Assets/_Project/Editor/MT152OfflineSpaceSetupLifecycleQAVerification.cs` (269 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT152OfflineSpaceSetupLifecycleQAVerification`
+  - `MT152OfflineSpaceSetupLifecycleQAVerification.private sealed class SwitchableRoomScanProvider : IMRRoomScanProvider`
+- **Public / Serialized Fields & Properties:**
+  - `public IMRRoomScanProvider BackingProvider`
+- **Public / Protected / Internal Methods:**
+  - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-152 (Offline Space Setup Lifecycle Hardening)")] public static void RunQAGateMT152()`
 
 #### `Assets/_Project/Editor/MT154PointerNailGunErgonomicsAndBeltGearQAVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2829,7 +2841,7 @@ EditorBuildSettings:
   - `public void RefreshDisplay(LeaderboardDatabase db)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (2166 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (2231 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2875,6 +2887,8 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public World3DPushButton GetPodRealignMRButton(ulong clientId)`
+  - `public World3DPushButton GetPodRescanSpaceButton(ulong clientId)`
+  - `public bool TriggerHostRescanSpaceFromPod()`
   - `public Transform GetPodTransformBySlot(int slotIndex)`
   - `public Collider GetPodGrabHandleCollider(int slotIndex)`
   - `public bool HasUserDraggedPodPose(int slotIndex)`
@@ -5298,7 +5312,7 @@ EditorBuildSettings:
   - `public void CompleteCalibrationSnapshot()`
 - **Lifecycle Hooks Implemented:** `Update`
 
-#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (1624 lines)
+#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (1753 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -5317,6 +5331,7 @@ EditorBuildSettings:
   - `public const float DefaultQuickBoxDepthMeters = 3.0480f`
   - `public const float DefaultQuickBoxHeightMeters = 2.7432f`
   - `public const float ThumbstickResizeStepMeters = 0.0762f`
+  - `public const float TrackableWarmupGraceSeconds = 1.50f`
   - `[Header("Scene References (Auto-Resolved if Left Blank)")] public RoomProfilePersistence roomProfilePersistence`
   - `public RoomPortalManager roomPortalManager`
   - `public MRRoomBoundaryMeshBuilder boundaryBuilder`
@@ -5334,6 +5349,8 @@ EditorBuildSettings:
   - `public bool HasPendingCornerA { get; private set; }`
   - `public Vector3 PendingCornerAWorld { get; private set; }`
   - `public bool AwaitingSceneCaptureReturn { get; private set; }`
+  - `public bool IsAwaitingTrackableWarmup { get; private set; }`
+  - `public float TrackableWarmupElapsedSeconds { get; }`
   - `public int ActiveOutlineBoxCount { get; }`
   - `public int ActiveWindowStampPreviewCount { get; }`
   - `public GameObject SetupPanelRoot { get; }`
@@ -5347,6 +5364,7 @@ EditorBuildSettings:
   - `public void BeginNativeSetup(RoomAnchorProfile seedProfile = null)`
   - `public void CancelNativeSetup()`
   - `public bool UseQuestMeshAndPlayImmediate()`
+  - `public bool TickTrackableWarmup(float deltaSeconds)`
   - `public bool EnterWalkAndAdjustMode(RoomAnchorProfile seedProfile = null)`
   - `public bool UseSavedOrQuickBoxAndPlay(Vector3? centerOverrideWorld = null)`
   - `public bool SaveAndPlayFromWalkAndAdjust()`
@@ -5514,9 +5532,9 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (1658 lines)
+#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (1980 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`
+- **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`
 - **Types:**
   - `[Serializable] public class MRScannedSurface`
   - `[Serializable] public class MRScannedObstacle`
@@ -5528,6 +5546,8 @@ EditorBuildSettings:
 - **Enums:**
   - `public enum MRScannedSurfaceKind { Floor = 0, WallFace = 1, WindowFrame = 2, DoorFrame = 3, Ceiling = 4, Other = 5 }`
   - `public enum MRScannedObstacleKind { Couch = 0, Table = 1, Bed = 2, Storage = 3, Other = 4, Chair = 5, TV = 6 }`
+- **Events:**
+  - `public event Action OnPostSceneCaptureRefreshed`
 - **Public / Serialized Fields & Properties:**
   - `public MRScannedSurfaceKind kind`
   - `public Vector3 center`
@@ -5573,6 +5593,11 @@ EditorBuildSettings:
   - `public int LastClippedMeshTrianglesRemoved { get; private set; }`
   - `public bool IsNativeMeshWireframePreviewVisible { get; private set; }`
   - `public bool AreLocalARMeshCollidersDisabledForSharedHost { get; }`
+  - `public float LastSceneTrackablesEnabledUnscaledTime { get; private set; } = -1f`
+  - `public bool PendingPostCaptureRefresh { get; private set; }`
+  - `public int PostCaptureManagerCycleCount { get; private set; }`
+  - `public bool IsScenePermissionGranted { get; }`
+  - `public bool IsRemoteMRGuestClient { get; }`
   - `public ARPlaneManager ArPlaneManager { get; }`
   - `public ARBoundingBoxManager ArBoundingBoxManager { get; }`
   - `public IMRRoomScanProvider RoomScanProviderOverride { get; }`
@@ -5584,6 +5609,9 @@ EditorBuildSettings:
   - `bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
   - `void SetPassthroughEnabled(bool enabled, ARCameraManager arCameraManager)`
   - `public void SetPassthroughEnabled(bool enabled, ARCameraManager arCameraManager)`
+  - `public void SetSimulatedScenePermissionForTests(bool? granted, bool autoApplyPendingEnable = true)`
+  - `public void SetSimulatedIsRemoteJoinerForTests(bool? isRemoteJoiner)`
+  - `public void SetSimulatedSceneCaptureHandlerForTests(Func<bool> handler)`
   - `public bool RequestGuardianBoundaryVisibility(bool suppress)`
   - `public static Mesh ClipMeshOutsidePortalCutouts( Mesh sourceMesh, Transform meshTransform, IReadOnlyList<Bounds> cutoutBoxesWorld, float marginMeters = DefaultPortalCutoutMarginMeters, Action<int> onTrianglesRemoved = null)`
   - `public int ApplyPortalCutoutsToLocalARMesh( IReadOnlyList<Bounds> cutoutBoxesWorld, float marginMeters = DefaultPortalCutoutMarginMeters)`
@@ -5596,6 +5624,9 @@ EditorBuildSettings:
   - `public bool TryExtractMultiRoomProfileFromQuestScan( out RoomAnchorProfile profile, Transform roomOriginRoot = null, MRRoomScanSnapshot snapshotOverride = null)`
   - `public static bool ExtractFloorsFromRawMeshes( IReadOnlyList<Mesh> meshes, IReadOnlyList<Matrix4x4> worldMatrices, List<MRScannedSurface> outFloors, List<MRScannedSurface> outCeilings)`
   - `public bool RequestSceneCaptureIfEmpty()`
+  - `public bool RequestHostSceneCaptureExplicit()`
+  - `public void SimulateApplicationPauseForTests(bool pauseStatus)`
+  - `public IEnumerator CycleSceneManagersPostCaptureCoroutine()`
   - `public void SetSetupDepthOcclusionSuspended(bool suspended)`
   - `public void SetFallbackFullVRSkybox(Material skyboxMat)`
   - `public void SetBootBlackVoid(bool active, Material fallbackFullVRSkybox = null, bool restoreSkyboxImmediately = true)`
@@ -5604,7 +5635,7 @@ EditorBuildSettings:
   - `public void ApplyCurrentPlayspaceMode()`
   - `public void ApplyPlayspaceMode(PlayspaceMode mode)`
   - `public void SetRoomDimming(float alpha)`
-- **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
+- **Lifecycle Hooks Implemented:** `OnApplicationPause`, `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/XR/PlayspaceModeManager.cs` (172 lines)
 - **Namespace:** `BarricadeGameQuest.XR`

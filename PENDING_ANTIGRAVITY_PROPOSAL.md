@@ -1,23 +1,24 @@
-# QA Gate MT-158 (`bl-158`) — Direct3D12 Verification Report
+# QA Gate MT-152 (`bl-152`) — Verification Report
 
 ## Summary
-Completed **`MT-158` (`bl-158`) — Portal-Bounded `10 ft`-Opaque Exterior Vistas: Moody Grey Foggy Pines (Doors/Windows) & Demonic Purple/Red-Cloud/Bent-Alien-Architecture/Pink-Fog (Breach Portals)**.
+Completed **`MT-152` (`bl-152`) — Host Offline Space Setup Lifecycle Hardening (`USE_SCENE` Permission-Before-Enable Gate, `1.5 s` Cached-Scan Warm-Up, `OnApplicationPause(false)` 1-Frame Manager Refresh & Host Lobby Pod `[RE-SCAN SPACE]`)**.
 
-## Architectural & Rendering Changes
-1. **Single-Pass Instanced Stereo URP Stencil & Depth-Fog Shader (`PortalVistaStencilFog.shader`):**
-   - Authored `Shader "BarricadeGameQuest/PortalVistaStencilFog"` with full Quest 3S Single-Pass Instanced Stereo macros (`UNITY_VERTEX_INPUT_INSTANCE_ID`, `UNITY_VERTEX_OUTPUT_STEREO`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX`) and registered it in `ProjectSettings/GraphicsSettings.asset` (`m_AlwaysIncludedShaders`).
-   - Mode A (`Queue = Geometry - 10`, `ColorMask 0`, `ZWrite Off`): writes `StencilRef = 17` (Windows/Doors) or `StencilRef = 18` (Breach Portals) strictly across the open inner aperture without writing depth or touching indoor MR Passthrough RGBA `(0,0,0,0)`.
-   - Mode B (`Queue = Geometry - 8`, `Stencil Comp Equal`, `ZWrite On`): renders the recessed `3.35 m` (`11.0 ft`) exterior vista pocket with `10.0 ft` (`3.05 m`) `98.5%`-opaque depth fog (`smoothstep(0.35, 3.05, depthPastPortalMeters) * 0.985`) plus Mode C (`Queue = Transparent - 20`) 3-layer combined mist curtains at `1.20 m`, `2.10 m`, and `2.95 m`.
-2. **Two Distinct Combined-Mesh Exterior Worlds & Frame Draw-Call Batching (`PortalArchitecturalFrameBuilder.cs`, `RoomPortalManager.cs`, `ProceduralVRRoomGenerator.cs`):**
-   - **Windows & Exterior Doors (`StencilRef = 17`):** Moody overcast slate-grey sky gradient (`#565E66 -> #778089`), single combined mesh of `6` 4-tier conical pine tree silhouettes flanking the zombie approach lane, and `98.5%`-opaque `10 ft` slate-grey fog (`#6E757D`).
-   - **Breach Portals (`StencilRef = 18`):** Demonic deep-purple void sky (`#210536 -> #4B0E6E`) with drifting crimson-red cloud bands (`#C41E3D`), single combined mesh of `7` bent (`18°–44°`) non-Euclidean alien monoliths, canted arches, and floating portal ribs, and `98.5%`-opaque `10 ft` neon-pink fog (`#DF3B9F`).
-   - **`PortalKind.InteriorPassage`:** Skips exterior vista pockets (`0` pockets spawned) so indoor room-to-room doorways remain 100% open.
-   - Batched procedural portal trim, crown/sill accents, and splintered timber/shard meshes into single combined draw calls per material (`71` total active renderers across a `9`-portal arena, `< 120` Quest 3S budget).
+## Architectural & Lifecycle Hardening Changes
+1. **`USE_SCENE` Permission-Before-Enable Gate & Guest `AROcclusionManager`-Only Guard (`PassthroughAndDepthBootstrap.cs`):**
+   - Exposed `IsScenePermissionGranted` / `SetSimulatedScenePermissionForTests` and `IsRemoteMRGuestClient` / `SetSimulatedIsRemoteJoinerForTests`.
+   - Prevented `ARPlaneManager`, `ARBoundingBoxManager`, and `ARMeshManager` from enabling while `com.oculus.permission.USE_SCENE` is unauthorized, auto-enabling them as soon as permission is granted, and keeping all 3 local trackable managers strictly disabled on MR Co-Op Guests (who rely 100% on `HostSharedQuestMeshRoot` + their own live `AROcclusionManager` depth with `0` Guest OS scan prompts).
+   - Hardened all `ARMeshManager.meshes` queries via `TryGetLiveARMeshFilters` against pre-`Awake` ARFoundation 6.0.5 `NullReferenceException`.
+2. **`1.50 s` Cached-Trackable Warm-Up & `OnApplicationPause(false)` 1-Frame Refresh (`MRNativeSpaceSetupController.cs` & `PassthroughAndDepthBootstrap.cs`):**
+   - Added `TrackableWarmupGraceSeconds = 1.50f` (`TickTrackableWarmup`) so `UseQuestMeshAndPlayImmediate()` gives Horizon OS up to `1.50 s` to stream locally cached Space Setup trackables before invoking `RequestSceneCaptureIfEmpty()`, while keeping synchronous non-empty mock scan providers instant.
+   - Added `OnApplicationPause(false)` -> `CycleSceneManagersPostCaptureCoroutine()` (disable -> 1-frame yield -> re-enable, clearing `_clippedARMeshCache` without duplicating `MeshCollider`s or destroying `ARAnchor`s, and re-applying portal cutouts + Host-to-Guest rebroadcast).
+3. **Host MR Lobby Pod `[RE-SCAN SPACE]` Button (`LobbyFloatingPodManager.cs`):**
+   - Added `[RE-SCAN SPACE]` (`GetPodRescanSpaceButton(ulong clientId)`, `TriggerHostRescanSpaceFromPod`) on the Host's MR Lobby Pod (`0` overlap with `[HOST RULES]`, `[EDIT MR]`, `[LAUNCH GAME]`, `PodGrabHandle`, or `lobbyHeroTitleCard`) while keeping `[RE-ALIGN MR]` exclusive to MR Guest pods.
 
-## Direct3D12 Automated QA Gate Results
-- `MT158PortalExteriorVistasAndFogQAVerification.RunQAGateMT158` (Direct3D12, without `-nographics`): **3/3 PASSED** (`EXIT_CODE=0`)
-  - `MT158-T1-ShaderCompileZeroErrorsAndStereoInstancing`: `found=True, zeroErrors=True, stereoMacros=True, alwaysIncluded=True`
-  - `MT158-T2-StencilRefs10FtFogInteriorSkipAndBudget`: `win17=True (fog10ft=0.985), door17=True, rift18=True (fog10ft=0.985), passageZeroPocket=True, activeRenderers=71 (<120)`
-  - `MT158-T3-D3D12WitnessChromaticSignatureAndZeroIndoorLeak`: `gpu=Direct3D12, winCenter=(0.39,0.42,0.44) [greyOk=True], riftCenter=(0.87,0.23,0.62) riftSky=(0.81,0.21,0.56) [breachOk=True], winIndoorBeside=(0.000,0.000,0.000,0.000), riftIndoorBeside=(0.000,0.000,0.000,0.000) [zeroLeak=True]`
-- `QuestBudgetAuditor.RunQuestBudgetAudit`: **PASS** (`EXIT_CODE=0`)
+## Automated Headless QA Gate Results
+- `MT152OfflineSpaceSetupLifecycleQAVerification.RunQAGateMT152`: **3/3 PASSED** (`EXIT_CODE=0`)
+  - `MT152-T1-UseScenePermissionGateAndGuestOcclusionOnlyGuard`: `deniedRetFalse=True, stayedOff=True, autoOnGrant=True, guestTrackablesOff=True, guestOcclusionOn=True, guestZeroCapturePrompts=True`
+  - `MT152-T2-Warmup15sDelayedArrivalVsEmptyCaptureTrigger`: `deferred=True, warm04=True, importedAt08NoCapture=True, noCaptureAt08Empty=True, firedAt16Empty=True (calls=1)`
+  - `MT152-T3-PostCapture1FrameCycleAnchorsAndHostPodRescan`: `disabledFrame0=True, reenabledFrame1=True, anchorsPreserved=True (3), podButtonsOk=True, hostRescanCapture=True, pauseResumeCycle=True`
+- `MT140MetaOpenXR211AndBoundaryQAVerification.RunQAGateMT140`: **5/5 PASSED** (`EXIT_CODE=0`)
+- `MT146NativeSpaceSetupAndOccluderBoxesQAVerification.RunQAGateMT146`: **4/4 PASSED** (`EXIT_CODE=0`)
 - `MT157MREraserWindowFacesAndDraggablePodsQAVerification.RunQAGateMT157`: **3/3 PASSED** (`EXIT_CODE=0`)

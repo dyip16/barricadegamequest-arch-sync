@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T19:25:13-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c234556f19fdab96671885016a5bb966fd4afc2d`
+- **Generated:** `2026-12-24T19:32:19-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `1dbb4b4f4c399ea6acb6ff232aa036182b1ff96a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `1dbb4b4` — feat(xr-lifecycle): implement MT-152 USE_SCENE gate, 1.5s cached-scan warm-up, pause manager refresh & Host RE-SCAN SPACE
+- **Commit SHA:** `1dbb4b4f4c399ea6acb6ff232aa036182b1ff96a`
+- **Timestamp:** `2026-12-24T19:32:16-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ ...T152OfflineSpaceSetupLifecycleQAVerification.cs | 268 +++++++++++++++
+ ...fflineSpaceSetupLifecycleQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  83 ++++-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     | 151 ++++++++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 364 +++++++++++++++++++--
+ 6 files changed, 829 insertions(+), 43 deletions(-)
+```
 
 ### `c234556` — feat(vistas): implement MT-158 stencil-masked 10ft-opaque Moody Grey Pine & Demonic Breach Portal exterior vistas
 - **Commit SHA:** `c234556f19fdab96671885016a5bb966fd4afc2d`
@@ -319,20 +334,5 @@
 ```text
  docs/project-state.json | 18 ++++++++++++++----
  1 file changed, 14 insertions(+), 4 deletions(-)
-```
-
-### `d6789c9` — feat(devops): implement MT-130 dashboard server controls, guided Wi-Fi ADB wizard & app version sync
-- **Commit SHA:** `d6789c99f0f17abaeb8ed740ad6303a67c02381a`
-- **Timestamp:** `2026-12-22T14:49:09-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 156 ++++++++++++++++++--
- dashboard/index.html                               |  34 +++--
- docs/project-state.json                            |   8 +-
- scripts/start-dashboard.ps1                        | 159 +++++++++++++++++++++
- .../_Project/Editor/DashboardTunableWatcher.cs     | 124 ++++++++++++++++
- .../Gameplay/SessionLaunchGateController.cs        |  31 ++++
- 6 files changed, 488 insertions(+), 24 deletions(-)
 ```
 
