@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T06:17:11-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `25419a726ba4e64b923f57e545483799586eda5c`
+- **Generated:** `2026-12-25T06:31:24-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0c2d56fbfd4c83380249212f34795eac9b72b9e1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0c2d56f` — feat(shaders): MT-173 inline ACES filmic shoulder, Fresnel rim, triplanar wood/iron/caustics & breach halos
+- **Commit SHA:** `0c2d56fbfd4c83380249212f34795eac9b72b9e1`
+- **Timestamp:** `2026-12-25T06:31:21-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   9 +-
+ ...aderFilmicFresnelNoiseCausticsQAVerification.cs | 459 +++++++++++++++++++++
+ ...ilmicFresnelNoiseCausticsQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |  31 +-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader | 270 +++++++++++-
+ .../_Project/Shaders/PortalVistaStencilFog.shader  |  23 +-
+ 6 files changed, 767 insertions(+), 27 deletions(-)
+```
 
 ### `25419a7` — chore(backlog): seed MT-173..MT-175 Quest 3S Passthrough MR visual polish batch
 - **Commit SHA:** `25419a726ba4e64b923f57e545483799586eda5c`
@@ -375,21 +390,5 @@
  scripts/deploy-quests.ps1                          | 17 ++++++++++++++--
  .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 23 ++++++++++++++++++++++
  3 files changed, 48 insertions(+), 9 deletions(-)
-```
-
-### `9301acc` — feat(dashboard/chaos): implement bl-144 Chaos Audit Studio UI tab, 7 endpoints & 1-click backlog promoter
-- **Commit SHA:** `9301acc9b2692e055275102b506210245df2ab9e`
-- **Timestamp:** `2026-12-24T21:14:55-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 689 +++++++++++++++++++++
- dashboard/index.html                               | 178 ++++++
- docs/chaos-catalog.json                            |   2 +-
- docs/project-state.json                            |   4 +-
- scripts/start-dashboard.ps1                        | 512 +++++++++++++++
- ...MT144ChaosAuditStudioDashboardQAVerification.cs | 357 +++++++++++
- ...ChaosAuditStudioDashboardQAVerification.cs.meta |   2 +
- 7 files changed, 1741 insertions(+), 3 deletions(-)
 ```
 
