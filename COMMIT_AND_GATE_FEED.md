@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T01:53:46-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0095956f70b0f9b1c72f0b49465b251f01489fba`
+- **Generated:** `2026-12-25T02:04:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `59c6045f3e457200d7a224437cd7798175918a7c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `59c6045` — feat(qa): MT-168 update Chaos Audit suite & catalog for Pure Passthrough MR
+- **Commit SHA:** `59c6045f3e457200d7a224437cd7798175918a7c`
+- **Timestamp:** `2026-12-25T02:04:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/chaos-catalog.json                            |  54 +++--
+ docs/project-state.json                            |   9 +-
+ unity/Assets/_Project/Editor/ChaosAuditRunner.cs   |   8 +-
+ .../Assets/_Project/Editor/ChaosCatalogExporter.cs |  33 ++--
+ .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   | 207 +++++++++++++++++--
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    | 219 +++++++++++++++------
+ .../MT138ChaosCoreAndWatchdogQAVerification.cs     |  10 +-
+ ...MT144ChaosAuditStudioDashboardQAVerification.cs |   2 +-
+ .../Scripts/Testing/ChaosAuditContracts.cs         |  12 +-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   9 -
+ 10 files changed, 408 insertions(+), 155 deletions(-)
+```
 
 ### `0095956` — feat(xr): MT-167 purge Valve Index PCVR builder/profile & set DevRoom Editor-only
 - **Commit SHA:** `0095956f70b0f9b1c72f0b49465b251f01489fba`
@@ -383,21 +402,5 @@
  .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  |  21 +-
  .../Scripts/XR/LobbyMirrorCalibrationStation.cs    | 641 ++++++++++++++++++++-
  8 files changed, 1584 insertions(+), 38 deletions(-)
-```
-
-### `e4ffc32` — feat(co-op/xr): implement bl-123 shop owner marquees, 7x8 dual-kiosk fallback, ghost phantoms & outdoor window ignore
-- **Commit SHA:** `e4ffc322c92d2b0042f368032004525e5e418256`
-- **Timestamp:** `2026-12-24T20:10:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- ...hopOwnerCompactKioskAndPhantomQAVerification.cs | 534 ++++++++++++++++
- ...nerCompactKioskAndPhantomQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 671 +++++++++++++++++++--
- .../Scripts/Gameplay/PinataHallucinationManager.cs | 228 ++++++-
- .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 508 +++++++++++++++-
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |  28 +-
- 7 files changed, 1879 insertions(+), 100 deletions(-)
 ```
 
