@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T20:19:54-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7a12cde2bc44d49bb11b598359a1c8dc4129825c`
+- **Generated:** `2026-12-24T20:27:56-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `4557404f60ebd6b04990426f0f75042854fa6979`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -47,6 +47,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `4557404` — feat(ui/profile): implement bl-125 login & pod 3D name selector keyboard, screen-0 version badge & auto game-over
+- **Commit SHA:** `4557404f60ebd6b04990426f0f75042854fa6979`
+- **Timestamp:** `2026-12-24T20:27:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   4 +-
+ ...SelectorAutoGameOverAndVersionQAVerification.cs | 395 +++++++++++++++++++
+ ...torAutoGameOverAndVersionQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/GameOverLeaderboardUI.cs      | 149 ++++++-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 429 ++++++++++++++++++++-
+ .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  |   4 +
+ .../Gameplay/SessionLaunchGateController.cs        | 363 ++++++++++++++++-
+ 7 files changed, 1322 insertions(+), 24 deletions(-)
+```
 
 ### `7a12cde` — feat(profile/lobby): implement bl-124 name-keyed profile roster, lifetime career stats & 2.6ft mirror gaze plaque
 - **Commit SHA:** `7a12cde2bc44d49bb11b598359a1c8dc4129825c`
@@ -364,21 +380,5 @@
  .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |    2 +-
  .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |    4 +-
  42 files changed, 573 insertions(+), 9600 deletions(-)
-```
-
-### `f92b747` — feat(xr): implement MT-146 MRNativeSpaceSetupController 3-choice native mesh flow & PassthroughDepthOccluder obstacle boxes
-- **Commit SHA:** `f92b747bf60d2a0f5e6fa796afe0dd4c012602c3`
-- **Timestamp:** `2026-12-22T16:36:47-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    7 +-
- ...tiveSpaceSetupAndOccluderBoxesQAVerification.cs |  186 +++
- ...paceSetupAndOccluderBoxesQAVerification.cs.meta |    2 +
- .../Gameplay/SessionLaunchGateController.cs        |   30 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     | 1221 ++++++++++++++++++++
- .../XR/MRNativeSpaceSetupController.cs.meta        |    2 +
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  105 +-
- 7 files changed, 1545 insertions(+), 8 deletions(-)
 ```
 

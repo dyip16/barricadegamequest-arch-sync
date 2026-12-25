@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `7a12cde2bc44d49bb11b598359a1c8dc4129825c`
-> - **Generated Timestamp:** `2026-12-24T20:19:54-05:00`
+> - **Parent Private Commit:** `4557404f60ebd6b04990426f0f75042854fa6979`
+> - **Generated Timestamp:** `2026-12-24T20:27:56-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`226` Scripts)
+### 2.2 Complete C# Script API Specifications (`227` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -592,6 +592,15 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-124 — Name-Keyed Career Stats & Mirror Zone")] public static void RunFromMenu()`
   - `public static void RunQAGateMT124()`
+
+#### `Assets/_Project/Editor/MT125NameSelectorAutoGameOverAndVersionQAVerification.cs` (396 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT125NameSelectorAutoGameOverAndVersionQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-125 — Name Selector, Auto Game Over & Version Badge")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT125()`
 
 #### `Assets/_Project/Editor/MT128PlayerToolbeltsAndWeaponGripsQAVerification.cs` (339 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2720,7 +2729,7 @@ EditorBuildSettings:
   - `public static GameObject CreateFallbackModularCrate(Vector3 position, GameObject[] furniturePool)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (2422 lines)
+#### `Assets/_Project/Scripts/Gameplay/GameOverLeaderboardUI.cs` (2547 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -2752,6 +2761,7 @@ EditorBuildSettings:
   - `public float halfWidth`
   - `[Header("Keyboard Settings")] public int maxNameLength = 12`
   - `public string currentEnteredName = "SURVIVOR"`
+  - `[Tooltip("MT-125: Automatically submits every active player's logged-in DisplayName to ArcadeLeaderboardManager and flushes career stats immediately when Game Over opens (hiding manual post-game keyboard typing).")] public bool autoSubmitLoggedInNamesOnOpen = true`
   - `public float boardForwardDistanceMeters = 1.55f`
   - `public float boardEyeHeightFallbackMeters = 1.38f`
   - `[Header("Game Over Static VIP Radio (HB-D0 / HB-H4)")] public GameObject vipRadioPrefab`
@@ -2775,6 +2785,7 @@ EditorBuildSettings:
   - `public bool MountedOnWindowWall { get; }`
   - `public GameObject root`
   - `public Transform contentPivot`
+  - `public GameObject manualKeyboardRoot`
   - `public TextMesh turnHeaderText`
   - `public TextMesh statsText`
   - `public TextMesh nameEntryText`
@@ -2867,12 +2878,13 @@ EditorBuildSettings:
   - `public void RefreshDisplay(LeaderboardDatabase db)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (2231 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (2658 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class LobbyFloatingPodManager : MonoBehaviour`
   - `LobbyFloatingPodManager.private sealed class PodSubTabState`
+  - `LobbyFloatingPodManager.private sealed class PodNameSelectorState`
 - **Enums:**
   - `public enum PodSubTabKind { Controls = 0, Access = 1, Audio = 2, ZTokens = 3 }`
   - `public enum DetectedHeadsetKind { MetaQuest3Touch = 0, ValveIndexKnuckles = 1 }`
@@ -2905,6 +2917,15 @@ EditorBuildSettings:
   - `public PodSubTabKind activeSubTab = PodSubTabKind.Controls`
   - `public readonly Dictionary<PodSubTabKind, World3DPushButton> tabHeaderButtons = new Dictionary<PodSubTabKind, World3DPushButton>(4)`
   - `public readonly Dictionary<string, World3DPushButton> buttons = new Dictionary<string, World3DPushButton>(16, StringComparer.Ordinal)`
+  - `public ulong clientId`
+  - `public Transform podRoot`
+  - `public Transform boardRoot`
+  - `public Transform chipsContainer`
+  - `public GameObject keyboardPopupRoot`
+  - `public TextMesh keyboardPreviewText`
+  - `public bool isKeyboardOpen`
+  - `public string typedBuffer = ""`
+  - `public readonly Dictionary<string, World3DPushButton> buttons = new Dictionary<string, World3DPushButton>(48, StringComparer.Ordinal)`
   - `public IReadOnlyDictionary<ulong, LobbySettingsPopupMenu> PlayerPods { get; }`
   - `public IReadOnlyDictionary<ulong, GameObject> PodControllerDiagrams { get; }`
   - `public string LastHostRemapNoticeText { get; }`
@@ -2936,6 +2957,17 @@ EditorBuildSettings:
   - `public void RemovePlayerPod(ulong clientId)`
   - `public void SyncPodsWithConnectedPlayers(IReadOnlyCollection<ulong> connectedClientIds, Transform localHeadTransform = null)`
   - `public void SetLobbyStationsVisible(bool visible)`
+  - `public bool TogglePodNewPlayerKeyboard(ulong clientId)`
+  - `public bool OpenPodNewPlayerKeyboard(ulong clientId, string initialBuffer = "")`
+  - `public bool ClosePodNewPlayerKeyboard(ulong clientId)`
+  - `public bool IsPodKeyboardOpen(ulong clientId)`
+  - `public string GetPodKeyboardBuffer(ulong clientId)`
+  - `public World3DPushButton GetPodNameButton(ulong clientId, string buttonName)`
+  - `public bool PressPodKeyboardChar(ulong clientId, char c)`
+  - `public bool PressPodKeyboardBackspace(ulong clientId)`
+  - `public bool PressPodKeyboardClear(ulong clientId)`
+  - `public LocalPlayerProfile CommitPodKeyboardSave(ulong clientId)`
+  - `public LocalPlayerProfile SelectPodSavedProfile(ulong clientId, string rawName)`
   - `public bool MovePodToWorldPose(int slotIndex, Vector3 worldPos, Quaternion worldRot, bool markUserMoved = true)`
   - `public bool DragPodViaGrabHandle(int slotIndex, Vector3 targetWorldPos, Vector3 draggingPlayerHeadWorldPos)`
   - `public GameObject ResolveLobbyHeroTitleCard()`
@@ -3851,7 +3883,7 @@ EditorBuildSettings:
   - `[Header("3-Slot Toolbelt Anchors (Managed by VRWaistToolbeltHolsterSystem)")] public Transform waistToolbeltRoot`
   - `public Transform[] slotAnchors = new Transform[SlotCount]`
 
-#### `Assets/_Project/Scripts/Gameplay/PopUpShopEconomy.cs` (539 lines)
+#### `Assets/_Project/Scripts/Gameplay/PopUpShopEconomy.cs` (543 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3923,7 +3955,7 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2428 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (2773 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4008,6 +4040,9 @@ EditorBuildSettings:
   - `public bool origEnabled`
   - `public string DisplayedAppVersionText { get; }`
   - `public TextMesh AppVersionLabel { get; }`
+  - `public bool IsLoginKeyboardOpen { get; }`
+  - `public string CurrentLoginKeyboardBuffer { get; }`
+  - `public string ActiveLoginPlayerName { get; }`
   - `public bool IsRealigningInLobby { get; }`
   - `public CalibrationGaugeBand CurrentCalibrationGaugeBand { get; private set; } = CalibrationGaugeBand.None`
   - `public string CurrentCalibrationGaugeText { get; private set; } = string.Empty`
@@ -4041,6 +4076,16 @@ EditorBuildSettings:
   - `public bool EvaluateGazeRecenterWatchdog(float dt, bool snapImmediate = false)`
   - `public void SetControllerHelpVisible(bool visible)`
   - `public void ToggleControllerHelp()`
+  - `public World3DPushButton FindGateButton(string buttonName)`
+  - `public LocalPlayerProfile SelectAndSyncPlayerProfileName(string rawName)`
+  - `public static void SyncActiveProfileToLocalRigAndStations(LocalPlayerProfile selected, ulong? targetClientIdOverride = null)`
+  - `public void OpenLoginNewPlayerKeyboard(string initialBuffer = "")`
+  - `public void CloseLoginNewPlayerKeyboard()`
+  - `public void PressLoginKeyboardChar(char c)`
+  - `public void PressLoginKeyboardBackspace()`
+  - `public void PressLoginKeyboardClear()`
+  - `public LocalPlayerProfile CommitLoginKeyboardSave()`
+  - `internal static List<string> BuildOrderedProfileChipList(PlayerProfilePersistence persist, string activeName, int maxChips)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `OnDisable`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/Gameplay/SharedZTokenDistributor.cs` (195 lines)
