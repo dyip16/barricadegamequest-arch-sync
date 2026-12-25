@@ -3288,13 +3288,13 @@
     {
       "id": 0,
       "name": "Phase 0: Environment, Repo & Dashboard",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p0-1",
           "title": "Finalize GDD & project-state.json",
           "agent": "supervisor",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p0-1a",
@@ -3327,9 +3327,9 @@
             {
               "id": "bl-177",
               "title": "[bl-177] MT-177 — Pure-MR Editor QA Housekeeping: Delete 7 Obsolete Cabin/ProceduralVR QA Scripts, Scrub Unity QA Menu Labels & Enforce Link-Safe Reports",
-              "timestamp": "2026-12-25",
+              "timestamp": "2026-12-25 11:41",
               "agent": "supervisor",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -7813,9 +7813,12 @@
       "category": "DevOps",
       "priority": "medium",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** and scan `unity/Assets/_Project/Editor/` for callers before deleting any `.cs` file; delete `.cs` and `.cs.meta` together; obey `.agent/rules/windows-report-links.md`; `0` Android APK build in this turn (deferred to `MT-186`); save `docs/project-state.json` UTF-8 without BOM.* * **Depends On:** `MT-172`..`MT-176`, `MT-187`, `MT-188` | **AI Complexity:** Low (`Gemini 2.5 Flash`) * **Read First:** `unity/Assets/_Project/Editor/MT172PureMRFullRegressionQAVerification.cs`, `unity/Assets/_Project/Editor/MT38VRScreenshotAndReleaseQAVerification.cs`, `unity/Assets/_Project/Editor/MT68OfficialControllerMeshesQAVerification.cs`, `.agent/rules/windows-report-links.md` * **Single Source of Truth:** `unity/Assets/_Project/Editor/` contains `0` orphaned Full-VR Cabin, `ProceduralVRRoomGenerator`, pre-Lobby blackout spotlight, or superseded Nail Gun grip QA scripts; Unity's `BarricadeGameQuest` Editor menu labels contain `0` stale `\"Cabin\"` or `\"VR\"` QA titles. * **Task:** (1) Verify `0` active callers across `unity/Assets/_Project/Editor/`, then delete `.cs` + `.cs.meta` for `MT34TheatricalSpotlightAndCabinRevealQAVerification.cs`, `MT37CabinLobbyZombiesAndFramesQAVerification.cs`, `MT51ProceduralShadowsQAVerification.cs`, `MT53NailGunGripAlignmentQAVerification.cs`, `MT57PreLobbySpotlightShadowAndBlackoutQAVerification.cs`, `MT66PreLobbyThreeKeylightsAndPinesQAVerification.cs`, and `UnifiedRoadmapFinalQASuite.cs`. (2) Rename `[MenuItem]` labels in `MT38` (`\"Run QA Gate MT-38 (MR Screenshot Chord & Build Guard)\"`) and `MT68` (`\"Run QA Gate MT-68 (Official Quest 3 Touch Plus Meshes)\"`), and wire `MT-173`..`MT-176` + `MT-187`, `MT-188` into `MT172PureMRFullRegressionQAVerification.cs`. * **Verification Gate (`QA Gate MT-177`):** Create and run `MT177PureMREditorQAMenuCleanupQAVerification.RunQAGateMT177` asserting `0` deleted Cabin/VR QA scripts remain on disk, `0` `[MenuItem]` strings under `Assets/_Project/Editor/` contain `\"Cabin\"`, `\"Full-VR\"`, `\"PCVR\"`, or `\"Valve Index\"`, and `.agent/rules/windows-report-links.md` exists."
+      "notes": "> *Rules: Read all files in **Read First** and scan `unity/Assets/_Project/Editor/` for callers before deleting any `.cs` file; delete `.cs` and `.cs.meta` together; obey `.agent/rules/windows-report-links.md`; `0` Android APK build in this turn (deferred to `MT-186`); save `docs/project-state.json` UTF-8 without BOM.* * **Depends On:** `MT-172`..`MT-176`, `MT-187`, `MT-188` | **AI Complexity:** Low (`Gemini 2.5 Flash`) * **Read First:** `unity/Assets/_Project/Editor/MT172PureMRFullRegressionQAVerification.cs`, `unity/Assets/_Project/Editor/MT38VRScreenshotAndReleaseQAVerification.cs`, `unity/Assets/_Project/Editor/MT68OfficialControllerMeshesQAVerification.cs`, `.agent/rules/windows-report-links.md` * **Single Source of Truth:** `unity/Assets/_Project/Editor/` contains `0` orphaned Full-VR Cabin, `ProceduralVRRoomGenerator`, pre-Lobby blackout spotlight, or superseded Nail Gun grip QA scripts; Unity's `BarricadeGameQuest` Editor menu labels contain `0` stale `\"Cabin\"` or `\"VR\"` QA titles. * **Task:** (1) Verify `0` active callers across `unity/Assets/_Project/Editor/`, then delete `.cs` + `.cs.meta` for `MT34TheatricalSpotlightAndCabinRevealQAVerification.cs`, `MT37CabinLobbyZombiesAndFramesQAVerification.cs`, `MT51ProceduralShadowsQAVerification.cs`, `MT53NailGunGripAlignmentQAVerification.cs`, `MT57PreLobbySpotlightShadowAndBlackoutQAVerification.cs`, `MT66PreLobbyThreeKeylightsAndPinesQAVerification.cs`, and `UnifiedRoadmapFinalQASuite.cs`. (2) Rename `[MenuItem]` labels in `MT38` (`\"Run QA Gate MT-38 (MR Screenshot Chord & Build Guard)\"`) and `MT68` (`\"Run QA Gate MT-68 (Official Quest 3 Touch Plus Meshes)\"`), and wire `MT-173`..`MT-176` + `MT-187`, `MT-188` into `MT172PureMRFullRegressionQAVerification.cs`. * **Verification Gate (`QA Gate MT-177`):** Create and run `MT177PureMREditorQAMenuCleanupQAVerification.RunQAGateMT177` asserting `0` deleted Cabin/VR QA scripts remain on disk, `0` `[MenuItem]` strings under `Assets/_Project/Editor/` contain `\"Cabin\"`, `\"Full-VR\"`, `\"PCVR\"`, or `\"Valve Index\"`, and `.agent/rules/windows-report-links.md` exists.",
+      "completedAt": "2026-12-25 11:41",
+      "updatedAt": "2026-12-25 11:41",
+      "verificationSummary": "MT-177 Pure-MR Editor QA Housekeeping passed RunQAGateMT177 (3/3) and RunQAGateMT172 (5/5): deleted 7 obsolete Cabin/VR QA scripts + .meta files, scrubbed all Editor [MenuItem] strings (0 Cabin/Full-VR/PCVR/Valve Index/VR matches across 128 scripts), wired MT-173..MT-176 + MT-187 + MT-188 into MT172, and verified .agent/rules/windows-report-links.md."
     },
     {
       "id": "bl-178",
@@ -11907,5 +11910,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T11:37:59-05:00"
+  "lastUpdated": "2026-12-25T11:41:41-05:00"
 }

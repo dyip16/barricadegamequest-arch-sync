@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `127be6556f743f4510e6a523fc7c6c42e9ad2d1c`
-> - **Generated Timestamp:** `2026-12-25T11:38:25-05:00`
+> - **Parent Private Commit:** `b0409f44e16c34f896d4f80b936c9ac6de027fa6`
+> - **Generated Timestamp:** `2026-12-25T11:41:45-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -284,7 +284,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`244` Scripts)
+### 2.2 Complete C# Script API Specifications (`245` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -993,7 +993,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT167ValveIndexPurgeQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run QA Gate MT-167 (Valve Index Purge & Single-Scene APK)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-167 (Legacy PC Headset Purge & Single-Scene APK)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT167()`
 
 #### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (657 lines)
@@ -1016,13 +1016,15 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT171DashboardPureMRCleanupQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-171 (Zero-VR Dashboard Cleanup)")] public static void RunQAGateMT171()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-171 (Pure-MR Dashboard Cleanup)")] public static void RunQAGateMT171()`
 
-#### `Assets/_Project/Editor/MT172PureMRFullRegressionQAVerification.cs` (200 lines)
+#### `Assets/_Project/Editor/MT172PureMRFullRegressionQAVerification.cs` (228 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Testing`
 - **Types:**
   - `public static class MT172PureMRFullRegressionQAVerification`
+- **Public / Serialized Fields & Properties:**
+  - `public static readonly string[] RegisteredPostMT172Gates = { get; }`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-172 (Pure-MR GDD, 15-Shot Proofs & Release Gate)")] public static void RunQAGateMT172()`
 
@@ -1084,6 +1086,14 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-188 (6-Weapon Sight-In v3)")] public static void RunQAGateMT188()`
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-187 (6-Weapon Sight-In v2)")] public static void RunQAGateMT187()`
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-176 (OpenXR Aim/Palm Pose & 6-Weapon Sight-In)")] public static void RunQAGateMT176()`
+
+#### `Assets/_Project/Editor/MT177PureMREditorQAMenuCleanupQAVerification.cs` (146 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `System.Text`, `System.Text.RegularExpressions`, `UnityEditor`, `UnityEngine`
+- **Types:**
+  - `public static class MT177PureMREditorQAMenuCleanupQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-177 (Pure-MR Editor QA Housekeeping)")] public static void RunQAGateMT177()`
 
 #### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (1146 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1198,7 +1208,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT38VRScreenshotAndReleaseQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-38 (VR Screenshot Chord & Build Guard)")] public static void RunQAGateMT38()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-38 (MR Screenshot Chord & Build Guard)")] public static void RunQAGateMT38()`
 
 #### `Assets/_Project/Editor/MT39FurnitureMasterAtlasQAVerification.cs` (384 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1470,7 +1480,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/QA Gates/Run QA Gate MT-68 (Official VR Controller Meshes)", false, 268)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-68 (Official Quest 3 Touch Plus Meshes)", false, 268)] public static void RunFromMenu()`
   - `public static void RunQAGateMT68()`
 
 #### `Assets/_Project/Editor/MT69CustomComicHorrorFontsQAVerification.cs` (546 lines)

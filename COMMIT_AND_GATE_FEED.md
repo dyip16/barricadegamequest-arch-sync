@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T11:38:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `127be6556f743f4510e6a523fc7c6c42e9ad2d1c`
+- **Generated:** `2026-12-25T11:41:45-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b0409f44e16c34f896d4f80b936c9ac6de027fa6`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,23 +9,40 @@
  M unity/Assets/Settings/Mobile_RPAsset.asset
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/Assets/_Project/Art/Materials/Mat_UI_Controller_Quest3Touch.mat
- D unity/Assets/_Project/Editor/MT34TheatricalSpotlightAndCabinRevealQAVerification.cs
- D unity/Assets/_Project/Editor/MT34TheatricalSpotlightAndCabinRevealQAVerification.cs.meta
- D unity/Assets/_Project/Editor/MT37CabinLobbyZombiesAndFramesQAVerification.cs
- D unity/Assets/_Project/Editor/MT37CabinLobbyZombiesAndFramesQAVerification.cs.meta
- D unity/Assets/_Project/Editor/MT51ProceduralShadowsQAVerification.cs
- D unity/Assets/_Project/Editor/MT51ProceduralShadowsQAVerification.cs.meta
- D unity/Assets/_Project/Editor/MT53NailGunGripAlignmentQAVerification.cs
- D unity/Assets/_Project/Editor/MT53NailGunGripAlignmentQAVerification.cs.meta
- D unity/Assets/_Project/Editor/MT57PreLobbySpotlightShadowAndBlackoutQAVerification.cs
- D unity/Assets/_Project/Editor/MT57PreLobbySpotlightShadowAndBlackoutQAVerification.cs.meta
- D unity/Assets/_Project/Editor/MT66PreLobbyThreeKeylightsAndPinesQAVerification.cs
- D unity/Assets/_Project/Editor/MT66PreLobbyThreeKeylightsAndPinesQAVerification.cs.meta
- D unity/Assets/_Project/Editor/UnifiedRoadmapFinalQASuite.cs
- D unity/Assets/_Project/Editor/UnifiedRoadmapFinalQASuite.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b0409f4` — chore(qa): MT-177 purge 7 obsolete Cabin/VR QA scripts, scrub Editor MenuItems & wire MT-173..188
+- **Commit SHA:** `b0409f44e16c34f896d4f80b936c9ac6de027fa6`
+- **Timestamp:** `2026-12-25T11:41:42-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  17 +-
+ .../Editor/MT167ValveIndexPurgeQAVerification.cs   |   2 +-
+ .../MT171DashboardPureMRCleanupQAVerification.cs   |   2 +-
+ .../MT172PureMRFullRegressionQAVerification.cs     |  30 +-
+ ...MT177PureMREditorQAMenuCleanupQAVerification.cs | 145 ++++
+ ...PureMREditorQAMenuCleanupQAVerification.cs.meta |   2 +
+ ...atricalSpotlightAndCabinRevealQAVerification.cs | 302 ---------
+ ...alSpotlightAndCabinRevealQAVerification.cs.meta |   2 -
+ ...MT37CabinLobbyZombiesAndFramesQAVerification.cs | 518 ---------------
+ ...abinLobbyZombiesAndFramesQAVerification.cs.meta |   2 -
+ .../MT38VRScreenshotAndReleaseQAVerification.cs    |   2 +-
+ .../Editor/MT51ProceduralShadowsQAVerification.cs  | 400 -----------
+ .../MT51ProceduralShadowsQAVerification.cs.meta    |   2 -
+ .../MT53NailGunGripAlignmentQAVerification.cs      | 263 --------
+ .../MT53NailGunGripAlignmentQAVerification.cs.meta |   2 -
+ ...obbySpotlightShadowAndBlackoutQAVerification.cs | 326 ---------
+ ...potlightShadowAndBlackoutQAVerification.cs.meta |   2 -
+ ...PreLobbyThreeKeylightsAndPinesQAVerification.cs | 551 ---------------
+ ...bbyThreeKeylightsAndPinesQAVerification.cs.meta |   2 -
+ .../MT68OfficialControllerMeshesQAVerification.cs  |   2 +-
+ .../_Project/Editor/UnifiedRoadmapFinalQASuite.cs  | 736 ---------------------
+ .../Editor/UnifiedRoadmapFinalQASuite.cs.meta      |   2 -
+ 22 files changed, 190 insertions(+), 3122 deletions(-)
+```
 
 ### `127be65` — feat(xr): MT-188 6-weapon sight-in v3 grid nudges & repo-root builds/VisualProofs output
 - **Commit SHA:** `127be6556f743f4510e6a523fc7c6c42e9ad2d1c`
@@ -476,57 +493,5 @@
  .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |    42 +-
  .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |    67 +-
  37 files changed, 8785 insertions(+), 39742 deletions(-)
-```
-
-### `c595da8` — feat(mr): retire ProceduralVRRoomGenerator, wire Host Pod 4-style frame cycler & MR room-volume acoustics (MT-165)
-- **Commit SHA:** `c595da8e4a74d33540de298139fd04a603a9513b`
-- **Timestamp:** `2026-12-25T01:31:16-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    9 +-
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |   20 +-
- .../Editor/HardeningBatchCQAVerification.cs        |   17 +-
- .../Editor/HardeningBatchHQAVerification.cs        |  738 +-----
- ...roceduralVRPurgeAndFrameCyclerQAVerification.cs |  532 +++++
- ...uralVRPurgeAndFrameCyclerQAVerification.cs.meta |    2 +
- .../MT19SpatialAudioAndOcclusionVerification.cs    |   58 +-
- .../MT31InteriorLightingAndWiringQAVerification.cs |  385 +--
- ...lushBarricadeAndFragileCautionQAVerification.cs |  328 +--
- ...salBarricadeAndInteriorArchwayQAVerification.cs |  700 +-----
- .../Editor/MT51ProceduralShadowsQAVerification.cs  |   49 +-
- .../MT52FlushBarricadeNailsQAVerification.cs       |   30 +-
- ...55FlatPlanksAndSillFreeWindowsQAVerification.cs |  382 +--
- .../MT56StarterFurnitureStagingQAVerification.cs   |  110 +-
- ...MT58GameOverBoardWallClearanceQAVerification.cs |   72 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       |   67 +-
- ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |    3 -
- .../MT73MRHolographicHazardTunnelQAVerification.cs |    3 -
- ...97MRMultiRoomHallwayNavigationQAVerification.cs |    4 +-
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |   92 +-
- .../_Project/Editor/PlayspaceThemeScreenshotter.cs |  128 +-
- .../Editor/ValveIndexProjectConfigurator.cs        |    5 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    |   22 -
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |    7 +-
- .../Audio/EnvironmentAcousticsController.cs        |  562 ++---
- .../Scripts/Gameplay/BonusObjectiveManager.cs      |   11 +-
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      |   49 +-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  101 +-
- .../_Project/Scripts/Gameplay/LobbyHubManager.cs   |  112 +-
- .../Gameplay/LobbyInteractivePanelsController.cs   |   13 +-
- .../Gameplay/MainGameplayMatchController.cs        |  354 +--
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |    5 +-
- .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    |   94 +-
- .../_Project/Scripts/Gameplay/WaveManager.cs       |  101 +-
- .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |   28 +-
- .../Scripts/XR/MRPortalFrameMaterialCatalog.cs     |   12 +
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  444 +++-
- .../_Project/Scripts/XR/PlayspaceModeManager.cs    |    7 -
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |    4 +-
- .../Scripts/XR/ProceduralVRRoomGenerator.cs        | 2454 --------------------
- .../Scripts/XR/ProceduralVRRoomGenerator.cs.meta   |    2 -
- .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |   34 +-
- .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |   16 -
- 43 files changed, 2025 insertions(+), 6141 deletions(-)
 ```
 
