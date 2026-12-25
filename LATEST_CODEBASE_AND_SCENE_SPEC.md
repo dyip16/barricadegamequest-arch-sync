@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `096a423e7b583da38035e1021e621e6623dff94b`
-> - **Generated Timestamp:** `2026-12-25T00:12:41-05:00`
+> - **Parent Private Commit:** `9e2a62015b7d9bddfee7c0685b3cb5a75143ed9e`
+> - **Generated Timestamp:** `2026-12-25T00:27:53-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`239` Scripts)
+### 2.2 Complete C# Script API Specifications (`240` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -918,6 +918,14 @@ EditorBuildSettings:
   - `public static class MT161OriginResetRoomLockQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-161 (OpenXR Origin Reset Room Lock)")] public static void RunQAGateMT161()`
+
+#### `Assets/_Project/Editor/MT162ToolbeltGrabAndLobbyTeardownQAVerification.cs` (404 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT162ToolbeltGrabAndLobbyTeardownQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-162 (Toolbelt Grab & Lobby Teardown)")] public static void RunQAGateMT162()`
 
 #### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (657 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3086,9 +3094,9 @@ EditorBuildSettings:
   - `public void SyncHostPodTitleCardPose()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloorTransition.cs` (174 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloorTransition.cs` (213 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class LobbyFloorTransition : MonoBehaviour`
 - **Public / Serialized Fields & Properties:**
@@ -3099,6 +3107,7 @@ EditorBuildSettings:
   - `public bool IsTransitioning { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `public void HandleMatchStartRequested()`
+  - `public void ExecuteImmediateMatchStartTeardown()`
   - `public void RestoreLobbyStations()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`
 
@@ -3224,7 +3233,7 @@ EditorBuildSettings:
   - `public static int CountStaleEntries()`
   - `public static void RegisterDetachedPart(NailableObject part)`
 
-#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2473 lines)
+#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (2759 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3234,6 +3243,7 @@ EditorBuildSettings:
   - `[Header("Environment & Playspace Roots (Auto-Wired by MainGameplaySceneBuilder)")] public GameObject cabinLobbyShellRoot`
   - `public GameObject lobbyFloatingPodsRoot`
   - `public GameObject lobbyFoldableStationsRoot`
+  - `public GameObject hostControlBoardRoot`
   - `public GameObject lobbyHeroTitleCard`
   - `public ProceduralVRRoomGenerator proceduralRoomGenerator`
   - `public Vector3 lobbySpawnPosition = new Vector3(0f, 0f, -2.5f)`
@@ -3274,6 +3284,7 @@ EditorBuildSettings:
   - `public int GetEffectiveMaxSimultaneousZombies(int wave)`
   - `public bool TryGetWaveHudWorldBounds(out Bounds bounds)`
   - `public void EnsureWaveHudActiveForMatch(Vector3? overrideWorldPosition = null, Quaternion? overrideWorldRotation = null)`
+  - `public void ForceHideAllLobbyScreensForMatchStart()`
   - `public void SyncEnvironmentForCurrentState(bool recenterPlayer)`
   - `public void ResetGlobalWaveSpawnCadence(int wave = 1)`
   - `public int StepGlobalWaveSpawnCadence(int wave, float deltaTime)`
@@ -3285,6 +3296,7 @@ EditorBuildSettings:
   - `public GameObject SpawnMatchWallMountedFireExtinguisher(RoomAnchorProfile mrProfile)`
   - `public int SpawnWave1RushedStarterBarricades(int matchSeed)`
   - `public static float MeasurePlankPlaneOffsetFromFrameMeters(PortalEntryAnchor portal, Transform plankTransform, out float frameInteriorFaceInward)`
+  - `public void EnsureStarterToolbeltLoadoutForAllPlayers(Vector2? fallbackCenterOverride = null)`
   - `public GameObject SpawnUsableStarterTool( string goName, GameObject prefab, Vector3 pos, WeaponKind kind, WeaponDefinitionSO defOverride = null, ulong ownerClientId = 0UL)`
   - `public GameObject SpawnStarterPlank(string goName, GameObject prefab, Vector3 pos, NailMaterialTier tier)`
   - `public GameObject SpawnWeightedWaveZombie(int wave)`
@@ -4449,7 +4461,7 @@ EditorBuildSettings:
   - `public void ReleaseToWorld(Vector3 worldLinearVelocity, Vector3 worldAngularVelocity)`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (894 lines)
+#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (932 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay.Weapons`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4483,6 +4495,7 @@ EditorBuildSettings:
   - `public bool IsTwoHandedStabilized { get; }`
   - `public Transform OffHandForegripTransform { get; }`
   - `public float CurrentTriggerPull01 { get; }`
+  - `public static readonly List<VRWeaponInstance> ActiveWeaponInstances = new List<VRWeaponInstance>(16)`
   - `public bool IsBlockedInLobbyPhase { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void InitializeFromDefinition(WeaponDefinitionSO overrideDefinition = null)`
@@ -4502,7 +4515,7 @@ EditorBuildSettings:
   - `public bool TryFirePrimary(Vector3 origin, Vector3 direction, HapticHandTarget hand, out string feedback)`
   - `public bool TryFireContinuous(Vector3 origin, Vector3 direction, float deltaTime, out string feedback)`
   - `public bool TryStartReload(HapticHandTarget hand, out string feedback)`
-- **Lifecycle Hooks Implemented:** `Awake`, `Update`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `Update`
 
 #### `Assets/_Project/Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs` (353 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay.Weapons`
@@ -6629,7 +6642,7 @@ EditorBuildSettings:
   - `public bool IsPointInsideAllowedPlayspace(Vector3 worldPoint)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/VRHandGrabber.cs` (1549 lines)
+#### `Assets/_Project/Scripts/XR/VRHandGrabber.cs` (1555 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**
@@ -6658,6 +6671,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static bool IsGameObjectCurrentlyHeld(GameObject go)`
   - `public ulong ResolveLocalClientId()`
+  - `public VRWaistToolbeltHolsterSystem ResolveEffectiveWaistHolster()`
   - `public void CycleGrabScheme()`
   - `public bool TryGrabItem(GameObject itemGo, Vector3 grabPoint)`
   - `public bool TryGrabForegrip(VRWeaponInstance weapon)`
@@ -6885,7 +6899,7 @@ EditorBuildSettings:
   - `public void ApplyCompositedOverlay()`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs` (1531 lines)
+#### `Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs` (1695 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**
@@ -6900,7 +6914,8 @@ EditorBuildSettings:
   - `[Header("Player Belt & Height Sizing (Imperial Inches)")] [Range(24f, 56f)] [Tooltip("Waist circumference in inches (scales belt mesh and radial holster distance).")] public float beltWaistInches = 34f`
   - `[Range(14f, 36f)] [Tooltip("Vertical drop from headset eye-level down to player's hips in inches (supports kids, seated, and tall adults).")] public float beltDropFromHeadInches = 24f`
   - `[Tooltip("Mirrors left/right hip holsters automatically for left-handed players.")] public bool isLeftHanded`
-  - `[Header("Follow & Snap Settings")] public float yawFollowSmoothSpeed = 8f`
+  - `[Header("Follow & Snap Settings")] public const float HipDrawCaptureRadiusMeters = 0.28f`
+  - `public float yawFollowSmoothSpeed = 8f`
   - `public float holsterSnapRadiusMeters = 0.22f`
   - `[Tooltip("Subtle backward offset along belt local Z so holstered gear sits cleanly in downward VR sightlines (HB-G1).")] public float beltLocalZOffsetMeters = -0.02f`
   - `[Header("Transparent Hover Zone Visuals")] public bool showTransparentHoverZones = true`
@@ -6916,6 +6931,9 @@ EditorBuildSettings:
   - `public readonly Renderer[] HoverZoneRenderers = new Renderer[HolsterSlotCount]`
   - `public readonly VRHolsterableItem[] HolsteredItems = new VRHolsterableItem[HolsterSlotCount]`
   - `public readonly GameObject[] LocalBeltSlotGearVisuals = new GameObject[HolsterSlotCount]`
+  - `public bool OwnsLocalSlot1Flashlight { get; }`
+  - `public bool OwnsLocalSlot2Ranged { get; }`
+  - `public WeaponKind LocalSlot2RangedKind { get; }`
   - `public static bool IsLobbyWeaponLockActive { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static VRWaistToolbeltHolsterSystem GetActiveLocalBelt()`
@@ -6927,10 +6945,14 @@ EditorBuildSettings:
   - `public int FindClosestEmptySlot(Vector3 handPalmWorldPos, Vector3 weaponAttachWorldPos, float maxRadius = -1f, int restrictedSlotIndex = -1)`
   - `public int FindClosestSwappableOccupiedSlot( Vector3 handPalmWorldPos, Vector3 weaponAttachWorldPos, VRHolsterableItem incomingItem = null, float maxRadius = -1f, int restrictedSlotIndex = -1)`
   - `public int FindClosestOccupiedSlot(Vector3 worldPos, float maxRadius = -1f)`
+  - `public int FindClosestOccupiedSlot(Vector3 handWorldPos, Vector3 palmWorldPos, float maxRadius = -1f)`
   - `public bool TryHolsterItem(VRHolsterableItem item, Vector3 releaseWorldPos, out int snappedSlotIndex)`
   - `public bool TrySnapAnyItemToHoveredOrNearestSlot( XRNode handNode, VRHolsterableItem item, Vector3 handPalmWorldPos, Vector3 weaponAttachWorldPos, out int snappedSlotIndex, bool allowSwap = true, bool useHoveredSlot = true)`
   - `public bool HolsterItemIntoSlot(int slotIndex, VRHolsterableItem item, bool playAudio = true)`
   - `public bool TryDrawItem(Vector3 handWorldPos, out VRHolsterableItem drawnItem, out int drawnSlotIndex)`
+  - `public bool TryDrawItem( Vector3 handWorldPos, Vector3 palmWorldPos, out VRHolsterableItem drawnItem, out int drawnSlotIndex, ulong? overrideLocalClientId = null)`
+  - `public int SyncOwnedNetworkToolsToLocalBelt(ulong? overrideLocalClientId = null)`
+  - `public int ResolvePreferredSlotForHolsterable(VRHolsterableItem hol)`
   - `public void RegisterPersonalReturnTool(VRHolsterableItem item)`
   - `public void UpdateHandHoverZone(XRNode handNode, Vector3 handWorldPos, bool isHoldingHolsterItem, int restrictedSlotIndex = -1)`
   - `public void UpdateHandHoverZone( XRNode handNode, Vector3 handPalmWorldPos, Vector3 weaponAttachWorldPos, bool isHoldingHolsterItem, int restrictedSlotIndex = -1)`

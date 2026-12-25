@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T00:12:41-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `096a423e7b583da38035e1021e621e6623dff94b`
+- **Generated:** `2026-12-25T00:27:53-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `9e2a62015b7d9bddfee7c0685b3cb5a75143ed9e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `9e2a620` — feat(xr,gameplay): fix Lobby/Wave toolbelt grab & enforce .SetActive(false) Lobby teardown (MT-162)
+- **Commit SHA:** `9e2a62015b7d9bddfee7c0685b3cb5a75143ed9e`
+- **Timestamp:** `2026-12-25T00:27:49-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   9 +-
+ ...62ToolbeltGrabAndLobbyTeardownQAVerification.cs | 404 +++++++++++++++++++
+ ...lbeltGrabAndLobbyTeardownQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/LobbyFloorTransition.cs       | 155 +++++---
+ .../Gameplay/MainGameplayMatchController.cs        | 438 +++++++++++++++++----
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  46 ++-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 126 +++---
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 226 +++++++++--
+ 8 files changed, 1174 insertions(+), 232 deletions(-)
+```
 
 ### `096a423` — feat(xr): fix OpenXR origin reset via roomOriginRoot-only dual-authority lock (MT-161)
 - **Commit SHA:** `096a423e7b583da38035e1021e621e6623dff94b`
@@ -303,21 +320,5 @@
  .../Scripts/AI/ZombiePhysicalHitController.cs      |  67 +-
  .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  28 +-
  13 files changed, 712 insertions(+), 3166 deletions(-)
-```
-
-### `ad1f26f` — feat(gameplay): proud 3D nails w/ 96-nail FIFO cap, pre-game arena purge & global 6.0s spawn cadence (MT-155)
-- **Commit SHA:** `ad1f26f2bb600751999c8e8bd79df641aeb4618f`
-- **Timestamp:** `2026-12-24T18:55:45-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...ibleNailsCleanupAndGlobalSpawnQAVerification.cs | 419 +++++++++++++++++++++
- ...ailsCleanupAndGlobalSpawnQAVerification.cs.meta |   2 +
- .../Gameplay/MainGameplayMatchController.cs        | 129 ++++++-
- .../_Project/Scripts/Gameplay/NailVisualPool.cs    | 192 +++++++++-
- .../_Project/Scripts/Gameplay/NailableObject.cs    | 130 +++++--
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  20 +
- 7 files changed, 856 insertions(+), 40 deletions(-)
 ```
 
