@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T02:05:12-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `59c6045f3e457200d7a224437cd7798175918a7c`
+- **Generated:** `2026-12-25T02:10:36-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e2a1eb3f3322ec35da50c656e092976531820cb8`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e2a1eb3` — feat(dashboard): MT-169 backend Quest-APK-only /api/builds/* cleanup & PCVR retirement
+- **Commit SHA:** `e2a1eb3f3322ec35da50c656e092976531820cb8`
+- **Timestamp:** `2026-12-25T02:10:32-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json          |  9 ++--
+ scripts/export_dashboard_glbs.py |  3 +-
+ scripts/start-dashboard.ps1      | 88 ++++++++--------------------------------
+ 3 files changed, 24 insertions(+), 76 deletions(-)
+```
 
 ### `59c6045` — feat(qa): MT-168 update Chaos Audit suite & catalog for Pure Passthrough MR
 - **Commit SHA:** `59c6045f3e457200d7a224437cd7798175918a7c`
@@ -385,22 +397,5 @@
  .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  |   4 +
  .../Gameplay/SessionLaunchGateController.cs        | 363 ++++++++++++++++-
  7 files changed, 1322 insertions(+), 24 deletions(-)
-```
-
-### `7a12cde` — feat(profile/lobby): implement bl-124 name-keyed profile roster, lifetime career stats & 2.6ft mirror gaze plaque
-- **Commit SHA:** `7a12cde2bc44d49bb11b598359a1c8dc4129825c`
-- **Timestamp:** `2026-12-24T20:19:45-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  11 +-
- ...eKeyedCareerStatsAndMirrorZoneQAVerification.cs | 371 ++++++++++++
- ...dCareerStatsAndMirrorZoneQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/MatchPlayerStatsTracker.cs    |  23 +
- .../Scripts/Gameplay/PlayerHealthAndRevive.cs      |   3 +
- .../Scripts/Gameplay/PlayerProfilePersistence.cs   | 550 +++++++++++++++++-
- .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  |  21 +-
- .../Scripts/XR/LobbyMirrorCalibrationStation.cs    | 641 ++++++++++++++++++++-
- 8 files changed, 1584 insertions(+), 38 deletions(-)
 ```
 
