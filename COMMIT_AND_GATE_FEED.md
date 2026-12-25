@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T11:33:51-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `44ce8183cebd8e39f17991ca17e4c7af2979426e`
+- **Generated:** `2026-12-25T11:38:17-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `127be6556f743f4510e6a523fc7c6c42e9ad2d1c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -26,6 +26,29 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `127be65` — feat(xr): MT-188 6-weapon sight-in v3 grid nudges & repo-root builds/VisualProofs output
+- **Commit SHA:** `127be6556f743f4510e6a523fc7c6c42e9ad2d1c`
+- **Timestamp:** `2026-12-25T11:38:13-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  13 +-
+ .../_Project/Data/Weapons/WeaponDef_Flaregun.asset |   2 +-
+ .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   2 +-
+ .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |   2 +-
+ ...8PlayerToolbeltsAndWeaponGripsQAVerification.cs |   6 +-
+ ...erNailGunErgonomicsAndBeltGearQAVerification.cs |   2 +-
+ ...iveAimPalmPoseAndWeaponSightInQAVerification.cs |  18 +-
+ .../Editor/WeaponDefinitionAssetGenerator.cs       |  12 +-
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   6 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         | 172 ++++++++---------
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 168 ++++++++---------
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         | 142 +++++++-------
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 210 ++++++++++-----------
+ .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |   8 +-
+ 14 files changed, 389 insertions(+), 374 deletions(-)
+```
 
 ### `44ce818` — chore(backlog): seed MT-188 weapon sight-in v3 grid nudges & fix report path rule
 - **Commit SHA:** `44ce8183cebd8e39f17991ca17e4c7af2979426e`
@@ -505,21 +528,5 @@
  .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |   34 +-
  .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |   16 -
  43 files changed, 2025 insertions(+), 6141 deletions(-)
-```
-
-### `51cefee` — feat(mr-portals): MT-164 repurpose 4 2048x2048 trim palettes with 2.0m world-UVs onto MR portal frames
-- **Commit SHA:** `51cefee649a7243efdd6e66ab60bd7ca52c56472`
-- **Timestamp:** `2026-12-25T00:59:28-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   9 +-
- .../MT164TexturedMRPortalFramesQAVerification.cs   | 576 +++++++++++++++++++++
- ...164TexturedMRPortalFramesQAVerification.cs.meta |   2 +
- .../Scripts/XR/MRPortalFrameMaterialCatalog.cs     | 286 ++++++++++
- .../XR/MRPortalFrameMaterialCatalog.cs.meta        |   2 +
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  91 +++-
- .../_Project/Scripts/XR/RoomPortalManager.cs       | 155 +++++-
- 7 files changed, 1076 insertions(+), 45 deletions(-)
 ```
 
