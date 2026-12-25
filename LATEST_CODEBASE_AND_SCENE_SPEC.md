@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `9e2a62015b7d9bddfee7c0685b3cb5a75143ed9e`
-> - **Generated Timestamp:** `2026-12-25T00:27:58-05:00`
+> - **Parent Private Commit:** `0c5a8a6369367d05e0fab7ae31de2a25d78d3f90`
+> - **Generated Timestamp:** `2026-12-25T00:50:33-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`240` Scripts)
+### 2.2 Complete C# Script API Specifications (`241` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -926,6 +926,15 @@ EditorBuildSettings:
   - `public static class MT162ToolbeltGrabAndLobbyTeardownQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-162 (Toolbelt Grab & Lobby Teardown)")] public static void RunQAGateMT162()`
+
+#### `Assets/_Project/Editor/MT163MRLobbyWallNestlingAnd360BackingsQAVerification.cs` (716 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT163MRLobbyWallNestlingAnd360BackingsQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-163 (MR Lobby Wall-Nestling & 360 Cabinets)")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT163()`
 
 #### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (657 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2998,7 +3007,7 @@ EditorBuildSettings:
   - `public void RefreshDisplay(LeaderboardDatabase db)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (2658 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (3495 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -3021,14 +3030,19 @@ EditorBuildSettings:
   - `public GameObject valveIndexKnucklesControllerPrefab`
   - `[Header("Optional Test Override")] public bool useHeadsetOverride`
   - `public DetectedHeadsetKind headsetOverride = DetectedHeadsetKind.MetaQuest3Touch`
-  - `[Header("Shared Full-Body Lobby Mirror & Host Pod Title Card (MT-157)")] public Vector3 sharedMirrorOffset = new Vector3(0f, 1.1f, 2.4f)`
+  - `[Header("Shared Full-Body Lobby Mirror & Host Pod Title Card (MT-157 / MT-163)")] public Vector3 sharedMirrorOffset = new Vector3(0f, 1.1f, 2.4f)`
   - `public GameObject lobbyHeroTitleCard`
   - `public GameObject sharedMirrorInstance { get; private set; }`
+  - `public GameObject zTokenKioskInstance { get; private set; }`
+  - `public GameObject leaderboardBoardInstance { get; private set; }`
+  - `public const float HostPodMRSpawnDistanceMeters = 1.10f`
+  - `public const float HostPodMRMinWallClearanceMeters = 0.46f`
   - `public const float MinDraggablePodHeightMeters = 0.72f`
   - `public const float MaxDraggablePodHeightMeters = 1.48f`
   - `public const float HostPodTitleCardHeightOffsetMeters = 0.64f`
   - `public const float HostPodTitleCardScale = 0.62f`
   - `public const int MaxTrackedPodSlots = 8`
+  - `public GameObject WallNestledStationsContainer { get; }`
   - `public ulong clientId`
   - `public LobbySettingsPopupMenu menu`
   - `public Transform subTabRoot`
@@ -3053,13 +3067,16 @@ EditorBuildSettings:
   - `public int ActivePodCount { get; }`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
+  - `public static Vector3 GetStationReadableForwardXZ(Transform station)`
   - `public World3DPushButton GetPodRealignMRButton(ulong clientId)`
   - `public World3DPushButton GetPodRescanSpaceButton(ulong clientId)`
+  - `public TextMesh GetPodRearNameplateText(ulong clientId)`
   - `public bool TriggerHostRescanSpaceFromPod()`
   - `public Transform GetPodTransformBySlot(int slotIndex)`
   - `public Collider GetPodGrabHandleCollider(int slotIndex)`
   - `public bool HasUserDraggedPodPose(int slotIndex)`
   - `public void ResetUserDraggedPodPoses()`
+  - `public void HandleRoomOriginRealigned(Transform newOriginRoot)`
   - `public void HandleHostRoomLayoutReceived(RoomAnchorProfile updatedProfile)`
   - `public DetectedHeadsetKind DetectActiveHeadsetKind()`
   - `public int CountActiveControllerDiagrams(DetectedHeadsetKind kind)`
@@ -3162,9 +3179,9 @@ EditorBuildSettings:
   - `public Vector2 GetNegotiatedPlayspaceBounds()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `Start`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyInteractivePanelsController.cs` (712 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyInteractivePanelsController.cs` (960 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class LobbyInteractivePanelsController : MonoBehaviour`
 - **Public / Serialized Fields & Properties:**
@@ -3172,7 +3189,18 @@ EditorBuildSettings:
   - `[Header("Lobby Wall Station Roots (Auto-Found if Unassigned)")] public Transform hostControlBoardRoot`
   - `public Transform sharedMirrorRoot`
   - `public Transform zTokenKioskRoot`
+  - `public Transform leaderboardBoardRoot`
+  - `public bool IsHostControlBoardRetired { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public static void RetireHostControlBoardStatic(Transform explicitHostBoard = null)`
+  - `public void RetireHostControlBoard()`
+  - `public void BuildAllInteractivePanels()`
+  - `public static void UpgradeAnySingleSidedQuadsToClosedBoxes(Transform root, float thicknessMeters = 0.034f)`
+  - `public static Mesh GetSharedUnityCubeMesh()`
+  - `public static Transform AttachRearDarkOakCabinetBackplate( Transform parent, string cabinetName, float innerWidth, float innerHeight, float frontToBackDepth, float frontZOffset = 0f)`
+  - `public static void EnsureLeaderboard360Cabinet(Transform leaderboardRoot)`
+  - `public void BuildSharedMirrorStation(Transform root)`
+  - `public void BuildZTokenKiosk(Transform root)`
   - `public void RefreshAllUI()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`
 
@@ -5788,7 +5816,7 @@ EditorBuildSettings:
   - `public void ApplyOverlayImmediate()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDisable`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs` (763 lines)
+#### `Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs` (805 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Types:**
@@ -5818,6 +5846,8 @@ EditorBuildSettings:
   - `public TextMesh CareerStatsBodyText { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void EnsureZoneAndCareerPlaqueVisuals()`
+  - `public void SetExplicitRoomInwardNormal(Vector3 worldInwardNormal)`
+  - `public void ClearExplicitRoomInwardNormal()`
   - `public void SyncVisualContainerPose(bool force = false)`
   - `public bool EvaluateFloorZoneAndGaze(Vector3 headWorldPos, Vector3 headForward)`
   - `public void ForceRefreshCareerStatsPlaque()`
@@ -5911,14 +5941,34 @@ EditorBuildSettings:
   - `public static RoomAnchorProfile CreateQuickBoxProfile(Vector3 centerLocal)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnApplicationFocus`, `Update`
 
-#### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (1789 lines)
+#### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (2431 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Imports:** `System`, `System.Collections.Generic`, `UnityEngine`
 - **Types:**
+  - `public struct WallNestledLobbyStationPose`
   - `public struct StationSlotPose`
   - `public class MRPlayspaceStationPlanner : MonoBehaviour`
+  - `MRPlayspaceStationPlanner.private struct ClearWallSpan`
   - `MRPlayspaceStationPlanner.private struct ShopCandidatePose`
+- **Enums:**
+  - `public enum LobbyWallStationKind { SharedMirror = 0, ZTokenKiosk = 1, LeaderboardBoard = 2, GuestPod = 3 }`
 - **Public / Serialized Fields & Properties:**
+  - `public LobbyWallStationKind kind`
+  - `public ulong guestClientId`
+  - `public int guestSlotIndex`
+  - `public int cellIndex`
+  - `public int wallEdgeIndex`
+  - `public int uniqueWallKey`
+  - `public Vector3 localPosition`
+  - `public Quaternion uiReadableFrontRotation`
+  - `public Quaternion inwardForwardRotation`
+  - `public Vector3 inwardNormal`
+  - `public Vector2 wallAnchorXZ`
+  - `public float wallStandoffMeters`
+  - `public float recommendedScale`
+  - `public float obbHalfWidthMeters`
+  - `public float obbHalfDepthMeters`
+  - `public bool isValid`
   - `public ulong clientId`
   - `public Vector3 position`
   - `public Quaternion rotation`
@@ -5944,6 +5994,26 @@ EditorBuildSettings:
   - `public const float CompactPodMinSpacingMeters = 0.62f`
   - `public const float CompactSharedDualKioskScale = 0.74f`
   - `public const float CompactRoomMaxAreaSqMeters = 7.00f`
+  - `public const float WallNestledDefaultStandoffMeters = 0.16f`
+  - `public const float WallNestledMinStandoffMeters = 0.12f`
+  - `public const float WallNestledMaxStandoffMeters = 0.20f`
+  - `public const float WallNestledAisleGapMeters = 0.14f`
+  - `public const float MirrorBaseHalfWidthMeters = 0.70f`
+  - `public const float KioskBaseHalfWidthMeters = 0.96f`
+  - `public const float LeaderboardBaseHalfWidthMeters = 0.88f`
+  - `public const float GuestPodHalfWidthWithWingMeters = 0.54f`
+  - `public const float WallCabinetHalfDepthMeters = 0.06f`
+  - `public int cellIndex`
+  - `public int edgeIndex`
+  - `public int uniqueWallKey`
+  - `public Vector2 edgeA`
+  - `public Vector2 edgeB`
+  - `public Vector2 tangent`
+  - `public Vector2 inward`
+  - `public float edgeLength`
+  - `public float tStart`
+  - `public float tEnd`
+  - `public float SpanWidth { get; }`
   - `public Vector2 pos`
   - `public Vector2 fwd`
   - `public int cellIndex`
@@ -5952,10 +6022,13 @@ EditorBuildSettings:
   - `public int ReservedSlotCount { get; }`
   - `public bool LastShopPlanUsedSharedDualKiosk { get; private set; }`
   - `public int LastPlannedPhysicalShopKioskCount { get; private set; }`
+  - `public IReadOnlyList<WallNestledLobbyStationPose> LastWallNestledLobbyStations { get; }`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public static MRPlayspaceStationPlanner GetOrCreate()`
   - `public void ClearAllReservedSlots()`
+  - `public bool TryGetWallNestledStation(LobbyWallStationKind kind, ulong guestClientId, out WallNestledLobbyStationPose pose)`
+  - `public bool PlanWallNestledLobbyLayout( RoomAnchorProfile profile, Vector2 hostPodLocalXZ, bool hasHostPod, IReadOnlyList<ulong> guestClientIds, float standoffMeters = WallNestledDefaultStandoffMeters)`
   - `public void ReleaseSlotForPlayer(ulong clientId)`
   - `public bool TryGetSlotForPlayer(ulong clientId, out StationSlotPose slot)`
   - `public bool TryGetOrReserveSlotForPlayer(RoomAnchorProfile profile, ulong clientId, out StationSlotPose slot)`

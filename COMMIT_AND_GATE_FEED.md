@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T00:27:58-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `9e2a62015b7d9bddfee7c0685b3cb5a75143ed9e`
+- **Generated:** `2026-12-25T00:50:33-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0c5a8a6369367d05e0fab7ae31de2a25d78d3f90`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0c5a8a6` — feat(mr-lobby): MT-163 Host Pod 3.6ft gaze spawn, distinct wall-nestled stations & 360-deg cabinets
+- **Commit SHA:** `0c5a8a6369367d05e0fab7ae31de2a25d78d3f90`
+- **Timestamp:** `2026-12-25T00:50:29-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   9 +-
+ ...obbyWallNestlingAnd360BackingsQAVerification.cs | 715 ++++++++++++++++
+ ...allNestlingAnd360BackingsQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 945 +++++++++++++++++++--
+ .../Gameplay/LobbyInteractivePanelsController.cs   | 278 +++++-
+ .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |  54 +-
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 642 ++++++++++++++
+ 7 files changed, 2567 insertions(+), 78 deletions(-)
+```
 
 ### `9e2a620` — feat(xr,gameplay): fix Lobby/Wave toolbelt grab & enforce .SetActive(false) Lobby teardown (MT-162)
 - **Commit SHA:** `9e2a62015b7d9bddfee7c0685b3cb5a75143ed9e`
@@ -298,27 +314,5 @@
  .../Scripts/XR/MRNativeSpaceSetupController.cs     | 503 +++++++++++++++--
  .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 285 +++++++++-
  6 files changed, 1664 insertions(+), 82 deletions(-)
-```
-
-### `766e1f4` — fix(ai): unified full-body zombie visibility, 0.44 m/s Watercooler doorframe speed clamp & >=2.40s shared attack cooldown (MT-156)
-- **Commit SHA:** `766e1f4907a6a6cb8b9c1aca6ba06d850088a2fb`
-- **Timestamp:** `2026-12-24T18:59:38-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- .../_Project/Editor/DashboardTunableWatcher.cs     |  28 +
- ...MT156ZombieLodSpeedAndCooldownQAVerification.cs | 388 +++++++++++
- ...ZombieLodSpeedAndCooldownQAVerification.cs.meta |   2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    | 176 ++---
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 770 +--------------------
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 510 +-------------
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 758 +-------------------
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 510 +-------------
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 512 +-------------
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 125 +++-
- .../Scripts/AI/ZombiePhysicalHitController.cs      |  67 +-
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  28 +-
- 13 files changed, 712 insertions(+), 3166 deletions(-)
 ```
 
