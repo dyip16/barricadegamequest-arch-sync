@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T20:58:41-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `cfe7807de18aba5cb92fcea6c9c5195c93263140`
+- **Generated:** `2026-12-24T21:14:59-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `9301acc9b2692e055275102b506210245df2ab9e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `9301acc` — feat(dashboard/chaos): implement bl-144 Chaos Audit Studio UI tab, 7 endpoints & 1-click backlog promoter
+- **Commit SHA:** `9301acc9b2692e055275102b506210245df2ab9e`
+- **Timestamp:** `2026-12-24T21:14:55-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 689 +++++++++++++++++++++
+ dashboard/index.html                               | 178 ++++++
+ docs/chaos-catalog.json                            |   2 +-
+ docs/project-state.json                            |   4 +-
+ scripts/start-dashboard.ps1                        | 512 +++++++++++++++
+ ...MT144ChaosAuditStudioDashboardQAVerification.cs | 357 +++++++++++
+ ...ChaosAuditStudioDashboardQAVerification.cs.meta |   2 +
+ 7 files changed, 1741 insertions(+), 3 deletions(-)
+```
 
 ### `cfe7807` — feat(qa): implement bl-139 8-category 10m Direct3D12 Chaos Scenario Suite & Watch-Live Play Mode driver
 - **Commit SHA:** `cfe7807de18aba5cb92fcea6c9c5195c93263140`
@@ -301,15 +317,5 @@
  .../Scripts/XR/DevRoomVRPointerInteractor.cs       | 344 ++++++++++++++++-----
  .../Scripts/XR/MRNativeSpaceSetupController.cs     |  10 +-
  7 files changed, 626 insertions(+), 110 deletions(-)
-```
-
-### `adc331e` — chore(backlog): prioritize bl-149 critical Quest 3S UI selection laser hotfix
-- **Commit SHA:** `adc331e1feaff06b9d3af2dd255c46d251d99750`
-- **Timestamp:** `2026-12-22T20:45:43-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 26 ++++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
 ```
 

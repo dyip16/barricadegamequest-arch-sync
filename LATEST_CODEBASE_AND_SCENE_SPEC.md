@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `cfe7807de18aba5cb92fcea6c9c5195c93263140`
-> - **Generated Timestamp:** `2026-12-24T20:58:41-05:00`
+> - **Parent Private Commit:** `9301acc9b2692e055275102b506210245df2ab9e`
+> - **Generated Timestamp:** `2026-12-24T21:14:59-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`235` Scripts)
+### 2.2 Complete C# Script API Specifications (`236` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -763,6 +763,14 @@ EditorBuildSettings:
   - `public static class MT143MRCompoundFurnitureAndHeldPushbackQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BoardToDeath/QA Gates/Run QA Gate MT-143 (Compound Obstacles & Held Pushback)")] public static void RunQAGateMT143()`
+
+#### `Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs` (358 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`
+- **Types:**
+  - `public static class MT144ChaosAuditStudioDashboardQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-144 (Dashboard Chaos Audit Studio)")] public static void RunQAGateMT144()`
 
 #### `Assets/_Project/Editor/MT145MultiRoomNativeMeshAndSharedSyncQAVerification.cs` (215 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
