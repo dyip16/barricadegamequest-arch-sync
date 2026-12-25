@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T21:52:58-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `38cf48d187dc9a84bec737073d284f3831ddcce1`
+- **Generated:** `2026-12-24T23:28:54-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5b31a2c7314b39bd3e47e61e86d944b484be80c6`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5b31a2c` — release(mt-24): complete 15-min 2P LAN soak, Quest 3S PSS audit & Quest/PCVR release packages
+- **Commit SHA:** `5b31a2c7314b39bd3e47e61e86d944b484be80c6`
+- **Timestamp:** `2026-12-24T23:28:48-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                             | 13 +++++++------
+ unity/Assets/_Project/Editor/ChaosAuditRunner.cs    | 21 +++++++++++++++++----
+ .../_Project/Scripts/Core/StaticRegistryResetter.cs |  1 +
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs        | 12 +++++++++++-
+ .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs     | 12 ++++++++----
+ 5 files changed, 44 insertions(+), 15 deletions(-)
+```
 
 ### `38cf48d` — release(mt-119): pass 37/37 active QA gates, 15/15 GPU proofs, clean-cache Quest APK & deploy
 - **Commit SHA:** `38cf48d187dc9a84bec737073d284f3831ddcce1`
@@ -303,15 +317,5 @@
  .../_Project/Scripts/XR/CrossPlatformVRInput.cs    | 209 +++++++++------
  .../Scripts/XR/DevRoomVRPointerInteractor.cs       | 148 ++++++++---
  5 files changed, 531 insertions(+), 117 deletions(-)
-```
-
-### `62964f2` — chore(backlog): seed bl-150 controller 1:1 laser ray, sticky-lock removal & fresh APK build
-- **Commit SHA:** `62964f28993665227bca1cbe20d10bb32d657e05`
-- **Timestamp:** `2026-12-22T21:19:47-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
 ```
 

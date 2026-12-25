@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `38cf48d187dc9a84bec737073d284f3831ddcce1`
-> - **Generated Timestamp:** `2026-12-24T21:52:58-05:00`
+> - **Parent Private Commit:** `5b31a2c7314b39bd3e47e61e86d944b484be80c6`
+> - **Generated Timestamp:** `2026-12-24T23:28:54-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -337,7 +337,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Build Breakable Furniture and Drop Crate Prefabs", false, 22)] public static void BuildAllBreakableFurniturePrefabs()`
 
-#### `Assets/_Project/Editor/ChaosAuditRunner.cs` (564 lines)
+#### `Assets/_Project/Editor/ChaosAuditRunner.cs` (577 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Testing`
 - **Types:**
@@ -2437,7 +2437,7 @@ EditorBuildSettings:
   - `public static void ReleaseAll()`
   - `public static void DestroyObjectSafe(UnityEngine.Object obj)`
 
-#### `Assets/_Project/Scripts/Core/StaticRegistryResetter.cs` (170 lines)
+#### `Assets/_Project/Scripts/Core/StaticRegistryResetter.cs` (171 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4776,7 +4776,7 @@ EditorBuildSettings:
   - `public bool ApplySharedQuestMeshChunkLocal( int meshSessionId, ushort chunkIndex, ushort totalChunks, int totalBytes, byte[] chunkData, bool treatAsRemoteJoiner = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (967 lines)
+#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (977 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `System.Text`, `UnityEngine`, `UnityEngine.Rendering`, `UnityEngine.Rendering.Universal`
 - **Types:**
@@ -6923,7 +6923,7 @@ EditorBuildSettings:
   - `public void GetMuzzleRay(out Vector3 origin, out Vector3 direction)`
 - **Lifecycle Hooks Implemented:** `Awake`
 
-#### `Assets/_Project/Scripts/XR/VRWeaponRecoilSpring.cs` (596 lines)
+#### `Assets/_Project/Scripts/XR/VRWeaponRecoilSpring.cs` (600 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Types:**
@@ -6963,6 +6963,8 @@ EditorBuildSettings:
   - `public float lifetime`
   - `public bool active`
 - **Public / Protected / Internal Methods:**
+  - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticPools()`
+  - `public static void ReleaseAllPools()`
   - `public Transform EnsureRecoilPivot()`
   - `public void ResetPeakTelemetry()`
   - `public void ApplyFireImpulse(WeaponDefinitionSO def, bool isTwoHandedStabilized)`
