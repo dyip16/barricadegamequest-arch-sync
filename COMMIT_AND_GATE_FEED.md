@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T11:20:50-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `372acba13e05e5850653678f46c51aef11417808`
+- **Generated:** `2026-12-25T11:33:45-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `44ce8183cebd8e39f17991ca17e4c7af2979426e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -26,6 +26,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `44ce818` — chore(backlog): seed MT-188 weapon sight-in v3 grid nudges & fix report path rule
+- **Commit SHA:** `44ce8183cebd8e39f17991ca17e4c7af2979426e`
+- **Timestamp:** `2026-12-25T11:33:41-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .agent/rules/windows-report-links.md |  8 ++++----
+ docs/project-state.json              | 25 +++++++++++++++++++++----
+ scripts/sync_backlog_to_phases.py    |  2 +-
+ 3 files changed, 26 insertions(+), 9 deletions(-)
+```
 
 ### `372acba` — chore(roadmap): sort all 153 backlog items into Phase 0-8 roadmap subtasks
 - **Commit SHA:** `372acba13e05e5850653678f46c51aef11417808`
@@ -509,21 +521,5 @@
  .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  91 +++-
  .../_Project/Scripts/XR/RoomPortalManager.cs       | 155 +++++-
  7 files changed, 1076 insertions(+), 45 deletions(-)
-```
-
-### `0c5a8a6` — feat(mr-lobby): MT-163 Host Pod 3.6ft gaze spawn, distinct wall-nestled stations & 360-deg cabinets
-- **Commit SHA:** `0c5a8a6369367d05e0fab7ae31de2a25d78d3f90`
-- **Timestamp:** `2026-12-25T00:50:29-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   9 +-
- ...obbyWallNestlingAnd360BackingsQAVerification.cs | 715 ++++++++++++++++
- ...allNestlingAnd360BackingsQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 945 +++++++++++++++++++--
- .../Gameplay/LobbyInteractivePanelsController.cs   | 278 +++++-
- .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |  54 +-
- .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 642 ++++++++++++++
- 7 files changed, 2567 insertions(+), 78 deletions(-)
 ```
 
