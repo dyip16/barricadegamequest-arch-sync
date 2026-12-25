@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T11:44:55-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `933c9b1cffcf58beb5e12f0de7544d44a20e2bf5`
+- **Generated:** `2026-12-25T11:52:25-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5c9bff6e62da8e0ab27c2db99cc699b4957166be`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5c9bff6` — feat(xr): MT-179 4.20m vista canopy, MPB exterior zombie aperture clip & hollow furniture occluders
+- **Commit SHA:** `5c9bff6e62da8e0ab27c2db99cc699b4957166be`
+- **Timestamp:** `2026-12-25T11:52:21-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  17 +-
+ ...ceZombieClipAndHollowOccludersQAVerification.cs | 488 +++++++++++++++++++++
+ ...bieClipAndHollowOccludersQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   | 125 ++++++
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 134 +++++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  19 +
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  36 +-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |  78 ++++
+ 8 files changed, 856 insertions(+), 43 deletions(-)
+```
 
 ### `933c9b1` — fix(shaders): MT-178 premultiplied passthrough floor shadow alpha & doorway mist alpha preservation
 - **Commit SHA:** `933c9b1cffcf58beb5e12f0de7544d44a20e2bf5`
@@ -428,39 +445,5 @@
  .../Scripts/Testing/ChaosAuditContracts.cs         |  12 +-
  .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   9 -
  10 files changed, 408 insertions(+), 155 deletions(-)
-```
-
-### `0095956` — feat(xr): MT-167 purge Valve Index PCVR builder/profile & set DevRoom Editor-only
-- **Commit SHA:** `0095956f70b0f9b1c72f0b49465b251f01489fba`
-- **Timestamp:** `2026-12-25T01:53:37-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   9 +-
- .../XR/Settings/OpenXR Package Settings.asset      |   2 +-
- .../Editor/HardeningBatchAQAVerification.cs        |  10 +-
- .../Editor/MT167ValveIndexPurgeQAVerification.cs   | 262 +++++++++++++++++++++
- .../MT167ValveIndexPurgeQAVerification.cs.meta     |   2 +
- .../Editor/MT21LobbyFireDevRoomVerification.cs     |  28 +--
- ...5SinglePodLobbyUIDeduplicationQAVerification.cs |  42 ++--
- .../MT38VRScreenshotAndReleaseQAVerification.cs    |   2 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       |   5 +-
- .../MT63LobbyHideAndOccludedTextQAVerification.cs  |   2 +-
- .../MT68OfficialControllerMeshesQAVerification.cs  |  64 ++---
- .../MT69CustomComicHorrorFontsQAVerification.cs    |   2 +-
- .../Editor/MT88DarkOakPlankFramesQAVerification.cs |   8 +-
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |  23 +-
- .../_Project/Editor/QuestProjectConfigurator.cs    |  15 +-
- .../Editor/ValveIndexProjectConfigurator.cs        | 209 ----------------
- .../Editor/ValveIndexProjectConfigurator.cs.meta   |   2 -
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         | 112 ++++-----
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 130 +++++-----
- .../Prefabs/Weapons/Weapon_Revolver.prefab         | 138 +++++------
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 200 ++++++++--------
- unity/Assets/_Project/Scenes/MainGameplay.unity    |   1 -
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 123 +++++-----
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |  22 +-
- unity/ProjectSettings/EditorBuildSettings.asset    |   2 +-
- 25 files changed, 715 insertions(+), 700 deletions(-)
 ```
 

@@ -3516,7 +3516,7 @@
     {
       "id": 1,
       "name": "Phase 1: Co-Located MR Foundation, Anchors & Dev Testing",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p1-1",
@@ -3586,7 +3586,7 @@
           "id": "p1-2",
           "title": "MRUK Room/Window/Door detection + manual portal stamp tool",
           "agent": "xr-net",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "bl-132",
@@ -3640,9 +3640,9 @@
             {
               "id": "bl-179",
               "title": "[bl-179] MT-179 — 13.8 ft High-Clearance Portal Vista Canopy, Exterior Zombie Stencil/Fog Jamb Clipping & Hollow Compound Furniture Depth Occluders",
-              "timestamp": "2026-12-25",
+              "timestamp": "2026-12-25 11:52",
               "agent": "xr-net",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -7839,9 +7839,12 @@
       "category": "XR & Passthrough",
       "priority": "critical",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `< 120` active renderers, `0` abbreviations, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-158`, `MT-178` | **AI Complexity:** High (`Gemini 2.5 Pro High / Thinking`) * **Read First:** `unity/Assets/_Project/Scripts/XR/RoomPortalManager.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs`, `unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs`, `unity/Assets/_Project/Shaders/ComicHorrorToon.shader` * **Single Source of Truth:** Portal exterior vista canopies maintain `>= 13.8 ft` (`4.20 m`) ceiling clearance out to `13.1 ft` (`4.00 m`) depth (`0` tall `Brutee`/`Watercooler` head slicing); exterior zombies outside a portal plane clip to their assigned portal aperture until crossing inward (`0` jamb/sill drywall bleed); scanned couches and tables use merged carved compound-hollow depth occluders (`SeatSlab` + `Backrest` for couches, `TableTop` + `4` corner legs for tables) instead of solid full-AABB cubes. * **Task:** (1) Raise `VistaCombinedPocket` ceiling height to `13.8 ft` (`4.20 m`) out to `13.1 ft` (`4.00 m`) depth in `RoomPortalManager.cs`. (2) Add per-renderer (`MaterialPropertyBlock`) world-space portal-aperture half-space/box clipping in `ComicHorrorToon.shader` enabled by `ZombiePortalTraversal.cs` while a zombie is exterior to its target window/door. (3) Replace solid full-AABB `PrimitiveType.Cube` depth occluders in `MRRoomBoundaryMeshBuilder.BuildScannedObstacleDepthOccluders` with merged hollow compound sub-box meshes per furniture archetype, and disable `AROcclusionManager` depth acquisition when `0` active materials sample environment depth. * **Verification Gate (`QA Gate MT-179`):** Run Direct3D12 `MT179VistaClearanceZombieClipAndHollowOccludersQAVerification.RunQAGateMT179` and `RunQAGateMT158` WITHOUT `-nographics` (asserting full unclipped `Brutee` head visibility at `z = 3.50 m`, `0` exterior window-climber pixels outside jamb/sill bounds, and `> 2,500` visible pixels for items on couches and under tables)."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`4` files max, `< 120` active renderers, `0` abbreviations, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-158`, `MT-178` | **AI Complexity:** High (`Gemini 2.5 Pro High / Thinking`) * **Read First:** `unity/Assets/_Project/Scripts/XR/RoomPortalManager.cs`, `unity/Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs`, `unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs`, `unity/Assets/_Project/Shaders/ComicHorrorToon.shader` * **Single Source of Truth:** Portal exterior vista canopies maintain `>= 13.8 ft` (`4.20 m`) ceiling clearance out to `13.1 ft` (`4.00 m`) depth (`0` tall `Brutee`/`Watercooler` head slicing); exterior zombies outside a portal plane clip to their assigned portal aperture until crossing inward (`0` jamb/sill drywall bleed); scanned couches and tables use merged carved compound-hollow depth occluders (`SeatSlab` + `Backrest` for couches, `TableTop` + `4` corner legs for tables) instead of solid full-AABB cubes. * **Task:** (1) Raise `VistaCombinedPocket` ceiling height to `13.8 ft` (`4.20 m`) out to `13.1 ft` (`4.00 m`) depth in `RoomPortalManager.cs`. (2) Add per-renderer (`MaterialPropertyBlock`) world-space portal-aperture half-space/box clipping in `ComicHorrorToon.shader` enabled by `ZombiePortalTraversal.cs` while a zombie is exterior to its target window/door. (3) Replace solid full-AABB `PrimitiveType.Cube` depth occluders in `MRRoomBoundaryMeshBuilder.BuildScannedObstacleDepthOccluders` with merged hollow compound sub-box meshes per furniture archetype, and disable `AROcclusionManager` depth acquisition when `0` active materials sample environment depth. * **Verification Gate (`QA Gate MT-179`):** Run Direct3D12 `MT179VistaClearanceZombieClipAndHollowOccludersQAVerification.RunQAGateMT179` and `RunQAGateMT158` WITHOUT `-nographics` (asserting full unclipped `Brutee` head visibility at `z = 3.50 m`, `0` exterior window-climber pixels outside jamb/sill bounds, and `> 2,500` visible pixels for items on couches and under tables).",
+      "completedAt": "2026-12-25 11:52",
+      "updatedAt": "2026-12-25 11:52",
+      "verificationSummary": "MT-179 Vista Clearance, Exterior Zombie Clip & Hollow Compound Furniture Occluders passed Direct3D12 RunQAGateMT179 (4/4) and RunQAGateMT158 (3/3): VistaCombinedPocket raised to 4.20m (13.8ft) clearance out to 4.00m depth (Brutee head 447 visible px at z=3.50m); ComicHorrorToon + ZombiePortalTraversal MPB exterior aperture clipping yields 7,749 interior px and 0 jamb/sill bleed px; hollow compound Couch/Table occluders yield 10,466 px on couch seat & 16,008 px under table (0 px behind backrest); idle AROcclusionManager depth acquisition disabled."
     },
     {
       "id": "bl-180",
@@ -11913,5 +11916,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T11:44:45-05:00"
+  "lastUpdated": "2026-12-25T11:52:21-05:00"
 }
