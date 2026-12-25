@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `1dbb4b4f4c399ea6acb6ff232aa036182b1ff96a`
-> - **Generated Timestamp:** `2026-12-24T19:32:25-05:00`
+> - **Parent Private Commit:** `c0bf90145a52ad215fea7b30ac12052992a92555`
+> - **Generated Timestamp:** `2026-12-24T19:39:02-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`223` Scripts)
+### 2.2 Complete C# Script API Specifications (`224` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -723,6 +723,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-152 (Offline Space Setup Lifecycle Hardening)")] public static void RunQAGateMT152()`
+
+#### `Assets/_Project/Editor/MT153AnchorResnapFloorLevelAndShimmerQAVerification.cs` (297 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT153AnchorResnapFloorLevelAndShimmerQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-153 (ARAnchor Resnap, Floor Leveling & Shimmer)")] public static void RunQAGateMT153()`
 
 #### `Assets/_Project/Editor/MT154PointerNailGunErgonomicsAndBeltGearQAVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4433,7 +4441,7 @@ EditorBuildSettings:
   - `public void StopAll()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs` (1629 lines)
+#### `Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs` (1720 lines)
 - **Namespace:** `BarricadeGameQuest.Networking`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Types:**
@@ -4502,10 +4510,13 @@ EditorBuildSettings:
   - `public const byte CalibrationStep1SetZero = 1`
   - `public const byte CalibrationStep2SetNorth = 2`
   - `public const byte CalibrationStepLockedFlash = 3`
+  - `public const float SharedMeshLockShimmerDurationSeconds = 1.80f`
   - `public byte ActiveCalibrationStepState { get; private set; }`
   - `public ulong ActiveCalibratingClientId { get; private set; }`
   - `public int CalibrationBeaconBroadcastCount { get; private set; }`
   - `public bool IsCalibrationBeaconActive { get; }`
+  - `public bool IsSharedMeshLockShimmerActive { get; }`
+  - `public int EphemeralGuestWipeCount { get; private set; }`
   - `public GameObject CalibrationBeaconRoot { get; }`
   - `public string CalibrationBeaconPromptText { get; }`
   - `public const int MaxSharedMeshTriangles = 4500`
@@ -4539,12 +4550,14 @@ EditorBuildSettings:
   - `public override void OnDestroy()`
   - `public override void OnNetworkSpawn()`
   - `public override void OnNetworkDespawn()`
+  - `public void WipeEphemeralGuestSpatialData()`
   - `public void BroadcastHostRoomLayout(RoomAnchorProfile profile)`
   - `public void SendRoomLayoutToClient(ulong targetClientId, RoomAnchorProfile profile)`
   - `public RoomAnchorProfile ApplyReceivedPayloadOnClient(NetRoomLayoutPayload payload)`
   - `public void SetCalibrationBeaconTargetOverrideForTests(Transform targetOverride)`
   - `public void NotifyLocalCalibrationWalkthroughStep(byte stepState)`
   - `public void ApplyCalibrationWalkthroughStateLocal(byte stepState, ulong calibratingClientId)`
+  - `public void TickCalibrationAndShimmerTimers(float deltaSeconds)`
   - `public static byte[] BuildQuantizedSharedQuestMeshPayload( IReadOnlyList<Mesh> sourceMeshes, IReadOnlyList<Matrix4x4> sourceWorldMatrices, Transform roomOriginRoot, RoomAnchorProfile activeProfile, out int encodedTriangleCount, out int clippedTrianglesRemoved)`
   - `public static Mesh DecodeQuantizedSharedQuestMeshPayload(byte[] payload)`
   - `public static List<byte[]> SplitPayloadIntoChunks(byte[] payload, int maxChunkBytes = MaxSharedMeshChunkBytes)`
@@ -5532,7 +5545,7 @@ EditorBuildSettings:
   - `public void ClearBuiltPlayspace()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (1980 lines)
+#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (2016 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`
 - **Types:**
@@ -5617,6 +5630,8 @@ EditorBuildSettings:
   - `public int ApplyPortalCutoutsToLocalARMesh( IReadOnlyList<Bounds> cutoutBoxesWorld, float marginMeters = DefaultPortalCutoutMarginMeters)`
   - `public void SetNativeMeshWireframePreviewVisible(bool visible, GameObject sharedHostMeshRoot = null)`
   - `public void SetLocalARMeshCollidersEnabled(bool enabled)`
+  - `public void ConfigureGuestSharedMeshOcclusionState()`
+  - `public bool IsSharedHostMeshWireframeActive(GameObject sharedHostMeshRoot)`
   - `public int CollectLocalARMeshSources(List<Mesh> outMeshes, List<Matrix4x4> outMatrices)`
   - `public void SetRoomScanProvider(IMRRoomScanProvider provider)`
   - `public bool EnsureSceneTrackableManagers(bool enable)`
@@ -6004,7 +6019,7 @@ EditorBuildSettings:
   - `public bool DeleteProfile(string profileId)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (443 lines)
+#### `Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (708 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`
 - **Types:**
@@ -6022,6 +6037,12 @@ EditorBuildSettings:
   - `public const float RecommendedMaxBaselineFeet = 10.0f`
   - `public const float LegacyShortBaselineMeters = 0.25f`
   - `public const float ControllerTouchPositionNoiseInches = 0.45f`
+  - `public const float AnchorDriftSnapDistanceMeters = 0.009f`
+  - `public const float AnchorDriftSnapYawDegrees = 0.40f`
+  - `public const float AnchorWatchdogIntervalSeconds = 0.25f`
+  - `public const float MaxTapHeightMismatchMeters = 0.254f`
+  - `public const float FloorHeightNoiseDeadbandMeters = 0.0152f`
+  - `public const string HeightMismatchPromptStepB = "HEIGHT MISMATCH (>10 IN) — TOUCH RIGHT CONTROLLER RINGS TOGETHER AT POINT B"`
   - `public const byte WalkthroughStepInactive = 0`
   - `public const byte WalkthroughStep1SetZero = 1`
   - `public const byte WalkthroughStep2SetNorth = 2`
@@ -6040,7 +6061,11 @@ EditorBuildSettings:
   - `public byte CurrentWalkthroughStepState { get; private set; } = WalkthroughStepInactive`
   - `public int ActiveLocalRoomAnchorCount { get; }`
   - `public IReadOnlyList<ARAnchor> ActiveLocalRoomAnchors { get; }`
+  - `public int AutoSnapRecoveryCount { get; private set; }`
+  - `public float AppliedFloorHeightOffsetMeters { get; private set; }`
+  - `public Transform SimulateAnchorTransformForTests { get; private set; }`
 - **Public / Protected / Internal Methods:**
+  - `public void SetSimulatedAnchorTransformForTests(Transform simulatedAnchor)`
   - `public static float EstimateDriftInchesAt30Ft(float baselineFeet)`
   - `public float ComputeLiveBaselineFeet(Vector3 currentLocalControllerPos)`
   - `public void SetSyncMode(SpatialSyncMode mode)`
@@ -6052,7 +6077,9 @@ EditorBuildSettings:
   - `public int BindLocalRoomAnchorsForActiveProfile()`
   - `public int BindLocalRoomAnchorsForProfile(RoomAnchorProfile profile)`
   - `public void ClearLocalRoomAnchors()`
-- **Lifecycle Hooks Implemented:** `OnDestroy`
+  - `public void CaptureAnchorAlignmentLock()`
+  - `public bool EvaluateAndSnapAnchorDriftNow()`
+- **Lifecycle Hooks Implemented:** `OnEnable`, `OnDisable`, `OnApplicationPause`, `LateUpdate`, `OnDestroy`
 
 #### `Assets/_Project/Scripts/XR/VRDevRoomTeleporter.cs` (453 lines)
 - **Namespace:** `BarricadeGameQuest.XR`

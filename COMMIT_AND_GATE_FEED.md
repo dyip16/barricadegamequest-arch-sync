@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T19:32:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `1dbb4b4f4c399ea6acb6ff232aa036182b1ff96a`
+- **Generated:** `2026-12-24T19:39:02-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c0bf90145a52ad215fea7b30ac12052992a92555`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c0bf901` — feat(xr-colocation): implement MT-153 ARAnchor sleep/wake auto-snap, 2-point floor leveling, 1.8s mesh shimmer & Guest RAM wipe
+- **Commit SHA:** `c0bf90145a52ad215fea7b30ac12052992a92555`
+- **Timestamp:** `2026-12-24T19:38:58-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ ...chorResnapFloorLevelAndShimmerQAVerification.cs | 296 +++++++++++++++++++++
+ ...esnapFloorLevelAndShimmerQAVerification.cs.meta |   2 +
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |  99 ++++++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  36 +++
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 279 ++++++++++++++++++-
+ 6 files changed, 705 insertions(+), 15 deletions(-)
+```
 
 ### `1dbb4b4` — feat(xr-lifecycle): implement MT-152 USE_SCENE gate, 1.5s cached-scan warm-up, pause manager refresh & Host RE-SCAN SPACE
 - **Commit SHA:** `1dbb4b4f4c399ea6acb6ff232aa036182b1ff96a`
@@ -324,15 +339,5 @@
 ```text
  docs/project-state.json | 154 ++++++++++++++++++++++++++++++------------------
  1 file changed, 97 insertions(+), 57 deletions(-)
-```
-
-### `68cd206` — chore(backlog): seed bl-144 Chaos Audit Studio UI tab and align bl-125/bl-119 post-MT-130
-- **Commit SHA:** `68cd206274c745fc173e0b33fd15780257adfdbe`
-- **Timestamp:** `2026-12-22T15:01:17-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
 ```
 
