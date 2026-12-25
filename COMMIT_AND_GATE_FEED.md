@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T19:39:08-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c0bf90145a52ad215fea7b30ac12052992a92555`
+- **Generated:** `2026-12-24T20:10:55-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e4ffc322c92d2b0042f368032004525e5e418256`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e4ffc32` — feat(co-op/xr): implement bl-123 shop owner marquees, 7x8 dual-kiosk fallback, ghost phantoms & outdoor window ignore
+- **Commit SHA:** `e4ffc322c92d2b0042f368032004525e5e418256`
+- **Timestamp:** `2026-12-24T20:10:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ ...hopOwnerCompactKioskAndPhantomQAVerification.cs | 534 ++++++++++++++++
+ ...nerCompactKioskAndPhantomQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 671 +++++++++++++++++++--
+ .../Scripts/Gameplay/PinataHallucinationManager.cs | 228 ++++++-
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 508 +++++++++++++++-
+ .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |  28 +-
+ 7 files changed, 1879 insertions(+), 100 deletions(-)
+```
 
 ### `c0bf901` — feat(xr-colocation): implement MT-153 ARAnchor sleep/wake auto-snap, 2-point floor leveling, 1.8s mesh shimmer & Guest RAM wipe
 - **Commit SHA:** `c0bf90145a52ad215fea7b30ac12052992a92555`
@@ -329,15 +345,5 @@
  .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 639 ++++++++++++++++++-
  .../_Project/Scripts/XR/RoomProfilePersistence.cs  |  24 +
  7 files changed, 1812 insertions(+), 40 deletions(-)
-```
-
-### `7f2d999` — chore(backlog): replace manual MR wizard with Spatial-Zombies Native Multi-Room Quest Mesh & Shared Joiner Mesh (bl-145..148)
-- **Commit SHA:** `7f2d999865c55a949526e02a755c01c8cc77fe35`
-- **Timestamp:** `2026-12-22T15:37:44-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 154 ++++++++++++++++++++++++++++++------------------
- 1 file changed, 97 insertions(+), 57 deletions(-)
 ```
 

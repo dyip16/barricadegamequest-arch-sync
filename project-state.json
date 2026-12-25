@@ -6439,7 +6439,7 @@
       "category": "Gameplay",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-22 09:22",
       "notes": "> *Rules for this turn: (1) Read all files in **Read First** before editing (`4` files max). (2) **Pop-Up Shop Owner Marquee Banner:** Mount a DarkOak-trimmed comic-font (`Fredoka3DMeshText` or `RuntimeMaterialCache.ApplyOccludedTextMaterial(..., true)`) marquee sign across the top front awning of every Pop-Up Shop in `PerPlayerPopUpShopStation` displaying **`\"{OWNER_NAME}'S SHOP\"`** (or **`\"{P1} & {P2}'S SHOP\"`** in shared kiosk mode!), refreshing live whenever player names change. (3) **Fix `MT-133 S7` (`7' x 8'` / `< 75 sq ft` 4-Player Compact Room Fallback):** In `MRPlayspaceStationPlanner.PlanSlotsForPlayers`, add a compact perimeter-corner pass (`minSpacing = 0.62 m` / `2.03 ft`, safe for `0.50x` half-size `MT-120`, `MT-156`, `MT-157` pods) so `4` players in a `7' x 8'` (`56 sq ft`) room return `PlanSlotsForPlayers == true`. In `PlanPopUpShopSlotsForPlayers` & `PerPlayerPopUpShopStation`, when `4` separate stalls cannot fit non-overlapping even at `0.72x` scale, automatically activate **Shared Dual-Kiosk Mode** (`2` non-overlapping `0.74x` kiosks on opposite safe walls, `[BUYER: P1 | P2]` switcher tabs, co-owner forcefield pass, and individual `[P1 READY]` / `[P2 READY]` vote buttons so `PlanPopUpShopSlotsForPlayers == true` and `4/4` `READY` quorum works in `7' x 8'` rooms!). (4) **Zero Purple Capsules in Piñata Haze:** In `PinataHallucinationManager`, replace any `PrimitiveType.Capsule` fallback decoy with a translucent ghostly zombie silhouette mesh (`0` purple capsules).  (5) **Bonus 6-Line Fix — `WindowSafetyZone.cs` Outdoor Half-Space Ignore (`HBA2_WindowSafetyZoneMinusZ` `5/5 PASS`):** In `unity/Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (`IsPositionInDangerZone`, `EvaluateProximityForPoint`, `IsPositionInGentleTapZone`, and `Update`), points on the **outdoor (`ExteriorWorldDirection` / `local +Z`, i.e., `inwardDistanceMeters < 0f` or `localPos.z > 0.005f`)** side of the window MUST return `false` (`outdoorIgnored == true`) so exterior zombies/objects never trigger the `FRAGILE` glass alert, and run `HardeningBatchAQAVerification.RunQAGateHA` (`5/5 PASS`) alongside `RunQAGateMT123`! Preserve `MT-157` `PodGrabHandle` user-dragged pod offsets (`_hasUserDraggedPodPose`) and `lobbyHeroTitleCard` Host-Pod tracking when planning compact `7' x 8'` initial pod slots, and ensure `PinataHallucinationManager` ghost silhouettes use `MT-156`'s complete anatomical renderer set (`0` missing heads/arms). Save `docs/project-state.json` strictly as UTF-8 **without BOM**.* * **Depends On:** `MT-108`, `MT-120` | **AI Complexity:** Medium (`Sonnet / Gemini Pro`) * **Read First:** `unity/Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs`, `unity/Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs`, `unity/Assets/_Project/Scripts/Gameplay/PinataHallucinationManager.cs`, `unity/Assets/_Project/Scripts/XR/WindowSafetyZone.cs`, `unity/Assets/_Project/Editor/HardeningBatchAQAVerification.cs` * **Single Source of Truth:** `PerPlayerPopUpShopStation` (comic-font owner marquee + shared co-op kiosk buyer switcher/ready) + `MRPlayspaceStationPlanner` (`7'x8'` 4-pod & 2-kiosk compact fallback) + `PinataHallucinationManager` non-capsule phantom mesh. * **Task:** (1) Add comic-font owner name marquee sign + shared multi-owner kiosk UI (`[P1/P2]` switcher & dual ready votes, `0` duplicate stall meshes) to `PerPlayerPopUpShopStation`. (2) Add compact `0.50x`-pod 4-slot pass and 2-kiosk shared shop fallback to `MRPlayspaceStationPlanner`. (3) Replace purple capsule decoy in `PinataHallucinationManager`. (4) Author `unity/Assets/_Project/Editor/MT123ShopOwnerCompactKioskAndPhantomQAVerification.cs` (`RunQAGateMT123`) verifying owner signs, `7'x8'` 4-player `PlanSlotsForPlayers == true` & `PlanPopUpShopSlotsForPlayers == true` (`0` OBB overlaps, `4/4` ready quorum), and `0` capsule primitives in Piñata haze. * **Verification Gate (`QA Gate MT-123`):** Run `BarricadeGameQuest.EditorTools.MT123ShopOwnerCompactKioskAndPhantomQAVerification.RunQAGateMT123` (`PASS`, `0` errors). Mark `bl-123` `done` (UTF-8 no BOM), commit, push, and run `scripts/sync-gemini-spec.ps1`."
     },
@@ -10402,9 +10402,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-24 19:38:25"
+      "lastScannedAt": "2026-12-24 20:08:09"
     },
-    "lastScannedAt": "2026-12-24 19:38:25"
+    "lastScannedAt": "2026-12-24 20:08:09"
   },
   "musicManager": {
     "catalog": [
@@ -10489,5 +10489,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-24T19:38:58-05:00"
+  "lastUpdated": "2026-12-24T20:10:51-05:00"
 }

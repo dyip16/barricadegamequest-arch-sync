@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `c0bf90145a52ad215fea7b30ac12052992a92555`
-> - **Generated Timestamp:** `2026-12-24T19:39:08-05:00`
+> - **Parent Private Commit:** `e4ffc322c92d2b0042f368032004525e5e418256`
+> - **Generated Timestamp:** `2026-12-24T20:10:55-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -282,7 +282,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`224` Scripts)
+### 2.2 Complete C# Script API Specifications (`225` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -574,6 +574,15 @@ EditorBuildSettings:
   - `public static class MT122VfxAndBruteeHelmetQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BoardToDeath/QA Gates/Run QA Gate MT-122 (VFX Slime Clear & Brutee Helmet Swap)")] public static void RunQAGateMT122()`
+
+#### `Assets/_Project/Editor/MT123ShopOwnerCompactKioskAndPhantomQAVerification.cs` (535 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT123ShopOwnerCompactKioskAndPhantomQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-123 — Shop Marquee, 7x8 Dual-Kiosk & Ghost Phantoms")] public static void RunFromMenu()`
+  - `public static void RunQAGateMT123()`
 
 #### `Assets/_Project/Editor/MT128PlayerToolbeltsAndWeaponGripsQAVerification.cs` (339 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3507,9 +3516,9 @@ EditorBuildSettings:
   - `public void ReturnAllActiveNails()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2433 lines)
+#### `Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.cs` (2988 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Types:**
   - `public class PerPlayerPopUpShopStation : NetworkBehaviour`
   - `PerPlayerPopUpShopStation.private class PlayerShopEntry`
@@ -3555,9 +3564,14 @@ EditorBuildSettings:
   - `public Color forcefieldRepelColor = new Color(1.0f, 0.52f, 0.18f, 0.34f)`
   - `public bool IsShoppingActive { get; private set; }`
   - `public int ActiveStationCount { get; }`
+  - `public int ActivePhysicalKioskCount { get; }`
+  - `public bool IsSharedDualKioskModeActive { get; private set; }`
   - `public float ActiveCompactRoomScale { get; private set; } = 1f`
   - `[NonSerialized] public ulong? LocalActorClientIdOverride`
   - `public ulong clientId`
+  - `public bool isSharedDualKiosk`
+  - `public ulong secondaryOwnerClientId = ulong.MaxValue`
+  - `public ulong activeBuyerClientId`
   - `public GameObject shopRoot`
   - `public Animator shopAnimator`
   - `public Animator radioAnimator`
@@ -3566,6 +3580,12 @@ EditorBuildSettings:
   - `public AudioSource radioAudio`
   - `public InteractiveStationReactiveAnimator shopReactive`
   - `public InteractiveStationReactiveAnimator radioReactive`
+  - `public Transform ownerMarqueeRoot`
+  - `public TextMesh ownerMarqueeText`
+  - `public string lastOwnerMarqueeLabel = string.Empty`
+  - `public Transform buyerSwitcherRoot`
+  - `public World3DPushButton buyerPrimaryTabButton`
+  - `public World3DPushButton buyerSecondaryTabButton`
   - `public TextMesh balanceSignText`
   - `public TextMesh floatingPriceText`
   - `public TextMesh carouselPipsText`
@@ -3582,16 +3602,19 @@ EditorBuildSettings:
   - `public float appliedHeightScale = 1f`
   - `public float effectiveForcefieldRadius = 1.15f`
   - `public bool isReadyForNextWave`
+  - `public bool isSecondaryReadyForNextWave`
   - `public int selectedCatalogIndex = 1`
   - `public string selectedItemId = "RANGED-Pistol"`
   - `public bool lastDropCrateUnlocked`
   - `public int lastDisplayedCash = int.MinValue`
   - `public int lastDisplayedZTokens = int.MinValue`
+  - `public ulong lastDisplayedBuyerId = ulong.MaxValue`
   - `public readonly Dictionary<string, World3DPushButton> catalogButtons = new Dictionary<string, World3DPushButton>(8, StringComparer.Ordinal)`
   - `public World3DPushButton prevButton`
   - `public World3DPushButton nextButton`
   - `public World3DPushButton buyButton`
   - `public World3DPushButton readyButton`
+  - `public World3DPushButton secondaryReadyButton`
 - **Public / Protected / Internal Methods:**
   - `internal void InitializeSingleton()`
   - `public override void OnDestroy()`
@@ -3615,6 +3638,15 @@ EditorBuildSettings:
   - `public bool CycleCatalogItem(ulong clientId, int delta)`
   - `public bool SelectCatalogItem(ulong clientId, string itemId)`
   - `public World3DPushButton GetReadyButton(ulong clientId)`
+  - `public Transform GetOwnerMarqueeTransform(ulong clientId)`
+  - `public TextMesh GetOwnerMarqueeTextMesh(ulong clientId)`
+  - `public string GetOwnerMarqueeLabel(ulong clientId)`
+  - `public World3DPushButton GetBuyerSwitcherButton(ulong stationClientId, ulong targetBuyerClientId)`
+  - `public ulong GetActiveBuyerForStation(ulong stationClientId)`
+  - `public void SetPlayerDisplayNameOverride(ulong clientId, string displayName)`
+  - `public void ClearPlayerDisplayNameOverrides()`
+  - `public void RefreshAllOwnerMarqueeSigns()`
+  - `public bool TrySwitchActiveBuyerAtStation(ulong actorClientId, ulong stationOwnerClientId, ulong targetBuyerClientId)`
   - `public TextMesh GetBalanceSignText(ulong clientId)`
   - `public VIPRadioInteractiveTuner GetRadioTuner(ulong clientId)`
   - `public AudioSource GetRadioAudio(ulong clientId)`
@@ -3630,7 +3662,7 @@ EditorBuildSettings:
   - `public void TriggerPressReadyAnimation(ulong clientId)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnEnable`, `Start`, `OnDisable`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/PinataHallucinationManager.cs` (260 lines)
+#### `Assets/_Project/Scripts/Gameplay/PinataHallucinationManager.cs` (456 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
 - **Types:**
@@ -3651,6 +3683,7 @@ EditorBuildSettings:
   - `public bool IsHazed { get; }`
   - `public float HazeIntensity01 { get; }`
   - `public bool enableLocalScreenFeedback = true`
+  - `public IReadOnlyList<GameObject> ActivePhantoms { get; }`
 - **Public / Protected / Internal Methods:**
   - `public void TriggerPinataHaze(float customDuration = -1f)`
   - `public void ApplyExtinguisherWash(float deltaTime)`
@@ -5402,7 +5435,7 @@ EditorBuildSettings:
   - `public static RoomAnchorProfile CreateQuickBoxProfile(Vector3 centerLocal)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnApplicationFocus`, `Update`
 
-#### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (1311 lines)
+#### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (1789 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Imports:** `System`, `System.Collections.Generic`, `UnityEngine`
 - **Types:**
@@ -5416,6 +5449,10 @@ EditorBuildSettings:
   - `public bool isValid`
   - `public float effectiveInterPlayerSpacing`
   - `public float recommendedScale`
+  - `public bool isSharedDualKiosk`
+  - `public int sharedKioskGroupIndex`
+  - `public ulong primaryOwnerClientId`
+  - `public ulong secondaryOwnerClientId`
   - `public const float WallClearanceMeters = 0.55f`
   - `public const float DoorAndRiftClearanceMeters = 1.20f`
   - `public const float WindowClearanceMeters = 0.85f`
@@ -5428,12 +5465,17 @@ EditorBuildSettings:
   - `public const float ShopMinAisleGapMeters = 0.20f`
   - `public const float ShopCustomerStandOffsetMeters = 0.82f`
   - `public const float IdealShopCenterSpacingMeters = 1.90f`
+  - `public const float CompactPodMinSpacingMeters = 0.62f`
+  - `public const float CompactSharedDualKioskScale = 0.74f`
+  - `public const float CompactRoomMaxAreaSqMeters = 7.00f`
   - `public Vector2 pos`
   - `public Vector2 fwd`
   - `public int cellIndex`
   - `public float wallDist`
   - `public static MRPlayspaceStationPlanner Instance { get; private set; }`
   - `public int ReservedSlotCount { get; }`
+  - `public bool LastShopPlanUsedSharedDualKiosk { get; private set; }`
+  - `public int LastPlannedPhysicalShopKioskCount { get; private set; }`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`
   - `public static MRPlayspaceStationPlanner GetOrCreate()`
@@ -6507,7 +6549,7 @@ EditorBuildSettings:
   - `public void TickSpring(float deltaTime)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `Update`
 
-#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (779 lines)
+#### `Assets/_Project/Scripts/XR/WindowSafetyZone.cs` (793 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
