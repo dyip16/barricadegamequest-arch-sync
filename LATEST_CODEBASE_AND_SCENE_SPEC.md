@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `9301acc9b2692e055275102b506210245df2ab9e`
-> - **Generated Timestamp:** `2026-12-24T21:15:26-05:00`
+> - **Parent Private Commit:** `38cf48d187dc9a84bec737073d284f3831ddcce1`
+> - **Generated Timestamp:** `2026-12-24T21:52:46-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -6141,7 +6141,7 @@ EditorBuildSettings:
   - `public void ForceSessionFullVR(bool forced)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (1076 lines)
+#### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (1099 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -6156,6 +6156,7 @@ EditorBuildSettings:
   - `public const float VistaPocketDepthMeters = 3.35f`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticMeshCache()`
+  - `public static void ReleaseAllCachedAssets()`
   - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true, List<Mesh> meshRegistry = null)`
   - `public static void AppendClosedSixFaceBoxGeometry( List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Vector3 center, Quaternion rot, Vector3 size)`
   - `public static Mesh EmitCombinedFrameBatch( string goName, Transform parent, List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Material sharedMat, List<Mesh> meshRegistry = null)`

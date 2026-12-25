@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-24T21:15:26-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `9301acc9b2692e055275102b506210245df2ab9e`
+- **Generated:** `2026-12-24T21:52:46-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `38cf48d187dc9a84bec737073d284f3831ddcce1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `38cf48d` — release(mt-119): pass 37/37 active QA gates, 15/15 GPU proofs, clean-cache Quest APK & deploy
+- **Commit SHA:** `38cf48d187dc9a84bec737073d284f3831ddcce1`
+- **Timestamp:** `2026-12-24T21:52:42-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            | 17 +++++++++-------
+ scripts/deploy-quests.ps1                          | 17 ++++++++++++++--
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 23 ++++++++++++++++++++++
+ 3 files changed, 48 insertions(+), 9 deletions(-)
+```
 
 ### `9301acc` — feat(dashboard/chaos): implement bl-144 Chaos Audit Studio UI tab, 7 endpoints & 1-click backlog promoter
 - **Commit SHA:** `9301acc9b2692e055275102b506210245df2ab9e`
@@ -301,21 +313,5 @@
 ```text
  docs/project-state.json | 16 +++++++++++++---
  1 file changed, 13 insertions(+), 3 deletions(-)
-```
-
-### `153379a` — fix(xr): restore Quest 3S UI selection laser across Launch Gate, MRNativeSpaceSetup, Lobby & Shop (MT-149)
-- **Commit SHA:** `153379a215e7be92f0194f2776eb23d113492bc6`
-- **Timestamp:** `2026-12-22T20:54:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...1SingleLaserAndFloatingHandFixQAVerification.cs |  11 +-
- ...MT149SelectionLaserRestorationQAVerification.cs | 288 +++++++++++++++++
- ...SelectionLaserRestorationQAVerification.cs.meta |   2 +
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |  77 ++++-
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       | 344 ++++++++++++++++-----
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |  10 +-
- 7 files changed, 626 insertions(+), 110 deletions(-)
 ```
 
