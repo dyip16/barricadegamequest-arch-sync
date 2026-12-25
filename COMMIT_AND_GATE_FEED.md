@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T02:10:41-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e2a1eb3f3322ec35da50c656e092976531820cb8`
+- **Generated:** `2026-12-25T02:14:59-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a731b0142f3847a26232f9e7d299852c792fc48a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a731b01` — feat(dashboard): MT-170 Quest-APK-only Release card, Pure-MR Chaos Studio & zero-VR frontend scrub
+- **Commit SHA:** `a731b0142f3847a26232f9e7d299852c792fc48a`
+- **Timestamp:** `2026-12-25T02:14:56-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js        | 91 ++++++++++++++++++++++++-------------------------
+ dashboard/index.html    | 65 +++++++++++------------------------
+ docs/project-state.json |  9 +++--
+ 3 files changed, 70 insertions(+), 95 deletions(-)
+```
 
 ### `e2a1eb3` — feat(dashboard): MT-169 backend Quest-APK-only /api/builds/* cleanup & PCVR retirement
 - **Commit SHA:** `e2a1eb3f3322ec35da50c656e092976531820cb8`
@@ -381,21 +393,5 @@
  .../MT147DeprecatedMRWizardPurgeQAVerification.cs  |  13 +-
  unity/ProjectSettings/ProjectSettings.asset        |   2 +-
  6 files changed, 155 insertions(+), 344 deletions(-)
-```
-
-### `4557404` — feat(ui/profile): implement bl-125 login & pod 3D name selector keyboard, screen-0 version badge & auto game-over
-- **Commit SHA:** `4557404f60ebd6b04990426f0f75042854fa6979`
-- **Timestamp:** `2026-12-24T20:27:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- ...SelectorAutoGameOverAndVersionQAVerification.cs | 395 +++++++++++++++++++
- ...torAutoGameOverAndVersionQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/GameOverLeaderboardUI.cs      | 149 ++++++-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 429 ++++++++++++++++++++-
- .../_Project/Scripts/Gameplay/PopUpShopEconomy.cs  |   4 +
- .../Gameplay/SessionLaunchGateController.cs        | 363 ++++++++++++++++-
- 7 files changed, 1322 insertions(+), 24 deletions(-)
 ```
 
