@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `5ee0ce4c481005dbabc5960965d47b3f837168ed`
-> - **Generated Timestamp:** `2026-12-25T12:07:10-05:00`
+> - **Parent Private Commit:** `645cca25b06e3689b1d2015323dcdaaa52cd53dc`
+> - **Generated Timestamp:** `2026-12-25T12:12:18-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -284,7 +284,7 @@ EditorBuildSettings:
 ### 2.1 Assembly Definitions (`.asmdef`)
 - `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
-### 2.2 Complete C# Script API Specifications (`250` Scripts)
+### 2.2 Complete C# Script API Specifications (`251` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -578,7 +578,7 @@ EditorBuildSettings:
   - `public static void RunAllChecks()`
   - `public static void RunQAGateHP()`
 
-#### `Assets/_Project/Editor/HeroPBRDetailMapBaker.cs` (755 lines)
+#### `Assets/_Project/Editor/HeroPBRDetailMapBaker.cs` (838 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.XR`
 - **Types:**
@@ -592,12 +592,15 @@ EditorBuildSettings:
   - `public const float TargetBumpScale = 0.55f`
   - `public const float TargetGrittySmoothness = 0.28f`
   - `public const float TargetSpecStrength = 0.06f`
+  - `public const float TargetProjectComicRimStrength = 0.16f`
+  - `public const float TargetPortalFrameRimStrength = 0.08f`
   - `public string prefabPath`
   - `public string fallbackMaterialPath`
   - `public float sobelStrength`
 - **Public / Protected / Internal Methods:**
   - `public static List<string> ResolveTargetHeroMaterialPaths()`
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Bake Hero Weapon, Plank & Frame Detail Maps", false, 24)] public static void BakeAllHeroDetailMaps()`
+  - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Migrate ComicToon RimStrength & CabinTimber UVs", false, 25)] public static void MigrateProjectComicToonRimAndCabinUVs()`
   - `public static long EstimateAstc6x6VramBytes(int width, int height, bool includeMipChain)`
 
 #### `Assets/_Project/Editor/MainGameplaySceneBuilder.cs` (2933 lines)
@@ -1151,6 +1154,14 @@ EditorBuildSettings:
   - `public static class MT182DiegeticAmmoWristSOSAndCoinDropsQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-182 (Diegetic Ammo, Wrist HUD, SOS Ring & Z-Coin Drops)")] public static void RunQAGateMT182()`
+
+#### `Assets/_Project/Editor/MT183DefaultModeNormalMapsTangentsAndRimQAVerification.cs` (344 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
+- **Types:**
+  - `public static class MT183DefaultModeNormalMapsTangentsAndRimQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate MT-183 (Default Normal Maps, Tangents & Rim)")] public static void RunQAGateMT183()`
 
 #### `Assets/_Project/Editor/MT18BonusObjectivesVerification.cs` (728 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -6546,7 +6557,7 @@ EditorBuildSettings:
   - `public void ForceSessionFullVR(bool forced)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (1148 lines)
+#### `Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (1169 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Types:**
@@ -6565,8 +6576,8 @@ EditorBuildSettings:
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticMeshCache()`
   - `public static void ReleaseAllCachedAssets()`
   - `public static void BuildFrame( Transform parent, bool isDoor, WindowStyleKind windowStyle, float width, float height, float bayDepth, Material trimMat, Material sillAccentMat = null, bool includeColliders = true, List<Mesh> meshRegistry = null, MRPortalFrameStyle fallbackStyle = MRPortalFrameStyle.CabinTimber, float uvRepeatMeters = DefaultWorldUvRepeatMeters)`
-  - `public static void AppendClosedSixFaceBoxGeometry( List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Vector3 center, Quaternion rot, Vector3 size, float uvRepeatMeters = DefaultWorldUvRepeatMeters)`
-  - `public static Mesh EmitCombinedFrameBatch( string goName, Transform parent, List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Material sharedMat, List<Mesh> meshRegistry = null)`
+  - `public static void AppendClosedSixFaceBoxGeometry( List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Vector3 center, Quaternion rot, Vector3 size, float uvRepeatMeters = DefaultWorldUvRepeatMeters, List<Vector4> tangents = null)`
+  - `public static Mesh EmitCombinedFrameBatch( string goName, Transform parent, List<Vector3> verts, List<Vector3> norms, List<Vector2> uvs, List<int> tris, Material sharedMat, List<Mesh> meshRegistry = null, List<Vector4> tangents = null)`
   - `public static GameObject BuildClosedWindowStampPreview( Transform parent, string previewName, float width, float height, float depth, Material frameMaterial, Material paneMaterial = null, List<Mesh> meshRegistry = null, float uvRepeatMeters = DefaultWorldUvRepeatMeters)`
   - `public static Mesh GetOrCreateUnitSixFaceBoxMesh()`
   - `public static Mesh GetOrCreateUnitDoubleSidedQuadMesh()`
@@ -6577,7 +6588,7 @@ EditorBuildSettings:
   - `public static GameObject BuildOrUpdateExteriorVistaPocket( Transform portalRoot, PortalKind kind, Vector2 openingSizeMeters, List<Mesh> meshRegistry = null)`
   - `public static void DestroyVistaPocketChildMeshes(Transform pocketRoot, List<Mesh> meshRegistry = null)`
 
-#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (1051 lines)
+#### `Assets/_Project/Scripts/XR/RoomPortalManager.cs` (1067 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **Types:**
@@ -7422,7 +7433,7 @@ EditorBuildSettings:
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 - **FallBack:** `"Hidden/Universal Render Pipeline/FallbackError"`
 
-#### `Assets/_Project/Shaders/ComicHorrorToon.shader` — `Shader "BarricadeGameQuest/ComicHorrorToon"` (810 lines)
+#### `Assets/_Project/Shaders/ComicHorrorToon.shader` — `Shader "BarricadeGameQuest/ComicHorrorToon"` (833 lines)
 - **Properties (41):** `_BaseColor ("Base Color", Color) = (1.0, 1.0, 1.0, 1.0)`; `_BaseMap ("Base Map", 2D) = "white" {}`; `_BaseMapStrength ("Base Map Strength", Range(0.0, 1.0)) = 1.0`; `_AmbientLift ("Visibility Ambient Lift", Range(0.0, 0.5)) = 0.14`; `_BumpMap ("Gritty Normal Map", 2D) = "bump" {}`; `_BumpScale ("Gritty Normal Strength", Range(0.0, 2.0)) = 0.45`; `_GrungeMap ("Gritty Grunge/Roughness Map", 2D) = "white" {}`; `_GrittyDesaturate ("Gritty Desaturation", Range(0.0, 0.8)) = 0.22`; `_GrittyGrungeStrength ("Gritty Weathering Strength", Range(0.0, 1.0)) = 0.35`; `_GrittySmoothness ("Gritty Specular Smoothness", Range(0.05, 0.95)) = 0.22`; `_ShadowColor ("Shadow Tint", Color) = (0.62, 0.58, 0.66, 1.0)`; `_ShadowThreshold ("Cel Shadow Threshold", Range(-0.5, 0.8)) = 0.05`; `_ShadowSmoothness ("Cel Edge Smoothness", Range(0.001, 0.25)) = 0.06`; `_SpecColor ("Comic Specular Color", Color) = (1.0, 0.98, 0.94, 1.0)`; `_SpecThreshold ("Specular Threshold", Range(0.85, 0.995)) = 0.985`; `_SpecStrength ("Specular Strength", Range(0.0, 0.5)) = 0.02`; `_RimColor ("Rim Highlight Color", Color) = (0.72, 0.80, 0.92, 1.0)`; `_RimPower ("Rim Power", Range(1.0, 8.0)) = 3.8`; `_RimStrength ("Rim Strength", Range(0.0, 1.0)) = 0.18`; `_MaxLightIntensity ("Max Light Intensity Clamp", Range(0.5, 4.0)) = 1.8`; `[Toggle] _UseFilmicShoulder ("Inline ACES Filmic Shoulder", Float) = 1.0`; `_FilmicExposure ("Filmic Pre-Exposure", Range(0.5, 2.0)) = 1.05`; `_SubsurfaceWrap ("Translucent Half-Lambert Wrap", Range(0.0, 0.5)) = 0.0`; `_SubsurfaceColor ("Subsurface Tint", Color) = (0.35, 0.85, 0.95, 1.0)`; `[Enum(Off,0,WoodGrain,1,HammeredIron,2,WaterCaustics,3)] _ProceduralDetailMode ("Procedural Detail Mode", Float) = 0.0`; `_ProceduralDetailScale ("Procedural Detail Scale", Range(1.0, 64.0)) = 14.0`; `_ProceduralDetailStrength ("Procedural Detail Strength", Range(0.0, 0.6)) = 0.0`; `_OutlineColor ("Ink Outline Color", Color) = (0.06, 0.05, 0.08, 1.0)`; `_OutlineWidth ("Outline Width (Meters)", Range(0.0, 0.03)) = 0.0055`; `_OutlineDistScale ("Distance Outline Boost", Range(0.0, 0.01)) = 0.0015`; `_CreaseInkStrength ("Grazing Ink Boost", Range(0.0, 1.0)) = 0.10`; `[HideInInspector] _DamageStage ("Damage Crack Stage (0-3)", Range(0.0, 3.0)) = 0.0`; `[HideInInspector] _CrackTex ("Damage Crack Overlay", 2D) = "black" {}`; `_EmissionMap ("Emission Map", 2D) = "black" {}`; `[HDR] _EmissionColor ("Emission Color", Color) = (0.0, 0.0, 0.0, 1.0)`; `[HideInInspector] _EmissionPulse ("Emission Pulse Multiplier", Range(0.0, 2.0)) = 1.0`; `[HideInInspector][PerRendererData] _PortalClipActive ("Portal Clip Active", Float) = 0.0`; `[HideInInspector][PerRendererData] _PortalClipCenter ("Portal Clip Center WS", Vector) = (0, 0, 0, 0)`; `[HideInInspector][PerRendererData] _PortalClipRight ("Portal Clip Right WS (w=halfW)", Vector) = (1, 0, 0, 0.6)`; `[HideInInspector][PerRendererData] _PortalClipUp ("Portal Clip Up WS (w=halfH)", Vector) = (0, 1, 0, 1.0)`; `[HideInInspector][PerRendererData] _PortalClipNormal ("Portal Clip Exterior Normal WS", Vector) = (0, 0, 1, 0)`
 - **Tags:** `{ "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }` | `{ "LightMode"="UniversalForward" }` | `{ "LightMode"="SRPDefaultUnlit" }` | `{ "LightMode"="ShadowCaster" }`
 - **Pass & Render States:** `Name "ComicToonForward"`, `Cull Back`, `ZWrite On`, `Name "ComicInkOutline"`, `Cull Front`, `ZWrite On`, `Name "ShadowCaster"`, `ZWrite On`, `ZTest LEqual`, `ColorMask 0`, `Cull Off`

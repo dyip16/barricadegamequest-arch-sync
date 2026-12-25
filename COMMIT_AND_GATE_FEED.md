@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T12:07:10-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5ee0ce4c481005dbabc5960965d47b3f837168ed`
+- **Generated:** `2026-12-25T12:12:18-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `645cca25b06e3689b1d2015323dcdaaa52cd53dc`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,353 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `645cca2` — feat(MT-183): activate default Mode 0/1 hero normal+grunge maps, portal tangents, CabinTimber (1,1) UVs & RimStrength migration
+- **Commit SHA:** `645cca25b06e3689b1d2015323dcdaaa52cd53dc`
+- **Timestamp:** `2026-12-25T12:12:14-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  13 +-
+ .../_Project/Art/Materials/Armchair_Crimson.mat    |  39 ++-
+ .../Art/Materials/Armchair_DarkCrimson.mat         |  39 ++-
+ .../_Project/Art/Materials/Armchair_GoldButton.mat |  39 ++-
+ .../_Project/Art/Materials/Armchair_Wood.mat       |  39 ++-
+ .../_Project/Art/Materials/Axe_DarkSteel.mat       |  39 ++-
+ .../Assets/_Project/Art/Materials/Axe_FireRed.mat  |  39 ++-
+ .../_Project/Art/Materials/Axe_HickoryWood.mat     |  39 ++-
+ .../_Project/Art/Materials/Axe_PolishedEdge.mat    |  39 ++-
+ .../_Project/Art/Materials/Axe_RubberGrip.mat      |  39 ++-
+ .../Assets/_Project/Art/Materials/Bat_AshWood.mat  |  39 ++-
+ .../_Project/Art/Materials/Bat_CharredWood.mat     |  39 ++-
+ .../Assets/_Project/Art/Materials/Bat_GripTape.mat |  39 ++-
+ .../Assets/_Project/Art/Materials/Bat_IronBand.mat |  39 ++-
+ .../_Project/Art/Materials/Bat_RedStripe.mat       |  39 ++-
+ .../_Project/Art/Materials/Bat_SpikeSteel.mat      |  39 ++-
+ .../_Project/Art/Materials/Bed_BrassFinial.mat     |  39 ++-
+ .../Assets/_Project/Art/Materials/Bed_DarkTrim.mat |  39 ++-
+ .../_Project/Art/Materials/Bed_MattressCream.mat   |  39 ++-
+ .../_Project/Art/Materials/Bed_PillowBlue.mat      |  39 ++-
+ .../Assets/_Project/Art/Materials/Bed_QuiltRed.mat |  39 ++-
+ .../Assets/_Project/Art/Materials/Bed_WarmOak.mat  |  39 ++-
+ .../_Project/Art/Materials/Bloat_LimeSkin.mat      |  39 ++-
+ .../_Project/Art/Materials/Bloat_NeonSlime.mat     |  39 ++-
+ .../_Project/Art/Materials/Bloat_PinataCyan.mat    |  39 ++-
+ .../_Project/Art/Materials/Bloat_PinataMagenta.mat |  39 ++-
+ .../_Project/Art/Materials/Bloat_PinataYellow.mat  |  39 ++-
+ .../Assets/_Project/Art/Materials/Bloat_Pupil.mat  |  39 ++-
+ .../_Project/Art/Materials/Bloat_PurpleShorts.mat  |  39 ++-
+ .../_Project/Art/Materials/Bloat_SwirlEye.mat      |  39 ++-
+ .../_Project/Art/Materials/Brute_AngryEye.mat      |  39 ++-
+ .../_Project/Art/Materials/Brute_DarkSkin.mat      |  39 ++-
+ .../_Project/Art/Materials/Brute_DenimOveralls.mat |  39 ++-
+ .../_Project/Art/Materials/Brute_HardHatYellow.mat |  39 ++-
+ .../_Project/Art/Materials/Brute_HiVisOrange.mat   |  39 ++-
+ .../_Project/Art/Materials/Brute_OliveSkin.mat     |  39 ++-
+ .../_Project/Art/Materials/Brute_ReflectStripe.mat |  39 ++-
+ .../_Project/Art/Materials/Brute_WorkBoots.mat     |  39 ++-
+ .../_Project/Art/Materials/Brute_WrenchSteel.mat   |  39 ++-
+ .../Art/Materials/Cabin/mat_cabin_ceiling_wood.mat |  19 +-
+ .../Art/Materials/Cabin/mat_cabin_floor_planks.mat |  19 +-
+ .../Art/Materials/Cabin/mat_cabin_stone.mat        |  17 +-
+ .../Art/Materials/Cabin/mat_cabin_trim_wood.mat    |  11 +-
+ .../Art/Materials/Cabin/mat_cabin_wall_logs.mat    |  19 +-
+ .../Materials/Cabin/mat_cabin_wall_logs_dark.mat   |  11 +-
+ .../Art/Materials/Cabin/mat_cabin_wrought_iron.mat |  17 +-
+ .../Art/Materials/Cabin/mat_vfx_flame_outer.mat    |  17 +-
+ .../_Project/Art/Materials/Chair_DarkWood.mat      |  39 ++-
+ .../_Project/Art/Materials/Chair_GoldButton.mat    |  39 ++-
+ unity/Assets/_Project/Art/Materials/Chair_Pine.mat |  39 ++-
+ .../_Project/Art/Materials/Chair_RedFabric.mat     |  39 ++-
+ .../_Project/Art/Materials/Charm_DiceRed.mat       |  39 ++-
+ .../_Project/Art/Materials/Charm_DiceWhite.mat     |  39 ++-
+ .../_Project/Art/Materials/Charm_GlowEye.mat       |  39 ++-
+ unity/Assets/_Project/Art/Materials/Charm_Gold.mat |  39 ++-
+ .../_Project/Art/Materials/Charm_RingSteel.mat     |  39 ++-
+ .../_Project/Art/Materials/Charm_SkullBone.mat     |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_BlackFrame.mat |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_ConeBase.mat   |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_ConeOrange.mat |  39 ++-
+ .../Art/Materials/Cosmetic_ConeReflect.mat         |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_FunnyNose.mat  |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_GlassLens.mat  |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_Mustache.mat   |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_PartyCyan.mat  |  39 ++-
+ .../Art/Materials/Cosmetic_PartyMagenta.mat        |  39 ++-
+ .../Art/Materials/Cosmetic_PartyYellow.mat         |  39 ++-
+ .../Art/Materials/Cosmetic_PirateBlack.mat         |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_PirateGold.mat |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_PirateRed.mat  |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_SkullWhite.mat |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_WatchFace.mat  |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_WatchGold.mat  |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_WatchHands.mat |  39 ++-
+ .../_Project/Art/Materials/Cosmetic_WatchStrap.mat |  39 ++-
+ .../_Project/Art/Materials/Crate_FrameWood.mat     |  39 ++-
+ .../_Project/Art/Materials/Crate_IronCorner.mat    |  39 ++-
+ .../_Project/Art/Materials/Crate_PineWood.mat      |  39 ++-
+ .../_Project/Art/Materials/Crate_StencilDark.mat   |  39 ++-
+ .../_Project/Art/Materials/Crate_StencilYellow.mat |  39 ++-
+ .../_Project/Art/Materials/Damaged_Bloat_Limb.mat  |  41 ++-
+ .../_Project/Art/Materials/Damaged_Brute_Limb.mat  |  41 ++-
+ .../_Project/Art/Materials/Damaged_Mini_Limb.mat   |  41 ++-
+ .../Art/Materials/Damaged_Screamer_Limb.mat        |  41 ++-
+ .../Art/Materials/Damaged_Shambler_Limb.mat        |  41 ++-
+ .../_Project/Art/Materials/Dining_DarkWood.mat     |  39 ++-
+ .../_Project/Art/Materials/Dining_IronStrap.mat    |  39 ++-
+ .../_Project/Art/Materials/Dining_Walnut.mat       |  39 ++-
+ .../_Project/Art/Materials/Dining_WarmOak.mat      |  39 ++-
+ .../_Project/Art/Materials/Dresser_BrassKnob.mat   |  39 ++-
+ .../_Project/Art/Materials/Dresser_DrawerWood.mat  |  39 ++-
+ .../_Project/Art/Materials/Dresser_IronStrap.mat   |  39 ++-
+ .../_Project/Art/Materials/Dresser_Mahogany.mat    |  39 ++-
+ .../Environment/MAT_Cellar_Cinderblock_CMU.mat     |   7 +-
+ .../Environment/MAT_Cellar_Damp_Concrete.mat       |  61 +++-
+ .../MAT_Cellar_Dark_Joists_Subfloor.mat            |  61 +++-
+ .../Environment/MAT_Cellar_Rough_Concrete.mat      |   7 +-
+ .../Environment/MAT_Exterior_Damp_Gravel.mat       |  61 +++-
+ .../Environment/MAT_Forest_Dirt_PineNeedles.mat    |  61 +++-
+ .../Environment/MAT_House_Ceiling_Plaster.mat      |  61 +++-
+ .../Environment/MAT_House_Drywall_Plaster.mat      |   7 +-
+ .../Environment/MAT_House_Hardwood_Planks.mat      |   7 +-
+ .../Environment/MAT_House_Wood_Molding.mat         |  61 +++-
+ .../Environment/MAT_House_Woven_AreaRug.mat        |  61 +++-
+ .../Environment/MAT_Industrial_Corrugated_Roof.mat |  61 +++-
+ .../Environment/MAT_Industrial_Cracked_Asphalt.mat |  61 +++-
+ .../Environment/MAT_Industrial_Dark_Steel.mat      |   7 +-
+ .../Environment/MAT_Industrial_Weathered_Brick.mat |   7 +-
+ .../MAT_Industrial_Weathered_Concrete.mat          |  61 +++-
+ .../Environment/MAT_Suburban_Night_Grass.mat       |  61 +++-
+ .../Art/Materials/Extinguisher_BrassValve.mat      |  39 ++-
+ .../Art/Materials/Extinguisher_FireRed.mat         |  39 ++-
+ .../Art/Materials/Extinguisher_GaugeGreen.mat      |  39 ++-
+ .../Art/Materials/Extinguisher_HoseBlack.mat       |  39 ++-
+ .../Art/Materials/Extinguisher_LabelWhite.mat      |  39 ++-
+ .../Art/Materials/Extinguisher_SafetyPin.mat       |  39 ++-
+ .../_Project/Art/Materials/FX_FlameOrangeMid.mat   |  39 ++-
+ .../_Project/Art/Materials/FX_FlameRedTip.mat      |  39 ++-
+ .../_Project/Art/Materials/FX_FlameYellowCore.mat  |  39 ++-
+ .../Assets/_Project/Art/Materials/Flare_Brass.mat  |  39 ++-
+ .../_Project/Art/Materials/Flare_DarkMetal.mat     |  39 ++-
+ .../_Project/Art/Materials/Flare_GripRubber.mat    |  39 ++-
+ .../_Project/Art/Materials/Flare_SafetyOrange.mat  |  39 ++-
+ .../_Project/Art/Materials/Flare_ShellRed.mat      |  39 ++-
+ .../_Project/Art/Materials/Flare_WarningYellow.mat |  39 ++-
+ .../_Project/Art/Materials/Flashlight_Black.mat    |  39 ++-
+ .../_Project/Art/Materials/Flashlight_Chrome.mat   |  39 ++-
+ .../_Project/Art/Materials/Flashlight_GlowLens.mat |  39 ++-
+ .../Art/Materials/Flashlight_RedSwitch.mat         |  39 ++-
+ .../_Project/Art/Materials/Flashlight_Yellow.mat   |  39 ++-
+ .../_Project/Art/Materials/Fusebox_BreakerRed.mat  |  39 ++-
+ .../_Project/Art/Materials/Fusebox_Copper.mat      |  39 ++-
+ .../Art/Materials/Fusebox_DarkInterior.mat         |  39 ++-
+ .../Art/Materials/Fusebox_HazardYellow.mat         |  39 ++-
+ .../_Project/Art/Materials/Fusebox_NeonGreen.mat   |  39 ++-
+ .../_Project/Art/Materials/Fusebox_SteelGrey.mat   |  39 ++-
+ .../_Project/Art/Materials/Glove_Hazard_Accent.mat |  39 ++-
+ .../_Project/Art/Materials/Glove_Hazard_Base.mat   |  39 ++-
+ .../Art/Materials/Glove_Hazard_Knuckle.mat         |  39 ++-
+ .../Art/Materials/Glove_Tactical_Accent.mat        |  39 ++-
+ .../_Project/Art/Materials/Glove_Tactical_Base.mat |  39 ++-
+ .../Art/Materials/Glove_Tactical_Knuckle.mat       |  39 ++-
+ .../_Project/Art/Materials/Index_AccentCyan.mat    |  23 +-
+ .../_Project/Art/Materials/Index_ButtonGold.mat    |  23 +-
+ .../_Project/Art/Materials/Index_MatteCharcoal.mat |  23 +-
+ .../_Project/Art/Materials/Index_SensorBow.mat     |  23 +-
+ .../_Project/Art/Materials/Index_TriggerOrange.mat |  23 +-
+ .../_Project/Art/Materials/Loveseat_DarkTeal.mat   |  39 ++-
+ .../_Project/Art/Materials/Loveseat_GoldButton.mat |  39 ++-
+ .../_Project/Art/Materials/Loveseat_TealFabric.mat |  39 ++-
+ .../_Project/Art/Materials/Loveseat_Wood.mat       |  39 ++-
+ .../Materials/MAT_Cellar_Cinderblock_CMU.001.mat   |  26 +-
+ .../Art/Materials/MAT_Cellar_Damp_Concrete.001.mat |  26 +-
+ .../MAT_Cellar_Dark_Joists_Subfloor.001.mat        |  26 +-
+ .../Materials/MAT_Cellar_Rough_Concrete.001.mat    |  26 +-
+ .../Art/Materials/MAT_Cellar_Rough_Concrete.mat    |  26 +-
+ .../Art/Materials/MAT_Exterior_Damp_Gravel.001.mat |  26 +-
+ .../Materials/MAT_Forest_Dirt_PineNeedles.001.mat  |  26 +-
+ .../Materials/MAT_House_Ceiling_Plaster.001.mat    |  26 +-
+ .../Materials/MAT_House_Drywall_Plaster.001.mat    |  26 +-
+ .../Materials/MAT_House_Hardwood_Planks.001.mat    |  26 +-
+ .../Art/Materials/MAT_House_Wood_Molding.001.mat   |  26 +-
+ .../Art/Materials/MAT_House_Woven_AreaRug.001.mat  |  26 +-
+ .../MAT_Industrial_Corrugated_Roof.001.mat         |  26 +-
+ .../MAT_Industrial_Cracked_Asphalt.001.mat         |  26 +-
+ .../Materials/MAT_Industrial_Dark_Steel.001.mat    |  26 +-
+ .../Art/Materials/MAT_Industrial_Dark_Steel.mat    |  26 +-
+ .../MAT_Industrial_Weathered_Brick.001.mat         |  26 +-
+ .../MAT_Industrial_Weathered_Concrete.001.mat      |  26 +-
+ .../Art/Materials/MAT_Suburban_Night_Grass.001.mat |  26 +-
+ .../Art/Materials/Mat_Burnout_Smoke_Black.mat      |  39 ++-
+ .../_Project/Art/Materials/Mat_CabinPine_Bark.mat  |  23 +-
+ .../Art/Materials/Mat_CabinPine_Foliage.mat        |  17 +-
+ .../Materials/Mat_Cos_cosmetic_funny_glasses.mat   |  43 ++-
+ .../Art/Materials/Mat_Cos_cosmetic_party_hat.mat   |  43 ++-
+ .../Art/Materials/Mat_Cos_cosmetic_pirate_hat.mat  |  43 ++-
+ .../Materials/Mat_Cos_cosmetic_traffic_cone.mat    |  43 ++-
+ .../Art/Materials/Mat_Cos_cosmetic_wristwatch.mat  |  43 ++-
+ .../Art/Materials/Mat_Cos_player_cat_ears.mat      |  43 ++-
+ .../Art/Materials/Mat_Cos_player_crown.mat         |  43 ++-
+ .../Art/Materials/Mat_Cos_player_gloves_hazard.mat |  43 ++-
+ .../Materials/Mat_Cos_player_gloves_tactical.mat   |  43 ++-
+ .../Materials/Mat_Cos_player_toolbelt_tactical.mat |  41 ++-
+ .../Art/Materials/Mat_Extinguisher_Smoke_White.mat |  39 ++-
+ .../Art/Materials/Mat_Furniture_MasterAtlas.mat    |  23 +-
+ .../_Project/Art/Materials/Mat_Prop_popup_shop.mat |  43 ++-
+ .../_Project/Art/Materials/Mat_Prop_vip_radio.mat  |  43 ++-
+ .../Art/Materials/Mat_TitleCard_BonnetPink.mat     |  23 +-
+ .../Art/Materials/Mat_TitleCard_DiaperWhite.mat    |  23 +-
+ .../Art/Materials/Mat_TitleCard_EyeWhite.mat       |  23 +-
+ .../Art/Materials/Mat_TitleCard_Illustrated.mat    |  17 +-
+ .../Art/Materials/Mat_TitleCard_InkDark.mat        |  23 +-
+ .../Art/Materials/Mat_TitleCard_RecessDark.mat     |  23 +-
+ .../Art/Materials/Mat_TitleCard_RopeWood.mat       |  23 +-
+ .../Art/Materials/Mat_TitleCard_SlimeGreen.mat     |  23 +-
+ .../Art/Materials/Mat_TitleCard_SquirtsSkin.mat    |  23 +-
+ .../Art/Materials/Mat_TitleCard_SquirtsSpot.mat    |  23 +-
+ .../Art/Materials/Mat_TitleCard_SteelMetal.mat     |  23 +-
+ .../Art/Materials/Mat_TitleCard_WoodDark.mat       |  23 +-
+ .../Art/Materials/Mat_TitleCard_WoodWarm.mat       |  23 +-
+ .../Art/Materials/Mat_Wep_flare_launcher.mat       |   7 +-
+ .../_Project/Art/Materials/Mat_Wep_nail_gun.mat    |  43 ++-
+ .../Art/Materials/Mat_Wep_pump_shotgun.mat         |   7 +-
+ .../_Project/Art/Materials/Mat_Wep_revolver.mat    |   7 +-
+ .../_Project/Art/Materials/Mat_Zom_bloat.mat       |  26 +-
+ .../_Project/Art/Materials/Mat_Zom_mini_zombie.mat |  45 ++-
+ .../_Project/Art/Materials/Mat_Zom_screamer.mat    |  45 ++-
+ .../_Project/Art/Materials/Mat_Zom_shambler.mat    |  45 ++-
+ .../_Project/Art/Materials/Mini_DarkGreen.mat      |  39 ++-
+ unity/Assets/_Project/Art/Materials/Mini_Pupil.mat |  39 ++-
+ .../_Project/Art/Materials/Mini_PurpleHair.mat     |  39 ++-
+ .../_Project/Art/Materials/Mini_RedShorts.mat      |  39 ++-
+ .../_Project/Art/Materials/Mini_ToxicLime.mat      |  39 ++-
+ .../_Project/Art/Materials/Mini_WhiteTeeth.mat     |  39 ++-
+ .../_Project/Art/Materials/Mini_YellowEye.mat      |  39 ++-
+ .../_Project/Art/Materials/Mount_BracketRed.mat    |  39 ++-
+ .../_Project/Art/Materials/Mount_SteelStrap.mat    |  39 ++-
+ .../_Project/Art/Materials/NailGun_AccentRed.mat   |  39 ++-
+ .../_Project/Art/Materials/NailGun_CopperNails.mat |  39 ++-
+ .../_Project/Art/Materials/NailGun_RubberBlack.mat |  39 ++-
+ .../Art/Materials/NailGun_SafetyYellow.mat         |  39 ++-
+ .../_Project/Art/Materials/NailGun_Steel.mat       |  39 ++-
+ .../_Project/Art/Materials/Nail_DarkHead.mat       |  39 ++-
+ .../_Project/Art/Materials/Nail_IronSteel.mat      |  39 ++-
+ .../_Project/Art/Materials/Plank_IronStrap.mat     |  39 ++-
+ unity/Assets/_Project/Art/Materials/Plank_Oak.mat  |  39 ++-
+ .../_Project/Art/Materials/Plank_OakTrim.mat       |  39 ++-
+ unity/Assets/_Project/Art/Materials/Plank_Pine.mat |  39 ++-
+ .../_Project/Art/Materials/Plank_PineGrain.mat     |  39 ++-
+ .../Art/Materials/Plank_ReinforcedWood.mat         |  39 ++-
+ .../_Project/Art/Materials/Plank_SteelBolt.mat     |  39 ++-
+ .../_Project/Art/Materials/Player_CrownGold.mat    |  39 ++-
+ .../_Project/Art/Materials/Player_GemEmerald.mat   |  39 ++-
+ .../_Project/Art/Materials/Player_GemRuby.mat      |  39 ++-
+ .../_Project/Art/Materials/Player_VisorBlack.mat   |  39 ++-
+ .../_Project/Art/Materials/Player_VisorCyan.mat    |  39 ++-
+ .../_Project/Art/Materials/Player_VisorMagenta.mat |  39 ++-
+ .../_Project/Art/Materials/Quest3_AccentCyan.mat   |  23 +-
+ .../_Project/Art/Materials/Quest3_ButtonGold.mat   |  23 +-
+ .../_Project/Art/Materials/Quest3_FaceBlack.mat    |  23 +-
+ .../_Project/Art/Materials/Quest3_ShellWhite.mat   |  23 +-
+ .../Art/Materials/Quest3_TriggerOrange.mat         |  23 +-
+ .../_Project/Art/Materials/Radio_BeaconRed.mat     |  39 ++-
+ .../_Project/Art/Materials/Radio_BrassDial.mat     |  39 ++-
+ .../Assets/_Project/Art/Materials/Radio_Chrome.mat |  39 ++-
+ .../_Project/Art/Materials/Radio_DarkFrame.mat     |  39 ++-
+ .../_Project/Art/Materials/Radio_FreqGreen.mat     |  39 ++-
+ .../_Project/Art/Materials/Radio_OliveMetal.mat    |  39 ++-
+ .../_Project/Art/Materials/Revolver_Brass.mat      |  39 ++-
+ .../_Project/Art/Materials/Revolver_DarkMetal.mat  |  39 ++-
+ .../_Project/Art/Materials/Revolver_Mahogany.mat   |  39 ++-
+ .../_Project/Art/Materials/Revolver_Steel.mat      |  39 ++-
+ .../_Project/Art/Materials/Screamer_DarkTeal.mat   |  39 ++-
+ .../_Project/Art/Materials/Screamer_Fangs.mat      |  39 ++-
+ .../_Project/Art/Materials/Screamer_MouthDark.mat  |  39 ++-
+ .../_Project/Art/Materials/Screamer_NeonOrange.mat |  39 ++-
+ .../_Project/Art/Materials/Screamer_PaleMint.mat   |  39 ++-
+ .../_Project/Art/Materials/Screamer_RedEye.mat     |  39 ++-
+ .../_Project/Art/Materials/Screamer_SpikyHair.mat  |  39 ++-
+ .../_Project/Art/Materials/Screamer_TrackBlack.mat |  39 ++-
+ .../Art/Materials/Screamer_WhiteStripe.mat         |  39 ++-
+ .../_Project/Art/Materials/Shambler_Boots.mat      |  39 ++-
+ .../_Project/Art/Materials/Shambler_DarkGreen.mat  |  39 ++-
+ .../_Project/Art/Materials/Shambler_GlowEye.mat    |  39 ++-
+ .../_Project/Art/Materials/Shambler_Green.mat      |  39 ++-
+ .../_Project/Art/Materials/Shambler_Jeans.mat      |  39 ++-
+ .../_Project/Art/Materials/Shambler_Pupil.mat      |  39 ++-
+ .../Art/Materials/Shambler_PurpleJacket.mat        |  39 ++-
+ .../_Project/Art/Materials/Shambler_RedTie.mat     |  39 ++-
+ .../_Project/Art/Materials/Shambler_Shirt.mat      |  39 ++-
+ .../_Project/Art/Materials/Shambler_Teeth.mat      |  39 ++-
+ .../_Project/Art/Materials/Shelf_BackDark.mat      |  39 ++-
+ .../_Project/Art/Materials/Shelf_IronBracket.mat   |  39 ++-
+ unity/Assets/_Project/Art/Materials/Shelf_Oak.mat  |  39 ++-
+ .../_Project/Art/Materials/Shelf_PlankPine.mat     |  39 ++-
+ unity/Assets/_Project/Art/Materials/Shop_Cream.mat |  39 ++-
+ .../_Project/Art/Materials/Shop_DarkWood.mat       |  39 ++-
+ unity/Assets/_Project/Art/Materials/Shop_Gold.mat  |  39 ++-
+ unity/Assets/_Project/Art/Materials/Shop_Metal.mat |  39 ++-
+ .../_Project/Art/Materials/Shop_NeonGreen.mat      |  39 ++-
+ .../Assets/_Project/Art/Materials/Shop_Orange.mat  |  39 ++-
+ .../_Project/Art/Materials/Shop_ReadyRed.mat       |  39 ++-
+ unity/Assets/_Project/Art/Materials/Shop_Wood.mat  |  39 ++-
+ .../_Project/Art/Materials/Shotgun_Brass.mat       |  39 ++-
+ .../_Project/Art/Materials/Shotgun_ChromeBolt.mat  |  39 ++-
+ .../_Project/Art/Materials/Shotgun_DarkSteel.mat   |  39 ++-
+ .../_Project/Art/Materials/Shotgun_Gunmetal.mat    |  39 ++-
+ .../_Project/Art/Materials/Shotgun_PumpWood.mat    |  39 ++-
+ .../_Project/Art/Materials/Shotgun_ShellRed.mat    |  39 ++-
+ .../_Project/Art/Materials/Shotgun_Walnut.mat      |  39 ++-
+ .../Art/Materials/Skin_Weapon_CarbonTactical.mat   |  39 ++-
+ .../Art/Materials/Skin_Weapon_GoldPlated.mat       |  39 ++-
+ .../Art/Materials/Skin_Weapon_HazardOrange.mat     |  39 ++-
+ .../Art/Materials/Skin_Weapon_NeonToxic.mat        |  39 ++-
+ .../_Project/Art/Materials/Table_DarkOak.mat       |  39 ++-
+ .../_Project/Art/Materials/Table_IronBracket.mat   |  39 ++-
+ .../_Project/Art/Materials/Table_LightOak.mat      |  39 ++-
+ unity/Assets/_Project/Art/Materials/Table_Oak.mat  |  39 ++-
+ .../Art/Materials/Toolbelt_BrassBuckle.mat         |  39 ++-
+ .../Art/Materials/Toolbelt_HazardYellow.mat        |  39 ++-
+ .../_Project/Art/Materials/Toolbelt_Leather.mat    |  39 ++-
+ .../Art/Materials/Toolbelt_TacticalGrey.mat        |  39 ++-
+ .../_Project/Art/Materials/ZToken_EyeDark.mat      |  39 ++-
+ .../Assets/_Project/Art/Materials/ZToken_Gold.mat  |  39 ++-
+ .../_Project/Art/Materials/ZToken_GoldRim.mat      |  39 ++-
+ .../_Project/Art/Materials/ZToken_NeonGreen.mat    |  39 ++-
+ .../_Project/Art/Materials/mat_barricade_nail.mat  |  43 ++-
+ .../Art/Materials/mat_brute_anime_heart_eye.mat    |  43 ++-
+ .../_Project/Art/Materials/mat_cabin_fireplace.mat |  64 +++-
+ .../_Project/Art/Materials/mat_cabin_pine_tree.mat |  64 +++-
+ .../Art/Materials/mat_cabin_wall_sconce.mat        |  64 +++-
+ .../Art/Materials/mat_charm_golden_nail.mat        |  43 ++-
+ .../Art/Materials/mat_charm_lucky_dice.mat         |  43 ++-
+ .../Art/Materials/mat_charm_mini_skull.mat         |  43 ++-
+ .../_Project/Art/Materials/mat_drop_crate.001.mat  |  31 +-
+ .../_Project/Art/Materials/mat_drop_crate.002.mat  |  31 +-
+ .../_Project/Art/Materials/mat_drop_crate.003.mat  |  31 +-
+ .../_Project/Art/Materials/mat_drop_crate.mat      |  43 ++-
+ .../Art/Materials/mat_fire_extinguisher.mat        |   7 +-
+ .../_Project/Art/Materials/mat_flashlight.mat      |   7 +-
+ .../Assets/_Project/Art/Materials/mat_fusebox.mat  |  43 ++-
+ .../Assets/_Project/Art/Materials/mat_nail_gun.mat |   7 +-
+ .../_Project/Art/Materials/mat_plank_oak.mat       |   7 +-
+ .../_Project/Art/Materials/mat_plank_pine.mat      |   7 +-
+ .../Art/Materials/mat_plank_reinforced.mat         |   7 +-
+ .../Art/Materials/mat_shambler_eyelids.mat         |  43 ++-
+ .../_Project/Art/Materials/mat_wall_mount.mat      |  43 ++-
+ .../_Project/Art/Materials/mat_zom_brute_helm.mat  |  45 ++-
+ .../Art/Materials/mat_zom_brute_nohelm.mat         |  45 ++-
+ .../Art/Materials/mat_zombie_eye_comic.mat         |  43 ++-
+ .../Art/Materials/mat_zombie_teeth_comic.mat       |  43 ++-
+ .../_Project/Art/Materials/mat_ztoken_coin.mat     |  43 ++-
+ .../_Project/Editor/HeroPBRDetailMapBaker.cs       |  83 +++++
+ ...ltModeNormalMapsTangentsAndRimQAVerification.cs | 343 +++++++++++++++++++++
+ ...eNormalMapsTangentsAndRimQAVerification.cs.meta |   2 +
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  33 +-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |  16 +
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |  35 ++-
+ 338 files changed, 10799 insertions(+), 1716 deletions(-)
+```
 
 ### `5ee0ce4` — feat(MT-182): diegetic weapon ammo/reload arc, palm-up wrist HUD, downed 3D SOS ring & server zombie Z-coin drops
 - **Commit SHA:** `5ee0ce4c481005dbabc5960965d47b3f837168ed`
@@ -427,26 +774,5 @@
  .../Editor/MT21LobbyFireDevRoomVerification.cs     |   22 +-
  .../Editor/MT59VisualProofScreencapRunner.cs       | 1745 ++++++++------------
  11 files changed, 1004 insertions(+), 1208 deletions(-)
-```
-
-### `60cc4d2` — feat(dashboard): complete MT-171 zero-VR catalog scrub, Valve Index preview purge & RunQAGateMT171
-- **Commit SHA:** `60cc4d22de1561ae8e54b581b962ee6f9ef021ed`
-- **Timestamp:** `2026-12-25T02:22:54-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../models/asset-UI-Controller_Valve_Index.glb     |   3 -
- dashboard/previews/models/models-manifest.json     |  46 ---
- docs/project-state.json                            | 139 ++++-----
- .../Art/Materials/Mat_UI_Controller_ValveIndex.mat |  74 -----
- .../Mat_UI_Controller_ValveIndex.mat.meta          |   8 -
- .../Models/UI/controller_valve_index_knuckles.fbx  |   3 -
- .../UI/controller_valve_index_knuckles.fbx.meta    | 116 --------
- .../UI/tex_controller_valve_index_albedo.png       |   3 -
- .../UI/tex_controller_valve_index_albedo.png.meta  | 130 --------
- ...MT144ChaosAuditStudioDashboardQAVerification.cs |   3 +-
- .../MT171DashboardPureMRCleanupQAVerification.cs   | 326 +++++++++++++++++++++
- ...171DashboardPureMRCleanupQAVerification.cs.meta |   2 +
- 12 files changed, 382 insertions(+), 471 deletions(-)
 ```
 

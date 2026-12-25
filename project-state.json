@@ -3991,9 +3991,9 @@
             {
               "id": "bl-183",
               "title": "[bl-183] MT-183 — Activate MT-175 Hero _BumpMap/_GrungeMap in Default Mode 0/1, Emit Portal Vertex Tangents, Fix CabinTimber World UVs & Migrate _RimStrength",
-              "timestamp": "2026-12-25",
+              "timestamp": "2026-12-25 12:12",
               "agent": "art-shaders",
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "bl-186",
@@ -7891,9 +7891,12 @@
       "category": "Art & UI",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-25",
-      "notes": "> *Rules: Read all files in **Read First** before editing (preserve SRP Batcher `CBUFFER` layout across all `ComicHorrorToon.shader` passes, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-164`, `MT-173`, `MT-175` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Shaders/ComicHorrorToon.shader`, `unity/Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs`, `unity/Assets/_Project/Scripts/XR/RoomPortalManager.cs`, `unity/Assets/_Project/Editor/HeroPBRDetailMapBaker.cs` * **Single Source of Truth:** `ComicHorrorToon.shader` evaluates `_BumpMap` and `_GrungeMap` in default Mode `0`/`1` using `TRANSFORM_TEX(uv, _BaseMap)` parity (`0` desaturation washout); `PortalArchitecturalFrameBuilder` emits unit `Vector4` vertex tangents; `CabinTimber` materials use `(1, 1)` UV scale; `BreachRift` border stubs match active `MRPortalFrameStyle`; project `ComicHorrorToon` `.mat` assets serialize `_RimStrength = 0.16` (`0.08` on portal frames). * **Task:** (1) Un-gate `_BumpMap`/`_GrungeMap` in default Mode `0`/`1` with `_BaseMap` UV parity in `ComicHorrorToon.shader`. (2) Emit vertex tangents in `PortalArchitecturalFrameBuilder.cs`, normalize `CabinTimber` `_BaseMap_ST` to `(1, 1)`, and bind style-matched `BreachRift` trim in `RoomPortalManager.cs`. (3) Run batch `_RimStrength` migration in `HeroPBRDetailMapBaker.cs`. * **Verification Gate (`QA Gate MT-183`):** Run Direct3D12 `MT183DefaultModeNormalMapsTangentsAndRimQAVerification.RunQAGateMT183`, `RunQAGateMT164`, `RunQAGateMT173`, and `RunQAGateMT175` WITHOUT `-nographics`."
+      "notes": "> *Rules: Read all files in **Read First** before editing (preserve SRP Batcher `CBUFFER` layout across all `ComicHorrorToon.shader` passes, obey `.agent/rules/windows-report-links.md`, UTF-8 without BOM).* * **Depends On:** `MT-164`, `MT-173`, `MT-175` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Shaders/ComicHorrorToon.shader`, `unity/Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs`, `unity/Assets/_Project/Scripts/XR/RoomPortalManager.cs`, `unity/Assets/_Project/Editor/HeroPBRDetailMapBaker.cs` * **Single Source of Truth:** `ComicHorrorToon.shader` evaluates `_BumpMap` and `_GrungeMap` in default Mode `0`/`1` using `TRANSFORM_TEX(uv, _BaseMap)` parity (`0` desaturation washout); `PortalArchitecturalFrameBuilder` emits unit `Vector4` vertex tangents; `CabinTimber` materials use `(1, 1)` UV scale; `BreachRift` border stubs match active `MRPortalFrameStyle`; project `ComicHorrorToon` `.mat` assets serialize `_RimStrength = 0.16` (`0.08` on portal frames). * **Task:** (1) Un-gate `_BumpMap`/`_GrungeMap` in default Mode `0`/`1` with `_BaseMap` UV parity in `ComicHorrorToon.shader`. (2) Emit vertex tangents in `PortalArchitecturalFrameBuilder.cs`, normalize `CabinTimber` `_BaseMap_ST` to `(1, 1)`, and bind style-matched `BreachRift` trim in `RoomPortalManager.cs`. (3) Run batch `_RimStrength` migration in `HeroPBRDetailMapBaker.cs`. * **Verification Gate (`QA Gate MT-183`):** Run Direct3D12 `MT183DefaultModeNormalMapsTangentsAndRimQAVerification.RunQAGateMT183`, `RunQAGateMT164`, `RunQAGateMT173`, and `RunQAGateMT175` WITHOUT `-nographics`.",
+      "completedAt": "2026-12-25 12:12",
+      "updatedAt": "2026-12-25 12:12",
+      "verificationSummary": "Passed Direct3D12 RunQAGateMT183 (4/4: default Mode 0/1 _BumpMap & _GrungeMap evaluation with _BaseMap_ST parity & 0 desaturation washout, Mode 2 NaN-safe tangent fallback, PortalArchitecturalFrameBuilder unit Vector4 tangents, CabinTimber (1,1) world UVs, style-matched BreachRift trim, and batch-migrated _RimStrength 0.08/0.16), RunQAGateMT164 (4/4), RunQAGateMT173 (4/4), and RunQAGateMT175."
     },
     {
       "id": "bl-184",
@@ -11925,5 +11928,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T12:07:00-05:00"
+  "lastUpdated": "2026-12-25T12:12:12-05:00"
 }
