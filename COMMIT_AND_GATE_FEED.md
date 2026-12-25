@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T03:16:12-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `bf9b89147200a35788564c35565c257a79ad4900`
+- **Generated:** `2026-12-25T06:17:05-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `25419a726ba4e64b923f57e545483799586eda5c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `25419a7` — chore(backlog): seed MT-173..MT-175 Quest 3S Passthrough MR visual polish batch
+- **Commit SHA:** `25419a726ba4e64b923f57e545483799586eda5c`
+- **Timestamp:** `2026-12-25T06:17:01-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+```
 
 ### `bf9b891` — feat(release): complete MT-172 Pure-MR MASTER_GDD overhaul, 15-shot D3D12 proofs & clean-cache Quest MR APK
 - **Commit SHA:** `bf9b89147200a35788564c35565c257a79ad4900`
@@ -381,24 +391,5 @@
  ...MT144ChaosAuditStudioDashboardQAVerification.cs | 357 +++++++++++
  ...ChaosAuditStudioDashboardQAVerification.cs.meta |   2 +
  7 files changed, 1741 insertions(+), 3 deletions(-)
-```
-
-### `cfe7807` — feat(qa): implement bl-139 8-category 10m Direct3D12 Chaos Scenario Suite & Watch-Live Play Mode driver
-- **Commit SHA:** `cfe7807de18aba5cb92fcea6c9c5195c93263140`
-- **Timestamp:** `2026-12-24T20:58:32-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/chaos-catalog.json                            |  82 +-
- docs/project-state.json                            |   4 +-
- unity/Assets/_Project/Editor/ChaosAuditRunner.cs   | 563 ++++++++++++
- .../_Project/Editor/ChaosAuditRunner.cs.meta       |   2 +
- .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   | 972 +++++++++++++++++++++
- .../ChaosCombatPhysicsAndWaveScenarios.cs.meta     |   2 +
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    | 821 +++++++++++++++++
- .../ChaosPlayspaceAndNetworkScenarios.cs.meta      |   2 +
- .../Scripts/Testing/ChaosLivePlayModeDriver.cs     | 374 ++++++++
- .../Testing/ChaosLivePlayModeDriver.cs.meta        |   2 +
- 10 files changed, 2813 insertions(+), 11 deletions(-)
 ```
 
