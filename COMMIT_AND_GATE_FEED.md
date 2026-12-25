@@ -1,18 +1,28 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T00:04:50-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `caa6eee461dbcb8c9f0de59f66d3ec0c92f05154`
+- **Generated:** `2026-12-25T00:12:35-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `096a423e7b583da38035e1021e621e6623dff94b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs
- M unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs
-?? unity/Assets/_Project/Editor/MT161OriginResetRoomLockQAVerification.cs
-?? unity/Assets/_Project/Editor/MT161OriginResetRoomLockQAVerification.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `096a423` — feat(xr): fix OpenXR origin reset via roomOriginRoot-only dual-authority lock (MT-161)
+- **Commit SHA:** `096a423e7b583da38035e1021e621e6623dff94b`
+- **Timestamp:** `2026-12-25T00:12:32-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   9 +-
+ .../MT161OriginResetRoomLockQAVerification.cs      | 256 +++++++++++
+ .../MT161OriginResetRoomLockQAVerification.cs.meta |   2 +
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  35 +-
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 508 +++++++++++++++++----
+ 5 files changed, 727 insertions(+), 83 deletions(-)
+```
 
 ### `caa6eee` — chore(backlog): add MT-169..MT-171 full Dashboard VR/PCVR retirement subtasks & move final APK gate to MT-172
 - **Commit SHA:** `caa6eee461dbcb8c9f0de59f66d3ec0c92f05154`
@@ -309,24 +319,5 @@
  .../_Project/Scripts/Gameplay/NailableObject.cs    | 130 +++++--
  .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  20 +
  7 files changed, 856 insertions(+), 40 deletions(-)
-```
-
-### `447b0cb` — feat(xr): +18 deg controller pointer pitch, 31 deg Nail Gun ergonomics & local belt gear meshes (MT-154)
-- **Commit SHA:** `447b0cbd4761cc5c462b523da6932f334700c22a`
-- **Timestamp:** `2026-12-24T18:50:49-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   4 +-
- .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   2 +-
- ...erNailGunErgonomicsAndBeltGearQAVerification.cs | 313 +++++++++++++++
- ...lGunErgonomicsAndBeltGearQAVerification.cs.meta |   2 +
- .../Editor/WeaponDefinitionAssetGenerator.cs       |   3 +-
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   2 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 198 +++++-----
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |  72 +++-
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  24 +-
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 420 ++++++++++++++++++++-
- 10 files changed, 920 insertions(+), 120 deletions(-)
 ```
 
