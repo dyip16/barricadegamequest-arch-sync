@@ -8,10 +8,10 @@ This public repository is an **automated read-only specification and status mirr
 ## Synchronized Artifact Index
 | File | Purpose |
 | :--- | :--- |
-| `LATEST_CODEBASE_AND_SCENE_SPEC.md` | Complete ProjectSettings, Packages, URP/OpenXR matrix, all `.cs` API/NGO contracts, shader states, ScriptableObjects, prefabs, and `MainGameplay.unity` + `DevRoom.unity` hierarchies. |
+| `LATEST_CODEBASE_AND_SCENE_SPEC.md` | Complete ProjectSettings, Packages, URP/OpenXR matrix, Section `2.2` Cross-Script Dependency, Event Bus & QA Gate Blast-Radius Index, all `.cs` API/NGO contracts, shader states, ScriptableObjects, prefabs, and `MainGameplay.unity` + `DevRoom.unity` hierarchies. |
 | `COMMIT_AND_GATE_FEED.md` | Rolling newest-first feed of the last 20 parent commits (`git diff-tree --stat`) + live working-tree summary. |
 | `PENDING_ANTIGRAVITY_PROPOSAL.md` | Verbatim latest QA Gate verification report or pending "Needs My Approval" architectural proposal. |
 | `project-state.json` | Exact lockstep copy of `docs/project-state.json` powering the Project Management Dashboard. |
 
-- **Last Synced:** `2026-12-25T22:19:37-05:00`
+- **Last Synced:** `2026-12-25T22:33:23-05:00`
 - **Parent Commit:** `1e5a1f0229043a3e58ae7b13f75930d315cfaf3c`
