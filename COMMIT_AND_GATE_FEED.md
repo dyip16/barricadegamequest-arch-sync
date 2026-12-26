@@ -1,14 +1,32 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T16:33:46-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `1a15c179e2dc2f131e2bc7019a542db068fe5cc2`
+- **Generated:** `2026-12-26T18:57:14-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `cac4e2b0f9e56cf7e6e059ce52a952f663d4e7b0`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M dashboard/app.js
+ M dashboard/index.html
+ M dashboard/styles.css
+ M scripts/deploy-quests.ps1
+ M scripts/launchdashboard.bat
+ M scripts/start-dashboard.ps1
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `cac4e2b` — chore(backlog): seed MT-210 furniture/interior wall depth occlusion & MT-211 v0.9.140 release APK
+- **Commit SHA:** `cac4e2b0f9e56cf7e6e059ce52a952f663d4e7b0`
+- **Timestamp:** `2026-12-26T18:57:11-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 42 +++++++++++++++++++++++++++++++++++----
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 39 insertions(+), 5 deletions(-)
+```
 
 ### `1a15c17` — feat(release): MT-209 BOUNDARYLESS_APP binary APK manifest audit, full regression sweep & v0.9.139 build (bl-209)
 - **Commit SHA:** `1a15c179e2dc2f131e2bc7019a542db068fe5cc2`
@@ -306,17 +324,5 @@
 ```text
  docs/project-state.json | 16 ++++++++--------
  1 file changed, 8 insertions(+), 8 deletions(-)
-```
-
-### `4fefa8e` — release(mr): MT-195 post-glove Pure-MR regression sweep & clean-cache v0.9.135 Quest MR APK (bl-195)
-- **Commit SHA:** `4fefa8ec8ce3388fe102a835257b9ff61b95224b`
-- **Timestamp:** `2026-12-26T09:07:44-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            | 24 ++++++++++++----------
- ...T193ViewConeAndCleanReleaseAPKQAVerification.cs |  3 ++-
- unity/ProjectSettings/ProjectSettings.asset        |  2 +-
- 3 files changed, 16 insertions(+), 13 deletions(-)
 ```
 

@@ -3516,7 +3516,7 @@
     {
       "id": 1,
       "name": "Phase 1: Co-Located MR Foundation, Anchors & Dev Testing",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p1-1",
@@ -3665,7 +3665,7 @@
           "id": "p1-4",
           "title": "Dual-Mode Spatial Sync (Online Shared Anchors + Offline 2-Point Tap)",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p1-4a",
@@ -3743,6 +3743,13 @@
               "timestamp": "2026-12-26",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-210",
+              "title": "[bl-210] MT-210 — Solid Passthrough Depth Occlusion for Quest Space Setup Furniture & Interior Peninsula Walls (ARBoundingBox / Furniture ARPlane Hot-Refresh, Tall-Obstacle Solid 6-Face Occluders & PortalVistaStencilFog Depth Blocking)",
+              "timestamp": "2026-12-26",
+              "agent": "xr-net",
+              "status": "todo"
             }
           ]
         },
@@ -6231,6 +6238,13 @@
               "timestamp": "2026-12-26",
               "agent": "devops",
               "status": "done"
+            },
+            {
+              "id": "bl-211",
+              "title": "[bl-211] MT-211 — Full Occlusion & Boundaryless Regression Sweep, BOUNDARYLESS_APP APK Manifest Check & Clean-Tree v0.9.140 Quest 3S Release Deploy",
+              "timestamp": "2026-12-26",
+              "agent": "devops",
+              "status": "todo"
             }
           ],
           "timestamp": "2026-12-20 22:30",
@@ -8344,6 +8358,26 @@
       "status": "done",
       "createdAt": "2026-12-26",
       "notes": "> *Rules: Wait for any external `Unity.exe` lock to clear before running. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 5 files):*\n> 1. `unity/Assets/_Project/Editor/MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT208TouchPlusExactButtonCalloutAlignmentQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/QuestAndroidManifestPostProcessor.cs`\n> 4. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 5. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Combined Single-Process Regression & Budget Gate:** Run `RunQAGateMT207()`, `RunQAGateMT208()`, `MT206FullRegressionAndBudgetQAVerification` (all `MT-200`..`MT-205` gates), `MT140MetaOpenXR211AndBoundaryQAVerification.RunQAGateMT140()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()`, and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a clean Direct3D12 batch with explicit exit.\n> - **B. Build `v0.9.139` APK & Inspect Compiled APK Binary Manifest:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.139`, compile `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, and use Android SDK `apkanalyzer.bat manifest print` (or `aapt`/`aapt2 dump badging` under `E:\\DevTools\\Unity\\Editors\\6000.3.30f1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\SDK\\`) on the **actual compiled `BoardToDeathMR.apk`** to confirm `com.oculus.feature.BOUNDARYLESS_APP` (`required=true`), `com.oculus.feature.PASSTHROUGH`, `com.oculus.permission.USE_SCENE`, and `com.oculus.permission.USE_ANCHOR_API` are all present in the final packaged APK (and `0` `CONTEXTUAL_BOUNDARYLESS_APP`). Deploy via `scripts/deploy-quests.ps1` if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are online over ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-210",
+      "title": "#### `MT-210` — Solid Passthrough Depth Occlusion for Quest Space Setup Furniture & Interior Peninsula Walls (`ARBoundingBox` / Furniture `ARPlane` Hot-Refresh, Tall-Obstacle Solid 6-Face Occluders & `PortalVistaStencilFog` Depth Blocking) `[XR Spatial & Rendering AI]`",
+      "category": "XR",
+      "priority": "critical",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build in `bl-210`, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `m_AllowPostProcessAlphaOutput == 0`, `< 120` draw calls, `< 250k` tris, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only under `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`).*\n> *Read First (max 6 files):*\n> 1. `unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (`TryCaptureRoomScan`, `TryExtractMultiRoomProfileFromQuestScan`, `arBoundingBoxManager`, `arPlaneManager`, `arMeshManager`, `EnsureSceneTrackableManagers`, `IsSetupDepthOcclusionSuspended`)\n> 2. `unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (`BuildFromProfile`, `BuildScannedObstacleDepthOccluders`, `SetObstacleDepthOccludersSuspended`, `ObstacleOccludersRoot`, `AreObstacleOccludersVisible`)\n> 3. `unity/Assets/_Project/Shaders/MRPassthroughDepthOccluder.shader` (`Queue = Geometry-20`, `ZWrite On`, `Blend One Zero`)\n> 4. `unity/Assets/_Project/Shaders/PortalVistaStencilFog.shader` (`_VistaMode == 0` ApertureMask `Queue = Geometry-10`, `ZTest LEqual`, `_VistaMode == 1/2` VistaPocket `Queue = Geometry-8`)\n> 5. `unity/Assets/_Project/Scripts/XR/RoomPortalManager.cs` & `MRRoomLayoutNetworkSync.cs` (portal vs solid-obstacle overlap guard & late-arriving `NetScannedObstacleEntry[]` broadcast)\n> 6. `unity/Assets/_Project/Editor/MT179VistaClearanceZombieClipAndHollowOccludersQAVerification.cs`\n> *Scope & Deliverables:*\n> - **A. Complete Quest Furniture & Interior Partition Capture + Late-Arrival `trackablesChanged` Hot-Refresh (`PassthroughAndDepthBootstrap`, `MRRoomLayoutNetworkSync`):**\n>   1. Audit `TryCaptureRoomScan` and `TryExtractMultiRoomProfileFromQuestScan` (including the `MT-207` `ARMesh` multi-zone union path and cached-profile load paths): ensure **every** tracked `ARBoundingBox` in `arBoundingBoxManager.trackables` (across ALL `BoundingBoxClassifications` — `Couch`, `Table`, `Bed`, `Storage`, `Screen`, `Lamp`, `Plant`, `WallArt`, `Other`, AND unclassified/`None` boxes, never discarding furniture boxes that touch or jut inward from a room perimeter wall) is transformed from Unity World Space into `roomOriginRoot` local space (`World (0,0,0)` / `Quaternion.identity`) and populated into `RoomAnchorProfile.scannedObstacles`.\n>   2. Also capture furniture-classified `ARPlane` trackables (`Table`, `Couch`, `Bed`, `Storage`, `Screen`, `WallArt`, `Other` — extruding 2D plane rectangles to floor/wall depth OBBs when no matching `ARBoundingBox` already covers that volume) AND interior non-perimeter vertical `WallFace` `ARPlane`s / interior vertical `ARMesh` peninsula clusters (`height >= 1.15 m` / `3.77 ft`, protruding `>= 0.25 m` / `10 in` inside a cell's outer floor polygon clear of open portal cutouts) as solid `MRScannedObstacleKind.Other` partition obstacles so freestanding/jutting interior walls (like a brick fireplace column) always generate depth occluders.\n>   3. Subscribe to `arBoundingBoxManager.trackablesChanged` (and furniture/interior `arPlaneManager.trackablesChanged`) while in MR Lobby or Gameplay: on Horizon OS, `ARBoundingBox` entities frequently finish discovery `0.2 s-2.0 s` AFTER Floor `ARPlane`/`ARMesh` warmup completes. Whenever new or updated furniture bounding boxes arrive after initial profile build, hot-merge them into the active `RoomAnchorProfile.scannedObstacles`, rebuild `MRRoomBoundaryMeshBuilder` obstacle depth occluders + colliders in place (without resetting portals or pods), save to `RoomProfilePersistence`, and re-broadcast `NetScannedObstacleEntry[]` via `MRRoomLayoutNetworkSync`.\n> - **B. Solid Watertight 6-Face `MRPassthroughDepthOccluder` for Tall / Wall-Substitute Furniture (`MRRoomBoundaryMeshBuilder`):**\n>   1. In `BuildScannedObstacleDepthOccluders`, keep `MT-179` carved-hollow sub-boxes (`TableTop + 4 legs`, `SeatSlab + Backrest`) **strictly** for low actual furniture (`Couch`, `Chair`, `Table` with vertical height `sizeMeters.y < 1.15f` / `3.77 ft`).\n>   2. Any `MRScannedObstacle` classified as `Storage`, `Other`, `Bed`, or `TV` — **AND any `MRScannedObstacle` (even if Quest classified it as `Table`, `Couch`, or `Chair`) whose height `sizeMeters.y >= 1.15f` (`>= 3.77 ft`)** — represents a solid cabinet, TV/fireplace mass, or user-boxed interior wall and MUST emit a **watertight, 6-face solid `MRPassthroughDepthOccluder` mesh + solid `BoxCollider`** spanning its full OBB (clamping `bottomY` flush to local `floorY` whenever `BottomY - floorY <= 0.35f` / `13.8 in` so no portal/vista sliver leaks underneath a wall-substitute box).\n>   3. Verify `AreObstacleOccludersVisible` is strictly `true` (`SetObstacleDepthOccludersSuspended(false)`) throughout Lobby and Wave Gameplay (suspended only during active `MRNativeSpaceSetupController` editing or `IsBootBlackVoidActive`), and prevent procedural portal auto-placement from spawning a window/door directly embedded inside a solid wall-height (`>= 1.15 m`) obstacle OBB while keeping portals on open walls behind the obstacle intact and depth-occluded.\n> - **C. `PortalVistaStencilFog.shader` Stencil + Depth Occlusion Verification (`MRPassthroughDepthOccluder` `Geometry-20` -> `PortalVistaStencilFog` `Geometry-10` / `Geometry-8` -> `ComicHorrorToon` `Geometry`):**\n>   1. Inspect `PortalVistaStencilFog.shader` (`_VistaMode == 0` ApertureMask and `_VistaMode == 1/2/3` Vista/Mist passes): verify hardware `ZTest LEqual` is enforced on every pass (including stencil-write pass `Stencil { Pass Replace }` with `ZFail Keep`) so an `MRPassthroughDepthOccluder` rendered at `Queue = Geometry-20` (`1980`) in front of any window or door prevents stencil `17`/`18` from writing and completely blocks the exterior VR fog/pine vista, wooden portal frame, and outdoor zombies behind the furniture/interior wall while keeping `(0,0,0,0)` camera passthrough alpha intact.\n> - **D. New Direct3D12 GPU Occlusion QA Gate (`MT-210`):** Create `Assets/_Project/Editor/MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification.cs` (`RunQAGateMT210()`) verifying:\n>   1. Late-arriving `ARBoundingBox` trackables (`0.5 s` after Floor/`ARMesh` Lobby entry, tested under shifted/rotated `XROrigin` `+125 deg` yaw and across `Other`, `Storage`, and `4.0 ft+` `Table`-labeled wall-substitute boxes + furniture `ARPlane` fallback) hot-populate `RoomAnchorProfile.scannedObstacles` and activate solid 6-face `ObstacleOccludersRoot` meshes in Lobby.\n>   2. Direct3D12 `RenderTexture` RGBA pixel proof matching the fireplace-alcove layout: `2` exterior windows (`ComicHorrorToon` frames + `PortalVistaStencilFog` grey vistas + outdoor zombies) placed in the rear alcove **behind** a jutting `3.5 ft x 2.2 ft x 8.0 ft` furniture-tagged wall column, with the `Personal Z-Token Kiosk` standing **in front** of the column -> from the front Lobby camera (`bg = (0,0,0,0)`), **`0` portal-frame pixels and `0` grey VR vista pixels leak through the furniture silhouette (`rgba == (0,0,0,0)`)**, the foreground `Z-Token Kiosk` renders unclipped (`> 1,000` pixels), and walking the camera around the jutting column into the rear alcove reveals both windows and vistas cleanly (`> 2,000` pixels). Save Direct3D12 PNG proofs to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, explicit `-quit`):* `RunQAGateMT210()`, `MT179VistaClearanceZombieClipAndHollowOccludersQAVerification.RunQAGateMT179()`, `MT158PortalExteriorVistasAndFogQAVerification.RunQAGateMT158()`, `MT146NativeSpaceSetupAndOccluderBoxesQAVerification.RunQAGateMT146()`, and `MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification.RunQAGateMT207()`. Commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-211",
+      "title": "#### `MT-211` — Full Occlusion & Boundaryless Regression Sweep, `BOUNDARYLESS_APP` APK Manifest Check & Clean-Tree `v0.9.140` Quest 3S Release Deploy `[XR Release & QA AI]`",
+      "category": "DevOps",
+      "priority": "critical",
+      "effort": "small",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Wait for any external `Unity.exe` lock to clear before running. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 4 files):*\n> 1. `unity/Assets/_Project/Editor/MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT209BoundarylessReleaseManifestAndRegressionQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 4. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Combined Single-Process Direct3D12 Regression & Budget Gate:** Run `RunQAGateMT210()`, `MT179VistaClearanceZombieClipAndHollowOccludersQAVerification.RunQAGateMT179()`, `MT158PortalExteriorVistasAndFogQAVerification.RunQAGateMT158()`, `MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification.RunQAGateMT207()`, `MT208TouchPlusExactButtonCalloutAlignmentQAVerification.RunQAGateMT208()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()`, and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a clean Direct3D12 batch with explicit exit.\n> - **B. Build `v0.9.140` APK, Verify Packaged Binary Manifest & Wireless ADB Deploy:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.140`, compile `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, verify via Android SDK `apkanalyzer.bat manifest print` / `aapt2` that `com.oculus.feature.BOUNDARYLESS_APP` (`required=true`), `PASSTHROUGH`, `USE_SCENE`, and `USE_ANCHOR_API` are intact in the compiled APK (`0` `CONTEXTUAL_BOUNDARYLESS_APP`), and deploy via `scripts/deploy-quests.ps1` if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are reachable over ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
     }
   ],
   "sfxStudio": {
@@ -12235,9 +12269,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-26 15:08:21"
+      "lastScannedAt": "2026-12-26 18:56:59"
     },
-    "lastScannedAt": "2026-12-26 15:08:21"
+    "lastScannedAt": "2026-12-26 18:56:59"
   },
   "musicManager": {
     "catalog": [
