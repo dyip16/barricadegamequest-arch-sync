@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T14:12:50-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3cd566811cf153c1b1974d5e119d5ff6c2fb2130`
+- **Generated:** `2026-12-26T14:19:08-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `96d33412a8f866354d0f17059caf3a3fedd83eac`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `96d3341` — fix(mt-203): object-space wood/iron panel grain & front-offset Touch Plus popup with Right callouts
+- **Commit SHA:** `96d33412a8f866354d0f17059caf3a3fedd83eac`
+- **Timestamp:** `2026-12-26T14:19:04-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   7 +-
+ ...nelGrainAndTouchPopupClearanceQAVerification.cs | 436 +++++++++++++++++++++
+ ...ainAndTouchPopupClearanceQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 104 ++++-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader | 109 ++++--
+ 5 files changed, 603 insertions(+), 55 deletions(-)
+```
 
 ### `3cd5668` — fix(mt-202): true boot black-void portal blackout & Edit-MR World-Zero coordinate lock
 - **Commit SHA:** `3cd566811cf153c1b1974d5e119d5ff6c2fb2130`
@@ -285,21 +299,5 @@
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 515 +++++++++++++++++----
  .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |  21 +-
  10 files changed, 1002 insertions(+), 140 deletions(-)
-```
-
-### `b1309cf` — feat(xr-editor): MT-191 idempotent scene/prefab builders, serialized XR refs & QA gate
-- **Commit SHA:** `b1309cfb8820628174bc670ecec31a261935c174`
-- **Timestamp:** `2026-12-25T23:48:19-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    16 +-
- ...empotentBuilderAndPrefabWiringQAVerification.cs |   275 +
- ...entBuilderAndPrefabWiringQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |   120 +-
- .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     6 +
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   269 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 18648 ++++++++++---------
- 7 files changed, 9920 insertions(+), 9416 deletions(-)
 ```
 
