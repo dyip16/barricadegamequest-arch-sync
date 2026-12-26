@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T16:21:04-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3e767e498f7c29368c1b0876b1534d256d7e0782`
+- **Generated:** `2026-12-26T16:33:38-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `1a15c179e2dc2f131e2bc7019a542db068fe5cc2`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `1a15c17` — feat(release): MT-209 BOUNDARYLESS_APP binary APK manifest audit, full regression sweep & v0.9.139 build (bl-209)
+- **Commit SHA:** `1a15c179e2dc2f131e2bc7019a542db068fe5cc2`
+- **Timestamp:** `2026-12-26T16:33:34-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   6 +-
+ .../MT172PureMRFullRegressionQAVerification.cs     |  12 +-
+ .../MT206FullRegressionAndBudgetQAVerification.cs  |  32 ++-
+ ...ssReleaseManifestAndRegressionQAVerification.cs | 226 +++++++++++++++++++++
+ ...easeManifestAndRegressionQAVerification.cs.meta |   2 +
+ unity/ProjectSettings/ProjectSettings.asset        |   2 +-
+ 6 files changed, 269 insertions(+), 11 deletions(-)
+```
 
 ### `3e767e4` — feat(ui): MT-208 3D mesh-surface button highlight dots & parallax-free cylinder callouts on Quest 3 Touch Plus
 - **Commit SHA:** `3e767e498f7c29368c1b0876b1534d256d7e0782`
@@ -303,29 +318,5 @@
  ...T193ViewConeAndCleanReleaseAPKQAVerification.cs |  3 ++-
  unity/ProjectSettings/ProjectSettings.asset        |  2 +-
  3 files changed, 16 insertions(+), 13 deletions(-)
-```
-
-### `dec8dd0` — feat(xr,shader): MT-194 boot-void glove visibility, OpenXR palm/XRHand coaxial alignment & 45% Ghost-Skin calibration (bl-194)
-- **Commit SHA:** `dec8dd0007d660dabdc469adea97e95ccb20b78a`
-- **Timestamp:** `2026-12-26T08:55:46-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    16 +-
- .../Art/Materials/Mat_Cos_player_gloves_hazard.mat |    17 +-
- .../Materials/Mat_Cos_player_gloves_tactical.mat   |    17 +-
- .../Editor/GloveSkinningIsolationQAVerification.cs |    10 +-
- ...VoidVisibilityAndPalmAlignmentQAVerification.cs |   626 +
- ...isibilityAndPalmAlignmentQAVerification.cs.meta |     2 +
- .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     7 +-
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   368 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 19533 ++++++++++---------
- .../Gameplay/SessionLaunchGateController.cs        |    10 +-
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |    18 +-
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |    71 +
- .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |    62 +
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   456 +-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |    14 +-
- 15 files changed, 11238 insertions(+), 9989 deletions(-)
 ```
 
