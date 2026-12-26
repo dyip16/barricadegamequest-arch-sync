@@ -3516,7 +3516,7 @@
     {
       "id": 1,
       "name": "Phase 1: Co-Located MR Foundation, Anchors & Dev Testing",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p1-1",
@@ -3665,7 +3665,7 @@
           "id": "p1-4",
           "title": "Dual-Mode Spatial Sync (Online Shared Anchors + Offline 2-Point Tap)",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p1-4a",
@@ -3722,6 +3722,13 @@
               "timestamp": "2026-12-26T10:51:52-05:00",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-200",
+              "title": "[bl-200] MT-200 — Physical Horizon OS Meta-Button Recenter Fix: Purge Unmanaged AddComponent<ARAnchor>() Dummy Anchors (TrackableId.invalidId), Gate Stale Pre-Recenter XrSpace Poses & Native Joiner Anchor Lock",
+              "timestamp": "2026-12-26",
+              "agent": "xr-net",
+              "status": "todo"
             }
           ]
         },
@@ -6161,6 +6168,13 @@
               "timestamp": "2026-12-26",
               "agent": "devops",
               "status": "done"
+            },
+            {
+              "id": "bl-201",
+              "title": "[bl-201] MT-201 — Build & Deploy Clean-Tree v0.9.137 Quest 3 / 3S Release APK With MT-200 Horizon OS Origin-Reset Fix",
+              "timestamp": "2026-12-26",
+              "agent": "devops",
+              "status": "todo"
             }
           ],
           "timestamp": "2026-12-20 22:30",
@@ -8164,6 +8178,26 @@
       "createdAt": "2026-12-26",
       "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 5 files):*\n> 1. `unity/Assets/_Project/Editor/MT196QuestOriginResetBeltReattachAndDropBeaconQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT197CeilingOccluderCompactCrestAndFloorVistaQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/MT198AutoQuestMeshUITextControlsAndMainMenuQAVerification.cs`\n> 4. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 5. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Full Regression & Budget Sweep:** Execute `RunQAGateMT196()`, `RunQAGateMT197()`, `RunQAGateMT198()`, `MT194GloveBootVoidVisibilityAndPalmAlignmentQAVerification.RunQAGateMT194()`, `MT193ViewConeAndCleanReleaseAPKQAVerification.RunQAGateMT193()`, `MT192UnifiedWorldZeroRecenterAndCoOpQAVerification.RunQAGateMT192()`, `MT172PureMRFullRegressionQAVerification.RunQAGateMT172()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` under Direct3D12 (`< 120` draw calls, `< 250,000` tris, `m_AllowPostProcessAlphaOutput == 0`, `m_MSAA == 2`, `m_UseNativeRenderPass == 1`, `OculusQuestFeature Android == 0`, `stripEngineCode == false`).\n> - **B. Build & Optional Live Deploy `v0.9.136` APK:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.136`, compile single-scene (`MainGameplay.unity`) ARM64 Vulkan APK to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` ONLY if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` respond live on ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`.",
       "verificationSummary": "9/9 Direct3D12 QA & Budget Gates PASS (MT-196 4/4, MT-197 3/3, MT-198 5/5, MT-194 4/4, MT-193 5/5, MT-192 3/3, MT-172 5/5, MT-110 4/4, QuestBudgetAuditor 81 FBXs 0 over-budget / 0 missing mats); holsterSnapRadiusMeters=0.34 serialized in MainGameplay.unity, NetworkPlayerRig.prefab, XROriginSceneHelper.cs, MainGameplaySceneBuilder.cs; clean-cache single-scene v0.9.136 APK builds/BoardToDeathMR.apk (124,273,245 bytes, SHA-256 FCC5F2B8956627A62D6BA46FC44B197BD43E5BFB9066886DEB394881BE50F589); wireless ADB headsets offline (deploy skipped)."
+    },
+    {
+      "id": "bl-200",
+      "title": "#### `MT-200` — Physical Horizon OS Meta-Button Recenter Fix: Purge Unmanaged `AddComponent<ARAnchor>()` Dummy Anchors (`TrackableId.invalidId`), Gate Stale Pre-Recenter `XrSpace` Poses & Native Joiner Anchor Lock `[XR Co-Location AI]`",
+      "category": "XR",
+      "priority": "critical",
+      "effort": "small",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Wait for any active Dashboard/headless `Unity.exe` process (e.g. `PID 25092` / `Temp\\UnityLockfile`) to exit naturally before launching Unity. Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build in `bl-200`, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 3 files):*\n> 1. `unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (`BindLocalRoomAnchorsForProfile`, `CreateAndSavePersistentAnchorAsync`, `CompleteOfflinePointB`, `EvaluateAndSnapAnchorDriftNow`, `LockedAnchorTrackableId`, `LockedPlaneTrackableId`, `PostRecenterSettleWindowSeconds`)\n> 2. `unity/Assets/_Project/Editor/MT196QuestOriginResetBeltReattachAndDropBeaconQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/MT192UnifiedWorldZeroRecenterAndCoOpQAVerification.cs`\n> *Scope & Deliverables:*\n> - **A. Purge Unmanaged `AddComponent<ARAnchor>()` (`TrackableId.invalidId`) From Anchor Resolution (`SpatialAlignmentManager`):**\n>   1. Stop `BindLocalRoomAnchorsForProfile` / `CreateLocalAnchorNode` from creating unmanaged `go.AddComponent<ARAnchor>()` components under `XROrigin.TrackablesParent` (which remain permanently at `trackableId == TrackableId.invalidId` / `trackingState == TrackingState.None` in AR Foundation 6 and never receive OpenXR `XrSpace` updates on Horizon OS, causing `EvaluateAndSnapAnchorDriftNow` to snap `XROrigin` yaw back to `0 deg` `~0.05 s-0.65 s` after Meta-button recenter!).\n>   2. In `ResolvePrimaryTrackedAnchorTransform` and `CaptureAnchorAlignmentLock`, strictly reject any `ARAnchor` where `trackableId == TrackableId.invalidId` or `trackingState != TrackingState.Tracking` (unless `SimulateAnchorTransformForTests != null`), resolving Priority 1 strictly from native `arAnchorManager.trackables` (`_lockedAnchorTrackableId` created via `TryAddAnchorAsync`), falling back to Priority 2 (`arPlaneManager.trackables` with `trackableId != TrackableId.invalidId` and `trackingState == TrackingState.Tracking`), and keeping the Frame-0 HMD closed-form recenter compensation untouched when neither native trackable is actively tracking.\n> - **B. Stale Pre-Recenter `XrSpace` Pose Gate & Co-Op Joiner Native Anchor Lock:**\n>   1. On Frame 0 of `HandleCoalescedOriginReset`, snapshot the active native trackable's current `localPosition` and `localRotation` under `TrackablesParent`. During `PostRecenterSettleWindowSeconds` (`0.75 s`), do NOT allow `EvaluateAndSnapAnchorDriftNow` to overwrite Frame-0 HMD recenter compensation using a stale pre-recenter trackable local pose — wait until that native `ARAnchor` / `ARPlane` child's `localPosition` or `localRotation` has actually updated post-recenter (`> 0.5 deg` or `> 0.005 m` change when the HMD itself jumped, or after settle window confirmation).\n>   2. Ensure `CompleteOfflinePointB` (Co-Op Joiner 2-point calibration) also requests a native local `arAnchorManager.TryAddAnchorAsync` reference anchor (when `arAnchorManager` subsystem is running) so Joiners have the same native `XrSpace` drift lock as Hosts.\n> - **C. Physical-Fidelity Headless QA Gate (`MT-200` + `MT-196` Upgrade):** Update `MT196QuestOriginResetBeltReattachAndDropBeaconQAVerification` AND create `Assets/_Project/Editor/MT200HorizonOSNativeTrackableRecenterQAVerification.cs` (`RunQAGateMT200()`) keeping `XROrigin.TrackablesParent` strictly at `localPosition = Vector3.zero` / `localRotation = Quaternion.identity` (exact Horizon OS behavior!), placing an unmanaged `AddComponent<ARAnchor>()` (`TrackableId.invalidId`) frozen at local Identity alongside delayed per-child native/simulated tracked `ARAnchor` and `ARPlane` transforms (`1..12` frames lag after `+135 deg` and `-165 deg` rotated player recenter + `0.85 s` post-settle advance), and asserting `< 0.08 in` (`< 0.002 m`) and `< 0.10 deg` wall/portal/occluder drift from Frame 0 through `1.0 s` (`0` snap-back!).\n> *Do-Not-Touch Invariants:* Keep `roomOriginRoot` strictly invariant at World `(0, 0, 0)` / `Quaternion.identity`. Do NOT regress `VRWaistToolbeltHolsterSystem` `0.34 m` belt lock, `DroppedItemBeaconSphere`, `MT-197` ceiling/window vista, or `MT-198` auto Quest Mesh & Play.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, single batch runner or explicit `-quit`):* `RunQAGateMT200()`, `MT196QuestOriginResetBeltReattachAndDropBeaconQAVerification.RunQAGateMT196()`, `MT192UnifiedWorldZeroRecenterAndCoOpQAVerification.RunQAGateMT192()`, `MT193ViewConeAndCleanReleaseAPKQAVerification.RunQAGateMT193()`, and `MT161OriginResetRoomLockQAVerification.RunQAGateMT161()`. Commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-201",
+      "title": "#### `MT-201` — Build & Deploy Clean-Tree `v0.9.137` Quest 3 / 3S Release APK With `MT-200` Horizon OS Origin-Reset Fix `[XR Release & QA AI]`",
+      "category": "DevOps",
+      "priority": "critical",
+      "effort": "small",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Wait for any external `Unity.exe` build lock to clear before launching Unity. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 3 files):*\n> 1. `unity/Assets/_Project/Editor/MT200HorizonOSNativeTrackableRecenterQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 3. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Pre-APK Gate & Budget Check:** Run `RunQAGateMT200()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a single clean Direct3D12 invocation with explicit exit.\n> - **B. Build & Live Wireless ADB Deploy `v0.9.137`:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.137`, build `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are online over ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
     }
   ],
   "sfxStudio": {
@@ -12055,9 +12089,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-26 10:27:27"
+      "lastScannedAt": "2026-12-26 12:54:27"
     },
-    "lastScannedAt": "2026-12-26 10:27:27"
+    "lastScannedAt": "2026-12-26 12:54:27"
   },
   "musicManager": {
     "catalog": [

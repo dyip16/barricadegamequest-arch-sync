@@ -1,14 +1,27 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T12:43:32-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `43155dc332bc786ac38aacb331edd62214d8bfb2`
+- **Generated:** `2026-12-26T12:58:37-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7f1fcf402a855c8861cddb86be26fb2c64113d7f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7f1fcf4` — chore(backlog): seed MT-200 Horizon OS native ARAnchor recenter fix & MT-201 v0.9.137 APK
+- **Commit SHA:** `7f1fcf402a855c8861cddb86be26fb2c64113d7f`
+- **Timestamp:** `2026-12-26T12:58:33-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 42 +++++++++++++++++++++++++++++++++++----
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 39 insertions(+), 5 deletions(-)
+```
 
 ### `43155dc` — release(mt-199): serialize 0.34m holster snap radius, pass 9/9 Direct3D12 QA gates & build v0.9.136 APK
 - **Commit SHA:** `43155dc332bc786ac38aacb331edd62214d8bfb2`
@@ -285,19 +298,5 @@
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 418 ++++++++++++++++++++-
  unity/ProjectSettings/ProjectSettings.asset        |   2 +-
  9 files changed, 702 insertions(+), 24 deletions(-)
-```
-
-### `07b8e85` — feat(MT-189): pre-serialized OpenXR actions, non-destructive TrackedPoseDriver & XRNode/XRHand pose fallback
-- **Commit SHA:** `07b8e850d7c8ffb489ba2eabaaec4f2c4676e7bf`
-- **Timestamp:** `2026-12-25T22:15:03-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    16 +-
- ...enuHandTrackingAndPoseFallbackQAVerification.cs |   167 +
- ...ndTrackingAndPoseFallbackQAVerification.cs.meta |     2 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 19238 ++++++++++---------
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |   195 +-
- 5 files changed, 10191 insertions(+), 9427 deletions(-)
 ```
 
