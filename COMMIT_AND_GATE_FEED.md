@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T23:48:31-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b1309cfb8820628174bc670ecec31a261935c174`
+- **Generated:** `2026-12-25T23:56:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c295542dcf482de88d396f399c7a9f778c837bb4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c295542` — feat(xr): MT-192 unified World-Zero XROrigin inverse recenter, awaitable ARAnchor persistence & co-op invariance
+- **Commit SHA:** `c295542dcf482de88d396f399c7a9f778c837bb4`
+- **Timestamp:** `2026-12-25T23:56:40-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   4 +-
+ docs/project-state.json                            |  16 +-
+ .../MT161OriginResetRoomLockQAVerification.cs      |  44 +-
+ ...setSavedRoomAndHostPodViewConeQAVerification.cs |  39 +-
+ ...nifiedWorldZeroRecenterAndCoOpQAVerification.cs | 456 ++++++++++++++++++
+ ...dWorldZeroRecenterAndCoOpQAVerification.cs.meta |   2 +
+ .../_Project/Editor/QuestProjectConfigurator.cs    |  34 ++
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  11 +-
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 515 +++++++++++++++++----
+ .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |  21 +-
+ 10 files changed, 1002 insertions(+), 140 deletions(-)
+```
 
 ### `b1309cf` — feat(xr-editor): MT-191 idempotent scene/prefab builders, serialized XR refs & QA gate
 - **Commit SHA:** `b1309cfb8820628174bc670ecec31a261935c174`
@@ -655,16 +674,5 @@
  docs/project-state.json              | 25 +++++++++++++++++++++----
  scripts/sync_backlog_to_phases.py    |  2 +-
  3 files changed, 26 insertions(+), 9 deletions(-)
-```
-
-### `372acba` — chore(roadmap): sort all 153 backlog items into Phase 0-8 roadmap subtasks
-- **Commit SHA:** `372acba13e05e5850653678f46c51aef11417808`
-- **Timestamp:** `2026-12-25T11:20:41-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 1126 ++++++++++++++++++++++++++++++++++++-
- scripts/sync_backlog_to_phases.py |  130 +++++
- 2 files changed, 1234 insertions(+), 22 deletions(-)
 ```
 
