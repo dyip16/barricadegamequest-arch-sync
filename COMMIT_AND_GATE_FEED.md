@@ -1,14 +1,27 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T13:14:05-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `4191ef15c884bcb2d489d9e275481412fd247e9a`
+- **Generated:** `2026-12-26T14:04:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `18d9e2a5f8e53acc6e94c737cbace97750974f2d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `18d9e2a` — chore(backlog): seed MT-202..MT-206 playtest fixes (boot blackout, Edit-MR lock, panel grain, slim frames/4-side zombies, flashlight/nail projectile, v0.9.138)
+- **Commit SHA:** `18d9e2a5f8e53acc6e94c737cbace97750974f2d`
+- **Timestamp:** `2026-12-26T14:04:45-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 97 ++++++++++++++++++++++++++++++++++++---
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 92 insertions(+), 7 deletions(-)
+```
 
 ### `4191ef1` — release(mt-201): bump v0.9.137, build clean-cache Quest APK & deploy to Quest 3S
 - **Commit SHA:** `4191ef15c884bcb2d489d9e275481412fd247e9a`
@@ -282,15 +295,5 @@
  docs/project-state.json           | 61 +++++++++++++++++++++++++++++++++++----
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 57 insertions(+), 6 deletions(-)
-```
-
-### `b208e14` — chore(arch-sync): mirror docs/MASTER_GDD.md to public architect sync repo
-- **Commit SHA:** `b208e140859d147587685cbe548272ae0f529a3d`
-- **Timestamp:** `2026-12-25T22:53:46-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- scripts/sync-gemini-spec.ps1 | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
 ```
 

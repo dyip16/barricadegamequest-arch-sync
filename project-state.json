@@ -3516,7 +3516,7 @@
     {
       "id": 1,
       "name": "Phase 1: Co-Located MR Foundation, Anchors & Dev Testing",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p1-1",
@@ -3665,7 +3665,7 @@
           "id": "p1-4",
           "title": "Dual-Mode Spatial Sync (Online Shared Anchors + Offline 2-Point Tap)",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p1-4a",
@@ -3729,6 +3729,13 @@
               "timestamp": "2026-12-26",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-202",
+              "title": "[bl-202] MT-202 — True Boot Black-Void Portal/Window Blackout & Edit-MR / Realign World-Zero Coordinate Lock (Zero Wall-Frame Direction Reset)",
+              "timestamp": "2026-12-26",
+              "agent": "xr-net",
+              "status": "todo"
             }
           ]
         },
@@ -5052,7 +5059,7 @@
     {
       "id": 6,
       "name": "Phase 6: Multi-Headset Playtesting & Optimization",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p6-1",
@@ -5346,7 +5353,7 @@
           "id": "p6-4",
           "title": "MR Waist Toolbelt Free-Slot Holstering, Ergonomics & Unified Weapon System",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p6-4a",
@@ -5431,6 +5438,27 @@
               "timestamp": "2026-12-26",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-203",
+              "title": "[bl-203] MT-203 — Object-Space Wood/Iron Panel Grain (Zero Wrist-Panel Texture Swimming) & Front-Offset Touch Plus Help Controllers + Right-Controller Callout Lines",
+              "timestamp": "2026-12-26",
+              "agent": "xr-net",
+              "status": "todo"
+            },
+            {
+              "id": "bl-204",
+              "title": "[bl-204] MT-204 — Slimmer Architectural Window Frames, Deeper Distant Exterior Pine Horizon & 360-Degree Four-Sided Outdoor Zombie Outskirts",
+              "timestamp": "2026-12-26",
+              "agent": "xr-net",
+              "status": "todo"
+            },
+            {
+              "id": "bl-205",
+              "title": "[bl-205] MT-205 — Ergonomic Neutral-Wrist Flashlight Grip (-54 deg -> +18 deg Aim-Coaxial Torch Alignment) & Visible High-Speed 3D Nail Gun Projectile",
+              "timestamp": "2026-12-26",
+              "agent": "xr-net",
+              "status": "todo"
             }
           ]
         },
@@ -6175,6 +6203,13 @@
               "timestamp": "2026-12-26",
               "agent": "devops",
               "status": "done"
+            },
+            {
+              "id": "bl-206",
+              "title": "[bl-206] MT-206 — Full Regression Sweep (MT-202..MT-205), Quest 3S Budget Audit & Clean-Tree v0.9.138 Release APK Deploy",
+              "timestamp": "2026-12-26",
+              "agent": "devops",
+              "status": "todo"
             }
           ],
           "timestamp": "2026-12-20 22:30",
@@ -8200,6 +8235,56 @@
       "createdAt": "2026-12-26",
       "notes": "> *Rules: Wait for any external `Unity.exe` build lock to clear before launching Unity. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 3 files):*\n> 1. `unity/Assets/_Project/Editor/MT200HorizonOSNativeTrackableRecenterQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 3. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Pre-APK Gate & Budget Check:** Run `RunQAGateMT200()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a single clean Direct3D12 invocation with explicit exit.\n> - **B. Build & Live Wireless ADB Deploy `v0.9.137`:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.137`, build `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are online over ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`.",
       "verificationSummary": "PASS (2026-12-26): Direct3D12 RunQAGateMT200 3/3 PASS (0.000 in / 0.0000 deg, 0 unmanaged ARAnchors), RunQAGateMT110 4/4 PASS (stripEngineCode=False, OculusQuestFeature=0), QuestBudgetAuditor 81 FBXs (OverBudget=0, MissingMats=0). Built clean-cache v0.9.137 ARM64 Vulkan APK (124,283,889 bytes, SHA-256 DCDF721F2AD6E0D2A698BB7129BEECC1211B893DD822F6D89450BE4E423920C0) and deployed via scripts/deploy-quests.ps1 to Quest 3S 3487C10J1V01VB (versionName=0.9.137)."
+    },
+    {
+      "id": "bl-202",
+      "title": "#### `MT-202` — True Boot Black-Void Portal/Window Blackout & Edit-MR / Realign World-Zero Coordinate Lock (Zero Wall-Frame Direction Reset) `[XR Spatial Flow AI]`",
+      "category": "XR",
+      "priority": "critical",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build in `bl-202`, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 6 files):*\n> 1. `unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (`BeginBootGate`, `IsBootBlackVoidActive`, `OpenInLobbyMRRealignment`, `ReopenMRSpaceSetupFromLobby`, `CompleteAfterMRSpaceSetup`)\n> 2. `unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (`ReturnToMainMenuFromHostPod`, `GetPodRealignMRButton`, `GetPodRescanSpaceButton`, `TriggerHostRescanSpaceFromPod`)\n> 3. `unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (`Start`, `BuildFromProfile`, `ClearBuiltPlayspace`, `SpawnExteriorWindowZombiesForLobby`)\n> 4. `unity/Assets/_Project/Scripts/XR/RoomPortalManager.cs` (`Awake`, `RebuildPortalVisuals`, `ClearSpawnedVisualsOnly`)\n> 5. `unity/Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (`BeginNativeSetup`, `EnterWalkAndAdjustMode`, `SaveAndPlayFromWalkAndAdjust`, `CancelNativeSetup`, `TryExtractValidatedHorizonScan`)\n> 6. `unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` & `SpatialAlignmentManager.cs` (`TryExtractMultiRoomProfileFromQuestScan`, `TryAlignSavedProfileToLiveMetaSpacePlanes`, `NotifyHostRoomProfileApplied`, `CaptureAnchorAlignmentLock`)\n> *Scope & Deliverables:*\n> - **A. Total Pre-Lobby Boot Black-Void Portal/Window Blackout:** Whenever `SessionLaunchGateController.IsBootBlackVoidActive` is true (both on cold boot `BeginBootGate()` before selecting Solo/Multiplayer AND after clicking `[MAIN MENU]` `ReturnToMainMenuFromHostPod()`), zero MR windows, doors, exterior vistas, room boundary meshes, or exterior lobby zombies may be visible anywhere in the `360 deg` void. Prevent `MRRoomBoundaryMeshBuilder.Start()` / `RoomPortalManager` from rendering pre-built portals while `IsBootBlackVoidActive == true` (hide/suspend all portal & vista roots during boot void and reveal/build them strictly upon Launch Gate completion into MR Lobby).\n> - **B. Fix Edit-MR / Realign Wall-Frame Reset & Yaw Flip Under Shifted `XROrigin`:** Fix the coordinate bug where entering `[EDIT MR]` / `[REALIGN MR]` (`OpenInLobbyMRRealignment` / `EnterWalkAndAdjustMode` / `SaveAndPlayFromWalkAndAdjust` / `TryExtractMultiRoomProfileFromQuestScan` / `TryAlignSavedProfileToLiveMetaSpacePlanes`) when `XROrigin.transform` has been shifted/rotated by a prior Meta-button Origin Reset re-normalizes principal wall yaw or interprets `XROrigin`-shifted trackables in `roomOriginRoot` local space and then calls `NotifyHostRoomProfileApplied` / `CaptureAnchorAlignmentLock` — rotating the entire wall frame to a new direction and overwriting the locked `ARAnchor` reference so even pressing Origin Reset afterwards locks to the wrong orientation! Specifically:\n>   1. Entering and exiting/canceling/saving `[EDIT MR]` without moving portals MUST be an exact spatial no-op (`< 0.04 in` / `< 0.05 deg` wall/portal/anchor delta) regardless of current `XROrigin.transform` yaw/position, and MUST NOT overwrite `SpatialAlignmentManager`'s locked native `ARAnchor` target world pose (`_targetAnchorWorldPos` / `_targetAnchorWorldRot`) unless the user explicitly runs a fresh OS `[RE-SCAN SPACE]` (`RequestHostSceneCaptureExplicit`).\n>   2. In `PassthroughAndDepthBootstrap.TryExtractMultiRoomProfileFromQuestScan`, ensure all `ARPlane` / `ARBoundingBox` / `ARMesh` vertices are transformed from Unity World Space into `roomOriginRoot` (`World (0,0,0)` / `Identity`), and when updating an existing aligned session, preserve consistent world frame alignment with the live native `ARAnchor` so Meta-button Origin Reset always restores `1:1` physical wall alignment.\n> - **C. New Direct3D12 QA Gate (`MT-202`):** Create `Assets/_Project/Editor/MT202BootVoidPortalBlackoutAndEditMRAlignmentLockQAVerification.cs` (`RunQAGateMT202()`) verifying: (1) `0` active/visible portal frame or exterior vista renderers across `360 deg` on cold boot `SoloOrMultiplayer` screen AND after `ReturnToMainMenuFromHostPod()`, and (2) rotating player `+125 deg` + running Meta-button Origin Reset (`XROrigin` yaw `+125 deg`), then opening `[EDIT MR]` (`OpenInLobbyMRRealignment` / `EnterWalkAndAdjustMode`) and saving/closing without edits, then turning `-80 deg` and pressing Meta-button Origin Reset again keeps all 4 walls and portals within `< 0.08 in` and `< 0.10 deg` of physical truth (`0` wall direction flip!).\n> *Do-Not-Touch Invariants:* Keep `roomOriginRoot` invariant at World `(0,0,0)` / `Quaternion.identity`. Do NOT regress `MT-200` native `ARAnchor` recenter or `MT-198` direct Quest Mesh & Play.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, explicit `-quit`):* `RunQAGateMT202()`, `MT200HorizonOSNativeTrackableRecenterQAVerification.RunQAGateMT200()`, `MT198AutoQuestMeshUITextControlsAndMainMenuQAVerification.RunQAGateMT198()`, and `MT192UnifiedWorldZeroRecenterAndCoOpQAVerification.RunQAGateMT192()`. Commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-203",
+      "title": "#### `MT-203` — Object-Space Wood/Iron Panel Grain (Zero Wrist-Panel Texture Swimming) & Front-Offset Touch Plus Help Controllers + Right-Controller Callout Lines `[Shader & UI Polish AI]`",
+      "category": "UI",
+      "priority": "high",
+      "effort": "small",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build in `bl-203`, preserve SRP Batcher CBUFFER parity across all `ComicHorrorToon.shader` passes, keep `m_AllowPostProcessAlphaOutput == 0`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only under `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`).*\n> *Read First (max 4 files):*\n> 1. `unity/Assets/_Project/Shaders/ComicHorrorToon.shader` (`_ProceduralDetailMode` `WoodGrain = 1`, `HammeredIron = 2`, `positionWS` vs `positionOS`)\n> 2. `unity/Assets/_Project/Scripts/Core/RuntimeMaterialCache.cs` (`DarkOakWood`, `DarkOakBevel`, `WroughtIron`)\n> 3. `unity/Assets/_Project/Scripts/UI/DarkOakPlankFrameBuilder.cs` (`AttachOrUpdateFrame`)\n> 4. `unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (`CreateCloseableControllerHelpPopup`)\n> *Scope & Deliverables:*\n> - **A. Fix Wrist-Following & Draggable Panel Texture Swimming (`ComicHorrorToon.shader`):** Fix `_ProceduralDetailMode` (`1 = WoodGrain`, `2 = HammeredIron`) sampling so moving panels (wrist-docked panels, draggable Host/Guest Pods, held planks, and moving props) sample procedural triplanar wood grain and hammered iron in **object-local coordinates (`positionOS` + `normalOS`, scaled appropriately so visual grain frequency stays crisp)** rather than world-space `positionWS`. When a wrist-docked panel moves/rotates with the player's wrist, the wood and iron texture must remain locked `1:1` to the panel surface with `0` swimming/sliding.\n> - **B. Pull Touch Plus Controllers Out in Front of `? CONTROLS` Panel & Target Right Controller (`LobbyFloatingPodManager.CreateCloseableControllerHelpPopup`):** In the `META QUEST 3 TOUCH` popup (`71171302.jpeg`), both 3D Touch Plus controller meshes currently intersect/sink halfway inside the dark navy backing quad, and the 4 right-side yellow leader lines (`THUMBSTICK`, `A / B BUTTONS`, `INDEX TRIGGER`, `SIDE GRIP`) still stretch across to the Left controller (`X/Y`). Offset both 3D controller roots forward along the panel's front normal (`~2.8 in-3.5 in` / `0.070 m-0.090 m` clear of the backing face so `0` vertices clip into the panel) and anchor the 4 yellow leader lines accurately to the Right (`+X`) Touch Plus controller's thumbstick, `A/B` buttons, index trigger, and side grip (also elevated in front of the panel so lines never clip behind controller shells).\n> - **C. New Direct3D12 QA Gate (`MT-203`):** Create `Assets/_Project/Editor/MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification.cs` (`RunQAGateMT203()`) asserting: (1) translating and rotating a wrist-docked `DarkOakWood` + `WroughtIron` panel across `3` world poses produces `< 0.5%` local surface texel shift (zero world-space texture swimming) while preserving SRP Batcher compatibility, and (2) `CreateCloseableControllerHelpPopup` places all Left and Right Touch Plus renderer bounds strictly in front of the panel backing front plane (`> 0.5 in` clearance, `0` intersection) with all 4 right-hand callout endpoints landing on the Right (`localX > 0`) controller. Save Direct3D12 close-up PNG proofs (angled side/3-quarter view of `META QUEST 3 TOUCH` showing full front clearance + accurate Right-controller callouts) to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, explicit `-quit`):* `RunQAGateMT203()`, `MT198AutoQuestMeshUITextControlsAndMainMenuQAVerification.RunQAGateMT198()`, `MT68OfficialControllerMeshesQAVerification.RunQAGateMT68()`, and `MT183DefaultModeNormalMapsTangentsAndRimQAVerification.RunQAGateMT183()`. Commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-204",
+      "title": "#### `MT-204` — Slimmer Architectural Window Frames, Deeper Distant Exterior Pine Horizon & 360-Degree Four-Sided Outdoor Zombie Outskirts `[XR Environment & AI Polish]`",
+      "category": "Graphics",
+      "priority": "high",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build in `bl-204`, keep Quest 3S active budgets `< 120` draw calls and `< 250,000` triangles, `m_AllowPostProcessAlphaOutput == 0`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only under `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`).*\n> *Read First (max 5 files):*\n> 1. `unity/Assets/_Project/Scripts/XR/PortalArchitecturalFrameBuilder.cs` (`BuildFrame`, `VistaPocketDepthMeters`, `VistaFogOpaqueTenFeetMeters`, `BuildOrUpdateExteriorVistaPocket`)\n> 2. `unity/Assets/_Project/Scripts/XR/RoomPortalManager.cs` (`WindowStyleCatalog`, `BuildSplinteredInwardNailingCasing`)\n> 3. `unity/Assets/_Project/Shaders/PortalVistaStencilFog.shader` (`_FogNearMeters`, `_FogOpaqueMeters`)\n> 4. `unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (`SpawnExteriorWindowZombiesForLobby`)\n> 5. `unity/Assets/_Project/Scripts/AI/LobbyExteriorZombieWanderer.cs` (`patrolCenter`, `patrolRadiusX`, `patrolRadiusZ`, `StepWanderUpdate`)\n> *Scope & Deliverables:*\n> - **A. Slimmer Window Frames & Mullions (`PortalArchitecturalFrameBuilder`, `RoomPortalManager`):** Reduce window outer casing/jamb/header/sill thickness and interior muntin/mullion bar widths by `~45%-55%` (targeting sleek `~1.6 in-2.2 in` outer trim width and crisp `~0.65 in-0.85 in` interior mullion bars instead of bulky `4-6 in` chunky blocks) while keeping collider nailing margins functional for planks so players get a much wider, cleaner glass view outside.\n> - **B. Push Exterior Trees & Fog Horizon Further Back in the Distance:** Expand `VistaPocketDepthMeters` (`4.00f -> 7.50f` [`~24.6 ft`]) and push `VistaFogOpaqueTenFeetMeters` / `_FogOpaqueMeters` out (`3.05f -> 6.10f` [`~20.0 ft`], `_FogNearMeters` `~1.10f`), shifting exterior pine trees and stumps back (`~9 ft-21 ft` beyond the window/door plane instead of `3-8 ft` right against the glass) while preserving `MT-197` unified `Y = 0 ft` world-floor anchoring.\n> - **C. 360-Degree Four-Sided Outdoor Zombie Outskirts (`MRRoomBoundaryMeshBuilder.SpawnExteriorWindowZombiesForLobby`, `LobbyExteriorZombieWanderer`):** Distribute exterior wandering zombies across **all 4 cardinal outskirts (`North +Z`, `South -Z`, `East +X`, `West -X`)** surrounding the mapped indoor playspace perimeter (`~4.5 ft-15 ft` outside the room walls at floor `Y = 0 ft`, sized within `< 120` draw calls and `< 250k` triangles, and hidden whenever `IsBootBlackVoidActive == true`) so looking out any window or doorway on any of the 4 sides of the room reveals a unified, living outdoor zombie perimeter.\n> - **D. New Direct3D12 QA Gate (`MT-204`):** Create `Assets/_Project/Editor/MT204SlimWindowFramesDistantTreesAndFourSidedZombiesQAVerification.cs` (`RunQAGateMT204()`) asserting: (1) window frame trim & mullion widths are `<= 58%` of pre-`MT-204` thickness with `>= 25%` larger unobstructed glass aperture area, (2) nearest exterior vista tree trunk is `>= 8.5 ft` (`>= 2.60 m`) past the portal plane and rooted at `Y = 0 ft`, (3) exterior wandering zombies are active across all 4 cardinal quadrants (`+Z`, `-Z`, `+X`, `-X`) outside the room bounds with `< 120` active renderers and `< 250,000` active triangles. Save Direct3D12 PNG proofs looking through a slimmed basement window and doorway at the deeper tree line + perimeter zombies to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, explicit `-quit`):* `RunQAGateMT204()`, `MT197CeilingOccluderCompactCrestAndFloorVistaQAVerification.RunQAGateMT197()`, `MT179VistaClearanceZombieClipAndHollowOccludersQAVerification.RunQAGateMT179()`, and `MT164TexturedMRPortalFramesQAVerification.RunQAGateMT164()`. Commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-205",
+      "title": "#### `MT-205` — Ergonomic Neutral-Wrist Flashlight Grip (`-54 deg -> +18 deg` Aim-Coaxial Torch Alignment) & Visible High-Speed 3D Nail Gun Projectile `[Weapons & XR Ergonomics AI]`",
+      "category": "XR",
+      "priority": "critical",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build in `bl-205`, `0` per-shot GC / `Instantiate` allocations during combat — use `NailVisualPool`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only under `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`).*\n> *Read First (max 6 files):*\n> 1. `unity/Assets/_Project/Data/Weapons/WeaponDef_Flashlight.asset` (`naturalWristTiltDegrees = -54`, `attachPointLocalPos`, `attachPointLocalEuler = (0,0,30)`)\n> 2. `unity/Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` & `WeaponPrefabBuilder.cs` (`Weapon_Flashlight.prefab` builder parity)\n> 3. `unity/Assets/_Project/Editor/MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.cs` (`RunQAGateMT188` Flashlight sight-in spec)\n> 4. `unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (`WeaponKind.NailGun` fire path, `muzzlePoint`, `flashlightSpot`)\n> 5. `unity/Assets/_Project/Scripts/Gameplay/NailVisualPool.cs` (`Rent`, `Return`, pooled flying nail projectile ring buffer)\n> 6. `unity/Assets/_Project/Editor/BarricadeNailAssetBuilder.cs`\n> *Scope & Deliverables:*\n> - **A. Pain-Free Ergonomic Flashlight Grip (`WeaponDef_Flashlight.asset`, `Weapon_Flashlight.prefab`, Builders & `MT-188`):** Fix the `-54 deg` downward wrist-wrench angle on `WeaponDef_Flashlight.asset` (`naturalWristTiltDegrees: -54 -> +18`, clean `0 deg` roll on `attachPointLocalEuler`, and centered palm saddle `attachPointLocalPos` behind the front lens cone) in lockstep across `WeaponDefinitionAssetGenerator.cs`, `WeaponPrefabBuilder.cs`, `Weapon_Flashlight.prefab`, and `MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification` (`MT-188`) so holding a Quest 3 / 3S Touch Plus controller (or bare hand) in the exact same comfortable neutral posture as the `NailGun` / `Pistol` aims the flashlight body and `flashlightSpot` beam straight forward along the stabilized OpenXR aim ray (`<= 1.5 deg` angular delta, `0` downward wrist bending).\n> - **B. Visible 3D Flying Nail Projectile on Nail Gun Shots (`VRWeaponInstance`, `NailVisualPool`):** Whenever `WeaponKind.NailGun` fires, spawn/rent a zero-GC pooled **in-flight 3D steel nail projectile** (using `NailVisualPool`'s `BarricadeNail` mesh scaled clearly for VR readability + a crisp metallic/amber velocity tracer streak, `0` per-shot heap allocations) that visibly travels from `muzzlePoint.position` to the hit point (or `rangeMeters` on a miss) at `~150 ft/s` (`~45 m/s`, visible across `~3-6` frames at `72 Hz`) before seamlessly handing off to the embedded protruding impact/plank nail at arrival!\n> - **C. New Direct3D12 QA Gate (`MT-205`):** Create `Assets/_Project/Editor/MT205ErgonomicFlashlightAndFlyingNailProjectileQAVerification.cs` (`RunQAGateMT205()`) asserting: (1) in neutral Quest 3 Touch Plus aim stance, `Weapon_Flashlight` `flashlightSpot.transform.forward` and barrel `+Z` align within `<= 1.5 deg` of `CrossPlatformVRInput.GetStabilizedAimRay().direction` (matching `NailGun` / `Pistol` ergonomic wrist angle) and survive idempotent `WeaponPrefabBuilder` rebuild, and (2) firing `Weapon_NailGun` spawns an active visible in-flight pooled 3D nail projectile at `t = 0.02 s` mid-air between `muzzlePoint` and target with `0` leaked pool items after arrival. Save Direct3D12 PNG proofs (side-profile Flashlight neutral-wrist sight-in + mid-flight Nail Gun 3D steel nail projectile & tracer) to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, explicit `-quit`):* `RunQAGateMT205()`, `MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.RunQAGateMT188()`, `MT191IdempotentBuilderAndPrefabWiringQAVerification.RunQAGateMT191()`, `MT155VisibleNailsCleanupAndGlobalSpawnQAVerification.RunQAGateMT155()`, and `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()`. Commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-206",
+      "title": "#### `MT-206` — Full Regression Sweep (`MT-202`..`MT-205`), Quest 3S Budget Audit & Clean-Tree `v0.9.138` Release APK Deploy `[XR Release & QA AI]`",
+      "category": "DevOps",
+      "priority": "critical",
+      "effort": "small",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Wait for any external `Unity.exe` lock to clear before running. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 6 files):*\n> 1. `unity/Assets/_Project/Editor/MT202BootVoidPortalBlackoutAndEditMRAlignmentLockQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/MT204SlimWindowFramesDistantTreesAndFourSidedZombiesQAVerification.cs`\n> 4. `unity/Assets/_Project/Editor/MT205ErgonomicFlashlightAndFlyingNailProjectileQAVerification.cs`\n> 5. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 6. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Combined Single-Process Regression & Budget Gate:** Run `RunQAGateMT202()`, `RunQAGateMT203()`, `RunQAGateMT204()`, `RunQAGateMT205()`, `MT200HorizonOSNativeTrackableRecenterQAVerification.RunQAGateMT200()`, `MT172PureMRFullRegressionQAVerification.RunQAGateMT172()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a clean Direct3D12 batch with explicit `-quit` / `EditorApplication.Exit` (`0` hung `Unity.exe`).\n> - **B. Build & Wireless ADB Deploy `v0.9.138`:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.138`, compile `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are online over ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
     }
   ],
   "sfxStudio": {
@@ -12091,9 +12176,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-26 12:54:27"
+      "lastScannedAt": "2026-12-26 13:31:21"
     },
-    "lastScannedAt": "2026-12-26 12:54:27"
+    "lastScannedAt": "2026-12-26 13:31:21"
   },
   "musicManager": {
     "catalog": [
