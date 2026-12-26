@@ -1,14 +1,27 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T12:43:14-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b908ab110e40b9aaa72d7a86789e07bcbd695d95`
+- **Generated:** `2026-12-25T22:11:52-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `00201768a4a2e63f7809d3ee88ca5487de081255`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/chaos-catalog.json
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0020176` — chore(backlog): seed MT-189 main-menu hand tracking fix & MT-190 origin-reset saved-room + host-pod recenter
+- **Commit SHA:** `00201768a4a2e63f7809d3ee88ca5487de081255`
+- **Timestamp:** `2026-12-25T22:11:46-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 48 +++++++++++++++++++++++++++++++++------
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 42 insertions(+), 8 deletions(-)
+```
 
 ### `b908ab1` — feat(MT-186): smooth outlines, starburst muzzle, caustics, hit-flash, 5/5 limb mats, Resources cracks, 2x MSAA & v0.9.132 APK
 - **Commit SHA:** `b908ab110e40b9aaa72d7a86789e07bcbd695d95`
@@ -773,23 +786,5 @@
  .../Scripts/XR/LobbyMirrorCalibrationStation.cs    | 566 +++++++++++++++-
  unity/ProjectSettings/ProjectSettings.asset        |   2 +-
  95 files changed, 7138 insertions(+), 173 deletions(-)
-```
-
-### `a1c3dbd` — feat(xr-rendering): MT-174 36ft soft directional shadows & single merged MR floor shadow/AO catcher
-- **Commit SHA:** `a1c3dbd92a08c5c5ca9807f6f046401ff6a654e2`
-- **Timestamp:** `2026-12-25T06:47:01-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   9 +-
- unity/Assets/Settings/Mobile_RPAsset.asset         |   8 +-
- .../MT164TexturedMRPortalFramesQAVerification.cs   |   5 +
- ...ssthroughSoftShadowsAndFloorAOQAVerification.cs | 473 +++++++++++++++++
- ...oughSoftShadowsAndFloorAOQAVerification.cs.meta |   2 +
- unity/Assets/_Project/Resources/Shaders.meta       |   8 +
- .../Shaders/MRPassthroughFloorShadowCatcher.shader |  93 ++++
- .../MRPassthroughFloorShadowCatcher.shader.meta    |   9 +
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 575 +++++++++++++++++++++
- 9 files changed, 1175 insertions(+), 7 deletions(-)
 ```
 

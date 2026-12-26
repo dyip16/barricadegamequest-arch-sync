@@ -3516,7 +3516,7 @@
     {
       "id": 1,
       "name": "Phase 1: Co-Located MR Foundation, Anchors & Dev Testing",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p1-1",
@@ -3665,7 +3665,7 @@
           "id": "p1-4",
           "title": "Dual-Mode Spatial Sync (Online Shared Anchors + Offline 2-Point Tap)",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p1-4a",
@@ -3701,6 +3701,13 @@
               "timestamp": "2026-12-25 00:12",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-190",
+              "title": "[bl-190] MT-190 — True Meta-Button Origin Reset: Async On-Device Persistent ARAnchor (TryAddAnchorAsync/TrySaveAnchorAsync), Live ARPlane Saved-Room Registration, Host Pod 3.6 ft View-Cone Recenter & Clean v0.9.133 APK",
+              "timestamp": "2026-12-25",
+              "agent": "xr-net",
+              "status": "todo"
             }
           ]
         },
@@ -5024,7 +5031,7 @@
     {
       "id": 6,
       "name": "Phase 6: Multi-Headset Playtesting & Optimization",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p6-1",
@@ -5184,7 +5191,7 @@
           "id": "p6-3",
           "title": "Half-Life: Alyx-Style Held Weapon & XR Hand Immersion Pipeline (Meta Quest 3 & Quest 3S)",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p6-3a",
@@ -5304,6 +5311,13 @@
               "timestamp": "2026-12-25 11:37",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-189",
+              "title": "[bl-189] MT-189 — Main Menu Controller & Bare-Hand Pose Tracking Fix: Pre-Serialized MainGameplay.unity OpenXR Actions, Non-Destructive TrackedPoseDriver, XRNode/XRHand Pose Fallback & Zero-XZ-Push XRFloorHeightGuard",
+              "timestamp": "2026-12-25",
+              "agent": "xr-net",
+              "status": "todo"
             }
           ]
         },
@@ -7958,6 +7972,26 @@
       "completedAt": "2026-12-25 11:37",
       "updatedAt": "2026-12-25 11:37",
       "verificationSummary": "MT-188 6-Weapon Sight-In v3 passed Direct3D12 RunQAGateMT188 (4/4), RunQAGateMT150 (3/3), RunQAGateMT154 (3/3), and RunQAGateMT128 (4/4); NailGun (0, 0.0130, -0.0141), Revolver (0, 0.0493, -0.0278), Flaregun (0, 0.0468, -0.0321), 0.000in saddle / 0.000deg yaw / 0.00deg pitch delta across all 6 weapons; wrote canonical 1920x1080 PNG (716 KB, 0 magenta pixels) to builds/VisualProofs/MT176_Quest3_WeaponSightIn_6Panel.png and removed stale unity/Builds/VisualProofs duplicate."
+    },
+    {
+      "id": "bl-189",
+      "title": "#### `MT-189` — Main Menu Controller & Bare-Hand Pose Tracking Fix: Pre-Serialized `MainGameplay.unity` OpenXR Actions, Non-Destructive `TrackedPoseDriver`, `XRNode`/`XRHand` Pose Fallback & Zero-XZ-Push `XRFloorHeightGuard` `[XR Input & Rig AI]`",
+      "category": "XR & Passthrough",
+      "priority": "critical",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-25",
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only, `0` Android APK compile in this turn — defer APK compile to paired `bl-190`, UTF-8 without BOM).* * **Depends On:** `MT-166`, `MT-176`, `MT-185` | **AI Complexity:** Medium (`Gemini 2.5 Pro Standard`) * **Read First:** `unity/Assets/_Project/Scripts/XR/CrossPlatformVRInput.cs`, `unity/Assets/_Project/Editor/XROriginSceneHelper.cs`, `unity/Assets/_Project/Editor/MainGameplaySceneBuilder.cs`, `unity/Assets/_Project/Scripts/XR/XRFloorHeightGuard.cs`, `unity/Assets/_Project/Editor/MT110QuestLevel0SerializationQAVerification.cs` * **Single Source of Truth:** `MainGameplay.unity` pre-serializes every `CrossPlatformVRInput` `InputActionProperty` (including `MT-176` `palmPositionAction`, `palmRotationAction`, `aimPositionAction`, `aimRotationAction`, `positionAction`, `rotationAction`) and `TrackedPoseDriver` (`ignoreTrackingState = true`, `UpdateAndBeforeRender`) before OpenXR attaches its startup `XrActionSet`; `CrossPlatformVRInput.EnsureInputActionsAndPoseDriver()` never overwrites already-bound `TrackedPoseDriver` actions after `OnEnable()`; `CrossPlatformVRInput` drives a zero-GC `InputDevices.GetDeviceAtXRNode(handNode)` (`CommonUsages.devicePosition` / `deviceRotation`) and `XRHandSubsystem` wrist-pose fallback in `Update()` + `Application.onBeforeRender` so `LeftHand Controller` & `RightHand Controller` (`TacticalGloveVisual`) track from Frame 1 of `LaunchGateScreen.SoloOrMultiplayer`; and `XRFloorHeightGuard` never pushes `XROrigin.transform.position` horizontally (`X`/`Z`) in Pure MR. * **Task:** (1) **Pre-Serialize All OpenXR Actions & `TrackedPoseDriver` Inputs (`CrossPlatformVRInput.cs` + `XROriginSceneHelper.cs` + `MainGameplaySceneBuilder.cs`):** Update `CrossPlatformVRInput.ConfigureDefaultSerializedActions()` and `XROriginSceneHelper.CreateOrReplaceXROrigin(...)` so `LeftHand Controller` and `RightHand Controller` serialize complete bindings for `positionAction`, `rotationAction`, `palmPositionAction`, `palmRotationAction`, `aimPositionAction`, `aimRotationAction`, `trackingStateAction`, grip/trigger/buttons/thumbstick/velocity, AND pre-wire `TrackedPoseDriver.positionInput` / `rotationInput` (`<XRController>{LeftHand}/devicePosition`, `<OculusTouchController>{LeftHand}/devicePosition`, `<MetaQuestTouchPlusController>{LeftHand}/devicePosition` and `{RightHand}` equivalents) with `trackingType = TrackedPoseDriver.TrackingType.RotationAndPosition`, `updateType = TrackedPoseDriver.UpdateType.UpdateAndBeforeRender`, and `ignoreTrackingState = true` (so partial `InputTrackingState` flags on Quest 3S boot never freeze hand transforms). Re-run `MainGameplaySceneBuilder.BuildMainGameplayScene()` so `MainGameplay.unity` serializes the updated `XROrigin` hierarchy cleanly (`0` `!u!115` / `!u!43` scene leaks). (2) **Non-Destructive Runtime `TrackedPoseDriver` Activation & Direct Hardware `XRNode` / `XRHand` Pose Fallback (`CrossPlatformVRInput.cs`):** In `EnsureInputActionsAndPoseDriver()`, if `PoseDriver` already has serialized `positionInput.action` / `rotationInput.action` with `bindings.Count > 0`, do NOT replace or mutate `PoseDriver.positionInput` or `PoseDriver.rotationInput` while `PoseDriver` is enabled — simply enforce `PoseDriver.ignoreTrackingState = true`, enable the existing actions, and set `PoseDriver.enabled = applyLocalPoseFromXR` (if dynamically constructing actions on an unserialized unit-test `GameObject`, toggle `PoseDriver.enabled = false` -> assign `positionInput`/`rotationInput` -> enable actions -> `PoseDriver.enabled = true` so `TrackedPoseDriver` re-binds cleanly with `0` `InvalidOperationException`). Add `Application.onBeforeRender` subscription (`OnEnable`/`OnDisable`) + `SyncHardwareHandLocalPoseFallback()` in `Update()` and `OnBeforeRender()`: when `applyLocalPoseFromXR == true` (and no test pose lock overrides it), if a physical controller at `InputDevices.GetDeviceAtXRNode(handNode)` reports a valid `CommonUsages.devicePosition` / `CommonUsages.deviceRotation` (`isTracked` or non-zero pose) and `(transform.localPosition - nodePos).sqrMagnitude > 0.000001f` or `Quaternion.Angle(transform.localRotation, nodeRot) > 0.1f`, apply `nodePos` / `nodeRot` directly to `transform.localPosition` and `transform.localRotation`; else if `IsUsingBareHandTracking == true` and `XRHandSubsystem` reports a tracked `XRHandJointID.Wrist` pose, apply the tracking-local wrist position/rotation to `transform.localPosition` and `transform.localRotation` so `TacticalGloveVisual` tracks bare hands at the Main Menu even when controllers are asleep. Ensure `TacticalGloveVisual` stays active and visible during `LaunchGateScreen.SoloOrMultiplayer`. (3) **Remove Horizontal `XROrigin` Pushing in Pure MR (`XRFloorHeightGuard.cs`):** Disable horizontal (`X`/`Z`) `XROrigin.transform.position` clamping during `SessionLaunchGateController.IsSpotlightMovementLockActive` (and anywhere in Pure MR `MainGameplay.unity`) so walking physically in the room at the Main Menu never translates `XROrigin` / `TrackablesParent` relative to the real room. (4) **Author `unity/Assets/_Project/Editor/MT189MainMenuHandTrackingAndPoseFallbackQAVerification.cs` (`RunQAGateMT189`):** Verify (a) serialized `MainGameplay.unity` `LeftHand Controller` & `RightHand Controller` have pre-bound `TrackedPoseDriver` (`ignoreTrackingState == true`) and non-empty `palmPositionAction`/`aimPositionAction` bindings; (b) at `LaunchGateScreen.SoloOrMultiplayer` (before NGO `NetworkManager` starts), both `TacticalGloveVisual` glove meshes are active/visible, and disabling `TrackedPoseDriver` actions while feeding simulated `XRNode` controller poses AND bare-hand wrist poses moves both hands `1:1` away from `(-0.26, 1.05, 0.25)` / `(0.26, 1.05, 0.25)` (`< 0.001 m` error); (c) moving `Main Camera` `2.5 m` (`8.2 ft`) horizontally during `LaunchGateScreen.SoloOrMultiplayer` produces `0.000000 m` horizontal `XROrigin.transform.position` shift. * **Verification Gate (`QA Gate MT-189`):** Run `MT189MainMenuHandTrackingAndPoseFallbackQAVerification.RunQAGateMT189`, `RunQAGateMT110` (`4/4`), `RunQAGateMT150`, `RunQAGateMT176`, and `RunQAGateMT185` (`PASS`, `0` errors). Run `python scripts/sync_backlog_to_phases.py` before committing."
+    },
+    {
+      "id": "bl-190",
+      "title": "#### `MT-190` — True Meta-Button Origin Reset: Async On-Device Persistent `ARAnchor` (`TryAddAnchorAsync`/`TrySaveAnchorAsync`), Live `ARPlane` Saved-Room Registration, Host Pod `3.6 ft` View-Cone Recenter & Clean `v0.9.133` APK `[XR Co-Location & Spatial UX AI]`",
+      "category": "XR & Passthrough",
+      "priority": "critical",
+      "effort": "high",
+      "status": "todo",
+      "createdAt": "2026-12-25",
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` Meta Cloud uploads — strictly local on-device Horizon OS storage only, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only, UTF-8 without BOM).* * **Depends On:** `MT-152`, `MT-153`, `MT-161`, `MT-163`, `MT-184`, `MT-189` | **AI Complexity:** High (`Gemini 2.5 Pro High / Thinking`) * **Read First:** `unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs`, `unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs`, `unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs`, `unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs`, `unity/Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs`, `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`, `unity/Assets/_Project/Editor/MT172PureMRFullRegressionQAVerification.cs` * **Single Source of Truth:** Holding the right Meta button on Quest 3 / 3S (`OpenXRSettings.SetAllowRecentering(true)` -> `XR_REFERENCE_SPACE_TYPE_LOCAL_FLOOR`) MUST simultaneously: (A) **sustain the active or saved Meta Space Setup room mapping locked `1:1` to the physical room** (`roomOriginRoot` counter-shifts rigidly on Frame 0 via HMD tracking-local jump delta and refines across a `0.75 s` multi-frame convergence window against an async `ARAnchorManager.TryAddAnchorAsync` + `TrySaveAnchorAsync`/`TryLoadAnchorAsync` native `XrSpace` anchor AND live `ARPlaneManager` floor/wall planes, with `0.000000 m` `XROrigin.transform` mutation so walls, windows, doors, interior passages, furniture occluders, and wall-nestled Mirror / Kiosk / Leaderboard / Guest Pods `P2..P4` remain glued to the real room walls), AND (B) **move the floating Host Pod (`Slot 0` + overhead `lobbyHeroTitleCard`) directly to `3.6 ft` (`1.10 m`) in front of the player's post-reset horizontal HMD view cone** (clearing any prior dragged pod pose, facing `180 deg` toward the player at `3.45 ft` / `1.05 m` height, clamped `>= 1.5 ft` / `0.46 m` inside the mapped room walls and clear of obstacles — or snapping active Launch Gate / Native Space Setup panels `4.4 ft` in front of the new view cone if pressed pre-Lobby). * **Task:** (1) **Enable OpenXR `LOCAL_FLOOR` Recentering & Async On-Device Persistent `ARAnchor` (`QuestProjectConfigurator.cs`, `PassthroughAndDepthBootstrap.cs`, `SpatialAlignmentManager.cs`, `XROriginSceneHelper.cs`):** Call `UnityEngine.XR.OpenXR.OpenXRSettings.SetAllowRecentering(true)` at runtime startup (`SpatialAlignmentManager.OnEnable` & `PassthroughAndDepthBootstrap.Awake`) so Horizon OS attaches `XR_REFERENCE_SPACE_TYPE_LOCAL_FLOOR` and emits recenter updates. Attach/auto-ensure an enabled `ARAnchorManager` on `XROrigin.gameObject` (wired into `SpatialAlignmentManager.arAnchorManager` in `MainGameplay.unity`). Replace unsupported synchronous `AddComponent<ARAnchor>()` / plain `GameObject` pins on Meta OpenXR with `arAnchorManager.TryAddAnchorAsync(new Pose(roomOriginRoot.position, roomOriginRoot.rotation))` (keeping simulated test anchor/plane overrides working synchronously in Editor QA!). When `TryAddAnchorAsync` succeeds on Solo/Host, store the native `ARAnchor` (`LockedAnchorTrackableId = anchor.trackableId`) and invoke `arAnchorManager.TrySaveAnchorAsync(anchor)` (on-device local Horizon OS persistence only), saving the `SerializableGuid.ToString()` into `RoomAnchorProfile.sharedSpatialAnchorUuid` via `RoomProfilePersistence.SaveOrUpdateProfile`. When `SessionLaunchGateController.SelectUseSavedMRProfile()` loads a saved profile, if `sharedSpatialAnchorUuid` is a valid GUID and `arAnchorManager.subsystem != null`, invoke `arAnchorManager.TryLoadAnchorAsync(guid)` to lock `roomOriginRoot` directly to the saved physical room `XrSpace` pose across sessions/reboots. (2) **Keep `ARPlaneManager` Active on `USE SAVED ROOM` & Add Saved-Polygon-to-Live-Meta-Space 2D Registration (`PassthroughAndDepthBootstrap.cs`, `SessionLaunchGateController.cs`, `SpatialAlignmentManager.cs`):** When Solo/Host runs `SelectUseSavedMRProfile()` (or `CompleteAfterMRSpaceSetup`), call `passthroughBootstrap.EnsureSceneTrackableManagers(true)` and keep `ARPlaneManager` enabled (with invisible plane visuals) throughout Lobby & Waves so Horizon OS continuously updates `ARPlane` poses on every Origin Reset. In `SpatialAlignmentManager`, subscribe to `arPlaneManager.trackablesChanged`: as soon as live `Floor` / `WallFace` planes arrive after `SelectUseSavedMRProfile()`, if no loaded native `ARAnchor` lock is active yet, run `TryAlignSavedProfileToLiveMetaSpacePlanes(RoomAnchorProfile profile)` matching the saved `floorPolygonXZ` centroid, floor Y, and principal wall edges/openings against the live Horizon OS `ARPlane` floor boundary and wall normals (evaluating `0/90/180/270 deg` + fine wall-normal yaw candidates scored by polygon boundary & window/door overlap) to align `roomOriginRoot` onto the physical room even if the player booted facing a different wall, then capture `CapturePlaneReferenceLock()` + create/save the async `ARAnchor` lock. (3) **Frame-0 HMD Recenter Jump Compensation + `0.75 s` Multi-Frame Trackable Convergence + Burst Debounce (`SpatialAlignmentManager.cs`):** Track `Main Camera` `Camera Offset`-local `(localPosXZ, localYaw)` and world pose every frame. Trigger Origin Reset handling when EITHER `XRInputSubsystem.trackingOriginUpdated` fires OR `Main Camera` exhibits a discontinuous 1-frame recenter jump (`deltaLocalXZ > 0.18 m` toward `(0,0)` or `|deltaLocalYaw| > 12 deg` toward `0 deg` in a single `<= 0.10 s` frame while `XROrigin.transform` did not move). On Frame 0 of Origin Reset: (a) immediately apply the rigid 2D floor counter-transform `(deltaXZ, deltaYaw)` derived from the HMD's pre- vs. post-reset `Camera Offset`-local pose directly to `roomOriginRoot.SetPositionAndRotation(...)` (`0` `XROrigin.transform` mutation!) so mapped walls/portals never jump while waiting for `ARPlaneManager` to tick; (b) start a `0.75 s` every-frame convergence window (`PostRecenterSettleWindowSeconds = 0.75f`) that refines `roomOriginRoot` against live `ARAnchor` / `ARPlane` poses (`> 0.002 m` / `0.15 deg` precision threshold during settle, coalescing multi-event `trackingOriginUpdated` bursts within `0.35 s` so `OriginResetRealignmentCount` increments cleanly without double-shifting `roomOriginRoot`); (c) fire a dedicated event **`public event Action<Transform> OnOriginResetViewRecenterRequested`** once per coalesced user Origin Reset (after applying the Frame-0 `roomOriginRoot` counter-shift and post-reset HMD pose). (4) **Move Host Pod (`Slot 0` + Hero Title Card) & Active Pre-Lobby Menus Into Player's View Cone on Origin Reset (`LobbyFloatingPodManager.cs`, `SessionLaunchGateController.cs`, `MRNativeSpaceSetupController.cs`):** Keep `WallNestledStationsContainer` (`Shared_FullBody_Mirror`, `ZToken_Unlock_Kiosk`, `Lobby_Door_Leaderboard_Board`, Guest Pods `P2..P4`), `RoomPortalManager`, and `MRRoomBoundaryMeshBuilder.MappedPlayspaceRoot` locked to `roomOriginRoot` on passive drift snaps (`OnRoomOriginRealigned`). Subscribe `LobbyFloatingPodManager` to `SpatialAlignmentManager.OnOriginResetViewRecenterRequested` -> implement **`public bool RecenterHostPodToPlayerViewCone(Transform headOverride = null)`**: when in Lobby (`LobbyHubManager.IsInLobby`) and local player is Solo/Host (`Slot 0` active), clear user-dragged lock on Slot `0` (`_hasUserDraggedPodPose[0] = false`), project post-reset HMD forward onto horizontal XZ (`Vector3.ProjectOnPlane(headTf.forward, Vector3.up).normalized`), place Host Pod `Slot 0` at **`HostPodMRSpawnDistanceMeters` (`1.10 m` / `3.6 ft`) directly in front of the Host's view cone** at `podHeightMeters` (`1.05 m` / `3.45 ft`) rotated `180 deg` to face the Host, clamp `>= 0.46 m` (`1.5 ft`) inside the world-transformed mapped room polygon (`roomOriginRoot.TransformPoint`) and clear of floor obstacles/wall stations, and call `SyncHostPodTitleCardPose()`. Also subscribe `SessionLaunchGateController` and `MRNativeSpaceSetupController` to `OnOriginResetViewRecenterRequested` so pressing Origin Reset while on Launch Gate (`Solo`/`Multiplayer`) or Native Space Setup immediately snaps the active floating menu panel (+ `BootTitleCardInstance` and `SpotlightStandAnchorXZ`) directly into the player's new view cone! (5) **QA Gate `MT-190`, Full Pure-MR Regression & Clean-Cache `v0.9.133` APK Build/Deploy:** Author `unity/Assets/_Project/Editor/MT190OriginResetSavedRoomAndHostPodViewConeQAVerification.cs` (`RunQAGateMT190`) asserting: (a) Lobby Origin Reset after loading `SelectUseSavedMRProfile()`, dragging Host Pod aside, walking `1.68 m` (`5.5 ft`), and turning `+68 deg` (with simulated 3-frame `ARPlane`/`ARAnchor` lag after Frame-0 HMD local zeroing + `3`-event `trackingOriginUpdated` burst) keeps `roomOriginRoot` walls/portals/Mirror/Kiosk at `< 0.002 m` / `< 0.05 deg` world error from Frame 0 through Frame 10 (`0.000000 m` `XROrigin` mutation) AND moves Host Pod `Slot 0` + Hero Title Card to `1.10 m` (`3.6 ft`) directly in front of the Host's new view cone (`<= 2.0 deg` horizontal angle from HMD forward, facing Host `180 deg`, `HasUserDraggedPodPose(0) == false`); (b) Cold-boot `SelectUseSavedMRProfile()` with headset facing `+90 deg` from original scan registers `roomOriginRoot` onto live Meta Space Setup `ARPlane` walls (`< 0.02 m` / `< 0.5 deg` error) with Host Pod in front of gaze; (c) Screen-0 Launch Gate Origin Reset snaps `PanelRootTransform` directly into the new view cone (`<= 2.0 deg`). Register `MT-189` and `MT-190` in `MT172PureMRFullRegressionQAVerification.cs`, bump `project.appVersion` & `PlayerSettings.bundleVersion` to `\"0.9.133\"`, run `python scripts/sync_backlog_to_phases.py`, pass `RunQAGateMT190`, `RunQAGateMT189`, `RunQAGateMT161`, `RunQAGateMT163`, `RunQAGateMT172`, `ChaosAuditRunner.RunQAGateMT139`, `QuestBudgetAuditor.RunQuestBudgetAudit`, and `RunQAGateMT110` (`4/4`), compile clean-cache single-scene ARM64 Vulkan `builds/BoardToDeathMR.apk` (`v0.9.133`, `OculusQuestFeature Android == 0`, `stripEngineCode == false`, `m_MSAA: 2`), and deploy via `scripts/deploy-quests.ps1` if Quest 3S headsets (`192.168.1.214`, `192.168.1.216`) are online. * **Verification Gate (`QA Gate MT-190`):** Direct3D12 `RunQAGateMT190`, `RunQAGateMT189`, `RunQAGateMT161`, `RunQAGateMT163`, `RunQAGateMT172`, `RunQAGateMT110` (`4/4`), and clean-cache `v0.9.133` `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` pass. Run `python scripts/sync_backlog_to_phases.py` before final commit."
     }
   ],
   "sfxStudio": {
@@ -11849,9 +11883,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-25 11:30:24"
+      "lastScannedAt": "2026-12-25 22:09:55"
     },
-    "lastScannedAt": "2026-12-25 11:30:24"
+    "lastScannedAt": "2026-12-25 22:09:55"
   },
   "musicManager": {
     "catalog": [
@@ -11936,5 +11970,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-25T12:43:04-05:00"
+  "lastUpdated": "2026-12-25T21:50:22-05:00"
 }
