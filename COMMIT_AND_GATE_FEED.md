@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T08:38:32-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `963f06ac00cff442440ab4d6f5578cf37af9c4ad`
+- **Generated:** `2026-12-26T08:40:47-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `71d0219d4afd11cb883b085c6081239c667cd095`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `71d0219` — chore(qa): mark bl-24 done after live 2-headset Quest 3S v0.9.134 deploy, meminfo & logcat pass
+- **Commit SHA:** `71d0219d4afd11cb883b085c6081239c667cd095`
+- **Timestamp:** `2026-12-26T08:40:43-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+```
 
 ### `963f06a` — chore(qa): record live 2-headset Quest 3S v0.9.134 deploy, meminfo & logcat telemetry on bl-24
 - **Commit SHA:** `963f06ac00cff442440ab4d6f5578cf37af9c4ad`
@@ -632,20 +642,5 @@
  .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  36 +-
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |  78 ++++
  8 files changed, 856 insertions(+), 43 deletions(-)
-```
-
-### `933c9b1` — fix(shaders): MT-178 premultiplied passthrough floor shadow alpha & doorway mist alpha preservation
-- **Commit SHA:** `933c9b1cffcf58beb5e12f0de7544d44a20e2bf5`
-- **Timestamp:** `2026-12-25T11:44:46-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  15 +-
- ...ssthroughSoftShadowsAndFloorAOQAVerification.cs |  26 +-
- ...8PremultipliedPassthroughAlphaQAVerification.cs | 373 +++++++++++++++++++++
- ...ultipliedPassthroughAlphaQAVerification.cs.meta |   2 +
- .../Shaders/MRPassthroughFloorShadowCatcher.shader |   7 +-
- .../_Project/Shaders/PortalVistaStencilFog.shader  |   2 +-
- 6 files changed, 403 insertions(+), 22 deletions(-)
 ```
 
