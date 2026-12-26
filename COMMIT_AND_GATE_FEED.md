@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T15:41:47-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5fb850628a2dc16d5c3eb27e99fa89acd83c46fa`
+- **Generated:** `2026-12-26T16:20:56-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3e767e498f7c29368c1b0876b1534d256d7e0782`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3e767e4` — feat(ui): MT-208 3D mesh-surface button highlight dots & parallax-free cylinder callouts on Quest 3 Touch Plus
+- **Commit SHA:** `3e767e498f7c29368c1b0876b1534d256d7e0782`
+- **Timestamp:** `2026-12-26T16:20:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ ...lusExactButtonCalloutAlignmentQAVerification.cs | 753 +++++++++++++++++++++
+ ...actButtonCalloutAlignmentQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 394 ++++++++---
+ 4 files changed, 1048 insertions(+), 109 deletions(-)
+```
 
 ### `5fb8506` — feat(mt-207): enable BOUNDARYLESS_APP manifest, purge roomscale clamps & extract full multi-zone ARMesh union
 - **Commit SHA:** `5fb850628a2dc16d5c3eb27e99fa89acd83c46fa`
@@ -314,15 +327,5 @@
  .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   456 +-
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |    14 +-
  15 files changed, 11238 insertions(+), 9989 deletions(-)
-```
-
-### `ff20f02` — docs(gdd): add Section 9.1 Rule 5 inline Markdown copy-box isolation
-- **Commit SHA:** `ff20f02c452814521b30085916464b87687034f0`
-- **Timestamp:** `2026-12-26T08:42:53-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md | 1 +
- 1 file changed, 1 insertion(+)
 ```
 

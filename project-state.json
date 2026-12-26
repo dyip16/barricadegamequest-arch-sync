@@ -5066,7 +5066,7 @@
     {
       "id": 6,
       "name": "Phase 6: Multi-Headset Playtesting & Optimization",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p6-1",
@@ -5360,7 +5360,7 @@
           "id": "p6-4",
           "title": "MR Waist Toolbelt Free-Slot Holstering, Ergonomics & Unified Weapon System",
           "agent": "xr-net",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p6-4a",
@@ -5472,7 +5472,7 @@
               "title": "[bl-208] MT-208 — True 3D Mesh-Surface Button Highlight Dots & Parallax-Free 3D Yellow Callout Lines on controller_quest3_touch.fbx (? CONTROLS Menu)",
               "timestamp": "2026-12-26",
               "agent": "xr-net",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -8331,7 +8331,7 @@
       "category": "UI",
       "priority": "high",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-26",
       "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build in `bl-208`, keep `m_AllowPostProcessAlphaOutput == 0`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only under `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`).*\n> *Read First (max 3 files):*\n> 1. `unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (`CreateCloseableControllerHelpPopup`, `quest3TouchControllerPrefab` `Assets/_Project/Art/Models/UI/controller_quest3_touch.fbx`)\n> 2. `unity/Assets/_Project/Editor/MT68OfficialControllerMeshesQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification.cs`\n> *Scope & Deliverables:*\n> - **A. Exact Vertex/Sub-Mesh Anchored 3D Button Highlights on `controller_quest3_touch.fbx`:** Inspect the actual 3D mesh geometry, sub-meshes, and local vertex coordinates of the Right (`+X`) Touch Plus controller instance (`Assets/_Project/Art/Models/UI/controller_quest3_touch.fbx`) inside `CreateCloseableControllerHelpPopup`. Measure and bind exact controller-local 3D surface anchor points for all 4 labeled controls: **(1) Thumbstick top cap center**, **(2) `A` / `B` face buttons midpoint**, **(3) Front Index Trigger finger pad**, and **(4) Inner Side Grip squeeze button** (tilting/yawing the Right controller slightly inward/upward if needed so all 4 physical controls — top faceplate thumbstick + A/B, front index trigger, and inner left-facing side grip — are simultaneously unobstructed and visible to the viewer).\n> - **B. Parallax-Free 3D Highlight Rings/Dots & True 3D Yellow Leader Cylinders:** Place a crisp, self-lit yellow 3D highlight dot/ring directly at each button's exact transformed 3D surface position (`popupRoot.InverseTransformPoint(rightControllerMeshTf.TransformPoint(localButtonSurfacePt))`) and build each yellow leader line as a true 3D cylinder/rod running in 3D space from that button's surface highlight dot straight to the left leading edge of its corresponding text label (`THUMBSTICK`, `A / B BUTTONS`, `INDEX TRIGGER`, `SIDE GRIP`). Because the highlight dot sits physically on the 3D button cap and the 3D rod terminates on that dot, stereo parallax cannot shift the highlight off the button from any viewing angle.\n> - **C. New Direct3D12 Multi-Angle QA Gate (`MT-208`):** Create `Assets/_Project/Editor/MT208TouchPlusExactButtonCalloutAlignmentQAVerification.cs` (`RunQAGateMT208()`) verifying: (1) each of the 4 yellow highlight dots/line tips lies within `<= 0.25 in` (`<= 0.006 m`) in true 3D world space of the actual `controller_quest3_touch.fbx` vertex cluster for Thumbstick, A/B buttons, Index Trigger, and Side Grip (`0` line-through-shell occlusion), and (2) rendering Direct3D12 close-up PNG proofs from **3 distinct camera angles** (dead-center front, `+28 deg` right-eye oblique, and `-28 deg` left-eye oblique) to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\` verifying zero parallax misalignment across all 4 buttons.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, explicit `-quit`):* `RunQAGateMT208()`, `MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification.RunQAGateMT203()`, and `MT68OfficialControllerMeshesQAVerification.RunQAGateMT68()`. Commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
     },
