@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T22:53:57-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b208e140859d147587685cbe548272ae0f529a3d`
+- **Generated:** `2026-12-25T23:22:50-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `f0cd98be23aaa485e69810caa67a07a2509d0c38`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -31,6 +31,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `f0cd98b` — chore(backlog): seed bite-sized MT-191 builder hardening, MT-192 world-zero XROrigin recenter & MT-193 clean v0.9.134 APK
+- **Commit SHA:** `f0cd98be23aaa485e69810caa67a07a2509d0c38`
+- **Timestamp:** `2026-12-25T23:22:46-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 61 +++++++++++++++++++++++++++++++++++----
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 57 insertions(+), 6 deletions(-)
+```
 
 ### `b208e14` — chore(arch-sync): mirror docs/MASTER_GDD.md to public architect sync repo
 - **Commit SHA:** `b208e140859d147587685cbe548272ae0f529a3d`
@@ -690,16 +701,5 @@
  .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |  31 +--
  .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |   4 +-
  20 files changed, 498 insertions(+), 424 deletions(-)
-```
-
-### `7af359b` — chore(backlog): seed and sync MT-177..MT-187 Pure-MR polish & sight-in v2 tickets
-- **Commit SHA:** `7af359b6db56f35cec30965d672012d9ec2da998`
-- **Timestamp:** `2026-12-25T11:00:09-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .agent/rules/windows-report-links.md |  4 ++--
- docs/project-state.json              | 45 ++++++++++++++++++++++--------------
- 2 files changed, 30 insertions(+), 19 deletions(-)
 ```
 
