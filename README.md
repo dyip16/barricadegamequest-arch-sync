@@ -8,10 +8,15 @@ This public repository is an **automated read-only specification and status mirr
 ## Synchronized Artifact Index
 | File | Purpose |
 | :--- | :--- |
+| `MASTER_GDD.md` | Exact lockstep copy of `docs/MASTER_GDD.md` — Pure Passthrough MR Game Design Spec, **Section `9` Dual-Agent Governance Contract** (Gemini Macro-Architect vs. Antigravity Discrete Executor), and **Section `9.1` Gemini Architect System Instructions**. |
 | `LATEST_CODEBASE_AND_SCENE_SPEC.md` | Complete ProjectSettings, Packages, URP/OpenXR matrix, Section `2.2` Cross-Script Dependency, Event Bus & QA Gate Blast-Radius Index, all `.cs` API/NGO contracts, shader states, ScriptableObjects, prefabs, and `MainGameplay.unity` + `DevRoom.unity` hierarchies. |
 | `COMMIT_AND_GATE_FEED.md` | Rolling newest-first feed of the last 20 parent commits (`git diff-tree --stat`) + live working-tree summary. |
 | `PENDING_ANTIGRAVITY_PROPOSAL.md` | Verbatim latest QA Gate verification report or pending "Needs My Approval" architectural proposal. |
 | `project-state.json` | Exact lockstep copy of `docs/project-state.json` powering the Project Management Dashboard. |
 
-- **Last Synced:** `2026-12-25T22:36:17-05:00`
-- **Parent Commit:** `10fbb14ee0d08777716f59ef544a6b8bc7f0e203`
+## Architect Onboarding & Governance Entry Point
+1. **Role Split & Charter:** Read `MASTER_GDD.md` **Section `9` & `9.1`** first on every new Gemini Architect session to load the Macro-Architect vs. Discrete-Executor contract and platform invariants.
+2. **Blast-Radius & Regression Selection:** Query `LATEST_CODEBASE_AND_SCENE_SPEC.md` **Section `2.2.1`** (Runtime Script Blast-Radius & QA Coverage Matrix) and **Section `2.2.2`** (C# Event Bus & Subscriber Map) before authoring any discrete ticket for Antigravity.
+
+- **Last Synced:** `2026-12-25T22:53:50-05:00`
+- **Parent Commit:** `b208e140859d147587685cbe548272ae0f529a3d`

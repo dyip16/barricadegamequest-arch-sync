@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T22:36:17-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `10fbb14ee0d08777716f59ef544a6b8bc7f0e203`
+- **Generated:** `2026-12-25T22:53:50-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b208e140859d147587685cbe548272ae0f529a3d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -31,6 +31,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b208e14` — chore(arch-sync): mirror docs/MASTER_GDD.md to public architect sync repo
+- **Commit SHA:** `b208e140859d147587685cbe548272ae0f529a3d`
+- **Timestamp:** `2026-12-25T22:53:46-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ scripts/sync-gemini-spec.ps1 | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+```
 
 ### `10fbb14` — chore(arch-sync): add cross-script dependency & QA coverage index and GDD Gemini Architect contract
 - **Commit SHA:** `10fbb14ee0d08777716f59ef544a6b8bc7f0e203`
@@ -691,16 +701,5 @@
  .agent/rules/windows-report-links.md |  4 ++--
  docs/project-state.json              | 45 ++++++++++++++++++++++--------------
  2 files changed, 30 insertions(+), 19 deletions(-)
-```
-
-### `e00b9c8` — chore(backlog): install Windows link-safety rule & seed MT-178..MT-186 AAA MR graphics/gameplay fix batch
-- **Commit SHA:** `e00b9c8fb16e09cfbab4a1cc051cd1f0beb0d4db`
-- **Timestamp:** `2026-12-25T09:05:15-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .agent/rules/windows-report-links.md |  5 ++
- docs/project-state.json              | 94 +++++++++++++++++++++++++++++++++++-
- 2 files changed, 97 insertions(+), 2 deletions(-)
 ```
 
