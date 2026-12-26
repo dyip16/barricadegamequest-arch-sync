@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T13:04:18-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7cc13205406522d8517cd61a88dad57b90eb6fb1`
+- **Generated:** `2026-12-26T13:13:57-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `4191ef15c884bcb2d489d9e275481412fd247e9a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `4191ef1` — release(mt-201): bump v0.9.137, build clean-cache Quest APK & deploy to Quest 3S
+- **Commit SHA:** `4191ef15c884bcb2d489d9e275481412fd247e9a`
+- **Timestamp:** `2026-12-26T13:13:53-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                     | 9 +++++----
+ unity/ProjectSettings/ProjectSettings.asset | 2 +-
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+```
 
 ### `7cc1320` — fix(mt-200): purge unmanaged ARAnchor dummies, gate stale XrSpace poses & verify Horizon OS native recenter
 - **Commit SHA:** `7cc13205406522d8517cd61a88dad57b90eb6fb1`
@@ -281,16 +292,5 @@
 ```text
  scripts/sync-gemini-spec.ps1 | 17 ++++++++++++++++-
  1 file changed, 16 insertions(+), 1 deletion(-)
-```
-
-### `10fbb14` — chore(arch-sync): add cross-script dependency & QA coverage index and GDD Gemini Architect contract
-- **Commit SHA:** `10fbb14ee0d08777716f59ef544a6b8bc7f0e203`
-- **Timestamp:** `2026-12-25T22:35:50-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md           |  49 ++-
- scripts/sync-gemini-spec.ps1 | 732 +++++++++++++++++++++++++++++++++++++++----
- 2 files changed, 726 insertions(+), 55 deletions(-)
 ```
 

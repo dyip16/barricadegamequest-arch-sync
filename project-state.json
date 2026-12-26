@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-26",
-    "appVersion": "0.9.136",
+    "appVersion": "0.9.137",
     "dashboardVersion": "1.5.0",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6174,7 +6174,7 @@
               "title": "[bl-201] MT-201 — Build & Deploy Clean-Tree v0.9.137 Quest 3 / 3S Release APK With MT-200 Horizon OS Origin-Reset Fix",
               "timestamp": "2026-12-26",
               "agent": "devops",
-              "status": "todo"
+              "status": "done"
             }
           ],
           "timestamp": "2026-12-20 22:30",
@@ -8196,9 +8196,10 @@
       "category": "DevOps",
       "priority": "critical",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-26",
-      "notes": "> *Rules: Wait for any external `Unity.exe` build lock to clear before launching Unity. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 3 files):*\n> 1. `unity/Assets/_Project/Editor/MT200HorizonOSNativeTrackableRecenterQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 3. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Pre-APK Gate & Budget Check:** Run `RunQAGateMT200()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a single clean Direct3D12 invocation with explicit exit.\n> - **B. Build & Live Wireless ADB Deploy `v0.9.137`:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.137`, build `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are online over ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+      "notes": "> *Rules: Wait for any external `Unity.exe` build lock to clear before launching Unity. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 3 files):*\n> 1. `unity/Assets/_Project/Editor/MT200HorizonOSNativeTrackableRecenterQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 3. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Pre-APK Gate & Budget Check:** Run `RunQAGateMT200()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a single clean Direct3D12 invocation with explicit exit.\n> - **B. Build & Live Wireless ADB Deploy `v0.9.137`:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.137`, build `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are online over ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`.",
+      "verificationSummary": "PASS (2026-12-26): Direct3D12 RunQAGateMT200 3/3 PASS (0.000 in / 0.0000 deg, 0 unmanaged ARAnchors), RunQAGateMT110 4/4 PASS (stripEngineCode=False, OculusQuestFeature=0), QuestBudgetAuditor 81 FBXs (OverBudget=0, MissingMats=0). Built clean-cache v0.9.137 ARM64 Vulkan APK (124,283,889 bytes, SHA-256 DCDF721F2AD6E0D2A698BB7129BEECC1211B893DD822F6D89450BE4E423920C0) and deployed via scripts/deploy-quests.ps1 to Quest 3S 3487C10J1V01VB (versionName=0.9.137)."
     }
   ],
   "sfxStudio": {
