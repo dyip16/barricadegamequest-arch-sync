@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T15:10:27-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0bfa722ba3347f48042994915cb25fe570626968`
+- **Generated:** `2026-12-26T15:24:06-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5a396fdeecc77b5adf1b5817e4596c767a60697a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5a396fd` — chore(backlog): seed MT-207 boundaryless whole-home MR, MT-208 3D Touch callouts & MT-209 v0.9.139 APK
+- **Commit SHA:** `5a396fdeecc77b5adf1b5817e4596c767a60697a`
+- **Timestamp:** `2026-12-26T15:24:02-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 59 ++++++++++++++++++++++++++++++++++++---
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 56 insertions(+), 5 deletions(-)
+```
 
 ### `0bfa722` — release(mt-206): pass full MT-202..MT-205 regression, bump v0.9.138 & deploy Quest 3S APK
 - **Commit SHA:** `0bfa722ba3347f48042994915cb25fe570626968`
@@ -290,16 +301,6 @@
 ### `71d0219` — chore(qa): mark bl-24 done after live 2-headset Quest 3S v0.9.134 deploy, meminfo & logcat pass
 - **Commit SHA:** `71d0219d4afd11cb883b085c6081239c667cd095`
 - **Timestamp:** `2026-12-26T08:40:43-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-```
-
-### `963f06a` — chore(qa): record live 2-headset Quest 3S v0.9.134 deploy, meminfo & logcat telemetry on bl-24
-- **Commit SHA:** `963f06ac00cff442440ab4d6f5578cf37af9c4ad`
-- **Timestamp:** `2026-12-26T08:38:21-05:00`
 - **Author:** `dyip16`
 - **Diff Stat (`git diff-tree --stat`):**
 ```text

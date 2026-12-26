@@ -3516,7 +3516,7 @@
     {
       "id": 1,
       "name": "Phase 1: Co-Located MR Foundation, Anchors & Dev Testing",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p1-1",
@@ -3665,7 +3665,7 @@
           "id": "p1-4",
           "title": "Dual-Mode Spatial Sync (Online Shared Anchors + Offline 2-Point Tap)",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p1-4a",
@@ -3736,6 +3736,13 @@
               "timestamp": "2026-12-26",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-207",
+              "title": "[bl-207] MT-207 — True Boundaryless Whole-Home MR: com.oculus.feature.BOUNDARYLESS_APP Manifest, Zero Roomscale Head/Origin Clamps & Full Quest Environmental Mesh Playspace Across Lobby & Waves",
+              "timestamp": "2026-12-26",
+              "agent": "xr-net",
+              "status": "todo"
             }
           ]
         },
@@ -5059,7 +5066,7 @@
     {
       "id": 6,
       "name": "Phase 6: Multi-Headset Playtesting & Optimization",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p6-1",
@@ -5353,7 +5360,7 @@
           "id": "p6-4",
           "title": "MR Waist Toolbelt Free-Slot Holstering, Ergonomics & Unified Weapon System",
           "agent": "xr-net",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p6-4a",
@@ -5459,6 +5466,13 @@
               "timestamp": "2026-12-26",
               "agent": "xr-net",
               "status": "done"
+            },
+            {
+              "id": "bl-208",
+              "title": "[bl-208] MT-208 — True 3D Mesh-Surface Button Highlight Dots & Parallax-Free 3D Yellow Callout Lines on controller_quest3_touch.fbx (? CONTROLS Menu)",
+              "timestamp": "2026-12-26",
+              "agent": "xr-net",
+              "status": "todo"
             }
           ]
         },
@@ -6210,6 +6224,13 @@
               "timestamp": "2026-12-26",
               "agent": "devops",
               "status": "done"
+            },
+            {
+              "id": "bl-209",
+              "title": "[bl-209] MT-209 — Post-Build APK AndroidManifest.xml BOUNDARYLESS_APP Audit, Full Regression Sweep & Clean-Tree v0.9.139 Release APK Deploy",
+              "timestamp": "2026-12-26",
+              "agent": "devops",
+              "status": "todo"
             }
           ],
           "timestamp": "2026-12-20 22:30",
@@ -8291,6 +8312,36 @@
       "notes": "> *Rules: Wait for any external `Unity.exe` lock to clear before running. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 6 files):*\n> 1. `unity/Assets/_Project/Editor/MT202BootVoidPortalBlackoutAndEditMRAlignmentLockQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/MT204SlimWindowFramesDistantTreesAndFourSidedZombiesQAVerification.cs`\n> 4. `unity/Assets/_Project/Editor/MT205ErgonomicFlashlightAndFlyingNailProjectileQAVerification.cs`\n> 5. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 6. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Combined Single-Process Regression & Budget Gate:** Run `RunQAGateMT202()`, `RunQAGateMT203()`, `RunQAGateMT204()`, `RunQAGateMT205()`, `MT200HorizonOSNativeTrackableRecenterQAVerification.RunQAGateMT200()`, `MT172PureMRFullRegressionQAVerification.RunQAGateMT172()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a clean Direct3D12 batch with explicit `-quit` / `EditorApplication.Exit` (`0` hung `Unity.exe`).\n> - **B. Build & Wireless ADB Deploy `v0.9.138`:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.138`, compile `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are online over ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`.",
       "completedAt": "2026-12-26",
       "verificationSummary": "PASS (2026-12-26): Single-process Direct3D12 RunQAGateMT206 8/8 GATES PASSED (MT-202 2/2, MT-203 2/2, MT-204 3/3, MT-205 3/3, MT-200 3/3, MT-172 5/5, MT-110 4/4, QuestBudgetAuditor 81 FBXs OverBudget=0 MissingMats=0); clean-cache v0.9.138 APK built (124,372,257 bytes, SHA-256 60A5441A34D26471EDD03DFF734B0565C41DECEC750EFEB98D8A779A11905940) and deployed to Quest 3S 3487C10J1V01VB (versionName=0.9.138)."
+    },
+    {
+      "id": "bl-207",
+      "title": "#### `MT-207` — True Boundaryless Whole-Home MR: `com.oculus.feature.BOUNDARYLESS_APP` Manifest, Zero Roomscale Head/Origin Clamps & Full Quest Environmental Mesh Playspace Across Lobby & Waves `[XR Platform & Playspace AI]`",
+      "category": "XR",
+      "priority": "critical",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build in `bl-207`, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 7 files):*\n> 1. `unity/Assets/_Project/Editor/QuestAndroidManifestPostProcessor.cs` (`InjectQuestPermissionsIntoManifestXml`, `PassthroughFeature`, `UseScenePermission`, `UseAnchorApiPermission`)\n> 2. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs` & `MT140MetaOpenXR211AndBoundaryQAVerification.cs` & `MT110QuestLevel0SerializationQAVerification.cs` (`BoundaryVisibilityFeature` vs Meta `BOUNDARYLESS_APP` mutual-exclusivity check)\n> 3. `unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (`MaxExtractedRooms`, `TryExtractMultiRoomProfileFromQuestScan`, `ExtractFloorsFromRawMeshes`, `RequestGuardianBoundaryVisibility`, `OnApplicationPause`, `ArMeshManager`)\n> 4. `unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (`BuildFromProfile`, `CompileMRMultiRoomFloorplan`, `ContainsPointXZ`, `IsPointInsideAnyMappedCellXZ`)\n> 5. `unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs` (`lobbyHeadClampBoundsHalfXZ`, `lobbyTeleportBoundsHalfXZ`, `SyncEnvironmentForCurrentState`)\n> 6. `unity/Assets/_Project/Scripts/XR/HeadClipFadeBlocker.cs` (`enforceExteriorHeadBlackout`, `ShouldBypassBlackoutForMR`, `StepHeadCheck`)\n> 7. `unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` & `MRNativeSpaceSetupController.cs` (`OnApplicationPause`, `OnApplicationFocus` stability)\n> *Scope & Deliverables:*\n> - **A. Declare Horizon OS `com.oculus.feature.BOUNDARYLESS_APP` & Resolve `BoundaryVisibilityFeature` Mutual Exclusivity (`QuestAndroidManifestPostProcessor`, `QuestProjectConfigurator`, `PassthroughAndDepthBootstrap`):**\n>   1. Add `public const string BoundarylessAppFeature = \"com.oculus.feature.BOUNDARYLESS_APP\"` to `QuestAndroidManifestPostProcessor` and inject `<uses-feature android:name=\"com.oculus.feature.BOUNDARYLESS_APP\" android:required=\"true\" />` (and strip any deprecated `com.oculus.feature.CONTEXTUAL_BOUNDARYLESS_APP` tag if injected by any package) in `InjectQuestPermissionsIntoManifestXml` so Horizon OS runs the standalone APK in true OS-wide Boundaryless Mixed Reality mode (zero Roomscale Guardian cage interruption, pause, or virtual-world wipe when walking outside the old roomscale boundary).\n>   2. Per Meta Horizon OS documentation (`Boundaryless` and `XR_META_boundary_visibility` Contextual-Boundaryless are mutually exclusive), inspect `Packages/com.unity.xr.meta-openxr` `BoundaryVisibilityFeature`: ensure `BoundaryVisibilityFeature` neither strips `BOUNDARYLESS_APP` nor triggers conflicting `xrRequestBoundaryVisibilityMETA` runtime calls on Android when `BOUNDARYLESS_APP` is active (update `QuestProjectConfigurator`, `PassthroughAndDepthBootstrap.RequestGuardianBoundaryVisibility`, `MT-110`, and `MT-140` in lockstep).\n> - **B. Purge All Legacy Single-Room / Box Head & `XROrigin` Clamps in Pure MR (`MainGameplayMatchController`, `HeadClipFadeBlocker`, `VRDevRoomTeleporter`, `LobbyFloatingPodManager`):**\n>   1. Audit and eliminate ANY logic in `MainGameplayMatchController` (`lobbyHeadClampBoundsHalfXZ`, `lobbyTeleportBoundsHalfXZ`), `VRDevRoomTeleporter`, `LobbyInteractivePanelsController`, or `HeadClipFadeBlocker` that clamps player head movement, pushes `XROrigin.transform`, fades to black, or hides/resets Lobby pods when the player physically walks `15 ft-45 ft` across multiple rooms or outside an initial room rectangle.\n>   2. Ensure `OnApplicationPause` / `OnApplicationFocus` in `PassthroughAndDepthBootstrap`, `SpatialAlignmentManager`, and `MRNativeSpaceSetupController` never tears down, clears, or re-rotates the active Lobby or Wave room layout when focus briefly flickers on Horizon OS.\n> - **C. Full Quest Environmental Mesh (`ARMeshManager` + Multi-Room `ARPlane` Union) as the True Playable Boundary in Lobby & Waves (`PassthroughAndDepthBootstrap`, `MRRoomBoundaryMeshBuilder`):**\n>   1. Upgrade `PassthroughAndDepthBootstrap.TryExtractMultiRoomProfileFromQuestScan` / `ExtractFloorsFromRawMeshes` (`MaxExtractedRooms` `6 -> 16`) so when `ARMeshManager` environmental mesh data (and/or multi-room `ARPlane` surfaces) are present, the **entire connected Quest environmental mesh footprint** across all scanned rooms, hallways, and extensions is extracted into `RoomAnchorProfile` (never cropped to a single primary room box or `DefaultQuickBox`).\n>   2. Ensure `MRRoomBoundaryMeshBuilder.BuildFromProfile` and `CompileMRMultiRoomFloorplan` treat the full multi-room environmental mesh union as the playable interior boundary for BOTH the MR Lobby and Wave Gameplay (placing perimeter portals on true outer mesh boundary walls, interior passages between connected mesh zones, and allowing players to walk freely everywhere inside the full scanned Quest environmental mesh with `0` Lobby or Gameplay breakdown).\n> - **D. New Direct3D12 QA Gate (`MT-207`):** Create `Assets/_Project/Editor/MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification.cs` (`RunQAGateMT207()`) verifying: (1) `InjectQuestPermissionsIntoManifestXml` emits `<uses-feature android:name=\"com.oculus.feature.BOUNDARYLESS_APP\" android:required=\"true\" />` alongside `PASSTHROUGH`, `USE_SCENE`, and `USE_ANCHOR_API` with `0` `CONTEXTUAL_BOUNDARYLESS_APP` tags; (2) feeding a sprawling 3-zone / `38 ft x 28 ft` L-shaped `ARMesh` environmental scan extracts the full multi-zone footprint (`> 95%` floor area coverage) into `RoomAnchorProfile` and `MRRoomBoundaryMeshBuilder`; and (3) physically walking the player HMD `22 ft` outside the old `5.42 m x 4.72 m` `lobbyHeadClampBoundsHalfXZ` box (and firing `OnApplicationFocus(false -> true)`) in both Lobby and Wave 1 causes `0.000 m` `XROrigin` drift, `0.0` `HeadClipFadeBlocker` fade alpha, and fully intact Lobby pods, portals, and belt tools.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, explicit `-quit`):* `RunQAGateMT207()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()`, `MT140MetaOpenXR211AndBoundaryQAVerification.RunQAGateMT140()`, `MT200HorizonOSNativeTrackableRecenterQAVerification.RunQAGateMT200()`, and `MT202BootVoidPortalBlackoutAndEditMRAlignmentLockQAVerification.RunQAGateMT202()`. Commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-208",
+      "title": "#### `MT-208` — True 3D Mesh-Surface Button Highlight Dots & Parallax-Free 3D Yellow Callout Lines on `controller_quest3_touch.fbx` (`? CONTROLS` Menu) `[UI & 3D Ergonomics AI]`",
+      "category": "UI",
+      "priority": "high",
+      "effort": "small",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build in `bl-208`, keep `m_AllowPostProcessAlphaOutput == 0`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only under `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`).*\n> *Read First (max 3 files):*\n> 1. `unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (`CreateCloseableControllerHelpPopup`, `quest3TouchControllerPrefab` `Assets/_Project/Art/Models/UI/controller_quest3_touch.fbx`)\n> 2. `unity/Assets/_Project/Editor/MT68OfficialControllerMeshesQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification.cs`\n> *Scope & Deliverables:*\n> - **A. Exact Vertex/Sub-Mesh Anchored 3D Button Highlights on `controller_quest3_touch.fbx`:** Inspect the actual 3D mesh geometry, sub-meshes, and local vertex coordinates of the Right (`+X`) Touch Plus controller instance (`Assets/_Project/Art/Models/UI/controller_quest3_touch.fbx`) inside `CreateCloseableControllerHelpPopup`. Measure and bind exact controller-local 3D surface anchor points for all 4 labeled controls: **(1) Thumbstick top cap center**, **(2) `A` / `B` face buttons midpoint**, **(3) Front Index Trigger finger pad**, and **(4) Inner Side Grip squeeze button** (tilting/yawing the Right controller slightly inward/upward if needed so all 4 physical controls — top faceplate thumbstick + A/B, front index trigger, and inner left-facing side grip — are simultaneously unobstructed and visible to the viewer).\n> - **B. Parallax-Free 3D Highlight Rings/Dots & True 3D Yellow Leader Cylinders:** Place a crisp, self-lit yellow 3D highlight dot/ring directly at each button's exact transformed 3D surface position (`popupRoot.InverseTransformPoint(rightControllerMeshTf.TransformPoint(localButtonSurfacePt))`) and build each yellow leader line as a true 3D cylinder/rod running in 3D space from that button's surface highlight dot straight to the left leading edge of its corresponding text label (`THUMBSTICK`, `A / B BUTTONS`, `INDEX TRIGGER`, `SIDE GRIP`). Because the highlight dot sits physically on the 3D button cap and the 3D rod terminates on that dot, stereo parallax cannot shift the highlight off the button from any viewing angle.\n> - **C. New Direct3D12 Multi-Angle QA Gate (`MT-208`):** Create `Assets/_Project/Editor/MT208TouchPlusExactButtonCalloutAlignmentQAVerification.cs` (`RunQAGateMT208()`) verifying: (1) each of the 4 yellow highlight dots/line tips lies within `<= 0.25 in` (`<= 0.006 m`) in true 3D world space of the actual `controller_quest3_touch.fbx` vertex cluster for Thumbstick, A/B buttons, Index Trigger, and Side Grip (`0` line-through-shell occlusion), and (2) rendering Direct3D12 close-up PNG proofs from **3 distinct camera angles** (dead-center front, `+28 deg` right-eye oblique, and `-28 deg` left-eye oblique) to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\` verifying zero parallax misalignment across all 4 buttons.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, explicit `-quit`):* `RunQAGateMT208()`, `MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification.RunQAGateMT203()`, and `MT68OfficialControllerMeshesQAVerification.RunQAGateMT68()`. Commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-209",
+      "title": "#### `MT-209` — Post-Build APK `AndroidManifest.xml` `BOUNDARYLESS_APP` Audit, Full Regression Sweep & Clean-Tree `v0.9.139` Release APK Deploy `[XR Release & QA AI]`",
+      "category": "DevOps",
+      "priority": "critical",
+      "effort": "small",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Wait for any external `Unity.exe` lock to clear before running. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 5 files):*\n> 1. `unity/Assets/_Project/Editor/MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT208TouchPlusExactButtonCalloutAlignmentQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/QuestAndroidManifestPostProcessor.cs`\n> 4. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 5. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Combined Single-Process Regression & Budget Gate:** Run `RunQAGateMT207()`, `RunQAGateMT208()`, `MT206FullRegressionAndBudgetQAVerification` (all `MT-200`..`MT-205` gates), `MT140MetaOpenXR211AndBoundaryQAVerification.RunQAGateMT140()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()`, and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a clean Direct3D12 batch with explicit exit.\n> - **B. Build `v0.9.139` APK & Inspect Compiled APK Binary Manifest:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.139`, compile `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, and use Android SDK `apkanalyzer.bat manifest print` (or `aapt`/`aapt2 dump badging` under `E:\\DevTools\\Unity\\Editors\\6000.3.30f1\\Editor\\Data\\PlaybackEngines\\AndroidPlayer\\SDK\\`) on the **actual compiled `BoardToDeathMR.apk`** to confirm `com.oculus.feature.BOUNDARYLESS_APP` (`required=true`), `com.oculus.feature.PASSTHROUGH`, `com.oculus.permission.USE_SCENE`, and `com.oculus.permission.USE_ANCHOR_API` are all present in the final packaged APK (and `0` `CONTEXTUAL_BOUNDARYLESS_APP`). Deploy via `scripts/deploy-quests.ps1` if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are online over ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
     }
   ],
   "sfxStudio": {
