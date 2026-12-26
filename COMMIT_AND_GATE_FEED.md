@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T08:43:04-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ff20f02c452814521b30085916464b87687034f0`
+- **Generated:** `2026-12-26T08:55:50-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `dec8dd0007d660dabdc469adea97e95ccb20b78a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,30 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `dec8dd0` — feat(xr,shader): MT-194 boot-void glove visibility, OpenXR palm/XRHand coaxial alignment & 45% Ghost-Skin calibration (bl-194)
+- **Commit SHA:** `dec8dd0007d660dabdc469adea97e95ccb20b78a`
+- **Timestamp:** `2026-12-26T08:55:46-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    16 +-
+ .../Art/Materials/Mat_Cos_player_gloves_hazard.mat |    17 +-
+ .../Materials/Mat_Cos_player_gloves_tactical.mat   |    17 +-
+ .../Editor/GloveSkinningIsolationQAVerification.cs |    10 +-
+ ...VoidVisibilityAndPalmAlignmentQAVerification.cs |   626 +
+ ...isibilityAndPalmAlignmentQAVerification.cs.meta |     2 +
+ .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     7 +-
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   368 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 19533 ++++++++++---------
+ .../Gameplay/SessionLaunchGateController.cs        |    10 +-
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |    18 +-
+ .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |    71 +
+ .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |    62 +
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   456 +-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |    14 +-
+ 15 files changed, 11238 insertions(+), 9989 deletions(-)
+```
 
 ### `ff20f02` — docs(gdd): add Section 9.1 Rule 5 inline Markdown copy-box isolation
 - **Commit SHA:** `ff20f02c452814521b30085916464b87687034f0`
@@ -620,20 +644,5 @@
  .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 238 ++++++++++++++++-
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  75 +++++-
  6 files changed, 628 insertions(+), 19 deletions(-)
-```
-
-### `d27f057` — feat(ai): MT-180 zero-alloc melee LOS gate, 0.38s interruptible windup, portal throat queue & crawler Y
-- **Commit SHA:** `d27f0577b10eabcf98d3fe38500a78ba678162e3`
-- **Timestamp:** `2026-12-25T11:55:58-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  15 +-
- ...ZombieMeleeLOSWindupAndCrawlerQAVerification.cs | 290 +++++++++++++++++++++
- ...eMeleeLOSWindupAndCrawlerQAVerification.cs.meta |   2 +
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 180 ++++++++++++-
- .../Scripts/AI/ZombiePhysicalHitController.cs      |  82 +++++-
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  96 +++++++
- 6 files changed, 643 insertions(+), 22 deletions(-)
 ```
 
