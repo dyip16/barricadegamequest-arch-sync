@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T00:17:03-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `efa83fadbbd908b40869ef52f36d0ac75ce0401a`
+- **Generated:** `2026-12-26T08:30:05-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e189a7bfd623cfa9f603a20fa1826109593a765d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e189a7b` — chore(backlog): seed MT-194 glove visibility/palm alignment/ghost-skin calibration & MT-195 v0.9.135 APK
+- **Commit SHA:** `e189a7bfd623cfa9f603a20fa1826109593a765d`
+- **Timestamp:** `2026-12-26T08:30:00-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 38 ++++++++++++++++++++++++++++++++++++--
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 37 insertions(+), 3 deletions(-)
+```
 
 ### `efa83fa` — feat(xr): MT-193 view-cone recenter hardening, pre-APK serialized asset audit & v0.9.134 release APK
 - **Commit SHA:** `efa83fadbbd908b40869ef52f36d0ac75ce0401a`
@@ -657,28 +668,5 @@
  .../_Project/Editor/UnifiedRoadmapFinalQASuite.cs  | 736 ---------------------
  .../Editor/UnifiedRoadmapFinalQASuite.cs.meta      |   2 -
  22 files changed, 190 insertions(+), 3122 deletions(-)
-```
-
-### `127be65` — feat(xr): MT-188 6-weapon sight-in v3 grid nudges & repo-root builds/VisualProofs output
-- **Commit SHA:** `127be6556f743f4510e6a523fc7c6c42e9ad2d1c`
-- **Timestamp:** `2026-12-25T11:38:13-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  13 +-
- .../_Project/Data/Weapons/WeaponDef_Flaregun.asset |   2 +-
- .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   2 +-
- .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |   2 +-
- ...8PlayerToolbeltsAndWeaponGripsQAVerification.cs |   6 +-
- ...erNailGunErgonomicsAndBeltGearQAVerification.cs |   2 +-
- ...iveAimPalmPoseAndWeaponSightInQAVerification.cs |  18 +-
- .../Editor/WeaponDefinitionAssetGenerator.cs       |  12 +-
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   6 +-
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         | 172 ++++++++---------
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 168 ++++++++---------
- .../Prefabs/Weapons/Weapon_Revolver.prefab         | 142 +++++++-------
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 210 ++++++++++-----------
- .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |   8 +-
- 14 files changed, 389 insertions(+), 374 deletions(-)
 ```
 
