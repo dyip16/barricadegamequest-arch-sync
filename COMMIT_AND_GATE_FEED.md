@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T10:52:15-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `d42e72fb95448d0f8267c5c00319b126fa819cb0`
+- **Generated:** `2026-12-26T11:11:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2ebbd2c8b6439468ffc0b51411445a388f6b689c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2ebbd2c` — feat(mr): implement MT-197 ceiling depth occluder, single 1/4-area host-pod crest & unified Y=0 exterior vista
+- **Commit SHA:** `2ebbd2c8b6439468ffc0b51411445a388f6b689c`
+- **Timestamp:** `2026-12-26T11:11:21-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   9 +-
+ ...luderCompactCrestAndFloorVistaQAVerification.cs | 503 +++++++++++++++++++++
+ ...CompactCrestAndFloorVistaQAVerification.cs.meta |   2 +
+ ...7IllustratedTitleCardAndRopeMRQAVerification.cs |  26 +-
+ .../Editor/TitleCardAndRebrandQAVerification.cs    |  38 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  40 +-
+ .../Gameplay/SessionLaunchGateController.cs        |  77 +++-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  95 +++-
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 126 ++++--
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |   8 +-
+ 10 files changed, 814 insertions(+), 110 deletions(-)
+```
 
 ### `d42e72f` — feat(xr): MT-196 single-truth ARAnchor origin reset, visible waist belt lock, transferable weapons & glowing drop beacon
 - **Commit SHA:** `d42e72fb95448d0f8267c5c00319b126fa819cb0`
@@ -287,21 +306,5 @@
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |  43 +++-
  unity/ProjectSettings/ProjectSettings.asset        |   2 +-
  24 files changed, 983 insertions(+), 71 deletions(-)
-```
-
-### `60c18a0` — feat(MT-185): unify Gravity-Glove/UI aim ray, lock mid-wave B/Y, shop auto-holster, plank nail halos & unstripped belt mesh
-- **Commit SHA:** `60c18a08c7ac5caeab9ee9dea950931f41566029`
-- **Timestamp:** `2026-12-25T12:26:22-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  17 +-
- ...iedLaserShopHolsterAndNailHaloQAVerification.cs | 272 +++++++++++++++++++
- ...serShopHolsterAndNailHaloQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  29 +++
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |   7 +-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 288 +++++++++++++++++++--
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 140 ++++++++--
- 7 files changed, 707 insertions(+), 48 deletions(-)
 ```
 
