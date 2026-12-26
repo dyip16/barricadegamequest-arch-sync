@@ -1,13 +1,12 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T22:33:23-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `1e5a1f0229043a3e58ae7b13f75930d315cfaf3c`
+- **Generated:** `2026-12-25T22:35:55-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `10fbb14ee0d08777716f59ef544a6b8bc7f0e203`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-catalog.json
- M scripts/sync-gemini-spec.ps1
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
@@ -32,6 +31,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `10fbb14` — chore(arch-sync): add cross-script dependency & QA coverage index and GDD Gemini Architect contract
+- **Commit SHA:** `10fbb14ee0d08777716f59ef544a6b8bc7f0e203`
+- **Timestamp:** `2026-12-25T22:35:50-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md           |  49 ++-
+ scripts/sync-gemini-spec.ps1 | 732 +++++++++++++++++++++++++++++++++++++++----
+ 2 files changed, 726 insertions(+), 55 deletions(-)
+```
 
 ### `1e5a1f0` — feat(MT-190): true Meta-button origin reset, async local ARAnchor, live ARPlane registration & Host Pod 3.6ft view-cone recenter (v0.9.133)
 - **Commit SHA:** `1e5a1f0229043a3e58ae7b13f75930d315cfaf3c`
@@ -692,38 +702,5 @@
  .agent/rules/windows-report-links.md |  5 ++
  docs/project-state.json              | 94 +++++++++++++++++++++++++++++++++++-
  2 files changed, 97 insertions(+), 2 deletions(-)
-```
-
-### `ea9cb53` — feat(xr): MT-176 native OpenXR aim/palm pose & headless 6-weapon Quest 3 sight-in
-- **Commit SHA:** `ea9cb53e0037f2d68a465efd1a0963d2e89f0276`
-- **Timestamp:** `2026-12-25T08:57:23-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   6 +-
- .../XR/Settings/OpenXR Package Settings.asset      |   4 +-
- .../Data/Weapons/WeaponDef_FireExtinguisher.asset  |   2 +-
- .../_Project/Data/Weapons/WeaponDef_Flaregun.asset |   2 +-
- .../Data/Weapons/WeaponDef_Flashlight.asset        |   4 +-
- .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |   2 +-
- .../_Project/Data/Weapons/WeaponDef_Shotgun.asset  |   2 +-
- ...erNailGunErgonomicsAndBeltGearQAVerification.cs |  25 +-
- ...iveAimPalmPoseAndWeaponSightInQAVerification.cs | 918 +++++++++++++++++++++
- ...mPalmPoseAndWeaponSightInQAVerification.cs.meta |   2 +
- .../_Project/Editor/QuestProjectConfigurator.cs    |  15 +-
- .../Editor/WeaponDefinitionAssetGenerator.cs       |  19 +-
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |  41 +-
- .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |  60 +-
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         | 102 +--
- .../Prefabs/Weapons/Weapon_Flashlight.prefab       | 132 ++-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 126 +--
- .../Prefabs/Weapons/Weapon_Revolver.prefab         | 166 ++--
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 222 +++--
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  30 +-
- .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |  32 +-
- .../_Project/Scripts/XR/CrossPlatformVRInput.cs    | 448 +++++++++-
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |   9 +-
- .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |   8 +-
- 24 files changed, 1951 insertions(+), 426 deletions(-)
 ```
 
