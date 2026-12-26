@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T14:57:19-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8c59e348b913d2c91e2e01ebb421d54479dcc26e`
+- **Generated:** `2026-12-26T15:10:19-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0bfa722ba3347f48042994915cb25fe570626968`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0bfa722` — release(mt-206): pass full MT-202..MT-205 regression, bump v0.9.138 & deploy Quest 3S APK
+- **Commit SHA:** `0bfa722ba3347f48042994915cb25fe570626968`
+- **Timestamp:** `2026-12-26T15:10:16-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  14 +-
+ .../MT172PureMRFullRegressionQAVerification.cs     |  27 +++-
+ ...rizonOSNativeTrackableRecenterQAVerification.cs |   8 +-
+ ...BlackoutAndEditMRAlignmentLockQAVerification.cs |   8 +-
+ ...nelGrainAndTouchPopupClearanceQAVerification.cs |   8 +-
+ ...istantTreesAndFourSidedZombiesQAVerification.cs |   8 +-
+ .../MT206FullRegressionAndBudgetQAVerification.cs  | 170 +++++++++++++++++++++
+ ...06FullRegressionAndBudgetQAVerification.cs.meta |   2 +
+ unity/ProjectSettings/ProjectSettings.asset        |   2 +-
+ 9 files changed, 232 insertions(+), 15 deletions(-)
+```
 
 ### `8c59e34` — feat(weapons): MT-205 ergonomic +18 deg neutral-wrist flashlight grip & pooled 3D flying nail projectile
 - **Commit SHA:** `8c59e348b913d2c91e2e01ebb421d54479dcc26e`
@@ -287,16 +305,5 @@
 ```text
  docs/project-state.json | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
-```
-
-### `e189a7b` — chore(backlog): seed MT-194 glove visibility/palm alignment/ghost-skin calibration & MT-195 v0.9.135 APK
-- **Commit SHA:** `e189a7bfd623cfa9f603a20fa1826109593a765d`
-- **Timestamp:** `2026-12-26T08:30:00-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 38 ++++++++++++++++++++++++++++++++++++--
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 37 insertions(+), 3 deletions(-)
 ```
 
