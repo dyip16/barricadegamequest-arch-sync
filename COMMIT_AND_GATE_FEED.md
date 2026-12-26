@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T23:56:52-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c295542dcf482de88d396f399c7a9f778c837bb4`
+- **Generated:** `2026-12-26T00:16:55-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `efa83fadbbd908b40869ef52f36d0ac75ce0401a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `efa83fa` — feat(xr): MT-193 view-cone recenter hardening, pre-APK serialized asset audit & v0.9.134 release APK
+- **Commit SHA:** `efa83fadbbd908b40869ef52f36d0ac75ce0401a`
+- **Timestamp:** `2026-12-26T00:16:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  22 +-
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  16 +-
+ .../MT172PureMRFullRegressionQAVerification.cs     |  15 +-
+ ...T193ViewConeAndCleanReleaseAPKQAVerification.cs | 365 +++++++++++++++++++++
+ ...iewConeAndCleanReleaseAPKQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 137 ++++++--
+ .../Gameplay/SessionLaunchGateController.cs        |  40 ++-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |  43 ++-
+ unity/ProjectSettings/ProjectSettings.asset        |   2 +-
+ 9 files changed, 578 insertions(+), 64 deletions(-)
+```
 
 ### `c295542` — feat(xr): MT-192 unified World-Zero XROrigin inverse recenter, awaitable ARAnchor persistence & co-op invariance
 - **Commit SHA:** `c295542dcf482de88d396f399c7a9f778c837bb4`
@@ -662,17 +680,5 @@
  .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 210 ++++++++++-----------
  .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |   8 +-
  14 files changed, 389 insertions(+), 374 deletions(-)
-```
-
-### `44ce818` — chore(backlog): seed MT-188 weapon sight-in v3 grid nudges & fix report path rule
-- **Commit SHA:** `44ce8183cebd8e39f17991ca17e4c7af2979426e`
-- **Timestamp:** `2026-12-25T11:33:41-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .agent/rules/windows-report-links.md |  8 ++++----
- docs/project-state.json              | 25 +++++++++++++++++++++----
- scripts/sync_backlog_to_phases.py    |  2 +-
- 3 files changed, 26 insertions(+), 9 deletions(-)
 ```
 
