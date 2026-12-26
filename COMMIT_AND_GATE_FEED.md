@@ -1,15 +1,34 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T10:41:52-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `fbf06fd616731d60da0816dec2488e33718f8d2c`
+- **Generated:** `2026-12-26T10:52:07-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `d42e72fb95448d0f8267c5c00319b126fa819cb0`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/chaos-catalog.json
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `d42e72f` — feat(xr): MT-196 single-truth ARAnchor origin reset, visible waist belt lock, transferable weapons & glowing drop beacon
+- **Commit SHA:** `d42e72fb95448d0f8267c5c00319b126fa819cb0`
+- **Timestamp:** `2026-12-26T10:52:04-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  16 +-
+ ...ResetBeltReattachAndDropBeaconQAVerification.cs | 595 +++++++++++++++++++++
+ ...BeltReattachAndDropBeaconQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  | 121 +++++
+ .../Scripts/Gameplay/FireExtinguisherTool.cs       |  75 +++
+ .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  | 155 +++++-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   3 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   3 +
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  93 ++--
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  54 +-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 118 +++-
+ 11 files changed, 1146 insertions(+), 89 deletions(-)
+```
 
 ### `fbf06fd` — chore(backlog): seed MT-196..MT-199 playtest fixes (visible belt lock, glowing drop sphere, ceiling/window vista, auto Quest Mesh & Play, v0.9.136)
 - **Commit SHA:** `fbf06fd616731d60da0816dec2488e33718f8d2c`
@@ -284,21 +303,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 288 +++++++++++++++++++--
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 140 ++++++++--
  7 files changed, 707 insertions(+), 48 deletions(-)
-```
-
-### `90f191a` — feat(MT-184): upright off-axis planar mirror frustum, roomOriginRoot shop alignment, batched Lobby cabinets & 1.10m WindowSafetyZone gate
-- **Commit SHA:** `90f191a5aa52531f5b3befca963225bc3f918350`
-- **Timestamp:** `2026-12-25T12:19:07-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  17 +-
- ...irrorAlignedShopAndLobbyBudgetQAVerification.cs | 295 +++++++++++++++++++++
- ...AlignedShopAndLobbyBudgetQAVerification.cs.meta |   2 +
- .../Gameplay/LobbyInteractivePanelsController.cs   |  81 ++++++
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 125 ++++++++-
- .../Scripts/XR/LobbyMirrorCalibrationStation.cs    | 128 +++++++--
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |  75 +++++-
- 7 files changed, 675 insertions(+), 48 deletions(-)
 ```
 
