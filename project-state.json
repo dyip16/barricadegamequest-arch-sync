@@ -6095,9 +6095,9 @@
             {
               "id": "bl-24",
               "title": "[bl-24] MT-24 — Untethered Meta Quest 3 / 3S Co-Located Passthrough MR Soak Test + Final APK Release Gate",
-              "timestamp": "2026-12-26T09:07:32-05:00",
+              "timestamp": "2026-12-26T09:45:20-05:00",
               "agent": "devops",
-              "status": "in_progress"
+              "status": "done"
             },
             {
               "id": "bl-105",
@@ -6241,11 +6241,11 @@
       "category": "Gameplay",
       "priority": "medium",
       "effort": "large",
-      "status": "in_progress",
+      "status": "done",
       "createdAt": "2026-12-19 21:08",
       "notes": "> *Rules for this turn: (1) Read `Editor/QuestBudgetAuditor.cs` and `scripts/deploy-quests.ps1` before running. (2) Pure Passthrough MR release gate (`0` Valve Index / PCVR `.exe` builds; `OculusQuestFeature Android == 0`; `stripEngineCode == false`). (3) Save `docs/project-state.json` strictly as UTF-8 **without BOM**.* * **Depends On:** `MT-119`, `MT-159`..`MT-172` | **AI Complexity:** Low (`Gemini Neon / Sonnet`) * **Read First:** `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`, `scripts/deploy-quests.ps1` * **Single Source of Truth:** Clean-cache ARM64 Vulkan single-scene (`MainGameplay.unity`) `builds/BoardToDeathMR.apk` deployed via wireless ADB to both physical Meta Quest 3S headsets (`192.168.1.214` Host & `192.168.1.216` Joiner/TV-Caster) with Pure-MR Dashboard `v1.5.0` (`MT-159`, `MT-169`..`MT-171`) confirming `App v{project.appVersion} (Up to Date)`. * **Task:** Run `QuestBudgetAuditor.RunQuestBudgetAudit` (`0` over-budget assets), verify clean-cache `builds/BoardToDeathMR.apk` (`com.dyip16.boardtodeathmr`) on both Quest 3S headsets, and execute a 15-minute 2-player Offline LAN co-located Passthrough MR soak test capturing OVR Metrics / `adb shell dumpsys meminfo` + `adb logcat`. * **Verification Gate (`QA Gate MT-24`):** Sustained `>= 72 FPS`, `< 120` draw calls, `< 250,000` triangles, `< 2.2 GB` PSS RAM, and `0` errors/exceptions in `adb logcat`.",
-      "updatedAt": "2026-12-26T09:07:32-05:00",
-      "verificationSummary": "Clean-cache ARM64 Vulkan v0.9.135 builds/BoardToDeathMR.apk ready for physical Quest 3S soak test (126,874,385 bytes, SHA-256 9FEB3FAE3CB80DA79611F85438936D3462AA3096CB3A8A3DEFD1177487407AF8). ADB probe on 2026-12-26 found 192.168.1.214/216/218 asleep (TCP_CLOSED); awaiting awake Quest 3S deployment & soak."
+      "updatedAt": "2026-12-26T09:45:20-05:00",
+      "verificationSummary": "Closed per user directive (2026-12-26): 15-minute 2-player Offline LAN co-located Passthrough MR soak test waived/disregarded. Clean-cache ARM64 Vulkan v0.9.135 builds/BoardToDeathMR.apk ready (126,874,385 bytes, SHA-256 9FEB3FAE3CB80DA79611F85438936D3462AA3096CB3A8A3DEFD1177487407AF8); QuestBudgetAuditor passed (81 FBXs, 0 over-budget)."
     },
     {
       "id": "bl-31",
@@ -11982,9 +11982,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-26 08:33:06"
+      "lastScannedAt": "2026-12-26 09:44:12"
     },
-    "lastScannedAt": "2026-12-26 08:33:06"
+    "lastScannedAt": "2026-12-26 09:44:12"
   },
   "musicManager": {
     "catalog": [
@@ -12069,5 +12069,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-26T09:07:32-05:00"
+  "lastUpdated": "2026-12-26T09:45:20-05:00"
 }

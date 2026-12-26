@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T09:07:55-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `4fefa8ec8ce3388fe102a835257b9ff61b95224b`
+- **Generated:** `2026-12-26T09:45:29-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ef60f3b36541f1e661b2b9e944afd0f6ec4b3835`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ef60f3b` — chore(backlog): close bl-24 per user directive (15m LAN soak waived)
+- **Commit SHA:** `ef60f3b36541f1e661b2b9e944afd0f6ec4b3835`
+- **Timestamp:** `2026-12-26T09:45:25-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+```
 
 ### `4fefa8e` — release(mr): MT-195 post-glove Pure-MR regression sweep & clean-cache v0.9.135 Quest MR APK (bl-195)
 - **Commit SHA:** `4fefa8ec8ce3388fe102a835257b9ff61b95224b`
@@ -625,21 +635,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |  16 +
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |  35 ++-
  338 files changed, 10799 insertions(+), 1716 deletions(-)
-```
-
-### `5ee0ce4` — feat(MT-182): diegetic weapon ammo/reload arc, palm-up wrist HUD, downed 3D SOS ring & server zombie Z-coin drops
-- **Commit SHA:** `5ee0ce4c481005dbabc5960965d47b3f837168ed`
-- **Timestamp:** `2026-12-25T12:07:01-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  15 +-
- ...egeticAmmoWristSOSAndCoinDropsQAVerification.cs | 288 +++++++++++++++++++++
- ...cAmmoWristSOSAndCoinDropsQAVerification.cs.meta |   2 +
- .../Scripts/AI/ZombiePhysicalHitController.cs      |  10 +
- .../Scripts/Gameplay/PlayerHealthAndRevive.cs      | 168 +++++++++++-
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 146 +++++++++++
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      | 162 ++++++++++++
- 7 files changed, 784 insertions(+), 7 deletions(-)
 ```
 
