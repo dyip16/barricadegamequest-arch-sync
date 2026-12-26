@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T08:33:00-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e189a7bfd623cfa9f603a20fa1826109593a765d`
+- **Generated:** `2026-12-26T08:38:25-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `963f06ac00cff442440ab4d6f5578cf37af9c4ad`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `963f06a` — chore(qa): record live 2-headset Quest 3S v0.9.134 deploy, meminfo & logcat telemetry on bl-24
+- **Commit SHA:** `963f06ac00cff442440ab4d6f5578cf37af9c4ad`
+- **Timestamp:** `2026-12-26T08:38:21-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+```
 
 ### `e189a7b` — chore(backlog): seed MT-194 glove visibility/palm alignment/ghost-skin calibration & MT-195 v0.9.135 APK
 - **Commit SHA:** `e189a7bfd623cfa9f603a20fa1826109593a765d`
@@ -637,36 +647,5 @@
  .../Shaders/MRPassthroughFloorShadowCatcher.shader |   7 +-
  .../_Project/Shaders/PortalVistaStencilFog.shader  |   2 +-
  6 files changed, 403 insertions(+), 22 deletions(-)
-```
-
-### `b0409f4` — chore(qa): MT-177 purge 7 obsolete Cabin/VR QA scripts, scrub Editor MenuItems & wire MT-173..188
-- **Commit SHA:** `b0409f44e16c34f896d4f80b936c9ac6de027fa6`
-- **Timestamp:** `2026-12-25T11:41:42-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  17 +-
- .../Editor/MT167ValveIndexPurgeQAVerification.cs   |   2 +-
- .../MT171DashboardPureMRCleanupQAVerification.cs   |   2 +-
- .../MT172PureMRFullRegressionQAVerification.cs     |  30 +-
- ...MT177PureMREditorQAMenuCleanupQAVerification.cs | 145 ++++
- ...PureMREditorQAMenuCleanupQAVerification.cs.meta |   2 +
- ...atricalSpotlightAndCabinRevealQAVerification.cs | 302 ---------
- ...alSpotlightAndCabinRevealQAVerification.cs.meta |   2 -
- ...MT37CabinLobbyZombiesAndFramesQAVerification.cs | 518 ---------------
- ...abinLobbyZombiesAndFramesQAVerification.cs.meta |   2 -
- .../MT38VRScreenshotAndReleaseQAVerification.cs    |   2 +-
- .../Editor/MT51ProceduralShadowsQAVerification.cs  | 400 -----------
- .../MT51ProceduralShadowsQAVerification.cs.meta    |   2 -
- .../MT53NailGunGripAlignmentQAVerification.cs      | 263 --------
- .../MT53NailGunGripAlignmentQAVerification.cs.meta |   2 -
- ...obbySpotlightShadowAndBlackoutQAVerification.cs | 326 ---------
- ...potlightShadowAndBlackoutQAVerification.cs.meta |   2 -
- ...PreLobbyThreeKeylightsAndPinesQAVerification.cs | 551 ---------------
- ...bbyThreeKeylightsAndPinesQAVerification.cs.meta |   2 -
- .../MT68OfficialControllerMeshesQAVerification.cs  |   2 +-
- .../_Project/Editor/UnifiedRoadmapFinalQASuite.cs  | 736 ---------------------
- .../Editor/UnifiedRoadmapFinalQASuite.cs.meta      |   2 -
- 22 files changed, 190 insertions(+), 3122 deletions(-)
 ```
 

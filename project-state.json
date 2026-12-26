@@ -6095,7 +6095,7 @@
             {
               "id": "bl-24",
               "title": "[bl-24] MT-24 — Untethered Meta Quest 3 / 3S Co-Located Passthrough MR Soak Test + Final APK Release Gate",
-              "timestamp": "2026-12-26 00:16",
+              "timestamp": "2026-12-26 08:38",
               "agent": "devops",
               "status": "in_progress"
             },
@@ -6244,8 +6244,8 @@
       "status": "in_progress",
       "createdAt": "2026-12-19 21:08",
       "notes": "> *Rules for this turn: (1) Read `Editor/QuestBudgetAuditor.cs` and `scripts/deploy-quests.ps1` before running. (2) Pure Passthrough MR release gate (`0` Valve Index / PCVR `.exe` builds; `OculusQuestFeature Android == 0`; `stripEngineCode == false`). (3) Save `docs/project-state.json` strictly as UTF-8 **without BOM**.* * **Depends On:** `MT-119`, `MT-159`..`MT-172` | **AI Complexity:** Low (`Gemini Neon / Sonnet`) * **Read First:** `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`, `scripts/deploy-quests.ps1` * **Single Source of Truth:** Clean-cache ARM64 Vulkan single-scene (`MainGameplay.unity`) `builds/BoardToDeathMR.apk` deployed via wireless ADB to both physical Meta Quest 3S headsets (`192.168.1.214` Host & `192.168.1.216` Joiner/TV-Caster) with Pure-MR Dashboard `v1.5.0` (`MT-159`, `MT-169`..`MT-171`) confirming `App v{project.appVersion} (Up to Date)`. * **Task:** Run `QuestBudgetAuditor.RunQuestBudgetAudit` (`0` over-budget assets), verify clean-cache `builds/BoardToDeathMR.apk` (`com.dyip16.boardtodeathmr`) on both Quest 3S headsets, and execute a 15-minute 2-player Offline LAN co-located Passthrough MR soak test capturing OVR Metrics / `adb shell dumpsys meminfo` + `adb logcat`. * **Verification Gate (`QA Gate MT-24`):** Sustained `>= 72 FPS`, `< 120` draw calls, `< 250,000` triangles, `< 2.2 GB` PSS RAM, and `0` errors/exceptions in `adb logcat`.",
-      "updatedAt": "2026-12-26 00:16",
-      "verificationSummary": "Honest-Gate LOCK: Clean-cache single-scene ARM64 Vulkan v0.9.134 builds/BoardToDeathMR.apk ready (126,860,761 bytes, SHA-256 7F3339660D527B7438C9360775F9B03DC4DFEE6DA6FF530B05A9C6C0A070A8DC; OculusQuestFeature Android == 0, stripEngineCode == false, m_MSAA == 2, World-Zero XROrigin recenter MT-192 & View-Cone MT-193). Physical Quest 3S headsets (192.168.1.214 & 192.168.1.216) offline on wireless ADB; awaiting live 2-headset deploy & 15-min soak telemetry."
+      "updatedAt": "2026-12-26 08:38",
+      "verificationSummary": "LIVE 2-HEADSET DEPLOY & BOOT PASS (v0.9.134, 126,860,761 bytes, SHA-256 7F3339660D527B7438C9360775F9B03DC4DFEE6DA6FF530B05A9C6C0A070A8DC): Quest 3S #1 Host (3487C10J1V01VB / 192.168.1.214:5555) versionName=0.9.134, PID 15440 alive >25s, TOTAL PSS 603,318 KB (0.58 GB < 2.2 GB), 0 errors across 1,366 PID logcat lines (OpenXRAnchorDiscovery active); Quest 3S #2 Joiner (192.168.1.216:5555) versionName=0.9.134, PID 28307 alive >25s, TOTAL PSS 634,063 KB (0.60 GB < 2.2 GB), 0 errors across 2,193 PID logcat lines (OpenXRAnchorDiscovery active). QuestBudgetAuditor PASS (81 FBXs, 0 over-budget). Keeping bl-24 in_progress pending 15-min live 2-player co-located soak test & OVR Metrics >= 72 FPS confirmation (and bl-194/bl-195 v0.9.135)."
     },
     {
       "id": "bl-31",
@@ -11978,9 +11978,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-25 22:13:12"
+      "lastScannedAt": "2026-12-26 08:33:06"
     },
-    "lastScannedAt": "2026-12-25 22:13:12"
+    "lastScannedAt": "2026-12-26 08:33:06"
   },
   "musicManager": {
     "catalog": [
@@ -12065,5 +12065,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-26T00:16:51-05:00"
+  "lastUpdated": "2026-12-26T08:38:21-05:00"
 }
