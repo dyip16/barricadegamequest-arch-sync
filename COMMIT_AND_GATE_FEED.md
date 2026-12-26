@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T15:24:14-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5a396fdeecc77b5adf1b5817e4596c767a60697a`
+- **Generated:** `2026-12-26T15:41:39-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5fb850628a2dc16d5c3eb27e99fa89acd83c46fa`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,34 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5fb8506` — feat(mt-207): enable BOUNDARYLESS_APP manifest, purge roomscale clamps & extract full multi-zone ARMesh union
+- **Commit SHA:** `5fb850628a2dc16d5c3eb27e99fa89acd83c46fa`
+- **Timestamp:** `2026-12-26T15:41:35-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  12 +-
+ .../XR/Settings/OpenXR Package Settings.asset      |   2 +-
+ .../MT110QuestLevel0SerializationQAVerification.cs |  17 +-
+ .../MT140MetaOpenXR211AndBoundaryQAVerification.cs |  25 +-
+ .../Editor/MT167ValveIndexPurgeQAVerification.cs   |   1 -
+ .../MT172PureMRFullRegressionQAVerification.cs     |  15 +-
+ ...FullEnvironmentalMeshPlayspaceQAVerification.cs | 662 +++++++++++++++++++++
+ ...nvironmentalMeshPlayspaceQAVerification.cs.meta |   2 +
+ .../Editor/QuestAndroidManifestPostProcessor.cs    |  32 +
+ .../_Project/Editor/QuestProjectConfigurator.cs    |  17 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  22 +-
+ .../Gameplay/LobbyInteractivePanelsController.cs   |  16 +-
+ .../Gameplay/MainGameplayMatchController.cs        |  33 +-
+ .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |  27 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |   5 +
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  35 ++
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 526 ++++++++++++++--
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  14 +
+ .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |  31 +-
+ 19 files changed, 1379 insertions(+), 115 deletions(-)
+```
 
 ### `5a396fd` — chore(backlog): seed MT-207 boundaryless whole-home MR, MT-208 3D Touch callouts & MT-209 v0.9.139 APK
 - **Commit SHA:** `5a396fdeecc77b5adf1b5817e4596c767a60697a`
@@ -296,15 +324,5 @@
 ```text
  docs/MASTER_GDD.md | 1 +
  1 file changed, 1 insertion(+)
-```
-
-### `71d0219` — chore(qa): mark bl-24 done after live 2-headset Quest 3S v0.9.134 deploy, meminfo & logcat pass
-- **Commit SHA:** `71d0219d4afd11cb883b085c6081239c667cd095`
-- **Timestamp:** `2026-12-26T08:40:43-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
 ```
 
