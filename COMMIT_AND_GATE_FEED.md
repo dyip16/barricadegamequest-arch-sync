@@ -1,36 +1,30 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T23:22:58-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `f0cd98be23aaa485e69810caa67a07a2509d0c38`
+- **Generated:** `2026-12-25T23:48:23-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b1309cfb8820628174bc670ecec31a261935c174`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/chaos-catalog.json
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_stone.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_trim_wood.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs_dark.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wrought_iron.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
- M unity/Assets/_Project/Art/Materials/Mat_UI_Controller_Quest3Touch.mat
- M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
- M unity/Assets/_Project/Scenes/MainGameplay.unity
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b1309cf` — feat(xr-editor): MT-191 idempotent scene/prefab builders, serialized XR refs & QA gate
+- **Commit SHA:** `b1309cfb8820628174bc670ecec31a261935c174`
+- **Timestamp:** `2026-12-25T23:48:19-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    16 +-
+ ...empotentBuilderAndPrefabWiringQAVerification.cs |   275 +
+ ...entBuilderAndPrefabWiringQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |   120 +-
+ .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     6 +
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   269 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 18648 ++++++++++---------
+ 7 files changed, 9920 insertions(+), 9416 deletions(-)
+```
 
 ### `f0cd98b` — chore(backlog): seed bite-sized MT-191 builder hardening, MT-192 world-zero XROrigin recenter & MT-193 clean v0.9.134 APK
 - **Commit SHA:** `f0cd98be23aaa485e69810caa67a07a2509d0c38`
@@ -672,34 +666,5 @@
  docs/project-state.json           | 1126 ++++++++++++++++++++++++++++++++++++-
  scripts/sync_backlog_to_phases.py |  130 +++++
  2 files changed, 1234 insertions(+), 22 deletions(-)
-```
-
-### `bc185cb` — feat(MT-187): 6-weapon sight-in v2 trigger-guard saddles, overhand flashlight & over-top extinguisher
-- **Commit SHA:** `bc185cbdcd9477331865c0b3427d1212a403744e`
-- **Timestamp:** `2026-12-25T11:19:24-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   6 +-
- .../Data/Weapons/WeaponDef_FireExtinguisher.asset  |   6 +-
- .../_Project/Data/Weapons/WeaponDef_Flaregun.asset |   2 +-
- .../Data/Weapons/WeaponDef_Flashlight.asset        |   8 +-
- .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   4 +-
- .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |   2 +-
- .../_Project/Data/Weapons/WeaponDef_Shotgun.asset  |   2 +-
- ...8PlayerToolbeltsAndWeaponGripsQAVerification.cs |  20 +-
- ...erNailGunErgonomicsAndBeltGearQAVerification.cs |  10 +-
- ...iveAimPalmPoseAndWeaponSightInQAVerification.cs | 119 +++++++++---
- .../Editor/WeaponDefinitionAssetGenerator.cs       |  42 ++--
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |  16 +-
- .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |   8 +-
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         | 148 +++++++-------
- .../Prefabs/Weapons/Weapon_Flashlight.prefab       |  10 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |  80 ++++----
- .../Prefabs/Weapons/Weapon_Revolver.prefab         | 214 ++++++++++-----------
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 190 +++++++++---------
- .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |  31 +--
- .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |   4 +-
- 20 files changed, 498 insertions(+), 424 deletions(-)
 ```
 
