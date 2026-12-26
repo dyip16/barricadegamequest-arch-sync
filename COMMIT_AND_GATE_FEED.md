@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T14:26:15-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `43c780d44a44d78db9a289fced756c0230b0f981`
+- **Generated:** `2026-12-26T14:57:10-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `8c59e348b913d2c91e2e01ebb421d54479dcc26e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `8c59e34` — feat(weapons): MT-205 ergonomic +18 deg neutral-wrist flashlight grip & pooled 3D flying nail projectile
+- **Commit SHA:** `8c59e348b913d2c91e2e01ebb421d54479dcc26e`
+- **Timestamp:** `2026-12-26T14:57:06-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   11 +-
+ .../Data/Weapons/WeaponDef_Flashlight.asset        |    6 +-
+ ...iveAimPalmPoseAndWeaponSightInQAVerification.cs |   14 +-
+ ...shlightAndFlyingNailProjectileQAVerification.cs | 1009 ++++++++++++++++++++
+ ...htAndFlyingNailProjectileQAVerification.cs.meta |    2 +
+ .../Editor/WeaponDefinitionAssetGenerator.cs       |    8 +-
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |    2 +-
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       |    6 +-
+ .../_Project/Scripts/Gameplay/NailVisualPool.cs    |  415 +++++++-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   35 +-
+ 10 files changed, 1475 insertions(+), 33 deletions(-)
+```
 
 ### `43c780d` — feat(mt-204): slim window frames/mullions, 24.6 ft pine vista horizon & 4-sided outdoor zombie outskirts
 - **Commit SHA:** `43c780d44a44d78db9a289fced756c0230b0f981`
@@ -279,23 +298,5 @@
  docs/project-state.json           | 38 ++++++++++++++++++++++++++++++++++++--
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 37 insertions(+), 3 deletions(-)
-```
-
-### `efa83fa` — feat(xr): MT-193 view-cone recenter hardening, pre-APK serialized asset audit & v0.9.134 release APK
-- **Commit SHA:** `efa83fadbbd908b40869ef52f36d0ac75ce0401a`
-- **Timestamp:** `2026-12-26T00:16:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  22 +-
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  16 +-
- .../MT172PureMRFullRegressionQAVerification.cs     |  15 +-
- ...T193ViewConeAndCleanReleaseAPKQAVerification.cs | 365 +++++++++++++++++++++
- ...iewConeAndCleanReleaseAPKQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 137 ++++++--
- .../Gameplay/SessionLaunchGateController.cs        |  40 ++-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |  43 ++-
- unity/ProjectSettings/ProjectSettings.asset        |   2 +-
- 9 files changed, 578 insertions(+), 64 deletions(-)
 ```
 
