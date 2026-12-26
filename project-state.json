@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-26",
-    "appVersion": "0.9.135",
+    "appVersion": "0.9.136",
     "dashboardVersion": "1.5.0",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6160,7 +6160,7 @@
               "title": "[bl-199] MT-199 — Full Playtest-Fix Regression Sweep (MT-196..MT-198), Quest 3S Budget Audit & Clean-Tree v0.9.136 Release APK",
               "timestamp": "2026-12-26",
               "agent": "devops",
-              "status": "todo"
+              "status": "done"
             }
           ],
           "timestamp": "2026-12-20 22:30",
@@ -8160,9 +8160,10 @@
       "category": "DevOps",
       "priority": "critical",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-26",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 5 files):*\n> 1. `unity/Assets/_Project/Editor/MT196QuestOriginResetBeltReattachAndDropBeaconQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT197CeilingOccluderCompactCrestAndFloorVistaQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/MT198AutoQuestMeshUITextControlsAndMainMenuQAVerification.cs`\n> 4. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 5. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Full Regression & Budget Sweep:** Execute `RunQAGateMT196()`, `RunQAGateMT197()`, `RunQAGateMT198()`, `MT194GloveBootVoidVisibilityAndPalmAlignmentQAVerification.RunQAGateMT194()`, `MT193ViewConeAndCleanReleaseAPKQAVerification.RunQAGateMT193()`, `MT192UnifiedWorldZeroRecenterAndCoOpQAVerification.RunQAGateMT192()`, `MT172PureMRFullRegressionQAVerification.RunQAGateMT172()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` under Direct3D12 (`< 120` draw calls, `< 250,000` tris, `m_AllowPostProcessAlphaOutput == 0`, `m_MSAA == 2`, `m_UseNativeRenderPass == 1`, `OculusQuestFeature Android == 0`, `stripEngineCode == false`).\n> - **B. Build & Optional Live Deploy `v0.9.136` APK:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.136`, compile single-scene (`MainGameplay.unity`) ARM64 Vulkan APK to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` ONLY if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` respond live on ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 5 files):*\n> 1. `unity/Assets/_Project/Editor/MT196QuestOriginResetBeltReattachAndDropBeaconQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT197CeilingOccluderCompactCrestAndFloorVistaQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/MT198AutoQuestMeshUITextControlsAndMainMenuQAVerification.cs`\n> 4. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 5. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Full Regression & Budget Sweep:** Execute `RunQAGateMT196()`, `RunQAGateMT197()`, `RunQAGateMT198()`, `MT194GloveBootVoidVisibilityAndPalmAlignmentQAVerification.RunQAGateMT194()`, `MT193ViewConeAndCleanReleaseAPKQAVerification.RunQAGateMT193()`, `MT192UnifiedWorldZeroRecenterAndCoOpQAVerification.RunQAGateMT192()`, `MT172PureMRFullRegressionQAVerification.RunQAGateMT172()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` under Direct3D12 (`< 120` draw calls, `< 250,000` tris, `m_AllowPostProcessAlphaOutput == 0`, `m_MSAA == 2`, `m_UseNativeRenderPass == 1`, `OculusQuestFeature Android == 0`, `stripEngineCode == false`).\n> - **B. Build & Optional Live Deploy `v0.9.136` APK:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.136`, compile single-scene (`MainGameplay.unity`) ARM64 Vulkan APK to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` ONLY if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` respond live on ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`.",
+      "verificationSummary": "9/9 Direct3D12 QA & Budget Gates PASS (MT-196 4/4, MT-197 3/3, MT-198 5/5, MT-194 4/4, MT-193 5/5, MT-192 3/3, MT-172 5/5, MT-110 4/4, QuestBudgetAuditor 81 FBXs 0 over-budget / 0 missing mats); holsterSnapRadiusMeters=0.34 serialized in MainGameplay.unity, NetworkPlayerRig.prefab, XROriginSceneHelper.cs, MainGameplaySceneBuilder.cs; clean-cache single-scene v0.9.136 APK builds/BoardToDeathMR.apk (124,273,245 bytes, SHA-256 FCC5F2B8956627A62D6BA46FC44B197BD43E5BFB9066886DEB394881BE50F589); wireless ADB headsets offline (deploy skipped)."
     }
   ],
   "sfxStudio": {
@@ -12141,5 +12142,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-26T11:23:37-05:00"
+  "lastUpdated": "2026-12-26T12:42:50-05:00"
 }

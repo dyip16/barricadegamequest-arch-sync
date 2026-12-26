@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T11:24:00-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `cd1bab4b7ecc4bb3a8e63ac1f7cb5d2dc86bf1e9`
+- **Generated:** `2026-12-26T12:43:04-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `43155dc332bc786ac38aacb331edd62214d8bfb2`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `43155dc` — release(mt-199): serialize 0.34m holster snap radius, pass 9/9 Direct3D12 QA gates & build v0.9.136 APK
+- **Commit SHA:** `43155dc332bc786ac38aacb331edd62214d8bfb2`
+- **Timestamp:** `2026-12-26T12:42:59-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    11 +-
+ .../MT172PureMRFullRegressionQAVerification.cs     |    14 +-
+ ...T193ViewConeAndCleanReleaseAPKQAVerification.cs |    19 +-
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |     1 +
+ .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     1 +
+ .../_Project/Prefabs/NetworkPlayerRig.prefab       |   336 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 18238 +++++++++----------
+ unity/ProjectSettings/ProjectSettings.asset        |     2 +-
+ 8 files changed, 9323 insertions(+), 9299 deletions(-)
+```
 
 ### `cd1bab4` — feat(mr): implement MT-198 direct Quest Mesh & Play flow, Occluded3DText fix, zero-seam Title Card, self-lit Touch popup & Host MAIN MENU
 - **Commit SHA:** `cd1bab4b7ecc4bb3a8e63ac1f7cb5d2dc86bf1e9`
@@ -282,16 +299,5 @@
  unity/Assets/_Project/Scenes/MainGameplay.unity    | 19238 ++++++++++---------
  .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |   195 +-
  5 files changed, 10191 insertions(+), 9427 deletions(-)
-```
-
-### `0020176` — chore(backlog): seed MT-189 main-menu hand tracking fix & MT-190 origin-reset saved-room + host-pod recenter
-- **Commit SHA:** `00201768a4a2e63f7809d3ee88ca5487de081255`
-- **Timestamp:** `2026-12-25T22:11:46-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 48 +++++++++++++++++++++++++++++++++------
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 42 insertions(+), 8 deletions(-)
 ```
 
