@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T08:55:57-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `dec8dd0007d660dabdc469adea97e95ccb20b78a`
+- **Generated:** `2026-12-26T09:07:48-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `4fefa8ec8ce3388fe102a835257b9ff61b95224b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `4fefa8e` — release(mr): MT-195 post-glove Pure-MR regression sweep & clean-cache v0.9.135 Quest MR APK (bl-195)
+- **Commit SHA:** `4fefa8ec8ce3388fe102a835257b9ff61b95224b`
+- **Timestamp:** `2026-12-26T09:07:44-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            | 24 ++++++++++++----------
+ ...T193ViewConeAndCleanReleaseAPKQAVerification.cs |  3 ++-
+ unity/ProjectSettings/ProjectSettings.asset        |  2 +-
+ 3 files changed, 16 insertions(+), 13 deletions(-)
+```
 
 ### `dec8dd0` — feat(xr,shader): MT-194 boot-void glove visibility, OpenXR palm/XRHand coaxial alignment & 45% Ghost-Skin calibration (bl-194)
 - **Commit SHA:** `dec8dd0007d660dabdc469adea97e95ccb20b78a`
@@ -629,20 +641,5 @@
  .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 146 +++++++++++
  .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      | 162 ++++++++++++
  7 files changed, 784 insertions(+), 7 deletions(-)
-```
-
-### `f4d20ab` — feat(MT-181): held-weapon solid-wall barrel pushback, 18 Hz 2H foregrip damping & FireExtinguisherTool 30s respawn wiring
-- **Commit SHA:** `f4d20ab0a8255959ab17f9415ef07f682114032f`
-- **Timestamp:** `2026-12-25T12:02:20-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  15 +-
- ...PushbackAndExtinguisherRespawnQAVerification.cs | 295 +++++++++++++++++++++
- ...ackAndExtinguisherRespawnQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/FireExtinguisherTool.cs       |  22 +-
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 238 ++++++++++++++++-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  75 +++++-
- 6 files changed, 628 insertions(+), 19 deletions(-)
 ```
 

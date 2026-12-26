@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-26",
-    "appVersion": "0.9.134",
+    "appVersion": "0.9.135",
     "dashboardVersion": "1.5.0",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6095,9 +6095,9 @@
             {
               "id": "bl-24",
               "title": "[bl-24] MT-24 — Untethered Meta Quest 3 / 3S Co-Located Passthrough MR Soak Test + Final APK Release Gate",
-              "timestamp": "2026-12-26 08:40",
+              "timestamp": "2026-12-26T09:07:32-05:00",
               "agent": "devops",
-              "status": "done"
+              "status": "in_progress"
             },
             {
               "id": "bl-105",
@@ -6130,9 +6130,9 @@
             {
               "id": "bl-195",
               "title": "[bl-195] MT-195 — Post-Glove Pure-MR Regression Sweep, Quest 3S Budget Audit & Clean-Tree v0.9.135 Release APK",
-              "timestamp": "2026-12-26",
+              "timestamp": "2026-12-26T09:07:32-05:00",
               "agent": "devops",
-              "status": "todo"
+              "status": "done"
             }
           ],
           "timestamp": "2026-12-20 22:30",
@@ -6241,11 +6241,11 @@
       "category": "Gameplay",
       "priority": "medium",
       "effort": "large",
-      "status": "done",
+      "status": "in_progress",
       "createdAt": "2026-12-19 21:08",
       "notes": "> *Rules for this turn: (1) Read `Editor/QuestBudgetAuditor.cs` and `scripts/deploy-quests.ps1` before running. (2) Pure Passthrough MR release gate (`0` Valve Index / PCVR `.exe` builds; `OculusQuestFeature Android == 0`; `stripEngineCode == false`). (3) Save `docs/project-state.json` strictly as UTF-8 **without BOM**.* * **Depends On:** `MT-119`, `MT-159`..`MT-172` | **AI Complexity:** Low (`Gemini Neon / Sonnet`) * **Read First:** `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`, `scripts/deploy-quests.ps1` * **Single Source of Truth:** Clean-cache ARM64 Vulkan single-scene (`MainGameplay.unity`) `builds/BoardToDeathMR.apk` deployed via wireless ADB to both physical Meta Quest 3S headsets (`192.168.1.214` Host & `192.168.1.216` Joiner/TV-Caster) with Pure-MR Dashboard `v1.5.0` (`MT-159`, `MT-169`..`MT-171`) confirming `App v{project.appVersion} (Up to Date)`. * **Task:** Run `QuestBudgetAuditor.RunQuestBudgetAudit` (`0` over-budget assets), verify clean-cache `builds/BoardToDeathMR.apk` (`com.dyip16.boardtodeathmr`) on both Quest 3S headsets, and execute a 15-minute 2-player Offline LAN co-located Passthrough MR soak test capturing OVR Metrics / `adb shell dumpsys meminfo` + `adb logcat`. * **Verification Gate (`QA Gate MT-24`):** Sustained `>= 72 FPS`, `< 120` draw calls, `< 250,000` triangles, `< 2.2 GB` PSS RAM, and `0` errors/exceptions in `adb logcat`.",
-      "updatedAt": "2026-12-26 08:40",
-      "verificationSummary": "PASS — LIVE 2-HEADSET QUEST 3S DEPLOY & TELEMETRY VERIFIED (v0.9.134, 126,860,761 bytes, SHA-256 7F3339660D527B7438C9360775F9B03DC4DFEE6DA6FF530B05A9C6C0A070A8DC): Quest 3S #1 Host (3487C10J1V01VB / 192.168.1.214:5555) versionName=0.9.134, PID 15440 alive, TOTAL PSS 603,318 KB (0.58 GB < 2.2 GB), 0 errors across 1,366 PID logcat lines (OpenXRAnchorDiscovery active); Quest 3S #2 Joiner (192.168.1.216:5555) versionName=0.9.134, PID 28307 alive, TOTAL PSS 634,063 KB (0.60 GB < 2.2 GB), 0 errors across 2,193 PID logcat lines (OpenXRAnchorDiscovery active). QuestBudgetAuditor PASS (81 FBXs, 0 over-budget, 0 missing materials). Signed off by user."
+      "updatedAt": "2026-12-26T09:07:32-05:00",
+      "verificationSummary": "Clean-cache ARM64 Vulkan v0.9.135 builds/BoardToDeathMR.apk ready for physical Quest 3S soak test (126,874,385 bytes, SHA-256 9FEB3FAE3CB80DA79611F85438936D3462AA3096CB3A8A3DEFD1177487407AF8). ADB probe on 2026-12-26 found 192.168.1.214/216/218 asleep (TCP_CLOSED); awaiting awake Quest 3S deployment & soak."
     },
     {
       "id": "bl-31",
@@ -8086,9 +8086,11 @@
       "category": "DevOps",
       "priority": "critical",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-26",
-      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 4 files):*\n> 1. `unity/Assets/_Project/Editor/MT194GloveBootVoidVisibilityAndPalmAlignmentQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT193ViewConeAndCleanReleaseAPKQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 4. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Full Post-Glove Regression & Quest 3S Budget Audit:** Execute `RunQAGateMT194()`, `MT193ViewConeAndCleanReleaseAPKQAVerification.RunQAGateMT193()`, `MT192UnifiedWorldZeroRecenterAndCoOpQAVerification.RunQAGateMT192()`, `MT172PureMRFullRegressionQAVerification.RunQAGateMT172()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` under Direct3D12 (`< 120` draw calls, `< 250,000` active triangles, `m_AllowPostProcessAlphaOutput == 0`, `m_MSAA == 2`, `m_UseNativeRenderPass == 1`, `OculusQuestFeature Android == 0`, `stripEngineCode == false`).\n> - **B. Bump & Build Clean-Cache `v0.9.135` Release APK:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.135`, compile single-scene (`MainGameplay.unity`) ARM64 Vulkan APK to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` ONLY if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are reachable over ADB (never claim physical headset deployment without live ADB confirmation).\n> - **C. Clean-Tree Hygiene:** Keep `bl-24` as `in_progress` for physical Quest 3S soak testing, run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 4 files):*\n> 1. `unity/Assets/_Project/Editor/MT194GloveBootVoidVisibilityAndPalmAlignmentQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT193ViewConeAndCleanReleaseAPKQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 4. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Full Post-Glove Regression & Quest 3S Budget Audit:** Execute `RunQAGateMT194()`, `MT193ViewConeAndCleanReleaseAPKQAVerification.RunQAGateMT193()`, `MT192UnifiedWorldZeroRecenterAndCoOpQAVerification.RunQAGateMT192()`, `MT172PureMRFullRegressionQAVerification.RunQAGateMT172()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()` (`4/4`), and `QuestBudgetAuditor.RunQuestBudgetAudit()` under Direct3D12 (`< 120` draw calls, `< 250,000` active triangles, `m_AllowPostProcessAlphaOutput == 0`, `m_MSAA == 2`, `m_UseNativeRenderPass == 1`, `OculusQuestFeature Android == 0`, `stripEngineCode == false`).\n> - **B. Bump & Build Clean-Cache `v0.9.135` Release APK:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.135`, compile single-scene (`MainGameplay.unity`) ARM64 Vulkan APK to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, record exact byte size and SHA-256 hash, and deploy via `scripts/deploy-quests.ps1` ONLY if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are reachable over ADB (never claim physical headset deployment without live ADB confirmation).\n> - **C. Clean-Tree Hygiene:** Keep `bl-24` as `in_progress` for physical Quest 3S soak testing, run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`.",
+      "updatedAt": "2026-12-26T09:07:32-05:00",
+      "verificationSummary": "All 6 Direct3D12 gates PASS (MT-194 4/4, MT-193 5/5, MT-192 3/3, MT-172 5/5, MT-110 4/4, QuestBudgetAuditor 81 FBXs / 0 over-budget / 0 missing mats); clean-cache ARM64 Vulkan v0.9.135 builds/BoardToDeathMR.apk compiled (126,874,385 bytes, SHA-256 9FEB3FAE3CB80DA79611F85438936D3462AA3096CB3A8A3DEFD1177487407AF8); ADB probe showed 0 reachable Quest 3S headsets (192.168.1.214/216/218 TCP_CLOSED), keeping bl-24 in_progress."
     }
   ],
   "sfxStudio": {
@@ -12067,5 +12069,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2026-12-26T08:55:39-05:00"
+  "lastUpdated": "2026-12-26T09:07:32-05:00"
 }

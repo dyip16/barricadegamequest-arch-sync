@@ -1,8 +1,8 @@
 # BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `dec8dd0007d660dabdc469adea97e95ccb20b78a`
-> - **Generated Timestamp:** `2026-12-26T08:55:57-05:00`
+> - **Parent Private Commit:** `4fefa8ec8ce3388fe102a835257b9ff61b95224b`
+> - **Generated Timestamp:** `2026-12-26T09:07:48-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -1769,7 +1769,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-192 (Unified World-Zero Recenter & Co-Op Invariance)")] public static void RunQAGateMT192()`
 
-#### `Assets/_Project/Editor/MT193ViewConeAndCleanReleaseAPKQAVerification.cs` (366 lines)
+#### `Assets/_Project/Editor/MT193ViewConeAndCleanReleaseAPKQAVerification.cs` (367 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **QA Gate IDs Defined:** `MT-193`
