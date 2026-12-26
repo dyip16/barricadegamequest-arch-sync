@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T11:11:34-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2ebbd2c8b6439468ffc0b51411445a388f6b689c`
+- **Generated:** `2026-12-26T11:23:52-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `cd1bab4b7ecc4bb3a8e63ac1f7cb5d2dc86bf1e9`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,26 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `cd1bab4` — feat(mr): implement MT-198 direct Quest Mesh & Play flow, Occluded3DText fix, zero-seam Title Card, self-lit Touch popup & Host MAIN MENU
+- **Commit SHA:** `cd1bab4b7ecc4bb3a8e63ac1f7cb5d2dc86bf1e9`
+- **Timestamp:** `2026-12-26T11:23:48-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  13 +-
+ .../Art/Materials/Mat_TitleCard_Illustrated.mat    |  14 +-
+ .../_Project/Art/Shaders/Occluded3DText.shader     |  35 +-
+ ...160PureMRAndMandatoryMetaSpaceQAVerification.cs |  11 +-
+ ...tMeshUITextControlsAndMainMenuQAVerification.cs | 467 +++++++++++++++++++++
+ ...UITextControlsAndMainMenuQAVerification.cs.meta |   2 +
+ .../MT63LobbyHideAndOccludedTextQAVerification.cs  |  22 +-
+ .../_Project/Editor/TitleCardPrefabBuilder.cs      |   5 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  86 +++-
+ .../Gameplay/SessionLaunchGateController.cs        |  38 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |  39 +-
+ 11 files changed, 664 insertions(+), 68 deletions(-)
+```
 
 ### `2ebbd2c` — feat(mr): implement MT-197 ceiling depth occluder, single 1/4-area host-pod crest & unified Y=0 exterior vista
 - **Commit SHA:** `2ebbd2c8b6439468ffc0b51411445a388f6b689c`
@@ -273,38 +293,5 @@
  docs/project-state.json           | 48 +++++++++++++++++++++++++++++++++------
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 42 insertions(+), 8 deletions(-)
-```
-
-### `b908ab1` — feat(MT-186): smooth outlines, starburst muzzle, caustics, hit-flash, 5/5 limb mats, Resources cracks, 2x MSAA & v0.9.132 APK
-- **Commit SHA:** `b908ab110e40b9aaa72d7a86789e07bcbd695d95`
-- **Timestamp:** `2026-12-25T12:43:05-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/chaos-catalog.json                            |   2 +-
- docs/project-state.json                            |  24 +-
- unity/Assets/Settings/Mobile_RPAsset.asset         |   8 +-
- .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   |   3 +-
- .../MT172PureMRFullRegressionQAVerification.cs     |  27 +-
- ...MT186VisualPolishAndReleaseAPKQAVerification.cs | 281 +++++++++++++++++++++
- ...VisualPolishAndReleaseAPKQAVerification.cs.meta |   2 +
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |   2 +-
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |   2 +-
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |   2 +-
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |   2 +-
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |   2 +-
- unity/Assets/_Project/Resources/VFX.meta           |   8 +
- .../_Project/Resources/VFX/PlankCrackStage_1.png   |   3 +
- .../Resources/VFX/PlankCrackStage_1.png.meta       | 130 ++++++++++
- .../_Project/Resources/VFX/PlankCrackStage_2.png   |   3 +
- .../Resources/VFX/PlankCrackStage_2.png.meta       | 130 ++++++++++
- .../_Project/Resources/VFX/PlankCrackStage_3.png   |   3 +
- .../Resources/VFX/PlankCrackStage_3.png.meta       | 130 ++++++++++
- .../Scripts/AI/ZombiePhysicalHitController.cs      |  65 +++++
- .../Scripts/Gameplay/WoodDamageCrackVisualizer.cs  |  49 ++--
- .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    | 131 +++++++++-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |  43 +++-
- unity/ProjectSettings/ProjectSettings.asset        |   2 +-
- 24 files changed, 983 insertions(+), 71 deletions(-)
 ```
 
