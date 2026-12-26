@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T08:40:55-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `71d0219d4afd11cb883b085c6081239c667cd095`
+- **Generated:** `2026-12-26T08:42:57-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ff20f02c452814521b30085916464b87687034f0`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ff20f02` — docs(gdd): add Section 9.1 Rule 5 inline Markdown copy-box isolation
+- **Commit SHA:** `ff20f02c452814521b30085916464b87687034f0`
+- **Timestamp:** `2026-12-26T08:42:53-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md | 1 +
+ 1 file changed, 1 insertion(+)
+```
 
 ### `71d0219` — chore(qa): mark bl-24 done after live 2-headset Quest 3S v0.9.134 deploy, meminfo & logcat pass
 - **Commit SHA:** `71d0219d4afd11cb883b085c6081239c667cd095`
@@ -625,22 +635,5 @@
  .../Scripts/AI/ZombiePhysicalHitController.cs      |  82 +++++-
  .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  96 +++++++
  6 files changed, 643 insertions(+), 22 deletions(-)
-```
-
-### `5c9bff6` — feat(xr): MT-179 4.20m vista canopy, MPB exterior zombie aperture clip & hollow furniture occluders
-- **Commit SHA:** `5c9bff6e62da8e0ab27c2db99cc699b4957166be`
-- **Timestamp:** `2026-12-25T11:52:21-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  17 +-
- ...ceZombieClipAndHollowOccludersQAVerification.cs | 488 +++++++++++++++++++++
- ...bieClipAndHollowOccludersQAVerification.cs.meta |   2 +
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   | 125 ++++++
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 134 +++++-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  19 +
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  36 +-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |  78 ++++
- 8 files changed, 856 insertions(+), 43 deletions(-)
 ```
 
