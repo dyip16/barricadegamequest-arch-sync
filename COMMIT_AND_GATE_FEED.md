@@ -1,16 +1,28 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T12:58:44-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7f1fcf402a855c8861cddb86be26fb2c64113d7f`
+- **Generated:** `2026-12-26T13:04:10-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7cc13205406522d8517cd61a88dad57b90eb6fb1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7cc1320` — fix(mt-200): purge unmanaged ARAnchor dummies, gate stale XrSpace poses & verify Horizon OS native recenter
+- **Commit SHA:** `7cc13205406522d8517cd61a88dad57b90eb6fb1`
+- **Timestamp:** `2026-12-26T13:04:06-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  13 +-
+ ...ResetBeltReattachAndDropBeaconQAVerification.cs |  36 +-
+ ...rizonOSNativeTrackableRecenterQAVerification.cs | 389 +++++++++++++++++++++
+ ...OSNativeTrackableRecenterQAVerification.cs.meta |   2 +
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 175 ++++++---
+ 5 files changed, 557 insertions(+), 58 deletions(-)
+```
 
 ### `7f1fcf4` — chore(backlog): seed MT-200 Horizon OS native ARAnchor recenter fix & MT-201 v0.9.137 APK
 - **Commit SHA:** `7f1fcf402a855c8861cddb86be26fb2c64113d7f`
@@ -280,23 +292,5 @@
  docs/MASTER_GDD.md           |  49 ++-
  scripts/sync-gemini-spec.ps1 | 732 +++++++++++++++++++++++++++++++++++++++----
  2 files changed, 726 insertions(+), 55 deletions(-)
-```
-
-### `1e5a1f0` — feat(MT-190): true Meta-button origin reset, async local ARAnchor, live ARPlane registration & Host Pod 3.6ft view-cone recenter (v0.9.133)
-- **Commit SHA:** `1e5a1f0229043a3e58ae7b13f75930d315cfaf3c`
-- **Timestamp:** `2026-12-25T22:19:28-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  16 +-
- .../MT172PureMRFullRegressionQAVerification.cs     |   4 +-
- ...setSavedRoomAndHostPodViewConeQAVerification.cs | 167 ++++++++
- ...vedRoomAndHostPodViewConeQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  59 +++
- .../Gameplay/SessionLaunchGateController.cs        |  32 ++
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |  26 ++
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 418 ++++++++++++++++++++-
- unity/ProjectSettings/ProjectSettings.asset        |   2 +-
- 9 files changed, 702 insertions(+), 24 deletions(-)
 ```
 
