@@ -1,7 +1,7 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T14:19:17-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `96d33412a8f866354d0f17059caf3a3fedd83eac`
+- **Generated:** `2026-12-26T14:26:07-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `43c780d44a44d78db9a289fced756c0230b0f981`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `43c780d` — feat(mt-204): slim window frames/mullions, 24.6 ft pine vista horizon & 4-sided outdoor zombie outskirts
+- **Commit SHA:** `43c780d44a44d78db9a289fced756c0230b0f981`
+- **Timestamp:** `2026-12-26T14:26:03-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   7 +-
+ .../MT164TexturedMRPortalFramesQAVerification.cs   |   6 +-
+ ...istantTreesAndFourSidedZombiesQAVerification.cs | 352 +++++++++++++++++++++
+ ...tTreesAndFourSidedZombiesQAVerification.cs.meta |   2 +
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 152 ++++++---
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  89 +++---
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |  18 +-
+ .../_Project/Shaders/PortalVistaStencilFog.shader  |   6 +-
+ 8 files changed, 531 insertions(+), 101 deletions(-)
+```
 
 ### `96d3341` — fix(mt-203): object-space wood/iron panel grain & front-offset Touch Plus popup with Right callouts
 - **Commit SHA:** `96d33412a8f866354d0f17059caf3a3fedd83eac`
@@ -280,24 +297,5 @@
  .../Scripts/XR/MRNativeSpaceSetupController.cs     |  43 ++-
  unity/ProjectSettings/ProjectSettings.asset        |   2 +-
  9 files changed, 578 insertions(+), 64 deletions(-)
-```
-
-### `c295542` — feat(xr): MT-192 unified World-Zero XROrigin inverse recenter, awaitable ARAnchor persistence & co-op invariance
-- **Commit SHA:** `c295542dcf482de88d396f399c7a9f778c837bb4`
-- **Timestamp:** `2026-12-25T23:56:40-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   4 +-
- docs/project-state.json                            |  16 +-
- .../MT161OriginResetRoomLockQAVerification.cs      |  44 +-
- ...setSavedRoomAndHostPodViewConeQAVerification.cs |  39 +-
- ...nifiedWorldZeroRecenterAndCoOpQAVerification.cs | 456 ++++++++++++++++++
- ...dWorldZeroRecenterAndCoOpQAVerification.cs.meta |   2 +
- .../_Project/Editor/QuestProjectConfigurator.cs    |  34 ++
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  11 +-
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 515 +++++++++++++++++----
- .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |  21 +-
- 10 files changed, 1002 insertions(+), 140 deletions(-)
 ```
 
