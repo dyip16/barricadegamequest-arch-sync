@@ -1,16 +1,33 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T14:05:07-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `18d9e2a5f8e53acc6e94c737cbace97750974f2d`
+- **Generated:** `2026-12-26T14:12:41-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3cd566811cf153c1b1974d5e119d5ff6c2fb2130`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3cd5668` — fix(mt-202): true boot black-void portal blackout & Edit-MR World-Zero coordinate lock
+- **Commit SHA:** `3cd566811cf153c1b1974d5e119d5ff6c2fb2130`
+- **Timestamp:** `2026-12-26T14:12:38-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  11 +-
+ ...BlackoutAndEditMRAlignmentLockQAVerification.cs | 412 +++++++++++++++++++++
+ ...outAndEditMRAlignmentLockQAVerification.cs.meta |   2 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   2 +-
+ .../Gameplay/SessionLaunchGateController.cs        |   9 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |  14 +-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  36 ++
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  24 +-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |  58 +++
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  44 ++-
+ 10 files changed, 593 insertions(+), 19 deletions(-)
+```
 
 ### `18d9e2a` — chore(backlog): seed MT-202..MT-206 playtest fixes (boot blackout, Edit-MR lock, panel grain, slim frames/4-side zombies, flashlight/nail projectile, v0.9.138)
 - **Commit SHA:** `18d9e2a5f8e53acc6e94c737cbace97750974f2d`
@@ -284,16 +301,5 @@
  .../_Project/Prefabs/NetworkPlayerRig.prefab       |   269 +-
  unity/Assets/_Project/Scenes/MainGameplay.unity    | 18648 ++++++++++---------
  7 files changed, 9920 insertions(+), 9416 deletions(-)
-```
-
-### `f0cd98b` — chore(backlog): seed bite-sized MT-191 builder hardening, MT-192 world-zero XROrigin recenter & MT-193 clean v0.9.134 APK
-- **Commit SHA:** `f0cd98be23aaa485e69810caa67a07a2509d0c38`
-- **Timestamp:** `2026-12-25T23:22:46-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 61 +++++++++++++++++++++++++++++++++++----
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 57 insertions(+), 6 deletions(-)
 ```
 
