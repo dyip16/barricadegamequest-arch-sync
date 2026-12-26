@@ -1,16 +1,49 @@
 # BarricadeGameQuest — Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-25T22:12:17-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `00201768a4a2e63f7809d3ee88ca5487de081255`
+- **Generated:** `2026-12-25T22:15:06-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `07b8e850d7c8ffb489ba2eabaaec4f2c4676e7bf`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-catalog.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_stone.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_trim_wood.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs_dark.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wrought_iron.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
+ M unity/Assets/_Project/Art/Materials/Mat_UI_Controller_Quest3Touch.mat
+ M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `07b8e85` — feat(MT-189): pre-serialized OpenXR actions, non-destructive TrackedPoseDriver & XRNode/XRHand pose fallback
+- **Commit SHA:** `07b8e850d7c8ffb489ba2eabaaec4f2c4676e7bf`
+- **Timestamp:** `2026-12-25T22:15:03-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    16 +-
+ ...enuHandTrackingAndPoseFallbackQAVerification.cs |   167 +
+ ...ndTrackingAndPoseFallbackQAVerification.cs.meta |     2 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 19238 ++++++++++---------
+ .../_Project/Scripts/XR/CrossPlatformVRInput.cs    |   195 +-
+ 5 files changed, 10191 insertions(+), 9427 deletions(-)
+```
 
 ### `0020176` — chore(backlog): seed MT-189 main-menu hand tracking fix & MT-190 origin-reset saved-room + host-pod recenter
 - **Commit SHA:** `00201768a4a2e63f7809d3ee88ca5487de081255`
@@ -682,109 +715,5 @@
 ```text
  docs/project-state.json | 20 ++++++++++++++++++++
  1 file changed, 20 insertions(+)
-```
-
-### `5906a78` — feat(xr,art): MT-175 bake ASTC 6x6 hero normal/grunge maps, add 36 Hz lobby planar mirror & bump v0.9.131 APK
-- **Commit SHA:** `5906a78d526517abd41936e54ee7acd8098bf86d`
-- **Timestamp:** `2026-12-25T07:18:24-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  17 +-
- .../Art/Materials/Cabin/mat_cabin_trim_wood.mat    |  22 +-
- .../Materials/Cabin/mat_cabin_wall_logs_dark.mat   |  22 +-
- .../Environment/MAT_Cellar_Cinderblock_CMU.mat     |  60 +-
- .../Environment/MAT_Cellar_Rough_Concrete.mat      |  60 +-
- .../Environment/MAT_House_Drywall_Plaster.mat      |  60 +-
- .../Environment/MAT_House_Hardwood_Planks.mat      |  60 +-
- .../Environment/MAT_Industrial_Dark_Steel.mat      |  60 +-
- .../Environment/MAT_Industrial_Weathered_Brick.mat |  60 +-
- .../Art/Materials/Mat_Wep_flare_launcher.mat       |  48 +-
- .../Art/Materials/Mat_Wep_pump_shotgun.mat         |  48 +-
- .../_Project/Art/Materials/Mat_Wep_revolver.mat    |  48 +-
- .../Art/Materials/mat_fire_extinguisher.mat        |  48 +-
- .../_Project/Art/Materials/mat_flashlight.mat      |  48 +-
- .../Assets/_Project/Art/Materials/mat_nail_gun.mat |  29 +-
- .../_Project/Art/Materials/mat_plank_oak.mat       |  48 +-
- .../_Project/Art/Materials/mat_plank_pine.mat      |  48 +-
- .../Art/Materials/mat_plank_reinforced.mat         |  48 +-
- .../_Project/Art/Textures/GeneratedDetailMaps.meta |   8 +
- .../MAT_Cellar_Cinderblock_CMU_HeroGrunge.png      |   3 +
- .../MAT_Cellar_Cinderblock_CMU_HeroGrunge.png.meta | 130 ++++
- .../MAT_Cellar_Cinderblock_CMU_HeroNormal.png      |   3 +
- .../MAT_Cellar_Cinderblock_CMU_HeroNormal.png.meta | 130 ++++
- .../MAT_Cellar_Rough_Concrete_HeroGrunge.png       |   3 +
- .../MAT_Cellar_Rough_Concrete_HeroGrunge.png.meta  | 130 ++++
- .../MAT_Cellar_Rough_Concrete_HeroNormal.png       |   3 +
- .../MAT_Cellar_Rough_Concrete_HeroNormal.png.meta  | 130 ++++
- .../MAT_House_Drywall_Plaster_HeroGrunge.png       |   3 +
- .../MAT_House_Drywall_Plaster_HeroGrunge.png.meta  | 130 ++++
- .../MAT_House_Drywall_Plaster_HeroNormal.png       |   3 +
- .../MAT_House_Drywall_Plaster_HeroNormal.png.meta  | 130 ++++
- .../MAT_House_Hardwood_Planks_HeroGrunge.png       |   3 +
- .../MAT_House_Hardwood_Planks_HeroGrunge.png.meta  | 130 ++++
- .../MAT_House_Hardwood_Planks_HeroNormal.png       |   3 +
- .../MAT_House_Hardwood_Planks_HeroNormal.png.meta  | 130 ++++
- .../MAT_Industrial_Dark_Steel_HeroGrunge.png       |   3 +
- .../MAT_Industrial_Dark_Steel_HeroGrunge.png.meta  | 130 ++++
- .../MAT_Industrial_Dark_Steel_HeroNormal.png       |   3 +
- .../MAT_Industrial_Dark_Steel_HeroNormal.png.meta  | 130 ++++
- .../MAT_Industrial_Weathered_Brick_HeroGrunge.png  |   3 +
- ..._Industrial_Weathered_Brick_HeroGrunge.png.meta | 130 ++++
- .../MAT_Industrial_Weathered_Brick_HeroNormal.png  |   3 +
- ..._Industrial_Weathered_Brick_HeroNormal.png.meta | 130 ++++
- .../Mat_Wep_flare_launcher_HeroGrunge.png          |   3 +
- .../Mat_Wep_flare_launcher_HeroGrunge.png.meta     | 130 ++++
- .../Mat_Wep_flare_launcher_HeroNormal.png          |   3 +
- .../Mat_Wep_flare_launcher_HeroNormal.png.meta     | 130 ++++
- .../Mat_Wep_pump_shotgun_HeroGrunge.png            |   3 +
- .../Mat_Wep_pump_shotgun_HeroGrunge.png.meta       | 130 ++++
- .../Mat_Wep_pump_shotgun_HeroNormal.png            |   3 +
- .../Mat_Wep_pump_shotgun_HeroNormal.png.meta       | 130 ++++
- .../Mat_Wep_revolver_HeroGrunge.png                |   3 +
- .../Mat_Wep_revolver_HeroGrunge.png.meta           | 130 ++++
- .../Mat_Wep_revolver_HeroNormal.png                |   3 +
- .../Mat_Wep_revolver_HeroNormal.png.meta           | 130 ++++
- .../mat_cabin_trim_wood_HeroGrunge.png             |   3 +
- .../mat_cabin_trim_wood_HeroGrunge.png.meta        | 130 ++++
- .../mat_cabin_trim_wood_HeroNormal.png             |   3 +
- .../mat_cabin_trim_wood_HeroNormal.png.meta        | 130 ++++
- .../mat_cabin_wall_logs_dark_HeroGrunge.png        |   3 +
- .../mat_cabin_wall_logs_dark_HeroGrunge.png.meta   | 130 ++++
- .../mat_cabin_wall_logs_dark_HeroNormal.png        |   3 +
- .../mat_cabin_wall_logs_dark_HeroNormal.png.meta   | 130 ++++
- .../mat_fire_extinguisher_HeroGrunge.png           |   3 +
- .../mat_fire_extinguisher_HeroGrunge.png.meta      | 130 ++++
- .../mat_fire_extinguisher_HeroNormal.png           |   3 +
- .../mat_fire_extinguisher_HeroNormal.png.meta      | 130 ++++
- .../mat_flashlight_HeroGrunge.png                  |   3 +
- .../mat_flashlight_HeroGrunge.png.meta             | 130 ++++
- .../mat_flashlight_HeroNormal.png                  |   3 +
- .../mat_flashlight_HeroNormal.png.meta             | 130 ++++
- .../mat_nail_gun_HeroGrunge.png                    |   3 +
- .../mat_nail_gun_HeroGrunge.png.meta               | 130 ++++
- .../mat_nail_gun_HeroNormal.png                    |   3 +
- .../mat_nail_gun_HeroNormal.png.meta               | 130 ++++
- .../mat_plank_oak_HeroGrunge.png                   |   3 +
- .../mat_plank_oak_HeroGrunge.png.meta              | 130 ++++
- .../mat_plank_oak_HeroNormal.png                   |   3 +
- .../mat_plank_oak_HeroNormal.png.meta              | 130 ++++
- .../mat_plank_pine_HeroGrunge.png                  |   3 +
- .../mat_plank_pine_HeroGrunge.png.meta             | 130 ++++
- .../mat_plank_pine_HeroNormal.png                  |   3 +
- .../mat_plank_pine_HeroNormal.png.meta             | 130 ++++
- .../mat_plank_reinforced_HeroGrunge.png            |   3 +
- .../mat_plank_reinforced_HeroGrunge.png.meta       | 130 ++++
- .../mat_plank_reinforced_HeroNormal.png            |   3 +
- .../mat_plank_reinforced_HeroNormal.png.meta       | 130 ++++
- .../_Project/Editor/HeroPBRDetailMapBaker.cs       | 754 +++++++++++++++++++++
- .../_Project/Editor/HeroPBRDetailMapBaker.cs.meta  |   2 +
- ...aderFilmicFresnelNoiseCausticsQAVerification.cs |  10 +-
- ...NormalMapsAndLobbyPlanarMirrorQAVerification.cs | 606 +++++++++++++++++
- ...lMapsAndLobbyPlanarMirrorQAVerification.cs.meta |   2 +
- .../Editor/MT59VisualProofScreencapRunner.cs       |   5 +
- .../Scripts/XR/LobbyMirrorCalibrationStation.cs    | 566 +++++++++++++++-
- unity/ProjectSettings/ProjectSettings.asset        |   2 +-
- 95 files changed, 7138 insertions(+), 173 deletions(-)
 ```
 
