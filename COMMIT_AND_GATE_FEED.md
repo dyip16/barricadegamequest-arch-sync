@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T10:24:20-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ec1db9396f67a76785e717204dcb127e04c7931f`
+- **Generated:** `2026-12-27T10:48:41-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c9c6ac21d98068a682d7de4fd01ecd998b0f51fd`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c9c6ac2` -- fix(dashboard): BL-219 in-memory ADB runner, 4500ms USB PnP grace, 1.2s /api/quests cache & /api/adb/status alias
+- **Commit SHA:** `c9c6ac21d98068a682d7de4fd01ecd998b0f51fd`
+- **Timestamp:** `2026-12-27T10:48:37-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                  | 20 +++++++++---
+ docs/project-state.json           | 59 ++++++++++++++++++++++++++++++---
+ scripts/deploy-quests.ps1         |  7 ++--
+ scripts/start-dashboard.ps1       | 69 +++++++++++++++++++++++++++++++++------
+ scripts/sync_backlog_to_phases.py |  3 ++
+ scripts/verify-dashboard.ps1      | 10 ++++--
+ 6 files changed, 145 insertions(+), 23 deletions(-)
+```
 
 ### `ec1db93` -- fix(dashboard): BL-218 purge bare (if CommandAst crashes, fix PairWifi/ADB daemon, green USB-C cards
 - **Commit SHA:** `ec1db9396f67a76785e717204dcb127e04c7931f`
@@ -313,33 +328,5 @@
  ...actButtonCalloutAlignmentQAVerification.cs.meta |   2 +
  .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 394 ++++++++---
  4 files changed, 1048 insertions(+), 109 deletions(-)
-```
-
-### `5fb8506` -- feat(mt-207): enable BOUNDARYLESS_APP manifest, purge roomscale clamps & extract full multi-zone ARMesh union
-- **Commit SHA:** `5fb850628a2dc16d5c3eb27e99fa89acd83c46fa`
-- **Timestamp:** `2026-12-26T15:41:35-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  12 +-
- .../XR/Settings/OpenXR Package Settings.asset      |   2 +-
- .../MT110QuestLevel0SerializationQAVerification.cs |  17 +-
- .../MT140MetaOpenXR211AndBoundaryQAVerification.cs |  25 +-
- .../Editor/MT167ValveIndexPurgeQAVerification.cs   |   1 -
- .../MT172PureMRFullRegressionQAVerification.cs     |  15 +-
- ...FullEnvironmentalMeshPlayspaceQAVerification.cs | 662 +++++++++++++++++++++
- ...nvironmentalMeshPlayspaceQAVerification.cs.meta |   2 +
- .../Editor/QuestAndroidManifestPostProcessor.cs    |  32 +
- .../_Project/Editor/QuestProjectConfigurator.cs    |  17 +-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  22 +-
- .../Gameplay/LobbyInteractivePanelsController.cs   |  16 +-
- .../Gameplay/MainGameplayMatchController.cs        |  33 +-
- .../_Project/Scripts/XR/HeadClipFadeBlocker.cs     |  27 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |   5 +
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  35 ++
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 526 ++++++++++++++--
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  14 +
- .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |  31 +-
- 19 files changed, 1379 insertions(+), 115 deletions(-)
 ```
 
