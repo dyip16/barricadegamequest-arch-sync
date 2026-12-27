@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T22:52:27-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `68025c0afa7463d45c1dc2a0b273d5adae5793aa`
+- **Generated:** `2026-12-27T09:15:41-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2c821bcbf2a253426c1d8c77cc058c0bb19cf7db`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2c821bc` -- chore(backlog): seed MT-214 zombie accel/turn-boost/hit-stop & MT-215 v0.9.141 release
+- **Commit SHA:** `2c821bcbf2a253426c1d8c77cc058c0bb19cf7db`
+- **Timestamp:** `2026-12-27T09:15:34-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 44 ++++++++++++++++++++++++++++++++++-----
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 40 insertions(+), 6 deletions(-)
+```
 
 ### `68025c0` -- feat(release): complete MT-211 combined regression, binary manifest audit & v0.9.140 Quest APK
 - **Commit SHA:** `68025c0afa7463d45c1dc2a0b273d5adae5793aa`
@@ -334,19 +345,5 @@
  docs/project-state.json                     | 9 +++++----
  unity/ProjectSettings/ProjectSettings.asset | 2 +-
  2 files changed, 6 insertions(+), 5 deletions(-)
-```
-
-### `7cc1320` -- fix(mt-200): purge unmanaged ARAnchor dummies, gate stale XrSpace poses & verify Horizon OS native recenter
-- **Commit SHA:** `7cc13205406522d8517cd61a88dad57b90eb6fb1`
-- **Timestamp:** `2026-12-26T13:04:06-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  13 +-
- ...ResetBeltReattachAndDropBeaconQAVerification.cs |  36 +-
- ...rizonOSNativeTrackableRecenterQAVerification.cs | 389 +++++++++++++++++++++
- ...OSNativeTrackableRecenterQAVerification.cs.meta |   2 +
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 175 ++++++---
- 5 files changed, 557 insertions(+), 58 deletions(-)
 ```
 
