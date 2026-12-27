@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T09:43:13-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `bc4392a9d6c928777ddc2d96b6e10a4869996440`
+- **Generated:** `2026-12-27T09:44:56-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `8db41991ca1e866155a4255a31329fd6a5973f50`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `8db4199` -- chore(backlog): seed bl-216 dashboard request console & USB-C/wireless ADB fix
+- **Commit SHA:** `8db41991ca1e866155a4255a31329fd6a5973f50`
+- **Timestamp:** `2026-12-27T09:44:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 21 +++++++++++++++++++--
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 20 insertions(+), 3 deletions(-)
+```
 
 ### `bc4392a` -- release(quest): MT-215 v0.9.141 full locomotion/hit-stop regression, budget audit & wireless deploy
 - **Commit SHA:** `bc4392a9d6c928777ddc2d96b6e10a4869996440`
@@ -343,24 +354,5 @@
  .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 104 ++++-
  .../Assets/_Project/Shaders/ComicHorrorToon.shader | 109 ++++--
  5 files changed, 603 insertions(+), 55 deletions(-)
-```
-
-### `3cd5668` -- fix(mt-202): true boot black-void portal blackout & Edit-MR World-Zero coordinate lock
-- **Commit SHA:** `3cd566811cf153c1b1974d5e119d5ff6c2fb2130`
-- **Timestamp:** `2026-12-26T14:12:38-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  11 +-
- ...BlackoutAndEditMRAlignmentLockQAVerification.cs | 412 +++++++++++++++++++++
- ...outAndEditMRAlignmentLockQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   2 +-
- .../Gameplay/SessionLaunchGateController.cs        |   9 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |  14 +-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  36 ++
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  24 +-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |  58 +++
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  44 ++-
- 10 files changed, 593 insertions(+), 19 deletions(-)
 ```
 
