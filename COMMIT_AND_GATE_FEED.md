@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T09:16:21-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2c821bcbf2a253426c1d8c77cc058c0bb19cf7db`
+- **Generated:** `2026-12-27T09:30:01-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ecf339aadf8fd71ced9bbe76a0a6c031f28e3194`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,30 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ecf339a` -- feat(ai): MT-214 proportional 0.10s zombie accel/decel + turn boost, localized 40ms/90ms hit stop & 52 Plainspeak tunables
+- **Commit SHA:** `ecf339aadf8fd71ced9bbe76a0a6c031f28e3194`
+- **Timestamp:** `2026-12-27T09:29:56-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |  69 ++-
+ dashboard/index.html                               |  14 +-
+ docs/project-state.json                            |  21 +-
+ scripts/start-dashboard.ps1                        |  15 +-
+ .../_Project/Editor/DashboardTunableWatcher.cs     |  15 +
+ ...alIPPurgeAndPlainspeakTunablesQAVerification.cs |  10 +-
+ ...GroundAccelTurnBoostAndHitStopQAVerification.cs | 565 +++++++++++++++++++++
+ ...dAccelTurnBoostAndHitStopQAVerification.cs.meta |   2 +
+ .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |  72 ++-
+ .../_Project/Scripts/AI/SquirtsWornFaceProxy.cs    |  40 ++
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 229 ++++++++-
+ .../_Project/Scripts/AI/ZombieEyeGazeTracker.cs    |   2 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      | 282 +++++++++-
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   5 +
+ .../_Project/Scripts/Core/GameTunablesConfig.cs    |   7 +-
+ 15 files changed, 1287 insertions(+), 61 deletions(-)
+```
 
 ### `2c821bc` -- chore(backlog): seed MT-214 zombie accel/turn-boost/hit-stop & MT-215 v0.9.141 release
 - **Commit SHA:** `2c821bcbf2a253426c1d8c77cc058c0bb19cf7db`
@@ -334,16 +358,5 @@
  docs/project-state.json           | 97 ++++++++++++++++++++++++++++++++++++---
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 92 insertions(+), 7 deletions(-)
-```
-
-### `4191ef1` -- release(mt-201): bump v0.9.137, build clean-cache Quest APK & deploy to Quest 3S
-- **Commit SHA:** `4191ef15c884bcb2d489d9e275481412fd247e9a`
-- **Timestamp:** `2026-12-26T13:13:53-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                     | 9 +++++----
- unity/ProjectSettings/ProjectSettings.asset | 2 +-
- 2 files changed, 6 insertions(+), 5 deletions(-)
 ```
 

@@ -9,7 +9,7 @@
     "spatialSyncMode": "Native Multi-Room Quest Mesh + Chunked Host-to-Joiner Shared Mesh + Wide-Baseline Offline 2-Point Calibration",
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
-    "lastUpdated": "2026-12-26",
+    "lastUpdated": "2026-12-27",
     "appVersion": "0.9.140",
     "dashboardVersion": "1.5.0",
     "savedQuestWifiIps": [
@@ -72,7 +72,12 @@
     "furnitureOneHitHeldSmashMinSpeedFps": 5.74,
     "heavyGripDampingRatio": 1.05,
     "oneHandGripSnapFreqRad": 62,
-    "twoHandGripSnapFreqRad": 74
+    "twoHandGripSnapFreqRad": 74,
+    "zombieGroundAccelSeconds": 0.1,
+    "zombieGroundDecelSeconds": 0.1,
+    "zombieDirectionChangeBoostMultiplier": 2.2,
+    "zombieHitStopBodyMs": 40,
+    "zombieHitStopHeadMs": 90
   },
   "toolbeltSlots": [
     {
@@ -4905,7 +4910,7 @@
     {
       "id": 5,
       "name": "Phase 5: Persistence, Unlocks & Arcade Leaderboard",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p5-1",
@@ -4940,7 +4945,7 @@
           "id": "p5-2",
           "title": "Shared-Pickup Personal ZToken Economy & Randomized Zombie Cosmetics",
           "agent": "gameplay",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p5-2a",
@@ -4977,7 +4982,7 @@
               "title": "[bl-214] MT-214 — Proportional 0.10 s Zombie Ground Acceleration/Deceleration + Direction-Change Boost & Per-Zombie 40 ms Body / 90 ms Head Hit Stop (Time.timeScale == 1, Live Particles/Audio/Camera)",
               "timestamp": "2026-12-27",
               "agent": "gameplay",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -8435,7 +8440,7 @@
       "category": "AI",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-27",
       "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build in `bl-214`, `0` per-frame GC allocations, NEVER modify `Time.timeScale` [must remain strictly `1.0f` for XR camera/particles/audio], zero external IP names per `MT-212`, `0` hits on `MT-171` Zero-VR regex, keep `docs/project-state.json` UTF-8 without BOM and `scripts/*.ps1` UTF-8 with BOM / 7-bit ASCII, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 8 files):*\n> 1. `unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (`StepFixedUpdate`, `GetCurrentEffectiveWalkSpeedMps`, `PlayableGraph` speed, `ResetForPoolReuse`)\n> 2. `unity/Assets/_Project/Scripts/AI/LobbyExteriorZombieWanderer.cs` (`StepWanderUpdate`, `walkSpeed`, `PlayableGraph`)\n> 3. `unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (`ReceiveLocalizedHit`, `PlayHitReactionClientRpc`, `StepKnockbackFixedUpdate`, `StepSpringWhipLateUpdate`, `ResetForPoolReuse`)\n> 4. `unity/Assets/_Project/Scripts/AI/ZombieHitZone.cs` (`HitZoneKind.Head` vs body zones) & `SquirtsWornFaceProxy.cs` (`PlayHitFlinch`)\n> 5. `unity/Assets/_Project/Scripts/AI/ZombiePortalTraversal.cs` (`StepTraversalFixedUpdate`) & `ZombieEyeGazeTracker.cs` (`LateUpdate`)\n> 6. `unity/Assets/_Project/Scripts/Core/GameTunablesConfig.cs` & `unity/Assets/_Project/Editor/DashboardTunableWatcher.cs`\n> 7. `dashboard/app.js`, `dashboard/index.html`, & `scripts/start-dashboard.ps1` (Plainspeak Live Gameplay Tunables wiring)\n> 8. `unity/Assets/_Project/Editor/MT156ZombieLodSpeedAndCooldownQAVerification.cs`, `MT180ZombieMeleeLosWindupPortalQueueCrawlerQAVerification.cs`, & `MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification.cs`\n> *Scope & Deliverables:*\n> - **A. Proportional `0.10 s` Ground Acceleration, Deceleration & Direction-Change Boost (`ZombieBreachAndLimbAI`, `LobbyExteriorZombieWanderer`):**\n>   1. Replace instantaneous ground horizontal velocity assignment with a stateful, `0`-GC horizontal ground velocity vector (`Vector2 _groundVelocityXZ`) on both active wave zombies (`ZombieBreachAndLimbAI.StepFixedUpdate` for grounded normal/limp/crawl locomotion, resetting cleanly on airborne `TorsoHop`, `IsLeapingToPlayerFace`, `IsTraversingPortal`, grab, or pool reuse) and exterior Lobby patrol zombies (`LobbyExteriorZombieWanderer.StepWanderUpdate`).\n>   2. **Proportional `0.10 s` Accel & Decel:** Scale linear acceleration and braking strictly in proportion to each zombie's active target max ground speed `vMax` (`GetCurrentEffectiveWalkSpeedMps()` or `walkSpeed`): `baseAccelMps2 = vMax / Mathf.Max(0.01f, zombieGroundAccelSeconds)` (`zombieGroundAccelSeconds = 0.10f` default -> `10 * vMax` m/s^2 so every archetype from `1.38 ft/s` *Brutee* to `4.43 ft/s` *Squirts* reaches full ground speed in `0.10 s`) and `baseDecelMps2 = vMax / Mathf.Max(0.01f, zombieGroundDecelSeconds)` (`zombieGroundDecelSeconds = 0.10f` default -> brakes smoothly from `vMax` to `0.00 ft/s` in `0.10 s` when arriving at barricade smash range, melee windup stop range, portal queue wait slot, or patrol pause with `0` target overshoot).\n>   3. **Proportional Direction-Change Boost:** When `desiredDirXZ` turns relative to current `_groundVelocityXZ` (`currentSpeed > 0.05f * vMax`), compute turn alignment `turnFactor01 = 0.5f * (1f - Mathf.Clamp(Vector2.Dot(curDirXZ, desiredDirXZ), -1f, 1f))` (`0` straight ahead, `0.5` on `90 deg` doorway/obstacle cut, `1.0` on `180 deg` reversal). Multiply steering acceleration by `(1f + zombieDirectionChangeBoostMultiplier * turnFactor01)` (`zombieDirectionChangeBoostMultiplier = 2.20f` default -> up to `3.2x` anti-skating turnaround snap so zombies plant and cut corners without wide slippery arcs) AND apply a brief proportional post-turn speed surge (`+18% * turnFactor01` of `vMax` when `turnFactor01 >= 0.25f`, decaying smoothly back to `1.0 * vMax` over `0.16 s`, clamped safely within `MT-156` doorway speed bounds). Modulate `PlayableGraph` walk-clip speed proportionally with `currentSpeed / vMax` while accelerating/braking so feet never moonwalk.\n> - **B. Per-Zombie Localized Hit Stop (`40 ms` Body / `90 ms` Head) With Uninterrupted Particles, Audio & Camera (`ZombiePhysicalHitController`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SquirtsWornFaceProxy`):**\n>   1. Keep global `Time.timeScale == 1.0f` at all times so the XR camera, hand/weapon tracking, `DualModeVFXManager` particles/muzzle flashes/splatters, `ComicAudioManager` impact/gunshot/crunch audio, and all other zombies continue running at full frame rate.\n>   2. In `ZombiePhysicalHitController` (triggered identically on local/Host `ReceiveLocalizedHit` AND co-op client `PlayHitReactionClientRpc` via `zoneKindByte`, plus `SquirtsWornFaceProxy`), trigger localized per-zombie hit stop: **`0.040f` (`40 ms`, tunable `zombieHitStopBodyMs = 40f`)** for non-head zones (`Torso`, `Arm`, `Leg`, `Armor`) and **`0.090f` (`90 ms`, tunable `zombieHitStopHeadMs = 90f`)** for `HitZoneKind.Head` (including helmeted/pop-off head hits and worn face-latcher skill-shot hits), combining overlapping hits in the same window via `Mathf.Max(_hitStopRemainingSeconds, duration)` so a body shotgun pellet never shortens a `90 ms` headshot freeze.\n>   3. **Immediate Frame-0 Audio/VFX vs. Frozen Zombie Body:** Spawn impact particles, decals, protruding 3D nails, hit-flash material highlight, shooter haptics, and spatial impact/crunch SFX **immediately on Frame 0**; while `IsHitStopped` (`_hitStopRemainingSeconds > 0f`, ticking down via `Time.unscaledDeltaTime`), freeze ONLY that zombie's `PlayableGraph` (`SetSpeed(0.0)`, restoring exact pre-hit playable speed on expiry), freeze root locomotion/rotation (`ZombieBreachAndLimbAI.StepFixedUpdate`), portal climb (`ZombiePortalTraversal.StepTraversalFixedUpdate`), eye tracking (`ZombieEyeGazeTracker.LateUpdate`), and attack windup progress, and **hold** pending `SpringBone` whip / knockback displacement / lethal ragdoll launch impulse until the `40 ms` or `90 ms` freeze expires so the zombie locks rigid on the strike frame and then snaps cleanly into the whip, knockback, or ragdoll tumble. Reset all hit-stop timers, deferred impulses, and playable speeds cleanly in `ResetForPoolReuse`.\n> - **C. Wire `5` New Plainspeak Live Gameplay Tunables (`47 -> 52` Tunables in Lockstep With `MT-212`):**\n>   1. Add `zombieGroundAccelSeconds` (`0.10`), `zombieGroundDecelSeconds` (`0.10`), `zombieDirectionChangeBoostMultiplier` (`2.20`), `zombieHitStopBodyMs` (`40`), and `zombieHitStopHeadMs` (`90`) to `docs/project-state.json[\"tunables\"]`, `GameTunablesConfig.cs`, `DashboardTunableWatcher.cs`, `scripts/start-dashboard.ps1`, and `dashboard/app.js` / `dashboard/index.html` (with full plainspeak **What It Changes**, **Raise / Lower Effect**, units `sec` / `x` / `ms`, and `[Default: X]` reset chips under Cards 5 & 6; update `MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification.cs` expected count `47 -> 52`).\n> - **D. New Direct3D12 QA Gate (`MT-214`):** Create `Assets/_Project/Editor/MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification.cs` (`RunQAGateMT214()`) verifying:\n>   1. Proportional `0.10 s` ramp: from rest (`0.00 m/s`), both *Brutee* (`0.42 m/s`) and *Squirts* (`1.35 m/s`) pass `~50%` of `vMax` at `t = 0.05 s` and reach full `vMax` at `t = 0.10 s`, and brake cleanly to `0.00 m/s` in `0.10 s` when stopping.\n>   2. Proportional direction-change boost: flipping target direction `180 deg` (or cutting `90 deg`) reverses velocity >`2.5x` faster than unboosted `baseAccel` and triggers the proportional post-turn lunge surge without exceeding `MT-156` safety caps (`0 B` GC across `300` fixed ticks).\n>   3. Localized Hit Stop isolation: applying a `Torso` hit freezes that zombie's transform (`0.0000 m` delta) and `PlayableGraph` (`speed == 0`) for `40 ms` (`+-1` frame) and a `Head` hit freezes it for `90 ms` (`+-1` frame, and `Head + Torso` same-frame shotgun hit holds the full `90 ms`) before releasing spring-whip / knockback / lethal ragdoll, **while** `Time.timeScale == 1.0f`, an adjacent untouched zombie moves normally during those `90 ms`, spawned impact `ParticleSystem` advances simulation time > `0`, `AudioSource` playback progresses uninterrupted, and the XR `Camera` transform moves freely.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, explicit `-quit`):* `RunQAGateMT214()`, `MT156ZombieLodSpeedAndCooldownQAVerification.RunQAGateMT156()`, `MT180ZombieMeleeLosWindupPortalQueueCrawlerQAVerification.RunQAGateMT180()`, `MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification.RunQAGateMT212()`, `MT171DashboardPureMRCleanupQAVerification.RunQAGateMT171()`, and `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()`. Run `python scripts/sync_backlog_to_phases.py`, commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
     },
@@ -12339,9 +12344,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-26 23:36:33"
+      "lastScannedAt": "2026-12-27 09:22:08"
     },
-    "lastScannedAt": "2026-12-26 23:36:33"
+    "lastScannedAt": "2026-12-27 09:22:08"
   },
   "musicManager": {
     "catalog": [
