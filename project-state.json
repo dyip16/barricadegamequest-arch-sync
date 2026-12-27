@@ -5155,13 +5155,13 @@
     {
       "id": 6,
       "name": "Phase 6: Multi-Headset Playtesting & Optimization",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p6-1",
           "title": "Multi-player living room stress test (Offline LAN & Online)",
           "agent": "supervisor",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p6-1-betabot",
@@ -5291,7 +5291,7 @@
               "title": "[bl-224] MT-224 — Progressive Per-Wave Entryway Ramp (1..N Natural Windows/Doors -> Fitted Solid-Wall & Immovable-Crate Non-Euclidean Purple-Haze Breach Portals)",
               "timestamp": "2026-12-27",
               "agent": "supervisor",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -8606,9 +8606,10 @@
       "owner": "gameplay",
       "priority": "high",
       "effort": "large",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-27",
-      "notes": "> *Rules: **TOKEN-LEAN PROTOCOL ACTIVE** — Read ONLY top fields + exact `Target Symbols` + same-file `grep` callers on `> 800`-line files; use subagent isolation for cross-file discovery and Direct3D12 batch QA runs (`[QA]|PASS|FAIL|error CS|Exception` only). `0` APK compile and `0` auto-sideloading. Keep `roomOriginRoot` at `(0,0,0)` / `Quaternion.identity`, `< 120` draw calls, `< 250,000` tris, `0` `MT-171` or `MT-212` hits.*\n> *Target Symbols / Companion Files:*\n> - New `partial class` companions (`0` extra `MonoBehaviour`s, `0` scene GUID changes): `unity\\Assets\\_Project\\Scripts\\Gameplay\\MainGameplayMatchController.WaveEntrywayRamp.cs` and `unity\\Assets\\_Project\\Scripts\\XR\\MRRoomBoundaryMeshBuilder.BreachCutouts.cs`\n> - `RoomPortalManager.cs`, `PortalEntryAnchor.cs`, `PortalArchitecturalFrameBuilder.cs`, `PortalVistaStencilFog.shader`, `MRRoomLayoutNetworkSync.cs`, `WaveSpawnManager.cs`\n> *Scope:*\n> 1. **Per-Wave Entryway Unlock (`1..N`):** Wave `W` unlocks `W` active entryways (`1` in Wave `1`, `2` in Wave `2`, `3` in Wave `3`, ...), consuming natural `PortalKind.Window` + `PortalKind.Door` openings first via `PortalEntryAnchor.IsActiveForCurrentWave` while preserving `MT-155` global spawn cadence.\n> 2. **Post-Depletion Ephemeral `PortalKind.BreachRift`:** Once natural entryways are depleted (`W > N_natural`, or Wave `1` when `N_natural == 0`), spawn `+1` ephemeral fitted `PortalKind.BreachRift` per wave on valid solid perimeter walls or `BuiltImmovableCrateInfo` vertical crate faces (standing doorway rift on walls/tall crates; window-style vault rift on low couch/table/bed crates; `0` disk mutation of saved `RoomAnchorProfile`; wiped on `ReturnToLobby` / `Replay` / `GameOver`).\n> 3. **Fitted Wall & Crate Aperture Carve + Non-Euclidean Purple Haze:** `MRRoomBoundaryMeshBuilder.BreachCutouts.cs` carves runtime depth + collider apertures on host solid walls and crate faces (preserving `<= 2` crate draw calls). Render self-contained portal-local purple dimensional haze (`_VistaMode == 2`, unique `_StencilRef` `49..64`, `0` pine trees, `0` shared exterior horizon) with NGO host-to-client sync so all `2-6` co-op headsets share identical breach positions and active wave state.\n> 4. **Direct3D12 Verification:** Add `RunQAGateMT224()` verifying Wave `1..N` natural ramp, post-depletion wall + tall/low crate `BreachRift` placement, `<= 2` crate draw calls, `_StencilRef` `49..64` isolation, NGO sync parity, clean wipe on `ReturnToLobby` / `Replay` / `GameOver`, and `< 120` draw calls / `< 250,000` tris. Mark `bl-224` `\"done\"`, sync phases, commit, push `origin main`, and run `scripts\\sync-gemini-spec.ps1`."
+      "completedAt": "2026-12-27",
+      "notes": "> *Completed `2026-12-27` (Token-Lean Protocol, `0` APK compile, `0` auto-sideloading, `0` new `MonoBehaviour`s, `0` scene GUID changes):*\n> - **Per-Wave Natural Entryway Progression (`1..N_natural`):** Added `IsActiveForCurrentWave`, `IsDynamicWaveBreachRift`, `AttachedObstacleIndex`, and `PortalId` to `PortalEntryAnchor.cs`. `MainGameplayMatchController.WaveEntrywayRamp.cs` (`public partial class MainGameplayMatchController`) deterministically orders natural `PortalKind.Window` + `PortalKind.Door` entryways via `ActiveMatchRoomSeed` (Cell 0 Door/largest Window on Wave 1, maximizing spatial/angular spread on Waves `2..N_natural`), keeping dormant frames/vistas/`FRAGILE` boxes/jambs intact for pre-boarding, prioritizing Wave 1's active entryway in `SpawnWave1RushedStarterBarricades`, filtering spawns & AI retargeting to `IsActiveForCurrentWave == true`, and syncing `WaveManager.NetActiveSpawnPortalCount`.\n> - **Post-Depletion Fitted Solid-Wall & Immovable-Crate Breach Portals + Runtime Aperture Cutouts:** `TryFindValidDynamicBreachPlacement` spawns `+1` collision-free ephemeral `PortalKind.BreachRift` per wave (`wave > N_natural`, or Wave 1 when `N_natural == 0`, capped cleanly when full) across solid perimeter walls (`0.92x1.88 m` / `0.80x1.58 m`) and floor-standing `BuiltImmovableCrateInfo` vertical faces (standing doorway rifts on tall crates; vault rifts inset `>= 4.0 in` inside wrought-iron corner L-channels on low couch/table/bed crates). `MRRoomBoundaryMeshBuilder.BreachCutouts.cs` (`public partial class MRRoomBoundaryMeshBuilder`) punches runtime `1980` wall occluder + wall collider cutouts and subdivides breached crate faces + `ObstacleCrateOBB` colliders while preserving `<= 2` batched crate `MeshRenderer`s (`0` disk mutation of `RoomProfilePersistence`; full wipe & geometry restore on `ReturnToLobby` / `Replay` / `GameOver`).\n> - **Self-Contained Non-Euclidean Purple Haze Pocket & NGO Sync:** `PortalArchitecturalFrameBuilder.cs` + `PortalVistaStencilFog.shader` build portal-local purple dimensional pockets (`_VistaMode == 2`, unique `_StencilRef` `49..64`, `0` pine trees, `0` shared horizon, `15% -> 100% @ 4.20 m` deep purple void + swirling violet mist curtains + crate-compressed optical depth scale) replicated to `P2..P6` clients via `NetWaveEntrywayStatePayload` `ClientRpc` in `MRRoomLayoutNetworkSync.cs`.\n> - **Direct3D12 Verification (`17/17` PASSED):** `RunQAGateMT224` (`3/3`), `RunQAGateMT220` (`7/7`), `RunQAGateMT158` (`3/3`), and `RunQAGateMT155` (`4/4`) all passed (`28/120` batches, `23,631/250,000` tris) with `1920x1080` visual proofs saved in `builds\\VisualProofs\\MT224_*.png`."
     }
   ],
   "sfxStudio": {

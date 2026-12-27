@@ -1,28 +1,32 @@
-# BL-223 (`MT-223`) — Direct3D12 QA Gate Verification Report
+# BL-224 (`MT-224`) — Direct3D12 QA Gate Verification Report
 
-- **Ticket:** `bl-223` (`MT-223`) — Frame-1 Cold-Boot Full-Color Passthrough (`Screen 0`), Unaligned-Joiner Clean Passthrough Gate (`partial class` Lazy-Follow Sync HUD), `12`-Frame Fist-Bump Filter & Close-Range Teammate Safety
-- **Status:** `done` (`14/14` Direct3D12 QA assertions passed across `MT-223`, `MT-213`, `MT-202`, and `MT-194`; `0` APK compile, `0` sideloading, `0` extra `MonoBehaviour`s, `0` scene GUID changes)
+- **Ticket:** `bl-224` (`MT-224`) — Progressive Per-Wave Entryway Ramp (`1..N` Natural Windows/Doors -> Fitted Solid-Wall & Immovable-Crate Non-Euclidean Purple-Haze Breach Portals)
+- **Status:** `done` (`17/17` Direct3D12 QA assertions passed across `MT-224`, `MT-220`, `MT-158`, and `MT-155`; `0` APK compile, `0` sideloading, `0` extra `MonoBehaviour`s, `0` scene GUID changes, `0` disk mutation of saved `RoomAnchorProfile`)
 
 ## Verbatim Filtered Direct3D12 QA Gate Output
 
 ```text
-[QA Gate MT-223] PASS | MT223-T1-Frame1BootPassthroughWifiLanPillAndPartialCompanionAudit | partialOk=True, urpAlpha0=True, screen0PT=True, pill='Wi-Fi LAN: 192.168.1.48 | Offline Ready'/'Wi-Fi LAN: Offline | Offline Ready' (ok=True), preLobbyRenderers=0, lobbyRenderers=258, mainMenuReturn=True (renderers=0), originZero=True, png=True
-[QA Gate MT-223] PASS | MT223-T2-UnalignedJoinerCleanPassthroughHudSimultaneousRevealAndRealign | caches=True, cleanSuppress=True (renderers=0), hudPose=True (dist=3.80ft, pitch=11.0deg, yaw20=0.0, yaw44=44.0), cyanTip=True, diagram=True, req=True, h2=True, gauge=True, reveal=True (guestPods=5/5, shimmer=1.80s), realignSuppress=True, originZero=True, pngs=True
-[QA Gate MT-223] PASS | MT223-T3-TwelveFrameOutlierTrimmedNoseTipFilterAndSingleSampleFallback | fallback(<3)=True, buffered=12/12, trimmed12=True (err=0.04mm <= 2.50mm), triggerLoopUsedFilter=True
-[QA Gate MT-223] PASS | MT223-T4-CloseRangeTeammateTorsoSafetyAndQuestRenderBudgets | farVisible=True, at2p75ft=True, at1p85ft=True, restoredAt3p6ft=True, drawCalls=46/120, tris=36768/250000, png=True
-=== QA GATE MT-223 SUMMARY: 4/4 PASSED ===
-[QA GATE MT-213] PASS [MT213-T1-AndroidWifiPermissionsSubnetBroadcastAutoOpenAndDirectIpKeypad]: wifiPerms=(1,1,1,1), subnetMath=(192.168.1.255,10.20.255.255,172.16.31.255, targets=3), autoOpen=(inLobby=True, bcast=False, line='LAN OPEN: 192.168.0.117:7777 (1/6 Players)'), keypad=(openBtn=True, prefill=True, typed='192.168.1.214', connect=True)
-[QA GATE MT-213] PASS [MT213-T2-SixPlayerPassthroughQueueInAndReplicatedOpenWallGuestPods]: passthroughQueueIn=True (bootPassthrough=True, voidAfter=False, camAlpha=0.000), activePods=6/6, wallStations=8/8, guestWallPods=5/5, wallDist=[0.160..0.160m], minInwardDot=1.0000, overlaps=0, namesOk=True
-[QA GATE MT-213] PASS [MT213-T3-SixPlayerSimultaneousGroupFistBumpSyncAndSub1p8In30FtAccuracy]: ringHits=0 (must be 0), hostBtn=True, h1Start=True, diagram=(True, tipGap=5.8mm), saw3of5=True, autoH2=True, redRejected=True, prompts=(True), locked=True, all5Aligned=True, max30FtDrift=0.41 in (< 1.80 in), afkSkip=True
-[QA GATE MT-213] PASS [MT213-T4-SixCategorizedErrorBannersWatchdogDiagnosticsAndRetryRecovery]: stillConnAt3s=True, timeout=True, version=True, full=True, wave=True, incompat=True, dropped=True, retry=(True), diagLog=True
-=== QA GATE MT-213 SUMMARY: 4/4 PASSED ===
-[QA GATE MT-202] PASS [MT202-T1-BootPassthroughAndMainMenuReturnZeroPortalRenderers]: coldBootPassthrough=True, coldBootPortalRenderers=0, lobbyPortalRenderers=41, returnMenuPassthrough=True, returnMenuPortalRenderers=0
-[QA GATE MT-202] PASS [MT202-T2-EditMRAndRealignNoOpUnderShiftedXROriginAndSecondRecenterLock]: burst1(+125deg)=(0.000in,0.0000deg), editDelta=(0.000in,0.0000deg), anchorLockDelta=(0.000in,0.0000deg), burst2(-80deg)=(0.000in,0.0000deg), roomZeroErr=0.00000
-=== QA GATE MT-202 RESULT: 2/2 PASSED ===
-[QA Gate MT-194] PASS | MT194-T1-BootVoidGloveVisibilityAndSpotlightCoverage | bootPassthrough=True (void=False), leftPx=40908, rightPx=41406, liftedLuma=0.597, baseLuma=0.0001, lift=298.4x, maxRim=0.859, png=E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\MT194_BootVoid_GloveVisibility_Front.png
-[QA Gate MT-194] PASS | MT194-T2-OpenXRPalmPoseAndBareHandWristAlignment | CtrlPalmErr=(L:0.0000m,R:0.0000m), CtrlAxisErr=(L:0.00deg,R:0.00deg), BarePalmErr=(L:0.0000m,R:0.0000m), BareAxisErr=(L:0.00deg,R:0.00deg), png=E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\MT194_PalmPose_And_WristAxis_Overlay.png
-[QA Gate MT-194] PASS | MT194-T3-GhostSkin45PctCalibrationRoundTrip | button=True, ghostAlpha=0.45, restoredComic=True, reticlesHidden=True, leakedMats=0, activeRenderers=(ghost:42, restored:36)<120, png=E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\MT194_GhostSkin_45Pct_Calibration.png
-[QA Gate MT-194] PASS | MT194-T4-IdempotentSceneRebuildGloveParity | sceneGlovesAligned=True, sceneOffscreenOk=True, matsOk=True, rigGlovesAligned=True
-[QA Gate MT-194] SUMMARY: 4/4 PASSED (ALL PASS)
-[QA Gate MT-223 BATCH] PASS | ALL 4 DIRECT3D12 QA GATES PASSED (MT-223, MT-213, MT-202, MT-194).
+[QA BATCH MT-224] Starting 4-Gate Direct3D12 Verification Batch (MT-224, MT-220, MT-158, MT-155)...
+[QA GATE MT-224] PASS [MT224-T1-NaturalEntrywayRamp1To3Wave1StrictTargetingAndZeroEarlyBreach]: partialMainCtrl=True, partialBoundary=True, zeroNewMonoScriptGuidClass=True | w1=1(dyn=0, allSpawnsUseE1=True, dormantIntact=True, starterBoards=12), w2=2(dyn=0), w3=3(dyn=0)
+[QA GATE MT-224] PASS [MT224-T2-PostDepletionWaves4To6WallAndCratePurpleBreachCutoutsTraversalPlankNailingAndWipe]: w4..6=(4/5/6, stepOk=True), wallBreach=True, couchVault=True(marginsAndLanding=True), crateBatches=2<=2, stencils49_64=True, wallPurple=True, cratePurple=True, zeroFgBleed=True, crateTrav=True, wallTrav=True, throatClear=True, plankNailed=True, clientSync=True, postWipeClean=True, crateRestoredSolid=True, zeroDiskMut=True, batches=28/120, tris=23631/250000, proofs=(True,True)
+[QA GATE MT-224] PASS [MT224-T3-WindowlessBasementWave1BreachFallbackAndTinyRoomCollisionFreeCap]: wave1ZeroNatActive=1(ok=True), wave10TinyCap=3(flag=True, capOk=True, zeroOverlap=True)
+[QA GATE MT-224] === SUMMARY: 3/3 PASSED ===
+[QA GATE MT-220] PASS [MT220-T1-ImmovableHeavyGameCratesBatched2DrawCallsWorldUVsVisionAndPhysicsBlock]: built=True, crateBatches=2/2 (ComicToon2000=True, zeroUvStretch=True), wallOcc1980=True, couch3BayFlush=True, table2BayFlush=True, storage2TierFlush=True, tvWallLocker=True, zeroBreakableRb=True, physics=(bullet:True, lowTable:True, pushback:True, zombieBlock:True, tvUnder:True), vision=(opaqueCratePx:48386, greenLeak:0), renderers=21/120, tris=12417/250k
+[QA GATE MT-220] PASS [MT220-T2-FragileBoxInwardReadableAcrossNormalAndFlippedWindows]: inwardReadableZones=6/6 (including 180-deg inward-normal ARPlane window), proof='E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\MT220_01_FragileBoxInwardAndCrossBeams6Styles.png'
+[QA GATE MT-220] PASS [MT220-T5-All6WindowStylesHaveUnclippedInwardHorizontalAndVerticalCrossBeams]: stylesWithCrossBeams=6/6 (Portrait, DoubleWide, BasementCrawl 1.25ft hopper, FloorToCeiling, MultiPane, BayWindow @ z=-0.024m Queue=2000)
+[QA GATE MT-220] PASS [MT220-T6-ThirtyFootPinesAndTenToHundredPercentAtSixtyFeetDarkFog]: pocketDepth=66.3ft, fog(0ft)=0.100, fog(30ft)=0.550, fog(60ft)=1.000, vistaBreach=False, proof='E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\MT220_06_ThirtyFootPinesAndSixtyFootDarkFog.png'
+[QA GATE MT-220] PASS [MT220-T3-PostGeometryQueue2460ZeroObjectBleedUniqueStencilsAndLCornerDrywallOcclusion]: maskQueue=2460, vistaQueue=2462, tcBleed=False, kioskBleed=False, wallOrStencilBreach=False
+[QA GATE MT-220] PASS [MT220-T4-TitleCard65DegSideRimUniformWoodZeroBlackSlabAndAlphaCutout]: blackSlabOrRimBreach=False, rearCabinetAbsent=True, transparentCutoutSamples=29, proof='E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\MT220_05_TitleCard65DegSideRim_ZeroBandingNoBlackSlab.png'
+[QA GATE MT-220] PASS [MT220-T7-ZeroTwistBasementWallExtractionSub0p25DegAndSavedRoomPlaneTwistRejection]: basementTwist=0.0000 deg (<0.25 deg on +17.5 deg twisted floor OBB), coldBootSkewRejected=True, fallbackTwist=0.0000 deg
+=== QA GATE MT-220 RESULT: 7/7 PASSED ===
+[MT-158] PASS | MT158-T1-ShaderCompileZeroErrorsAndStereoInstancing | found=True, zeroErrors=True, stereoMacros=True, alwaysIncluded=True
+[MT-158] PASS | MT158-T2-StencilRefs10FtFogInteriorSkipAndBudget | win17=True (fog10ft=1.000), door17=True, rift18=True (fog10ft=1.000), passageZeroPocket=True, activeRenderers=72 (<120)
+[MT-158] PASS | MT158-T3-D3D12WitnessChromaticSignatureAndZeroIndoorLeak | gpu=Direct3D12, winCenter=(0.08,0.11,0.11) [greyOk=True], riftCenter=(0.51,0.19,0.68) riftSky=(0.45,0.11,0.67) [breachOk=True], winIndoorBeside=(0.000,0.000,0.000,0.000), riftIndoorBeside=(0.000,0.000,0.000,0.000) [zeroLeak=True]
+[MT-158] === QA GATE MT-158 SUMMARY: 3/3 PASSED ===
+=== [QA Gate MT-155] Visible 3D Nails, 96-Nail Cap, Pre-Game Purge & Global Spawn Cadence START ===
+[MT-155 T1] PASS: 3D BarricadeNails protrude >=0.9in (plank=0.98in, wall=1.65in, zombie=1.65in, boneTrackErr=0.00000m).
+[MT-155 T2] PASS: Fired 130 non-barricade nails -> capped at 96 (target 96) with 3/3 structural plank nails 100% intact.
+[MT-155 T3] PASS: PurgeAllArenaDecalsDebrisAndNails() cleared ActiveDecalCount=0, LooseParts=0, ActiveNonBarricadeImpactNailCount=0, CountActive=0.
+[MT-155 T4] PASS: 18.0s active wave @ 6.0s interval spawned 3 zombies with 2 doors and 3 zombies with 4 doors (100% portal-count-independent).
+=== [QA Gate MT-155] RESULT: PASS (4/4) ===
 ```

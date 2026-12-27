@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T17:37:36-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `cb2d2e2acebce738bc742d2bf5ca81ca7e8f6be3`
+- **Generated:** `2026-12-27T18:58:38-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `53196dfdc9c3a7776faadb0dbf513dfb135aaa2b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,32 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `53196df` -- feat(gameplay,xr): implement MT-224 per-wave entryway ramp and fitted wall/crate purple breach portals
+- **Commit SHA:** `53196dfdc9c3a7776faadb0dbf513dfb135aaa2b`
+- **Timestamp:** `2026-12-27T18:58:34-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   11 +-
+ ...ywaysAndCrateWallBreachPortalsQAVerification.cs | 1037 ++++++++++++++++++++
+ ...AndCrateWallBreachPortalsQAVerification.cs.meta |    2 +
+ .../_Project/Scripts/AI/PortalEntryAnchor.cs       |   42 +-
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   52 +-
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   93 +-
+ ...MainGameplayMatchController.WaveEntrywayRamp.cs | 1020 +++++++++++++++++++
+ ...ameplayMatchController.WaveEntrywayRamp.cs.meta |    2 +
+ .../Gameplay/MainGameplayMatchController.cs        |  119 ++-
+ .../_Project/Scripts/Gameplay/WaveManager.cs       |   14 +
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |  123 +++
+ .../XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs  |  961 ++++++++++++++++++
+ ...MRRoomBoundaryMeshBuilder.BreachCutouts.cs.meta |    2 +
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   61 +-
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  205 ++--
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |  203 +++-
+ .../_Project/Shaders/PortalVistaStencilFog.shader  |   30 +-
+ 17 files changed, 3843 insertions(+), 134 deletions(-)
+```
 
 ### `cb2d2e2` -- docs: seed bl-224 (MT-224) per-wave entryway ramp and breach portals
 - **Commit SHA:** `cb2d2e2acebce738bc742d2bf5ca81ca7e8f6be3`
@@ -371,24 +397,5 @@
  .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |   2 +-
  .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    |   2 +-
  33 files changed, 2276 insertions(+), 132 deletions(-)
-```
-
-### `aeae274` -- feat(xr): implement MT-210 furniture & interior peninsula wall solid 6-face passthrough depth occlusion
-- **Commit SHA:** `aeae2744f392bf82e7346e4bedc8fa2a12360db4`
-- **Timestamp:** `2026-12-26T21:37:16-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    6 +-
- ...tiveSpaceSetupAndOccluderBoxesQAVerification.cs |    3 +
- ...ceZombieClipAndHollowOccludersQAVerification.cs |   12 +-
- ...teriorWallPortalDepthOcclusionQAVerification.cs | 1103 +++++++++++++++++++
- ...rWallPortalDepthOcclusionQAVerification.cs.meta |    2 +
- .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |   74 ++
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  332 ++++--
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 1107 +++++++++++++++++++-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |  123 ++-
- .../_Project/Shaders/PortalVistaStencilFog.shader  |    2 +
- 10 files changed, 2607 insertions(+), 157 deletions(-)
 ```
 
