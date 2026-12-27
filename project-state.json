@@ -3293,7 +3293,7 @@
     {
       "id": 0,
       "name": "Phase 0: Environment, Repo & Dashboard",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p0-1",
@@ -3469,7 +3469,7 @@
           "id": "p0-3",
           "title": "Create check-env.ps1 and deploy-quests.ps1 (Push-to-All)",
           "agent": "devops",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p0-3a",
@@ -3553,7 +3553,7 @@
               "title": "[bl-223] MT-223 — Frame-1 Cold-Boot Full-Color Passthrough (Screen 0), Unaligned-Joiner Clean Passthrough Gate (partial class Lazy-Follow Sync HUD), 12-Frame Fist-Bump Filter & Close-Range Teammate Safety",
               "timestamp": "2026-12-27",
               "agent": "devops",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -8588,7 +8588,7 @@
       "category": "XR & Multiplayer UX",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-27",
       "notes": "> *Rules: **TOKEN-LEAN PROTOCOL ACTIVE** — Do NOT read `Line 1..EOF` on files `> 800` lines; read ONLY top fields + exact `Target Symbols` + same-file `grep` callers, and use subagent isolation for discovery / Direct3D12 batch execution (filtering Unity logs to `[QA]|PASS|FAIL|error CS|Exception`). `0` APK compile and `0` `deploy-quests.ps1` / `adb install` calls. Keep `roomOriginRoot` at `(0,0,0)` / `Quaternion.identity`, `m_AllowPostProcessAlphaOutput == 0`, `< 120` draw calls, `< 250,000` tris, `0` `MT-171` VR or `MT-212` IP hits.*\n> *Target Symbols Only (Do NOT Read Full Monoliths):*\n> - `SessionLaunchGateController.cs`: top fields, `BeginBootGate`, `IsBootBlackVoidActive`, `ReturnToMainMenuFromHostPod`, `OnPeerConnected`, `OnAlignmentCompleted` (+ author `partial class` companion `SessionLaunchGateController.UnalignedJoinerHud.cs` with `0` extra `MonoBehaviour`s)\n> - `PassthroughAndDepthBootstrap.cs`: `SetBootBlackVoid` (`RGBA(0,0,0,0)` camera clear, `RenderSettings.skybox == null`)\n> - `MRRoomLayoutNetworkSync.cs` & `SpatialAlignmentManager.cs`: `ApplyReceivedPayloadOnClient`, `SubmitJoinerGroupFistBumpTap`, `RequestJoinerOrHostGroupFistBumpSync`, `IsAligned`, `CompleteOfflinePointB`, `GetRightControllerNoseTipWorldPosition`\n> - `MRRoomBoundaryMeshBuilder.cs`, `RoomPortalManager.cs`, `LobbyFloatingPodManager.cs`, `CoLocatedPlayerRig.cs`: `grep` `IsBootBlackVoidActive` / visibility gates + remote rig torso proximity fade (`<= 2.8 ft` / `0.85 m`)\n> - QA updates: targeted assertions in `MT202`, `MT194`, `MT213`, and `ChaosPeriodicLobbySyncAndOriginResetScenario.cs`\n> *Scope:*\n> 1. **Frame-1 Boot Passthrough (`Screen 0` & `[MAIN MENU]`):** Keep `Main Camera` clearing to `RGBA(0,0,0,0)` (`CameraClearFlags.SolidColor`, `RenderSettings.skybox == null`) with crisp MR lighting from cold boot while keeping all pre-Lobby portals, Immovable Crates, pods, and outdoor zombies hidden (`MT-202` updated) + add a compact `Wi-Fi LAN: <localIp> | Offline Ready` status pill on the Launch Card.\n> 2. **Unaligned-Joiner Clean Passthrough Gate + `partial class` Lazy-Follow Sync HUD:** Whenever `IsRemoteMRGuestClient && !SpatialAlignmentManager.IsAligned` (initial LAN join OR `[RE-ALIGN MR]`), cache `NetRoomLayoutPayload` / `NetScannedObstacleEntry[]` / `ReplicatedLobbyRoster` / shared mesh in RAM while suppressing world portals, Immovable Crates + `ObstacleCollidersRoot`, wall/ceiling occluders, outdoor zombies, wall pods/stations, and remote avatar bodies. Render a compact lazy-follow Sync HUD (`~3.8 ft` ahead, `~11 deg` below eye level, recentering past `> 28 deg` yaw) in `SessionLaunchGateController.UnalignedJoinerHud.cs` showing connected count, `JoinerPromptHuddle1`/`2` + Red/Amber/Emerald footage bar, 3D ringless `controller_quest3_touch.fbx` diagram, and `[REQUEST FIST-BUMP SYNC]` (`RequestJoinerOrHostGroupFistBumpSync`) + glowing Cyan `0.8 in` Right nose-tip sphere. On `CompleteOfflinePointB` (`IsAligned == true`), dismiss the HUD and reveal all aligned portals, crates + colliders, and Guest Pods (`P2..P6`) simultaneously with the `1.80 s` cyan lock shimmer.\n> 3. **`12`-Frame Nose-Tip Filter & Close-Range Teammate Safety:** Add a `12`-frame outlier-trimmed nose-tip pose buffer on trigger pull (falling back to single-sample when `< 3` frames buffered in tests) and fade/hide opaque remote `CoLocatedPlayerRig` torso meshes within `<= 2.8 ft` (`0.85 m`) of local HMD while keeping nameplates & hand/gear indicators visible.\n> 4. **Surgical Direct3D12 Verification (`4` Gates, Filtered Log):** Create `unity/Assets/_Project/Editor/MT223BootPassthroughAndUnalignedJoinerCleanGateQAVerification.cs` (`RunQAGateMT223()`, saving proof PNGs to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\`) and run Direct3D12 batch (NO `-nographics`, explicit `-quit`): `RunQAGateMT223()`, `RunQAGateMT213()`, `RunQAGateMT202()`, and `RunQAGateMT194()`. Mark `bl-223` `\"done\"`, sync phases, commit (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
     }
@@ -12482,9 +12482,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-27 10:48:29"
+      "lastScannedAt": "2026-12-27 16:42:14"
     },
-    "lastScannedAt": "2026-12-27 10:48:29"
+    "lastScannedAt": "2026-12-27 16:42:14"
   },
   "musicManager": {
     "catalog": [

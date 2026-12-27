@@ -1,11 +1,28 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T16:03:43-05:00`
+- **Generated:** `2026-12-27T17:31:55-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `1e8669861b4af8cb4599529fe7de91e5600f8da0`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+M  docs/project-state.json
+M  unity/Assets/_Project/Editor/ChaosPeriodicLobbySyncAndOriginResetScenario.cs
+M  unity/Assets/_Project/Editor/MT194GloveBootVoidVisibilityAndPalmAlignmentQAVerification.cs
+M  unity/Assets/_Project/Editor/MT202BootVoidPortalBlackoutAndEditMRAlignmentLockQAVerification.cs
+M  unity/Assets/_Project/Editor/MT213LanLobbyAutoOpenWallPodsAndErrorHandlingQAVerification.cs
+A  unity/Assets/_Project/Editor/MT223BootPassthroughAndUnalignedJoinerCleanGateQAVerification.cs
+A  unity/Assets/_Project/Editor/MT223BootPassthroughAndUnalignedJoinerCleanGateQAVerification.cs.meta
+M  unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs
+A  unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.UnalignedJoinerHud.cs
+A  unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.UnalignedJoinerHud.cs.meta
+M  unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs
+M  unity/Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs
+M  unity/Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs
+M  unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs
+M  unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs
+M  unity/Assets/_Project/Scripts/XR/RoomPortalManager.cs
+M  unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs
 ```
 
 ## Last 20 Commits (Newest First)
