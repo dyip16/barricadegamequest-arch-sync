@@ -1,8 +1,8 @@
-# BarricadeGameQuest — Latest Codebase, Asset & Scene Architecture Spec
+# BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `cac4e2b0f9e56cf7e6e059ce52a952f663d4e7b0`
-> - **Generated Timestamp:** `2026-12-26T18:57:25-05:00`
+> - **Parent Private Commit:** `244e5ac1b14c478546121ea7c698d000f9263823`
+> - **Generated Timestamp:** `2026-12-26T19:00:52-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -120,7 +120,7 @@ EditorBuildSettings:
 ```
 
 ### 1.4 TagManager.asset (Tags & Layers 0..31)
-- **Custom Tags:** `(none — default Unity tags only)`
+- **Custom Tags:** `(none -- default Unity tags only)`
 - **Physics Layers (`0..31`):**
   - Layer `0`: `Default`
   - Layer `1`: `TransparentFX`
@@ -151,19 +151,19 @@ EditorBuildSettings:
 - `m_CustomRenderPipeline`: `Assets/Settings/PC_RPAsset.asset`
 - `UniversalRenderPipelineGlobalSettings`: `Assets/Settings/UniversalRenderPipelineGlobalSettings.asset`
 - **`m_AlwaysIncludedShaders`:**
-  0. `Legacy Shaders/Diffuse (Built-in) (fileID:7)` — `{fileID: 7, guid: 0000000000000000f000000000000000, type: 0}`
-  1. `Hidden/VR/BlitTexArraySlice (Built-in XR) (fileID:15104)` — `{fileID: 15104, guid: 0000000000000000f000000000000000, type: 0}`
-  2. `Hidden/VR/Internal-VRDistortion (Built-in XR) (fileID:15105)` — `{fileID: 15105, guid: 0000000000000000f000000000000000, type: 0}`
-  3. `Hidden/VR/BlitFromTex2DToTexArraySlice (Built-in XR) (fileID:15106)` — `{fileID: 15106, guid: 0000000000000000f000000000000000, type: 0}`
-  4. `Sprites/Default (Built-in) (fileID:10753)` — `{fileID: 10753, guid: 0000000000000000f000000000000000, type: 0}`
-  5. `UI/Default (Built-in) (fileID:10770)` — `{fileID: 10770, guid: 0000000000000000f000000000000000, type: 0}`
-  6. `UI/DefaultETC1 (Built-in) (fileID:10783)` — `{fileID: 10783, guid: 0000000000000000f000000000000000, type: 0}`
-  7. `Assets/_Project/Shaders/MRPassthroughDepthOccluder.shader` — `{fileID: 4800000, guid: 3f0b4ecd0b3a73a43a0e08e4e46e5f2c, type: 3}`
-  8. `Assets/_Project/Art/Shaders/Occluded3DText.shader` — `{fileID: 4800000, guid: 226c37ec199e48948937553543d20367, type: 3}`
-  9. `Assets/_Project/Shaders/ComicHorrorToon.shader` — `{fileID: 4800000, guid: f1f884fdec8e6a043aebd398f743c604, type: 3}`
-  10. `Assets/_Project/Shaders/MRHazardWarningBox.shader` — `{fileID: 4800000, guid: c3323111ad387164cafac623831ef695, type: 3}`
-  11. `Assets/_Project/Shaders/SurfaceDecalAlpha.shader` — `{fileID: 4800000, guid: e7b4c91a3f284d5e8a6b2c1d0e9f7a31, type: 3}`
-  12. `Assets/_Project/Shaders/PortalVistaStencilFog.shader` — `{fileID: 4800000, guid: d6c7fd2c65fa8d64b9ed533e61eb7811, type: 3}`
+  0. `Legacy Shaders/Diffuse (Built-in) (fileID:7)` -- `{fileID: 7, guid: 0000000000000000f000000000000000, type: 0}`
+  1. `Hidden/VR/BlitTexArraySlice (Built-in XR) (fileID:15104)` -- `{fileID: 15104, guid: 0000000000000000f000000000000000, type: 0}`
+  2. `Hidden/VR/Internal-VRDistortion (Built-in XR) (fileID:15105)` -- `{fileID: 15105, guid: 0000000000000000f000000000000000, type: 0}`
+  3. `Hidden/VR/BlitFromTex2DToTexArraySlice (Built-in XR) (fileID:15106)` -- `{fileID: 15106, guid: 0000000000000000f000000000000000, type: 0}`
+  4. `Sprites/Default (Built-in) (fileID:10753)` -- `{fileID: 10753, guid: 0000000000000000f000000000000000, type: 0}`
+  5. `UI/Default (Built-in) (fileID:10770)` -- `{fileID: 10770, guid: 0000000000000000f000000000000000, type: 0}`
+  6. `UI/DefaultETC1 (Built-in) (fileID:10783)` -- `{fileID: 10783, guid: 0000000000000000f000000000000000, type: 0}`
+  7. `Assets/_Project/Shaders/MRPassthroughDepthOccluder.shader` -- `{fileID: 4800000, guid: 3f0b4ecd0b3a73a43a0e08e4e46e5f2c, type: 3}`
+  8. `Assets/_Project/Art/Shaders/Occluded3DText.shader` -- `{fileID: 4800000, guid: 226c37ec199e48948937553543d20367, type: 3}`
+  9. `Assets/_Project/Shaders/ComicHorrorToon.shader` -- `{fileID: 4800000, guid: f1f884fdec8e6a043aebd398f743c604, type: 3}`
+  10. `Assets/_Project/Shaders/MRHazardWarningBox.shader` -- `{fileID: 4800000, guid: c3323111ad387164cafac623831ef695, type: 3}`
+  11. `Assets/_Project/Shaders/SurfaceDecalAlpha.shader` -- `{fileID: 4800000, guid: e7b4c91a3f284d5e8a6b2c1d0e9f7a31, type: 3}`
+  12. `Assets/_Project/Shaders/PortalVistaStencilFog.shader` -- `{fileID: 4800000, guid: d6c7fd2c65fa8d64b9ed533e61eb7811, type: 3}`
 
 ### 1.7 QualitySettings & URP Pipeline / Renderer Assets
 - `QualitySettings.m_CurrentQuality`: `1`
@@ -285,7 +285,7 @@ EditorBuildSettings:
 ## 2. Assembly Definitions & C# Script API Index
 
 ### 2.1 Assembly Definitions (`.asmdef`)
-- `0` custom `.asmdef` files under `Assets/_Project/` — Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
+- `0` custom `.asmdef` files under `Assets/_Project/` -- Runtime scripts compile into `Assembly-CSharp.dll` and `Assets/_Project/Editor/**/*.cs` compiles into `Assembly-CSharp-Editor.dll` (enforced by `MT23ArchitectureAndPerformanceGuard` Zero-Testing-Dependency check).
 
 ### 2.2 Cross-Script Dependency, Event Bus & QA Gate Blast-Radius Index
 
@@ -5519,7 +5519,7 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Outbound Runtime Dependencies (`1`):** `AccessibilitySettingsManager`
-- **Inbound Runtime Callers (`0`):** `(none — root entry or Unity component hook)`
+- **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
 - **Covered By QA Gates (`0`):** `(indirect / Chaos Suite)`
 - **Events Subscribed (`+=` / `-=`):** `AccessibilitySettingsManager.OnCosmeticsToggled`
 - **Types:**
@@ -5754,7 +5754,7 @@ EditorBuildSettings:
 #### `Assets/_Project/Scripts/Gameplay/TitleCardIdleAnimator.cs` (201 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Imports:** `System`, `UnityEngine`
-- **Inbound Runtime Callers (`0`):** `(none — root entry or Unity component hook)`
+- **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
 - **Referenced By Editor Builders/Tools (`1`):** `TitleCardPrefabBuilder`
 - **Covered By QA Gates (`3`):** `MT-67`, `MT-197`, `TitleCardAndRebrandQA`
 - **Types:**
@@ -6594,7 +6594,7 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Imports:** `System`, `System.Collections`, `System.Collections.Generic`, `System.Reflection`, `UnityEngine`
 - **Outbound Runtime Dependencies (`2`):** `ChaosArtifactWatchdog`, `ChaosAuditContracts`
-- **Inbound Runtime Callers (`0`):** `(none — root entry or Unity component hook)`
+- **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
 - **Covered By QA Gates (`2`):** `MT-139`, `ChaosSuite(MT-139)`
 - **Types:**
   - `public sealed class ChaosLivePlayModeDriver : MonoBehaviour`
@@ -6679,7 +6679,7 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`16`):** `AccessibilitySettingsManager`, `ComicAudioManager`, `DesktopFpsSimulator`, `DevRoomCosmeticsMirror`, `DevRoomPlayerCosmeticRig`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevRoomUsableShopStation`, `DevRoomWorldButton`, `DevZombieDummy`, `MultiHandPhysicsGrab`, `PlayerProfilePersistence`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWeaponInstance`
-- **Inbound Runtime Callers (`0`):** `(none — root entry or Unity component hook)`
+- **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
 - **Referenced By Editor Builders/Tools (`1`):** `DevRoomSceneBuilder`
 - **Covered By QA Gates (`0`):** `(indirect / Chaos Suite)`
 - **Singletons Accessed:** `ComicAudioManager.Instance`, `DevRoomCosmeticsMirror.Instance`, `DevRoomPlayerCosmeticRig.Instance`, `DevRoomUsableAssetFactory.Instance`, `DevRoomUsableShopStation.Instance`, `PlayerProfilePersistence.Instance`, `PopUpShopEconomy.Instance`
@@ -6938,7 +6938,7 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`7`):** `CrossPlatformVRInput`, `DesktopFpsSimulator`, `MRNativeSpaceSetupController`, `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `RuntimeMaterialCache`, `SessionLaunchGateController`
-- **Inbound Runtime Callers (`0`):** `(none — root entry or Unity component hook)`
+- **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
 - **Referenced By Editor Builders/Tools (`2`):** `ChaosPlayspaceAndNetworkScenarios`, `EditorMRPlaytestMenu`
 - **Covered By QA Gates (`12`):** `MT-118`, `MT-134`, `MT-145`, `MT-146`, `MT-152`, `MT-153`, `MT-160`, `MT-161`, `MT-192`, `MT-198`, `MT-200`, `MT-202`
 - **Singletons Accessed:** `MRNativeSpaceSetupController.Instance`, `PlayspaceModeManager.Instance`, `SessionLaunchGateController.Instance`
@@ -7100,7 +7100,7 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Imports:** `System`, `UnityEngine`
 - **Outbound Runtime Dependencies (`1`):** `AntiNauseaSpectatorCamera`
-- **Inbound Runtime Callers (`0`):** `(none — root entry or Unity component hook)`
+- **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
 - **Covered By QA Gates (`0`):** `(indirect / Chaos Suite)`
 - **Types:**
   - `public class AndroidMRCameramanController : MonoBehaviour`
@@ -9104,7 +9104,7 @@ EditorBuildSettings:
 #### `Assets/_Project/Scripts/XR/XRRefreshRatePhysicsSync.cs` (121 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`
-- **Inbound Runtime Callers (`0`):** `(none — root entry or Unity component hook)`
+- **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
 - **Referenced By Editor Builders/Tools (`1`):** `XROriginSceneHelper`
 - **Covered By QA Gates (`0`):** `(indirect / Chaos Suite)`
 - **Types:**
@@ -9125,7 +9125,7 @@ EditorBuildSettings:
 
 ### 3.1 Custom Shaders (`8` Shaders)
 
-#### `Assets/_Project/Art/Shaders/Fredoka3DText.shader` — `Shader "BarricadeGameQuest/Fredoka3DText"` (77 lines)
+#### `Assets/_Project/Art/Shaders/Fredoka3DText.shader` -- `Shader "BarricadeGameQuest/Fredoka3DText"` (77 lines)
 - **Properties (2):** `_Color ("Global Tint", Color) = (1,1,1,1)`; `_AmbientFloor ("Ambient Floor", Range(0.2, 1.0)) = 0.62`
 - **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" "RenderType" = "Opaque" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Cull Back`, `ZWrite On`, `ZTest LEqual`, `Name "Fredoka3DTextForward"`
@@ -9133,7 +9133,7 @@ EditorBuildSettings:
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 
-#### `Assets/_Project/Art/Shaders/Occluded3DText.shader` — `Shader "BarricadeGameQuest/Occluded3DText"` (118 lines)
+#### `Assets/_Project/Art/Shaders/Occluded3DText.shader` -- `Shader "BarricadeGameQuest/Occluded3DText"` (118 lines)
 - **Properties (5):** `_MainTex ("Font Texture", 2D) = "white" {}`; `_Color ("Text Color", Color) = (1,1,1,1)`; `[PerRendererData] _OutlineColor ("Comic Ink Outline Color", Color) = (0.05, 0.04, 0.07, 0.96)`; `[PerRendererData] _OutlineThickness ("Outline Texel Radius", Range(0.0, 2.0)) = 0.55`; `[PerRendererData] _DropShadowOffset ("Drop Edge Offset", Range(0.0, 2.0)) = 0.45`
 - **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent" "IgnoreProjector" = "True" "RenderType" = "Transparent" "PreviewType" = "Plane" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Cull Off`, `ZTest LEqual`, `ZWrite Off`, `Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha`, `Name "Occluded3DTextURP"`
@@ -9141,7 +9141,7 @@ EditorBuildSettings:
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 
-#### `Assets/_Project/Resources/Shaders/MRPassthroughFloorShadowCatcher.shader` — `Shader "BarricadeGameQuest/MRPassthroughFloorShadowCatcher"` (95 lines)
+#### `Assets/_Project/Resources/Shaders/MRPassthroughFloorShadowCatcher.shader` -- `Shader "BarricadeGameQuest/MRPassthroughFloorShadowCatcher"` (95 lines)
 - **Properties (3):** `_ShadowTint ("Passthrough Shadow Tint", Color) = (0.02, 0.02, 0.03, 1.0)`; `_ShadowMaxAlpha ("Realtime Shadow Max Opacity", Range(0.0, 0.85)) = 0.38`; `_ContactAOMaxAlpha ("Wall & Obstacle Contact AO Max Opacity", Range(0.0, 0.75)) = 0.24`
 - **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "AlphaTest+45" "RenderType" = "Transparent" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Name "MRPassthroughFloorShadowCatcherForward"`, `Cull Back`, `ZWrite Off`, `ZTest LEqual`, `Blend One OneMinusSrcAlpha`, `ColorMask RGBA`
@@ -9150,7 +9150,7 @@ EditorBuildSettings:
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 - **FallBack:** `"Hidden/Universal Render Pipeline/FallbackError"`
 
-#### `Assets/_Project/Shaders/ComicHorrorToon.shader` — `Shader "BarricadeGameQuest/ComicHorrorToon"` (907 lines)
+#### `Assets/_Project/Shaders/ComicHorrorToon.shader` -- `Shader "BarricadeGameQuest/ComicHorrorToon"` (907 lines)
 - **Properties (45):** `_BaseColor ("Base Color", Color) = (1.0, 1.0, 1.0, 1.0)`; `_BaseMap ("Base Map", 2D) = "white" {}`; `_BaseMapStrength ("Base Map Strength", Range(0.0, 1.0)) = 1.0`; `_AmbientLift ("Visibility Ambient Lift", Range(0.0, 0.5)) = 0.14`; `_BumpMap ("Gritty Normal Map", 2D) = "bump" {}`; `_BumpScale ("Gritty Normal Strength", Range(0.0, 2.0)) = 0.45`; `_GrungeMap ("Gritty Grunge/Roughness Map", 2D) = "white" {}`; `_GrittyDesaturate ("Gritty Desaturation", Range(0.0, 0.8)) = 0.22`; `_GrittyGrungeStrength ("Gritty Weathering Strength", Range(0.0, 1.0)) = 0.35`; `_GrittySmoothness ("Gritty Specular Smoothness", Range(0.05, 0.95)) = 0.22`; `_ShadowColor ("Shadow Tint", Color) = (0.62, 0.58, 0.66, 1.0)`; `_ShadowThreshold ("Cel Shadow Threshold", Range(-0.5, 0.8)) = 0.05`; `_ShadowSmoothness ("Cel Edge Smoothness", Range(0.001, 0.25)) = 0.06`; `_SpecColor ("Comic Specular Color", Color) = (1.0, 0.98, 0.94, 1.0)`; `_SpecThreshold ("Specular Threshold", Range(0.85, 0.995)) = 0.985`; `_SpecStrength ("Specular Strength", Range(0.0, 0.5)) = 0.02`; `_RimColor ("Rim Highlight Color", Color) = (0.72, 0.80, 0.92, 1.0)`; `_RimPower ("Rim Power", Range(1.0, 8.0)) = 3.8`; `_RimStrength ("Rim Strength", Range(0.0, 1.0)) = 0.18`; `_MaxLightIntensity ("Max Light Intensity Clamp", Range(0.5, 4.0)) = 1.8`; `[Toggle] _UseFilmicShoulder ("Inline ACES Filmic Shoulder", Float) = 1.0`; `_FilmicExposure ("Filmic Pre-Exposure", Range(0.5, 2.0)) = 1.05`; `_SubsurfaceWrap ("Translucent Half-Lambert Wrap", Range(0.0, 0.5)) = 0.0`; `_SubsurfaceColor ("Subsurface Tint", Color) = (0.35, 0.85, 0.95, 1.0)`; `[Enum(Off,0,WoodGrain,1,HammeredIron,2,WaterCaustics,3)] _ProceduralDetailMode ("Procedural Detail Mode", Float) = 0.0`; `_ProceduralDetailScale ("Procedural Detail Scale", Range(1.0, 64.0)) = 14.0`; `_ProceduralDetailStrength ("Procedural Detail Strength", Range(0.0, 0.6)) = 0.0`; `_OutlineColor ("Ink Outline Color", Color) = (0.06, 0.05, 0.08, 1.0)`; `_OutlineWidth ("Outline Width (Meters)", Range(0.0, 0.03)) = 0.0055`; `_OutlineDistScale ("Distance Outline Boost", Range(0.0, 0.01)) = 0.0015`; `_OutlineSmoothBlend ("Smooth Outline Direction Blend", Range(0.0, 1.0)) = 0.55`; `_CreaseInkStrength ("Grazing Ink Boost", Range(0.0, 1.0)) = 0.10`; `[HideInInspector] _DamageStage ("Damage Crack Stage (0-3)", Range(0.0, 3.0)) = 0.0`; `[HideInInspector] _CrackTex ("Damage Crack Overlay", 2D) = "black" {}`; `_EmissionMap ("Emission Map", 2D) = "black" {}`; `[HDR] _EmissionColor ("Emission Color", Color) = (0.0, 0.0, 0.0, 1.0)`; `[HideInInspector] _EmissionPulse ("Emission Pulse Multiplier", Range(0.0, 2.0)) = 1.0`; `[HideInInspector][PerRendererData] _HitFlash ("Per-Renderer Hit Flash (0-1)", Range(0.0, 1.0)) = 0.0`; `[HideInInspector][PerRendererData] _HitFlashColor ("Per-Renderer Hit Flash Color", Color) = (0.80, 1.0, 0.72, 1.0)`; `[HideInInspector][PerRendererData] _VoidDarknessResist ("Boot Void Darkness Resistance", Range(0.0, 1.0)) = 0.0`; `[HideInInspector][PerRendererData] _PortalClipActive ("Portal Clip Active", Float) = 0.0`; `[HideInInspector][PerRendererData] _PortalClipCenter ("Portal Clip Center WS", Vector) = (0, 0, 0, 0)`; `[HideInInspector][PerRendererData] _PortalClipRight ("Portal Clip Right WS (w=halfW)", Vector) = (1, 0, 0, 0.6)`; `[HideInInspector][PerRendererData] _PortalClipUp ("Portal Clip Up WS (w=halfH)", Vector) = (0, 1, 0, 1.0)`; `[HideInInspector][PerRendererData] _PortalClipNormal ("Portal Clip Exterior Normal WS", Vector) = (0, 0, 1, 0)`
 - **Tags:** `{ "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }` | `{ "LightMode"="UniversalForward" }` | `{ "LightMode"="SRPDefaultUnlit" }` | `{ "LightMode"="ShadowCaster" }`
 - **Pass & Render States:** `Name "ComicToonForward"`, `Cull Back`, `ZWrite On`, `Name "ComicInkOutline"`, `Cull Front`, `ZWrite On`, `Name "ShadowCaster"`, `ZWrite On`, `ZTest LEqual`, `ColorMask 0`, `Cull Off`
@@ -9159,7 +9159,7 @@ EditorBuildSettings:
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 - **FallBack:** `"Hidden/Universal Render Pipeline/FallbackError"`
 
-#### `Assets/_Project/Shaders/MRHazardWarningBox.shader` — `Shader "BarricadeGameQuest/MRHazardWarningBox"` (244 lines)
+#### `Assets/_Project/Shaders/MRHazardWarningBox.shader` -- `Shader "BarricadeGameQuest/MRHazardWarningBox"` (244 lines)
 - **Properties (16):** `_TapeYellow ("Hazard Tape Yellow", Color) = (1.0, 0.8196, 0.102, 0.92)`; `_TapeBlack ("Hazard Tape Black", Color) = (0.0588, 0.0588, 0.0706, 0.88)`; `_RimRed ("Glowing Neon Red Rim", Color) = (1.0, 0.16, 0.10, 0.98)`; `_SideTint ("Tunnel Side Wall Red Fill", Color) = (0.85, 0.08, 0.06, 0.14)`; `_GridRed ("Tunnel Perspective Grid Red", Color) = (1.0, 0.20, 0.14, 0.45)`; `_FrameThickness ("Front/Back Tape Frame Thickness (m)", Range(0.015, 0.15)) = 0.055`; `_RimWidth ("Neon Red Rim Width (m)", Range(0.002, 0.03)) = 0.009`; `_TapeStripeFreq ("45-Deg Tape Stripe Cycles/m", Float) = 11.5`; `_GridLinesAlong ("Side Grid Lines Along Span", Float) = 4.0`; `_GridLinesDepth ("Side Grid Lines Along Depth", Float) = 3.0`; `_ChevronHalfWidth ("Centerline Chevron Ribbon Half-Width (m)", Range(0.02, 0.20)) = 0.075`; `_ChevronFreq ("Chevron Spatial Frequency (cycles/m)", Float) = 18.0`; `_ScrollSpeed ("Chevron Inward Scroll Speed (m/s)", Float) = 0.24`; `[PerRendererData] _BoxSize ("Box Size Meters (W, H, D, 0)", Vector) = (1.3, 1.1, 0.4064, 0.0)`; `[PerRendererData] _ProximityAlert01 ("Proximity Alert 0-1", Range(0, 1)) = 0.0`; `[PerRendererData] _PhaseOffset ("Phase Offset", Float) = 0.0`
 - **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent+20" "RenderType" = "Transparent" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Cull Off`, `ZTest LEqual`, `ZWrite Off`, `Blend SrcAlpha OneMinusSrcAlpha`, `Name "MRHazardWarningBoxURP"`
@@ -9167,7 +9167,7 @@ EditorBuildSettings:
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 
-#### `Assets/_Project/Shaders/MRPassthroughDepthOccluder.shader` — `Shader "BarricadeGameQuest/MRPassthroughDepthOccluder"` (72 lines)
+#### `Assets/_Project/Shaders/MRPassthroughDepthOccluder.shader` -- `Shader "BarricadeGameQuest/MRPassthroughDepthOccluder"` (72 lines)
 - **Properties (0):** `(none)`
 - **Tags:** `{ "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry-20" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Name "MRPassthroughDepthPunch"`, `Cull Off`, `ZWrite On`, `ZTest LEqual`, `Blend One Zero`, `ColorMask RGBA`
@@ -9175,7 +9175,7 @@ EditorBuildSettings:
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 
-#### `Assets/_Project/Shaders/PortalVistaStencilFog.shader` — `Shader "BarricadeGameQuest/PortalVistaStencilFog"` (215 lines)
+#### `Assets/_Project/Shaders/PortalVistaStencilFog.shader` -- `Shader "BarricadeGameQuest/PortalVistaStencilFog"` (215 lines)
 - **Properties (24):** `[IntRange] _StencilRef ("Stencil Reference", Range(0, 255)) = 17`; `[Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp ("Stencil Comparison", Float) = 3`; `[Enum(UnityEngine.Rendering.StencilOp)] _StencilPass ("Stencil Pass Op", Float) = 0`; `_ColorMask ("Color Write Mask", Float) = 15`; `_ZWrite ("ZWrite", Float) = 1`; `[Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src Blend", Float) = 1`; `[Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst Blend", Float) = 0`; `[Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull Mode", Float) = 2`; `_VistaMode ("Vista Mode (0=ApertureMask, 1=MoodyPines, 2=BreachDimension, 3=MistCurtain)", Float) = 1`; `_SkyZenithColor ("Sky Zenith Color", Color) = (0.337, 0.369, 0.400, 1.0)`; `_SkyHorizonColor ("Sky Horizon Color", Color) = (0.467, 0.502, 0.537, 1.0)`; `_CloudColor ("Drifting Red Cloud Color", Color) = (0.769, 0.118, 0.239, 1.0)`; `_CloudStrength ("Cloud Band Strength", Range(0.0, 1.0)) = 0.0`; `_FogColor ("20ft Opaque Depth Fog Color", Color) = (0.431, 0.459, 0.490, 1.0)`; `_FogNearMeters ("Fog Near Start (Meters)", Float) = 1.10`; `_FogOpaqueMeters ("Fog 20ft Opaque Distance (Meters)", Float) = 6.10`; `_FogMaxOpacity ("Fog Max Opacity At 10ft", Range(0.90, 1.0)) = 0.985`; `_MistAlphaScale ("Mist Curtain Alpha Scale", Range(0.0, 1.0)) = 1.0`; `_BreachHaloColor ("Breach Edge Premultiplied Halo Color", Color) = (0.96, 0.22, 0.68, 1.0)`; `_BreachHaloStrength ("Breach Edge Halo Strength", Range(0.0, 1.0)) = 0.28`; `_BreachPulseSpeed ("Breach Edge Halo Pulse Speed", Range(0.0, 6.0)) = 2.1`; `_UseExplicitPortalPlane ("Use Explicit World Portal Plane", Float) = 0.0`; `_PortalPlaneOrigin ("Explicit Portal Plane Origin WS", Vector) = (0, 0, 0, 1)`; `_PortalExteriorNormal ("Explicit Portal Exterior Normal WS", Vector) = (0, 0, 1, 0)`
 - **Tags:** `{ "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry-8" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Name "PortalVistaStencilFogForward"`, `ZTest LEqual`, `Blend [_SrcBlend] [_DstBlend], One OneMinusSrcAlpha`
@@ -9183,7 +9183,7 @@ EditorBuildSettings:
 - **Pragmas & Includes:** `#pragma vertex vert`, `#pragma fragment frag`, `#pragma multi_compile_instancing`, `#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"`
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 
-#### `Assets/_Project/Shaders/SurfaceDecalAlpha.shader` — `Shader "BarricadeGameQuest/SurfaceDecalAlpha"` (106 lines)
+#### `Assets/_Project/Shaders/SurfaceDecalAlpha.shader` -- `Shader "BarricadeGameQuest/SurfaceDecalAlpha"` (106 lines)
 - **Properties (3):** `_BaseMap ("Decal Texture", 2D) = "white" {}`; `[PerRendererData] _BaseColor ("Tint Color", Color) = (1, 1, 1, 1)`; `_UseLuminanceKeyAlpha ("Key Out White Matte", Float) = 0.0`
 - **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent-10" "RenderType" = "Transparent" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Cull Back`, `ZTest LEqual`, `ZWrite Off`, `Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha`, `Name "SurfaceDecalAlphaURP"`
@@ -9595,7 +9595,7 @@ EditorBuildSettings:
 #### Prefab: `Assets/_Project/Prefabs/Furniture/Plank_Oak.prefab` (`1` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Plank_Oak`** — `BoxCollider`, `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `NailableObject`, `WoodDamageCrackVisualizer`, `FlammableSurface`
+  - **`Plank_Oak`** -- `BoxCollider`, `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `NailableObject`, `WoodDamageCrackVisualizer`, `FlammableSurface`
     - `BoxCollider`: `isTrigger=0, size={x: 0.20000295, y: 1.5500029, z: 0.055002958}`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=1, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
@@ -9608,7 +9608,7 @@ EditorBuildSettings:
 #### Prefab: `Assets/_Project/Prefabs/Furniture/Plank_Pine.prefab` (`1` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Plank_Pine`** — `BoxCollider`, `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `NailableObject`, `WoodDamageCrackVisualizer`, `FlammableSurface`
+  - **`Plank_Pine`** -- `BoxCollider`, `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `NailableObject`, `WoodDamageCrackVisualizer`, `FlammableSurface`
     - `BoxCollider`: `isTrigger=0, size={x: 0.18000287, y: 1.5000029, z: 0.045002863}`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=1, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
@@ -9621,7 +9621,7 @@ EditorBuildSettings:
 #### Prefab: `Assets/_Project/Prefabs/Furniture/Plank_Reinforced.prefab` (`1` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Plank_Reinforced`** — `BoxCollider`, `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `NailableObject`, `WoodDamageCrackVisualizer`
+  - **`Plank_Reinforced`** -- `BoxCollider`, `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `NailableObject`, `WoodDamageCrackVisualizer`
     - `BoxCollider`: `isTrigger=0, size={x: 0.23200305, y: 1.6000031, z: 0.09000305}`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=1, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
@@ -9638,7 +9638,7 @@ EditorBuildSettings:
 #### Prefab: `Assets/_Project/Prefabs/NetworkPlayerRig.prefab` (`70` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`)
 - **Hierarchy & Component Wiring:**
-  - **`NetworkPlayerRig`** — `NetworkObject`, `CoLocatedPlayerRig`, `PlayerHealthAndRevive`, `PlayerFireStatus`, `PinataHallucinationManager`
+  - **`NetworkPlayerRig`** -- `NetworkObject`, `CoLocatedPlayerRig`, `PlayerHealthAndRevive`, `PlayerFireStatus`, `PinataHallucinationManager`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `CoLocatedPlayerRig`: `tunables=null, headAnchor=Transform:HeadAnchor, leftHandAnchor=Transform:LeftHandAnchor, rightHandAnchor=Transform:RightHandAnchor, slot1NailGunAnchor=Transform:Holster_Slot1_NailGun, slot2FlashlightAnchor=Transform:Holster_Slot2_Flashlight, slot3RangedAnchor=Transform:Holster_Slot3_Ranged, waistHolsterSystem=BarricadeGameQuest.XR.VRWaistToolbeltHolsterSystem on 'Standard_Tactical_Toolbelt', standardTacticalToolbeltPrefab=Assets/_Project/Art/Models/player_toolbelt_tactical.fbx, standardTacticalGloveLeftPrefab=Assets/_Project/Art/Models/player_gloves_tactical_left.fbx, standardTacticalGloveRightPrefab=Assets/_Project/Art/Models/player_gloves_tactical_right.fbx, cosmeticCatEarsPrefab=Assets/_Project/Art/Models/player_cat_ears.fbx, overheadNametagText=null, proximitySafetyRing=null, remoteAvatarVisualRoot=null, bumpAudioSource=null`
     - `PlayerHealthAndRevive`: `maxHealth=100, bleedOutSeconds=30, teammateReviveHoldSeconds=3, reviveHealthFraction=0.5, enableLocalDamageFeedback=1, damageHazeFadeSeconds=0.9, maxDamageHazeAlpha=0.46, lowHealthThreshold01=0.3, clientId=0`
@@ -9646,8 +9646,8 @@ EditorBuildSettings:
     - `PinataHallucinationManager`: `hazeDurationSeconds=14, extinguisherWashOffSeconds=1.2, maxPhantomDecoys=3, phantomSpawnRadiusMeters=3.2, phantomDispelDistanceMeters=1.07, phantomMoveSpeedMetersPerSec=0.85, optionalPhantomPrefab=null, hazeColorA={r: 0.62, g: 0.14, b: 0.88, a: 0.32}, hazeColorB={r: 0.18, g: 0.9, b: 0.36, a: 0.28}, enableLocalScreenFeedback=1`
     - **`HeadAnchor`** `pos={x: 0, y: 1.65, z: 0}`
     - **`LeftHandAnchor`** `pos={x: -0.28, y: 1.05, z: 0.25}`
-      - **`StandardTacGlove_Left`** `pos={x: 0, y: 0, z: -0.0735}` — `Animator`
-        - **`Mesh_player_gloves_tactical_left`** — `SkinnedMeshRenderer`
+      - **`StandardTacGlove_Left`** `pos={x: 0, y: 0, z: -0.0735}` -- `Animator`
+        - **`Mesh_player_gloves_tactical_left`** -- `SkinnedMeshRenderer`
         - **`Rig_player_gloves_tactical_left`**
           - **`L_Wrist`**
             - **`L_IndexMetacarpal`**
@@ -9676,8 +9676,8 @@ EditorBuildSettings:
                 - **`L_ThumbDistal`**
                   - **`L_ThumbTip`**
     - **`RightHandAnchor`** `pos={x: 0.28, y: 1.05, z: 0.25}`
-      - **`StandardTacGlove_Right`** `pos={x: 0, y: 0, z: -0.0735}` — `Animator`
-        - **`Mesh_player_gloves_tactical_right`** — `SkinnedMeshRenderer`
+      - **`StandardTacGlove_Right`** `pos={x: 0, y: 0, z: -0.0735}` -- `Animator`
+        - **`Mesh_player_gloves_tactical_right`** -- `SkinnedMeshRenderer`
         - **`Rig_player_gloves_tactical_right`**
           - **`R_Wrist`**
             - **`R_IndexMetacarpal`**
@@ -9705,47 +9705,47 @@ EditorBuildSettings:
               - **`R_ThumbProximal`**
                 - **`R_ThumbDistal`**
                   - **`R_ThumbTip`**
-    - **`Standard_Tactical_Toolbelt`** `pos={x: 0, y: 1.0404, z: -0.02}` — `VRWaistToolbeltHolsterSystem`
+    - **`Standard_Tactical_Toolbelt`** `pos={x: 0, y: 1.0404, z: -0.02}` -- `VRWaistToolbeltHolsterSystem`
       - `VRWaistToolbeltHolsterSystem`: `headCamera=Transform:HeadAnchor, visualBeltMeshRoot=Transform:StandardToolbeltMesh, beltMeshPrefab=Assets/_Project/Art/Models/player_toolbelt_tactical.fbx, ownerPlayerRig=BarricadeGameQuest.XR.CoLocatedPlayerRig on 'NetworkPlayerRig', beltWaistInches=34, beltDropFromHeadInches=24, isLeftHanded=0, yawFollowSmoothSpeed=8, holsterSnapRadiusMeters=0.34, beltLocalZOffsetMeters=-0.02, showTransparentHoverZones=0, isRemoteRigBelt=1, hoverZoneVisualDiameterMeters=0.16, idleZoneColor={r: 0.68, g: 0.9, b: 1, a: 0.055}, occupiedIdleZoneColor={r: 0.68, g: 0.9, b: 1, a: 0.035}, hoverDrawZoneColor={r: 0.3, g: 0.92, b: 1, a: 0.22}, hoverAttachZoneColor={r: 0.35, g: 1, b: 0.55, a: 0.26}`
-      - **`StandardToolbeltMesh`** `pos={x: -3.6359804e-15, y: 0, z: 0}` — `MeshFilter`, `MeshRenderer`
+      - **`StandardToolbeltMesh`** `pos={x: -3.6359804e-15, y: 0, z: 0}` -- `MeshFilter`, `MeshRenderer`
       - **`Holster_Slot1_NailGun`** `pos={x: -0.1924462, y: 0, z: 0.015}`
-        - **`HoverZoneVisual`** `[INACTIVE]` `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer[disabled]`
+        - **`HoverZoneVisual`** `[INACTIVE]` `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer[disabled]`
       - **`Holster_Slot2_Flashlight`** `pos={x: 0.061850794, y: 0, z: 0.1924462}`
-        - **`HoverZoneVisual`** `[INACTIVE]` `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer[disabled]`
+        - **`HoverZoneVisual`** `[INACTIVE]` `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer[disabled]`
       - **`Holster_Slot3_Ranged`** `pos={x: 0.1924462, y: 0, z: 0.015}`
-        - **`HoverZoneVisual`** `[INACTIVE]` `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer[disabled]`
+        - **`HoverZoneVisual`** `[INACTIVE]` `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer[disabled]`
 
 #### Prefab: `Assets/_Project/Prefabs/UI/SPECIAL_TitleCard_BoardToDeathMR.prefab` (`1` GameObjects, `1` Nested Prefabs)
 - **Hierarchy & Component Wiring:**
-  - **`SPECIAL_TitleCard_BoardToDeathMR`** — `TitleCardIdleAnimator`
+  - **`SPECIAL_TitleCard_BoardToDeathMR`** -- `TitleCardIdleAnimator`
     - `TitleCardIdleAnimator`: `mrBadgePivot=Transform:Model, swayAmplitudeDegrees=3.5, swaySpeed=1.45, enableNeonPulse=1, neonPulseAmplitude=0.12, neonPulseSpeed=2.6`
     - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/UI/titlecard_board_to_death_mr.fbx`
 
 #### Prefab: `Assets/_Project/Prefabs/VFX/VFX_Pooled_Burst.prefab` (`1` GameObjects, `0` Nested Prefabs)
 - **Hierarchy & Component Wiring:**
-  - **`VFX_Pooled_Burst`** — `ParticleSystem`, `ParticleSystemRenderer`
+  - **`VFX_Pooled_Burst`** -- `ParticleSystem`, `ParticleSystemRenderer`
 
 #### Prefab: `Assets/_Project/Prefabs/VFX/VFX_Pooled_Fire.prefab` (`6` GameObjects, `0` Nested Prefabs)
 - **Hierarchy & Component Wiring:**
   - **`VFX_Pooled_Fire`**
-    - **`FlameTongue_0`** `pos={x: 0.11, y: 0.18, z: 0}` — `MeshFilter`, `MeshRenderer`
-    - **`FlameTongue_1`** `pos={x: -0.000000004808253, y: 0.24000001, z: 0.11}` — `MeshFilter`, `MeshRenderer`
-    - **`FlameTongue_2`** `pos={x: -0.11, y: 0.18, z: -0.000000009616506}` — `MeshFilter`, `MeshRenderer`
-    - **`FlameTongue_3`** `pos={x: 0.0000000013117368, y: 0.24000001, z: -0.11}` — `MeshFilter`, `MeshRenderer`
-    - **`RisingFlameParticles`** `pos={x: 0, y: 0.18, z: 0}` — `ParticleSystem`, `ParticleSystemRenderer`
+    - **`FlameTongue_0`** `pos={x: 0.11, y: 0.18, z: 0}` -- `MeshFilter`, `MeshRenderer`
+    - **`FlameTongue_1`** `pos={x: -0.000000004808253, y: 0.24000001, z: 0.11}` -- `MeshFilter`, `MeshRenderer`
+    - **`FlameTongue_2`** `pos={x: -0.11, y: 0.18, z: -0.000000009616506}` -- `MeshFilter`, `MeshRenderer`
+    - **`FlameTongue_3`** `pos={x: 0.0000000013117368, y: 0.24000001, z: -0.11}` -- `MeshFilter`, `MeshRenderer`
+    - **`RisingFlameParticles`** `pos={x: 0, y: 0.18, z: 0}` -- `ParticleSystem`, `ParticleSystemRenderer`
 
 #### Prefab: `Assets/_Project/Prefabs/VFX/VFX_Pooled_Smoke.prefab` (`1` GameObjects, `0` Nested Prefabs)
 - **Hierarchy & Component Wiring:**
-  - **`VFX_Pooled_Smoke`** — `ParticleSystem`, `ParticleSystemRenderer`
+  - **`VFX_Pooled_Smoke`** -- `ParticleSystem`, `ParticleSystemRenderer`
 
 #### Prefab: `Assets/_Project/Prefabs/VFX/VFX_Pooled_Splinters.prefab` (`1` GameObjects, `0` Nested Prefabs)
 - **Hierarchy & Component Wiring:**
-  - **`VFX_Pooled_Splinters`** — `ParticleSystem`, `ParticleSystemRenderer`
+  - **`VFX_Pooled_Splinters`** -- `ParticleSystem`, `ParticleSystemRenderer`
 
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_FireExtinguisher.prefab` (`8` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Weapon_FireExtinguisher`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `FireExtinguisherTool`, `VRWeaponInstance`
+  - **`Weapon_FireExtinguisher`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `FireExtinguisherTool`, `VRWeaponInstance`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=1, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=3.2, kinematic=1, gravity=0, collisionDetection=2`
@@ -9759,15 +9759,15 @@ EditorBuildSettings:
       - **`MuzzlePoint`** `pos={x: 0, y: 0.3773, z: 0.035}`
       - **`EjectionPort`**
     - **`CompoundColliders`**
-      - **`Col_Grip`** `pos={x: 0, y: 0.432, z: -0.008}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0.432, z: -0.008}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.052, y: 0.082, z: 0.145}`
-      - **`Col_TankBody`** `pos={x: 0, y: 0.02, z: 0}` — `BoxCollider`
+      - **`Col_TankBody`** `pos={x: 0, y: 0.02, z: 0}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.18, y: 0.5, z: 0.2}`
 
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab` (`8` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Weapon_Flaregun`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
+  - **`Weapon_Flaregun`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=1, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=0.95, kinematic=0, gravity=1, collisionDetection=2`
@@ -9781,15 +9781,15 @@ EditorBuildSettings:
       - **`MuzzlePoint`** `pos={x: 0, y: 0.1313, z: 0.196}`
       - **`EjectionPort`** `pos={x: 0, y: 0.1313, z: 0.075}`
     - **`CompoundColliders`**
-      - **`Col_Barrel`** `pos={x: 0, y: 0.128, z: 0.085}` — `BoxCollider`
+      - **`Col_Barrel`** `pos={x: 0, y: 0.128, z: 0.085}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.064, y: 0.095, z: 0.22}`
-      - **`Col_Grip`** `pos={x: 0, y: 0.0468, z: -0.0321}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0.0468, z: -0.0321}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.048, y: 0.132, z: 0.07}`
 
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab` (`9` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Weapon_Flashlight`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
+  - **`Weapon_Flashlight`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=1, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=0.75, kinematic=0, gravity=1, collisionDetection=2`
@@ -9799,20 +9799,20 @@ EditorBuildSettings:
     - `VRHolsterableItem`: `definition=Assets/_Project/Data/Weapons/WeaponDef_Flashlight.asset, weaponInstance=BarricadeGameQuest.Gameplay.Weapons.VRWeaponInstance on 'Weapon_Flashlight', preferredSlot=1, canHolsterInAnyEmptySlot=1, isPermanentPersonalTool=0, ownerClientId=0, holsteredSocketLocalEuler={x: 86, y: 0, z: 0}`
     - **`WeaponVisualRecoilPivot`**
       - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/flashlight.fbx`
-      - **`FlashlightSpot`** `pos={x: 0, y: 0, z: 0.118}` — `Light[disabled]`
+      - **`FlashlightSpot`** `pos={x: 0, y: 0, z: 0.118}` -- `Light[disabled]`
       - **`AttachPoint`** `pos={x: 0, y: 0, z: -0.04}`
       - **`MuzzlePoint`** `pos={x: 0, y: 0, z: 0.118}`
       - **`EjectionPort`**
     - **`CompoundColliders`**
-      - **`Col_Grip`** `pos={x: 0, y: 0, z: -0.04}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0, z: -0.04}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.05, y: 0.05, z: 0.125}`
-      - **`Col_LensHead`** `pos={x: 0, y: 0.0037, z: 0.092}` — `BoxCollider`
+      - **`Col_LensHead`** `pos={x: 0, y: 0.0037, z: 0.092}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.072, y: 0.072, z: 0.125}`
 
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab` (`9` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Weapon_NailGun`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
+  - **`Weapon_NailGun`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=1, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=2.1, kinematic=0, gravity=1, collisionDetection=2`
@@ -9826,17 +9826,17 @@ EditorBuildSettings:
       - **`MuzzlePoint`** `pos={x: 0, y: 0.065, z: 0.25}`
       - **`EjectionPort`** `pos={x: 0.045, y: 0.18, z: 0.14}`
     - **`CompoundColliders`**
-      - **`Col_HousingNose`** `pos={x: 0, y: 0.105, z: 0.095}` — `BoxCollider`
+      - **`Col_HousingNose`** `pos={x: 0, y: 0.105, z: 0.095}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.088, y: 0.15, z: 0.305}`
-      - **`Col_Grip`** `pos={x: 0, y: 0.013, z: -0.0141}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0.013, z: -0.0141}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.044, y: 0.145, z: 0.062}`
-      - **`Col_Magazine`** `pos={x: 0, y: -0.055, z: 0.085}` — `BoxCollider`
+      - **`Col_Magazine`** `pos={x: 0, y: -0.055, z: 0.085}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.038, y: 0.052, z: 0.21}`
 
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab` (`9` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Weapon_Revolver`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
+  - **`Weapon_Revolver`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=1, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=1.15, kinematic=0, gravity=1, collisionDetection=2`
@@ -9851,15 +9851,15 @@ EditorBuildSettings:
       - **`EjectionPort`** `pos={x: 0.032, y: 0.085, z: 0.0616}`
       - **`ForegripPoint`** `pos={x: 0, y: -0.015, z: 0.045}`
     - **`CompoundColliders`**
-      - **`Col_BarrelFrame`** `pos={x: 0, y: 0.1, z: 0.088}` — `BoxCollider`
+      - **`Col_BarrelFrame`** `pos={x: 0, y: 0.1, z: 0.088}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.056, y: 0.072, z: 0.235}`
-      - **`Col_Grip`** `pos={x: 0, y: 0.0493, z: -0.0278}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0.0493, z: -0.0278}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.048, y: 0.128, z: 0.074}`
 
 #### Prefab: `Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab` (`11` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=1 (Owner)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Weapon_Shotgun`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
+  - **`Weapon_Shotgun`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `MultiHandPhysicsGrab`, `VRWeaponRecoilSpring`, `VRWeaponInstance`, `VRHolsterableItem`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=1, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=3.2, kinematic=0, gravity=1, collisionDetection=2`
@@ -9874,19 +9874,19 @@ EditorBuildSettings:
       - **`EjectionPort`** `pos={x: 0.05, y: 0.142, z: 0.085}`
       - **`ForegripPoint`** `pos={x: 0, y: 0.0901, z: 0.3056}`
     - **`CompoundColliders`**
-      - **`Col_BarrelReceiver`** `pos={x: 0, y: 0.135, z: 0.245}` — `BoxCollider`
+      - **`Col_BarrelReceiver`** `pos={x: 0, y: 0.135, z: 0.245}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.095, y: 0.11, z: 0.58}`
-      - **`Col_Grip`** `pos={x: 0, y: 0.0389, z: -0.0302}` — `BoxCollider`
+      - **`Col_Grip`** `pos={x: 0, y: 0.0389, z: -0.0302}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.054, y: 0.112, z: 0.086}`
-      - **`Col_Stock`** `pos={x: 0, y: 0.056, z: -0.176}` — `BoxCollider`
+      - **`Col_Stock`** `pos={x: 0, y: 0.056, z: -0.176}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.076, y: 0.128, z: 0.17}`
-      - **`Col_PumpForend`** `pos={x: 0, y: 0.09, z: 0.306}` — `BoxCollider`
+      - **`Col_PumpForend`** `pos={x: 0, y: 0.09, z: 0.306}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.098, y: 0.076, z: 0.215}`
 
 #### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab` (`1` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Zombie_Brutee`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
+  - **`Zombie_Brutee`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=0, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=65, kinematic=0, gravity=1, collisionDetection=1`
@@ -9900,7 +9900,7 @@ EditorBuildSettings:
 #### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab` (`1` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Zombie_Pinata`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
+  - **`Zombie_Pinata`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=0, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=35, kinematic=0, gravity=1, collisionDetection=1`
@@ -9914,7 +9914,7 @@ EditorBuildSettings:
 #### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab` (`1` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Zombie_Squirts`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
+  - **`Zombie_Squirts`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=0, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=18, kinematic=0, gravity=1, collisionDetection=1`
@@ -9928,7 +9928,7 @@ EditorBuildSettings:
 #### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab` (`1` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Zombie_Tracksuit`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
+  - **`Zombie_Tracksuit`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=0, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=35, kinematic=0, gravity=1, collisionDetection=1`
@@ -9942,7 +9942,7 @@ EditorBuildSettings:
 #### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab` (`1` GameObjects, `1` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
-  - **`Zombie_Watercooler`** — `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
+  - **`Zombie_Watercooler`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=0, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=35, kinematic=0, gravity=1, collisionDetection=1`
@@ -9955,7 +9955,7 @@ EditorBuildSettings:
 
 #### Prefab: `Assets/_Project/Resources/NailVisualPool.prefab` (`1` GameObjects, `0` Nested Prefabs)
 - **Hierarchy & Component Wiring:**
-  - **`NailVisualPool`** — `NailVisualPool`
+  - **`NailVisualPool`** -- `NailVisualPool`
     - `NailVisualPool`: `nailPrefab=Assets/_Project/Prefabs/BarricadeNail.prefab, sharedSteelMaterial=Assets/_Project/Art/Materials/Mat_BarricadeNail_Steel.mat, defaultCapacity=32, maxPoolSize=256`
 
 ## 4. Scene Hierarchies & Component Wiring
@@ -9963,7 +9963,7 @@ EditorBuildSettings:
 ### Scene: `Assets/_Project/Scenes/MainGameplay.unity` (`128` GameObjects, `10` PrefabInstances, `583` YAML Objects)
 - **RenderSettings:** `m_SkyboxMaterial=null`, `m_Fog=0`, `m_AmbientMode=1`
 - **Hierarchy & Component Wiring:**
-  - **`XR Origin (OpenXR & Meta VR)`** — `XROrigin`, `ARAnchorManager`, `PlayerHealthAndRevive`, `PlayerFireStatus`, `PinataHallucinationManager`, `VRStereoScreenOverlay`, `XRFloorHeightGuard`, `XRRefreshRatePhysicsSync`, `VRScreenshotCaptureController`, `DevRoomVRPointerInteractor`, `HeadClipFadeBlocker`, `ARPlaneManager[disabled]`, `ARBoundingBoxManager[disabled]`, `ARMeshManager[disabled]`
+  - **`XR Origin (OpenXR & Meta VR)`** -- `XROrigin`, `ARAnchorManager`, `PlayerHealthAndRevive`, `PlayerFireStatus`, `PinataHallucinationManager`, `VRStereoScreenOverlay`, `XRFloorHeightGuard`, `XRRefreshRatePhysicsSync`, `VRScreenshotCaptureController`, `DevRoomVRPointerInteractor`, `HeadClipFadeBlocker`, `ARPlaneManager[disabled]`, `ARBoundingBoxManager[disabled]`, `ARMeshManager[disabled]`
     - `PlayerHealthAndRevive`: `maxHealth=100, bleedOutSeconds=30, teammateReviveHoldSeconds=3, reviveHealthFraction=0.5, enableLocalDamageFeedback=1, damageHazeFadeSeconds=0.9, maxDamageHazeAlpha=0.46, lowHealthThreshold01=0.3, clientId=0`
     - `PlayerFireStatus`: `enableLocalScreenFeedback=1`
     - `PinataHallucinationManager`: `hazeDurationSeconds=14, extinguisherWashOffSeconds=1.2, maxPhantomDecoys=3, phantomSpawnRadiusMeters=3.2, phantomDispelDistanceMeters=1.07, phantomMoveSpeedMetersPerSec=0.85, optionalPhantomPrefab=null, hazeColorA={r: 0.62, g: 0.14, b: 0.88, a: 0.32}, hazeColorB={r: 0.18, g: 0.9, b: 0.36, a: 0.28}, enableLocalScreenFeedback=1`
@@ -9973,143 +9973,143 @@ EditorBuildSettings:
     - `DevRoomVRPointerInteractor`: `maxRayDistance=14, controllerPointerPitchDownDegrees=18, pointerColor={r: 0.28, g: 0.9, b: 1, a: 0.88}, handPinchPointerColor={r: 1, g: 0.84, b: 0.24, a: 0.92}`
     - `HeadClipFadeBlocker`: `headCamera=null, headProbeRadius=0.11, fadeInSpeed=10, fadeOutSpeed=7, enforceExteriorHeadBlackout=0, instantBlackoutOutsideMeters=0.14`
     - **`Camera Offset`**
-      - **`Main Camera`** `(Layer:0, Tag:MainCamera)` — `Camera`, `AudioListener`, `TrackedPoseDriver`, `ARCameraManager[disabled]`, `AROcclusionManager[disabled]`, `UniversalAdditionalCameraData`
+      - **`Main Camera`** `(Layer:0, Tag:MainCamera)` -- `Camera`, `AudioListener`, `TrackedPoseDriver`, `ARCameraManager[disabled]`, `AROcclusionManager[disabled]`, `UniversalAdditionalCameraData`
         - `Camera`: `clearFlags=2, bg={r: 0, g: 0, b: 0, a: 0}, near=0.05, far=250`
         - `ARCameraManager[disabled]`: `m_FocusMode=1, m_LightEstimationMode=0, m_AutoFocus=1, m_ImageStabilization=0, m_LightEstimation=0, m_FacingDirection=1, m_RenderMode=0`
         - `AROcclusionManager[disabled]`: `m_HumanSegmentationStencilMode=0, m_HumanSegmentationDepthMode=0, m_EnvironmentDepthMode=1, m_EnvironmentDepthTemporalSmoothing=1, m_OcclusionPreferenceMode=0`
-      - **`LeftHand Controller`** `pos={x: -0.26, y: 1.05, z: 0.25}` — `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`, `VRLeftHandHealthRingHUD`
+      - **`LeftHand Controller`** `pos={x: -0.26, y: 1.05, z: 0.25}` -- `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`, `VRLeftHandHealthRingHUD`
         - `CrossPlatformVRInput`: `handNode=4, applyLocalPoseFromXR=1, gripPressThreshold=0.45, gripReleaseThreshold=0.25, indexPinchPressMeters=0.022, indexPinchReleaseMeters=0.032, middlePinchPressMeters=0.024, middlePinchReleaseMeters=0.034, controllerPointerPitchDownDegrees=18, gripValue=0, isGripping=0, gripPressedThisFrame=0, gripReleasedThisFrame=0, triggerValue=0, isTriggerPressed=0, triggerPressedThisFrame=0, primaryButton=0, primaryPressedThisFrame=0, secondaryButton=0, secondaryPressedThisFrame=0, menuButton=0, menuPressedThisFrame=0, thumbstickAxis={x: 0, y: 0}, velocity={x: 0, y: 0, z: 0}, angularVelocity={x: 0, y: 0, z: 0}`
         - `VRHandGrabber`: `activeScheme=0, grabRadius=0.24, psychicRange=2.2, psychicPullSpeed=9, waistHolsterSystem=BarricadeGameQuest.XR.VRWaistToolbeltHolsterSystem on 'VRWaistToolbelt', localClientIdOverride=18446744073709551615`
         - `VRHandPoseBlender`: `handNode=4, visualHandRoot=Transform:TacticalGloveVisual, blendDurationSeconds=0.1, maxProximalCurlDeg=76, maxIntermediateCurlDeg=84, maxDistalCurlDeg=50`
         - `VRLeftHandHealthRingHUD`: `outerRadiusMeters=0.042, innerRadiusMeters=0.03, ringSegments=36, handLocalOffset={x: 0, y: 0.048, z: -0.025}, handLocalEuler={x: 90, y: 0, z: 0}, fullHealthColor={r: 0.14, g: 0.94, b: 0.28, a: 0.96}, midHealthColor={r: 1, g: 0.78, b: 0.12, a: 0.96}, lowHealthColor={r: 0.96, g: 0.12, b: 0.12, a: 0.98}, trackIdleColor={r: 0.1, g: 0.12, b: 0.15, a: 0.72}, trackEmptyDeadColor={r: 0.95, g: 0.08, b: 0.08, a: 0.98}`
         - **[PrefabInstance]** `TacticalGloveVisual` -> `Assets/_Project/Art/Models/player_gloves_tactical_left.fbx`
-      - **`RightHand Controller`** `pos={x: 0.26, y: 1.05, z: 0.25}` — `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`
+      - **`RightHand Controller`** `pos={x: 0.26, y: 1.05, z: 0.25}` -- `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`
         - `CrossPlatformVRInput`: `handNode=5, applyLocalPoseFromXR=1, gripPressThreshold=0.45, gripReleaseThreshold=0.25, indexPinchPressMeters=0.022, indexPinchReleaseMeters=0.032, middlePinchPressMeters=0.024, middlePinchReleaseMeters=0.034, controllerPointerPitchDownDegrees=18, gripValue=0, isGripping=0, gripPressedThisFrame=0, gripReleasedThisFrame=0, triggerValue=0, isTriggerPressed=0, triggerPressedThisFrame=0, primaryButton=0, primaryPressedThisFrame=0, secondaryButton=0, secondaryPressedThisFrame=0, menuButton=0, menuPressedThisFrame=0, thumbstickAxis={x: 0, y: 0}, velocity={x: 0, y: 0, z: 0}, angularVelocity={x: 0, y: 0, z: 0}`
         - `VRHandGrabber`: `activeScheme=0, grabRadius=0.24, psychicRange=2.2, psychicPullSpeed=9, waistHolsterSystem=BarricadeGameQuest.XR.VRWaistToolbeltHolsterSystem on 'VRWaistToolbelt', localClientIdOverride=18446744073709551615`
         - `VRHandPoseBlender`: `handNode=5, visualHandRoot=Transform:TacticalGloveVisual, blendDurationSeconds=0.1, maxProximalCurlDeg=76, maxIntermediateCurlDeg=84, maxDistalCurlDeg=50`
         - **[PrefabInstance]** `TacticalGloveVisual` -> `Assets/_Project/Art/Models/player_gloves_tactical_right.fbx`
-    - **`VRWaistToolbelt`** `pos={x: 0, y: 0.45, z: -0.02}` — `VRWaistToolbeltHolsterSystem`
+    - **`VRWaistToolbelt`** `pos={x: 0, y: 0.45, z: -0.02}` -- `VRWaistToolbeltHolsterSystem`
       - `VRWaistToolbeltHolsterSystem`: `headCamera=Transform:Main Camera, visualBeltMeshRoot=Transform:StandardToolbeltMesh, beltMeshPrefab=Assets/_Project/Art/Models/player_toolbelt_tactical.fbx, ownerPlayerRig=null, beltWaistInches=34, beltDropFromHeadInches=24, isLeftHanded=0, yawFollowSmoothSpeed=8, holsterSnapRadiusMeters=0.34, beltLocalZOffsetMeters=-0.02, showTransparentHoverZones=1, isRemoteRigBelt=0, hoverZoneVisualDiameterMeters=0.16, idleZoneColor={r: 0.68, g: 0.9, b: 1, a: 0.055}, occupiedIdleZoneColor={r: 0.68, g: 0.9, b: 1, a: 0.035}, hoverDrawZoneColor={r: 0.3, g: 0.92, b: 1, a: 0.22}, hoverAttachZoneColor={r: 0.35, g: 1, b: 0.55, a: 0.26}`
       - **[PrefabInstance]** `StandardToolbeltMesh` -> `Assets/_Project/Art/Models/player_toolbelt_tactical.fbx`
       - **`Holster_Slot1_NailGun`** `pos={x: -0.1924462, y: 0, z: 0.015}`
-        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer[disabled]`
+        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer[disabled]`
       - **`Holster_Slot2_Flashlight`** `pos={x: 0.061850794, y: 0, z: 0.1924462}`
-        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer[disabled]`
+        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer[disabled]`
       - **`Holster_Slot3_Ranged`** `pos={x: 0.1924462, y: 0, z: 0.015}`
-        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer[disabled]`
+        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer[disabled]`
   - **`LobbyFoldableStations`**
     - **[PrefabInstance]** `Lobby_Hero_TitleCard_BoardToDeathMR` -> `Assets/_Project/Prefabs/UI/SPECIAL_TitleCard_BoardToDeathMR.prefab`
-    - **`Shared_FullBody_Mirror`** `pos={x: 1.55, y: 1.09, z: 2.1}` — `LobbyMirrorCalibrationStation`
+    - **`Shared_FullBody_Mirror`** `pos={x: 1.55, y: 1.09, z: 2.1}` -- `LobbyMirrorCalibrationStation`
       - `LobbyMirrorCalibrationStation`: `countdownSeconds=5, mirrorCountdownText=TextMesh on 'StaticLabelText'`
       - **`Label`**
-        - **`StaticCardBacking`** — `MeshFilter`, `MeshRenderer`
-        - **`StaticLabelText`** — `MeshRenderer`, `TextMesh`
+        - **`StaticCardBacking`** -- `MeshFilter`, `MeshRenderer`
+        - **`StaticLabelText`** -- `MeshRenderer`, `TextMesh`
       - **`Station_3D_TimberFrame`**
-        - **`Frame_LeftPost`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_RightPost`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_TopBeam`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BottomBeam`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BevelLip_L`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BevelLip_R`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BevelLip_Top`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BevelLip_Bottom`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_TL_H`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_TL_V`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronRivet_TL`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_TR_H`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_TR_V`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronRivet_TR`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_BL_H`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_BL_V`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronRivet_BL`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_BR_H`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_BR_V`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronRivet_BR`** — `MeshFilter`, `MeshRenderer`
-        - **`StandFoot_Left`** — `MeshFilter`, `MeshRenderer`
-        - **`StandFoot_Right`** — `MeshFilter`, `MeshRenderer`
-        - **`StandAnkle_Left`** — `MeshFilter`, `MeshRenderer`
-        - **`StandAnkle_Right`** — `MeshFilter`, `MeshRenderer`
-        - **`StandCrossbar`** — `MeshFilter`, `MeshRenderer`
-        - **`HeaderPlaque_Timber`** — `MeshFilter`, `MeshRenderer`
-        - **`HeaderPlaque_IronCapL`** — `MeshFilter`, `MeshRenderer`
-        - **`HeaderPlaque_IronCapR`** — `MeshFilter`, `MeshRenderer`
-        - **`HeaderPlaque_Text`** — `MeshRenderer`, `TextMesh`
+        - **`Frame_LeftPost`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_RightPost`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_TopBeam`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BottomBeam`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BevelLip_L`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BevelLip_R`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BevelLip_Top`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BevelLip_Bottom`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_TL_H`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_TL_V`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronRivet_TL`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_TR_H`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_TR_V`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronRivet_TR`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_BL_H`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_BL_V`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronRivet_BL`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_BR_H`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_BR_V`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronRivet_BR`** -- `MeshFilter`, `MeshRenderer`
+        - **`StandFoot_Left`** -- `MeshFilter`, `MeshRenderer`
+        - **`StandFoot_Right`** -- `MeshFilter`, `MeshRenderer`
+        - **`StandAnkle_Left`** -- `MeshFilter`, `MeshRenderer`
+        - **`StandAnkle_Right`** -- `MeshFilter`, `MeshRenderer`
+        - **`StandCrossbar`** -- `MeshFilter`, `MeshRenderer`
+        - **`HeaderPlaque_Timber`** -- `MeshFilter`, `MeshRenderer`
+        - **`HeaderPlaque_IronCapL`** -- `MeshFilter`, `MeshRenderer`
+        - **`HeaderPlaque_IronCapR`** -- `MeshFilter`, `MeshRenderer`
+        - **`HeaderPlaque_Text`** -- `MeshRenderer`, `TextMesh`
       - **[PrefabInstance]** `Lobby_Mirror_TitleCard_BoardToDeathMR` -> `Assets/_Project/Prefabs/UI/SPECIAL_TitleCard_BoardToDeathMR.prefab`
     - **`ZToken_Unlock_Kiosk`** `pos={x: -1.85, y: 1.48, z: 2.1}`
       - **`Label`**
-        - **`StaticCardBacking`** — `MeshFilter`, `MeshRenderer`
-        - **`StaticLabelText`** — `MeshRenderer`, `TextMesh`
+        - **`StaticCardBacking`** -- `MeshFilter`, `MeshRenderer`
+        - **`StaticLabelText`** -- `MeshRenderer`, `TextMesh`
       - **`Station_3D_TimberFrame`**
-        - **`Frame_LeftPost`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_RightPost`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_TopBeam`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BottomBeam`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BevelLip_L`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BevelLip_R`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BevelLip_Top`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BevelLip_Bottom`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_TL_H`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_TL_V`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronRivet_TL`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_TR_H`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_TR_V`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronRivet_TR`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_BL_H`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_BL_V`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronRivet_BL`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_BR_H`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronBracket_BR_V`** — `MeshFilter`, `MeshRenderer`
-        - **`CornerIronRivet_BR`** — `MeshFilter`, `MeshRenderer`
-        - **`Frame_BottomLedgerShelf`** — `MeshFilter`, `MeshRenderer`
-        - **`HeaderPlaque_Timber`** — `MeshFilter`, `MeshRenderer`
-        - **`HeaderPlaque_IronCapL`** — `MeshFilter`, `MeshRenderer`
-        - **`HeaderPlaque_IronCapR`** — `MeshFilter`, `MeshRenderer`
-        - **`HeaderPlaque_Text`** — `MeshRenderer`, `TextMesh`
-    - **`Lobby_Door_Leaderboard_Board`** `pos={x: 0, y: 1.24, z: -2.1}` — `LobbyDoorLeaderboardStation`, `BoxCollider`
+        - **`Frame_LeftPost`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_RightPost`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_TopBeam`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BottomBeam`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BevelLip_L`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BevelLip_R`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BevelLip_Top`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BevelLip_Bottom`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_TL_H`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_TL_V`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronRivet_TL`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_TR_H`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_TR_V`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronRivet_TR`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_BL_H`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_BL_V`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronRivet_BL`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_BR_H`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronBracket_BR_V`** -- `MeshFilter`, `MeshRenderer`
+        - **`CornerIronRivet_BR`** -- `MeshFilter`, `MeshRenderer`
+        - **`Frame_BottomLedgerShelf`** -- `MeshFilter`, `MeshRenderer`
+        - **`HeaderPlaque_Timber`** -- `MeshFilter`, `MeshRenderer`
+        - **`HeaderPlaque_IronCapL`** -- `MeshFilter`, `MeshRenderer`
+        - **`HeaderPlaque_IronCapR`** -- `MeshFilter`, `MeshRenderer`
+        - **`HeaderPlaque_Text`** -- `MeshRenderer`, `TextMesh`
+    - **`Lobby_Door_Leaderboard_Board`** `pos={x: 0, y: 1.24, z: -2.1}` -- `LobbyDoorLeaderboardStation`, `BoxCollider`
       - `LobbyDoorLeaderboardStation`: `columnHeaderText=TextMesh on 'ColHeader', rankColumnText=TextMesh on 'ColRank', nameColumnText=TextMesh on 'ColSurvivor', roundsColumnText=TextMesh on 'ColWaves', killsColumnText=TextMesh on 'ColKills', footerText=TextMesh on 'BoardFooter', header3DText=BarricadeGameQuest.UI.Fredoka3DMeshText on 'LeaderboardHeader3D', doorBlockingCollider=BoxCollider on 'Lobby_Door_Leaderboard_Board'`
       - `BoxCollider`: `isTrigger=0, size={x: 1.75, y: 2.45, z: 0.26}`
-      - **`LeaderboardBacking`** `pos={x: 0, y: 0, z: 0.01}` — `MeshFilter`, `MeshRenderer`
-      - **`LeaderboardHeaderDivider`** `(Layer:2, Tag:Untagged)` `pos={x: 0, y: 0.68, z: -0.016}` — `MeshFilter`, `MeshRenderer`
+      - **`LeaderboardBacking`** `pos={x: 0, y: 0, z: 0.01}` -- `MeshFilter`, `MeshRenderer`
+      - **`LeaderboardHeaderDivider`** `(Layer:2, Tag:Untagged)` `pos={x: 0, y: 0.68, z: -0.016}` -- `MeshFilter`, `MeshRenderer`
       - **`DarkOakPlankFrame`** `(Layer:2, Tag:Untagged)` `pos={x: 0, y: 0, z: 0.006}`
-        - **`Plank_Top`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`Plank_Bottom`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`Plank_Left`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`Plank_Right`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`InnerBevel_Top`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`InnerBevel_Bottom`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`InnerBevel_Left`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`InnerBevel_Right`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronCorner_TL_H`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronCorner_TL_V`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronStud_0`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronStud_1`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronCorner_TR_H`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronCorner_TR_V`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronStud_2`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronStud_3`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronCorner_BL_H`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronCorner_BL_V`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronStud_4`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronStud_5`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronCorner_BR_H`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronCorner_BR_V`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronStud_6`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-        - **`IronStud_7`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
-      - **`LeaderboardHeader3D`** `(Layer:2, Tag:Untagged)` `pos={x: 0, y: 0.84, z: -0.022}` — `MeshFilter`, `MeshRenderer`, `Fredoka3DMeshText`
+        - **`Plank_Top`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`Plank_Bottom`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`Plank_Left`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`Plank_Right`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`InnerBevel_Top`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`InnerBevel_Bottom`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`InnerBevel_Left`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`InnerBevel_Right`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronCorner_TL_H`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronCorner_TL_V`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronStud_0`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronStud_1`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronCorner_TR_H`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronCorner_TR_V`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronStud_2`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronStud_3`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronCorner_BL_H`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronCorner_BL_V`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronStud_4`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronStud_5`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronCorner_BR_H`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronCorner_BR_V`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronStud_6`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+        - **`IronStud_7`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
+      - **`LeaderboardHeader3D`** `(Layer:2, Tag:Untagged)` `pos={x: 0, y: 0.84, z: -0.022}` -- `MeshFilter`, `MeshRenderer`, `Fredoka3DMeshText`
         - `Fredoka3DMeshText`: `text=LEADERBOARD, characterHeightMeters=0.125, extrusionDepthMeters=0.015, outlineExpandMeters=0.004, letterSpacing=0.04, lineSpacing=1.28, alignment=4, faceColor={r: 1, g: 0.88, b: 0.24, a: 1}, extrusionRimColor={r: 0.1, g: 0.06, b: 0.04, a: 1}`
-      - **`ColHeader`** `(Layer:2, Tag:Untagged)` `pos={x: 0, y: 0.59, z: -0.02}` — `MeshRenderer`, `TextMesh`
-      - **`ColRank`** `(Layer:2, Tag:Untagged)` `pos={x: -0.66, y: 0.48, z: -0.02}` — `MeshRenderer`, `TextMesh`
-      - **`ColSurvivor`** `(Layer:2, Tag:Untagged)` `pos={x: -0.44, y: 0.48, z: -0.02}` — `MeshRenderer`, `TextMesh`
-      - **`ColWaves`** `(Layer:2, Tag:Untagged)` `pos={x: 0.24, y: 0.48, z: -0.02}` — `MeshRenderer`, `TextMesh`
-      - **`ColKills`** `(Layer:2, Tag:Untagged)` `pos={x: 0.56, y: 0.48, z: -0.02}` — `MeshRenderer`, `TextMesh`
-      - **`BoardFooter`** `(Layer:2, Tag:Untagged)` `pos={x: 0, y: -0.92, z: -0.02}` — `MeshRenderer`, `TextMesh`
+      - **`ColHeader`** `(Layer:2, Tag:Untagged)` `pos={x: 0, y: 0.59, z: -0.02}` -- `MeshRenderer`, `TextMesh`
+      - **`ColRank`** `(Layer:2, Tag:Untagged)` `pos={x: -0.66, y: 0.48, z: -0.02}` -- `MeshRenderer`, `TextMesh`
+      - **`ColSurvivor`** `(Layer:2, Tag:Untagged)` `pos={x: -0.44, y: 0.48, z: -0.02}` -- `MeshRenderer`, `TextMesh`
+      - **`ColWaves`** `(Layer:2, Tag:Untagged)` `pos={x: 0.24, y: 0.48, z: -0.02}` -- `MeshRenderer`, `TextMesh`
+      - **`ColKills`** `(Layer:2, Tag:Untagged)` `pos={x: 0.56, y: 0.48, z: -0.02}` -- `MeshRenderer`, `TextMesh`
+      - **`BoardFooter`** `(Layer:2, Tag:Untagged)` `pos={x: 0, y: -0.92, z: -0.02}` -- `MeshRenderer`, `TextMesh`
     - **`MR_Lobby_Radio_Stand`**
       - **[PrefabInstance]** `furn_side_table` -> `Assets/_Project/Art/Models/furn_side_table.fbx`
       - **[PrefabInstance]** `ztoken_coin` -> `Assets/_Project/Art/Models/ztoken_coin.fbx`
       - **[PrefabInstance]** `ztoken_coin_2` -> `Assets/_Project/Art/Models/ztoken_coin.fbx`
       - **[PrefabInstance]** `ztoken_coin_3` -> `Assets/_Project/Art/Models/ztoken_coin.fbx`
       - **[PrefabInstance]** `Lobby_VIP_Radio_LocalizedMusic` -> `Assets/_Project/Art/Models/vip_radio.fbx`
-  - **`GameplayManagersRoot`** — `GameServiceRegistry`, `LobbyHubManager`, `LobbyFloorTransition`, `SessionLaunchGateController`, `LobbySettingsPopupMenu`, `LobbyInteractivePanelsController`, `MainGameplayMatchController`, `PopUpShopEconomy`, `ZTokenStoreController`, `PlayerProfilePersistence`, `ArcadeLeaderboardManager`, `MatchPlayerStatsTracker`, `GameOverLeaderboardUI`, `VirtualFurnitureSpawner`
+  - **`GameplayManagersRoot`** -- `GameServiceRegistry`, `LobbyHubManager`, `LobbyFloorTransition`, `SessionLaunchGateController`, `LobbySettingsPopupMenu`, `LobbyInteractivePanelsController`, `MainGameplayMatchController`, `PopUpShopEconomy`, `ZTokenStoreController`, `PlayerProfilePersistence`, `ArcadeLeaderboardManager`, `MatchPlayerStatsTracker`, `GameOverLeaderboardUI`, `VirtualFurnitureSpawner`
     - `LobbyHubManager`: `difficulty=1, friendlyFireMode=0, selectedPortalFrameStyle=0, sharedVisualMode=0, selectedRoomProfileId=default_living_room, startCountdownSeconds=5, isInLobby=1, countdownRemaining=-1`
     - `LobbyFloorTransition`: `transitionDurationSeconds=1.25, dropDepthMeters=2.2, lobbyOnlyObjectsToHide=[]`
     - `SessionLaunchGateController`: `panelDistanceMeters=1.35, fallbackEyeHeightMeters=1.48, autoOpenOnStart=1, cabinLivingRoomLobbyRoot=null, lobbyFoldableStationsRoot=GO:LobbyFoldableStations, lobbyFloatingPodManager=BarricadeGameQuest.Gameplay.LobbyFloatingPodManager on 'LobbyFloatingPodsRoot', lobbyHubManager=BarricadeGameQuest.Gameplay.LobbyHubManager on 'GameplayManagersRoot', playspaceModeManager=BarricadeGameQuest.XR.PlayspaceModeManager on 'XRAndPlayspaceRoot', passthroughBootstrap=BarricadeGameQuest.XR.PassthroughAndDepthBootstrap on 'XRAndPlayspaceRoot', dualModeNetworkManager=BarricadeGameQuest.Networking.DualModeNetworkManager on 'NetworkRoot', lanDiscoveryService=BarricadeGameQuest.Networking.LanDiscoveryService on 'NetworkRoot', spatialAlignmentManager=BarricadeGameQuest.XR.SpatialAlignmentManager on 'XRAndPlayspaceRoot', roomProfilePersistence=BarricadeGameQuest.XR.RoomProfilePersistence on 'XRAndPlayspaceRoot', roomPortalManager=BarricadeGameQuest.XR.RoomPortalManager on 'XRAndPlayspaceRoot', mrBoundaryMeshBuilder=null, mrNativeSpaceSetup=BarricadeGameQuest.XR.MRNativeSpaceSetupController on 'XRAndPlayspaceRoot', titleCardPrefab=Assets/_Project/Prefabs/UI/SPECIAL_TitleCard_BoardToDeathMR.prefab, lobbyHeroTitleCard=GameObject(#1203561044), fullVRSkyboxFallback=null, currentScreen=0, selectedIntent=0, selectedPolicy=0, resolvedPlayspaceMode=0`
@@ -10120,24 +10120,24 @@ EditorBuildSettings:
     - `ArcadeLeaderboardManager`: `maxSavedEntries=50`
     - `GameOverLeaderboardUI`: `maxNameLength=12, currentEnteredName=SURVIVOR, autoSubmitLoggedInNamesOnOpen=1, boardForwardDistanceMeters=1.55, boardEyeHeightFallbackMeters=1.38, vipRadioPrefab=Assets/_Project/Art/Models/vip_radio.fbx, vipRadioTransmitClip=Assets/_Project/Art/Models/vip_radio.fbx`
     - `VirtualFurnitureSpawner`: `roomHalfExtents={x: 2.2, y: 2.2}, clearanceRadius=0.65, furniturePerWave=3`
-    - **`LobbyFloatingPodsRoot`** — `LobbyFloatingPodManager`
+    - **`LobbyFloatingPodsRoot`** -- `LobbyFloatingPodManager`
       - `LobbyFloatingPodManager`: `podSpawnDistanceMeters=1.22, minPodSeparationMeters=0.76, wallClearanceMeters=0.46, podHeightMeters=1.05, podScaleFactor=0.5, podLecternTiltDegrees=15, wingInwardFoldDegrees=14, quest3TouchControllerPrefab=Assets/_Project/Art/Models/UI/controller_quest3_touch.fbx, useHeadsetOverride=0, headsetOverride=0, sharedMirrorOffset={x: 0, y: 1.1, z: 2.4}, lobbyHeroTitleCard=null`
-    - **`MRRoomLayoutNetworkSync`** — `NetworkObject`, `MRRoomLayoutNetworkSync`
+    - **`MRRoomLayoutNetworkSync`** -- `NetworkObject`, `MRRoomLayoutNetworkSync`
       - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
       - `MRRoomLayoutNetworkSync`: `roomPortalManager=null, boundaryMeshBuilder=null, spatialAlignment=null`
-    - **`WaveManager`** — `NetworkObject`, `WaveManager`
+    - **`WaveManager`** -- `NetworkObject`, `WaveManager`
       - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
       - `WaveManager`: `allowMultipleInstancesForLocalTest=0, wave1PrepSeconds=45, wave1DurationSeconds=90, durationIncreasePerWave=15, maxWaveDurationSeconds=180, shoppingBreakSeconds=120, allReadySkipSeconds=5`
-    - **`BonusObjectiveManager`** — `NetworkObject`, `BonusObjectiveManager`
+    - **`BonusObjectiveManager`** -- `NetworkObject`, `BonusObjectiveManager`
       - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
       - `BonusObjectiveManager`: `allowMultipleInstancesForLocalTest=0, fuseboxPrefab=Assets/_Project/Art/Models/fusebox.fbx, vipRadioPrefab=Assets/_Project/Art/Models/vip_radio.fbx, vipRadioTransmitClip=Assets/_Project/Art/Models/vip_radio.fbx, vipRadioDefenseBroadcastClip=Assets/_Project/Audio/Music/Lobby.mp3, triggerChancePerWave=0.55, objectiveDurationSeconds=35, bonusCashReward=150, vipRadioMaxHp=150, holdDurationToCompleteSeconds=4, handInteractRadiusMeters=0.72, desktopInteractRadiusMeters=2.4, roomBoundsHalfExtentsXZ={x: 3, y: 2.5}, primaryRoomLight=Light on 'Directional Light', outageAmbientMultiplier=0.12, outageLightMultiplier=0.08, lightTransitionSpeed=2.5`
-    - **`SharedZTokenDistributor`** — `NetworkObject`, `SharedZTokenDistributor`
+    - **`SharedZTokenDistributor`** -- `NetworkObject`, `SharedZTokenDistributor`
       - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
       - `SharedZTokenDistributor`: `zTokenCoinPrefab=Assets/_Project/Art/Models/ztoken_coin.fbx, zTokensPerRoundComplete=2, zombieDropChance=0.02, furnitureDropChance=0.03`
-    - **`PerPlayerPopUpShopStation`** — `NetworkObject`, `PerPlayerPopUpShopStation`
+    - **`PerPlayerPopUpShopStation`** -- `NetworkObject`, `PerPlayerPopUpShopStation`
       - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
       - `PerPlayerPopUpShopStation`: `popUpShopPrefab=Assets/_Project/Art/Models/popup_shop.fbx, miniVipRadioPrefab=Assets/_Project/Art/Models/vip_radio.fbx, vipRadioTransmitClip=Assets/_Project/Art/Models/vip_radio.fbx, shoppingMusicClip=Assets/_Project/Audio/Music/Shopping.mp3, flashlightPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab, pistolPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab, shotgunPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab, flaregunPrefab=Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab, dropCratePrefab=Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab, zTokenCoinPrefab=Assets/_Project/Art/Models/ztoken_coin.fbx, flashlightDefinition=Assets/_Project/Data/Weapons/WeaponDef_Flashlight.asset, pistolDefinition=Assets/_Project/Data/Weapons/WeaponDef_Pistol.asset, shotgunDefinition=Assets/_Project/Data/Weapons/WeaponDef_Shotgun.asset, flaregunDefinition=Assets/_Project/Data/Weapons/WeaponDef_Flaregun.asset, allowMultipleInstancesForLocalTest=0, roomOriginRootOverride=null, spawnForwardDistanceMeters=1.28, minSpacingBetweenStationsMeters=1.9, miniRadioScale=0.6, radioCounterLocalOffset={x: 0.56, y: 0.96, z: 0.36}, radioCounterLocalEulerAngles={x: 0, y: -18, z: 0}, maxDriftBeforeResyncSeconds=0.04, forcefieldRadiusMeters=1.15, forcefieldIdleColor={r: 0.25, g: 0.85, b: 1, a: 0}, forcefieldRepelColor={r: 1, g: 0.52, b: 0.18, a: 0.34}`
-  - **`XRAndPlayspaceRoot`** — `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `RoomPortalManager`, `SpatialAlignmentManager`, `RoomProfilePersistence`, `MRRoomBoundaryMeshBuilder`, `MRPlayspaceStationPlanner`, `MRNativeSpaceSetupController`, `Camera[disabled]`, `AntiNauseaSpectatorCamera`
+  - **`XRAndPlayspaceRoot`** -- `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `RoomPortalManager`, `SpatialAlignmentManager`, `RoomProfilePersistence`, `MRRoomBoundaryMeshBuilder`, `MRPlayspaceStationPlanner`, `MRNativeSpaceSetupController`, `Camera[disabled]`, `AntiNauseaSpectatorCamera`
     - `PassthroughAndDepthBootstrap`: `xrMainCamera=Camera on 'Main Camera', arSession=UnityEngine.XR.ARFoundation.ARSession on 'ARSession', arCameraManager=UnityEngine.XR.ARFoundation.ARCameraManager on 'Main Camera', arOcclusionManager=UnityEngine.XR.ARFoundation.AROcclusionManager on 'Main Camera', arPlaneManager=UnityEngine.XR.ARFoundation.ARPlaneManager on 'XR Origin (OpenXR & Meta VR)', arBoundingBoxManager=UnityEngine.XR.ARFoundation.ARBoundingBoxManager on 'XR Origin (OpenXR & Meta VR)', arMeshManager=UnityEngine.XR.ARFoundation.ARMeshManager on 'XR Origin (OpenXR & Meta VR)', dimmingDomeRenderer=null, currentDimmingAlpha=0`
     - `PlayspaceModeManager`: `passthroughBootstrap=BarricadeGameQuest.XR.PassthroughAndDepthBootstrap on 'XRAndPlayspaceRoot', isPassthroughSupported=0, activeMode=0`
     - `RoomPortalManager`: `roomOriginRoot=null, windowPortalPrefab=null, doorPortalPrefab=null, breachRiftPortalPrefab=null, minRecommendedEntryPoints=3, activeFrameStyle=0`
@@ -10146,14 +10146,14 @@ EditorBuildSettings:
     - `MRNativeSpaceSetupController`: `roomProfilePersistence=BarricadeGameQuest.XR.RoomProfilePersistence on 'XRAndPlayspaceRoot', roomPortalManager=BarricadeGameQuest.XR.RoomPortalManager on 'XRAndPlayspaceRoot', boundaryBuilder=BarricadeGameQuest.XR.MRRoomBoundaryMeshBuilder on 'XRAndPlayspaceRoot', passthroughBootstrap=null, launchGate=BarricadeGameQuest.Gameplay.SessionLaunchGateController on 'GameplayManagersRoot', spatialAlignment=null`
     - `Camera`: `clearFlags=1, bg={r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}, near=0.3, far=1000`
     - `AntiNauseaSpectatorCamera`: `mode=0, activePlayerIndex=0, cycleIntervalSeconds=12, positionSmoothing=7.5, rotationSmoothing=5.5, lockHorizonRoll=1, maxPitchDegrees=55, spectatorFovDegrees=78`
-    - **`ARSession`** — `ARSession[disabled]`
+    - **`ARSession`** -- `ARSession[disabled]`
       - `ARSession[disabled]`: `m_AttemptUpdate=1, m_MatchFrameRate=1, m_TrackingMode=2`
     - **`RoomOriginRoot`**
-  - **`NetworkRoot`** — `NetworkManager`, `UnityTransport`, `DualModeNetworkManager`, `LanDiscoveryService`
+  - **`NetworkRoot`** -- `NetworkManager`, `UnityTransport`, `DualModeNetworkManager`, `LanDiscoveryService`
     - `NetworkManager`: `ProtocolVersion=0, NetworkTransport=Unity.Netcode.Transports.UTP.UnityTransport on 'NetworkRoot', PlayerPrefab=Assets/_Project/Prefabs/NetworkPlayerRig.prefab, TickRate=30, ConnectionApproval=1, EnableSceneManagement=1, ForceSamePrefabs=1`
     - `LanDiscoveryService`: `broadcastPort=47777, broadcastIntervalSeconds=1, beaconTimeoutSeconds=4`
-  - **`Directional Light`** `pos={x: 0, y: 3, z: 0}` — `Light`
-  - **`AudioVFXAndProfilerRoot`** — `ComicAudioManager`, `EnvironmentAcousticsController`, `BGMusicManager`, `DualModeVFXManager`, `VFXAndEntityPoolManager`, `SurfaceDecalManager`, `QuestPerformanceProfilerHUD`
+  - **`Directional Light`** `pos={x: 0, y: 3, z: 0}` -- `Light`
+  - **`AudioVFXAndProfilerRoot`** -- `ComicAudioManager`, `EnvironmentAcousticsController`, `BGMusicManager`, `DualModeVFXManager`, `VFXAndEntityPoolManager`, `SurfaceDecalManager`, `QuestPerformanceProfilerHUD`
     - `ComicAudioManager`: `nailgunFire=null, nailgunPinWood=null, flashlightClick=null, chairSnap=null, tableOakSnap=null, plankReinforcedClank=null, revolverBang=null, shopChaChing=null, shopReadyBuzzer=null, shamblerBonk=null, miniShriek=null, poolSize=18, masterSfxVolume=1`
     - `EnvironmentAcousticsController`: `playspaceModeManager=BarricadeGameQuest.XR.PlayspaceModeManager on 'XRAndPlayspaceRoot', blendDuration=0.35, activeEnvironment=0, activeRoomFloorAreaSqMeters=0, activeCeilingHeightMeters=0, activeRoomVolumeCubicMeters=0`
     - `BGMusicManager`: `playlistConfig=Assets/_Project/Resources/VIPRadioPlaylistConfig.asset, lobbyTrack=Assets/_Project/Audio/Music/Lobby.mp3, lobbyTrack2=Assets/_Project/Audio/Music/Lobby2.mp3, lobbyTrack3=Assets/_Project/Audio/Music/A Zombie's Heart.mp3, shoppingTrack=Assets/_Project/Audio/Music/Shopping.mp3, roundEndUrgentTrack=Assets/_Project/Audio/Music/RoundEnd.mp3, gameOverTrack=Assets/_Project/Audio/Music/Zombie Game Over.wav, vipRadioPrefab=Assets/_Project/Art/Models/vip_radio.fbx, vipRadioTransmitClip=Assets/_Project/Art/Models/vip_radio.fbx, musicVolume=0.55, duckedMultiplier=0.35, defaultFadeSeconds=1.5, urgentThresholdSeconds=30, localizedLobbyRadio=AudioSource(#1660234268), localizedGameOverRadio=null, localizedLobbyRadioVolume=0.68, localizedLobbyRadioMinDistance=2.2, localizedLobbyRadioMaxDistance=16, localizedGameOverRadioVolume=0.52, localizedGameOverRadioMinDistance=3.5, localizedGameOverRadioMaxDistance=28`
@@ -10165,132 +10165,132 @@ EditorBuildSettings:
 ### Scene: `Assets/_Project/Scenes/DevRoom.unity` (`583` GameObjects, `49` PrefabInstances, `2749` YAML Objects)
 - **RenderSettings:** `m_SkyboxMaterial=UnityBuiltin(fileID:10304)`, `m_Fog=0`, `m_AmbientMode=1`
 - **Hierarchy & Component Wiring:**
-  - **`DevRoom`** — `RoomPortalManager`, `SpatialAlignmentManager`, `ComicAudioManager`, `BGMusicManager`, `DualModeVFXManager`
+  - **`DevRoom`** -- `RoomPortalManager`, `SpatialAlignmentManager`, `ComicAudioManager`, `BGMusicManager`, `DualModeVFXManager`
     - `RoomPortalManager`: `roomOriginRoot=null, windowPortalPrefab=null, doorPortalPrefab=null, breachRiftPortalPrefab=null, minRecommendedEntryPoints=3, activeFrameStyle=0`
     - `SpatialAlignmentManager`: `xrOriginTransform=null, roomOriginRoot=null, arAnchorManager=null, arPlaneManager=null`
     - `ComicAudioManager`: `nailgunFire=null, nailgunPinWood=null, flashlightClick=null, chairSnap=null, tableOakSnap=null, plankReinforcedClank=null, revolverBang=null, shopChaChing=null, shopReadyBuzzer=null, shamblerBonk=null, miniShriek=null, poolSize=18, masterSfxVolume=1`
     - `BGMusicManager`: `playlistConfig=null, lobbyTrack=null, lobbyTrack2=null, lobbyTrack3=null, shoppingTrack=null, roundEndUrgentTrack=null, gameOverTrack=null, vipRadioPrefab=null, vipRadioTransmitClip=null, musicVolume=0.55, duckedMultiplier=0.35, defaultFadeSeconds=1.5, urgentThresholdSeconds=30, localizedLobbyRadio=null, localizedGameOverRadio=null, localizedLobbyRadioVolume=0.325, localizedLobbyRadioMinDistance=2.2, localizedLobbyRadioMaxDistance=16, localizedGameOverRadioVolume=0.74, localizedGameOverRadioMinDistance=3.5, localizedGameOverRadioMaxDistance=28`
     - `DualModeVFXManager`: `maxConcurrentVfxInstances=24`
-    - **`Floor_MainEntry`** `pos={x: 0, y: -0.05, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Floor_MainEntry`** `pos={x: 0, y: -0.05, z: 0}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Floor_Left_Cosmetics`** `pos={x: -12, y: -0.05, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Floor_Left_Cosmetics`** `pos={x: -12, y: -0.05, z: 0}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Floor_Right_Furniture`** `pos={x: 12, y: -0.05, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Floor_Right_Furniture`** `pos={x: 12, y: -0.05, z: 0}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Floor_Front_Gallery`** `pos={x: 0, y: -0.05, z: 13}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Floor_Front_Gallery`** `pos={x: 0, y: -0.05, z: 13}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_South_Main`** `pos={x: 0, y: 1.8, z: -6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_South_Main`** `pos={x: 0, y: 1.8, z: -6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_West_Cosmetics`** `pos={x: -18, y: 1.8, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_West_Cosmetics`** `pos={x: -18, y: 1.8, z: 0}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_East_Furniture`** `pos={x: 18, y: 1.8, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_East_Furniture`** `pos={x: 18, y: 1.8, z: 0}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_Cosmetics`** `pos={x: -13.5, y: 1.8, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_North_Cosmetics`** `pos={x: -13.5, y: 1.8, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_Furniture`** `pos={x: 13.5, y: 1.8, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_North_Furniture`** `pos={x: 13.5, y: 1.8, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_West_FrontRoom`** `pos={x: -9, y: 1.8, z: 13}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_West_FrontRoom`** `pos={x: -9, y: 1.8, z: 13}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_East_FrontRoom`** `pos={x: 9, y: 1.8, z: 13}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_East_FrontRoom`** `pos={x: 9, y: 1.8, z: 13}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_Left`** `pos={x: -5.2, y: 1.8, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_North_Left`** `pos={x: -5.2, y: 1.8, z: 20}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_Right`** `pos={x: 5.2, y: 1.8, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_North_Right`** `pos={x: 5.2, y: 1.8, z: 20}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_WindowSillWall`** `pos={x: 0, y: 0.425, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_North_WindowSillWall`** `pos={x: 0, y: 0.425, z: 20}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Wall_North_WindowHeaderWall`** `pos={x: 0, y: 2.975, z: 20}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Wall_North_WindowHeaderWall`** `pos={x: 0, y: 2.975, z: 20}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Window_North_Frame`** `pos={x: 0, y: 1.6, z: 20}` — `MeshFilter`, `MeshRenderer`, `BarricadeGapAnalyzer`, `WindowSafetyZone`
+    - **`Window_North_Frame`** `pos={x: 0, y: 1.6, z: 20}` -- `MeshFilter`, `MeshRenderer`, `BarricadeGapAnalyzer`, `WindowSafetyZone`
       - `BarricadeGapAnalyzer`: `openingSize={x: 2.2, y: 1.3}, miniZombieGapRadius=0.14, gridColumns=6, gridRows=4`
       - `WindowSafetyZone`: `windowSize={x: 1.3, y: 1.1}, flushBarricadeOffsetMeters=0.02, cautionProximityMeters=0.4064, dangerProximityMeters=0.4064, inwardStandOffMeters=0.02, gentleTapZoneMeters=0.65, normalHammerSwingThreshold=1.4, gentleTapSwingThreshold=0.35`
-    - **`Div_Left_DoorHeader`** `pos={x: -6, y: 3.2, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Left_DoorHeader`** `pos={x: -6, y: 3.2, z: 0}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Neg_Sill`** `pos={x: -6, y: 0.475, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Left_Neg_Sill`** `pos={x: -6, y: 0.475, z: -3.8000002}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Neg_Top`** `pos={x: -6, y: 3.075, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Left_Neg_Top`** `pos={x: -6, y: 3.075, z: -3.8000002}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Neg_PillarA`** `pos={x: -6, y: 1.75, z: -5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Left_Neg_PillarA`** `pos={x: -6, y: 1.75, z: -5.7000003}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Neg_PillarB`** `pos={x: -6, y: 1.75, z: -1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Left_Neg_PillarB`** `pos={x: -6, y: 1.75, z: -1.9000001}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Neg_WindowGlass`** `pos={x: -6, y: 1.75, z: -3.8000002}` — `MeshFilter`, `MeshRenderer`
-    - **`Div_Left_Pos_Sill`** `pos={x: -6, y: 0.475, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Left_Neg_WindowGlass`** `pos={x: -6, y: 1.75, z: -3.8000002}` -- `MeshFilter`, `MeshRenderer`
+    - **`Div_Left_Pos_Sill`** `pos={x: -6, y: 0.475, z: 3.8000002}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Pos_Top`** `pos={x: -6, y: 3.075, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Left_Pos_Top`** `pos={x: -6, y: 3.075, z: 3.8000002}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Pos_PillarA`** `pos={x: -6, y: 1.75, z: 1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Left_Pos_PillarA`** `pos={x: -6, y: 1.75, z: 1.9000001}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Pos_PillarB`** `pos={x: -6, y: 1.75, z: 5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Left_Pos_PillarB`** `pos={x: -6, y: 1.75, z: 5.7000003}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Left_Pos_WindowGlass`** `pos={x: -6, y: 1.75, z: 3.8000002}` — `MeshFilter`, `MeshRenderer`
-    - **`Sign_COSMETICS & CHARMS`** `pos={x: -5.85, y: 3.15, z: 0}` — `MeshRenderer`, `TextMesh`
-    - **`Div_Right_DoorHeader`** `pos={x: 6, y: 3.2, z: 0}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Left_Pos_WindowGlass`** `pos={x: -6, y: 1.75, z: 3.8000002}` -- `MeshFilter`, `MeshRenderer`
+    - **`Sign_COSMETICS & CHARMS`** `pos={x: -5.85, y: 3.15, z: 0}` -- `MeshRenderer`, `TextMesh`
+    - **`Div_Right_DoorHeader`** `pos={x: 6, y: 3.2, z: 0}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Neg_Sill`** `pos={x: 6, y: 0.475, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Right_Neg_Sill`** `pos={x: 6, y: 0.475, z: -3.8000002}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Neg_Top`** `pos={x: 6, y: 3.075, z: -3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Right_Neg_Top`** `pos={x: 6, y: 3.075, z: -3.8000002}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Neg_PillarA`** `pos={x: 6, y: 1.75, z: -5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Right_Neg_PillarA`** `pos={x: 6, y: 1.75, z: -5.7000003}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Neg_PillarB`** `pos={x: 6, y: 1.75, z: -1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Right_Neg_PillarB`** `pos={x: 6, y: 1.75, z: -1.9000001}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Neg_WindowGlass`** `pos={x: 6, y: 1.75, z: -3.8000002}` — `MeshFilter`, `MeshRenderer`
-    - **`Div_Right_Pos_Sill`** `pos={x: 6, y: 0.475, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Right_Neg_WindowGlass`** `pos={x: 6, y: 1.75, z: -3.8000002}` -- `MeshFilter`, `MeshRenderer`
+    - **`Div_Right_Pos_Sill`** `pos={x: 6, y: 0.475, z: 3.8000002}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Pos_Top`** `pos={x: 6, y: 3.075, z: 3.8000002}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Right_Pos_Top`** `pos={x: 6, y: 3.075, z: 3.8000002}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Pos_PillarA`** `pos={x: 6, y: 1.75, z: 1.9000001}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Right_Pos_PillarA`** `pos={x: 6, y: 1.75, z: 1.9000001}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Pos_PillarB`** `pos={x: 6, y: 1.75, z: 5.7000003}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Right_Pos_PillarB`** `pos={x: 6, y: 1.75, z: 5.7000003}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Right_Pos_WindowGlass`** `pos={x: 6, y: 1.75, z: 3.8000002}` — `MeshFilter`, `MeshRenderer`
-    - **`Sign_FURNITURE`** `pos={x: 5.85, y: 3.15, z: 0}` — `MeshRenderer`, `TextMesh`
-    - **`Div_Front_DoorHeader`** `pos={x: 0, y: 3.2, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Right_Pos_WindowGlass`** `pos={x: 6, y: 1.75, z: 3.8000002}` -- `MeshFilter`, `MeshRenderer`
+    - **`Sign_FURNITURE`** `pos={x: 5.85, y: 3.15, z: 0}` -- `MeshRenderer`, `TextMesh`
+    - **`Div_Front_DoorHeader`** `pos={x: 0, y: 3.2, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Neg_Sill`** `pos={x: -5.3, y: 0.475, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Front_Neg_Sill`** `pos={x: -5.3, y: 0.475, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Neg_Top`** `pos={x: -5.3, y: 3.075, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Front_Neg_Top`** `pos={x: -5.3, y: 3.075, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Neg_PillarA`** `pos={x: -8.700001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Front_Neg_PillarA`** `pos={x: -8.700001, y: 1.75, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Neg_PillarB`** `pos={x: -1.9000001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Front_Neg_PillarB`** `pos={x: -1.9000001, y: 1.75, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Neg_WindowGlass`** `pos={x: -5.3, y: 1.75, z: 6}` — `MeshFilter`, `MeshRenderer`
-    - **`Div_Front_Pos_Sill`** `pos={x: 5.3, y: 0.475, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Front_Neg_WindowGlass`** `pos={x: -5.3, y: 1.75, z: 6}` -- `MeshFilter`, `MeshRenderer`
+    - **`Div_Front_Pos_Sill`** `pos={x: 5.3, y: 0.475, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Pos_Top`** `pos={x: 5.3, y: 3.075, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Front_Pos_Top`** `pos={x: 5.3, y: 3.075, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Pos_PillarA`** `pos={x: 1.9000001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Front_Pos_PillarA`** `pos={x: 1.9000001, y: 1.75, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Pos_PillarB`** `pos={x: 8.700001, y: 1.75, z: 6}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+    - **`Div_Front_Pos_PillarB`** `pos={x: 8.700001, y: 1.75, z: 6}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
       - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`Div_Front_Pos_WindowGlass`** `pos={x: 5.3, y: 1.75, z: 6}` — `MeshFilter`, `MeshRenderer`
-    - **`Sign_ZOMBIES & WEAPONS`** `pos={x: 0, y: 3.15, z: 5.85}` — `MeshRenderer`, `TextMesh`
+    - **`Div_Front_Pos_WindowGlass`** `pos={x: 5.3, y: 1.75, z: 6}` -- `MeshFilter`, `MeshRenderer`
+    - **`Sign_ZOMBIES & WEAPONS`** `pos={x: 0, y: 3.15, z: 5.85}` -- `MeshRenderer`, `TextMesh`
     - **`ExteriorYard`**
-      - **`Yard_Ground`** `pos={x: 0, y: -0.14, z: 8}` — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+      - **`Yard_Ground`** `pos={x: 0, y: -0.14, z: 8}` -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
         - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-    - **`InteractiveDevHub`** — `PlayerProfilePersistence`, `PopUpShopEconomy`, `ZTokenStoreController`, `SharedZTokenDistributor`, `DevRoomUsableAssetFactory`
+    - **`InteractiveDevHub`** -- `PlayerProfilePersistence`, `PopUpShopEconomy`, `ZTokenStoreController`, `SharedZTokenDistributor`, `DevRoomUsableAssetFactory`
       - `PopUpShopEconomy`: `killTeamAssistBonusCash=5, waveClearBaseCash=75, waveClearPerWaveBonusCash=25`
       - `SharedZTokenDistributor`: `zTokenCoinPrefab=null, zTokensPerRoundComplete=2, zombieDropChance=0.02, furnitureDropChance=0.03`
       - `DevRoomUsableAssetFactory`: `shoppingMusicClip=Assets/_Project/Audio/Music/Shopping.mp3, damagedShamblerMat=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, damagedScreamerMat=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, damagedBruteMat=Assets/_Project/Art/Materials/Damaged_Brute_Limb.mat, damagedBloatMat=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, damagedMiniMat=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat`
-      - **`DevRoomPlayerCosmeticRig`** — `DevRoomPlayerCosmeticRig`
+      - **`DevRoomPlayerCosmeticRig`** -- `DevRoomPlayerCosmeticRig`
         - `DevRoomPlayerCosmeticRig`: `crownPrefab=Assets/_Project/Art/Models/player_crown.fbx, catEarsPrefab=Assets/_Project/Art/Models/player_cat_ears.fbx, funnyGlassesPrefab=Assets/_Project/Art/Models/cosmetic_funny_glasses.fbx, partyHatPrefab=Assets/_Project/Art/Models/cosmetic_party_hat.fbx, pirateHatPrefab=Assets/_Project/Art/Models/cosmetic_pirate_hat.fbx, trafficConePrefab=Assets/_Project/Art/Models/cosmetic_traffic_cone.fbx, wristwatchPrefab=Assets/_Project/Art/Models/cosmetic_wristwatch.fbx, tacticalToolbeltPrefab=Assets/_Project/Art/Models/player_toolbelt_tactical.fbx, tacticalGloveLeftPrefab=Assets/_Project/Art/Models/player_gloves_tactical_left.fbx, tacticalGloveRightPrefab=Assets/_Project/Art/Models/player_gloves_tactical_right.fbx, hazardGloveLeftPrefab=Assets/_Project/Art/Models/player_gloves_hazard_left.fbx, hazardGloveRightPrefab=Assets/_Project/Art/Models/player_gloves_hazard_right.fbx, charmGoldenNailPrefab=Assets/_Project/Art/Models/charm_golden_nail.fbx, charmLuckyDicePrefab=Assets/_Project/Art/Models/charm_lucky_dice.fbx, charmMiniSkullPrefab=Assets/_Project/Art/Models/charm_mini_skull.fbx`
-      - **`FloatingInteractiveDevPanel`** `pos={x: -1.85, y: 1.42, z: 2.75}` — `DevRoomFloatingPanel`
+      - **`FloatingInteractiveDevPanel`** `pos={x: -1.85, y: 1.42, z: 2.75}` -- `DevRoomFloatingPanel`
         - `DevRoomFloatingPanel`: `followPlayer=0, followDistanceMeters=1.55, followHeightMeters=1.38, followLerpSpeed=3.8`
-      - **`LiveCosmeticsMirrorStation`** `pos={x: -4.1, y: 0, z: 4.4}` — `DevRoomCosmeticsMirror`
+      - **`LiveCosmeticsMirrorStation`** `pos={x: -4.1, y: 0, z: 4.4}` -- `DevRoomCosmeticsMirror`
         - `DevRoomCosmeticsMirror`: `mirrorWidth=1.32, mirrorHeight=1.98, textureWidth=768, textureHeight=1024`
-      - **`UsablePopUpShopStation`** `pos={x: 3.15, y: 0, z: 3.85}` — `DevRoomUsableShopStation`
+      - **`UsablePopUpShopStation`** `pos={x: 3.15, y: 0, z: 3.85}` -- `DevRoomUsableShopStation`
         - `DevRoomUsableShopStation`: `popUpShopPrefab=Assets/_Project/Art/Models/popup_shop.fbx, miniVipRadioPrefab=Assets/_Project/Art/Models/vip_radio.fbx, shoppingMusicClip=Assets/_Project/Audio/Music/Shopping.mp3, infiniteCurrencyMode=1, infiniteFloorAmount=999999`
       - **`DevRoom_EnterMainLobby_Portal`** `pos={x: 2.45, y: 1.55, z: 5.82}`
-        - **`PortalBacking`** — `MeshFilter`, `MeshRenderer`
-        - **`PortalAccentTop`** — `MeshFilter`, `MeshRenderer`
-        - **`PortalHeader`** — `MeshRenderer`, `TextMesh`
-        - **`Btn_EnterMainLobby`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomWorldButton`
+        - **`PortalBacking`** -- `MeshFilter`, `MeshRenderer`
+        - **`PortalAccentTop`** -- `MeshFilter`, `MeshRenderer`
+        - **`PortalHeader`** -- `MeshRenderer`, `TextMesh`
+        - **`Btn_EnterMainLobby`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomWorldButton`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
           - `DevRoomWorldButton`: `labelText=ENTER MAIN LOBBY, normalColor={r: 0.14, g: 0.68, b: 0.28, a: 1}, hoverColor={r: 0.3808, g: 0.76960003, b: 0.48160002, a: 1}, pressedColor={r: 0.26, g: 0.9, b: 0.4, a: 1}, cooldownSeconds=0.25, pokeRadiusMeters=0.065, clickSfxName=event_wave_start_horn, loadSceneOnClick=MainGameplay`
-          - **`ButtonLabel`** — `MeshRenderer`, `TextMesh`
-  - **`XR Origin (OpenXR & Meta VR)`** `pos={x: 0, y: 0, z: 1.2}` — `XROrigin`, `PlayerHealthAndRevive`, `PlayerFireStatus`, `PinataHallucinationManager`, `VRStereoScreenOverlay`, `XRFloorHeightGuard`, `XRRefreshRatePhysicsSync`, `VRScreenshotCaptureController`, `VRDevRoomTeleporter`, `DevRoomVRPointerInteractor`
+          - **`ButtonLabel`** -- `MeshRenderer`, `TextMesh`
+  - **`XR Origin (OpenXR & Meta VR)`** `pos={x: 0, y: 0, z: 1.2}` -- `XROrigin`, `PlayerHealthAndRevive`, `PlayerFireStatus`, `PinataHallucinationManager`, `VRStereoScreenOverlay`, `XRFloorHeightGuard`, `XRRefreshRatePhysicsSync`, `VRScreenshotCaptureController`, `VRDevRoomTeleporter`, `DevRoomVRPointerInteractor`
     - `PlayerHealthAndRevive`: `maxHealth=100, bleedOutSeconds=30, teammateReviveHoldSeconds=3, reviveHealthFraction=0.5, enableLocalDamageFeedback=1, damageHazeFadeSeconds=0.9, maxDamageHazeAlpha=0.46, lowHealthThreshold01=0.3, clientId=0`
     - `PlayerFireStatus`: `enableLocalScreenFeedback=1`
     - `PinataHallucinationManager`: `hazeDurationSeconds=14, extinguisherWashOffSeconds=1.2, maxPhantomDecoys=3, phantomSpawnRadiusMeters=3.2, phantomDispelDistanceMeters=1.07, phantomMoveSpeedMetersPerSec=0.85, optionalPhantomPrefab=null, hazeColorA={r: 0.62, g: 0.14, b: 0.88, a: 0.32}, hazeColorB={r: 0.18, g: 0.9, b: 0.36, a: 0.28}, enableLocalScreenFeedback=1`
@@ -10300,825 +10300,825 @@ EditorBuildSettings:
     - `VRDevRoomTeleporter`: `xrOrigin=Unity.XR.CoreUtils.XROrigin on 'XR Origin (OpenXR & Meta VR)', leftHandTransform=Transform:LeftHand Controller, rightHandTransform=Transform:RightHand Controller, onlyInFullVRMode=0, teleportEnabled=1, maxTeleportDistance=14, arcVelocity=9.5, arcGravity=-12, arcSegments=28, arcStepTime=0.05, enableSnapTurn=1, snapTurnDegrees=45, enforceIndoorBounds=0, indoorBoundsMinXZ={x: -5.3, y: -4.6}, indoorBoundsMaxXZ={x: 5.3, y: 4.6}`
     - `DevRoomVRPointerInteractor`: `maxRayDistance=9.5, controllerPointerPitchDownDegrees=18, pointerColor={r: 0.28, g: 0.9, b: 1, a: 0.85}, handPinchPointerColor={r: 1, g: 0.84, b: 0.24, a: 0.92}`
     - **`Camera Offset`**
-      - **`Main Camera`** `(Layer:0, Tag:MainCamera)` — `Camera`, `AudioListener`, `TrackedPoseDriver`
+      - **`Main Camera`** `(Layer:0, Tag:MainCamera)` -- `Camera`, `AudioListener`, `TrackedPoseDriver`
         - `Camera`: `clearFlags=1, bg={r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}, near=0.05, far=250`
-      - **`LeftHand Controller`** `pos={x: -0.26, y: 1.05, z: 0.25}` — `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`, `VRLeftHandHealthRingHUD`
+      - **`LeftHand Controller`** `pos={x: -0.26, y: 1.05, z: 0.25}` -- `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`, `VRLeftHandHealthRingHUD`
         - `CrossPlatformVRInput`: `handNode=4, applyLocalPoseFromXR=1, gripPressThreshold=0.45, gripReleaseThreshold=0.25, indexPinchPressMeters=0.022, indexPinchReleaseMeters=0.032, middlePinchPressMeters=0.024, middlePinchReleaseMeters=0.034, controllerPointerPitchDownDegrees=18, gripValue=0, isGripping=0, gripPressedThisFrame=0, gripReleasedThisFrame=0, triggerValue=0, isTriggerPressed=0, triggerPressedThisFrame=0, primaryButton=0, primaryPressedThisFrame=0, secondaryButton=0, secondaryPressedThisFrame=0, menuButton=0, menuPressedThisFrame=0, thumbstickAxis={x: 0, y: 0}, velocity={x: 0, y: 0, z: 0}, angularVelocity={x: 0, y: 0, z: 0}`
         - `VRHandGrabber`: `activeScheme=0, grabRadius=0.24, psychicRange=2.2, psychicPullSpeed=9, waistHolsterSystem=BarricadeGameQuest.XR.VRWaistToolbeltHolsterSystem on 'VRWaistToolbelt', localClientIdOverride=18446744073709551615`
         - `VRHandPoseBlender`: `handNode=4, visualHandRoot=Transform:TacticalGloveVisual, blendDurationSeconds=0.1, maxProximalCurlDeg=76, maxIntermediateCurlDeg=84, maxDistalCurlDeg=50`
         - `VRLeftHandHealthRingHUD`: `outerRadiusMeters=0.042, innerRadiusMeters=0.03, ringSegments=36, handLocalOffset={x: 0, y: 0.048, z: -0.025}, handLocalEuler={x: 90, y: 0, z: 0}, fullHealthColor={r: 0.14, g: 0.94, b: 0.28, a: 0.96}, midHealthColor={r: 1, g: 0.78, b: 0.12, a: 0.96}, lowHealthColor={r: 0.96, g: 0.12, b: 0.12, a: 0.98}, trackIdleColor={r: 0.1, g: 0.12, b: 0.15, a: 0.72}, trackEmptyDeadColor={r: 0.95, g: 0.08, b: 0.08, a: 0.98}`
         - **[PrefabInstance]** `TacticalGloveVisual` -> `Assets/_Project/Art/Models/player_gloves_tactical_left.fbx`
-      - **`RightHand Controller`** `pos={x: 0.26, y: 1.05, z: 0.25}` — `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`
+      - **`RightHand Controller`** `pos={x: 0.26, y: 1.05, z: 0.25}` -- `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`
         - `CrossPlatformVRInput`: `handNode=5, applyLocalPoseFromXR=1, gripPressThreshold=0.45, gripReleaseThreshold=0.25, indexPinchPressMeters=0.022, indexPinchReleaseMeters=0.032, middlePinchPressMeters=0.024, middlePinchReleaseMeters=0.034, controllerPointerPitchDownDegrees=18, gripValue=0, isGripping=0, gripPressedThisFrame=0, gripReleasedThisFrame=0, triggerValue=0, isTriggerPressed=0, triggerPressedThisFrame=0, primaryButton=0, primaryPressedThisFrame=0, secondaryButton=0, secondaryPressedThisFrame=0, menuButton=0, menuPressedThisFrame=0, thumbstickAxis={x: 0, y: 0}, velocity={x: 0, y: 0, z: 0}, angularVelocity={x: 0, y: 0, z: 0}`
         - `VRHandGrabber`: `activeScheme=0, grabRadius=0.24, psychicRange=2.2, psychicPullSpeed=9, waistHolsterSystem=BarricadeGameQuest.XR.VRWaistToolbeltHolsterSystem on 'VRWaistToolbelt', localClientIdOverride=18446744073709551615`
         - `VRHandPoseBlender`: `handNode=5, visualHandRoot=Transform:TacticalGloveVisual, blendDurationSeconds=0.1, maxProximalCurlDeg=76, maxIntermediateCurlDeg=84, maxDistalCurlDeg=50`
         - **[PrefabInstance]** `TacticalGloveVisual` -> `Assets/_Project/Art/Models/player_gloves_tactical_right.fbx`
-    - **`VRWaistToolbelt`** `pos={x: 0, y: 0.45, z: -0.01999998}` — `VRWaistToolbeltHolsterSystem`
+    - **`VRWaistToolbelt`** `pos={x: 0, y: 0.45, z: -0.01999998}` -- `VRWaistToolbeltHolsterSystem`
       - `VRWaistToolbeltHolsterSystem`: `headCamera=Transform:Main Camera, visualBeltMeshRoot=Transform:StandardToolbeltMesh, ownerPlayerRig=null, beltWaistInches=34, beltDropFromHeadInches=24, isLeftHanded=0, yawFollowSmoothSpeed=8, holsterSnapRadiusMeters=0.22, beltLocalZOffsetMeters=-0.02, showTransparentHoverZones=1, isRemoteRigBelt=0, hoverZoneVisualDiameterMeters=0.16, idleZoneColor={r: 0.68, g: 0.9, b: 1, a: 0.055}, occupiedIdleZoneColor={r: 0.68, g: 0.9, b: 1, a: 0.035}, hoverDrawZoneColor={r: 0.3, g: 0.92, b: 1, a: 0.22}, hoverAttachZoneColor={r: 0.35, g: 1, b: 0.55, a: 0.26}`
       - **[PrefabInstance]** `StandardToolbeltMesh` -> `Assets/_Project/Art/Models/player_toolbelt_tactical.fbx`
       - **`Holster_Slot1_NailGun`** `pos={x: -0.15164967, y: 0, z: 0.11848172}`
-        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
+        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
       - **`Holster_Slot2_Flashlight`** `pos={x: 0.07209162, y: 0, z: 0.17843302}`
-        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
+        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
       - **`Holster_Slot3_Ranged`** `pos={x: 0.19139196, y: 0, z: 0.020116098}`
-        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` — `MeshFilter`, `MeshRenderer`
+        - **`HoverZoneVisual`** `(Layer:2, Tag:Untagged)` -- `MeshFilter`, `MeshRenderer`
   - **`DashboardAssetPedestals`**
     - **`Room_Main_Special`**
-      - **`Exhibit_asset-SPECIAL-Drop_Crate`** `pos={x: -4.2, y: 0, z: -2}` — `MuseumExhibit`
+      - **`Exhibit_asset-SPECIAL-Drop_Crate`** `pos={x: -4.2, y: 0, z: -2}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='SPECIAL: Drop Crate', category="SPECIAL \u2014 Special Props", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `drop_crate` -> `Assets/_Project/Art/Models/drop_crate.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_crate_drop_thud`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_crate_drop_thud`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: crate_drop_thud', soundClipName=crate_drop_thud, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-Drop_Crate'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_crate_pry_break`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_crate_pry_break`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: crate_pry_break', soundClipName=crate_pry_break, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-Drop_Crate'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-Fusebox`** `pos={x: -1.3999999, y: 0, z: -2}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-Fusebox`** `pos={x: -1.3999999, y: 0, z: -2}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='SPECIAL: Fusebox', category="SPECIAL \u2014 Special Props", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `fusebox` -> `Assets/_Project/Art/Models/fusebox.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Next Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-Fusebox'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_event_power_outage_buzz`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_event_power_outage_buzz`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: event_power_outage_buzz', soundClipName=event_power_outage_buzz, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-Fusebox'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_event_power_restore`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_event_power_restore`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: event_power_restore', soundClipName=event_power_restore, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-Fusebox'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-Popup_Shop`** `pos={x: 1.4000001, y: 0, z: -2}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-Popup_Shop`** `pos={x: 1.4000001, y: 0, z: -2}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='SPECIAL: Popup Shop', category="SPECIAL \u2014 Special Props", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `popup_shop` -> `Assets/_Project/Art/Models/popup_shop.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Next Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-Popup_Shop'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_shop_chaching`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_shop_chaching`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: shop_chaching', soundClipName=shop_chaching, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-Popup_Shop'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_shop_ready_buzzer`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_shop_ready_buzzer`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: shop_ready_buzzer', soundClipName=shop_ready_buzzer, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-Popup_Shop'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_shop_jingle`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_shop_jingle`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: shop_jingle', soundClipName=shop_jingle, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-Popup_Shop'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-VIPRadio`** `pos={x: 4.2, y: 0, z: -2}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-VIPRadio`** `pos={x: 4.2, y: 0, z: -2}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='SPECIAL: VIP Radio', category="SPECIAL \u2014 Special Props", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `vip_radio` -> `Assets/_Project/Art/Models/vip_radio.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Next Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-VIPRadio'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_event_bonus_mission_alarm`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_event_bonus_mission_alarm`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: event_bonus_mission_alarm', soundClipName=event_bonus_mission_alarm, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-VIPRadio'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_event_bonus_complete`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_event_bonus_complete`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: event_bonus_complete', soundClipName=event_bonus_complete, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-VIPRadio'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-Wall_Mount`** `pos={x: -4.2, y: 0, z: -4.4}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-Wall_Mount`** `pos={x: -4.2, y: 0, z: -4.4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='SPECIAL: Wall Mount', category="SPECIAL \u2014 Special Props", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `wall_mount` -> `Assets/_Project/Art/Models/wall_mount.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-Cabin_Fireplace`** `pos={x: -1.3999999, y: 0, z: -4.4}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-Cabin_Fireplace`** `pos={x: -1.3999999, y: 0, z: -4.4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='SPECIAL: Cabin Stone Fireplace', category="SPECIAL \u2014 Special Props", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `cabin_fireplace` -> `Assets/_Project/Art/Models/cabin_fireplace.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_fire_crackle_loop`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_fire_crackle_loop`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: fire_crackle_loop', soundClipName=fire_crackle_loop, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-SPECIAL-Cabin_Fireplace'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-Cabin_Pine_Tree`** `pos={x: 1.4000001, y: 0, z: -4.4}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-Cabin_Pine_Tree`** `pos={x: 1.4000001, y: 0, z: -4.4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='SPECIAL: Exterior Cabin Pine Tree', category="SPECIAL \u2014 Special Props", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `cabin_pine_tree` -> `Assets/_Project/Art/Models/cabin_pine_tree.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-Cabin_Wall_Sconce`** `pos={x: 4.2, y: 0, z: -4.4}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-Cabin_Wall_Sconce`** `pos={x: 4.2, y: 0, z: -4.4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='SPECIAL: Cabin Lantern Sconce', category="SPECIAL \u2014 Special Props", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `cabin_wall_sconce` -> `Assets/_Project/Art/Models/cabin_wall_sconce.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-TitleCard_BoardToDeathMR`** `pos={x: -4.2, y: 0, z: -6.8}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-TitleCard_BoardToDeathMR`** `pos={x: -4.2, y: 0, z: -6.8}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='SPECIAL: Board to Death MR 3D Neon-Barricade Title Card', category="SPECIAL \u2014 Special Props", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `SPECIAL_TitleCard_BoardToDeathMR` -> `Assets/_Project/Prefabs/UI/SPECIAL_TitleCard_BoardToDeathMR.prefab`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
     - **`Room_Left_Cosmetics`**
-      - **`Exhibit_asset-CHARM-Golden_Nail`** `pos={x: -16.2, y: 0, z: 4.2}` — `MuseumExhibit`
+      - **`Exhibit_asset-CHARM-Golden_Nail`** `pos={x: -16.2, y: 0, z: 4.2}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='CHARM: Golden Nail', category="CHARM \u2014 Weapon Charms", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `charm_golden_nail` -> `Assets/_Project/Art/Models/charm_golden_nail.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-CHARM-Lucky_Dice`** `pos={x: -13.6, y: 0, z: 4.2}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-CHARM-Lucky_Dice`** `pos={x: -13.6, y: 0, z: 4.2}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='CHARM: Lucky Dice', category="CHARM \u2014 Weapon Charms", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `charm_lucky_dice` -> `Assets/_Project/Art/Models/charm_lucky_dice.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-CHARM-Mini_Skull`** `pos={x: -11.000001, y: 0, z: 4.2}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-CHARM-Mini_Skull`** `pos={x: -11.000001, y: 0, z: 4.2}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='CHARM: Mini Skull', category="CHARM \u2014 Weapon Charms", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `charm_mini_skull` -> `Assets/_Project/Art/Models/charm_mini_skull.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-COS-Funny_Glasses`** `pos={x: -8.400002, y: 0, z: 4.2}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-COS-Funny_Glasses`** `pos={x: -8.400002, y: 0, z: 4.2}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='COS: Funny Glasses', category="COS \u2014 Cosmetics", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `cosmetic_funny_glasses` -> `Assets/_Project/Art/Models/cosmetic_funny_glasses.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-COS-Hazard_Glove_Left`** `pos={x: -16.2, y: 0, z: 1.3999999}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-COS-Hazard_Glove_Left`** `pos={x: -16.2, y: 0, z: 1.3999999}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='COS: Hazard Glove Left', category="COS \u2014 Cosmetics", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `player_gloves_hazard_left` -> `Assets/_Project/Art/Models/player_gloves_hazard_left.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-COS-Party_Hat`** `pos={x: -13.6, y: 0, z: 1.3999999}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-COS-Party_Hat`** `pos={x: -13.6, y: 0, z: 1.3999999}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='COS: Party Hat', category="COS \u2014 Cosmetics", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `cosmetic_party_hat` -> `Assets/_Project/Art/Models/cosmetic_party_hat.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Play Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-COS-Party_Hat'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-COS-Pirate_Hat`** `pos={x: -11.000001, y: 0, z: 1.3999999}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-COS-Pirate_Hat`** `pos={x: -11.000001, y: 0, z: 1.3999999}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='COS: Pirate Hat', category="COS \u2014 Cosmetics", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `cosmetic_pirate_hat` -> `Assets/_Project/Art/Models/cosmetic_pirate_hat.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-COS-Player_Cat_Ears`** `pos={x: -8.400002, y: 0, z: 1.3999999}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-COS-Player_Cat_Ears`** `pos={x: -8.400002, y: 0, z: 1.3999999}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='COS: Player Cat Ears', category="COS \u2014 Cosmetics", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `player_cat_ears` -> `Assets/_Project/Art/Models/player_cat_ears.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-COS-Player_Crown`** `pos={x: -16.2, y: 0, z: -1.4000001}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-COS-Player_Crown`** `pos={x: -16.2, y: 0, z: -1.4000001}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='COS: Player Crown', category="COS \u2014 Cosmetics", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `player_crown` -> `Assets/_Project/Art/Models/player_crown.fbx`
-          - **`CrownSparkleFX`** — `ParticleSystem`, `ParticleSystemRenderer`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+          - **`CrownSparkleFX`** -- `ParticleSystem`, `ParticleSystemRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-COS-Tactical_Glove_Left`** `pos={x: -13.6, y: 0, z: -1.4000001}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-COS-Tactical_Glove_Left`** `pos={x: -13.6, y: 0, z: -1.4000001}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='COS: Tactical Glove Left', category="COS \u2014 Cosmetics", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `player_gloves_tactical_left` -> `Assets/_Project/Art/Models/player_gloves_tactical_left.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-COS-Tactical_Toolbelt`** `pos={x: -11.000001, y: 0, z: -1.4000001}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-COS-Tactical_Toolbelt`** `pos={x: -11.000001, y: 0, z: -1.4000001}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='COS: Tactical Toolbelt', category="COS \u2014 Cosmetics", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `player_toolbelt_tactical` -> `Assets/_Project/Art/Models/player_toolbelt_tactical.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-COS-Traffic_Cone`** `pos={x: -8.400002, y: 0, z: -1.4000001}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-COS-Traffic_Cone`** `pos={x: -8.400002, y: 0, z: -1.4000001}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='COS: Traffic Cone', category="COS \u2014 Cosmetics", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `cosmetic_traffic_cone` -> `Assets/_Project/Art/Models/cosmetic_traffic_cone.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Play Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-COS-Traffic_Cone'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-COS-Wristwatch`** `pos={x: -16.2, y: 0, z: -4.2}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-COS-Wristwatch`** `pos={x: -16.2, y: 0, z: -4.2}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='COS: Wristwatch', category="COS \u2014 Cosmetics", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `cosmetic_wristwatch` -> `Assets/_Project/Art/Models/cosmetic_wristwatch.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
     - **`Room_Right_Furniture`**
-      - **`Exhibit_asset-FURN-Armchair`** `pos={x: 8.8, y: 0, z: 4}` — `MuseumExhibit`
+      - **`Exhibit_asset-FURN-Armchair`** `pos={x: 8.8, y: 0, z: 4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='FURN: Armchair', category="FURN \u2014 Furniture", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `furn_armchair` -> `Assets/_Project/Art/Models/furn_armchair.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_couch_cushion_thud`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_couch_cushion_thud`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: couch_cushion_thud', soundClipName=couch_cushion_thud, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Armchair'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_grip_slip_release`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_grip_slip_release`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: grip_slip_release', soundClipName=grip_slip_release, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Armchair'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_chair_snap`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_chair_snap`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: chair_snap', soundClipName=chair_snap, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Armchair'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-FURN-Bed`** `pos={x: 12.4, y: 0, z: 4}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-FURN-Bed`** `pos={x: 12.4, y: 0, z: 4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='FURN: Bed', category="FURN \u2014 Furniture", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `furn_bed` -> `Assets/_Project/Art/Models/furn_bed.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_furniture_heavy_drag`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_furniture_heavy_drag`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: furniture_heavy_drag', soundClipName=furniture_heavy_drag, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Bed'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_grip_slip_release`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_grip_slip_release`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: grip_slip_release', soundClipName=grip_slip_release, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Bed'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_couch_cushion_thud`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_couch_cushion_thud`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: couch_cushion_thud', soundClipName=couch_cushion_thud, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Bed'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-FURN-Chair`** `pos={x: 16, y: 0, z: 4}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-FURN-Chair`** `pos={x: 16, y: 0, z: 4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='FURN: Chair', category="FURN \u2014 Furniture", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `furn_chair` -> `Assets/_Project/Art/Models/furn_chair.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_chair_snap`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_chair_snap`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: chair_snap', soundClipName=chair_snap, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Chair'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_chair_clatter`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_chair_clatter`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: chair_clatter', soundClipName=chair_clatter, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Chair'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-FURN-Dining_Table`** `pos={x: 8.8, y: 0, z: 0.4000001}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-FURN-Dining_Table`** `pos={x: 8.8, y: 0, z: 0.4000001}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='FURN: Dining Table', category="FURN \u2014 Furniture", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `furn_dining_table` -> `Assets/_Project/Art/Models/furn_dining_table.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_furniture_heavy_drag`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_furniture_heavy_drag`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: furniture_heavy_drag', soundClipName=furniture_heavy_drag, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Dining_Table'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_grip_slip_release`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_grip_slip_release`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: grip_slip_release', soundClipName=grip_slip_release, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Dining_Table'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_table_oak_snap`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_table_oak_snap`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: table_oak_snap', soundClipName=table_oak_snap, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Dining_Table'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-FURN-Dresser`** `pos={x: 12.4, y: 0, z: 0.4000001}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-FURN-Dresser`** `pos={x: 12.4, y: 0, z: 0.4000001}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='FURN: Dresser', category="FURN \u2014 Furniture", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `furn_dresser` -> `Assets/_Project/Art/Models/furn_dresser.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_plank_reinforced_clank`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_plank_reinforced_clank`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: plank_reinforced_clank', soundClipName=plank_reinforced_clank, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Dresser'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_furniture_drop_spawn`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_furniture_drop_spawn`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: furniture_drop_spawn', soundClipName=furniture_drop_spawn, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Dresser'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-FURN-Loveseat`** `pos={x: 16, y: 0, z: 0.4000001}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-FURN-Loveseat`** `pos={x: 16, y: 0, z: 0.4000001}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='FURN: Loveseat', category="FURN \u2014 Furniture", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `furn_loveseat` -> `Assets/_Project/Art/Models/furn_loveseat.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_furniture_heavy_drag`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_furniture_heavy_drag`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: furniture_heavy_drag', soundClipName=furniture_heavy_drag, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Loveseat'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_grip_slip_release`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_grip_slip_release`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: grip_slip_release', soundClipName=grip_slip_release, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Loveseat'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_couch_cushion_thud`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_couch_cushion_thud`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: couch_cushion_thud', soundClipName=couch_cushion_thud, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Loveseat'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-FURN-Shelf`** `pos={x: 8.8, y: 0, z: -3.1999998}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-FURN-Shelf`** `pos={x: 8.8, y: 0, z: -3.1999998}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='FURN: Shelf', category="FURN \u2014 Furniture", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `furn_shelf` -> `Assets/_Project/Art/Models/furn_shelf.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-FURN-Side_Table`** `pos={x: 12.4, y: 0, z: -3.1999998}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-FURN-Side_Table`** `pos={x: 12.4, y: 0, z: -3.1999998}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='FURN: Side Table', category="FURN \u2014 Furniture", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `furn_side_table` -> `Assets/_Project/Art/Models/furn_side_table.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_table_oak_snap`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_table_oak_snap`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: table_oak_snap', soundClipName=table_oak_snap, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Side_Table'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_table_thud`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_table_thud`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: table_thud', soundClipName=table_thud, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-FURN-Side_Table'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
     - **`Room_Front_Gallery`**
-      - **`Exhibit_asset-CURR-ZToken_Coin`** `pos={x: -7, y: 0, z: 17.8}` — `MuseumExhibit`
+      - **`Exhibit_asset-CURR-ZToken_Coin`** `pos={x: -7, y: 0, z: 17.8}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='CURR: ZToken Coin', category="CURR \u2014 Currency", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `ztoken_coin` -> `Assets/_Project/Art/Models/ztoken_coin.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Play Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-CURR-ZToken_Coin'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_econ_ztoken_drop`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_econ_ztoken_drop`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: econ_ztoken_drop', soundClipName=econ_ztoken_drop, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-CURR-ZToken_Coin'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_econ_ztoken_unlock`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_econ_ztoken_unlock`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: econ_ztoken_unlock', soundClipName=econ_ztoken_unlock, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-CURR-ZToken_Coin'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-HELD-Fire_Extinguisher`** `pos={x: -4.2, y: 0, z: 17.8}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-HELD-Fire_Extinguisher`** `pos={x: -4.2, y: 0, z: 17.8}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='HELD: Fire Extinguisher', category="HELD \u2014 Held Tools", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `fire_extinguisher` -> `Assets/_Project/Art/Models/fire_extinguisher.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_extinguisher_spray_loop`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_extinguisher_spray_loop`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: extinguisher_spray_loop', soundClipName=extinguisher_spray_loop, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-HELD-Fire_Extinguisher'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_extinguisher_hiss_putout`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_extinguisher_hiss_putout`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: extinguisher_hiss_putout', soundClipName=extinguisher_hiss_putout, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-HELD-Fire_Extinguisher'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_extinguisher_metal_clank`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_extinguisher_metal_clank`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: extinguisher_metal_clank', soundClipName=extinguisher_metal_clank, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-HELD-Fire_Extinguisher'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_extinguisher_wall_respawn`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_extinguisher_wall_respawn`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: extinguisher_wall_respawn', soundClipName=extinguisher_wall_respawn, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-HELD-Fire_Extinguisher'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-HELD-Flashlight`** `pos={x: -1.4000001, y: 0, z: 17.8}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-HELD-Flashlight`** `pos={x: -1.4000001, y: 0, z: 17.8}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='HELD: Flashlight', category="HELD \u2014 Held Tools", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `flashlight` -> `Assets/_Project/Art/Models/flashlight.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_flashlight_click`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_flashlight_click`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: flashlight_click', soundClipName=flashlight_click, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-HELD-Flashlight'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-RANGED-Flaregun`** `pos={x: 1.3999999, y: 0, z: 17.8}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-RANGED-Flaregun`** `pos={x: 1.3999999, y: 0, z: 17.8}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='RANGED: Flaregun', category="RANGED \u2014 Ranged Weapons", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `flare_launcher` -> `Assets/_Project/Art/Models/flare_launcher.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_flare_thump`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_flare_thump`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: flare_thump', soundClipName=flare_thump, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-RANGED-Flaregun'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_flare_sizzle`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_flare_sizzle`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: flare_sizzle', soundClipName=flare_sizzle, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-RANGED-Flaregun'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-RANGED-Nailgun`** `pos={x: 4.2, y: 0, z: 17.8}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-RANGED-Nailgun`** `pos={x: 4.2, y: 0, z: 17.8}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='HELD: Nailgun (Starter)', category="HELD \u2014 Held Tools", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `nail_gun` -> `Assets/_Project/Art/Models/nail_gun.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_nailgun_fire`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_nailgun_fire`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: nailgun_fire', soundClipName=nailgun_fire, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-RANGED-Nailgun'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-RANGED-Pistol`** `pos={x: 7, y: 0, z: 17.8}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-RANGED-Pistol`** `pos={x: 7, y: 0, z: 17.8}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='RANGED: Pistol', category="RANGED \u2014 Ranged Weapons", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `revolver` -> `Assets/_Project/Art/Models/revolver.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_revolver_bang`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_revolver_bang`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: revolver_bang', soundClipName=revolver_bang, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-RANGED-Pistol'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_revolver_spin`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_revolver_spin`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: revolver_spin', soundClipName=revolver_spin, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-RANGED-Pistol'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_revolver_reload`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_revolver_reload`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: revolver_reload', soundClipName=revolver_reload, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-RANGED-Pistol'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-RANGED-Shotgun`** `pos={x: -7, y: 0, z: 14.4}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-RANGED-Shotgun`** `pos={x: -7, y: 0, z: 14.4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='RANGED: Shotgun', category="RANGED \u2014 Ranged Weapons", clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `pump_shotgun` -> `Assets/_Project/Art/Models/pump_shotgun.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_shotgun_blast`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_shotgun_blast`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: shotgun_blast', soundClipName=shotgun_blast, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-RANGED-Shotgun'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_shotgun_pump`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_shotgun_pump`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: shotgun_pump', soundClipName=shotgun_pump, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-RANGED-Shotgun'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_weapon_dry_fire`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_weapon_dry_fire`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: weapon_dry_fire', soundClipName=weapon_dry_fire, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-RANGED-Shotgun'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-ZOM-BRUTEE`** `pos={x: -4.2, y: 0, z: 14.4}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-ZOM-BRUTEE`** `pos={x: -4.2, y: 0, z: 14.4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='ZOM: Brutee (Heavy Brute)', category="ZOM \u2014 Zombies", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `brute` -> `Assets/_Project/Art/Models/brute.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Next Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-BRUTEE'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_brute_roar`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_brute_roar`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: brute_roar', soundClipName=brute_roar, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-BRUTEE'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_brute_hardhat_ding`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_brute_hardhat_ding`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: brute_hardhat_ding', soundClipName=brute_hardhat_ding, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-BRUTEE'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_brute_step`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_brute_step`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: brute_step', soundClipName=brute_step, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-BRUTEE'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_brute_limp`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_brute_limp`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: brute_limp', soundClipName=brute_limp, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-BRUTEE'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-ZOM-PINATA`** `pos={x: -1.4000001, y: 0, z: 14.4}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-ZOM-PINATA`** `pos={x: -1.4000001, y: 0, z: 14.4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName="ZOM: Pi\xF1ata (Exploding Bloat)", category="ZOM \u2014 Zombies", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `bloat` -> `Assets/_Project/Art/Models/bloat.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Next Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-PINATA'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_bloat_confetti_pop`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_bloat_confetti_pop`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: bloat_confetti_pop', soundClipName=bloat_confetti_pop, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-PINATA'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_bloat_step`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_bloat_step`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: bloat_step', soundClipName=bloat_step, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-PINATA'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_bloat_limp`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_bloat_limp`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: bloat_limp', soundClipName=bloat_limp, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-PINATA'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_bloat_presence`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_bloat_presence`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: bloat_presence', soundClipName=bloat_presence, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-PINATA'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-ZOM-SQUIRTS`** `pos={x: 1.3999999, y: 0, z: 14.4}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-ZOM-SQUIRTS`** `pos={x: 1.3999999, y: 0, z: 14.4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='ZOM: Squirts (Mini Face-Hugger)', category="ZOM \u2014 Zombies", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `mini_zombie` -> `Assets/_Project/Art/Models/mini_zombie.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Next Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-SQUIRTS'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_mini_shriek`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_mini_shriek`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: mini_shriek', soundClipName=mini_shriek, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-SQUIRTS'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_mini_chomp`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_mini_chomp`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: mini_chomp', soundClipName=mini_chomp, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-SQUIRTS'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_mini_yelp`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_mini_yelp`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: mini_yelp', soundClipName=mini_yelp, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-SQUIRTS'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_mini_step`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_mini_step`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: mini_step', soundClipName=mini_step, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-SQUIRTS'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-ZOM-TRACKSUIT`** `pos={x: 4.2, y: 0, z: 14.4}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-ZOM-TRACKSUIT`** `pos={x: 4.2, y: 0, z: 14.4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='ZOM: Tracksuit (Screamer)', category="ZOM \u2014 Zombies", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `screamer` -> `Assets/_Project/Art/Models/screamer.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Next Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-TRACKSUIT'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_screamer_shriek`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_screamer_shriek`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: screamer_shriek', soundClipName=screamer_shriek, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-TRACKSUIT'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_screamer_step`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_screamer_step`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: screamer_step', soundClipName=screamer_step, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-TRACKSUIT'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_screamer_limp`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_screamer_limp`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: screamer_limp', soundClipName=screamer_limp, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-TRACKSUIT'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_screamer_presence`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_screamer_presence`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: screamer_presence', soundClipName=screamer_presence, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-TRACKSUIT'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-ZOM-WATERCOOLER`** `pos={x: 7, y: 0, z: 14.4}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-ZOM-WATERCOOLER`** `pos={x: 7, y: 0, z: 14.4}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='ZOM: Watercooler (Shambler)', category="ZOM \u2014 Zombies", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `shambler` -> `Assets/_Project/Art/Models/shambler.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_NextAnim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_NextAnim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel=Next Anim, isAnimCycleButton=1, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-WATERCOOLER'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_shambler_groan`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_shambler_groan`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: shambler_groan', soundClipName=shambler_groan, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-WATERCOOLER'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_shambler_rip`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_shambler_rip`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: shambler_rip', soundClipName=shambler_rip, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-WATERCOOLER'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_shambler_bonk`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_shambler_bonk`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: shambler_bonk', soundClipName=shambler_bonk, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-WATERCOOLER'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-          - **`Btn_SFX_shambler_step`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+          - **`Btn_SFX_shambler_step`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`, `DevRoomPedestalSoundButton`
             - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: shambler_step', soundClipName=shambler_step, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-WATERCOOLER'`
-            - **`BtnLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-Plank_Pine`** `pos={x: -7, y: 0, z: 10.999999}` — `MuseumExhibit`
+            - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-Plank_Pine`** `pos={x: -7, y: 0, z: 10.999999}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='PROP: Pine Plank', category=Barricade, clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `plank_pine` -> `Assets/_Project/Art/Models/plank_pine.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-Plank_Oak`** `pos={x: -4.2, y: 0, z: 10.999999}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-Plank_Oak`** `pos={x: -4.2, y: 0, z: 10.999999}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='PROP: Dark Oak Plank', category=Barricade, clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `plank_oak` -> `Assets/_Project/Art/Models/plank_oak.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-Plank_Reinforced`** `pos={x: -1.4000001, y: 0, z: 10.999999}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-Plank_Reinforced`** `pos={x: -1.4000001, y: 0, z: 10.999999}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='PROP: Reinforced Plank', category=Barricade, clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `plank_reinforced` -> `Assets/_Project/Art/Models/plank_reinforced.fbx`
-        - **`FloorDisplayMat`** — `MeshFilter`, `MeshRenderer`
+        - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-      - **`Exhibit_asset-SPECIAL-Barricade_Nail`** `pos={x: 1.3999999, y: 0, z: 10.999999}` — `MuseumExhibit`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+      - **`Exhibit_asset-SPECIAL-Barricade_Nail`** `pos={x: 1.3999999, y: 0, z: 10.999999}` -- `MuseumExhibit`
         - `MuseumExhibit`: `exhibitName='PROP: Barricade Nail', category=Barricade, clips=[], turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `barricade_nail` -> `Assets/_Project/Art/Models/barricade_nail.fbx`
-        - **`Plinth`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`Plinth`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
-        - **`PlinthTopRim`** — `MeshFilter`, `BoxCollider`, `MeshRenderer`
+        - **`PlinthTopRim`** -- `MeshFilter`, `BoxCollider`, `MeshRenderer`
           - `BoxCollider`: `isTrigger=0, size={x: 1, y: 1, z: 1}`
         - **`FloatingInfoPanel`**
-          - **`PanelBacking`** — `MeshFilter`, `MeshRenderer`
-          - **`PanelTopTrim`** — `MeshFilter`, `MeshRenderer`
-          - **`PedestalLabel`** — `MeshRenderer`, `TextMesh`
-  - **`Directional Light`** `pos={x: 0, y: 3, z: 0}` — `Light`
-  - **`DesktopPlayerSimulator`** `pos={x: 0, y: 1.65, z: 1.2}` — `CharacterController`, `DesktopFpsSimulator`, `DevRoomSpawnerPanel`
+          - **`PanelBacking`** -- `MeshFilter`, `MeshRenderer`
+          - **`PanelTopTrim`** -- `MeshFilter`, `MeshRenderer`
+          - **`PedestalLabel`** -- `MeshRenderer`, `TextMesh`
+  - **`Directional Light`** `pos={x: 0, y: 3, z: 0}` -- `Light`
+  - **`DesktopPlayerSimulator`** `pos={x: 0, y: 1.65, z: 1.2}` -- `CharacterController`, `DesktopFpsSimulator`, `DevRoomSpawnerPanel`
     - `DesktopFpsSimulator`: `forceDesktopModeInEditor=1, cameraPivot=null, moveSpeed=3.2, mouseSensitivity=0.14, interactRange=2.8, holdDistance=1.15, flashlightSpot=null, passthroughBootstrap=null`
     - `DevRoomSpawnerPanel`: `spawnPadTransform=null, chairPrefab=Assets/_Project/Art/Models/furn_chair.fbx, tablePrefab=Assets/_Project/Art/Models/furn_side_table.fbx, dresserPrefab=Assets/_Project/Art/Models/furn_dresser.fbx, bedPrefab=Assets/_Project/Art/Models/furn_bed.fbx, shelfPrefab=Assets/_Project/Art/Models/furn_shelf.fbx, diningTablePrefab=Assets/_Project/Art/Models/furn_dining_table.fbx, loveseatPrefab=Assets/_Project/Art/Models/furn_loveseat.fbx, armchairPrefab=Assets/_Project/Art/Models/furn_armchair.fbx, furnitureDropCratePrefab=Assets/_Project/Art/Models/drop_crate.fbx, plankPinePrefab=Assets/_Project/Art/Models/plank_pine.fbx, plankOakPrefab=Assets/_Project/Art/Models/plank_oak.fbx, plankReinforcedPrefab=Assets/_Project/Art/Models/plank_reinforced.fbx, popupShopPrefab=Assets/_Project/Art/Models/popup_shop.fbx, shamblerPrefab=Assets/_Project/Art/Models/shambler.fbx, screamerPrefab=Assets/_Project/Art/Models/screamer.fbx, brutePrefab=Assets/_Project/Art/Models/brute.fbx, bloatPrefab=Assets/_Project/Art/Models/bloat.fbx, miniZombiePrefab=Assets/_Project/Art/Models/mini_zombie.fbx, flashlightPrefab=Assets/_Project/Art/Models/flashlight.fbx, revolverPrefab=Assets/_Project/Art/Models/revolver.fbx, pumpShotgunPrefab=Assets/_Project/Art/Models/pump_shotgun.fbx, nailGunPrefab=Assets/_Project/Art/Models/nail_gun.fbx, flareLauncherPrefab=Assets/_Project/Art/Models/flare_launcher.fbx, damagedShamblerMat=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, damagedScreamerMat=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, damagedBruteMat=Assets/_Project/Art/Materials/Damaged_Brute_Limb.mat, damagedBloatMat=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, damagedMiniMat=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat`
 

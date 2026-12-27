@@ -1,23 +1,36 @@
-# BarricadeGameQuest — Rolling Commit & QA Gate Feed
+# BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T18:57:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `cac4e2b0f9e56cf7e6e059ce52a952f663d4e7b0`
+- **Generated:** `2026-12-26T19:00:52-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `244e5ac1b14c478546121ea7c698d000f9263823`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M dashboard/app.js
- M dashboard/index.html
- M dashboard/styles.css
- M scripts/deploy-quests.ps1
- M scripts/launchdashboard.bat
- M scripts/start-dashboard.ps1
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
 
-### `cac4e2b` — chore(backlog): seed MT-210 furniture/interior wall depth occlusion & MT-211 v0.9.140 release APK
+### `244e5ac` -- fix(dashboard): fix PowerShell 5.1 UTF-8 BOM/ASCII parsing & ship 3-column deploy UX + ADB timeouts
+- **Commit SHA:** `244e5ac1b14c478546121ea7c698d000f9263823`
+- **Timestamp:** `2026-12-26T19:00:49-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                         | 633 ++++++++++++++++++++-----------
+ dashboard/index.html                     |  93 +++--
+ dashboard/styles.css                     |  96 ++++-
+ scripts/capture-qa-screencaps.ps1        |   2 +-
+ scripts/capture-quest-soak-telemetry.ps1 |   2 +-
+ scripts/check-env.ps1                    |   2 +-
+ scripts/deploy-quests.ps1                |  16 +-
+ scripts/foley-ingest-transcode.ps1       |   2 +-
+ scripts/launchdashboard.bat              |   2 +-
+ scripts/start-dashboard.ps1              | 245 ++++++++++--
+ scripts/sync-gemini-spec.ps1             |  26 +-
+ 11 files changed, 808 insertions(+), 311 deletions(-)
+```
+
+### `cac4e2b` -- chore(backlog): seed MT-210 furniture/interior wall depth occlusion & MT-211 v0.9.140 release APK
 - **Commit SHA:** `cac4e2b0f9e56cf7e6e059ce52a952f663d4e7b0`
 - **Timestamp:** `2026-12-26T18:57:11-05:00`
 - **Author:** `dyip16`
@@ -28,7 +41,7 @@
  2 files changed, 39 insertions(+), 5 deletions(-)
 ```
 
-### `1a15c17` — feat(release): MT-209 BOUNDARYLESS_APP binary APK manifest audit, full regression sweep & v0.9.139 build (bl-209)
+### `1a15c17` -- feat(release): MT-209 BOUNDARYLESS_APP binary APK manifest audit, full regression sweep & v0.9.139 build (bl-209)
 - **Commit SHA:** `1a15c179e2dc2f131e2bc7019a542db068fe5cc2`
 - **Timestamp:** `2026-12-26T16:33:34-05:00`
 - **Author:** `dyip16`
@@ -43,7 +56,7 @@
  6 files changed, 269 insertions(+), 11 deletions(-)
 ```
 
-### `3e767e4` — feat(ui): MT-208 3D mesh-surface button highlight dots & parallax-free cylinder callouts on Quest 3 Touch Plus
+### `3e767e4` -- feat(ui): MT-208 3D mesh-surface button highlight dots & parallax-free cylinder callouts on Quest 3 Touch Plus
 - **Commit SHA:** `3e767e498f7c29368c1b0876b1534d256d7e0782`
 - **Timestamp:** `2026-12-26T16:20:52-05:00`
 - **Author:** `dyip16`
@@ -56,7 +69,7 @@
  4 files changed, 1048 insertions(+), 109 deletions(-)
 ```
 
-### `5fb8506` — feat(mt-207): enable BOUNDARYLESS_APP manifest, purge roomscale clamps & extract full multi-zone ARMesh union
+### `5fb8506` -- feat(mt-207): enable BOUNDARYLESS_APP manifest, purge roomscale clamps & extract full multi-zone ARMesh union
 - **Commit SHA:** `5fb850628a2dc16d5c3eb27e99fa89acd83c46fa`
 - **Timestamp:** `2026-12-26T15:41:35-05:00`
 - **Author:** `dyip16`
@@ -84,7 +97,7 @@
  19 files changed, 1379 insertions(+), 115 deletions(-)
 ```
 
-### `5a396fd` — chore(backlog): seed MT-207 boundaryless whole-home MR, MT-208 3D Touch callouts & MT-209 v0.9.139 APK
+### `5a396fd` -- chore(backlog): seed MT-207 boundaryless whole-home MR, MT-208 3D Touch callouts & MT-209 v0.9.139 APK
 - **Commit SHA:** `5a396fdeecc77b5adf1b5817e4596c767a60697a`
 - **Timestamp:** `2026-12-26T15:24:02-05:00`
 - **Author:** `dyip16`
@@ -95,7 +108,7 @@
  2 files changed, 56 insertions(+), 5 deletions(-)
 ```
 
-### `0bfa722` — release(mt-206): pass full MT-202..MT-205 regression, bump v0.9.138 & deploy Quest 3S APK
+### `0bfa722` -- release(mt-206): pass full MT-202..MT-205 regression, bump v0.9.138 & deploy Quest 3S APK
 - **Commit SHA:** `0bfa722ba3347f48042994915cb25fe570626968`
 - **Timestamp:** `2026-12-26T15:10:16-05:00`
 - **Author:** `dyip16`
@@ -113,7 +126,7 @@
  9 files changed, 232 insertions(+), 15 deletions(-)
 ```
 
-### `8c59e34` — feat(weapons): MT-205 ergonomic +18 deg neutral-wrist flashlight grip & pooled 3D flying nail projectile
+### `8c59e34` -- feat(weapons): MT-205 ergonomic +18 deg neutral-wrist flashlight grip & pooled 3D flying nail projectile
 - **Commit SHA:** `8c59e348b913d2c91e2e01ebb421d54479dcc26e`
 - **Timestamp:** `2026-12-26T14:57:06-05:00`
 - **Author:** `dyip16`
@@ -132,7 +145,7 @@
  10 files changed, 1475 insertions(+), 33 deletions(-)
 ```
 
-### `43c780d` — feat(mt-204): slim window frames/mullions, 24.6 ft pine vista horizon & 4-sided outdoor zombie outskirts
+### `43c780d` -- feat(mt-204): slim window frames/mullions, 24.6 ft pine vista horizon & 4-sided outdoor zombie outskirts
 - **Commit SHA:** `43c780d44a44d78db9a289fced756c0230b0f981`
 - **Timestamp:** `2026-12-26T14:26:03-05:00`
 - **Author:** `dyip16`
@@ -149,7 +162,7 @@
  8 files changed, 531 insertions(+), 101 deletions(-)
 ```
 
-### `96d3341` — fix(mt-203): object-space wood/iron panel grain & front-offset Touch Plus popup with Right callouts
+### `96d3341` -- fix(mt-203): object-space wood/iron panel grain & front-offset Touch Plus popup with Right callouts
 - **Commit SHA:** `96d33412a8f866354d0f17059caf3a3fedd83eac`
 - **Timestamp:** `2026-12-26T14:19:04-05:00`
 - **Author:** `dyip16`
@@ -163,7 +176,7 @@
  5 files changed, 603 insertions(+), 55 deletions(-)
 ```
 
-### `3cd5668` — fix(mt-202): true boot black-void portal blackout & Edit-MR World-Zero coordinate lock
+### `3cd5668` -- fix(mt-202): true boot black-void portal blackout & Edit-MR World-Zero coordinate lock
 - **Commit SHA:** `3cd566811cf153c1b1974d5e119d5ff6c2fb2130`
 - **Timestamp:** `2026-12-26T14:12:38-05:00`
 - **Author:** `dyip16`
@@ -182,7 +195,7 @@
  10 files changed, 593 insertions(+), 19 deletions(-)
 ```
 
-### `18d9e2a` — chore(backlog): seed MT-202..MT-206 playtest fixes (boot blackout, Edit-MR lock, panel grain, slim frames/4-side zombies, flashlight/nail projectile, v0.9.138)
+### `18d9e2a` -- chore(backlog): seed MT-202..MT-206 playtest fixes (boot blackout, Edit-MR lock, panel grain, slim frames/4-side zombies, flashlight/nail projectile, v0.9.138)
 - **Commit SHA:** `18d9e2a5f8e53acc6e94c737cbace97750974f2d`
 - **Timestamp:** `2026-12-26T14:04:45-05:00`
 - **Author:** `dyip16`
@@ -193,7 +206,7 @@
  2 files changed, 92 insertions(+), 7 deletions(-)
 ```
 
-### `4191ef1` — release(mt-201): bump v0.9.137, build clean-cache Quest APK & deploy to Quest 3S
+### `4191ef1` -- release(mt-201): bump v0.9.137, build clean-cache Quest APK & deploy to Quest 3S
 - **Commit SHA:** `4191ef15c884bcb2d489d9e275481412fd247e9a`
 - **Timestamp:** `2026-12-26T13:13:53-05:00`
 - **Author:** `dyip16`
@@ -204,7 +217,7 @@
  2 files changed, 6 insertions(+), 5 deletions(-)
 ```
 
-### `7cc1320` — fix(mt-200): purge unmanaged ARAnchor dummies, gate stale XrSpace poses & verify Horizon OS native recenter
+### `7cc1320` -- fix(mt-200): purge unmanaged ARAnchor dummies, gate stale XrSpace poses & verify Horizon OS native recenter
 - **Commit SHA:** `7cc13205406522d8517cd61a88dad57b90eb6fb1`
 - **Timestamp:** `2026-12-26T13:04:06-05:00`
 - **Author:** `dyip16`
@@ -218,7 +231,7 @@
  5 files changed, 557 insertions(+), 58 deletions(-)
 ```
 
-### `7f1fcf4` — chore(backlog): seed MT-200 Horizon OS native ARAnchor recenter fix & MT-201 v0.9.137 APK
+### `7f1fcf4` -- chore(backlog): seed MT-200 Horizon OS native ARAnchor recenter fix & MT-201 v0.9.137 APK
 - **Commit SHA:** `7f1fcf402a855c8861cddb86be26fb2c64113d7f`
 - **Timestamp:** `2026-12-26T12:58:33-05:00`
 - **Author:** `dyip16`
@@ -229,7 +242,7 @@
  2 files changed, 39 insertions(+), 5 deletions(-)
 ```
 
-### `43155dc` — release(mt-199): serialize 0.34m holster snap radius, pass 9/9 Direct3D12 QA gates & build v0.9.136 APK
+### `43155dc` -- release(mt-199): serialize 0.34m holster snap radius, pass 9/9 Direct3D12 QA gates & build v0.9.136 APK
 - **Commit SHA:** `43155dc332bc786ac38aacb331edd62214d8bfb2`
 - **Timestamp:** `2026-12-26T12:42:59-05:00`
 - **Author:** `dyip16`
@@ -246,7 +259,7 @@
  8 files changed, 9323 insertions(+), 9299 deletions(-)
 ```
 
-### `cd1bab4` — feat(mr): implement MT-198 direct Quest Mesh & Play flow, Occluded3DText fix, zero-seam Title Card, self-lit Touch popup & Host MAIN MENU
+### `cd1bab4` -- feat(mr): implement MT-198 direct Quest Mesh & Play flow, Occluded3DText fix, zero-seam Title Card, self-lit Touch popup & Host MAIN MENU
 - **Commit SHA:** `cd1bab4b7ecc4bb3a8e63ac1f7cb5d2dc86bf1e9`
 - **Timestamp:** `2026-12-26T11:23:48-05:00`
 - **Author:** `dyip16`
@@ -266,7 +279,7 @@
  11 files changed, 664 insertions(+), 68 deletions(-)
 ```
 
-### `2ebbd2c` — feat(mr): implement MT-197 ceiling depth occluder, single 1/4-area host-pod crest & unified Y=0 exterior vista
+### `2ebbd2c` -- feat(mr): implement MT-197 ceiling depth occluder, single 1/4-area host-pod crest & unified Y=0 exterior vista
 - **Commit SHA:** `2ebbd2c8b6439468ffc0b51411445a388f6b689c`
 - **Timestamp:** `2026-12-26T11:11:21-05:00`
 - **Author:** `dyip16`
@@ -285,7 +298,7 @@
  10 files changed, 814 insertions(+), 110 deletions(-)
 ```
 
-### `d42e72f` — feat(xr): MT-196 single-truth ARAnchor origin reset, visible waist belt lock, transferable weapons & glowing drop beacon
+### `d42e72f` -- feat(xr): MT-196 single-truth ARAnchor origin reset, visible waist belt lock, transferable weapons & glowing drop beacon
 - **Commit SHA:** `d42e72fb95448d0f8267c5c00319b126fa819cb0`
 - **Timestamp:** `2026-12-26T10:52:04-05:00`
 - **Author:** `dyip16`
@@ -305,7 +318,7 @@
  11 files changed, 1146 insertions(+), 89 deletions(-)
 ```
 
-### `fbf06fd` — chore(backlog): seed MT-196..MT-199 playtest fixes (visible belt lock, glowing drop sphere, ceiling/window vista, auto Quest Mesh & Play, v0.9.136)
+### `fbf06fd` -- chore(backlog): seed MT-196..MT-199 playtest fixes (visible belt lock, glowing drop sphere, ceiling/window vista, auto Quest Mesh & Play, v0.9.136)
 - **Commit SHA:** `fbf06fd616731d60da0816dec2488e33718f8d2c`
 - **Timestamp:** `2026-12-26T10:41:40-05:00`
 - **Author:** `dyip16`
@@ -314,15 +327,5 @@
  docs/project-state.json           | 80 ++++++++++++++++++++++++++++++++++++---
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 75 insertions(+), 7 deletions(-)
-```
-
-### `ef60f3b` — chore(backlog): close bl-24 per user directive (15m LAN soak waived)
-- **Commit SHA:** `ef60f3b36541f1e661b2b9e944afd0f6ec4b3835`
-- **Timestamp:** `2026-12-26T09:45:25-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
 ```
 
