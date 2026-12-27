@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T12:43:35-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `cbc567781127557fa2fe38dba59e447346dcfac2`
+- **Generated:** `2026-12-27T16:03:35-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `1e8669861b4af8cb4599529fe7de91e5600f8da0`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `1e86698` -- docs(governance): implement BL-222 Token-Lean Execution Protocol in MASTER_GDD Sections 9 & 9.1
+- **Commit SHA:** `1e8669861b4af8cb4599529fe7de91e5600f8da0`
+- **Timestamp:** `2026-12-27T16:03:31-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                | 11 +++++++----
+ docs/project-state.json           | 38 ++++++++++++++++++++++++++++++++++++--
+ scripts/sync_backlog_to_phases.py |  2 ++
+ 3 files changed, 45 insertions(+), 6 deletions(-)
+```
 
 ### `cbc5677` -- feat(chaos): complete MT-221 crate vision/physics watchdog, 12 setup varieties & 6P sync
 - **Commit SHA:** `cbc567781127557fa2fe38dba59e447346dcfac2`
@@ -363,25 +375,5 @@
  docs/project-state.json           | 25 +++++++++++++++++++++----
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 22 insertions(+), 5 deletions(-)
-```
-
-### `244e5ac` -- fix(dashboard): fix PowerShell 5.1 UTF-8 BOM/ASCII parsing & ship 3-column deploy UX + ADB timeouts
-- **Commit SHA:** `244e5ac1b14c478546121ea7c698d000f9263823`
-- **Timestamp:** `2026-12-26T19:00:49-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                         | 633 ++++++++++++++++++++-----------
- dashboard/index.html                     |  93 +++--
- dashboard/styles.css                     |  96 ++++-
- scripts/capture-qa-screencaps.ps1        |   2 +-
- scripts/capture-quest-soak-telemetry.ps1 |   2 +-
- scripts/check-env.ps1                    |   2 +-
- scripts/deploy-quests.ps1                |  16 +-
- scripts/foley-ingest-transcode.ps1       |   2 +-
- scripts/launchdashboard.bat              |   2 +-
- scripts/start-dashboard.ps1              | 245 ++++++++++--
- scripts/sync-gemini-spec.ps1             |  26 +-
- 11 files changed, 808 insertions(+), 311 deletions(-)
 ```
 
