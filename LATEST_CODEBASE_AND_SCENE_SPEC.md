@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `2ac177aa6ecb32e4359f9db25fa88daed54d7eaf`
-> - **Generated Timestamp:** `2026-12-27T09:53:56-05:00`
+> - **Parent Private Commit:** `a44e8b3d172ef7fc115cad864011851c173e050b`
+> - **Generated Timestamp:** `2026-12-27T10:00:10-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -2109,11 +2109,11 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-214 (Zombie Accel, Turn Boost & Localized Hit Stop)")] public static void RunQAGateMT214()`
 
-#### `Assets/_Project/Editor/MT215LocomotionHitStopReleaseAndBudgetQAVerification.cs` (297 lines)
+#### `Assets/_Project/Editor/MT215LocomotionHitStopReleaseAndBudgetQAVerification.cs` (302 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`
 - **QA Gate IDs Defined:** `MT-215`
-- **Outbound Editor/QA Dependencies (`12`):** `DashboardTunableWatcher`, `MT110QuestLevel0SerializationQAVerification`, `MT156ZombieLodSpeedAndCooldownQAVerification`, `MT171DashboardPureMRCleanupQAVerification`, `MT180ZombieMeleeLOSWindupAndCrawlerQAVerification`, `MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification`, `MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification`, `MT213LanLobbyAutoOpenWallPodsAndErrorHandlingQAVerification`, `MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification`, `QuestAndroidManifestPostProcessor`, `QuestBudgetAuditor`, `QuestProjectConfigurator`
+- **Outbound Editor/QA Dependencies (`13`):** `DashboardTunableWatcher`, `MT110QuestLevel0SerializationQAVerification`, `MT156ZombieLodSpeedAndCooldownQAVerification`, `MT171DashboardPureMRCleanupQAVerification`, `MT180ZombieMeleeLOSWindupAndCrawlerQAVerification`, `MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification`, `MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification`, `MT213LanLobbyAutoOpenWallPodsAndErrorHandlingQAVerification`, `MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification`, `MT216DashboardRequestConsoleAndUsbWirelessAdbQAVerification`, `QuestAndroidManifestPostProcessor`, `QuestBudgetAuditor`, `QuestProjectConfigurator`
 - **Events Subscribed (`+=` / `-=`):** `Application.logMessageReceived`
 - **Types:**
   - `public static class MT215LocomotionHitStopReleaseAndBudgetQAVerification`

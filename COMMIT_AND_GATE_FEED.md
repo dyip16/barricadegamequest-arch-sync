@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T09:53:56-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2ac177aa6ecb32e4359f9db25fa88daed54d7eaf`
+- **Generated:** `2026-12-27T10:00:10-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a44e8b3d172ef7fc115cad864011851c173e050b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a44e8b3` -- chore(qa): include MT-216 in MT-215 10-gate Direct3D12 release sweep (zero auto-sideload)
+- **Commit SHA:** `a44e8b3d172ef7fc115cad864011851c173e050b`
+- **Timestamp:** `2026-12-27T10:00:06-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ ...omotionHitStopReleaseAndBudgetQAVerification.cs | 29 +++++++++++++---------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
+```
 
 ### `2ac177a` -- feat(dashboard): MT-216 persistent request/error console, detached temp-file ADB runner & USB-C priority
 - **Commit SHA:** `2ac177aa6ecb32e4359f9db25fa88daed54d7eaf`
@@ -340,22 +350,5 @@
  .../_Project/Scripts/Gameplay/NailVisualPool.cs    |  415 +++++++-
  .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   35 +-
  10 files changed, 1475 insertions(+), 33 deletions(-)
-```
-
-### `43c780d` -- feat(mt-204): slim window frames/mullions, 24.6 ft pine vista horizon & 4-sided outdoor zombie outskirts
-- **Commit SHA:** `43c780d44a44d78db9a289fced756c0230b0f981`
-- **Timestamp:** `2026-12-26T14:26:03-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   7 +-
- .../MT164TexturedMRPortalFramesQAVerification.cs   |   6 +-
- ...istantTreesAndFourSidedZombiesQAVerification.cs | 352 +++++++++++++++++++++
- ...tTreesAndFourSidedZombiesQAVerification.cs.meta |   2 +
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 152 ++++++---
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  89 +++---
- .../_Project/Scripts/XR/RoomPortalManager.cs       |  18 +-
- .../_Project/Shaders/PortalVistaStencilFog.shader  |   6 +-
- 8 files changed, 531 insertions(+), 101 deletions(-)
 ```
 
