@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T10:00:18-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a44e8b3d172ef7fc115cad864011851c173e050b`
+- **Generated:** `2026-12-27T10:01:30-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7e40fcca762893f99711417ace841bd14409e814`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7e40fcc` -- chore(backlog): seed BL-217 zero-Unity dashboard CLI verifier and GDD governance update
+- **Commit SHA:** `7e40fcca762893f99711417ace841bd14409e814`
+- **Timestamp:** `2026-12-27T10:01:27-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 25 +++++++++++++++++++++----
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 22 insertions(+), 5 deletions(-)
+```
 
 ### `a44e8b3` -- chore(qa): include MT-216 in MT-215 10-gate Direct3D12 release sweep (zero auto-sideload)
 - **Commit SHA:** `a44e8b3d172ef7fc115cad864011851c173e050b`
@@ -331,24 +342,5 @@
  ...06FullRegressionAndBudgetQAVerification.cs.meta |   2 +
  unity/ProjectSettings/ProjectSettings.asset        |   2 +-
  9 files changed, 232 insertions(+), 15 deletions(-)
-```
-
-### `8c59e34` -- feat(weapons): MT-205 ergonomic +18 deg neutral-wrist flashlight grip & pooled 3D flying nail projectile
-- **Commit SHA:** `8c59e348b913d2c91e2e01ebb421d54479dcc26e`
-- **Timestamp:** `2026-12-26T14:57:06-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   11 +-
- .../Data/Weapons/WeaponDef_Flashlight.asset        |    6 +-
- ...iveAimPalmPoseAndWeaponSightInQAVerification.cs |   14 +-
- ...shlightAndFlyingNailProjectileQAVerification.cs | 1009 ++++++++++++++++++++
- ...htAndFlyingNailProjectileQAVerification.cs.meta |    2 +
- .../Editor/WeaponDefinitionAssetGenerator.cs       |    8 +-
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |    2 +-
- .../Prefabs/Weapons/Weapon_Flashlight.prefab       |    6 +-
- .../_Project/Scripts/Gameplay/NailVisualPool.cs    |  415 +++++++-
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   35 +-
- 10 files changed, 1475 insertions(+), 33 deletions(-)
 ```
 
