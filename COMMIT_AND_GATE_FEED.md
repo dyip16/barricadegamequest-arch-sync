@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T12:08:57-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `304a1c9ae06ed337d8caf308ca7489e453b9c3a6`
+- **Generated:** `2026-12-27T12:27:32-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ff2ca4da5a8ece854ed8d1f788df39d49ffb7a5a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,27 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ff2ca4d` -- feat(xr): MT-220 replace obstacle boxes with batched immovable heavy game crates & full-OBB physics
+- **Commit SHA:** `ff2ca4da5a8ece854ed8d1f788df39d49ffb7a5a`
+- **Timestamp:** `2026-12-27T12:27:28-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  21 +-
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |   4 +-
+ ...mpoundFurnitureAndHeldPushbackQAVerification.cs |  73 +-
+ ...ceZombieClipAndHollowOccludersQAVerification.cs |  69 +-
+ ...teriorWallPortalDepthOcclusionQAVerification.cs | 281 ++++---
+ ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs | 851 +++++++++++++++++++++
+ ...ixtyFootVistaAndZeroTwistQAVerification.cs.meta |   2 +
+ ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs | 469 ------------
+ ...ixtyFootVistaAndZeroTwistQAVerification.cs.meta |   2 -
+ ...aosMRSetupLobbyWanderAnd6PSyncQAVerification.cs |   2 +-
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  | 152 ++++
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 652 ++++++++++------
+ 12 files changed, 1708 insertions(+), 870 deletions(-)
+```
 
 ### `304a1c9` -- feat(chaos,xr): complete MT-220 MR vista/stencil/zero-twist fixes & MT-221 12-variety Chaos Studio + 6P sync/origin-reset suite
 - **Commit SHA:** `304a1c9ae06ed337d8caf308ca7489e453b9c3a6`
@@ -351,20 +372,5 @@
  docs/project-state.json           | 42 +++++++++++++++++++++++++++++++++++----
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 39 insertions(+), 5 deletions(-)
-```
-
-### `1a15c17` -- feat(release): MT-209 BOUNDARYLESS_APP binary APK manifest audit, full regression sweep & v0.9.139 build (bl-209)
-- **Commit SHA:** `1a15c179e2dc2f131e2bc7019a542db068fe5cc2`
-- **Timestamp:** `2026-12-26T16:33:34-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   6 +-
- .../MT172PureMRFullRegressionQAVerification.cs     |  12 +-
- .../MT206FullRegressionAndBudgetQAVerification.cs  |  32 ++-
- ...ssReleaseManifestAndRegressionQAVerification.cs | 226 +++++++++++++++++++++
- ...easeManifestAndRegressionQAVerification.cs.meta |   2 +
- unity/ProjectSettings/ProjectSettings.asset        |   2 +-
- 6 files changed, 269 insertions(+), 11 deletions(-)
 ```
 
