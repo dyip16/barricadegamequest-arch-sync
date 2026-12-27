@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T22:02:43-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `356fa1c7059df16d9dd10220fc6a6a4aba1d60fe`
+- **Generated:** `2026-12-26T22:35:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `46a7eeb4664d279f6d55bad4a1ef15c5c65cc167`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,28 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `46a7eeb` -- feat(lan-coop): MT-213 instant LAN auto-open, MulticastLock, Direct-IP, 6P wall pods, group fist-bump sync & error banners
+- **Commit SHA:** `46a7eeb4664d279f6d55bad4a1ef15c5c65cc167`
+- **Timestamp:** `2026-12-26T22:35:45-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    8 +-
+ .../MT110QuestLevel0SerializationQAVerification.cs |   14 +-
+ ...160PureMRAndMandatoryMetaSpaceQAVerification.cs |   17 +-
+ ...toOpenWallPodsAndErrorHandlingQAVerification.cs | 1092 +++++++++++++++++++
+ ...nWallPodsAndErrorHandlingQAVerification.cs.meta |    2 +
+ .../Editor/QuestAndroidManifestPostProcessor.cs    |   26 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  677 +++++++++++-
+ .../Gameplay/SessionLaunchGateController.cs        |  645 ++++++++++-
+ .../Scripts/Networking/DualModeNetworkManager.cs   |  600 +++++++++--
+ .../Scripts/Networking/LanDiscoveryService.cs      |  328 +++++-
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  | 1128 ++++++++++++++++++--
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        |   25 +-
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |   54 +-
+ 13 files changed, 4328 insertions(+), 288 deletions(-)
+```
 
 ### `356fa1c` -- feat(mt-212): complete external-IP debranding & overhaul 47-parameter Plainspeak Live Gameplay Tunables
 - **Commit SHA:** `356fa1c7059df16d9dd10220fc6a6a4aba1d60fe`
@@ -323,22 +345,5 @@
  docs/project-state.json           | 42 +++++++++++++++++++++++++++++++++++----
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 39 insertions(+), 5 deletions(-)
-```
-
-### `43155dc` -- release(mt-199): serialize 0.34m holster snap radius, pass 9/9 Direct3D12 QA gates & build v0.9.136 APK
-- **Commit SHA:** `43155dc332bc786ac38aacb331edd62214d8bfb2`
-- **Timestamp:** `2026-12-26T12:42:59-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    11 +-
- .../MT172PureMRFullRegressionQAVerification.cs     |    14 +-
- ...T193ViewConeAndCleanReleaseAPKQAVerification.cs |    19 +-
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |     1 +
- .../Assets/_Project/Editor/XROriginSceneHelper.cs  |     1 +
- .../_Project/Prefabs/NetworkPlayerRig.prefab       |   336 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 18238 +++++++++----------
- unity/ProjectSettings/ProjectSettings.asset        |     2 +-
- 8 files changed, 9323 insertions(+), 9299 deletions(-)
 ```
 
