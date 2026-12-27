@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T12:27:40-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ff2ca4da5a8ece854ed8d1f788df39d49ffb7a5a`
+- **Generated:** `2026-12-27T12:43:27-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `cbc567781127557fa2fe38dba59e447346dcfac2`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,28 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `cbc5677` -- feat(chaos): complete MT-221 crate vision/physics watchdog, 12 setup varieties & 6P sync
+- **Commit SHA:** `cbc567781127557fa2fe38dba59e447346dcfac2`
+- **Timestamp:** `2026-12-27T12:43:23-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |   2 +-
+ dashboard/index.html                               |   2 +-
+ docs/chaos-catalog.json                            |  12 +-
+ docs/project-state.json                            |  11 +-
+ .../Assets/_Project/Editor/ChaosCatalogExporter.cs |   6 +-
+ ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |  98 +++-
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  38 +-
+ ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs | 331 +++++++++++---
+ ...aosMRSetupLobbyWanderAnd6PSyncQAVerification.cs | 430 ------------------
+ ...SetupLobbyWanderAnd6PSyncQAVerification.cs.meta |   2 -
+ ...etupLobbyWanderCratesAnd6PSyncQAVerification.cs | 499 +++++++++++++++++++++
+ ...obbyWanderCratesAnd6PSyncQAVerification.cs.meta |   2 +
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 328 +++++++++++++-
+ 13 files changed, 1234 insertions(+), 527 deletions(-)
+```
 
 ### `ff2ca4d` -- feat(xr): MT-220 replace obstacle boxes with batched immovable heavy game crates & full-OBB physics
 - **Commit SHA:** `ff2ca4da5a8ece854ed8d1f788df39d49ffb7a5a`
@@ -361,16 +383,5 @@
  scripts/start-dashboard.ps1              | 245 ++++++++++--
  scripts/sync-gemini-spec.ps1             |  26 +-
  11 files changed, 808 insertions(+), 311 deletions(-)
-```
-
-### `cac4e2b` -- chore(backlog): seed MT-210 furniture/interior wall depth occlusion & MT-211 v0.9.140 release APK
-- **Commit SHA:** `cac4e2b0f9e56cf7e6e059ce52a952f663d4e7b0`
-- **Timestamp:** `2026-12-26T18:57:11-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 42 +++++++++++++++++++++++++++++++++++----
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 39 insertions(+), 5 deletions(-)
 ```
 
