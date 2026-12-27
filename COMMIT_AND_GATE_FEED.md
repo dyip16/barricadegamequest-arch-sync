@@ -1,31 +1,40 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T17:31:55-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `1e8669861b4af8cb4599529fe7de91e5600f8da0`
+- **Generated:** `2026-12-27T17:33:14-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `90748536daa5f05400a73afa1717601d7c3e7145`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
-M  docs/project-state.json
-M  unity/Assets/_Project/Editor/ChaosPeriodicLobbySyncAndOriginResetScenario.cs
-M  unity/Assets/_Project/Editor/MT194GloveBootVoidVisibilityAndPalmAlignmentQAVerification.cs
-M  unity/Assets/_Project/Editor/MT202BootVoidPortalBlackoutAndEditMRAlignmentLockQAVerification.cs
-M  unity/Assets/_Project/Editor/MT213LanLobbyAutoOpenWallPodsAndErrorHandlingQAVerification.cs
-A  unity/Assets/_Project/Editor/MT223BootPassthroughAndUnalignedJoinerCleanGateQAVerification.cs
-A  unity/Assets/_Project/Editor/MT223BootPassthroughAndUnalignedJoinerCleanGateQAVerification.cs.meta
-M  unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs
-A  unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.UnalignedJoinerHud.cs
-A  unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.UnalignedJoinerHud.cs.meta
-M  unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs
-M  unity/Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs
-M  unity/Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs
-M  unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs
-M  unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs
-M  unity/Assets/_Project/Scripts/XR/RoomPortalManager.cs
-M  unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `9074853` -- feat(xr-ux): MT-223 Frame-1 boot passthrough, unaligned joiner lazy-follow HUD, 12-frame nose-tip filter & close-range torso safety
+- **Commit SHA:** `90748536daa5f05400a73afa1717601d7c3e7145`
+- **Timestamp:** `2026-12-27T17:33:10-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   12 +-
+ ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |   34 +
+ ...VoidVisibilityAndPalmAlignmentQAVerification.cs |   81 +-
+ ...BlackoutAndEditMRAlignmentLockQAVerification.cs |   25 +-
+ ...toOpenWallPodsAndErrorHandlingQAVerification.cs |   14 +-
+ ...ughAndUnalignedJoinerCleanGateQAVerification.cs | 1176 ++++++++++++++++++++
+ ...dUnalignedJoinerCleanGateQAVerification.cs.meta |    2 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   23 +-
+ ...ssionLaunchGateController.UnalignedJoinerHud.cs |  758 +++++++++++++
+ ...LaunchGateController.UnalignedJoinerHud.cs.meta |    2 +
+ .../Gameplay/SessionLaunchGateController.cs        |  183 ++-
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |  186 +++-
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  253 ++++-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   52 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   11 +-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |   32 +-
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  166 +++
+ 17 files changed, 2874 insertions(+), 136 deletions(-)
+```
 
 ### `1e86698` -- docs(governance): implement BL-222 Token-Lean Execution Protocol in MASTER_GDD Sections 9 & 9.1
 - **Commit SHA:** `1e8669861b4af8cb4599529fe7de91e5600f8da0`
@@ -381,16 +390,5 @@ M  unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs
  docs/project-state.json           | 29 +++++++++++++++++++++++------
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 24 insertions(+), 7 deletions(-)
-```
-
-### `5a0f5c9` -- chore(backlog): seed MT-212 external-IP debranding & plainspeak 47-parameter tunables overhaul
-- **Commit SHA:** `5a0f5c9b48d963656c5aa6c3d5964864d7a6c4bc`
-- **Timestamp:** `2026-12-26T19:58:40-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 25 +++++++++++++++++++++----
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 22 insertions(+), 5 deletions(-)
 ```
 
