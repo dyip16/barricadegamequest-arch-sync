@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `aeae2744f392bf82e7346e4bedc8fa2a12360db4`
-> - **Generated Timestamp:** `2026-12-26T21:37:28-05:00`
+> - **Parent Private Commit:** `356fa1c7059df16d9dd10220fc6a6a4aba1d60fe`
+> - **Generated Timestamp:** `2026-12-26T22:02:35-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -289,7 +289,7 @@ EditorBuildSettings:
 
 ### 2.2 Cross-Script Dependency, Event Bus & QA Gate Blast-Radius Index
 
-> **Architect Usage Guide:** Zero-source static call/type/event index across `117` runtime scripts and `138` automated QA verification modules. Before modifying any runtime script, check **Inbound Runtime Callers**, **Referenced Editor Builders**, **Shared-State Touchpoints**, and **Covered By QA Gates** to fence ticket blast radius and select exact regression gates.
+> **Architect Usage Guide:** Zero-source static call/type/event index across `117` runtime scripts and `139` automated QA verification modules. Before modifying any runtime script, check **Inbound Runtime Callers**, **Referenced Editor Builders**, **Shared-State Touchpoints**, and **Covered By QA Gates** to fence ticket blast radius and select exact regression gates.
 
 #### 2.2.1 Runtime Script Blast-Radius & QA Coverage Matrix (`117` Runtime Scripts)
 | Runtime Script | Subsystem | Outbound Runtime Deps | Inbound Runtime Callers | Shared-State Touchpoints | Covered By QA Gates |
@@ -297,7 +297,7 @@ EditorBuildSettings:
 | `LobbyExteriorZombieWanderer` | `AI` | `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController`, `ZombiePortalTraversal` | `AudioOcclusionProbe`, `LobbyFloorTransition`, `MRRoomBoundaryMeshBuilder`, `SurfaceDecalManager`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`; Builders: `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers` | `MT-65`, `MT-89`, `MT-90`, `Hardening-FQAV` |
 | `PortalEntryAnchor` | `AI` | `RoomPortalManager`, `ZombiePortalTraversal` | `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `GameOverLeaderboardUI`, `MRRoomBoundaryMeshBuilder`, `MainGameplayMatchController`, `RoomPortalManager`, `StaticRegistryResetter`, `VirtualFurnitureSpawner`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | _(local)_ | `MT-15`, `MT-56`, `MT-58`, `MT-65`, `MT-73`, `MT-155`, `MT-156`, `MT-179`, `MT-180`, `Hardening-AQAV`, `Hardening-CQAV`, `Hardening-FQAV`, `Hardening-PQAV` |
 | `SquirtsWornFaceProxy` | `AI` | `RuntimeMaterialCache`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePhysicalHitController` | `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`; Builders: `ChaosCombatPhysicsAndWaveScenarios` | `NGONetworkLifecycle` | `Hardening-BQAV`, `Hardening-GQAV` |
-| `ZombieBreachAndLimbAI` | `AI` | `AudioOcclusionProbe`, `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `LobbyExteriorZombieWanderer`, `MRRoomBoundaryMeshBuilder`, `ModularBreakableFurniture`, `NailableObject`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PortalEntryAnchor`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VRHapticsManager`, `VRHolsterableItem`, `VRStereoScreenOverlay`, `VRWeaponInstance`, `ZombiePhysicalHitController`, `ZombiePortalTraversal` | `AudioOcclusionProbe`, `LobbyExteriorZombieWanderer`, `MainGameplayMatchController`, `SquirtsWornFaceProxy`, `StaticRegistryResetter`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-14`, `MT-15`, `MT-16`, `MT-18`, `MT-19`, `MT-22`, `MT-23`, `MT-90`, `MT-130`, `MT-143`, `MT-156`, `MT-180`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-EQAV`, `Hardening-FQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
+| `ZombieBreachAndLimbAI` | `AI` | `AudioOcclusionProbe`, `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `LobbyExteriorZombieWanderer`, `MRRoomBoundaryMeshBuilder`, `ModularBreakableFurniture`, `NailableObject`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PortalEntryAnchor`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VRHapticsManager`, `VRHolsterableItem`, `VRStereoScreenOverlay`, `VRWeaponInstance`, `ZombiePhysicalHitController`, `ZombiePortalTraversal` | `AudioOcclusionProbe`, `LobbyExteriorZombieWanderer`, `MainGameplayMatchController`, `SquirtsWornFaceProxy`, `StaticRegistryResetter`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-14`, `MT-15`, `MT-16`, `MT-18`, `MT-19`, `MT-22`, `MT-23`, `MT-90`, `MT-130`, `MT-143`, `MT-156`, `MT-180`, `MT-212`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-EQAV`, `Hardening-FQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `ZombieEyeGazeTracker` | `AI` | `CoLocatedPlayerRig`, `ZombiePhysicalHitController` | `DevRoomUsableAssetFactory`, `VFXAndEntityPoolManager`; Builders: `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | _(local)_ | _(indirect/Chaos)_ |
 | `ZombieHitZone` | `AI` | `ZombiePhysicalHitController` | `AudioOcclusionProbe`, `DesktopFpsSimulator`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombiePhysicalHitController` | _(local)_ | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-43`, `MT-122`, `MT-155`, `MT-181`, `MT-182`, `Hardening-CQAV` |
 | `ZombiePhysicalHitController` | `AI` | `ComicAudioManager`, `DualModeVFXManager`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal` | `AudioOcclusionProbe`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevZombieDummy`, `LobbyExteriorZombieWanderer`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieEyeGazeTracker`, `ZombieHitZone`, `ZombiePortalTraversal`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-43`, `MT-122`, `MT-155`, `MT-156`, `MT-180`, `MT-181`, `MT-182`, `MT-186`, `MT-191`, `MT-193`, `Hardening-CQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
@@ -311,7 +311,7 @@ EditorBuildSettings:
 | `VIPRadioPlaylistConfig` | `Audio` | _(leaf)_ | `BGMusicManager`, `GameOverLeaderboardUI`, `PerPlayerPopUpShopStation`; Builders: `MainGameplaySceneBuilder` | _(local)_ | `MT-45`, `MT-47`, `MT-130` |
 | `AccessibilitySettingsManager` | `Core` | _(leaf)_ | `DevRoomFloatingPanel`, `DevRoomSpawnerPanel`, `DevRoomUsableShopStation`, `RandomizedZombieCosmetics` | `ShaderGlobals`, `DiskOrPrefsIO` | _(indirect/Chaos)_ |
 | `GameServiceRegistry` | `Core` | `ArcadeLeaderboardManager`, `BGMusicManager`, `BonusObjectiveManager`, `ComicAudioManager`, `DualModeVFXManager`, `EnvironmentAcousticsController`, `GameOverLeaderboardUI`, `LobbyHubManager`, `PerPlayerPopUpShopStation`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `QuestPerformanceProfilerHUD`, `RoomProfilePersistence`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `WaveManager`, `ZTokenStoreController` | `StaticRegistryResetter`; Builders: `MainGameplaySceneBuilder` | _(local)_ | _(indirect/Chaos)_ |
-| `GameTunablesConfig` | `Core` | _(leaf)_ | `CoLocatedPlayerRig`, `DualModeNetworkManager`, `LobbyInteractivePanelsController`, `LobbySettingsPopupMenu`, `SessionLaunchGateController`, `SpatialAlignmentManager` | _(local)_ | `Batch-2`, `Hardening-AQAV`, `Hardening-FQAV` |
+| `GameTunablesConfig` | `Core` | _(leaf)_ | `CoLocatedPlayerRig`, `DualModeNetworkManager`, `LobbyInteractivePanelsController`, `LobbySettingsPopupMenu`, `SessionLaunchGateController`, `SpatialAlignmentManager` | _(local)_ | `MT-130`, `MT-212`, `Batch-2`, `Hardening-AQAV`, `Hardening-FQAV` |
 | `QuestPerformanceProfilerHUD` | `Core` | `DualModeVFXManager`, `WaveManager` | `GameServiceRegistry`; Builders: `MainGameplaySceneBuilder` | _(local)_ | _(indirect/Chaos)_ |
 | `RuntimeMaterialCache` | `Core` | _(leaf)_ | `BonusObjectiveManager`, `CoLocatedPlayerRig`, `DarkOakPlankFrameBuilder`, `DesktopFpsSimulator`, `DevRoomCosmeticsMirror`, `DevRoomFloatingPanel`, `DevRoomPedestalSoundButton`, `DevRoomPlayerCosmeticRig`, `DevRoomSpawnerPanel`, `DevRoomUsableShopStation`, `DevRoomVRPointerInteractor`, `DualModeVFXManager`, `EditorMRPlaytestSimulator`, `FireExtinguisherTool`, `FlammableSurface`, `Fredoka3DMeshText`, `FurnitureDropCrate`, `GameOverLeaderboardUI`, `LobbyDoorLeaderboardStation`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `LoosePartCapManager`, `MRNativeSpaceSetupController`, `MRPortalFrameMaterialCatalog`, `MRRoomBoundaryMeshBuilder`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailVisualPool`, `NailableObject`, `PerPlayerPopUpShopStation`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `SessionLaunchGateController`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VIPRadioInteractiveTuner`, `VRHandGrabber`, `VRHandPoseBlender`, `VRHolsterableItem`, `VRLeftHandHealthRingHUD`, `VRStereoScreenOverlay`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `VRWeaponRecoilSpring`, `VirtualFurnitureSpawner`, `WeaponDefinitionSO`, `WindowSafetyZone`, `WoodDamageCrackVisualizer`, `World3DPushButton`, `ZTokenCoinDrop`, `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | _(local)_ | `MT-18`, `MT-23`, `MT-46`, `MT-47`, `MT-63`, `MT-64`, `MT-65`, `MT-69`, `MT-73`, `MT-88`, `MT-92`, `MT-96`, `MT-123`, `MT-124`, `MT-125`, `MT-128`, `MT-160`, `MT-161`, `MT-162`, `MT-163`, `MT-173`, `MT-174`, `MT-175`, `MT-176`, `MT-178`, `MT-179`, `MT-183`, `MT-184`, `MT-187`, `MT-188`, `MT-192`, `MT-194`, `MT-196`, `MT-197`, `MT-198`, `MT-200`, `MT-202`, `MT-203`, `MT-204`, `MT-205`, `MT-207`, `MT-208`, `MT-210`, `Batch-1`, `Batch-2`, `Batch-3`, `Hardening-AQAV`, `Hardening-BQAV`, `Hardening-DQAV`, `Hardening-PQAV` |
 | `StaticRegistryResetter` | `Core` | `CoLocatedPlayerRig`, `FlammableSurface`, `GameServiceRegistry`, `LoosePartCapManager`, `NailVisualPool`, `NailableObject`, `PlayerFireStatus`, `PortalEntryAnchor`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRScreenshotCaptureController`, `VRWeaponRecoilSpring`, `ZombieBreachAndLimbAI` | `DevZombieDummy`; Builders: `BarricadeNailAssetBuilder`, `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPlayspaceAndNetworkScenarios` | _(local)_ | `MT-14`, `MT-15`, `MT-22`, `MT-23`, `MT-36`, `MT-38`, `MT-43`, `MT-44`, `MT-46`, `MT-47`, `MT-49`, `MT-52`, `MT-59`, `MT-65`, `MT-73`, `MT-92`, `MT-123`, `MT-124`, `MT-125`, `MT-139`, `MT-149`, `MT-150`, `MT-154`, `MT-155`, `MT-156`, `MT-160`, `MT-161`, `MT-162`, `MT-163`, `MT-164`, `MT-165`, `MT-166`, `MT-174`, `MT-176`, `MT-178`, `MT-179`, `MT-180`, `MT-185`, `MT-187`, `MT-188`, `MT-192`, `MT-200`, `MT-202`, `MT-203`, `MT-204`, `MT-205`, `MT-207`, `MT-208`, `MT-210`, `Batch-1`, `Batch-2`, `Batch-3`, `ChaosSuite(MT-139)`, `Hardening-AQAV`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-FQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
@@ -336,7 +336,7 @@ EditorBuildSettings:
 | `MainGameplayMatchController` | `Gameplay` | `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DarkOakPlankFrameBuilder`, `DevRoomWorldButton`, `EnvironmentAcousticsController`, `FireExtinguisherTool`, `GameOverLeaderboardUI`, `LobbyFloatingPodManager`, `LobbyHubManager`, `LobbyInteractivePanelsController`, `LoosePartCapManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRPortalFrameMaterialCatalog`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MultiHandPhysicsGrab`, `NailVisualPool`, `NailableObject`, `PerPlayerPopUpShopStation`, `PlayerHealthAndRevive`, `PlayspaceModeManager`, `PopUpShopEconomy`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRDevRoomTeleporter`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `VirtualFurnitureSpawner`, `WaveManager`, `WeaponDefinitionSO`, `WoodDamageCrackVisualizer`, `World3DPushButton`, `XRFloorHeightGuard`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal` | `BonusObjectiveManager`, `FurnitureDropCrate`, `GameOverLeaderboardUI`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyInteractivePanelsController`, `ModularBreakableFurniture`, `PerPlayerPopUpShopStation`, `PinataHallucinationManager`, `VRWaistToolbeltHolsterSystem`, `WaveManager`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator` | `XROrigin`, `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-16`, `MT-18`, `MT-22`, `MT-52`, `MT-63`, `MT-123`, `MT-155`, `MT-162`, `MT-166`, `MT-207`, `Hardening-AQAV`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-FQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `MatchPlayerStatsTracker` | `Gameplay` | `CoLocatedPlayerRig`, `PlayerProfilePersistence`, `PopUpShopEconomy`, `WaveManager` | `GameOverLeaderboardUI`, `NailableObject`, `PlayerHealthAndRevive`, `PlayerProfilePersistence`, `PopUpShopEconomy`, `WaveManager`, `ZTokenCoinDrop`, `ZombiePhysicalHitController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-58`, `MT-59`, `MT-92`, `MT-122`, `MT-124`, `MT-125` |
 | `ModularBreakableFurniture` | `Gameplay` | `ArcadeLeaderboardManager`, `BreakablePart`, `ComicAudioManager`, `FlammableSurface`, `FurnitureDropCrate`, `LoosePartCapManager`, `MainGameplayMatchController`, `MultiHandPhysicsGrab`, `NailableObject`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHolsterableItem`, `WoodDamageCrackVisualizer` | `BarricadeGapAnalyzer`, `BreakablePart`, `DesktopFpsSimulator`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `FurnitureDropCrate`, `GameOverLeaderboardUI`, `MultiHandPhysicsGrab`, `PerPlayerPopUpShopStation`, `SurfaceDecalManager`, `VRHandGrabber`, `VRWeaponInstance`, `VirtualFurnitureSpawner`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`; Builders: `BreakableFurniturePrefabBuilder`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-17`, `MT-19`, `MT-43`, `MT-44`, `MT-58`, `MT-59`, `Batch-1`, `Hardening-CQAV`, `Hardening-GQAV` |
-| `MultiHandPhysicsGrab` | `Gameplay` | `ComicAudioManager`, `ModularBreakableFurniture`, `NailableObject`, `RuntimeMaterialCache`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance` | `DesktopFpsSimulator`, `DevRoomFloatingPanel`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevRoomVRPointerInteractor`, `FurnitureDropCrate`, `GameOverLeaderboardUI`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `NailableObject`, `PerPlayerPopUpShopStation`, `VRHandGrabber`, `VRHolsterableItem`, `VirtualFurnitureSpawner`; Builders: `BreakableFurniturePrefabBuilder`, `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder`, `WeaponPrefabBuilder` | `PointerBeam(LineRenderer)`, `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-17`, `MT-130`, `MT-143`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
+| `MultiHandPhysicsGrab` | `Gameplay` | `ComicAudioManager`, `ModularBreakableFurniture`, `NailableObject`, `RuntimeMaterialCache`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance` | `DesktopFpsSimulator`, `DevRoomFloatingPanel`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevRoomVRPointerInteractor`, `FurnitureDropCrate`, `GameOverLeaderboardUI`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `NailableObject`, `PerPlayerPopUpShopStation`, `VRHandGrabber`, `VRHolsterableItem`, `VirtualFurnitureSpawner`; Builders: `BreakableFurniturePrefabBuilder`, `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder`, `WeaponPrefabBuilder` | `PointerBeam(LineRenderer)`, `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-17`, `MT-130`, `MT-143`, `MT-212`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `NailableObject` | `Gameplay` | `ComicAudioManager`, `MatchPlayerStatsTracker`, `MultiHandPhysicsGrab`, `NailVisualPool`, `RuntimeMaterialCache`, `SurfaceDecalManager`, `VRHapticsManager`, `WoodDamageCrackVisualizer` | `BarricadeGapAnalyzer`, `BreakablePart`, `ComicAudioManager`, `DesktopFpsSimulator`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `FlammableSurface`, `FurnitureDropCrate`, `GameOverLeaderboardUI`, `HeadClipFadeBlocker`, `LoosePartCapManager`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailVisualPool`, `StaticRegistryResetter`, `SurfaceDecalManager`, `VRHandGrabber`, `VRWeaponInstance`, `VirtualFurnitureSpawner`, `WoodDamageCrackVisualizer`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`; Builders: `BarricadeNailAssetBuilder`, `BreakableFurniturePrefabBuilder`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `WeaponPrefabBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-15`, `MT-19`, `MT-43`, `MT-44`, `MT-52`, `MT-56`, `MT-65`, `MT-73`, `MT-155`, `MT-156`, `MT-162`, `MT-185`, `MT-205`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-EQAV`, `Hardening-FQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `NailVisualPool` | `Gameplay` | `NailableObject`, `RuntimeMaterialCache` | `MainGameplayMatchController`, `NailableObject`, `StaticRegistryResetter`, `VRWeaponInstance`, `ZombiePhysicalHitController`; Builders: `BarricadeNailAssetBuilder`, `ChaosCombatPhysicsAndWaveScenarios` | _(local)_ | `MT-15`, `MT-52`, `MT-155`, `MT-156`, `MT-205`, `Batch-1`, `Hardening-FQAV` |
 | `PerPlayerPopUpShopStation` | `Gameplay` | `AudioOcclusionProbe`, `BGMusicManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DarkOakPlankFrameBuilder`, `InteractiveStationReactiveAnimator`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `VIPRadioInteractiveTuner`, `VIPRadioPlaybackAnimator`, `VIPRadioPlaylistConfig`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WaveManager`, `WeaponDefinitionSO`, `World3DPushButton` | `DualModeNetworkManager`, `GameServiceRegistry`, `MainGameplayMatchController`, `PopUpShopEconomy`, `SessionLaunchGateController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-17`, `MT-19`, `MT-47`, `MT-59`, `MT-65`, `MT-110`, `MT-123`, `MT-125`, `MT-184`, `MT-185`, `Batch-2`, `Hardening-BQAV`, `Hardening-DQAV` |
@@ -355,14 +355,14 @@ EditorBuildSettings:
 | `WaveManager` | `Gameplay` | `BGMusicManager`, `ComicAudioManager`, `GameOverLeaderboardUI`, `LobbyHubManager`, `MRPortalFrameMaterialCatalog`, `MainGameplayMatchController`, `MatchPlayerStatsTracker` | `ArcadeLeaderboardManager`, `BGMusicManager`, `BonusObjectiveManager`, `CoLocatedPlayerRig`, `DevRoomVRPointerInteractor`, `DualModeVFXManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MatchPlayerStatsTracker`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PlayerHealthAndRevive`, `PopUpShopEconomy`, `QuestPerformanceProfilerHUD`, `SharedZTokenDistributor`, `VRHandGrabber`, `VRWeaponInstance`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-16`, `MT-17`, `MT-18`, `MT-22`, `MT-63`, `MT-123`, `MT-125`, `MT-149`, `MT-154`, `MT-155`, `MT-162`, `MT-165`, `MT-166`, `MT-185`, `MT-205`, `MT-207`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `VRHolsterableItem` | `Gameplay` | `MultiHandPhysicsGrab`, `PlayerToolbeltAndWeaponController`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWeaponInstance`, `WeaponDefinitionSO` | `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `PerPlayerPopUpShopStation`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder` | `NGONetworkLifecycle` | `MT-17`, `MT-23`, `MT-43`, `MT-54`, `MT-59`, `MT-64`, `MT-185`, `MT-196`, `MT-207`, `Hardening-BQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `VRWeaponInstance` | `Gameplay` | `ArcadeLeaderboardManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `FireExtinguisherTool`, `FlammableSurface`, `ModularBreakableFurniture`, `NailVisualPool`, `NailableObject`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VRHandGrabber`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponRecoilSpring`, `WaveManager`, `WeaponDefinitionSO`, `ZombieHitZone`, `ZombiePhysicalHitController` | `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomFloatingPanel`, `DevRoomUsableAssetFactory`, `DevRoomUsableShopStation`, `MainGameplayMatchController`, `MultiHandPhysicsGrab`, `PerPlayerPopUpShopStation`, `VRHandGrabber`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder` | `PointerBeam(LineRenderer)`, `PhysicsQueriesOrLayers` | `MT-17`, `MT-23`, `MT-43`, `MT-54`, `MT-128`, `MT-154`, `MT-155`, `MT-176`, `MT-181`, `MT-182`, `MT-187`, `MT-188`, `MT-196`, `MT-205`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
-| `WeaponDefinitionSO` | `Gameplay` | `PlayerToolbeltAndWeaponController`, `RuntimeMaterialCache`, `SurfaceDecalManager`, `VRHapticsManager` | `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`, `DevRoomUsableProp`, `FireExtinguisherTool`, `MainGameplayMatchController`, `PerPlayerPopUpShopStation`, `VRHandGrabber`, `VRHandPoseBlender`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponInstance`, `VRWeaponRecoilSpring`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder` | _(local)_ | `MT-17`, `MT-36`, `MT-49`, `MT-59`, `MT-64`, `MT-128`, `MT-154`, `MT-162`, `MT-166`, `MT-176`, `MT-181`, `MT-182`, `MT-186`, `MT-187`, `MT-188`, `MT-191`, `MT-205`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
+| `WeaponDefinitionSO` | `Gameplay` | `PlayerToolbeltAndWeaponController`, `RuntimeMaterialCache`, `SurfaceDecalManager`, `VRHapticsManager` | `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`, `DevRoomUsableProp`, `FireExtinguisherTool`, `MainGameplayMatchController`, `PerPlayerPopUpShopStation`, `VRHandGrabber`, `VRHandPoseBlender`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponInstance`, `VRWeaponRecoilSpring`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder` | _(local)_ | `MT-17`, `MT-36`, `MT-49`, `MT-59`, `MT-64`, `MT-128`, `MT-154`, `MT-162`, `MT-166`, `MT-176`, `MT-181`, `MT-182`, `MT-186`, `MT-187`, `MT-188`, `MT-191`, `MT-205`, `MT-212`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `WoodDamageCrackVisualizer` | `Gameplay` | `ComicAudioManager`, `DualModeVFXManager`, `NailableObject`, `RuntimeMaterialCache`, `VFXAndEntityPoolManager` | `BreakablePart`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `NailableObject`; Builders: `WeaponPrefabBuilder` | _(local)_ | `MT-44`, `MT-186`, `Batch-1`, `Hardening-BQAV`, `Hardening-FQAV`, `Hardening-PQAV` |
 | `ZTokenCoinDrop` | `Gameplay` | `CoLocatedPlayerRig`, `ComicAudioManager`, `MatchPlayerStatsTracker`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHapticsManager` | `DevRoomUsableAssetFactory`, `SharedZTokenDistributor`, `VFXAndEntityPoolManager`; Builders: `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-22`, `MT-89`, `MT-92`, `MT-182` |
 | `ZTokenStoreController` | `Gameplay` | `ComicAudioManager`, `PlayerProfilePersistence` | `DevRoomUsableShopStation`, `GameServiceRegistry`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`; Builders: `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | _(local)_ | `MT-21`, `Hardening-DQAV` |
 | `DualModeNetworkManager` | `Networking` | `ComicAudioManager`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `PerPlayerPopUpShopStation`, `PlayspaceModeManager`, `PopUpShopEconomy`, `SpatialAlignmentManager` | `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `SessionLaunchGateController`; Builders: `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-85`, `MT-120`, `MT-160`, `Batch-2`, `Batch-3`, `Hardening-AQAV`, `Hardening-DQAV` |
 | `LanDiscoveryService` | `Networking` | _(leaf)_ | `DualModeNetworkManager`, `SessionLaunchGateController`; Builders: `MainGameplaySceneBuilder` | _(local)_ | `Batch-3`, `Hardening-DQAV` |
 | `MRRoomLayoutNetworkSync` | `Networking` | `LobbyFloatingPodManager`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `RoomPortalManager`, `RoomProfilePersistence`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRHandGrabber`, `WaveManager` | `EnvironmentAcousticsController`, `GameOverLeaderboardUI`, `LobbyFloatingPodManager`, `LobbyHubManager`, `LobbyMirrorCalibrationStation`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MainGameplayMatchController`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `SessionLaunchGateController`, `SpatialAlignmentManager`; Builders: `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder` | `PointerBeam(LineRenderer)`, `NGONetworkLifecycle` | `MT-141`, `MT-142`, `MT-145`, `MT-152`, `MT-153`, `MT-160`, `MT-165`, `MT-166`, `MT-192`, `MT-200`, `MT-202`, `MT-204`, `MT-207`, `MT-210`, `Batch-3`, `Hardening-AQAV` |
-| `ChaosArtifactWatchdog` | `Testing` | `ChaosAuditContracts` | `ChaosAuditContracts`, `ChaosLivePlayModeDriver` | `CameraClearOrPassthrough`, `RenderSettingsGlobal` | `MT-138`, `MT-139`, `MT-144`, `MT-159`, `MT-171`, `MT-172`, `MT-175`, `MT-193`, `ChaosSuite(MT-139)` |
+| `ChaosArtifactWatchdog` | `Testing` | `ChaosAuditContracts` | `ChaosAuditContracts`, `ChaosLivePlayModeDriver` | `CameraClearOrPassthrough`, `RenderSettingsGlobal` | `MT-138`, `MT-139`, `MT-144`, `MT-159`, `MT-171`, `MT-172`, `MT-175`, `MT-193`, `MT-212`, `ChaosSuite(MT-139)` |
 | `ChaosAuditContracts` | `Testing` | `ChaosArtifactWatchdog` | `ChaosArtifactWatchdog`, `ChaosLivePlayModeDriver`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPlayspaceAndNetworkScenarios` | _(local)_ | `MT-138`, `MT-139`, `MT-144`, `ChaosSuite(MT-139)` |
 | `ChaosLivePlayModeDriver` | `Testing` | `ChaosArtifactWatchdog`, `ChaosAuditContracts` | _(root/entry)_ | _(local)_ | `MT-139`, `ChaosSuite(MT-139)` |
 | `DesktopFpsSimulator` | `Testing` | `BreakablePart`, `ComicAudioManager`, `DevRoomPedestalSoundButton`, `DevRoomSpawnerPanel`, `DevRoomUsableProp`, `DevRoomWorldButton`, `FireExtinguisherTool`, `FlammableSurface`, `HeadClipFadeBlocker`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailableObject`, `PassthroughAndDepthBootstrap`, `PlayerFireStatus`, `PlayerToolbeltAndWeaponController`, `RuntimeMaterialCache`, `SurfaceDecalManager`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WeaponDefinitionSO`, `ZombieHitZone` | `DevRoomFloatingPanel`, `DevRoomUsableShopStation`, `EditorMRPlaytestSimulator`; Builders: `DevRoomPlayModeSelector`, `DevRoomSceneBuilder` | `PhysicsQueriesOrLayers` | _(indirect/Chaos)_ |
@@ -510,7 +510,7 @@ EditorBuildSettings:
 | `ZombiePortalTraversal.OnPortalTraversalCompleted` | `public event Action<PortalEntryAnchor> OnPortalTraversalCompleted` | `ZombieBreachAndLimbAI` |
 | `ZombiePortalTraversal.OnPortalTraversalStarted` | `public event Action<PortalEntryAnchor> OnPortalTraversalStarted` | _(Inspector / internal / unsubscribed)_ |
 
-### 2.3 Complete C# Script API Specifications (`273` Scripts)
+### 2.3 Complete C# Script API Specifications (`274` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -671,13 +671,14 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Reimport All Blender Models", false, 21)] public static void ReimportAllModels()`
 
-#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (897 lines)
+#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (1053 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **QA Gate IDs Defined:** `MT-130`
-- **Outbound Runtime Dependencies (`4`):** `MultiHandPhysicsGrab`, `SessionLaunchGateController`, `VIPRadioPlaylistConfig`, `ZombieBreachAndLimbAI`
+- **Outbound Runtime Dependencies (`5`):** `GameTunablesConfig`, `MultiHandPhysicsGrab`, `SessionLaunchGateController`, `VIPRadioPlaylistConfig`, `ZombieBreachAndLimbAI`
 - **Types:**
   - `[InitializeOnLoad] public static class DashboardTunableWatcher`
+  - `DashboardTunableWatcher.[Serializable] public class ProjectTunablesSnapshotDto`
   - `DashboardTunableWatcher.[Serializable] private class MusicCatalogEntryDto`
   - `DashboardTunableWatcher.[Serializable] private class MusicManagerDto`
 - **Public / Serialized Fields & Properties:**
@@ -685,6 +686,54 @@ EditorBuildSettings:
   - `public const string LobbyReferenceMusicAssetPath = "Assets/_Project/Audio/Music/Lobby.mp3"`
   - `public const string PlaylistConfigResourcesDir = "Assets/_Project/Resources"`
   - `public const string PlaylistConfigAssetPath = "Assets/_Project/Resources/VIPRadioPlaylistConfig.asset"`
+  - `public int maxPlayers = 6`
+  - `public float breakDurationSeconds = 120f`
+  - `public float allReadyCountdownSeconds = 5f`
+  - `public float proximityWarningInches = 24f`
+  - `public int nailsPerPlankMin = 2`
+  - `public int nailsPerPlankMax = 4`
+  - `public int hitsPerNail = 1`
+  - `public float miniZombieFaceDps = 1f`
+  - `public float miniZombieGapThresholdInches = 11f`
+  - `public int startingCash = 0`
+  - `public int bonusMissionCashReward = 150`
+  - `public int zTokensPerRoundComplete = 2`
+  - `public float zTokenZombieDropChance = 0.02f`
+  - `public float zTokenFurnitureDropChance = 0.03f`
+  - `public float playerStrengthMultiplier = 2f`
+  - `public float playerSingleHandLiftLbs = 50f`
+  - `public float mrWindowSafetyOffsetInches = 16f`
+  - `public float pinataHazeDurationSeconds = 14f`
+  - `public int pistolMagCapacity = 6`
+  - `public int shotgunMagCapacity = 6`
+  - `public int flaregunMagCapacity = 1`
+  - `public int zTokenCashPrice = 150`
+  - `public float nailGunGroundReturnSeconds = 5f`
+  - `public bool infiniteAmmoReserves = true`
+  - `public string defaultFriendlyFireMode = "No Friendly Fire"`
+  - `public int defaultMaxSurfaceDecals = 60`
+  - `public float bruteMoveSpeedMps = 0.42f`
+  - `public float watercoolerMoveSpeedMps = 0.44f`
+  - `public float pinataMoveSpeedMps = 0.68f`
+  - `public float tracksuitMoveSpeedMps = 1.15f`
+  - `public float squirtsMoveSpeedMps = 1.35f`
+  - `public float zombieBarricadeAttackIntervalSeconds = 2.5f`
+  - `public float zombiePlayerAttackIntervalSeconds = 2.8f`
+  - `public float waveBaseSpawnIntervalSeconds = 6.0f`
+  - `public float waveSpawnAccelerationPercent = 5.5f`
+  - `public float plankHealthMultiplier = 3f`
+  - `public float plankPineHp = 180f`
+  - `public float plankOakHp = 330f`
+  - `public float plankReinforcedHp = 540f`
+  - `public float furnitureDurabilityMultiplier = 3f`
+  - `public float furniturePineHp = 540f`
+  - `public float furnitureOakHp = 990f`
+  - `public float furnitureReinforcedHp = 1620f`
+  - `public float furnitureOneHitHeldSmashMinSpeedFps = 5.74f`
+  - `public float heavyGripDampingRatio = 1.05f`
+  - `public float oneHandGripSnapFreqRad = 62f`
+  - `public float twoHandGripSnapFreqRad = 74f`
+  - `public static ProjectTunablesSnapshotDto LastSyncedTunables { get; private set; }`
   - `public string id`
   - `public string title`
   - `public string file`
@@ -710,6 +759,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/Audio/Sync VIP Radio Playlist From Dashboard")] public static void SyncFromMenu()`
   - `public static void ForceSyncAllFromProjectState()`
   - `public static void PollNowIfChanged()`
+  - `public static void ApplySyncedSnapshotToConfig(GameTunablesConfig targetConfig)`
   - `public static string SyncAppVersionFromProjectState(string fullProjectStateJson)`
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-130 (Dashboard Controls & App Version)")] public static void RunQAGateMT130()`
   - `public static string BuildUrlSafePreviewFilename(string fileName)`
@@ -852,7 +902,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/QA/Run QA Gate HF Verification (Batch F)")] public static void RunAllChecks()`
 
-#### `Assets/_Project/Editor/HardeningBatchGQAVerification.cs` (1246 lines)
+#### `Assets/_Project/Editor/HardeningBatchGQAVerification.cs` (1290 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **QA Gate IDs Defined:** `Hardening-GQAV`
@@ -863,6 +913,7 @@ EditorBuildSettings:
   - `public static class HardeningBatchGQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run Hardening Batch G + G.1 + G.2 Verification (QA Gate HG3)", false, 68)] public static void RunAllChecks()`
+  - `public static void RunHBG6AndHBG7Checks()`
 
 #### `Assets/_Project/Editor/HardeningBatchHQAVerification.cs` (32 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1473,7 +1524,7 @@ EditorBuildSettings:
   - `internal static void CleanupTempWaveManagerPrefab()`
 - **Lifecycle Hooks Implemented:** `Start`
 
-#### `Assets/_Project/Editor/MT171DashboardPureMRCleanupQAVerification.cs` (327 lines)
+#### `Assets/_Project/Editor/MT171DashboardPureMRCleanupQAVerification.cs` (346 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Testing`
 - **QA Gate IDs Defined:** `MT-171`
@@ -1999,6 +2050,19 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-210 (Furniture & Interior Wall Portal Depth Occlusion)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT210()`
   - `public static void RunMT210AndMandatoryRegressionBatch()`
+
+#### `Assets/_Project/Editor/MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification.cs` (627 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Testing`
+- **QA Gate IDs Defined:** `MT-212`
+- **Outbound Runtime Dependencies (`5`):** `ChaosArtifactWatchdog`, `GameTunablesConfig`, `MultiHandPhysicsGrab`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`
+- **Outbound Editor/QA Dependencies (`4`):** `DashboardTunableWatcher`, `HardeningBatchGQAVerification`, `MT110QuestLevel0SerializationQAVerification`, `MT171DashboardPureMRCleanupQAVerification`
+- **Singletons Accessed:** `BindingFlags.Instance`
+- **Types:**
+  - `public static class MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-212 (External-IP Purge & 47 Plainspeak Tunables)")] public static void RunQAGateMT212()`
+  - `public static void RunMT212AndMandatoryRegressionBatch()`
 
 #### `Assets/_Project/Editor/MT21LobbyFireDevRoomVerification.cs` (304 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2826,7 +2890,7 @@ EditorBuildSettings:
 - **Outbound Runtime Dependencies (`23`):** `AudioOcclusionProbe`, `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `LobbyExteriorZombieWanderer`, `MRRoomBoundaryMeshBuilder`, `ModularBreakableFurniture`, `NailableObject`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PortalEntryAnchor`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VRHapticsManager`, `VRHolsterableItem`, `VRStereoScreenOverlay`, `VRWeaponInstance`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`
 - **Inbound Runtime Callers (`10`):** `AudioOcclusionProbe`, `LobbyExteriorZombieWanderer`, `MainGameplayMatchController`, `SquirtsWornFaceProxy`, `StaticRegistryResetter`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`
 - **Referenced By Editor Builders/Tools (`3`):** `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`
-- **Covered By QA Gates (`19`):** `MT-14`, `MT-15`, `MT-16`, `MT-18`, `MT-19`, `MT-22`, `MT-23`, `MT-90`, `MT-130`, `MT-143`, `MT-156`, `MT-180`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-EQAV`, `Hardening-FQAV`, `Hardening-GQAV`, `Hardening-PQAV`
+- **Covered By QA Gates (`20`):** `MT-14`, `MT-15`, `MT-16`, `MT-18`, `MT-19`, `MT-22`, `MT-23`, `MT-90`, `MT-130`, `MT-143`, `MT-156`, `MT-180`, `MT-212`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-EQAV`, `Hardening-FQAV`, `Hardening-GQAV`, `Hardening-PQAV`
 - **Singletons Accessed:** `BonusObjectiveManager.Instance`, `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `NetworkManager.Singleton`, `VRStereoScreenOverlay.Instance`
 - **Events Subscribed (`+=` / `-=`):** `ZombiePortalTraversal.OnPortalTraversalCompleted`
 - **Shared-State & Engine Touchpoints:** `PhysicsQueriesOrLayers`, `NGONetworkLifecycle`
@@ -3585,39 +3649,74 @@ EditorBuildSettings:
   - `public void BootstrapCoreServices()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Core/GameTunablesConfig.cs` (58 lines)
+#### `Assets/_Project/Scripts/Core/GameTunablesConfig.cs` (100 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Imports:** `System`, `UnityEngine`
 - **Inbound Runtime Callers (`6`):** `CoLocatedPlayerRig`, `DualModeNetworkManager`, `LobbyInteractivePanelsController`, `LobbySettingsPopupMenu`, `SessionLaunchGateController`, `SpatialAlignmentManager`
-- **Covered By QA Gates (`3`):** `Batch-2`, `Hardening-AQAV`, `Hardening-FQAV`
+- **Covered By QA Gates (`5`):** `MT-130`, `MT-212`, `Batch-2`, `Hardening-AQAV`, `Hardening-FQAV`
 - **Types:**
   - `[CreateAssetMenu(fileName = "GameTunablesConfig", menuName = "BarricadeGameQuest/Game Tunables Config")] public class GameTunablesConfig : ScriptableObject`
 - **Enums:**
   - `public enum NetworkSessionMode { OfflineLanInPerson = 0, OnlineRemoteReady = 1 }`
   - `public enum SpatialSyncMode { OnlineSharedAnchors = 0, OfflineTwoPointCalibration = 1 }`
 - **Public / Serialized Fields & Properties:**
-  - `[Header("Multiplayer & Round Flow")] [Range(1, 8)] public int maxPlayers = 6`
+  - `public const float PoundsToNewtons = 4.4482216f`
+  - `public const float InchesToMeters = 0.0254f`
+  - `[Header("Round Timers, Co-Op & Economy")] [Range(1, 8)] public int maxPlayers = 6`
   - `public float breakDurationSeconds = 120f`
   - `public float allReadyCountdownSeconds = 5f`
   - `public int startingCash = 0`
   - `public int bonusMissionCashReward = 150`
-  - `[Header("Barricading & Hammer Physics")] public float hammerBreakVelocityMs = 1.8f`
+  - `public int zTokensPerRoundComplete = 2`
+  - `public int zTokenCashPrice = 150`
+  - `[Range(0f, 1f)] public float zTokenZombieDropChance = 0.02f`
+  - `[Range(0f, 1f)] public float zTokenFurnitureDropChance = 0.03f`
+  - `[Header("Planks, Nails & Furniture Durability")] public float hammerBreakVelocityMs = 1.8f`
   - `public int nailsPerPlankMin = 2`
   - `public int nailsPerPlankMax = 4`
   - `public int hitsPerNail = 3`
   - `public float plankHealthMultiplier = 3.0f`
-  - `[Range(0.5f, 5.0f)] public float playerStrengthMultiplier = 1.0f`
+  - `public float plankPineHp = 180f`
+  - `public float plankOakHp = 330f`
+  - `public float plankReinforcedHp = 540f`
+  - `public float furnitureDurabilityMultiplier = 3.0f`
+  - `public float furniturePineHp = 540f`
+  - `public float furnitureOakHp = 990f`
+  - `public float furnitureReinforcedHp = 1620f`
+  - `public float furnitureOneHitHeldSmashMinSpeedFps = 5.74f`
+  - `[Header("Player Grip Physics & Carry Strength (Tactile Mass-Weighted Physics Grip)")] [Range(0.5f, 5.0f)] public float playerStrengthMultiplier = 1.0f`
+  - `public float playerSingleHandLiftLbs = 50f`
   - `public float playerSingleHandLiftForceN = 185f`
-  - `[Header("Co-Located MR Safety")] public float proximityWarningMeters = 0.6f`
-  - `[Header("Zombie Combat Cadence & Wave Spawning (HB-F1)")] public float zombieBarricadeAttackIntervalSeconds = 2.20f`
+  - `public float heavyGripDampingRatio = 1.05f`
+  - `public float oneHandGripSnapFreqRad = 62f`
+  - `public float twoHandGripSnapFreqRad = 74f`
+  - `[Header("Weapons, Ammo & Toolbelt")] public int pistolMagCapacity = 6`
+  - `public int shotgunMagCapacity = 6`
+  - `public int flaregunMagCapacity = 1`
+  - `public bool infiniteAmmoReserves = true`
+  - `public float nailGunGroundReturnSeconds = 5f`
+  - `public string defaultFriendlyFireMode = "No Friendly Fire"`
+  - `public int defaultMaxSurfaceDecals = 60`
+  - `[Header("Zombie Movement Speeds")] public float bruteMoveSpeedMps = 0.42f`
+  - `public float watercoolerMoveSpeedMps = 0.44f`
+  - `public float pinataMoveSpeedMps = 0.68f`
+  - `public float tracksuitMoveSpeedMps = 1.15f`
+  - `public float squirtsMoveSpeedMps = 1.35f`
+  - `[Header("Zombie Attacks, Wave Pacing & Special Hazards (HB-F1)")] public float zombieBarricadeAttackIntervalSeconds = 2.20f`
   - `public float zombiePlayerAttackIntervalSeconds = 2.70f`
   - `public float waveBaseSpawnIntervalSeconds = 5.5f`
   - `[Range(0.03f, 0.08f)] public float waveSpawnRateAccelerationPerWave = 0.055f`
+  - `public float waveSpawnAccelerationPercent = 5.5f`
   - `public float waveMinSpawnIntervalSeconds = 2.20f`
   - `public int waveBaseMaxSimultaneousZombies = 10`
   - `public int waveAbsoluteMaxSimultaneousZombies = 16`
-  - `[Header("Mini Zombie (Face-Hugger)")] public float miniZombieFaceDps = 1.0f`
+  - `public float pinataHazeDurationSeconds = 14f`
+  - `[Header("Mini Zombie (Face-Latcher)")] public float miniZombieFaceDps = 1.0f`
+  - `public float miniZombieGapThresholdInches = 11f`
   - `public float miniZombieGapThresholdMeters = 0.28f`
+  - `[Header("Mixed Reality Room & Co-Op Safety")] public float proximityWarningInches = 24f`
+  - `public float proximityWarningMeters = 0.6f`
+  - `public float mrWindowSafetyOffsetInches = 16f`
 
 #### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.cs` (116 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
@@ -4807,13 +4906,13 @@ EditorBuildSettings:
   - `public static void FitLocalBoxCollider(GameObject partRoot, BoxCollider box)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnNetworkSpawn`, `OnNetworkDespawn`, `OnCollisionEnter`, `OnCollisionStay`
 
-#### `Assets/_Project/Scripts/Gameplay/MultiHandPhysicsGrab.cs` (1513 lines)
+#### `Assets/_Project/Scripts/Gameplay/MultiHandPhysicsGrab.cs` (1519 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`8`):** `ComicAudioManager`, `ModularBreakableFurniture`, `NailableObject`, `RuntimeMaterialCache`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`
 - **Inbound Runtime Callers (`14`):** `DesktopFpsSimulator`, `DevRoomFloatingPanel`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevRoomVRPointerInteractor`, `FurnitureDropCrate`, `GameOverLeaderboardUI`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `NailableObject`, `PerPlayerPopUpShopStation`, `VRHandGrabber`, `VRHolsterableItem`, `VirtualFurnitureSpawner`
 - **Referenced By Editor Builders/Tools (`5`):** `BreakableFurniturePrefabBuilder`, `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder`, `WeaponPrefabBuilder`
-- **Covered By QA Gates (`9`):** `MT-17`, `MT-130`, `MT-143`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV`
+- **Covered By QA Gates (`10`):** `MT-17`, `MT-130`, `MT-143`, `MT-212`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV`
 - **Singletons Accessed:** `ComicAudioManager.Instance`, `NetworkManager.Singleton`
 - **Shared-State & Engine Touchpoints:** `PointerBeam(LineRenderer)`, `PhysicsQueriesOrLayers`, `NGONetworkLifecycle`
 - **Types:**
@@ -4856,13 +4955,13 @@ EditorBuildSettings:
   - `public Action<string> onForcedRelease`
   - `public LineRenderer strainTether`
   - `public const ulong NoOwnerClientId = ulong.MaxValue`
-  - `[Header("Leverage & Grip Strength (Boneworks Critically Damped PD — HB-G6)")] [SerializeField] private float positionSpring = 1200f`
+  - `[Header("Leverage & Grip Strength (Tactile Mass-Weighted Physics Grip)")] [SerializeField] private float positionSpring = 1200f`
   - `[SerializeField] private float positionDamper = 74f`
   - `[SerializeField] private float rotationSpring = 58f`
   - `[SerializeField] private float maxGripStretchMeters = 0.42f`
   - `[SerializeField] private float forcedDropGraceSeconds = 0.18f`
   - `[Tooltip("MT-26: Defaults to false on single planks & detached BreakableParts under 6.0 kg; true for heavy intact FURN-* furniture >= 8.0 kg.")] public bool allowForcedGripSlip = true`
-  - `[Header("Boneworks Critically Damped Handheld Tracking (<= 4.5 kg, HB-G6)")] [SerializeField] private float lightweightMassThresholdKg = 4.5f`
+  - `[Header("Tactile Mass-Weighted Handheld Tracking (<= 4.5 kg)")] [SerializeField] private float lightweightMassThresholdKg = 4.5f`
   - `[SerializeField] private float lightweightPositionSpring = 1400f`
   - `[SerializeField] private float lightweightPositionDamper = 84f`
   - `[SerializeField] private float lightweightForceCapN = 480f`
@@ -4879,6 +4978,9 @@ EditorBuildSettings:
   - `[SerializeField] private float coopGripSendIntervalSeconds = 0.05f`
   - `public static float SingleHandLiftForceN { get; set; } = 185f`
   - `public static float PlayerStrengthMultiplier { get; set; } = 1.0f`
+  - `public static float HeavyGripDampingRatio { get; set; } = 1.05f`
+  - `public static float OneHandGripSnapFreqRad { get; set; } = 62f`
+  - `public static float TwoHandGripSnapFreqRad { get; set; } = 74f`
   - `public static bool DevSuperStrength { get; set; } = false`
   - `public int ActiveGripCount { get; }`
   - `public bool IsHeld { get; }`
@@ -4893,7 +4995,7 @@ EditorBuildSettings:
   - `public bool IsSingleOwnerWeapon { get; }`
   - `public bool UsesOwnerNetworkTransformAuthority { get; }`
 - **Public / Protected / Internal Methods:**
-  - `public void ApplyCanonicalBoneworksGripDefaults()`
+  - `public void ApplyTactilePhysicsGripDefaults()`
   - `public override void OnNetworkSpawn()`
   - `public void AssignPersonalOwnerClientId(ulong ownerClientId)`
   - `public override void OnNetworkDespawn()`
@@ -6062,7 +6164,7 @@ EditorBuildSettings:
 - **Outbound Runtime Dependencies (`4`):** `PlayerToolbeltAndWeaponController`, `RuntimeMaterialCache`, `SurfaceDecalManager`, `VRHapticsManager`
 - **Inbound Runtime Callers (`14`):** `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`, `DevRoomUsableProp`, `FireExtinguisherTool`, `MainGameplayMatchController`, `PerPlayerPopUpShopStation`, `VRHandGrabber`, `VRHandPoseBlender`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponInstance`, `VRWeaponRecoilSpring`
 - **Referenced By Editor Builders/Tools (`5`):** `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder`
-- **Covered By QA Gates (`20`):** `MT-17`, `MT-36`, `MT-49`, `MT-59`, `MT-64`, `MT-128`, `MT-154`, `MT-162`, `MT-166`, `MT-176`, `MT-181`, `MT-182`, `MT-186`, `MT-187`, `MT-188`, `MT-191`, `MT-205`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV`
+- **Covered By QA Gates (`21`):** `MT-17`, `MT-36`, `MT-49`, `MT-59`, `MT-64`, `MT-128`, `MT-154`, `MT-162`, `MT-166`, `MT-176`, `MT-181`, `MT-182`, `MT-186`, `MT-187`, `MT-188`, `MT-191`, `MT-205`, `MT-212`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV`
 - **Events Subscribed (`+=` / `-=`):** `Application.quitting`
 - **Types:**
   - `public interface IInteractableHandheldProp`
@@ -6106,7 +6208,7 @@ EditorBuildSettings:
   - `public string reloadStartSfxName = "revolver_reload"`
   - `public string reloadCompleteSfxName = "revolver_spin"`
   - `public string dryFireSfxName = "weapon_dry_fire"`
-  - `[Header("Alyx-Style Anchor Calibration (Local Space)")] [Range(-90f, 90f)] public float naturalWristTiltDegrees = 18f`
+  - `[Header("Natural Wrist-Aim Calibration (Local Space)")] [Range(-90f, 90f)] public float naturalWristTiltDegrees = 18f`
   - `public Vector3 attachPointLocalPos = new Vector3(0f, 0.0493f, -0.0278f)`
   - `public Vector3 attachPointLocalEuler = Vector3.zero`
   - `public Vector3 muzzlePointLocalPos = new Vector3(0f, 0.112f, 0.205f)`
@@ -6412,7 +6514,7 @@ EditorBuildSettings:
 - **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `System.Text`, `UnityEngine`, `UnityEngine.Rendering`, `UnityEngine.Rendering.Universal`
 - **Outbound Runtime Dependencies (`1`):** `ChaosAuditContracts`
 - **Inbound Runtime Callers (`2`):** `ChaosAuditContracts`, `ChaosLivePlayModeDriver`
-- **Covered By QA Gates (`9`):** `MT-138`, `MT-139`, `MT-144`, `MT-159`, `MT-171`, `MT-172`, `MT-175`, `MT-193`, `ChaosSuite(MT-139)`
+- **Covered By QA Gates (`10`):** `MT-138`, `MT-139`, `MT-144`, `MT-159`, `MT-171`, `MT-172`, `MT-175`, `MT-193`, `MT-212`, `ChaosSuite(MT-139)`
 - **Events Subscribed (`+=` / `-=`):** `Application.logMessageReceived`
 - **Shared-State & Engine Touchpoints:** `CameraClearOrPassthrough`, `RenderSettingsGlobal`
 - **Types:**
@@ -11023,7 +11125,7 @@ EditorBuildSettings:
             - `DevRoomPedestalSoundButton`: `buttonLabel='SFX: bloat_presence', soundClipName=bloat_presence, isAnimCycleButton=0, targetExhibit=BarricadeGameQuest.Testing.MuseumExhibit on 'Exhibit_asset-ZOM-PINATA'`
             - **`BtnLabel`** -- `MeshRenderer`, `TextMesh`
       - **`Exhibit_asset-ZOM-SQUIRTS`** `pos={x: 1.3999999, y: 0, z: 14.4}` -- `MuseumExhibit`
-        - `MuseumExhibit`: `exhibitName='ZOM: Squirts (Mini Face-Hugger)', category="ZOM \u2014 Zombies", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
+        - `MuseumExhibit`: `exhibitName='ZOM: Squirts (Mini Face-Latcher)', category="ZOM \u2014 Zombies", turntableTarget=Transform:ShowcaseTarget, placardText=TextMesh on 'PedestalLabel', allowTurntable=0`
         - **`ShowcaseTarget`**
           - **[PrefabInstance]** `mini_zombie` -> `Assets/_Project/Art/Models/mini_zombie.fbx`
         - **`FloorDisplayMat`** -- `MeshFilter`, `MeshRenderer`

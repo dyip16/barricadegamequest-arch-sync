@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T21:37:28-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `aeae2744f392bf82e7346e4bedc8fa2a12360db4`
+- **Generated:** `2026-12-26T22:02:35-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `356fa1c7059df16d9dd10220fc6a6a4aba1d60fe`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,48 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `356fa1c` -- feat(mt-212): complete external-IP debranding & overhaul 47-parameter Plainspeak Live Gameplay Tunables
+- **Commit SHA:** `356fa1c7059df16d9dd10220fc6a6a4aba1d60fe`
+- **Timestamp:** `2026-12-26T22:02:31-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 997 ++++++++++++++++++++-
+ dashboard/index.html                               |  51 +-
+ dashboard/previews/models/models-manifest.json     |   4 +-
+ dashboard/styles.css                               | 219 +++++
+ docs/GDD.md                                        |   2 +-
+ docs/MASTER_GDD.md                                 |  12 +-
+ docs/MR_BETA_TEST_FINDINGS.md                      |   4 +-
+ docs/TECHNICAL_AUDIT_HANDOFF_PACKET.md             |  14 +-
+ docs/project-state.json                            |  58 +-
+ scripts/start-dashboard.ps1                        |  16 +-
+ scripts/sync_backlog_to_phases.py                  |  14 +
+ .../Editor/BreakableFurniturePrefabBuilder.cs      |   2 +-
+ .../_Project/Editor/DashboardTunableWatcher.cs     | 158 +++-
+ .../Editor/HardeningBatchGQAVerification.cs        |  56 +-
+ .../MT171DashboardPureMRCleanupQAVerification.cs   |  27 +-
+ ...iedLaserShopHolsterAndNailHaloQAVerification.cs |   4 +-
+ ...alIPPurgeAndPlainspeakTunablesQAVerification.cs | 626 +++++++++++++
+ ...urgeAndPlainspeakTunablesQAVerification.cs.meta |   2 +
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   8 +-
+ unity/Assets/_Project/Scenes/DevRoom.unity         |   2 +-
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   4 +-
+ .../_Project/Scripts/Core/GameTunablesConfig.cs    |  56 +-
+ .../Scripts/Gameplay/ModularBreakableFurniture.cs  |   8 +-
+ .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       |  34 +-
+ .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |   2 +-
+ .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |   4 +-
+ .../Scripts/Testing/DevRoomSpawnerPanel.cs         |   2 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |   2 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  10 +-
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   2 +-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |   4 +-
+ .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |   2 +-
+ .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    |   2 +-
+ 33 files changed, 2276 insertions(+), 132 deletions(-)
+```
 
 ### `aeae274` -- feat(xr): implement MT-210 furniture & interior peninsula wall solid 6-face passthrough depth occlusion
 - **Commit SHA:** `aeae2744f392bf82e7346e4bedc8fa2a12360db4`
@@ -298,25 +340,5 @@
  unity/Assets/_Project/Scenes/MainGameplay.unity    | 18238 +++++++++----------
  unity/ProjectSettings/ProjectSettings.asset        |     2 +-
  8 files changed, 9323 insertions(+), 9299 deletions(-)
-```
-
-### `cd1bab4` -- feat(mr): implement MT-198 direct Quest Mesh & Play flow, Occluded3DText fix, zero-seam Title Card, self-lit Touch popup & Host MAIN MENU
-- **Commit SHA:** `cd1bab4b7ecc4bb3a8e63ac1f7cb5d2dc86bf1e9`
-- **Timestamp:** `2026-12-26T11:23:48-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  13 +-
- .../Art/Materials/Mat_TitleCard_Illustrated.mat    |  14 +-
- .../_Project/Art/Shaders/Occluded3DText.shader     |  35 +-
- ...160PureMRAndMandatoryMetaSpaceQAVerification.cs |  11 +-
- ...tMeshUITextControlsAndMainMenuQAVerification.cs | 467 +++++++++++++++++++++
- ...UITextControlsAndMainMenuQAVerification.cs.meta |   2 +
- .../MT63LobbyHideAndOccludedTextQAVerification.cs  |  22 +-
- .../_Project/Editor/TitleCardPrefabBuilder.cs      |   5 +-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  86 +++-
- .../Gameplay/SessionLaunchGateController.cs        |  38 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |  39 +-
- 11 files changed, 664 insertions(+), 68 deletions(-)
 ```
 
