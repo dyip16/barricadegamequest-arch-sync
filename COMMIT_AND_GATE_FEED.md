@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T19:58:52-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5a0f5c9b48d963656c5aa6c3d5964864d7a6c4bc`
+- **Generated:** `2026-12-26T21:10:07-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `86bb3f7f6f6b3b6a664d98d468c74eb384bc1ee4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `86bb3f7` -- chore(backlog): upsert MT-210..MT-213 (occlusion, debranding/tunables, LAN 6-player fist-bump sync, v0.9.140 release)
+- **Commit SHA:** `86bb3f7f6f6b3b6a664d98d468c74eb384bc1ee4`
+- **Timestamp:** `2026-12-26T21:10:04-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 29 +++++++++++++++++++++++------
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 24 insertions(+), 7 deletions(-)
+```
 
 ### `5a0f5c9` -- chore(backlog): seed MT-212 external-IP debranding & plainspeak 47-parameter tunables overhaul
 - **Commit SHA:** `5a0f5c9b48d963656c5aa6c3d5964864d7a6c4bc`
@@ -307,25 +318,5 @@
  .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 126 ++++--
  .../_Project/Scripts/XR/RoomPortalManager.cs       |   8 +-
  10 files changed, 814 insertions(+), 110 deletions(-)
-```
-
-### `d42e72f` -- feat(xr): MT-196 single-truth ARAnchor origin reset, visible waist belt lock, transferable weapons & glowing drop beacon
-- **Commit SHA:** `d42e72fb95448d0f8267c5c00319b126fa819cb0`
-- **Timestamp:** `2026-12-26T10:52:04-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  16 +-
- ...ResetBeltReattachAndDropBeaconQAVerification.cs | 595 +++++++++++++++++++++
- ...BeltReattachAndDropBeaconQAVerification.cs.meta |   2 +
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  | 121 +++++
- .../Scripts/Gameplay/FireExtinguisherTool.cs       |  75 +++
- .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  | 155 +++++-
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   3 +-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   3 +
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  93 ++--
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  54 +-
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 118 +++-
- 11 files changed, 1146 insertions(+), 89 deletions(-)
 ```
 
