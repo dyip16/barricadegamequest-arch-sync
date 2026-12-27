@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T22:35:57-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `46a7eeb4664d279f6d55bad4a1ef15c5c65cc167`
+- **Generated:** `2026-12-26T22:52:19-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `68025c0afa7463d45c1dc2a0b273d5adae5793aa`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,20 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `68025c0` -- feat(release): complete MT-211 combined regression, binary manifest audit & v0.9.140 Quest APK
+- **Commit SHA:** `68025c0afa7463d45c1dc2a0b273d5adae5793aa`
+- **Timestamp:** `2026-12-26T22:52:15-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   6 +-
+ .../MT172PureMRFullRegressionQAVerification.cs     |  15 +-
+ ...essionManifestAndReleaseDeployQAVerification.cs | 308 +++++++++++++++++++++
+ ...nManifestAndReleaseDeployQAVerification.cs.meta |   2 +
+ unity/ProjectSettings/ProjectSettings.asset        |   2 +-
+ 5 files changed, 326 insertions(+), 7 deletions(-)
+```
 
 ### `46a7eeb` -- feat(lan-coop): MT-213 instant LAN auto-open, MulticastLock, Direct-IP, 6P wall pods, group fist-bump sync & error banners
 - **Commit SHA:** `46a7eeb4664d279f6d55bad4a1ef15c5c65cc167`
@@ -334,16 +348,5 @@
  ...OSNativeTrackableRecenterQAVerification.cs.meta |   2 +
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 175 ++++++---
  5 files changed, 557 insertions(+), 58 deletions(-)
-```
-
-### `7f1fcf4` -- chore(backlog): seed MT-200 Horizon OS native ARAnchor recenter fix & MT-201 v0.9.137 APK
-- **Commit SHA:** `7f1fcf402a855c8861cddb86be26fb2c64113d7f`
-- **Timestamp:** `2026-12-26T12:58:33-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 42 +++++++++++++++++++++++++++++++++++----
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 39 insertions(+), 5 deletions(-)
 ```
 

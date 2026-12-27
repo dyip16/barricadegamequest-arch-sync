@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `46a7eeb4664d279f6d55bad4a1ef15c5c65cc167`
-> - **Generated Timestamp:** `2026-12-26T22:35:57-05:00`
+> - **Parent Private Commit:** `68025c0afa7463d45c1dc2a0b273d5adae5793aa`
+> - **Generated Timestamp:** `2026-12-26T22:52:19-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -289,7 +289,7 @@ EditorBuildSettings:
 
 ### 2.2 Cross-Script Dependency, Event Bus & QA Gate Blast-Radius Index
 
-> **Architect Usage Guide:** Zero-source static call/type/event index across `117` runtime scripts and `140` automated QA verification modules. Before modifying any runtime script, check **Inbound Runtime Callers**, **Referenced Editor Builders**, **Shared-State Touchpoints**, and **Covered By QA Gates** to fence ticket blast radius and select exact regression gates.
+> **Architect Usage Guide:** Zero-source static call/type/event index across `117` runtime scripts and `141` automated QA verification modules. Before modifying any runtime script, check **Inbound Runtime Callers**, **Referenced Editor Builders**, **Shared-State Touchpoints**, and **Covered By QA Gates** to fence ticket blast radius and select exact regression gates.
 
 #### 2.2.1 Runtime Script Blast-Radius & QA Coverage Matrix (`117` Runtime Scripts)
 | Runtime Script | Subsystem | Outbound Runtime Deps | Inbound Runtime Callers | Shared-State Touchpoints | Covered By QA Gates |
@@ -513,7 +513,7 @@ EditorBuildSettings:
 | `ZombiePortalTraversal.OnPortalTraversalCompleted` | `public event Action<PortalEntryAnchor> OnPortalTraversalCompleted` | `ZombieBreachAndLimbAI` |
 | `ZombiePortalTraversal.OnPortalTraversalStarted` | `public event Action<PortalEntryAnchor> OnPortalTraversalStarted` | _(Inspector / internal / unsubscribed)_ |
 
-### 2.3 Complete C# Script API Specifications (`275` Scripts)
+### 2.3 Complete C# Script API Specifications (`276` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1538,12 +1538,12 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-171 (Pure-MR Dashboard Cleanup)")] public static void RunQAGateMT171()`
 
-#### `Assets/_Project/Editor/MT172PureMRFullRegressionQAVerification.cs` (292 lines)
+#### `Assets/_Project/Editor/MT172PureMRFullRegressionQAVerification.cs` (301 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Testing`
 - **QA Gate IDs Defined:** `MT-172`
 - **Outbound Runtime Dependencies (`1`):** `ChaosArtifactWatchdog`
-- **Outbound Editor/QA Dependencies (`29`):** `DashboardTunableWatcher`, `MT173ShaderFilmicFresnelNoiseCausticsQAVerification`, `MT174PassthroughSoftShadowsAndFloorAOQAVerification`, `MT175HeroNormalMapsAndLobbyPlanarMirrorQAVerification`, `MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification`, `MT177PureMREditorQAMenuCleanupQAVerification`, `MT178PremultipliedPassthroughAlphaQAVerification`, `MT179VistaClearanceZombieClipAndHollowOccludersQAVerification`, `MT180ZombieMeleeLOSWindupAndCrawlerQAVerification`, `MT181HeldWeaponWallPushbackAndExtinguisherRespawnQAVerification`, `MT182DiegeticAmmoWristSOSAndCoinDropsQAVerification`, `MT183DefaultModeNormalMapsTangentsAndRimQAVerification`, `MT184UprightMirrorAlignedShopAndLobbyBudgetQAVerification`, `MT185UnifiedLaserShopHolsterAndNailHaloQAVerification`, `MT186VisualPolishAndReleaseAPKQAVerification`, `MT189MainMenuHandTrackingAndPoseFallbackQAVerification`, `MT190OriginResetSavedRoomAndHostPodViewConeQAVerification`, `MT191IdempotentBuilderAndPrefabWiringQAVerification`, `MT192UnifiedWorldZeroRecenterAndCoOpQAVerification`, `MT193ViewConeAndCleanReleaseAPKQAVerification`, `MT200HorizonOSNativeTrackableRecenterQAVerification`, `MT202BootVoidPortalBlackoutAndEditMRAlignmentLockQAVerification`, `MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification`, `MT204SlimWindowFramesDistantTreesAndFourSidedZombiesQAVerification`, `MT205ErgonomicFlashlightAndFlyingNailProjectileQAVerification`, `MT206FullRegressionAndBudgetQAVerification`, `MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification`, `MT208TouchPlusExactButtonCalloutAlignmentQAVerification`, `MT209BoundarylessReleaseManifestAndRegressionQAVerification`
+- **Outbound Editor/QA Dependencies (`33`):** `DashboardTunableWatcher`, `MT173ShaderFilmicFresnelNoiseCausticsQAVerification`, `MT174PassthroughSoftShadowsAndFloorAOQAVerification`, `MT175HeroNormalMapsAndLobbyPlanarMirrorQAVerification`, `MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification`, `MT177PureMREditorQAMenuCleanupQAVerification`, `MT178PremultipliedPassthroughAlphaQAVerification`, `MT179VistaClearanceZombieClipAndHollowOccludersQAVerification`, `MT180ZombieMeleeLOSWindupAndCrawlerQAVerification`, `MT181HeldWeaponWallPushbackAndExtinguisherRespawnQAVerification`, `MT182DiegeticAmmoWristSOSAndCoinDropsQAVerification`, `MT183DefaultModeNormalMapsTangentsAndRimQAVerification`, `MT184UprightMirrorAlignedShopAndLobbyBudgetQAVerification`, `MT185UnifiedLaserShopHolsterAndNailHaloQAVerification`, `MT186VisualPolishAndReleaseAPKQAVerification`, `MT189MainMenuHandTrackingAndPoseFallbackQAVerification`, `MT190OriginResetSavedRoomAndHostPodViewConeQAVerification`, `MT191IdempotentBuilderAndPrefabWiringQAVerification`, `MT192UnifiedWorldZeroRecenterAndCoOpQAVerification`, `MT193ViewConeAndCleanReleaseAPKQAVerification`, `MT200HorizonOSNativeTrackableRecenterQAVerification`, `MT202BootVoidPortalBlackoutAndEditMRAlignmentLockQAVerification`, `MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification`, `MT204SlimWindowFramesDistantTreesAndFourSidedZombiesQAVerification`, `MT205ErgonomicFlashlightAndFlyingNailProjectileQAVerification`, `MT206FullRegressionAndBudgetQAVerification`, `MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification`, `MT208TouchPlusExactButtonCalloutAlignmentQAVerification`, `MT209BoundarylessReleaseManifestAndRegressionQAVerification`, `MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification`, `MT211FullRegressionManifestAndReleaseDeployQAVerification`, `MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification`, `MT213LanLobbyAutoOpenWallPodsAndErrorHandlingQAVerification`
 - **Types:**
   - `public static class MT172PureMRFullRegressionQAVerification`
 - **Public / Serialized Fields & Properties:**
@@ -2053,6 +2053,17 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-210 (Furniture & Interior Wall Portal Depth Occlusion)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT210()`
   - `public static void RunMT210AndMandatoryRegressionBatch()`
+
+#### `Assets/_Project/Editor/MT211FullRegressionManifestAndReleaseDeployQAVerification.cs` (309 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`
+- **QA Gate IDs Defined:** `MT-211`
+- **Outbound Editor/QA Dependencies (`14`):** `DashboardTunableWatcher`, `MT110QuestLevel0SerializationQAVerification`, `MT158PortalExteriorVistasAndFogQAVerification`, `MT171DashboardPureMRCleanupQAVerification`, `MT172PureMRFullRegressionQAVerification`, `MT179VistaClearanceZombieClipAndHollowOccludersQAVerification`, `MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification`, `MT208TouchPlusExactButtonCalloutAlignmentQAVerification`, `MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification`, `MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification`, `MT213LanLobbyAutoOpenWallPodsAndErrorHandlingQAVerification`, `QuestAndroidManifestPostProcessor`, `QuestBudgetAuditor`, `QuestProjectConfigurator`
+- **Events Subscribed (`+=` / `-=`):** `Application.logMessageReceived`
+- **Types:**
+  - `public static class MT211FullRegressionManifestAndReleaseDeployQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-211 (Full Combined Regression, Manifest & v0.9.140 Release Audit)")] public static void RunQAGateMT211()`
 
 #### `Assets/_Project/Editor/MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification.cs` (627 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`

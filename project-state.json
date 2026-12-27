@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-26",
-    "appVersion": "0.9.139",
+    "appVersion": "0.9.140",
     "dashboardVersion": "1.5.0",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6258,7 +6258,7 @@
               "title": "[bl-211] MT-211 — Full Combined Regression (MT-210, MT-212, MT-213), Binary APK Manifest Audit (BOUNDARYLESS_APP + CHANGE_WIFI_MULTICAST_STATE) & Clean-Tree v0.9.140 Multi-Quest Release Deploy",
               "timestamp": "2026-12-26",
               "agent": "devops",
-              "status": "todo"
+              "status": "done"
             }
           ],
           "timestamp": "2026-12-20 22:30",
@@ -8389,7 +8389,7 @@
       "category": "DevOps",
       "priority": "critical",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-26",
       "notes": "> *Rules: Run `bl-211` LAST after `bl-210`, `bl-212`, and `bl-213` are `done`. Wait for any external `Unity.exe` lock to clear before running. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 6 files):*\n> 1. `unity/Assets/_Project/Editor/MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/MT213LanLobbyAutoOpenWallPodsAndErrorHandlingQAVerification.cs`\n> 4. `unity/Assets/_Project/Editor/MT209BoundarylessReleaseManifestAndRegressionQAVerification.cs`\n> 5. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 6. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Combined Single-Process Direct3D12 Regression & Budget Gate:** Run `RunQAGateMT210()`, `RunQAGateMT212()`, `RunQAGateMT213()`, `MT171DashboardPureMRCleanupQAVerification.RunQAGateMT171()`, `MT179VistaClearanceZombieClipAndHollowOccludersQAVerification.RunQAGateMT179()`, `MT158PortalExteriorVistasAndFogQAVerification.RunQAGateMT158()`, `MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification.RunQAGateMT207()`, `MT208TouchPlusExactButtonCalloutAlignmentQAVerification.RunQAGateMT208()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()`, and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a clean Direct3D12 batch with explicit exit.\n> - **B. Build `v0.9.140` APK, Verify Packaged Binary Manifest & Wireless Multi-Quest ADB Deploy:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.140`, compile `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, verify via Android SDK `apkanalyzer.bat manifest print` / `aapt2` on the compiled `BoardToDeathMR.apk` that `com.oculus.feature.BOUNDARYLESS_APP` (`required=true`), `com.oculus.feature.PASSTHROUGH`, `com.oculus.permission.USE_SCENE`, `com.oculus.permission.USE_ANCHOR_API`, `android.permission.INTERNET`, `android.permission.ACCESS_WIFI_STATE`, and `android.permission.CHANGE_WIFI_MULTICAST_STATE` are all present (`0` `CONTEXTUAL_BOUNDARYLESS_APP`), and deploy via `scripts/deploy-quests.ps1` to all online headsets (`192.168.1.214`, `192.168.1.216`, `192.168.1.218`).\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
     },
