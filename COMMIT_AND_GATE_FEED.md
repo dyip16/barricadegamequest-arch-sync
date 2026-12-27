@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T17:33:14-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `90748536daa5f05400a73afa1717601d7c3e7145`
+- **Generated:** `2026-12-27T17:37:28-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `cb2d2e2acebce738bc742d2bf5ca81ca7e8f6be3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `cb2d2e2` -- docs: seed bl-224 (MT-224) per-wave entryway ramp and breach portals
+- **Commit SHA:** `cb2d2e2acebce738bc742d2bf5ca81ca7e8f6be3`
+- **Timestamp:** `2026-12-27T17:37:24-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md      |  1 +
+ docs/project-state.json | 22 ++++++++++++++++++++--
+ 2 files changed, 21 insertions(+), 2 deletions(-)
+```
 
 ### `9074853` -- feat(xr-ux): MT-223 Frame-1 boot passthrough, unaligned joiner lazy-follow HUD, 12-frame nose-tip filter & close-range torso safety
 - **Commit SHA:** `90748536daa5f05400a73afa1717601d7c3e7145`
@@ -379,16 +390,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |  123 ++-
  .../_Project/Shaders/PortalVistaStencilFog.shader  |    2 +
  10 files changed, 2607 insertions(+), 157 deletions(-)
-```
-
-### `86bb3f7` -- chore(backlog): upsert MT-210..MT-213 (occlusion, debranding/tunables, LAN 6-player fist-bump sync, v0.9.140 release)
-- **Commit SHA:** `86bb3f7f6f6b3b6a664d98d468c74eb384bc1ee4`
-- **Timestamp:** `2026-12-26T21:10:04-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 29 +++++++++++++++++++++++------
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 24 insertions(+), 7 deletions(-)
 ```
 
