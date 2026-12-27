@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T21:10:15-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `86bb3f7f6f6b3b6a664d98d468c74eb384bc1ee4`
+- **Generated:** `2026-12-26T21:37:20-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `aeae2744f392bf82e7346e4bedc8fa2a12360db4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `aeae274` -- feat(xr): implement MT-210 furniture & interior peninsula wall solid 6-face passthrough depth occlusion
+- **Commit SHA:** `aeae2744f392bf82e7346e4bedc8fa2a12360db4`
+- **Timestamp:** `2026-12-26T21:37:16-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    6 +-
+ ...tiveSpaceSetupAndOccluderBoxesQAVerification.cs |    3 +
+ ...ceZombieClipAndHollowOccludersQAVerification.cs |   12 +-
+ ...teriorWallPortalDepthOcclusionQAVerification.cs | 1103 +++++++++++++++++++
+ ...rWallPortalDepthOcclusionQAVerification.cs.meta |    2 +
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |   74 ++
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  332 ++++--
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 1107 +++++++++++++++++++-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |  123 ++-
+ .../_Project/Shaders/PortalVistaStencilFog.shader  |    2 +
+ 10 files changed, 2607 insertions(+), 157 deletions(-)
+```
 
 ### `86bb3f7` -- chore(backlog): upsert MT-210..MT-213 (occlusion, debranding/tunables, LAN 6-player fist-bump sync, v0.9.140 release)
 - **Commit SHA:** `86bb3f7f6f6b3b6a664d98d468c74eb384bc1ee4`
@@ -299,24 +318,5 @@
  .../Gameplay/SessionLaunchGateController.cs        |  38 +-
  .../Scripts/XR/MRNativeSpaceSetupController.cs     |  39 +-
  11 files changed, 664 insertions(+), 68 deletions(-)
-```
-
-### `2ebbd2c` -- feat(mr): implement MT-197 ceiling depth occluder, single 1/4-area host-pod crest & unified Y=0 exterior vista
-- **Commit SHA:** `2ebbd2c8b6439468ffc0b51411445a388f6b689c`
-- **Timestamp:** `2026-12-26T11:11:21-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   9 +-
- ...luderCompactCrestAndFloorVistaQAVerification.cs | 503 +++++++++++++++++++++
- ...CompactCrestAndFloorVistaQAVerification.cs.meta |   2 +
- ...7IllustratedTitleCardAndRopeMRQAVerification.cs |  26 +-
- .../Editor/TitleCardAndRebrandQAVerification.cs    |  38 +-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  40 +-
- .../Gameplay/SessionLaunchGateController.cs        |  77 +++-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  95 +++-
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  | 126 ++++--
- .../_Project/Scripts/XR/RoomPortalManager.cs       |   8 +-
- 10 files changed, 814 insertions(+), 110 deletions(-)
 ```
 
