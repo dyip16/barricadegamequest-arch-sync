@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T10:05:57-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a1a21259d33150b1006059856c68525d34fc0168`
+- **Generated:** `2026-12-27T10:24:12-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ec1db9396f67a76785e717204dcb127e04c7931f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ec1db93` -- fix(dashboard): BL-218 purge bare (if CommandAst crashes, fix PairWifi/ADB daemon, green USB-C cards
+- **Commit SHA:** `ec1db9396f67a76785e717204dcb127e04c7931f`
+- **Timestamp:** `2026-12-27T10:24:08-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                  |  75 +++++++++++----
+ dashboard/index.html              |   2 +-
+ docs/project-state.json           |  23 ++++-
+ scripts/deploy-quests.ps1         | 190 ++++++++++++++++++++++++++++++++++----
+ scripts/start-dashboard.ps1       | 120 ++++++++++++++++++------
+ scripts/sync_backlog_to_phases.py |   1 +
+ scripts/verify-dashboard.ps1      |  55 ++++++++---
+ 7 files changed, 389 insertions(+), 77 deletions(-)
+```
 
 ### `a1a2125` -- feat(tooling): BL-217 zero-Unity dashboard CLI verifier and GDD governance update
 - **Commit SHA:** `a1a21259d33150b1006059856c68525d34fc0168`
@@ -325,16 +341,5 @@
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  14 +
  .../_Project/Scripts/XR/VRDevRoomTeleporter.cs     |  31 +-
  19 files changed, 1379 insertions(+), 115 deletions(-)
-```
-
-### `5a396fd` -- chore(backlog): seed MT-207 boundaryless whole-home MR, MT-208 3D Touch callouts & MT-209 v0.9.139 APK
-- **Commit SHA:** `5a396fdeecc77b5adf1b5817e4596c767a60697a`
-- **Timestamp:** `2026-12-26T15:24:02-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 59 ++++++++++++++++++++++++++++++++++++---
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 56 insertions(+), 5 deletions(-)
 ```
 
