@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T09:30:20-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ecf339aadf8fd71ced9bbe76a0a6c031f28e3194`
+- **Generated:** `2026-12-27T09:43:06-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `bc4392a9d6c928777ddc2d96b6e10a4869996440`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `bc4392a` -- release(quest): MT-215 v0.9.141 full locomotion/hit-stop regression, budget audit & wireless deploy
+- **Commit SHA:** `bc4392a9d6c928777ddc2d96b6e10a4869996440`
+- **Timestamp:** `2026-12-27T09:43:02-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  10 +-
+ ...MT156ZombieLodSpeedAndCooldownQAVerification.cs |  17 +-
+ ...ZombieMeleeLOSWindupAndCrawlerQAVerification.cs |  16 +-
+ ...omotionHitStopReleaseAndBudgetQAVerification.cs | 296 +++++++++++++++++++++
+ ...onHitStopReleaseAndBudgetQAVerification.cs.meta |   2 +
+ unity/ProjectSettings/ProjectSettings.asset        |   2 +-
+ 6 files changed, 335 insertions(+), 8 deletions(-)
+```
 
 ### `ecf339a` -- feat(ai): MT-214 proportional 0.10s zombie accel/decel + turn boost, localized 40ms/90ms hit stop & 52 Plainspeak tunables
 - **Commit SHA:** `ecf339aadf8fd71ced9bbe76a0a6c031f28e3194`
@@ -347,16 +362,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |  58 +++
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  44 ++-
  10 files changed, 593 insertions(+), 19 deletions(-)
-```
-
-### `18d9e2a` -- chore(backlog): seed MT-202..MT-206 playtest fixes (boot blackout, Edit-MR lock, panel grain, slim frames/4-side zombies, flashlight/nail projectile, v0.9.138)
-- **Commit SHA:** `18d9e2a5f8e53acc6e94c737cbace97750974f2d`
-- **Timestamp:** `2026-12-26T14:04:45-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 97 ++++++++++++++++++++++++++++++++++++---
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 92 insertions(+), 7 deletions(-)
 ```
 

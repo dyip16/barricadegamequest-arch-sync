@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `ecf339aadf8fd71ced9bbe76a0a6c031f28e3194`
-> - **Generated Timestamp:** `2026-12-27T09:30:20-05:00`
+> - **Parent Private Commit:** `bc4392a9d6c928777ddc2d96b6e10a4869996440`
+> - **Generated Timestamp:** `2026-12-27T09:43:06-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -289,7 +289,7 @@ EditorBuildSettings:
 
 ### 2.2 Cross-Script Dependency, Event Bus & QA Gate Blast-Radius Index
 
-> **Architect Usage Guide:** Zero-source static call/type/event index across `117` runtime scripts and `142` automated QA verification modules. Before modifying any runtime script, check **Inbound Runtime Callers**, **Referenced Editor Builders**, **Shared-State Touchpoints**, and **Covered By QA Gates** to fence ticket blast radius and select exact regression gates.
+> **Architect Usage Guide:** Zero-source static call/type/event index across `117` runtime scripts and `143` automated QA verification modules. Before modifying any runtime script, check **Inbound Runtime Callers**, **Referenced Editor Builders**, **Shared-State Touchpoints**, and **Covered By QA Gates** to fence ticket blast radius and select exact regression gates.
 
 #### 2.2.1 Runtime Script Blast-Radius & QA Coverage Matrix (`117` Runtime Scripts)
 | Runtime Script | Subsystem | Outbound Runtime Deps | Inbound Runtime Callers | Shared-State Touchpoints | Covered By QA Gates |
@@ -513,7 +513,7 @@ EditorBuildSettings:
 | `ZombiePortalTraversal.OnPortalTraversalCompleted` | `public event Action<PortalEntryAnchor> OnPortalTraversalCompleted` | `ZombieBreachAndLimbAI` |
 | `ZombiePortalTraversal.OnPortalTraversalStarted` | `public event Action<PortalEntryAnchor> OnPortalTraversalStarted` | _(Inspector / internal / unsubscribed)_ |
 
-### 2.3 Complete C# Script API Specifications (`277` Scripts)
+### 2.3 Complete C# Script API Specifications (`278` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1355,7 +1355,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-155 (3D Nails, 96-Cap, Purge & Global Spawn)")] public static void RunQAGateMT155()`
 
-#### `Assets/_Project/Editor/MT156ZombieLodSpeedAndCooldownQAVerification.cs` (389 lines)
+#### `Assets/_Project/Editor/MT156ZombieLodSpeedAndCooldownQAVerification.cs` (404 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **QA Gate IDs Defined:** `MT-156`
@@ -1682,7 +1682,7 @@ EditorBuildSettings:
   - `internal static void CleanupTempShopStationPrefab()`
 - **Lifecycle Hooks Implemented:** `Update`, `Start`
 
-#### `Assets/_Project/Editor/MT180ZombieMeleeLOSWindupAndCrawlerQAVerification.cs` (291 lines)
+#### `Assets/_Project/Editor/MT180ZombieMeleeLOSWindupAndCrawlerQAVerification.cs` (305 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **QA Gate IDs Defined:** `MT-180`
@@ -2108,6 +2108,17 @@ EditorBuildSettings:
   - `public static class MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-214 (Zombie Accel, Turn Boost & Localized Hit Stop)")] public static void RunQAGateMT214()`
+
+#### `Assets/_Project/Editor/MT215LocomotionHitStopReleaseAndBudgetQAVerification.cs` (297 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`
+- **QA Gate IDs Defined:** `MT-215`
+- **Outbound Editor/QA Dependencies (`12`):** `DashboardTunableWatcher`, `MT110QuestLevel0SerializationQAVerification`, `MT156ZombieLodSpeedAndCooldownQAVerification`, `MT171DashboardPureMRCleanupQAVerification`, `MT180ZombieMeleeLOSWindupAndCrawlerQAVerification`, `MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification`, `MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification`, `MT213LanLobbyAutoOpenWallPodsAndErrorHandlingQAVerification`, `MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification`, `QuestAndroidManifestPostProcessor`, `QuestBudgetAuditor`, `QuestProjectConfigurator`
+- **Events Subscribed (`+=` / `-=`):** `Application.logMessageReceived`
+- **Types:**
+  - `public static class MT215LocomotionHitStopReleaseAndBudgetQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-215 (v0.9.141 Full Locomotion, Hit-Stop & Budget Sweep)")] public static void RunQAGateMT215()`
 
 #### `Assets/_Project/Editor/MT21LobbyFireDevRoomVerification.cs` (304 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
