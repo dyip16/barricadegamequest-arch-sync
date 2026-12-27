@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `8db41991ca1e866155a4255a31329fd6a5973f50`
-> - **Generated Timestamp:** `2026-12-27T09:45:04-05:00`
+> - **Parent Private Commit:** `2ac177aa6ecb32e4359f9db25fa88daed54d7eaf`
+> - **Generated Timestamp:** `2026-12-27T09:53:48-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -289,7 +289,7 @@ EditorBuildSettings:
 
 ### 2.2 Cross-Script Dependency, Event Bus & QA Gate Blast-Radius Index
 
-> **Architect Usage Guide:** Zero-source static call/type/event index across `117` runtime scripts and `143` automated QA verification modules. Before modifying any runtime script, check **Inbound Runtime Callers**, **Referenced Editor Builders**, **Shared-State Touchpoints**, and **Covered By QA Gates** to fence ticket blast radius and select exact regression gates.
+> **Architect Usage Guide:** Zero-source static call/type/event index across `117` runtime scripts and `144` automated QA verification modules. Before modifying any runtime script, check **Inbound Runtime Callers**, **Referenced Editor Builders**, **Shared-State Touchpoints**, and **Covered By QA Gates** to fence ticket blast radius and select exact regression gates.
 
 #### 2.2.1 Runtime Script Blast-Radius & QA Coverage Matrix (`117` Runtime Scripts)
 | Runtime Script | Subsystem | Outbound Runtime Deps | Inbound Runtime Callers | Shared-State Touchpoints | Covered By QA Gates |
@@ -362,7 +362,7 @@ EditorBuildSettings:
 | `DualModeNetworkManager` | `Networking` | `ComicAudioManager`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `MRRoomLayoutNetworkSync`, `PerPlayerPopUpShopStation`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `SpatialAlignmentManager`, `WaveManager` | `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `SessionLaunchGateController`; Builders: `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle`, `DiskOrPrefsIO` | `MT-85`, `MT-120`, `MT-160`, `MT-213`, `Batch-2`, `Batch-3`, `Hardening-AQAV`, `Hardening-DQAV` |
 | `LanDiscoveryService` | `Networking` | `DualModeNetworkManager` | `DualModeNetworkManager`, `SessionLaunchGateController`; Builders: `MainGameplaySceneBuilder` | _(local)_ | `MT-213`, `Batch-3`, `Hardening-DQAV` |
 | `MRRoomLayoutNetworkSync` | `Networking` | `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRHandGrabber`, `VRHapticsManager`, `WaveManager` | `DualModeNetworkManager`, `EnvironmentAcousticsController`, `GameOverLeaderboardUI`, `LobbyFloatingPodManager`, `LobbyHubManager`, `LobbyMirrorCalibrationStation`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MainGameplayMatchController`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `SessionLaunchGateController`, `SpatialAlignmentManager`; Builders: `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-141`, `MT-142`, `MT-145`, `MT-152`, `MT-153`, `MT-160`, `MT-165`, `MT-166`, `MT-192`, `MT-200`, `MT-202`, `MT-204`, `MT-207`, `MT-210`, `MT-213`, `Batch-3`, `Hardening-AQAV` |
-| `ChaosArtifactWatchdog` | `Testing` | `ChaosAuditContracts` | `ChaosAuditContracts`, `ChaosLivePlayModeDriver` | `CameraClearOrPassthrough`, `RenderSettingsGlobal` | `MT-138`, `MT-139`, `MT-144`, `MT-159`, `MT-171`, `MT-172`, `MT-175`, `MT-193`, `MT-212`, `MT-213`, `ChaosSuite(MT-139)` |
+| `ChaosArtifactWatchdog` | `Testing` | `ChaosAuditContracts` | `ChaosAuditContracts`, `ChaosLivePlayModeDriver` | `CameraClearOrPassthrough`, `RenderSettingsGlobal` | `MT-138`, `MT-139`, `MT-144`, `MT-159`, `MT-171`, `MT-172`, `MT-175`, `MT-193`, `MT-212`, `MT-213`, `MT-216`, `ChaosSuite(MT-139)` |
 | `ChaosAuditContracts` | `Testing` | `ChaosArtifactWatchdog` | `ChaosArtifactWatchdog`, `ChaosLivePlayModeDriver`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPlayspaceAndNetworkScenarios` | _(local)_ | `MT-138`, `MT-139`, `MT-144`, `ChaosSuite(MT-139)` |
 | `ChaosLivePlayModeDriver` | `Testing` | `ChaosArtifactWatchdog`, `ChaosAuditContracts` | _(root/entry)_ | _(local)_ | `MT-139`, `ChaosSuite(MT-139)` |
 | `DesktopFpsSimulator` | `Testing` | `BreakablePart`, `ComicAudioManager`, `DevRoomPedestalSoundButton`, `DevRoomSpawnerPanel`, `DevRoomUsableProp`, `DevRoomWorldButton`, `FireExtinguisherTool`, `FlammableSurface`, `HeadClipFadeBlocker`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailableObject`, `PassthroughAndDepthBootstrap`, `PlayerFireStatus`, `PlayerToolbeltAndWeaponController`, `RuntimeMaterialCache`, `SurfaceDecalManager`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WeaponDefinitionSO`, `ZombieHitZone` | `DevRoomFloatingPanel`, `DevRoomUsableShopStation`, `EditorMRPlaytestSimulator`; Builders: `DevRoomPlayModeSelector`, `DevRoomSceneBuilder` | `PhysicsQueriesOrLayers` | _(indirect/Chaos)_ |
@@ -513,7 +513,7 @@ EditorBuildSettings:
 | `ZombiePortalTraversal.OnPortalTraversalCompleted` | `public event Action<PortalEntryAnchor> OnPortalTraversalCompleted` | `ZombieBreachAndLimbAI` |
 | `ZombiePortalTraversal.OnPortalTraversalStarted` | `public event Action<PortalEntryAnchor> OnPortalTraversalStarted` | _(Inspector / internal / unsubscribed)_ |
 
-### 2.3 Complete C# Script API Specifications (`278` Scripts)
+### 2.3 Complete C# Script API Specifications (`279` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2119,6 +2119,18 @@ EditorBuildSettings:
   - `public static class MT215LocomotionHitStopReleaseAndBudgetQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-215 (v0.9.141 Full Locomotion, Hit-Stop & Budget Sweep)")] public static void RunQAGateMT215()`
+
+#### `Assets/_Project/Editor/MT216DashboardRequestConsoleAndUsbWirelessAdbQAVerification.cs` (447 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.Testing`
+- **QA Gate IDs Defined:** `MT-216`
+- **Outbound Runtime Dependencies (`1`):** `ChaosArtifactWatchdog`
+- **Outbound Editor/QA Dependencies (`2`):** `MT171DashboardPureMRCleanupQAVerification`, `MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification`
+- **Types:**
+  - `public static class MT216DashboardRequestConsoleAndUsbWirelessAdbQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-216 (Dashboard Console & USB/Wireless ADB)")] public static void RunQAGateMT216()`
+  - `public static void RunMT216AndMandatoryRegressionBatch()`
 
 #### `Assets/_Project/Editor/MT21LobbyFireDevRoomVerification.cs` (304 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -6751,7 +6763,7 @@ EditorBuildSettings:
 - **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `System.Text`, `UnityEngine`, `UnityEngine.Rendering`, `UnityEngine.Rendering.Universal`
 - **Outbound Runtime Dependencies (`1`):** `ChaosAuditContracts`
 - **Inbound Runtime Callers (`2`):** `ChaosAuditContracts`, `ChaosLivePlayModeDriver`
-- **Covered By QA Gates (`11`):** `MT-138`, `MT-139`, `MT-144`, `MT-159`, `MT-171`, `MT-172`, `MT-175`, `MT-193`, `MT-212`, `MT-213`, `ChaosSuite(MT-139)`
+- **Covered By QA Gates (`12`):** `MT-138`, `MT-139`, `MT-144`, `MT-159`, `MT-171`, `MT-172`, `MT-175`, `MT-193`, `MT-212`, `MT-213`, `MT-216`, `ChaosSuite(MT-139)`
 - **Events Subscribed (`+=` / `-=`):** `Application.logMessageReceived`
 - **Shared-State & Engine Touchpoints:** `CameraClearOrPassthrough`, `RenderSettingsGlobal`
 - **Types:**

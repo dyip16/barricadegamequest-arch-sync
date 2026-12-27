@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T09:45:04-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8db41991ca1e866155a4255a31329fd6a5973f50`
+- **Generated:** `2026-12-27T09:53:48-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2ac177aa6ecb32e4359f9db25fa88daed54d7eaf`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2ac177a` -- feat(dashboard): MT-216 persistent request/error console, detached temp-file ADB runner & USB-C priority
+- **Commit SHA:** `2ac177aa6ecb32e4359f9db25fa88daed54d7eaf`
+- **Timestamp:** `2026-12-27T09:53:44-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 482 ++++++++++++-----
+ dashboard/index.html                               |  32 +-
+ dashboard/styles.css                               | 169 +++++-
+ docs/project-state.json                            |   8 +-
+ scripts/deploy-quests.ps1                          | 261 ++++++++--
+ scripts/start-dashboard.ps1                        | 578 +++++++++++++++++----
+ ...equestConsoleAndUsbWirelessAdbQAVerification.cs | 446 ++++++++++++++++
+ ...tConsoleAndUsbWirelessAdbQAVerification.cs.meta |   2 +
+ 8 files changed, 1696 insertions(+), 282 deletions(-)
+```
 
 ### `8db4199` -- chore(backlog): seed bl-216 dashboard request console & USB-C/wireless ADB fix
 - **Commit SHA:** `8db41991ca1e866155a4255a31329fd6a5973f50`
@@ -340,19 +357,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |  18 +-
  .../_Project/Shaders/PortalVistaStencilFog.shader  |   6 +-
  8 files changed, 531 insertions(+), 101 deletions(-)
-```
-
-### `96d3341` -- fix(mt-203): object-space wood/iron panel grain & front-offset Touch Plus popup with Right callouts
-- **Commit SHA:** `96d33412a8f866354d0f17059caf3a3fedd83eac`
-- **Timestamp:** `2026-12-26T14:19:04-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   7 +-
- ...nelGrainAndTouchPopupClearanceQAVerification.cs | 436 +++++++++++++++++++++
- ...ainAndTouchPopupClearanceQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 104 ++++-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader | 109 ++++--
- 5 files changed, 603 insertions(+), 55 deletions(-)
 ```
 
