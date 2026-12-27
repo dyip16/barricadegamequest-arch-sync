@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T10:48:41-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c9c6ac21d98068a682d7de4fd01ecd998b0f51fd`
+- **Generated:** `2026-12-27T12:08:38-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `304a1c9ae06ed337d8caf308ca7489e453b9c3a6`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,57 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `304a1c9` -- feat(chaos,xr): complete MT-220 MR vista/stencil/zero-twist fixes & MT-221 12-variety Chaos Studio + 6P sync/origin-reset suite
+- **Commit SHA:** `304a1c9ae06ed337d8caf308ca7489e453b9c3a6`
+- **Timestamp:** `2026-12-27T12:08:32-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |    59 +-
+ dashboard/index.html                               |    18 +-
+ docs/chaos-catalog.json                            |    52 +-
+ docs/project-state.json                            |    14 +-
+ scripts/start-dashboard.ps1                        |     1 +
+ .../Art/Materials/Mat_TitleCard_Illustrated.mat    |     5 +-
+ .../Art/Models/UI/titlecard_board_to_death_mr.fbx  |     4 +-
+ .../UI/tex_titlecard_board_to_death_mr.png         |     4 +-
+ .../UI/tex_titlecard_board_to_death_mr.png.meta    |     2 +-
+ unity/Assets/_Project/Editor/ChaosAuditRunner.cs   |    18 +-
+ .../Assets/_Project/Editor/ChaosCatalogExporter.cs |     4 +-
+ ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |  1201 ++
+ ...PeriodicLobbySyncAndOriginResetScenario.cs.meta |     2 +
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |    10 +-
+ ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |  1563 ++
+ ...aceSetupVarietiesAndLobbyWanderScenario.cs.meta |     2 +
+ ...MT144ChaosAuditStudioDashboardQAVerification.cs |    18 +-
+ ...T158PortalExteriorVistasAndFogQAVerification.cs |    25 +-
+ .../MT164TexturedMRPortalFramesQAVerification.cs   |     7 +-
+ ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs |   469 +
+ ...ixtyFootVistaAndZeroTwistQAVerification.cs.meta |     2 +
+ ...aosMRSetupLobbyWanderAnd6PSyncQAVerification.cs |   430 +
+ ...SetupLobbyWanderAnd6PSyncQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |     2 +
+ .../_Project/Editor/TitleCardPrefabBuilder.cs      |    22 +-
+ .../UI/SPECIAL_TitleCard_BoardToDeathMR.prefab     |    16 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 15782 ++++++++++---------
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   109 +-
+ .../Scripts/Gameplay/PlayerProfilePersistence.cs   |    10 +-
+ .../Gameplay/SessionLaunchGateController.cs        |    24 +-
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |    81 +-
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       |   642 +-
+ .../Scripts/Testing/ChaosAuditContracts.cs         |    22 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |    16 +-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   140 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   583 +-
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |   320 +-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |    14 +-
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |   333 +-
+ .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |   149 +-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |    12 +
+ .../_Project/Shaders/PortalVistaStencilFog.shader  |    23 +-
+ 42 files changed, 13939 insertions(+), 8273 deletions(-)
+```
 
 ### `c9c6ac2` -- fix(dashboard): BL-219 in-memory ADB runner, 4500ms USB PnP grace, 1.2s /api/quests cache & /api/adb/status alias
 - **Commit SHA:** `c9c6ac21d98068a682d7de4fd01ecd998b0f51fd`
@@ -315,18 +366,5 @@
  ...easeManifestAndRegressionQAVerification.cs.meta |   2 +
  unity/ProjectSettings/ProjectSettings.asset        |   2 +-
  6 files changed, 269 insertions(+), 11 deletions(-)
-```
-
-### `3e767e4` -- feat(ui): MT-208 3D mesh-surface button highlight dots & parallax-free cylinder callouts on Quest 3 Touch Plus
-- **Commit SHA:** `3e767e498f7c29368c1b0876b1534d256d7e0782`
-- **Timestamp:** `2026-12-26T16:20:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- ...lusExactButtonCalloutAlignmentQAVerification.cs | 753 +++++++++++++++++++++
- ...actButtonCalloutAlignmentQAVerification.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 394 ++++++++---
- 4 files changed, 1048 insertions(+), 109 deletions(-)
 ```
 
