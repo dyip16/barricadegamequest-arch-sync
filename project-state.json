@@ -3293,7 +3293,7 @@
     {
       "id": 0,
       "name": "Phase 0: Environment, Repo & Dashboard",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p0-1",
@@ -3469,7 +3469,7 @@
           "id": "p0-3",
           "title": "Create check-env.ps1 and deploy-quests.ps1 (Push-to-All)",
           "agent": "devops",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p0-3a",
@@ -3511,7 +3511,7 @@
               "title": "[bl-217] BL-217 — Fast Zero-Unity Dashboard CLI Verifier (scripts/verify-dashboard.ps1) & docs/MASTER_GDD.md Section 9/9.1 Governance Update (No Unity Gates on Tooling Tickets + Manual-Only Dashboard Sideloading)",
               "timestamp": "2026-12-27",
               "agent": "devops",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -8484,7 +8484,7 @@
       "category": "Tooling",
       "priority": "medium",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-27",
       "notes": "> *Rules: **ZERO UNITY LAUNCHES** (`0` `Unity.exe` invocations, `0` new `.cs` files under `unity/`). Keep `scripts/*.ps1` UTF-8 with BOM + 7-bit ASCII strings and `docs/project-state.json` / `docs/MASTER_GDD.md` UTF-8 without BOM (`\\n` LF), `0` hits on `MT-171` Zero-VR regex and `MT-212` Zero-IP regex, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only.*\n> *Read First (max 4 files):*\n> 1. `docs/MASTER_GDD.md` (Section `9` & Section `9.1` Dual-Agent Governance Contract)\n> 2. `scripts/start-dashboard.ps1`\n> 3. `dashboard/app.js` & `dashboard/index.html`\n> 4. `scripts/sync-gemini-spec.ps1`\n> *Scope & Deliverables:*\n> - **A. Update `docs/MASTER_GDD.md` Section `9` & `9.1` Governance Contract (2 Explicit Operator Rules):**\n>   1. **Proportional Verification Routing (Unity Gates vs. Tooling/Docs CLI Checks):** Clarify in Section `9` (table) and Section `9.1` (Rule 3) that Unity `-batchmode` / Direct3D12 `RunQAGateMTxxx` regression gates and C# `MTxxxQAVerification.cs` scripts apply **strictly** when a ticket modifies Unity assets (`unity/Assets/_Project/**`, `Packages/`, or `ProjectSettings/`). Tickets that ONLY modify `dashboard/*`, `scripts/*`, or `docs/*` must **never** launch `Unity.exe` or add C# QA scripts in `unity/`; they verify directly via `scripts/verify-dashboard.ps1` in `< 5 seconds`.\n>   2. **Manual-Only Dashboard Sideloading Rule:** Clarify in Section `9` and Section `9.1` (Rule 4) that APK build tickets compile and binary-manifest-audit `builds/BoardToDeathMR.apk` on disk ONLY and must **never** automatically run `scripts/deploy-quests.ps1` or `adb install` (headset sideloading is always triggered manually by the operator via the Dashboard).\n> - **B. Create Fast Standalone CLI Verifier `scripts/verify-dashboard.ps1` (`< 5 s`, Zero Unity):**\n>   1. Author `scripts/verify-dashboard.ps1` (UTF-8 with BOM, 7-bit ASCII strings) running in `< 5 seconds`: (a) PowerShell 5.1 `[System.Management.Automation.Language.Parser]::ParseFile(...)` check across all `scripts/*.ps1` (`0` parse errors); (b) `node --check dashboard/app.js` JS syntax check (`0` syntax errors); (c) JSON validity + UTF-8 no-BOM check on `docs/project-state.json` (plus the Zero-VR and Zero-External-IP text regex checks over `dashboard/*`, `docs/MASTER_GDD.md`, and non-backlog `docs/project-state.json` directly in PowerShell/Python so `Unity.exe` never has to open for text checks); and (d) optional `-SmokeHttp` flag probing a temporary localhost port or active `:8080` `/api/console-logs` health response.\n> - **Verification (CLI Only — Zero Unity):** Run `powershell -ExecutionPolicy Bypass -File scripts/verify-dashboard.ps1 -SmokeHttp` (`PASS`, `0` errors), mark `bl-217` `\"done\"` in `docs/project-state.json`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
     }

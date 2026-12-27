@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T10:01:39-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7e40fcca762893f99711417ace841bd14409e814`
+- **Generated:** `2026-12-27T10:05:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a1a21259d33150b1006059856c68525d34fc0168`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a1a2125` -- feat(tooling): BL-217 zero-Unity dashboard CLI verifier and GDD governance update
+- **Commit SHA:** `a1a21259d33150b1006059856c68525d34fc0168`
+- **Timestamp:** `2026-12-27T10:05:46-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md           |  11 +-
+ docs/project-state.json      |   8 +-
+ scripts/verify-dashboard.ps1 | 479 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 489 insertions(+), 9 deletions(-)
+```
 
 ### `7e40fcc` -- chore(backlog): seed BL-217 zero-Unity dashboard CLI verifier and GDD governance update
 - **Commit SHA:** `7e40fcca762893f99711417ace841bd14409e814`
@@ -324,23 +336,5 @@
  docs/project-state.json           | 59 ++++++++++++++++++++++++++++++++++++---
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 56 insertions(+), 5 deletions(-)
-```
-
-### `0bfa722` -- release(mt-206): pass full MT-202..MT-205 regression, bump v0.9.138 & deploy Quest 3S APK
-- **Commit SHA:** `0bfa722ba3347f48042994915cb25fe570626968`
-- **Timestamp:** `2026-12-26T15:10:16-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  14 +-
- .../MT172PureMRFullRegressionQAVerification.cs     |  27 +++-
- ...rizonOSNativeTrackableRecenterQAVerification.cs |   8 +-
- ...BlackoutAndEditMRAlignmentLockQAVerification.cs |   8 +-
- ...nelGrainAndTouchPopupClearanceQAVerification.cs |   8 +-
- ...istantTreesAndFourSidedZombiesQAVerification.cs |   8 +-
- .../MT206FullRegressionAndBudgetQAVerification.cs  | 170 +++++++++++++++++++++
- ...06FullRegressionAndBudgetQAVerification.cs.meta |   2 +
- unity/ProjectSettings/ProjectSettings.asset        |   2 +-
- 9 files changed, 232 insertions(+), 15 deletions(-)
 ```
 
