@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-26T19:01:00-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `244e5ac1b14c478546121ea7c698d000f9263823`
+- **Generated:** `2026-12-26T19:58:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5a0f5c9b48d963656c5aa6c3d5964864d7a6c4bc`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5a0f5c9` -- chore(backlog): seed MT-212 external-IP debranding & plainspeak 47-parameter tunables overhaul
+- **Commit SHA:** `5a0f5c9b48d963656c5aa6c3d5964864d7a6c4bc`
+- **Timestamp:** `2026-12-26T19:58:40-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json           | 25 +++++++++++++++++++++----
+ scripts/sync_backlog_to_phases.py |  2 +-
+ 2 files changed, 22 insertions(+), 5 deletions(-)
+```
 
 ### `244e5ac` -- fix(dashboard): fix PowerShell 5.1 UTF-8 BOM/ASCII parsing & ship 3-column deploy UX + ADB timeouts
 - **Commit SHA:** `244e5ac1b14c478546121ea7c698d000f9263823`
@@ -316,16 +327,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  54 +-
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 118 +++-
  11 files changed, 1146 insertions(+), 89 deletions(-)
-```
-
-### `fbf06fd` -- chore(backlog): seed MT-196..MT-199 playtest fixes (visible belt lock, glowing drop sphere, ceiling/window vista, auto Quest Mesh & Play, v0.9.136)
-- **Commit SHA:** `fbf06fd616731d60da0816dec2488e33718f8d2c`
-- **Timestamp:** `2026-12-26T10:41:40-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 80 ++++++++++++++++++++++++++++++++++++---
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 75 insertions(+), 7 deletions(-)
 ```
 

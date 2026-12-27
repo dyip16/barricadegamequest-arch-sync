@@ -3288,7 +3288,7 @@
     {
       "id": 0,
       "name": "Phase 0: Environment, Repo & Dashboard",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p0-1",
@@ -3464,7 +3464,7 @@
           "id": "p0-3",
           "title": "Create check-env.ps1 and deploy-quests.ps1 (Push-to-All)",
           "agent": "devops",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p0-3a",
@@ -3486,6 +3486,13 @@
               "timestamp": "2026-12-24 23:46",
               "agent": "devops",
               "status": "done"
+            },
+            {
+              "id": "bl-212",
+              "title": "[bl-212] MT-212 — Complete External-IP Debranding Across Code, GDD & Dashboard + Plainspeak 47-Parameter Live Gameplay Tunables Overhaul",
+              "timestamp": "2026-12-26",
+              "agent": "devops",
+              "status": "todo"
             }
           ]
         },
@@ -8378,6 +8385,16 @@
       "status": "todo",
       "createdAt": "2026-12-26",
       "notes": "> *Rules: Wait for any external `Unity.exe` lock to clear before running. Read all files in **Read First** before editing (`0` abbreviations, keep `OculusQuestFeature Android == 0`, `com.unity.xr.meta-openxr == 2.1.1`, `stripEngineCode == false`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 4 files):*\n> 1. `unity/Assets/_Project/Editor/MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification.cs`\n> 2. `unity/Assets/_Project/Editor/MT209BoundarylessReleaseManifestAndRegressionQAVerification.cs`\n> 3. `unity/Assets/_Project/Editor/QuestBudgetAuditor.cs`\n> 4. `unity/Assets/_Project/Editor/QuestProjectConfigurator.cs`\n> *Scope & Deliverables:*\n> - **A. Combined Single-Process Direct3D12 Regression & Budget Gate:** Run `RunQAGateMT210()`, `MT179VistaClearanceZombieClipAndHollowOccludersQAVerification.RunQAGateMT179()`, `MT158PortalExteriorVistasAndFogQAVerification.RunQAGateMT158()`, `MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification.RunQAGateMT207()`, `MT208TouchPlusExactButtonCalloutAlignmentQAVerification.RunQAGateMT208()`, `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()`, and `QuestBudgetAuditor.RunQuestBudgetAudit()` in a clean Direct3D12 batch with explicit exit.\n> - **B. Build `v0.9.140` APK, Verify Packaged Binary Manifest & Wireless ADB Deploy:** Bump `appVersion` in `docs/project-state.json` and `ProjectSettings.asset` (`bundleVersion`) to `0.9.140`, compile `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\BoardToDeathMR.apk` via `QuestProjectConfigurator.BuildQuestApk()`, verify via Android SDK `apkanalyzer.bat manifest print` / `aapt2` that `com.oculus.feature.BOUNDARYLESS_APP` (`required=true`), `PASSTHROUGH`, `USE_SCENE`, and `USE_ANCHOR_API` are intact in the compiled APK (`0` `CONTEXTUAL_BOUNDARYLESS_APP`), and deploy via `scripts/deploy-quests.ps1` if `192.168.1.214` / `192.168.1.216` / `192.168.1.218` are reachable over ADB.\n> - **C. Clean-Tree Sync:** Run `python scripts/sync_backlog_to_phases.py`, verify `git status --porcelain` has `0` dirty files after commit, push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-212",
+      "title": "#### `MT-212` — Complete External-IP Debranding Across Code, GDD & Dashboard + Plainspeak `47`-Parameter Live Gameplay Tunables Overhaul `[Dashboard, Docs & Core C# AI]`",
+      "category": "Tooling",
+      "priority": "high",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-26",
+      "notes": "> *Rules: Read all files in **Read First** before editing (`0` abbreviations, `<= 1` `MonoBehaviour` per `.cs` file, `0` APK build required in `bl-212`, keep `docs/project-state.json` UTF-8 without BOM and `scripts/*.ps1` UTF-8 with BOM / 7-bit ASCII strings, preserve `0` hits on `MT-171` Zero-VR regex `\\b(VR|Full-VR|PCVR|SteamVR|Valve\\s*Index|Knuckles)\\b` across `dashboard/*`, `docs/MASTER_GDD.md`, and non-backlog `docs/project-state.json`, never touch `E:\\Hunyuan3D`, obey `.agent/rules/windows-report-links.md` with plain backticked Windows paths only).*\n> *Read First (max 8 files):*\n> 1. `dashboard/index.html`, `dashboard/app.js`, & `dashboard/styles.css` (Live Gameplay Tunables page & cards)\n> 2. `scripts/start-dashboard.ps1` (tunables POST/save endpoint & schema handling)\n> 3. `unity/Assets/_Project/Editor/DashboardTunableWatcher.cs` & `MT171DashboardPureMRCleanupQAVerification.cs`\n> 4. `unity/Assets/_Project/Scripts/Gameplay/MultiHandPhysicsGrab.cs` & `HardeningBatchGQAVerification.cs` & `BreakableFurniturePrefabBuilder.cs`\n> 5. `unity/Assets/_Project/Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs`\n> 6. `unity/Assets/_Project/Scripts/Core/GameTunablesConfig.cs`\n> 7. `unity/Assets/_Project/Scenes/DevRoom.unity` & `DevRoomSceneBuilder.cs` (`MuseumExhibit` placard for `Squirts`)\n> 8. `docs/MASTER_GDD.md` & `docs/project-state.json`\n> *Scope & Deliverables:*\n> - **A. Approved Option-A External-IP Purge Across C# Identifiers/Headers, `project-state.json`, `DevRoom.unity`, Dashboard & `docs/MASTER_GDD.md`:**\n>   1. **Row 1A-1C (`tunables` JSON keys + `DashboardTunableWatcher.cs` + `dashboard/*` + `scripts/start-dashboard.ps1`):** Rename `boneworksCriticalDampingRatio` -> **`heavyGripDampingRatio`** (UI title: `Grip Swing Damping`), `boneworksHandheldFreqRad` -> **`oneHandGripSnapFreqRad`** (UI title: `1-Hand Grip Tracking Speed`), and `boneworksTwoHandedFreqRad` -> **`twoHandGripSnapFreqRad`** (UI title: `2-Hand Grip Tracking Speed`), keeping exact values (`1.05`, `62`, `74`) and updating all readers/writers in lockstep.\n>   2. **Row 1D (`MultiHandPhysicsGrab.cs` + all Editor/QA callers including `BreakableFurniturePrefabBuilder.cs` & `HardeningBatchGQAVerification.cs`):** Rename `ApplyCanonicalBoneworksGripDefaults()` -> **`ApplyTactilePhysicsGripDefaults()`**, and replace `Boneworks Critically Damped...` `[Header]` strings/comments/docs with **`Tactile Mass-Weighted Physics Grip`** (`[Header(\"Leverage & Grip Strength (Tactile Mass-Weighted Physics Grip)\")]` and `[Header(\"Tactile Mass-Weighted Handheld Tracking (<= 4.5 kg)\")]`).\n>   3. **Row 2A (`WeaponDefinitionSO.cs`, `docs/MASTER_GDD.md`, `project-state.json`):** Replace `[Header(\"Alyx-Style Anchor Calibration (Local Space)\")]` with **`[Header(\"Natural Wrist-Aim Calibration (Local Space)\")]`** and `Half-Life: Alyx-Style Held Weapon` with **`Coaxial Palm-Aim Ergonomics`**.\n>   4. **Row 2B:** Replace `Gravity-Glove` / `Gravity Gloves` across `docs/MASTER_GDD.md`, `docs/project-state.json` (`phases` & `backlog`), and C# comments/UI strings with **`Tele-Snatch`**.\n>   5. **Row 3:** Replace `H3VR / Half-Life: Alyx Drop-In-Sphere Waist Holstering` across `docs/MASTER_GDD.md` and `docs/project-state.json` with **`Proximity-Snap Waist Belt Holstering`**.\n>   6. **Row 4A & 4B (`docs/MASTER_GDD.md` including Section `9` & `9.1` Rule 3, `MRNativeSpaceSetupController.cs` comments, `docs/project-state.json`):** Replace `*Spatial Ops* World-Zero XROrigin inverse recenter` with **`World-Zero Room-Anchor Recenter`**, and replace `*Spatial Zombies* 3-Choice Native Mesh Flow` with **`One-Pass Quest Mesh Playspace Flow`**.\n>   7. **Row 5 (`GameTunablesConfig.cs`, `DevRoom.unity` `MuseumExhibit` + `DevRoomSceneBuilder.cs`, `docs/project-state.json` `zombies` & `assets`, `dashboard/*`, `docs/MASTER_GDD.md`):** Replace `Squirts (Mini Face-Hugger)` and `[Header(\"Mini Zombie (Face-Hugger)\")]` with **`Squirts (Mini Face-Latcher)`** and **`[Header(\"Mini Zombie (Face-Latcher)\")]`**.\n>   8. **Row 6 (Full-Repo Third-Party Franchise Sweep):** Sweep `docs/MASTER_GDD.md`, `docs/*.md`, `docs/project-state.json` (`phases`, `tunables`, `zombies`, `assets`, and `backlog` items `bl-1`..`bl-211`), `dashboard/*`, and `unity/Assets/_Project/**` (comments, tooltips, headers, UI labels) and replace any remaining third-party franchise names (*Call of Duty*, *CoD*, *Drop Dead*, *The Cabin*, *Home Invasion*, *Left 4 Dead*, *L4D*, *Plants vs. Zombies*, *Boneworks*, *Bonelab*, *Half-Life*, *Alyx*, *Russells*, *H3VR*, *Spatial Ops*, *Spatial Zombies*, *Face-Hugger*) with generic genre terms (*wave-based barricade survival*, *whole-home Mixed Reality siege defense*, *special zombie archetypes*).\n> - **B. Plainspeak Clarity Overhaul on the Dashboard 'Live Gameplay Tunables' Page (`dashboard/index.html`, `dashboard/app.js`, `dashboard/styles.css`):**\n>   1. Organize all **`47` parameters** in `docs/project-state.json[\"tunables\"]` into **`7` clear, plain-English category cards**: (1) *Round Timers, Co-Op & Economy* (`9` tunables), (2) *Planks, Nails & Furniture Durability* (`12` tunables), (3) *Player Grip Physics & Carry Strength* (`5` tunables including `heavyGripDampingRatio`, `oneHandGripSnapFreqRad`, `twoHandGripSnapFreqRad`), (4) *Weapons, Ammo & Toolbelt* (`7` tunables), (5) *Zombie Movement Speeds* (`5` tunables), (6) *Zombie Attacks, Wave Pacing & Special Hazards* (`7` tunables), and (7) *Mixed Reality Room & Co-Op Safety* (`2` tunables).\n>   2. Give **every single one of the `47` controls**: (a) a plain-English title + unit badge (`sec`, `in`, `lbs`, `ft/s`, `HP`, `%`, `x`), (b) live **Imperial `ft/s` readout** next to any internal `m/s` zombie speed slider (`1 m/s = 3.28084 ft/s`, e.g., `0.42 m/s -> 1.38 ft/s`) and `%` readout for `0.02 -> 2%` drop chances, (c) a specific **What It Changes** description naming the exact zombie, board tier, furniture piece, belt timer, or physics behavior affected, (d) a **Raise / Lower Effect** one-liner explaining what raising vs. lowering the value feels like in playtesting, and (e) a clickable **`[Default: X]`** per-parameter reset badge alongside `Save Tunables` (remember: never use the bare word `VR` in Dashboard HTML/JS so `MT-171` stays at `0` hits).\n> - **C. New Automated QA Gate (`MT-212`):** Create `Assets/_Project/Editor/MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification.cs` (`RunQAGateMT212()`) verifying: (1) `0` case-insensitive regex hits for `boneworks|bonelab|alyx|half[- ]?life|gravity[- ]?glove|\\bh3vr\\b|spatial\\s+ops|spatial\\s+zombies|face[- ]?hugger|call\\s+of\\s+duty|drop\\s+dead|left\\s+4\\s+dead` across `docs/MASTER_GDD.md`, `docs/project-state.json` (excluding `bl-212`'s own spec note), `dashboard/index.html`, `dashboard/app.js`, `unity/Assets/_Project/Scripts/**`, `unity/Assets/_Project/Scenes/DevRoom.unity`, and `unity/Assets/_Project/Editor/**` (excluding `MT212*.cs`); (2) all `47` keys in `docs/project-state.json[\"tunables\"]` (including `heavyGripDampingRatio`, `oneHandGripSnapFreqRad`, `twoHandGripSnapFreqRad` and `0` `boneworks*` keys) have non-empty plain-English title, specific gameplay description, unit/Imperial conversion metadata, and default value wired in `dashboard/app.js` / `dashboard/index.html` and round-trip cleanly into Unity via `DashboardTunableWatcher.ForceSyncAllFromProjectState()`; and (3) `powershell.exe` 5.1 AST parser still reports `0` parse errors on `scripts/*.ps1`.\n> *Mandatory Regression Gates (Direct3D12, NO `-nographics`, explicit `-quit`):* `RunQAGateMT212()`, `MT171DashboardPureMRCleanupQAVerification.RunQAGateMT171()`, `DashboardTunableWatcher.RunQAGateMT130()`, `HardeningBatchGQAVerification` (`HB-G6`/`HB-G7`), and `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110()`. Run `python scripts/sync_backlog_to_phases.py`, commit cleanly (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
     }
   ],
   "sfxStudio": {
@@ -12269,9 +12286,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-26 18:56:59"
+      "lastScannedAt": "2026-12-26 19:38:22"
     },
-    "lastScannedAt": "2026-12-26 18:56:59"
+    "lastScannedAt": "2026-12-26 19:38:22"
   },
   "musicManager": {
     "catalog": [
