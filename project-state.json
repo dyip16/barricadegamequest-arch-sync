@@ -5305,7 +5305,7 @@
               "title": "[bl-226] MT-226 — Quest 3S Playtest Spatial & UI Fixes: 0.67x Z-Token Kiosk & Mirror, Middle-Wall & Giant-Furniture Depth Occlusion, Zero-Duplicate Origin-Reset Crates & Crisp 4–6 ft Pod/Controller Fonts",
               "timestamp": "2026-12-27",
               "agent": "supervisor",
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "bl-227",
@@ -8651,10 +8651,10 @@
       "owner": "xr-net",
       "priority": "high",
       "effort": "large",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-27",
-      "completedAt": "",
-      "notes": "> *Quest 3S Playtest Spatial, Occlusion, Stability & Readability Fixes:*\n> - **(A) `0.67x` Kiosk & Mirror Scaling:** Uniformly scale `ZToken_Unlock_Kiosk` and `Shared_FullBody_Mirror` to `0.67x` along with matching `MRPlayspaceStationPlanner` half-widths; keep mirror feet firmly planted on the floor and kiosk height soffit-safe.\n> - **(B) Middle-Wall & Giant-Furniture Depth Occlusion:** Emit `RGBA(0,0,0,0)` `MRPassthroughDepthOccluder` (`Queue = 1980`, `ZWrite On`) on all interior dividing walls (`VRInteriorWallSegment` and interior `WallFace` planes) and preserve large/wall-abutting `ARBoundingBox` furniture dividers (`< 75%` room floor area).\n> - **(C) Zero-Duplicate Origin-Reset Crates:** Key the `ARBoundingBox` obstacle map by `TrackableId`, freeze `TryHotRefreshLiveScannedObstacles` post-setup and across `trackingOriginUpdated` / post-recenter settle, and purge any saved duplicate shifted boxes.\n> - **(D) Crisp `4–6 ft` Pod & Controller Fonts:** Set `fontSize` `96..128`, `anisoLevel 8`, `0` texel-smear outline blur, and `~1.75x` physical letter cap-height (`>= 0.80–1.05 in`) on Host/Guest Pods and `META QUEST 3 TOUCH` callouts."
+      "completedAt": "2026-12-27",
+      "notes": "> *Quest 3S Playtest Spatial, Occlusion, Stability & Readability Fixes (`4/4` Direct3D12 QA Gates Green, `0` Auto-APK):*\n> - **(A) `0.67x` Kiosk & Grounded Mirror:** Scaled `ZToken_Unlock_Kiosk` and `Shared_FullBody_Mirror` uniformly to `0.67x` (`KioskBaseHalfWidthMeters = 0.64 m`, `MirrorBaseHalfWidthMeters = 0.47 m`, `FloorCircleMirrorOffsetMeters = 0.95 m`), planted mirror stand feet & bottom beam flush on `floorY` (`0.0000 m` delta), and set kiosk center at `1.34 m` (`topY = 1.928 m < 2.13 m` `7.0 ft` basement ceiling).\n> - **(B) Middle-Wall & Giant-Furniture Depth Occlusion:** Added `RoomAnchorProfile.interiorWalls` (`MRInteriorWallData`) extracted from interior `WallFace` planes, emitting watertight 6-face closed-slab `RGBA(0,0,0,0)` `MRPassthroughDepthOccluder` (`Queue = 1980`, `ZWrite On`) + solid `BoxCollider`s with exact `PortalCutoutSpan` openings, while preserving all tall/long/wall-abutting `ARBoundingBox` furniture items (`<= 75%` mapped floor area) as opaque `Queue = 2000` Immovable Heavy Game Crates.\n> - **(C) Zero-Duplicate Origin-Reset Crates & Profile Sanitizer:** Added `TrackableId` identity keying (`_trackableIdToObstacleIndex`, `runtimeSourceTrackableId`, `sourceTrackableKey`), locked live `ARBoundingBoxManager.trackablesChanged` hot-refresh post-setup and across `IsPostRecenterSettleActive` + `2.5 s` post-realign windows (`0` duplicates, `0.0000 in` drift across 5 `+135/-165 deg` Origin Resets), and added `SanitizeDuplicateAndDegenerateObstacles()` on profile load/save.\n> - **(D) Crisp `4–6 ft` Pod & Controller Fonts:** Defaulted `Occluded3DText.shader` `_OutlineThickness` & `_DropShadowOffset` to `0.0` with derivative coverage AA, enforced `fontSize` `96..120` + `FilterMode.Trilinear` (`anisoLevel = 8`), boosted Pod & `META QUEST 3 TOUCH` cap-heights to `>= 0.0207 m` (`>= 0.82 in`), and batched static Pod/Diagram frames (`73 < 120` renderers).\n> - **Direct3D12 Verification:** `RunQAGateMT226` (`4/4 PASS`), `RunQAGateMT220` (`7/7 PASS`), `RunQAGateMT200` (`3/3 PASS`), and `RunQAGateMT184` (`4/4 PASS`)."
     },
     {
       "id": "bl-227",
@@ -12558,9 +12558,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-27 19:02:42"
+      "lastScannedAt": "2026-12-27 20:12:47"
     },
-    "lastScannedAt": "2026-12-27 19:02:42"
+    "lastScannedAt": "2026-12-27 20:12:47"
   },
   "musicManager": {
     "catalog": [

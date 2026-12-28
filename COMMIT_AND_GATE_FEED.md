@@ -1,25 +1,43 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T20:11:26-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0d1d653a704c5583b3b3cfc5ce4524776ec6a21f`
+- **Generated:** `2026-12-27T21:04:25-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `91e4f4e5b9bd7ebb667b42a24ebe7f3e3353e2ca`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/chaos-catalog.json
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M unity/Assets/_Project/Editor/MainGameplaySceneBuilder.cs
- M unity/Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs
- M unity/Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs
- M unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs
- M unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs
- M unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs
- M unity/Assets/_Project/Scripts/XR/RoomProfilePersistence.cs
- M unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs
- M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `91e4f4e` -- feat(xr,ui): MT-226 0.67x kiosk/mirror, middle-wall occlusion, zero-dup reset crates & crisp 4-6ft pod fonts (bl-226)
+- **Commit SHA:** `91e4f4e5b9bd7ebb667b42a24ebe7f3e3353e2ca`
+- **Timestamp:** `2026-12-27T21:04:21-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |    12 +-
+ .../Art/Materials/Mat_Occluded3DText_Display.mat   |     4 +-
+ .../Art/Materials/Mat_Occluded3DText_UI.mat        |     4 +-
+ .../_Project/Art/Shaders/Occluded3DText.shader     |    29 +-
+ ...oskScaleMiddleWallResetAndFontQAVerification.cs |  1277 ++
+ ...aleMiddleWallResetAndFontQAVerification.cs.meta |     2 +
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |    23 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    | 19158 +++++++++----------
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    54 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   407 +-
+ .../Gameplay/LobbyInteractivePanelsController.cs   |    81 +-
+ .../Gameplay/SessionLaunchGateController.cs        |    56 +-
+ .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |    18 +-
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        |    27 +-
+ .../XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs  |     4 +
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   539 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   597 +-
+ .../_Project/Scripts/XR/RoomProfilePersistence.cs  |   368 +
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |    79 +-
+ .../_Project/Scripts/XR/World3DPushButton.cs       |     4 +-
+ 20 files changed, 12752 insertions(+), 9991 deletions(-)
+```
 
 ### `0d1d653` -- chore(backlog): refine bl-225 notes and align category
 - **Commit SHA:** `0d1d653a704c5583b3b3cfc5ce4524776ec6a21f`
@@ -350,19 +368,5 @@
  docs/project-state.json           | 44 ++++++++++++++++++++++++++++++++++-----
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 40 insertions(+), 6 deletions(-)
-```
-
-### `68025c0` -- feat(release): complete MT-211 combined regression, binary manifest audit & v0.9.140 Quest APK
-- **Commit SHA:** `68025c0afa7463d45c1dc2a0b273d5adae5793aa`
-- **Timestamp:** `2026-12-26T22:52:15-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   6 +-
- .../MT172PureMRFullRegressionQAVerification.cs     |  15 +-
- ...essionManifestAndReleaseDeployQAVerification.cs | 308 +++++++++++++++++++++
- ...nManifestAndReleaseDeployQAVerification.cs.meta |   2 +
- unity/ProjectSettings/ProjectSettings.asset        |   2 +-
- 5 files changed, 326 insertions(+), 7 deletions(-)
 ```
 
