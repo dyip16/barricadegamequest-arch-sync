@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T21:04:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `91e4f4e5b9bd7ebb667b42a24ebe7f3e3353e2ca`
+- **Generated:** `2026-12-27T21:50:56-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `5ca4cb959cbeee341b1b9420a8f26bbd55632452`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,29 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `5ca4cb9` -- MT-225 (bl-225): Fast incremental LZ4/Vulkan-only Quest APK build pipeline, dead-package purge & Dashboard clean-cache toggle
+- **Commit SHA:** `5ca4cb959cbeee341b1b9420a8f26bbd55632452`
+- **Timestamp:** `2026-12-27T21:50:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |  20 ++-
+ dashboard/index.html                               |  11 +-
+ docs/project-state.json                            |  12 +-
+ scripts/start-dashboard.ps1                        |  75 +++++++++--
+ .../MT110QuestLevel0SerializationQAVerification.cs |  35 +++++
+ ...tIncrementalQuestBuildPipelineQAVerification.cs | 146 +++++++++++++++++++++
+ ...ementalQuestBuildPipelineQAVerification.cs.meta |   2 +
+ .../_Project/Editor/QuestProjectConfigurator.cs    |  96 +++++++++++++-
+ .../Scripts/Testing/DevRoomPlayerCosmeticRig.cs    |  10 ++
+ .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |  17 ++-
+ unity/Packages/manifest.json                       |   5 -
+ unity/Packages/packages-lock.json                  |  77 -----------
+ unity/ProjectSettings/EditorBuildSettings.asset    |   1 -
+ unity/ProjectSettings/ProjectSettings.asset        |   6 +-
+ 14 files changed, 389 insertions(+), 124 deletions(-)
+```
 
 ### `91e4f4e` -- feat(xr,ui): MT-226 0.67x kiosk/mirror, middle-wall occlusion, zero-dup reset crates & crisp 4-6ft pod fonts (bl-226)
 - **Commit SHA:** `91e4f4e5b9bd7ebb667b42a24ebe7f3e3353e2ca`
@@ -357,16 +380,5 @@
  .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   5 +
  .../_Project/Scripts/Core/GameTunablesConfig.cs    |   7 +-
  15 files changed, 1287 insertions(+), 61 deletions(-)
-```
-
-### `2c821bc` -- chore(backlog): seed MT-214 zombie accel/turn-boost/hit-stop & MT-215 v0.9.141 release
-- **Commit SHA:** `2c821bcbf2a253426c1d8c77cc058c0bb19cf7db`
-- **Timestamp:** `2026-12-27T09:15:34-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 44 ++++++++++++++++++++++++++++++++++-----
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 40 insertions(+), 6 deletions(-)
 ```
 

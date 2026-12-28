@@ -5298,7 +5298,7 @@
               "title": "[bl-225] MT-225 — Fast Incremental LZ4 / Vulkan-Only Quest APK Build Pipeline, IL2CPP Release + OptimizeSize, Dead-Package Purge & Dashboard [Clean Cache] Toggle",
               "timestamp": "2026-12-27",
               "agent": "supervisor",
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "bl-226",
@@ -8639,10 +8639,10 @@
       "owner": "devops",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-27",
-      "completedAt": "",
-      "notes": "> *Token-Lean Build Pipeline Optimization (`0` auto-sideloading, `0` unrequested APK rebuilds):*\n> - **`QuestProjectConfigurator.cs`:** Default `BuildQuestApk()` to incremental Bee/IL2CPP cache reuse with `BuildOptions.CompressWithLz4` (moving `BuildOptions.CleanBuildCache` behind an explicit `BuildQuestApkCleanCache()` / `-cleanBuildCache` opt-in). Run lightweight `MT-110` serialization check pre-build, lock Android Graphics API strictly to Vulkan-only (`autoGraphicsAPIs = false`, `0` `OpenGLES3`), lock `IL2CPP` `ARM64` + `Il2CppCompilerConfiguration.Release` + `Il2CppCodeGeneration.OptimizeSize`, keep active build target on Android, and emit per-stage elapsed timestamps.\n> - **`unity\\Packages\\manifest.json`:** Remove 5 unreferenced heavy packages (`com.unity.ai.inference`, `com.unity.ai.assistant`, `com.unity.visualscripting`, `com.unity.collab-proxy`, `com.unity.multiplayer.center`).\n> - **`scripts\\start-dashboard.ps1` + `dashboard\\index.html` + `dashboard\\app.js`:** Remove `-nographics` from `POST /api/builds/run`, add an optional `[ ] Force Clean Cache Rebuild` checkbox (default unchecked = fast incremental), and surface stage timing lines in the Dashboard build drawer."
+      "completedAt": "2026-12-27",
+      "notes": "> *Completed `2026-12-27` (Token-Lean Protocol, `0` APK compile, `0` auto-sideloading, `0` new `MonoBehaviour`s):*\n> - **`QuestProjectConfigurator.cs` & `MT110QuestLevel0SerializationQAVerification.cs`:** Defaulted `BuildQuestApk()` to fast incremental Bee/IL2CPP cache reuse with `BuildOptions.CompressWithLz4` via `ResolveQuestBuildOptions(bool)` while moving `BuildOptions.CleanBuildCache` behind explicit `BuildQuestApkCleanCache()` and `-cleanBuildCache` opt-in; added lightweight pre-build `MT-110` serialization check (`RunLightweightPreBuildSerializationCheck`), locked Android Graphics API strictly to Vulkan-only (`autoGraphicsAPIs = false`, `0` `OpenGLES3`), locked `IL2CPP` `ARM64` + `Il2CppCompilerConfiguration.Release` + `Il2CppCodeGeneration.OptimizeSize`, kept active build target on Android, pruned dangling `EditorBuildSettings` config objects (`com.unity.dt.app-ui`), and emitted `[Stage 0/5]..[Stage 5/5]` elapsed timestamps.\n> - **`unity\\Packages\\manifest.json`:** Purged 5 unreferenced heavy packages (`com.unity.ai.inference`, `com.unity.ai.assistant`, `com.unity.visualscripting`, `com.unity.collab-proxy`, `com.unity.multiplayer.center`) and refreshed `packages-lock.json`.\n> - **`scripts\\start-dashboard.ps1` + `dashboard\\index.html` + `dashboard\\app.js`:** Removed `-nographics` from `POST /api/builds/run` (`Start-BackgroundReleaseBuild`), added optional unchecked-by-default `[ ] Force Clean Cache Rebuild` (`#chk-build-clean-cache`) toggle wired to `cleanCache` / `BuildQuestApkCleanCache`, and surfaced extracted `[Stage 0/5..5/5]` timing lines in `#build-stage-timings` inside the Dashboard build drawer.\n> - **Suite 9 Hygiene & Verification (`18/18` PASSED):** Inverted `LobbyMirrorCalibrationStation.cs` -> `DevRoomPlayerCosmeticRig.cs` via `OnMirrorOnlyMeshesVisibilityChanged` (`0` production `Testing` imports). `RunQAGateMT225` (`4/4 PASS`), `RunQAGateMT110` (`4/4 PASS`), `RunSuite9ArchitectureAndPerformanceGuard` (`6/6 PASS`, `-buildTarget Android`), and `scripts/verify-dashboard.ps1 -SmokeHttp` (`4/4 PASS`) all green."
     },
     {
       "id": "bl-226",
@@ -12558,9 +12558,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-27 20:12:47"
+      "lastScannedAt": "2026-12-27 21:10:17"
     },
-    "lastScannedAt": "2026-12-27 20:12:47"
+    "lastScannedAt": "2026-12-27 21:10:17"
   },
   "musicManager": {
     "catalog": [

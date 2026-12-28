@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `91e4f4e5b9bd7ebb667b42a24ebe7f3e3353e2ca`
-> - **Generated Timestamp:** `2026-12-27T21:04:25-05:00`
+> - **Parent Private Commit:** `5ca4cb959cbeee341b1b9420a8f26bbd55632452`
+> - **Generated Timestamp:** `2026-12-27T21:50:56-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -36,21 +36,16 @@ m_EditorVersionWithRevision: 6000.3.30f1 (2fdaaa454674)
   ],
   "dependencies": {
     "com.meta.xr.sdk.audio": "209.0.0",
-    "com.unity.ai.assistant": "2.23.0-pre.2",
-    "com.unity.ai.inference": "2.6.1",
     "com.unity.ai.navigation": "2.0.17",
-    "com.unity.collab-proxy": "2.14.0",
     "com.unity.ide.rider": "3.1.0",
     "com.unity.ide.visualstudio": "2.0.26",
     "com.unity.inputsystem": "1.20.1",
-    "com.unity.multiplayer.center": "1.0.1",
     "com.unity.netcode.gameobjects": "2.2.0",
     "com.unity.render-pipelines.universal": "17.3.0",
     "com.unity.test-framework": "1.6.0",
     "com.unity.timeline": "1.8.13",
     "com.unity.transport": "2.4.0",
     "com.unity.ugui": "2.0.0",
-    "com.unity.visualscripting": "1.9.13",
     "com.unity.xr.arfoundation": "6.0.5",
     "com.unity.xr.hands": "1.5.0",
     "com.unity.xr.interaction.toolkit": "3.0.7",
@@ -111,7 +106,6 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/DevRoom.unity
     guid: 32d72eda225f17a4fa9f7fd0e0a475b1
   m_configObjects:
-    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: b12dca8b69eb49f4387f32151e88287c, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 98e6db43b9018b14999fd38ef5b354db, type: 2}
@@ -289,7 +283,7 @@ EditorBuildSettings:
 
 ### 2.2 Cross-Script Dependency, Event Bus & QA Gate Blast-Radius Index
 
-> **Architect Usage Guide:** Zero-source static call/type/event index across `120` runtime scripts and `149` automated QA verification modules. Before modifying any runtime script, check **Inbound Runtime Callers**, **Referenced Editor Builders**, **Shared-State Touchpoints**, and **Covered By QA Gates** to fence ticket blast radius and select exact regression gates.
+> **Architect Usage Guide:** Zero-source static call/type/event index across `120` runtime scripts and `150` automated QA verification modules. Before modifying any runtime script, check **Inbound Runtime Callers**, **Referenced Editor Builders**, **Shared-State Touchpoints**, and **Covered By QA Gates** to fence ticket blast radius and select exact regression gates.
 
 #### 2.2.1 Runtime Script Blast-Radius & QA Coverage Matrix (`120` Runtime Scripts)
 | Runtime Script | Subsystem | Outbound Runtime Deps | Inbound Runtime Callers | Shared-State Touchpoints | Covered By QA Gates |
@@ -371,7 +365,7 @@ EditorBuildSettings:
 | `DevRoomCosmeticsMirror` | `Testing` | `DevRoomPlayerCosmeticRig`, `DevRoomWorldButton`, `LobbyMirrorCalibrationStation`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem` | `DevRoomFloatingPanel`; Builders: `DevRoomSceneBuilder` | `CameraClearOrPassthrough` | `MT-21` |
 | `DevRoomFloatingPanel` | `Testing` | `AccessibilitySettingsManager`, `ComicAudioManager`, `DesktopFpsSimulator`, `DevRoomCosmeticsMirror`, `DevRoomPlayerCosmeticRig`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevRoomUsableShopStation`, `DevRoomWorldButton`, `DevZombieDummy`, `MultiHandPhysicsGrab`, `PlayerProfilePersistence`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWeaponInstance` | _(root/entry)_; Builders: `DevRoomSceneBuilder` | `XROrigin` | _(indirect/Chaos)_ |
 | `DevRoomPedestalSoundButton` | `Testing` | `ComicAudioManager`, `CrossPlatformVRInput`, `DevRoomWorldButton`, `MuseumExhibit`, `RuntimeMaterialCache`, `VRHandGrabber` | `DesktopFpsSimulator`; Builders: `DevRoomSceneBuilder` | _(local)_ | _(indirect/Chaos)_ |
-| `DevRoomPlayerCosmeticRig` | `Testing` | `ComicAudioManager`, `PlayerProfilePersistence`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRHandPoseBlender`, `VRWaistToolbeltHolsterSystem` | `DevRoomCosmeticsMirror`, `DevRoomFloatingPanel`, `DevRoomUsableProp`, `DevRoomUsableShopStation`, `LobbyMirrorCalibrationStation`; Builders: `DevRoomPlayModeSelector`, `DevRoomSceneBuilder` | _(local)_ | _(indirect/Chaos)_ |
+| `DevRoomPlayerCosmeticRig` | `Testing` | `ComicAudioManager`, `LobbyMirrorCalibrationStation`, `PlayerProfilePersistence`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRHandPoseBlender`, `VRWaistToolbeltHolsterSystem` | `DevRoomCosmeticsMirror`, `DevRoomFloatingPanel`, `DevRoomUsableProp`, `DevRoomUsableShopStation`; Builders: `DevRoomPlayModeSelector`, `DevRoomSceneBuilder` | _(local)_ | _(indirect/Chaos)_ |
 | `DevRoomSpawnerPanel` | `Testing` | `AccessibilitySettingsManager`, `DevZombieDummy`, `FlammableSurface`, `FurnitureDropCrate`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailableObject`, `RuntimeMaterialCache`, `ZombiePhysicalHitController` | `DesktopFpsSimulator`, `DevRoomFloatingPanel`; Builders: `DevRoomSceneBuilder` | _(local)_ | _(indirect/Chaos)_ |
 | `DevRoomUsableAssetFactory` | `Testing` | `ComicAudioManager`, `DevRoomUsableProp`, `DevRoomUsableShopStation`, `DevZombieDummy`, `FireExtinguisherTool`, `FlammableSurface`, `FurnitureDropCrate`, `InteractiveStationReactiveAnimator`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailableObject`, `VRHolsterableItem`, `VRWeaponInstance`, `WeaponDefinitionSO`, `ZTokenCoinDrop`, `ZombieEyeGazeTracker`, `ZombiePhysicalHitController` | `DevRoomFloatingPanel`, `DevRoomUsableShopStation`; Builders: `DevRoomSceneBuilder` | _(local)_ | _(indirect/Chaos)_ |
 | `DevRoomUsableProp` | `Testing` | `ComicAudioManager`, `DevRoomPlayerCosmeticRig`, `DevRoomUsableShopStation`, `FlammableSurface`, `InteractiveStationReactiveAnimator`, `VRHapticsManager`, `WeaponDefinitionSO` | `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`; Builders: `WeaponDefinitionAssetGenerator` | `RenderSettingsGlobal` | _(indirect/Chaos)_ |
@@ -388,7 +382,7 @@ EditorBuildSettings:
 | `DevRoomVRPointerInteractor` | `XR` | `CoLocatedPlayerRig`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DevRoomWorldButton`, `MRNativeSpaceSetupController`, `MultiHandPhysicsGrab`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `WaveManager`, `World3DPushButton` | `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `VRHandGrabber`; Builders: `XROriginSceneHelper` | `XROrigin`, `PointerBeam(LineRenderer)`, `PhysicsQueriesOrLayers` | `MT-117`, `MT-131`, `MT-133`, `MT-149`, `MT-150`, `MT-154`, `MT-176`, `MT-185`, `MT-187`, `MT-188` |
 | `DevRoomWorldButton` | `XR` | `ComicAudioManager`, `VRHandGrabber`, `World3DPushButton` | `DesktopFpsSimulator`, `DevRoomCosmeticsMirror`, `DevRoomFloatingPanel`, `DevRoomPedestalSoundButton`, `DevRoomUsableShopStation`, `DevRoomVRPointerInteractor`, `HeadClipFadeBlocker`, `LobbyInteractivePanelsController`, `MainGameplayMatchController`, `World3DPushButton`; Builders: `DevRoomSceneBuilder` | _(local)_ | `MT-21` |
 | `HeadClipFadeBlocker` | `XR` | `ComicAudioManager`, `DevRoomWorldButton`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `NailableObject`, `PlayspaceModeManager`, `SessionLaunchGateController`, `VRStereoScreenOverlay`, `WaveManager`, `World3DPushButton` | `DesktopFpsSimulator`, `LobbyInteractivePanelsController`; Builders: `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers` | `MT-132`, `MT-133`, `MT-166`, `MT-207` |
-| `LobbyMirrorCalibrationStation` | `XR` | `CoLocatedPlayerRig`, `ComicAudioManager`, `DarkOakPlankFrameBuilder`, `DevRoomPlayerCosmeticRig`, `MRRoomLayoutNetworkSync`, `PlayerProfilePersistence`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `VRHandPoseBlender`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `World3DPushButton` | `DevRoomCosmeticsMirror`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `MRPlayspaceStationPlanner`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `CameraClearOrPassthrough` | `MT-124`, `MT-125`, `MT-163`, `MT-175`, `MT-184`, `MT-194`, `MT-226` |
+| `LobbyMirrorCalibrationStation` | `XR` | `CoLocatedPlayerRig`, `ComicAudioManager`, `DarkOakPlankFrameBuilder`, `MRRoomLayoutNetworkSync`, `PlayerProfilePersistence`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `VRHandPoseBlender`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `World3DPushButton` | `DevRoomCosmeticsMirror`, `DevRoomPlayerCosmeticRig`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `MRPlayspaceStationPlanner`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `CameraClearOrPassthrough` | `MT-124`, `MT-125`, `MT-163`, `MT-175`, `MT-184`, `MT-194`, `MT-226` |
 | `MRNativeSpaceSetupController` | `XR` | `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DevRoomVRPointerInteractor`, `LobbyFloatingPodManager`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `WaveManager`, `World3DPushButton` | `DevRoomVRPointerInteractor`, `EditorMRPlaytestSimulator`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `MainGameplayMatchController`, `PassthroughAndDepthBootstrap`, `SessionLaunchGateController`; Builders: `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder` | `PointerBeam(LineRenderer)` | `MT-118`, `MT-120`, `MT-131`, `MT-132`, `MT-133`, `MT-134`, `MT-146`, `MT-147`, `MT-149`, `MT-152`, `MT-157`, `MT-160`, `MT-162`, `MT-193`, `MT-198`, `MT-202`, `MT-207`, `Hardening-AQAV`, `Hardening-CQAV` |
 | `MRPlayspaceStationPlanner` | `XR` | `LobbyMirrorCalibrationStation`, `PassthroughAndDepthBootstrap`, `RoomPortalManager`, `RoomProfilePersistence` | `DualModeNetworkManager`, `GameOverLeaderboardUI`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `PerPlayerPopUpShopStation`, `VirtualFurnitureSpawner`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder` | _(local)_ | `MT-17`, `MT-97`, `MT-123`, `MT-133`, `MT-163`, `MT-193`, `MT-213`, `MT-220`, `MT-223`, `MT-226`, `Hardening-AQAV`, `Hardening-DQAV` |
 | `MRPortalFrameMaterialCatalog` | `XR` | `RuntimeMaterialCache` | `LobbyFloatingPodManager`, `LobbyHubManager`, `MainGameplayMatchController`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RuntimeMaterialCache`, `VirtualFurnitureSpawner`, `WaveManager`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `HeroPBRDetailMapBaker` | _(local)_ | `MT-31`, `MT-56`, `MT-58`, `MT-59`, `MT-164`, `MT-165`, `MT-183`, `Hardening-CQAV` |
@@ -415,7 +409,7 @@ EditorBuildSettings:
 | `XRFloorHeightGuard` | `XR` | `SpatialAlignmentManager` | `LobbyInteractivePanelsController`, `MainGameplayMatchController`; Builders: `MainGameplaySceneBuilder`, `XROriginSceneHelper` | `XROrigin`, `BeforeRenderPose`, `TrackedPoseOrXRNode` | `MT-89`, `MT-166`, `MT-189`, `MT-192`, `MT-207` |
 | `XRRefreshRatePhysicsSync` | `XR` | _(leaf)_ | _(root/entry)_; Builders: `XROriginSceneHelper` | _(local)_ | _(indirect/Chaos)_ |
 
-#### 2.2.2 Project C# Event Bus & Subscriber Map (`98` Declared Runtime Events)
+#### 2.2.2 Project C# Event Bus & Subscriber Map (`99` Declared Runtime Events)
 | Declared Runtime Event | Signature | Subscribed By (`+=` / `-=`) |
 | :--- | :--- | :--- |
 | `AccessibilitySettingsManager.OnCosmeticsToggled` | `public static event Action<bool> OnCosmeticsToggled` | `RandomizedZombieCosmetics` |
@@ -450,6 +444,7 @@ EditorBuildSettings:
 | `LobbyHubManager.OnReturnedToLobby` | `public event Action OnReturnedToLobby` | `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `MRRoomBoundaryMeshBuilder`, `MainGameplayMatchController` |
 | `LobbyHubManager.OnSharedVisualModeChanged` | `public event Action<int> OnSharedVisualModeChanged` | _(Inspector / internal / unsubscribed)_ |
 | `LobbyMirrorCalibrationStation.OnCalibrationSnapshotComplete` | `public event Action<float, float, float> OnCalibrationSnapshotComplete` | _(Inspector / internal / unsubscribed)_ |
+| `LobbyMirrorCalibrationStation.OnMirrorOnlyMeshesVisibilityChanged` | `public static event Action<bool> OnMirrorOnlyMeshesVisibilityChanged` | `DevRoomPlayerCosmeticRig` |
 | `LobbySettingsPopupMenu.OnFriendlyFireModeChanged` | `public event Action<FriendlyFireMode> OnFriendlyFireModeChanged` | _(Inspector / internal / unsubscribed)_ |
 | `LobbySettingsPopupMenu.OnGrabSchemeChanged` | `public event Action<GrabControlScheme> OnGrabSchemeChanged` | _(Inspector / internal / unsubscribed)_ |
 | `LobbySettingsPopupMenu.OnMaxSurfaceDecalsChanged` | `public event Action<int> OnMaxSurfaceDecalsChanged` | _(Inspector / internal / unsubscribed)_ |
@@ -517,7 +512,7 @@ EditorBuildSettings:
 | `ZombiePortalTraversal.OnPortalTraversalCompleted` | `public event Action<PortalEntryAnchor> OnPortalTraversalCompleted` | `ZombieBreachAndLimbAI` |
 | `ZombiePortalTraversal.OnPortalTraversalStarted` | `public event Action<PortalEntryAnchor> OnPortalTraversalStarted` | _(Inspector / internal / unsubscribed)_ |
 
-### 2.3 Complete C# Script API Specifications (`289` Scripts)
+### 2.3 Complete C# Script API Specifications (`290` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1134,7 +1129,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run QA Gate MT-107 (Transparent Surface Decals GPU Proof)")] public static void RunQAGateMT107()`
 
-#### `Assets/_Project/Editor/MT110QuestLevel0SerializationQAVerification.cs` (475 lines)
+#### `Assets/_Project/Editor/MT110QuestLevel0SerializationQAVerification.cs` (510 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`
 - **QA Gate IDs Defined:** `MT-110`
@@ -1144,6 +1139,7 @@ EditorBuildSettings:
   - `public static class MT110QuestLevel0SerializationQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/MT-110 Sanitize & Reserialize Scenes For Quest")] public static void SanitizeAndReserializeScenesForQuest()`
+  - `public static bool RunLightweightPreBuildSerializationCheck(out string summary)`
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run QA Gate MT-110 (Quest Level0 Serialization & Manifest)")] public static void RunQAGateMT110()`
 
 #### `Assets/_Project/Editor/MT117FingerLaserAndPinchMagnetismQAVerification.cs` (232 lines)
@@ -2326,6 +2322,16 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-224 (Per-Wave Entryway Ramp 1..N + Fitted Wall & Crate Purple Breach Portals)")] public static void RunQAGateMT224()`
   - `public static void RunMT224MandatoryFourGateBatch()`
 
+#### `Assets/_Project/Editor/MT225FastIncrementalQuestBuildPipelineQAVerification.cs` (147 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `System.Linq`, `System.Reflection`, `System.Text.RegularExpressions`, `UnityEditor`, `UnityEditor.Build`, `UnityEngine`, `UnityEngine.Rendering`
+- **QA Gate IDs Defined:** `MT-225`
+- **Outbound Editor/QA Dependencies (`2`):** `MT110QuestLevel0SerializationQAVerification`, `QuestProjectConfigurator`
+- **Types:**
+  - `public static class MT225FastIncrementalQuestBuildPipelineQAVerification`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run QA Gate MT-225 (Fast Incremental Quest Build Pipeline)")] public static void RunQAGateMT225()`
+
 #### `Assets/_Project/Editor/MT226QuestPlaytestKioskScaleMiddleWallResetAndFontQAVerification.cs` (1278 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `Unity.XR.CoreUtils.Collections`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
@@ -2953,17 +2959,20 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Audit Quest 3 Poly and Material Budget", false, 23)] public static void RunQuestBudgetAudit()`
 
-#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (274 lines)
+#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (360 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`
-- **Outbound Editor/QA Dependencies (`1`):** `DashboardTunableWatcher`
+- **Outbound Editor/QA Dependencies (`2`):** `DashboardTunableWatcher`, `MT110QuestLevel0SerializationQAVerification`
 - **Types:**
   - `public static class QuestProjectConfigurator`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Configure Meta Quest 3 Android OpenXR", false, 51)] public static void ConfigureForQuest()`
   - `public static bool ValidateOpenXRFloorAndRecenterConfig(OpenXRSettings androidOpenXR)`
   - `public static void ConfigureForQuestBatch()`
+  - `public static BuildOptions ResolveQuestBuildOptions(bool cleanBuildCache)`
+  - `public static bool HasCleanBuildCacheCommandLineFlag()`
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK", false, 52)] public static void BuildQuestApk()`
+  - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK (Clean Cache)", false, 53)] public static void BuildQuestApkCleanCache()`
 
 #### `Assets/_Project/Editor/TitleCardAndRebrandQAVerification.cs` (216 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -7434,14 +7443,15 @@ EditorBuildSettings:
   - `public void Press()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnTriggerEnter`, `Update`
 
-#### `Assets/_Project/Scripts/Testing/DevRoomPlayerCosmeticRig.cs` (601 lines)
+#### `Assets/_Project/Scripts/Testing/DevRoomPlayerCosmeticRig.cs` (611 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
-- **Outbound Runtime Dependencies (`6`):** `ComicAudioManager`, `PlayerProfilePersistence`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRHandPoseBlender`, `VRWaistToolbeltHolsterSystem`
-- **Inbound Runtime Callers (`5`):** `DevRoomCosmeticsMirror`, `DevRoomFloatingPanel`, `DevRoomUsableProp`, `DevRoomUsableShopStation`, `LobbyMirrorCalibrationStation`
+- **Outbound Runtime Dependencies (`7`):** `ComicAudioManager`, `LobbyMirrorCalibrationStation`, `PlayerProfilePersistence`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRHandPoseBlender`, `VRWaistToolbeltHolsterSystem`
+- **Inbound Runtime Callers (`4`):** `DevRoomCosmeticsMirror`, `DevRoomFloatingPanel`, `DevRoomUsableProp`, `DevRoomUsableShopStation`
 - **Referenced By Editor Builders/Tools (`2`):** `DevRoomPlayModeSelector`, `DevRoomSceneBuilder`
 - **Covered By QA Gates (`0`):** `(indirect / Chaos Suite)`
 - **Singletons Accessed:** `ComicAudioManager.Instance`, `PlayerProfilePersistence.Instance`
+- **Events Subscribed (`+=` / `-=`):** `LobbyMirrorCalibrationStation.OnMirrorOnlyMeshesVisibilityChanged`
 - **Types:**
   - `public class DevRoomPlayerCosmeticRig : MonoBehaviour`
 - **Events:**
@@ -7479,7 +7489,7 @@ EditorBuildSettings:
   - `public string CycleNextGloves()`
   - `public string CycleNextCharm()`
   - `public void ClearAllCosmetics()`
-- **Lifecycle Hooks Implemented:** `Awake`, `Start`, `LateUpdate`
+- **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `Start`, `LateUpdate`
 
 #### `Assets/_Project/Scripts/Testing/DevRoomSpawnerPanel.cs` (369 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
@@ -8216,19 +8226,20 @@ EditorBuildSettings:
   - `public void ApplyOverlayImmediate()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDisable`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs` (1489 lines)
+#### `Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs` (1488 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
-- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.UI`
-- **Outbound Runtime Dependencies (`12`):** `CoLocatedPlayerRig`, `ComicAudioManager`, `DarkOakPlankFrameBuilder`, `DevRoomPlayerCosmeticRig`, `MRRoomLayoutNetworkSync`, `PlayerProfilePersistence`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `VRHandPoseBlender`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `World3DPushButton`
-- **Inbound Runtime Callers (`4`):** `DevRoomCosmeticsMirror`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `MRPlayspaceStationPlanner`
+- **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
+- **Outbound Runtime Dependencies (`11`):** `CoLocatedPlayerRig`, `ComicAudioManager`, `DarkOakPlankFrameBuilder`, `MRRoomLayoutNetworkSync`, `PlayerProfilePersistence`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `VRHandPoseBlender`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `World3DPushButton`
+- **Inbound Runtime Callers (`5`):** `DevRoomCosmeticsMirror`, `DevRoomPlayerCosmeticRig`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `MRPlayspaceStationPlanner`
 - **Referenced By Editor Builders/Tools (`2`):** `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`
 - **Covered By QA Gates (`7`):** `MT-124`, `MT-125`, `MT-163`, `MT-175`, `MT-184`, `MT-194`, `MT-226`
-- **Singletons Accessed:** `ComicAudioManager.Instance`, `DevRoomPlayerCosmeticRig.Instance`, `PlayerProfilePersistence.Instance`, `RoomProfilePersistence.Instance`
+- **Singletons Accessed:** `ComicAudioManager.Instance`, `PlayerProfilePersistence.Instance`, `RoomProfilePersistence.Instance`
 - **Events Subscribed (`+=` / `-=`):** `Application.quitting`, `PlayerProfilePersistence.OnProfileUpdated`
 - **Shared-State & Engine Touchpoints:** `CameraClearOrPassthrough`
 - **Types:**
   - `public class LobbyMirrorCalibrationStation : MonoBehaviour`
 - **Events:**
+  - `public static event Action<bool> OnMirrorOnlyMeshesVisibilityChanged`
   - `public event Action<float, float, float> OnCalibrationSnapshotComplete`
 - **Public / Serialized Fields & Properties:**
   - `public const int IgnoreRaycastLayer = 2`
