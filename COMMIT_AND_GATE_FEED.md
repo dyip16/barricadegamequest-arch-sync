@@ -1,17 +1,35 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T19:43:36-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `99ff6525fcaa1ceaf28f547be830a316db88dbdb`
+- **Generated:** `2026-12-27T20:11:17-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0d1d653a704c5583b3b3cfc5ce4524776ec6a21f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-catalog.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M unity/Assets/_Project/Editor/MainGameplaySceneBuilder.cs
+ M unity/Assets/_Project/Scripts/XR/LobbyMirrorCalibrationStation.cs
+ M unity/Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs
+ M unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs
+ M unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs
+ M unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs
+ M unity/Assets/_Project/Scripts/XR/RoomProfilePersistence.cs
+ M unity/Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs
  M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0d1d653` -- chore(backlog): refine bl-225 notes and align category
+- **Commit SHA:** `0d1d653a704c5583b3b3cfc5ce4524776ec6a21f`
+- **Timestamp:** `2026-12-27T20:11:13-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+```
 
 ### `99ff652` -- chore(backlog): seed bl-225, bl-226, and bl-227 tickets
 - **Commit SHA:** `99ff6525fcaa1ceaf28f547be830a316db88dbdb`
@@ -346,27 +364,5 @@
  ...nManifestAndReleaseDeployQAVerification.cs.meta |   2 +
  unity/ProjectSettings/ProjectSettings.asset        |   2 +-
  5 files changed, 326 insertions(+), 7 deletions(-)
-```
-
-### `46a7eeb` -- feat(lan-coop): MT-213 instant LAN auto-open, MulticastLock, Direct-IP, 6P wall pods, group fist-bump sync & error banners
-- **Commit SHA:** `46a7eeb4664d279f6d55bad4a1ef15c5c65cc167`
-- **Timestamp:** `2026-12-26T22:35:45-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    8 +-
- .../MT110QuestLevel0SerializationQAVerification.cs |   14 +-
- ...160PureMRAndMandatoryMetaSpaceQAVerification.cs |   17 +-
- ...toOpenWallPodsAndErrorHandlingQAVerification.cs | 1092 +++++++++++++++++++
- ...nWallPodsAndErrorHandlingQAVerification.cs.meta |    2 +
- .../Editor/QuestAndroidManifestPostProcessor.cs    |   26 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  677 +++++++++++-
- .../Gameplay/SessionLaunchGateController.cs        |  645 ++++++++++-
- .../Scripts/Networking/DualModeNetworkManager.cs   |  600 +++++++++--
- .../Scripts/Networking/LanDiscoveryService.cs      |  328 +++++-
- .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  | 1128 ++++++++++++++++++--
- .../Scripts/XR/MRPlayspaceStationPlanner.cs        |   25 +-
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |   54 +-
- 13 files changed, 4328 insertions(+), 288 deletions(-)
 ```
 
