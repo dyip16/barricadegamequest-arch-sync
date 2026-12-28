@@ -1,14 +1,33 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T12:17:34-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c7df9f06b9ace91f19bdc5cbb5e4cb678ddf0015`
+- **Generated:** `2026-12-28T15:54:36-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ac765680b2494e5a8aecbb24e14d056783d78c8c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/chaos-catalog.json
+ M docs/chaos-regression-seeds.json
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ac76568` -- MT-237 (bl-238): Zero-BakeMesh foot-sole math, deferred Lobby PlayableGraph, async-only NavMeshData, ARMeshManager child self-migration
+- **Commit SHA:** `ac765680b2494e5a8aecbb24e14d056783d78c8c`
+- **Timestamp:** `2026-12-28T15:54:32-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            | 515 +++++++++++----------
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |  27 +-
+ .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |  58 ++-
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  65 ++-
+ .../XR/MRRoomBoundaryMeshBuilder.NavMesh.cs        |  15 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 144 +++++-
+ 7 files changed, 509 insertions(+), 316 deletions(-)
+```
 
 ### `c7df9f0` -- MT-235: Suppress pre-Lobby Screen 0 floor tools and make SOLO PLAY + runtime NavMesh non-blocking
 - **Commit SHA:** `c7df9f06b9ace91f19bdc5cbb5e4cb678ddf0015`
@@ -343,15 +362,5 @@
 ```text
  docs/project-state.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
-```
-
-### `99ff652` -- chore(backlog): seed bl-225, bl-226, and bl-227 tickets
-- **Commit SHA:** `99ff6525fcaa1ceaf28f547be830a316db88dbdb`
-- **Timestamp:** `2026-12-27T19:42:59-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 65 ++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 61 insertions(+), 4 deletions(-)
 ```
 
