@@ -1,14 +1,44 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T23:21:32-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `16fc6a5e3b630492489455dc9bca796d44b2f73a`
+- **Generated:** `2026-12-28T08:38:31-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e1c1567cc07a01f3deb315bd504a675ca5aa0c30`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M unity/Assets/_Project/Editor/ChaosCombatPhysicsAndWaveScenarios.cs
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
+ M unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs
+ M unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs
+ M unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs
+ M unity/ProjectSettings/TimeManager.asset
+?? unity/Assets/_Project/Editor/MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification.cs
+?? unity/Assets/_Project/Editor/MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification.cs.meta
+?? unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.ZombieKinematics.cs
+?? unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.ZombieKinematics.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e1c1567` -- BL-232: Add Chaos per-category minute budgets, read-only pills & 1-click Token-Lean BL compiler
+- **Commit SHA:** `e1c1567cc07a01f3deb315bd504a675ca5aa0c30`
+- **Timestamp:** `2026-12-28T08:38:16-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                  | 751 +++++++++++++++++++++++++++++++++-----
+ dashboard/index.html              |  75 ++--
+ dashboard/styles.css              | 102 +++++-
+ docs/project-state.json           |  18 +-
+ scripts/start-dashboard.ps1       | 557 ++++++++++++++++++++++++----
+ scripts/sync_backlog_to_phases.py |   1 +
+ scripts/verify-dashboard.ps1      | 196 +++++++++-
+ 7 files changed, 1484 insertions(+), 216 deletions(-)
+```
 
 ### `16fc6a5` -- chore(backlog): seed bl-232 (BL-232) and bl-233 (MT-233) tickets
 - **Commit SHA:** `16fc6a5e3b630492489455dc9bca796d44b2f73a`
@@ -366,20 +396,5 @@
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |    12 +
  .../_Project/Shaders/PortalVistaStencilFog.shader  |    23 +-
  42 files changed, 13939 insertions(+), 8273 deletions(-)
-```
-
-### `c9c6ac2` -- fix(dashboard): BL-219 in-memory ADB runner, 4500ms USB PnP grace, 1.2s /api/quests cache & /api/adb/status alias
-- **Commit SHA:** `c9c6ac21d98068a682d7de4fd01ecd998b0f51fd`
-- **Timestamp:** `2026-12-27T10:48:37-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                  | 20 +++++++++---
- docs/project-state.json           | 59 ++++++++++++++++++++++++++++++---
- scripts/deploy-quests.ps1         |  7 ++--
- scripts/start-dashboard.ps1       | 69 +++++++++++++++++++++++++++++++++------
- scripts/sync_backlog_to_phases.py |  3 ++
- scripts/verify-dashboard.ps1      | 10 ++++--
- 6 files changed, 145 insertions(+), 23 deletions(-)
 ```
 
