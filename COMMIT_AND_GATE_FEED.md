@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T21:51:05-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `5ca4cb959cbeee341b1b9420a8f26bbd55632452`
+- **Generated:** `2026-12-27T22:14:16-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `6030535edcafcf0da1b56ae56f45779ac1b35604`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `6030535` -- chore(backlog): seed bl-227 authoritative implementation prompt
+- **Commit SHA:** `6030535edcafcf0da1b56ae56f45779ac1b35604`
+- **Timestamp:** `2026-12-27T22:14:12-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+```
 
 ### `5ca4cb9` -- MT-225 (bl-225): Fast incremental LZ4/Vulkan-only Quest APK build pipeline, dead-package purge & Dashboard clean-cache toggle
 - **Commit SHA:** `5ca4cb959cbeee341b1b9420a8f26bbd55632452`
@@ -356,29 +366,5 @@
  ...onHitStopReleaseAndBudgetQAVerification.cs.meta |   2 +
  unity/ProjectSettings/ProjectSettings.asset        |   2 +-
  6 files changed, 335 insertions(+), 8 deletions(-)
-```
-
-### `ecf339a` -- feat(ai): MT-214 proportional 0.10s zombie accel/decel + turn boost, localized 40ms/90ms hit stop & 52 Plainspeak tunables
-- **Commit SHA:** `ecf339aadf8fd71ced9bbe76a0a6c031f28e3194`
-- **Timestamp:** `2026-12-27T09:29:56-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |  69 ++-
- dashboard/index.html                               |  14 +-
- docs/project-state.json                            |  21 +-
- scripts/start-dashboard.ps1                        |  15 +-
- .../_Project/Editor/DashboardTunableWatcher.cs     |  15 +
- ...alIPPurgeAndPlainspeakTunablesQAVerification.cs |  10 +-
- ...GroundAccelTurnBoostAndHitStopQAVerification.cs | 565 +++++++++++++++++++++
- ...dAccelTurnBoostAndHitStopQAVerification.cs.meta |   2 +
- .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |  72 ++-
- .../_Project/Scripts/AI/SquirtsWornFaceProxy.cs    |  40 ++
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 229 ++++++++-
- .../_Project/Scripts/AI/ZombieEyeGazeTracker.cs    |   2 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      | 282 +++++++++-
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   5 +
- .../_Project/Scripts/Core/GameTunablesConfig.cs    |   7 +-
- 15 files changed, 1287 insertions(+), 61 deletions(-)
 ```
 
