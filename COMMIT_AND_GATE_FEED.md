@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T23:14:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c882c9ac36fca25830f5b821e46699955249ce77`
+- **Generated:** `2026-12-27T23:21:23-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `16fc6a5e3b630492489455dc9bca796d44b2f73a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `16fc6a5` -- chore(backlog): seed bl-232 (BL-232) and bl-233 (MT-233) tickets
+- **Commit SHA:** `16fc6a5e3b630492489455dc9bca796d44b2f73a`
+- **Timestamp:** `2026-12-27T23:21:19-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 46 ++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 42 insertions(+), 4 deletions(-)
+```
 
 ### `c882c9a` -- MT-231: Fix pistol grip ergonomics and harden weapon sub-mesh isolation
 - **Commit SHA:** `c882c9ac36fca25830f5b821e46699955249ce77`
@@ -371,21 +381,5 @@
  scripts/sync_backlog_to_phases.py |  3 ++
  scripts/verify-dashboard.ps1      | 10 ++++--
  6 files changed, 145 insertions(+), 23 deletions(-)
-```
-
-### `ec1db93` -- fix(dashboard): BL-218 purge bare (if CommandAst crashes, fix PairWifi/ADB daemon, green USB-C cards
-- **Commit SHA:** `ec1db9396f67a76785e717204dcb127e04c7931f`
-- **Timestamp:** `2026-12-27T10:24:08-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                  |  75 +++++++++++----
- dashboard/index.html              |   2 +-
- docs/project-state.json           |  23 ++++-
- scripts/deploy-quests.ps1         | 190 ++++++++++++++++++++++++++++++++++----
- scripts/start-dashboard.ps1       | 120 ++++++++++++++++++------
- scripts/sync_backlog_to_phases.py |   1 +
- scripts/verify-dashboard.ps1      |  55 ++++++++---
- 7 files changed, 389 insertions(+), 77 deletions(-)
 ```
 

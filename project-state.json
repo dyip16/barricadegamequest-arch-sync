@@ -3293,7 +3293,7 @@
     {
       "id": 0,
       "name": "Phase 0: Environment, Repo & Dashboard",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p0-1",
@@ -3342,7 +3342,7 @@
           "id": "p0-2",
           "title": "Build zero-dependency local Project Management Dashboard",
           "agent": "devops",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p0-2a",
@@ -3469,6 +3469,13 @@
               "timestamp": "2026-12-27",
               "agent": "devops",
               "status": "done"
+            },
+            {
+              "id": "bl-232",
+              "title": "[bl-232] BL-232 — Chaos Audit Studio UX & Ready-BL Automation (Zero Unity): Non-Clickable Read-Only Pills (cursor: default), Per-Category Selectable Minute Durations + Additive Total Timer & 1-Click Token-Lean BL Prompt Compiler",
+              "timestamp": "2026-12-27",
+              "agent": "devops",
+              "status": "todo"
             }
           ]
         },
@@ -5341,6 +5348,13 @@
               "timestamp": "2026-12-27",
               "agent": "supervisor",
               "status": "done"
+            },
+            {
+              "id": "bl-233",
+              "title": "[bl-233] MT-233 — Chaos Engine Multi-Seed Iteration Scaling (categoryDurationSecondsMap), Structured diagnosticDump + Dual Witness PNGs, End-to-End Wave 1..8 Match Leak Soak & Regression Seed Vault",
+              "timestamp": "2026-12-27",
+              "agent": "supervisor",
+              "status": "todo"
             }
           ]
         },
@@ -8743,6 +8757,30 @@
       "createdAt": "2026-12-27",
       "completedAt": "2026-12-27",
       "notes": "Completed MT-231: Hardened sub-mesh isolation in WeaponPrefabBuilder.cs, VRWeaponInstance.cs, and VRWeaponRecoilSpring.cs (IsSafeSubMeshTransform rejects Model/WeaponVisualRecoilPivot/root/Mesh_Body/parent containers; explicit BindValidatedSubMeshes on all 6 prefabs). Recalibrated Pistol AttachPoint & Col_Grip to (0, 0.0140, -0.0360) at 18 deg coaxial wrist tilt across WeaponDef_Pistol.asset, WeaponDefinitionAssetGenerator.cs, WeaponDefinitionSO.cs, WeaponPrefabBuilder.cs, and MT128, and tuned VRHandPoseBlender Pistol wristOffset to (0.022, -0.021, -0.097) for Tactical Glove fit. Direct3D12 Android-target QA PASS: RunQAGateMT231 (4/4; 0/6 whole-model bindings, 0.000 deg trigger-pull skew, R/L backstrapGap 0.188/0.165 in, MT231_PistolGrip_4Angle_GloveOverlay.png 0 magenta), RunQAGateMT188 (4/4), RunQAGateMT227 (5/5)."
+    },
+    {
+      "id": "bl-232",
+      "title": "#### `BL-232` — Chaos Audit Studio UX & Ready-BL Automation (Zero Unity): Non-Clickable Read-Only Pills (`cursor: default`), Per-Category Selectable Minute Durations + Additive Total Timer & 1-Click Token-Lean `BL` Prompt Compiler `[Dashboard & QA Tooling AI]`",
+      "category": "Build & DevOps",
+      "owner": "devops",
+      "priority": "high",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-27",
+      "completedAt": "",
+      "notes": "> *Rules: **ZERO UNITY LAUNCHES** (`0` `Unity.exe` invocations, `0` edits under `unity/`, verify strictly via `scripts/verify-dashboard.ps1 -SmokeHttp`). TOKEN-LEAN PROTOCOL ACTIVE — Never read Line 1..EOF on `scripts/start-dashboard.ps1` or `dashboard/app.js`; read ONLY exact Target Symbols (+-60 lines) and grep same-file callers. Keep `0` `<input type=\"range\">` sliders in Chaos Audit Studio, keep `scripts/*.ps1` UTF-8 with BOM + 7-bit ASCII strings, and keep `dashboard/*` + `docs/*.json` UTF-8 without BOM (`\\n` LF with trailing newline), `0` `MT-171` Zero-VR or `MT-212` Zero-IP hits.*\n> *Target Symbols:*\n> - `dashboard/index.html`, `dashboard/styles.css` & `dashboard/app.js`: grep Chaos Audit Studio tab (`Fixed 10:00`, category checkboxes, run buttons, finding cards, `[+ Add Finding to Backlog]`) AND grep `.pill`, `.badge`, `cursor: pointer` across read-only status pills.\n> - `scripts/start-dashboard.ps1`: grep `/api/chaos/start` and `/api/chaos/add-finding` (+-75 lines ONLY).\n> - `scripts/verify-dashboard.ps1`: add automated checks for `0` `<input type=\"range\">` sliders in Chaos tab, non-clickable read-only duration pill, per-category duration payload serialization, and Token-Lean `/api/chaos/add-finding` formatting.\n> *Scope & Deliverables:*\n> - **A. Remove Fake Click Affordances on All Non-Interactive Pills While Preserving Helpful Hover Tooltips (`dashboard/index.html`, `dashboard/styles.css`, `dashboard/app.js`):**\n>   1. Audit every read-only informational pill/badge across the Chaos Audit Studio and Dashboard header/cards (including the Chaos Total Duration pill, header `App` / `Dashboard` version pills, status chips, and category telemetry tags): ensure non-clickable pills use non-button semantic elements (`<span>` / `<div>`) with `.pill-readonly { cursor: default; user-select: text; }` (`0` hand pointer `cursor: pointer`, `0` click ripple or `:active` press sink, `0` dead `onclick` handlers) while providing informative `title=\"...\"` hover tooltips (e.g., hovering the Chaos Total Duration pill shows the exact per-category minute breakdown).\n> - **B. Per-Category Selectable Discrete Durations (`0` Range Sliders) + Additive Total Planned Time & Soak Presets (`dashboard/index.html`, `dashboard/app.js`, `scripts/start-dashboard.ps1`):**\n>   1. Replace the static `Fixed 10:00 (600 s)` text with a live read-only `.pill-readonly` summary readout (`Total Planned: MM:SS (N s) across K categories`) computed by summing a discrete `<select class=\"chaos-cat-duration\">` dropdown on each of the `8` Category rows (`1 min (60s)`, `2 min (120s)`, `5 min (300s)`, `10 min (600s)`, `15 min (900s)`, `30 min (1800s)`; default `2 min` per category when custom or `75s`/`1.25m` legacy preset, unchecked categories contribute `0s`; `0` `<input type=\"range\">` sliders!).\n>   2. Dynamically update `[Run Headless Direct3D12 (<Total>)]` and `[Watch Live in Unity Play Mode (<Total>)]` button labels, add quick duration preset buttons (`[Quick Smoke (8m)]`, `[Deep Audit (30m)]`, `[Overnight Soak (2h)]`), and serialize both `durationSeconds` (the exact additive sum) AND `categoryDurationSecondsMap` (`{ \"Space\": 120, ... }`) into `builds/ChaosAudits/active_chaos_request.json` via `POST /api/chaos/start`.\n> - **C. 1-Click Token-Lean `BL` Job Compiler & `[Copy Execution Box]` Button (`scripts/start-dashboard.ps1`, `dashboard/app.js`):**\n>   1. Upgrade `POST /api/chaos/add-finding` (and add a `[+ Batch All Findings Into 1 Combined BL]` action on runs with `>= 2` findings) so generated `bl-XXX` items in `docs/project-state.json` store a complete `MASTER_GDD` Section `9` Token-Lean implementation prompt in `notes`: `Target Symbols` derived from `suspectedScript` + `diagnosticDump`, exact deterministic reproduction seed & category (`seed`, `scenarioId`), Imperial telemetry, witness PNG backticked Windows path, mapped `RunQAGateMTxxx` verification gates, and `0` auto-APK build rule.\n>   2. On each finding card (and newly created BL confirmation toast) in `dashboard/app.js`, render a recommended model badge (**Neon** for single-script UI/config findings; **Carbon** for multi-script XR/shader/physics/netcode findings) and a 1-click **`[Copy Antigravity Execution Box]`** button that copies the clean `Implement backlog ticket bl-XXX...` execution prompt directly to the Windows clipboard (`0` Gemini Architect chat tokens needed!).\n> - **D. Verification (Zero Unity):** Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-dashboard.ps1 -SmokeHttp` (`PASS`), restart the single `localhost:8787` listener cleanly if running, mark `bl-232` `\"done\"`, run `python scripts/sync_backlog_to_phases.py`, commit (`0` dirty files), push `origin main`, and run `scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-233",
+      "title": "#### `MT-233` — Chaos Engine Multi-Seed Iteration Scaling (`categoryDurationSecondsMap`), Structured `diagnosticDump` + Dual Witness PNGs, End-to-End `Wave 1..8` Match Leak Soak & Regression Seed Vault `[Chaos Engine & Autonomous QA AI]`",
+      "category": "Gameplay & Systems",
+      "owner": "gameplay",
+      "priority": "high",
+      "effort": "large",
+      "status": "todo",
+      "createdAt": "2026-12-27",
+      "completedAt": "",
+      "notes": "> *Rules: TOKEN-LEAN PROTOCOL ACTIVE — Never read Line 1..EOF on files > 800 lines (`ChaosPlayspaceAndNetworkScenarios.cs`, `ChaosCombatPhysicsAndWaveScenarios.cs`, `ChaosArtifactWatchdog.cs`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs`, `ChaosPeriodicLobbySyncAndOriginResetScenario.cs`); read ONLY top fields + exact Target Symbols (+-45 lines) + same-file grep callers, and use subagents for filtered Direct3D12 batch runs (`[QA]|PASS|FAIL|CompilerError|error CS|Exception`, <= 60 lines). Keep `0` new `MonoBehaviour`s (`0` scene GUID changes), `0` `<input type=\"range\">` sliders, `0` auto-APK build/sideload.*\n> *Target Symbols:*\n> - `ChaosAuditContracts.cs` (405 lines — read in full: `ChaosAuditRunConfig`, `ChaosFindingRecord`, `ChaosScenarioExecutionContext`)\n> - `ChaosAuditRunner.cs` (597 lines — read `ExecuteHeadlessRun`, `LoadOrCreateActiveRunConfig`, `RunQAGateMT139`) & `ChaosLivePlayModeDriver.cs` (375 lines — per-category slice scheduler)\n> - `ChaosArtifactWatchdog.cs` (`RecordFinding`, `CaptureWitnessPng`, `FinalizeRunReport`)\n> - `ChaosPlayspaceAndNetworkScenarios.cs`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs`, `ChaosPeriodicLobbySyncAndOriginResetScenario.cs`, `ChaosCombatPhysicsAndWaveScenarios.cs` (top `ExecuteCategorySlice` entry loops ONLY +-50 lines each)\n> - `MT144ChaosAuditStudioDashboardQAVerification.cs` (375 lines — update any hardcoded `Fixed 10:00` text assertion to accept the new read-only additive total duration pill while keeping `0` range sliders strictly enforced)\n> *Scope & Deliverables:*\n> - **A. Per-Category Duration Map & True Multi-Seed Permutation Scaling (`ChaosAuditContracts.cs`, `ChaosAuditRunner.cs`, `ChaosLivePlayModeDriver.cs`, Scenario Modules):**\n>   1. Add serializable per-category duration overrides (`ChaosCategoryDurationEntry[] categoryDurations` + JSON compatibility with `bl-232`'s `categoryDurationSecondsMap`, falling back to `DefaultDurationSeconds = 600f` / even split when unset so `RunQAGateMT139` fast `16 s` CI mode stays backward-compatible) and expose `GetSliceDurationSecondsForCategory(ChaosCategoryKind kind)`.\n>   2. Upgrade all `8` categories' `ExecuteCategorySlice` drivers so longer category budgets (`2m`, `5m`, `15m`, `30m`) execute **proportional multi-seed permutation passes** (`iteration = 0, 1, 2...` with deterministic `subSeed = baseSeed + iteration * 7919` until `sliceElapsed >= SliceBudgetSeconds || context.ShouldAbort`) — cycling through ALL `12` Space Setup varieties when `playspacePreset == \"All\"`, cycling `1P/2P/3P/6P` recenters, and running full **End-to-End `Wave 1 -> Wave 8` Match & Leak Soak passes** in `ZombiesAndWaves` / `EconomyAndPerf` (verifying `MT-224` progressive `1..N` natural entryways -> fitted crate/wall purple Breach Portals, toolbelt draws, plank nailing, shop purchases, `ReturnToLobby` clean wipe, and `TotalMeshesCreated - TotalMeshesDestroyed` / entity-count leak deltas across consecutive matches!), reporting exact completed iteration & permutation counts in `categorySummaries`.\n> - **B. Actionable `diagnosticDump`, Target-Symbol Hints & Dual-Angle Witness Captures (`ChaosAuditContracts.cs`, `ChaosArtifactWatchdog.cs`):**\n>   1. Expand `ChaosFindingRecord` with `public string failingAssertion = \"\"`, `public string targetSymbolsHint = \"\"`, `public string recommendedModel = \"Neon\"`, `public string diagnosticDump = \"\"`, and `public string secondaryScreenshotRelPath = \"\"`.\n>   2. Whenever `RecordFinding` fires, capture BOTH the primary eye-level witness PNG AND an elevated `45 deg` wide-context witness PNG (`secondaryScreenshotRelPath`), auto-populate `diagnosticDump` (nearby active GameObjects/colliders/layers around `worldFocusPoint`, active render queues/stencils, `PlayableGraph` clip/time/speed on zombies, and expected vs. actual Imperial metrics), and append the failing `(seed, category, scenarioId, signatureKey)` into `docs/chaos-regression-seeds.json` (capped to `25` unique entries, replayed first on matching category runs so fixed bugs are permanently regression-tested).\n> - **C. Update `MT-144` & Surgical Direct3D12 Verification (`3` Gates, `-buildTarget Android`, Zero APK Compile):**\n>   1. Update `MT144ChaosAuditStudioDashboardQAVerification.cs` if needed so it validates the read-only `.pill-readonly` additive total duration badge + per-category `<select>` dropdowns (`0` `<input type=\"range\">` sliders!) + enriched Token-Lean `POST /api/chaos/add-finding` output.\n>   2. Create `unity/Assets/_Project/Editor/MT233ChaosPerCategoryDurationsDiagnosticDumpAndSoakQAVerification.cs` (`RunQAGateMT233()`, verifying custom per-category durations sum accurately, longer slice budgets execute strictly more seeded iterations/varieties than shorter slices, `RecordFinding` populates `diagnosticDump` + dual witness PNGs + `chaos-regression-seeds.json`, and 2 consecutive simulated `Wave 1..5 -> ReturnToLobby` match cycles produce `0` leaked meshes/portals/crates).\n>   3. Run Direct3D12 batch (NO `-nographics`, explicit `-quit`, `-buildTarget Android`): `RunQAGateMT233`, `MT144ChaosAuditStudioDashboardQAVerification.RunQAGateMT144`, and `ChaosAuditRunner.RunQAGateMT139`, plus `scripts/verify-dashboard.ps1`."
     }
   ],
   "sfxStudio": {
@@ -12634,9 +12672,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-27 23:12:14"
+      "lastScannedAt": "2026-12-27 23:15:53"
     },
-    "lastScannedAt": "2026-12-27 23:12:14"
+    "lastScannedAt": "2026-12-27 23:15:53"
   },
   "musicManager": {
     "catalog": [
