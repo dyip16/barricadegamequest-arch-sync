@@ -1,16 +1,27 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T11:01:50-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `277c15f0d666638bccc4bab7e40b831136231f06`
+- **Generated:** `2026-12-28T11:31:01-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `543e7f25f8ff4e94c32707a4a70eb781ac375e7d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/chaos-catalog.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `543e7f2` -- chore(backlog): seed bl-235 (MT-235) & bl-236 (MT-236) and record Chaos regression seed 1094795
+- **Commit SHA:** `543e7f25f8ff4e94c32707a4a70eb781ac375e7d`
+- **Timestamp:** `2026-12-28T11:30:57-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/chaos-catalog.json          |  2 +-
+ docs/chaos-regression-seeds.json | 26 ++++++++++++++++++++++++--
+ docs/project-state.json          | 25 ++++++++++++++++++++++---
+ 3 files changed, 47 insertions(+), 6 deletions(-)
+```
 
 ### `277c15f` -- chore(backlog): seed bl-235 (MT-235) boot floor-gear & SOLO PLAY hang hotfix
 - **Commit SHA:** `277c15f0d666638bccc4bab7e40b831136231f06`
@@ -343,16 +354,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |  203 +++-
  .../_Project/Shaders/PortalVistaStencilFog.shader  |   30 +-
  17 files changed, 3843 insertions(+), 134 deletions(-)
-```
-
-### `cb2d2e2` -- docs: seed bl-224 (MT-224) per-wave entryway ramp and breach portals
-- **Commit SHA:** `cb2d2e2acebce738bc742d2bf5ca81ca7e8f6be3`
-- **Timestamp:** `2026-12-27T17:37:24-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md      |  1 +
- docs/project-state.json | 22 ++++++++++++++++++++--
- 2 files changed, 21 insertions(+), 2 deletions(-)
 ```
 
