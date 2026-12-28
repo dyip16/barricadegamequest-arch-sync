@@ -1,11 +1,12 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T08:38:31-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e1c1567cc07a01f3deb315bd504a675ca5aa0c30`
+- **Generated:** `2026-12-28T08:45:30-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `95ffa40dd9feb307fa5faf13a0667f1af00425ff`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M scripts/start-dashboard.ps1
  M unity/Assets/_Project/Editor/ChaosCombatPhysicsAndWaveScenarios.cs
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
@@ -23,6 +24,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `95ffa40` -- chore(backlog): seed bl-234 (MT-234) ticket
+- **Commit SHA:** `95ffa40dd9feb307fa5faf13a0667f1af00425ff`
+- **Timestamp:** `2026-12-28T08:45:26-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+```
 
 ### `e1c1567` -- BL-232: Add Chaos per-category minute budgets, read-only pills & 1-click Token-Lean BL compiler
 - **Commit SHA:** `e1c1567cc07a01f3deb315bd504a675ca5aa0c30`
@@ -345,56 +356,5 @@
  .../_Project/Scripts/Core/RuntimeMaterialCache.cs  | 152 ++++
  .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 652 ++++++++++------
  12 files changed, 1708 insertions(+), 870 deletions(-)
-```
-
-### `304a1c9` -- feat(chaos,xr): complete MT-220 MR vista/stencil/zero-twist fixes & MT-221 12-variety Chaos Studio + 6P sync/origin-reset suite
-- **Commit SHA:** `304a1c9ae06ed337d8caf308ca7489e453b9c3a6`
-- **Timestamp:** `2026-12-27T12:08:32-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |    59 +-
- dashboard/index.html                               |    18 +-
- docs/chaos-catalog.json                            |    52 +-
- docs/project-state.json                            |    14 +-
- scripts/start-dashboard.ps1                        |     1 +
- .../Art/Materials/Mat_TitleCard_Illustrated.mat    |     5 +-
- .../Art/Models/UI/titlecard_board_to_death_mr.fbx  |     4 +-
- .../UI/tex_titlecard_board_to_death_mr.png         |     4 +-
- .../UI/tex_titlecard_board_to_death_mr.png.meta    |     2 +-
- unity/Assets/_Project/Editor/ChaosAuditRunner.cs   |    18 +-
- .../Assets/_Project/Editor/ChaosCatalogExporter.cs |     4 +-
- ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |  1201 ++
- ...PeriodicLobbySyncAndOriginResetScenario.cs.meta |     2 +
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |    10 +-
- ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |  1563 ++
- ...aceSetupVarietiesAndLobbyWanderScenario.cs.meta |     2 +
- ...MT144ChaosAuditStudioDashboardQAVerification.cs |    18 +-
- ...T158PortalExteriorVistasAndFogQAVerification.cs |    25 +-
- .../MT164TexturedMRPortalFramesQAVerification.cs   |     7 +-
- ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs |   469 +
- ...ixtyFootVistaAndZeroTwistQAVerification.cs.meta |     2 +
- ...aosMRSetupLobbyWanderAnd6PSyncQAVerification.cs |   430 +
- ...SetupLobbyWanderAnd6PSyncQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |     2 +
- .../_Project/Editor/TitleCardPrefabBuilder.cs      |    22 +-
- .../UI/SPECIAL_TitleCard_BoardToDeathMR.prefab     |    16 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 15782 ++++++++++---------
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   109 +-
- .../Scripts/Gameplay/PlayerProfilePersistence.cs   |    10 +-
- .../Gameplay/SessionLaunchGateController.cs        |    24 +-
- .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |    81 +-
- .../Scripts/Testing/ChaosArtifactWatchdog.cs       |   642 +-
- .../Scripts/Testing/ChaosAuditContracts.cs         |    22 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |    16 +-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   140 +-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   583 +-
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |   320 +-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |    14 +-
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |   333 +-
- .../Assets/_Project/Scripts/XR/WindowSafetyZone.cs |   149 +-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |    12 +
- .../_Project/Shaders/PortalVistaStencilFog.shader  |    23 +-
- 42 files changed, 13939 insertions(+), 8273 deletions(-)
 ```
 
