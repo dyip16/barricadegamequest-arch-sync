@@ -1,15 +1,40 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T11:31:09-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `543e7f25f8ff4e94c32707a4a70eb781ac375e7d`
+- **Generated:** `2026-12-28T12:17:24-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c7df9f06b9ace91f19bdc5cbb5e4cb678ddf0015`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c7df9f0` -- MT-235: Suppress pre-Lobby Screen 0 floor tools and make SOLO PLAY + runtime NavMesh non-blocking
+- **Commit SHA:** `c7df9f06b9ace91f19bdc5cbb5e4cb678ddf0015`
+- **Timestamp:** `2026-12-28T12:17:20-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   7 +-
+ docs/project-state.json                            |  10 +-
+ ...loorGearAndSoloPlayNonBlockingQAVerification.cs | 945 +++++++++++++++++++++
+ ...earAndSoloPlayNonBlockingQAVerification.cs.meta |   2 +
+ .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |  13 +-
+ .../_Project/Scripts/AI/PortalEntryAnchor.cs       |  35 +-
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  35 +-
+ .../Gameplay/MainGameplayMatchController.cs        | 152 +++-
+ .../Gameplay/SessionLaunchGateController.cs        | 114 ++-
+ .../Scripts/Networking/LanDiscoveryService.cs      |   2 +
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |  19 +-
+ .../XR/MRRoomBoundaryMeshBuilder.NavMesh.cs        | 402 +++++++--
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 163 +++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 163 +++-
+ .../_Project/Scripts/XR/PlayspaceModeManager.cs    |  12 +-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |  28 +
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 156 +++-
+ 17 files changed, 2038 insertions(+), 220 deletions(-)
+```
 
 ### `543e7f2` -- chore(backlog): seed bl-235 (MT-235) & bl-236 (MT-236) and record Chaos regression seed 1094795
 - **Commit SHA:** `543e7f25f8ff4e94c32707a4a70eb781ac375e7d`
@@ -328,31 +353,5 @@
 ```text
  docs/project-state.json | 65 ++++++++++++++++++++++++++++++++++++++++++++++---
  1 file changed, 61 insertions(+), 4 deletions(-)
-```
-
-### `53196df` -- feat(gameplay,xr): implement MT-224 per-wave entryway ramp and fitted wall/crate purple breach portals
-- **Commit SHA:** `53196dfdc9c3a7776faadb0dbf513dfb135aaa2b`
-- **Timestamp:** `2026-12-27T18:58:34-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   11 +-
- ...ywaysAndCrateWallBreachPortalsQAVerification.cs | 1037 ++++++++++++++++++++
- ...AndCrateWallBreachPortalsQAVerification.cs.meta |    2 +
- .../_Project/Scripts/AI/PortalEntryAnchor.cs       |   42 +-
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   52 +-
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   93 +-
- ...MainGameplayMatchController.WaveEntrywayRamp.cs | 1020 +++++++++++++++++++
- ...ameplayMatchController.WaveEntrywayRamp.cs.meta |    2 +
- .../Gameplay/MainGameplayMatchController.cs        |  119 ++-
- .../_Project/Scripts/Gameplay/WaveManager.cs       |   14 +
- .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |  123 +++
- .../XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs  |  961 ++++++++++++++++++
- ...MRRoomBoundaryMeshBuilder.BreachCutouts.cs.meta |    2 +
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   61 +-
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  205 ++--
- .../_Project/Scripts/XR/RoomPortalManager.cs       |  203 +++-
- .../_Project/Shaders/PortalVistaStencilFog.shader  |   30 +-
- 17 files changed, 3843 insertions(+), 134 deletions(-)
 ```
 
