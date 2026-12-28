@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T22:40:26-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8f33a43d7240b5d64d201ecd3994f28ace9947fd`
+- **Generated:** `2026-12-27T22:49:01-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `cdb216b36d6430b76cd84ec172bfa3ac61c4f425`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `cdb216b` -- MT-228: Resolve cf-001 lockout/calibration parity, clamp wide pod button labels & pad mirror wing clearance
+- **Commit SHA:** `cdb216b36d6430b76cd84ec172bfa3ac61c4f425`
+- **Timestamp:** `2026-12-27T22:48:57-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   |  15 ++-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 121 ++++++++++++++-------
+ ...ssionLaunchGateController.UnalignedJoinerHud.cs |  25 ++++-
+ .../Gameplay/SessionLaunchGateController.cs        | 108 +++++++++++++-----
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        |  35 ++++--
+ .../_Project/Scripts/XR/World3DPushButton.cs       |  91 ++++++++++++++++
+ 7 files changed, 311 insertions(+), 92 deletions(-)
+```
 
 ### `8f33a43` -- chore(backlog): seed bl-229 (MT-229) ticket
 - **Commit SHA:** `8f33a43d7240b5d64d201ecd3994f28ace9947fd`
@@ -351,15 +367,5 @@
  docs/project-state.json           | 25 +++++++++++++++++++++----
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 22 insertions(+), 5 deletions(-)
-```
-
-### `a44e8b3` -- chore(qa): include MT-216 in MT-215 10-gate Direct3D12 release sweep (zero auto-sideload)
-- **Commit SHA:** `a44e8b3d172ef7fc115cad864011851c173e050b`
-- **Timestamp:** `2026-12-27T10:00:06-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- ...omotionHitStopReleaseAndBudgetQAVerification.cs | 29 +++++++++++++---------
- 1 file changed, 17 insertions(+), 12 deletions(-)
 ```
 

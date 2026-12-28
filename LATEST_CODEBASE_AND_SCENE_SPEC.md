@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `8f33a43d7240b5d64d201ecd3994f28ace9947fd`
-> - **Generated Timestamp:** `2026-12-27T22:40:26-05:00`
+> - **Parent Private Commit:** `cdb216b36d6430b76cd84ec172bfa3ac61c4f425`
+> - **Generated Timestamp:** `2026-12-27T22:49:01-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -617,7 +617,7 @@ EditorBuildSettings:
   - `public static ChaosCatalogDocument ExportCatalogToDisk(string customOutputPath = null)`
   - `public static ChaosCatalogDocument BuildCatalogDocument()`
 
-#### `Assets/_Project/Editor/ChaosCombatPhysicsAndWaveScenarios.cs` (1143 lines)
+#### `Assets/_Project/Editor/ChaosCombatPhysicsAndWaveScenarios.cs` (1148 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`44`):** `ArcadeLeaderboardManager`, `BarricadeGapAnalyzer`, `ChaosAuditContracts`, `CoLocatedPlayerRig`, `CrossPlatformVRInput`, `GameOverLeaderboardUI`, `LobbyFloatingPodManager`, `LobbyHubManager`, `LobbyMirrorCalibrationStation`, `LoosePartCapManager`, `MRPlayspaceStationPlanner`, `MRPortalFrameMaterialCatalog`, `MatchPlayerStatsTracker`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailVisualPool`, `NailableObject`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `PortalArchitecturalFrameBuilder`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `StaticRegistryResetter`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WaveManager`, `WeaponDefinitionSO`, `WindowSafetyZone`, `World3DPushButton`, `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController`
@@ -4719,7 +4719,7 @@ EditorBuildSettings:
   - `public void RefreshDisplay(LeaderboardDatabase db)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (4749 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (4786 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`26`):** `BGMusicManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `LobbyHubManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `LobbySettingsPopupMenu`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRPortalFrameMaterialCatalog`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `WaveManager`, `World3DPushButton`, `ZTokenStoreController`
@@ -6037,7 +6037,7 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (3570 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (3620 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`29`):** `ArcadeLeaderboardManager`, `BonusObjectiveManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `Fredoka3DMeshText`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `World3DPushButton`
@@ -6211,7 +6211,7 @@ EditorBuildSettings:
   - `internal static List<string> BuildOrderedProfileChipList(PlayerProfilePersistence persist, string activeName, int maxChips)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `OnEnable`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.UnalignedJoinerHud.cs` (759 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.UnalignedJoinerHud.cs` (778 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`12`):** `CoLocatedPlayerRig`, `ComicAudioManager`, `DarkOakPlankFrameBuilder`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `World3DPushButton`
@@ -6249,6 +6249,7 @@ EditorBuildSettings:
   - `public void SetUnalignedJoinerHudVisible(bool visible, bool immediateSnap = true)`
   - `public void EvaluateUnalignedJoinerHudPose(float deltaSeconds, Transform headOverride = null, bool immediateSnap = false)`
   - `public void TriggerUnalignedJoinerRequestFistBumpSync()`
+  - `internal void SyncUnalignedHudLiveBaselineFromGauge(float baselineFeet)`
   - `public void RefreshUnalignedJoinerHudContent()`
 
 #### `Assets/_Project/Scripts/Gameplay/SharedZTokenDistributor.cs` (195 lines)
@@ -8415,7 +8416,7 @@ EditorBuildSettings:
   - `public static RoomAnchorProfile CreateQuickBoxProfile(Vector3 centerLocal)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `OnApplicationFocus`, `Update`
 
-#### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (2441 lines)
+#### `Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (2458 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Imports:** `System`, `System.Collections.Generic`, `UnityEngine`
 - **Outbound Runtime Dependencies (`4`):** `LobbyMirrorCalibrationStation`, `PassthroughAndDepthBootstrap`, `RoomPortalManager`, `RoomProfilePersistence`
@@ -8476,6 +8477,7 @@ EditorBuildSettings:
   - `public const float WallNestledMinStandoffMeters = 0.12f`
   - `public const float WallNestledMaxStandoffMeters = 0.20f`
   - `public const float WallNestledAisleGapMeters = 0.14f`
+  - `public const float SharedMirrorGuestPodExtraWingClearanceMeters = 0.18f`
   - `public const float CompactMirrorAndKioskScale = 0.67f`
   - `public const float MirrorUnscaledFloorDropMeters = 1.112125f`
   - `public const float KioskComfortableCenterYMeters = 1.34f`
@@ -9958,7 +9960,7 @@ EditorBuildSettings:
   - `public static bool TryGetGentleTapSwingThreshold(Vector3 worldPos, out float threshold)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/World3DPushButton.cs` (590 lines)
+#### `Assets/_Project/Scripts/XR/World3DPushButton.cs` (681 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
 - **Outbound Runtime Dependencies (`4`):** `ComicAudioManager`, `DevRoomWorldButton`, `RuntimeMaterialCache`, `VRHandGrabber`
@@ -9998,6 +10000,7 @@ EditorBuildSettings:
   - `public void Configure( string text, Color color, Action onClick, float textScale = 0.014f, int fontSize = 32, bool interactable = true)`
   - `public void SetInteractable(bool interactable)`
   - `public void SetLabel(string text)`
+  - `public void FitLabelWithinBackingWidth(float maxWidthFraction = 0.90f)`
   - `public void SetColor(Color color)`
   - `public void SetHovered(bool hovered)`
   - `public void SimulateFingerPokeDepth01(float depth01)`
