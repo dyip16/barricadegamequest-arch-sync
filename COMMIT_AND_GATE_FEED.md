@@ -1,14 +1,26 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T10:37:15-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `982efba6678953da122c3844537f3018b637f80d`
+- **Generated:** `2026-12-28T11:01:40-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `277c15f0d666638bccc4bab7e40b831136231f06`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/chaos-catalog.json
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `277c15f` -- chore(backlog): seed bl-235 (MT-235) boot floor-gear & SOLO PLAY hang hotfix
+- **Commit SHA:** `277c15f0d666638bccc4bab7e40b831136231f06`
+- **Timestamp:** `2026-12-28T11:01:36-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+```
 
 ### `982efba` -- MT-234: Add variable-height window climbs, gameplay cross-beam hide, crate-top landing & hybrid NavMesh doorway funnels
 - **Commit SHA:** `982efba6678953da122c3844537f3018b637f80d`
@@ -342,31 +354,5 @@
  docs/MASTER_GDD.md      |  1 +
  docs/project-state.json | 22 ++++++++++++++++++++--
  2 files changed, 21 insertions(+), 2 deletions(-)
-```
-
-### `9074853` -- feat(xr-ux): MT-223 Frame-1 boot passthrough, unaligned joiner lazy-follow HUD, 12-frame nose-tip filter & close-range torso safety
-- **Commit SHA:** `90748536daa5f05400a73afa1717601d7c3e7145`
-- **Timestamp:** `2026-12-27T17:33:10-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   12 +-
- ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |   34 +
- ...VoidVisibilityAndPalmAlignmentQAVerification.cs |   81 +-
- ...BlackoutAndEditMRAlignmentLockQAVerification.cs |   25 +-
- ...toOpenWallPodsAndErrorHandlingQAVerification.cs |   14 +-
- ...ughAndUnalignedJoinerCleanGateQAVerification.cs | 1176 ++++++++++++++++++++
- ...dUnalignedJoinerCleanGateQAVerification.cs.meta |    2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   23 +-
- ...ssionLaunchGateController.UnalignedJoinerHud.cs |  758 +++++++++++++
- ...LaunchGateController.UnalignedJoinerHud.cs.meta |    2 +
- .../Gameplay/SessionLaunchGateController.cs        |  183 ++-
- .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |  186 +++-
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  253 ++++-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   52 +-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   11 +-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |   32 +-
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  166 +++
- 17 files changed, 2874 insertions(+), 136 deletions(-)
 ```
 
