@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T22:49:10-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `cdb216b36d6430b76cd84ec172bfa3ac61c4f425`
+- **Generated:** `2026-12-27T22:54:58-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b01c1ba84b257330a9c2e448d3227131388a77b1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b01c1ba` -- chore(backlog): seed bl-230 (MT-230) and bl-231 (MT-231) tickets
+- **Commit SHA:** `b01c1ba84b257330a9c2e448d3227131388a77b1`
+- **Timestamp:** `2026-12-27T22:54:54-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 42 ++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 40 insertions(+), 2 deletions(-)
+```
 
 ### `cdb216b` -- MT-228: Resolve cf-001 lockout/calibration parity, clamp wide pod button labels & pad mirror wing clearance
 - **Commit SHA:** `cdb216b36d6430b76cd84ec172bfa3ac61c4f425`
@@ -356,16 +366,5 @@
  docs/project-state.json      |   8 +-
  scripts/verify-dashboard.ps1 | 479 +++++++++++++++++++++++++++++++++++++++++++
  3 files changed, 489 insertions(+), 9 deletions(-)
-```
-
-### `7e40fcc` -- chore(backlog): seed BL-217 zero-Unity dashboard CLI verifier and GDD governance update
-- **Commit SHA:** `7e40fcca762893f99711417ace841bd14409e814`
-- **Timestamp:** `2026-12-27T10:01:27-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 25 +++++++++++++++++++++----
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 22 insertions(+), 5 deletions(-)
 ```
 
