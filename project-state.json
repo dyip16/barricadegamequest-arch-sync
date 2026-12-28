@@ -11,7 +11,7 @@
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-27",
     "appVersion": "0.9.141",
-    "dashboardVersion": "1.5.0",
+    "dashboardVersion": "1.5.1",
     "savedQuestWifiIps": [
       "192.168.1.214",
       "192.168.1.216",
@@ -3462,6 +3462,13 @@
               "timestamp": "2026-12-25 02:22",
               "agent": "devops",
               "status": "done"
+            },
+            {
+              "id": "bl-229",
+              "title": "[bl-229] MT-229 — Dashboard Home Wi-Fi LAN Access (-Lan Switch, One-Time URL ACL & Private Firewall Helper, Optional PIN Guard & Phone URL Printout)",
+              "timestamp": "2026-12-27",
+              "agent": "devops",
+              "status": "done"
             }
           ]
         },
@@ -5322,13 +5329,6 @@
               "status": "done"
             },
             {
-              "id": "bl-229",
-              "title": "[bl-229] MT-229 — Dashboard Home Wi-Fi LAN Access (-Lan Switch, One-Time URL ACL & Private Firewall Helper, Optional PIN Guard & Phone URL Printout)",
-              "timestamp": "2026-12-27",
-              "agent": "supervisor",
-              "status": "todo"
-            },
-            {
               "id": "bl-230",
               "title": "[bl-230] MT-230 — Fix Zombie Infinite Hit-Flinch Loop, Limp Foot-Sliding & Crawler Floor Fall-Through + Chaos Audit AI Bot Kinematics, Ragdoll & Randomized-Hit Watchdog",
               "timestamp": "2026-12-27",
@@ -5340,7 +5340,7 @@
               "title": "[bl-231] MT-231 — Fix Pistol / Revolver Grip Ergonomics & Purge Whole-Model triggerMesh / cylinderMesh / hammerMesh Rotation Bug Across Weapon Prefabs",
               "timestamp": "2026-12-27",
               "agent": "supervisor",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -8715,10 +8715,10 @@
       "owner": "devops",
       "priority": "medium",
       "effort": "small",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-27",
-      "completedAt": "",
-      "notes": "> *Seed-only notes (`0` Unity launches, `0` hardcoded IP addresses):*\n> - **`scripts\\start-dashboard.ps1`:** Add optional `-Lan` switch binding `HttpListener` to `http://+:$Port/` (keeping default loopback-only `http://localhost:$Port/` when omitted) and dynamically print the active local Wi-Fi IPv4 phone URL at startup.\n> - **One-Time Elevated Setup Helper (`-SetupLanFirewall`):** Register `netsh http add urlacl url=http://+:$Port/` for the current user and create an Inbound TCP Private-profile Windows Firewall rule for `$Port`.\n> - **Optional PIN Guard (`-Pin <string>` / `DASHBOARD_PIN`):** When `-Lan` is enabled, require a matching PIN cookie/header on non-loopback requests to mutating POST endpoints (`/api/builds/run`, `/api/deploy`, `/api/chaos/*`).\n> - **Verification:** Verify strictly via `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\verify-dashboard.ps1` (`0` Unity launches)."
+      "completedAt": "2026-12-27",
+      "notes": "MT-229 complete (0 Unity launches, 0 hardcoded IP addresses, scripts/verify-dashboard.ps1 4/4 + -SmokeHttp 5/5 PASS): (A) Added optional -Lan switch to scripts/start-dashboard.ps1 (plus %* forwarding in scripts/launchdashboard.bat) binding HttpListener to http://+:$Port/ while keeping loopback-only http://localhost:$Port/ when omitted, dynamically discovering active non-virtual Wi-Fi/LAN IPv4 adapters via Get-ActiveLanEndpoints to print the live Home Wi-Fi Phone URL at startup (and preserving -Lan / DASHBOARD_PIN across POST /api/server/restart). (B) Added one-time elevated -SetupLanFirewall helper (Invoke-SetupLanFirewallHelper / Get-SetupLanFirewallPlan) that UAC-elevates when needed, idempotently registers netsh http add urlacl url=http://+:$Port/ for the invoking Windows user, creates the Inbound TCP Private-profile Windows Firewall rule for $Port (leaving Public networks blocked), and warns if an active Wi-Fi profile is set to Public. (C) Implemented optional constant-time PIN Guard (-Pin <string> / DASHBOARD_PIN) enforcing matching X-Dashboard-Pin / Bearer header or HttpOnly SameSite=Strict bgq_dashboard_pin cookie (POST /api/pin/verify & /api/pin/logout) on non-loopback requests to mutating POST endpoints (/api/builds/run, /api/deploy, /api/chaos/*, and sibling mutating /api/* POST routes) while keeping loopback workstation requests and read-only GET routes frictionless, paired with a topbar LAN/Phone URL & PIN unlock/retry pill in dashboard/index.html, dashboard/app.js, and dashboard/styles.css."
     },
     {
       "id": "bl-230",
@@ -8739,10 +8739,10 @@
       "owner": "xr-net",
       "priority": "high",
       "effort": "medium",
-      "status": "todo",
+      "status": "done",
       "createdAt": "2026-12-27",
-      "completedAt": "",
-      "notes": "> *Rules: TOKEN-LEAN PROTOCOL ACTIVE — Read ONLY exact Target Symbols (+-45 lines) + same-file grep callers, and use subagents for filtered Direct3D12 batch runs (`[QA]|PASS|FAIL|CompilerError|error CS|Exception`, <= 60 lines). Keep `<= 1` `MonoBehaviour` per `.cs` file, `0` external IP names (`MT-212`), `0` auto-APK build/sideload.*\n> *Target Symbols:*\n> - `unity/Assets/_Project/Editor/WeaponPrefabBuilder.cs` (`BuildAllWeaponPrefabs` / `triggerMesh`, `slideMesh`, `hammerMesh`, `cylinderMesh` binding logic & `Weapon_Revolver.prefab` anchor setup)\n> - `unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (`triggerMesh` rotation in `Update`/`LateUpdate` +-35 lines ONLY) & `unity/Assets/_Project/Scripts/XR/VRWeaponRecoilSpring.cs` (`slideMesh`, `hammerMesh`, `cylinderMesh` animation +-45 lines ONLY)\n> - `unity/Assets/_Project/Data/Weapons/WeaponDef_Pistol.asset` & `unity/Assets/_Project/Editor/WeaponDefinitionAssetGenerator.cs` (`WeaponDef_Pistol` grip constants)\n> - `unity/Assets/_Project/Editor/MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.cs` (`RunQAGateMT188` Pistol `WeaponSightInSpec`)\n> *Scope & Deliverables:*\n> - **A. Purge Whole-Model `triggerMesh` / `cylinderMesh` / `hammerMesh` / `slideMesh` Canting Bug (`WeaponPrefabBuilder.cs`, `VRWeaponInstance.cs`, `VRWeaponRecoilSpring.cs`, All 6 `Weapon_*.prefab` Assets):**\n>   1. Root cause found in `Weapon_Revolver.prefab` (and `Weapon_NailGun`/`Weapon_Shotgun`): `triggerMesh`, `hammerMesh`, `cylinderMesh`, and/or `slideMesh` were bound to `Transform:Model` (the entire weapon FBX root!), causing index-trigger squeeze (`maxTriggerRotationDegrees = 26`) and cylinder/hammer recoil animation to tilt and twist the ENTIRE weapon mesh up to `26 deg` out of alignment with the player's glove and `MuzzlePoint`!\n>   2. In `WeaponPrefabBuilder.cs`, bind `triggerMesh`, `slideMesh`, `hammerMesh`, and `cylinderMesh` ONLY when a dedicated child sub-bone/sub-mesh (`Trigger`, `Slide`, `Hammer`, `Cylinder` — strictly `child != modelRoot` and not containing the main frame/barrel renderer!) exists; set to `null` on single-mesh FBXs like `revolver.fbx` (keeping crisp procedural kickback/pitch strictly on `WeaponVisualRecoilPivot`) and rebuild the weapon prefabs cleanly.\n>   3. Add an explicit runtime safety guard in `VRWeaponInstance` and `VRWeaponRecoilSpring`: if `triggerMesh`, `slideMesh`, `hammerMesh`, or `cylinderMesh` equals the weapon's primary `Model` root (or `WeaponVisualRecoilPivot` / `transform`), ignore sub-part rotation on it so whole-weapon meshes can NEVER be skewed by trigger input.\n> - **B. Recalibrate Pistol (`revolver.fbx`) Natural Palm-Web Saddle, Trigger-Finger Alignment & Plow-Handle Aim Pitch (`WeaponDef_Pistol.asset`, `Weapon_Revolver.prefab`, `WeaponDefinitionAssetGenerator.cs`, `MT176`):**\n>   1. Inspect `revolver.fbx` actual vertex bounds (curved plow-handle grip center, rear backstrap thumb-index web saddle, trigger guard window, and barrel bore axis) overlaid directly inside `TacticalGloveVisual` (`player_gloves_tactical_right.fbx` / `left.fbx` closed-grip pose) and `controller_quest3_touch.fbx`.\n>   2. Fix `WeaponDef_Pistol.asset` & `Weapon_Revolver.prefab` `AttachPoint` (`attachPointLocalPos.y = +0.0493` was shifting the revolver `~1.4-1.9 in` too low below the glove's thumb-index web so fingers wrapped the upper frame/cylinder instead of the wooden grip handle!) and tune `naturalWristTiltDegrees` / `attachPointLocalEuler.x` for `revolver.fbx`'s curved plow-handle rake angle so:\n>      - The wooden revolver grip sits centered inside the Tactical Glove's curled fingers (`L_MiddleProximal`/`R_MiddleProximal`..`Ring`), the upper backstrap rests snugly in the thumb-index saddle (`< 0.25 in` gap), and the index finger aligns inside the trigger guard window.\n>      - Pointing naturally with a relaxed Quest 3 / 3S wrist aligns the revolver barrel bore coaxially (`0.0 deg` yaw/roll cant, `< 1.0 deg` elevation error) in both Right and Left hands (`0%, 50%, 100%` trigger squeeze keeping `0.0 deg` barrel cant!).\n> - **C. Surgical Direct3D12 Verification (`3` Gates, `-buildTarget Android`, Zero APK Compile):** Create `unity/Assets/_Project/Editor/MT231PistolGripAndSubMeshIsolationQAVerification.cs` (`RunQAGateMT231()`, asserting `0` weapons bind whole `Model` to `triggerMesh`/`slideMesh`/`hammerMesh`/`cylinderMesh`, asserting `0.0 deg` barrel skew at `0%` vs `100%` trigger pull across all `6` weapons, verifying Pistol palm-saddle & trigger-guard glove fit, and saving a `1920x1080` 4-angle Direct3D12 Tactical-Glove + Touch-Plus overlay proof PNG to `E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\VisualProofs\\MT231_PistolGrip_4Angle_GloveOverlay.png`), update `MT176` (`RunQAGateMT188`) if `WeaponSightInSpec` constants changed for Pistol, and run Direct3D12 batch (NO `-nographics`, explicit `-quit`): `RunQAGateMT231`, `MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.RunQAGateMT188`, and `MT227SingleTruthToolbeltDrawAndZeroPistolDuplicationQAVerification.RunQAGateMT227`."
+      "completedAt": "2026-12-27",
+      "notes": "Completed MT-231: Hardened sub-mesh isolation in WeaponPrefabBuilder.cs, VRWeaponInstance.cs, and VRWeaponRecoilSpring.cs (IsSafeSubMeshTransform rejects Model/WeaponVisualRecoilPivot/root/Mesh_Body/parent containers; explicit BindValidatedSubMeshes on all 6 prefabs). Recalibrated Pistol AttachPoint & Col_Grip to (0, 0.0140, -0.0360) at 18 deg coaxial wrist tilt across WeaponDef_Pistol.asset, WeaponDefinitionAssetGenerator.cs, WeaponDefinitionSO.cs, WeaponPrefabBuilder.cs, and MT128, and tuned VRHandPoseBlender Pistol wristOffset to (0.022, -0.021, -0.097) for Tactical Glove fit. Direct3D12 Android-target QA PASS: RunQAGateMT231 (4/4; 0/6 whole-model bindings, 0.000 deg trigger-pull skew, R/L backstrapGap 0.188/0.165 in, MT231_PistolGrip_4Angle_GloveOverlay.png 0 magenta), RunQAGateMT188 (4/4), RunQAGateMT227 (5/5)."
     }
   ],
   "sfxStudio": {
@@ -12634,9 +12634,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-27 22:50:47"
+      "lastScannedAt": "2026-12-27 23:12:14"
     },
-    "lastScannedAt": "2026-12-27 22:50:47"
+    "lastScannedAt": "2026-12-27 23:12:14"
   },
   "musicManager": {
     "catalog": [

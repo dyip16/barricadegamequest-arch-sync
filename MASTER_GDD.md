@@ -2,9 +2,9 @@
 
 > **Document Role:** Authoritative Living Specification & Long-Term Secondary Memory Source  
 > **Official Title:** **Board to Death MR** (`com.dyip16.boardtodeathmr`, technical C# namespace `BarricadeGameQuest.*`)  
-> **App / Dashboard Version:** `App v0.9.133` (`PlayerSettings.bundleVersion`) | `Dashboard v1.5.0` (`http://localhost:8787/`)  
+> **App / Dashboard Version:** `App v0.9.141` (`PlayerSettings.bundleVersion`) | `Dashboard v1.5.1` (`http://localhost:8787/`, optional `-Lan` Home Wi-Fi mode)  
 > **Target Hardware:** Untethered Full-Passthrough Mixed Reality Headsets (**Meta Quest 3 & Meta Quest 3S**)  
-> **Last Updated:** 2026-12-25  
+> **Last Updated:** 2026-12-27  
 > **Project Root:** `e:\Antigravity Projects\BarricadeGameQuest`  
 > **Machine State:** `docs/project-state.json` (Single Source of Truth for App/Dashboard Versions, Saved Wi-Fi Quests, Live Tunables, Phases, Assets, Music Manager & Upgrade Backlog)  
 > **Maintenance Rule:** Whenever any feature, mechanic, tunable, asset pipeline rule, or phase task is added or changed, **both** `docs/project-state.json` and this `docs/MASTER_GDD.md` MUST be updated in lockstep (strictly UTF-8 without BOM, `\n` LF) so game scope, phases, and codebase never drift.
@@ -119,10 +119,14 @@ All `5` rigged Humanoid zombie prefabs enforce `ForceUnifiedFullBodyRendering` (
 
 ---
 
-## 6. Pure-MR Supervisor Dashboard (`v1.5.0`) & Zero-Token Chaos Audit Studio
+## 6. Pure-MR Supervisor Dashboard (`v1.5.1`) & Zero-Token Chaos Audit Studio
 
-Served locally at `http://localhost:8787/` via `scripts/start-dashboard.ps1` (`UTF-8 without BOM`, `0` legacy non-MR targets or catalog entries verified by `RunQAGateMT171`):
-- **Header Version Pills & Server Lifecycle (`MT-130`, `MT-170`):** Displays `App v0.9.130` & `Dashboard v1.5.0` badges alongside 1-click **`Restart Server`** (`POST /api/server/restart` with browser auto-reconnect) and **`Stop Server`** (`POST /api/server/stop`), plus default **`Hide Done`** filter toggle on the Upgrade Backlog and automatic filtering of `retired_pure_mr` assets/SFX.
+Served locally at `http://localhost:8787/` by default (or across Home Wi-Fi LAN via `scripts/start-dashboard.ps1 -Lan`) (`UTF-8 without BOM`, `0` legacy non-MR targets or catalog entries verified by `RunQAGateMT171` and `scripts/verify-dashboard.ps1`):
+- **Header Version Pills & Server Lifecycle (`MT-130`, `MT-170`):** Displays `App v0.9.141` & `Dashboard v1.5.1` badges alongside 1-click **`Restart Server`** (`POST /api/server/restart` with browser auto-reconnect) and **`Stop Server`** (`POST /api/server/stop`), plus default **`Hide Done`** filter toggle on the Upgrade Backlog and automatic filtering of `retired_pure_mr` assets/SFX.
+- **Home Wi-Fi LAN Access, One-Time URL ACL / Private Firewall Helper & Optional PIN Guard (`MT-229`):**
+  - Passing `-Lan` binds `HttpListener` to `http://+:$Port/` (keeping default loopback-only `http://localhost:$Port/` when omitted) and dynamically inspects active physical Wi-Fi / LAN `NetworkInterface`s (`0` hardcoded IP addresses) to print the live Phone / Home Wi-Fi URL in the console and topbar `#badge-lan-status` pill.
+  - One-time `-SetupLanFirewall` helper UAC-elevates when needed to idempotently register `netsh http add urlacl url=http://+:$Port/` for the invoking Windows user and create an Inbound TCP `Private`-profile Windows Firewall rule for `$Port` (keeping `Public` networks blocked).
+  - Optional `-Pin <string>` / `DASHBOARD_PIN` guard enforces constant-time PIN verification (`X-Dashboard-Pin` header or `HttpOnly; SameSite=Strict` `bgq_dashboard_pin` cookie via `POST /api/pin/verify`) on non-loopback requests to mutating `POST` endpoints (`/api/builds/run`, `/api/deploy`, `/api/chaos/*`, and sibling mutating `/api/*` `POST` routes), with automatic HTTP `401` PIN prompt-and-retry on mobile browsers while keeping workstation loopback requests frictionless.
 - **1-Click Meta Quest MR APK Release Card, Named Saved Wi-Fi Quests & Live Headset Version Inspector (`MT-129`, `MT-151`, `MT-159`, `MT-169`, `MT-170`):**
   - Dedicated **Release Build (Meta Quest MR APK)** card (`POST /api/builds/run` & `POST /api/builds/delete` strictly `target == "apk"`, atomic staging swap preserving `builds/BoardToDeathMR.apk` on any build failure, pre-flight Unity PID/`UnityLockfile` detection into `builds/dashboard_build.log`).
   - **Named Saved Wi-Fi Quests (`project.savedQuestDeviceLabels`)** with inline friendly naming (`Quest 3S #1 (Host)`, `Quest 3S #2 (Joiner)`), 1-click **`+ Add / Save Wi-Fi Quest`** (`POST /api/adb/save-device`), Guided `Wi-Fi ADB` Pairing & Reconnect (`POST /api/adb/pair-wifi`, `POST /api/adb/reconnect-wifi`), and live `adb shell dumpsys package com.dyip16.boardtodeathmr` inspection showing **`App v0.9.130 (Up to Date)`** / **`Outdated -> Push APK`** / **`Not Installed`** per attached headset.

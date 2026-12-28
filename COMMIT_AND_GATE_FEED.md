@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T22:55:06-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b01c1ba84b257330a9c2e448d3227131388a77b1`
+- **Generated:** `2026-12-27T23:14:17-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c882c9ac36fca25830f5b821e46699955249ce77`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,39 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c882c9a` -- MT-231: Fix pistol grip ergonomics and harden weapon sub-mesh isolation
+- **Commit SHA:** `c882c9ac36fca25830f5b821e46699955249ce77`
+- **Timestamp:** `2026-12-27T23:14:13-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 194 ++++++-
+ dashboard/index.html                               |   1 +
+ dashboard/styles.css                               |  33 ++
+ docs/MASTER_GDD.md                                 |  14 +-
+ docs/project-state.json                            |  34 +-
+ scripts/launchdashboard.bat                        |   2 +-
+ scripts/start-dashboard.ps1                        | 550 +++++++++++++++++-
+ scripts/sync_backlog_to_phases.py                  |   2 +
+ scripts/verify-dashboard.ps1                       | 205 ++++++-
+ .../Materials/Mat_UI_Controller_Quest3Touch.mat    |  21 +-
+ .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |   2 +-
+ ...8PlayerToolbeltsAndWeaponGripsQAVerification.cs |   2 +-
+ ...1PistolGripAndSubMeshIsolationQAVerification.cs | 632 +++++++++++++++++++++
+ ...olGripAndSubMeshIsolationQAVerification.cs.meta |   2 +
+ .../Editor/WeaponDefinitionAssetGenerator.cs       |   4 +-
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |  53 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         | 150 ++---
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 144 ++---
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         | 160 +++---
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 210 +++----
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  46 +-
+ .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |   4 +-
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  21 +-
+ .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    |  51 +-
+ 24 files changed, 2116 insertions(+), 421 deletions(-)
+```
 
 ### `b01c1ba` -- chore(backlog): seed bl-230 (MT-230) and bl-231 (MT-231) tickets
 - **Commit SHA:** `b01c1ba84b257330a9c2e448d3227131388a77b1`
@@ -354,17 +387,5 @@
  scripts/sync_backlog_to_phases.py |   1 +
  scripts/verify-dashboard.ps1      |  55 ++++++++---
  7 files changed, 389 insertions(+), 77 deletions(-)
-```
-
-### `a1a2125` -- feat(tooling): BL-217 zero-Unity dashboard CLI verifier and GDD governance update
-- **Commit SHA:** `a1a21259d33150b1006059856c68525d34fc0168`
-- **Timestamp:** `2026-12-27T10:05:46-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md           |  11 +-
- docs/project-state.json      |   8 +-
- scripts/verify-dashboard.ps1 | 479 +++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 489 insertions(+), 9 deletions(-)
 ```
 
