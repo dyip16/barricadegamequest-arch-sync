@@ -1,14 +1,32 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T22:14:16-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `6030535edcafcf0da1b56ae56f45779ac1b35604`
+- **Generated:** `2026-12-27T22:27:30-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `cc7960b0e1cda2153bd7b3b8381af86617aedb9e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/chaos-catalog.json
+ M unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs
+ M unity/Assets/_Project/Scripts/Gameplay/Weapons/VRHolsterableItem.cs
+ M unity/Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs
+ M unity/Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs
+ M unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs
+ M unity/Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs
+?? unity/Assets/_Project/Editor/MT227SingleTruthToolbeltDrawAndZeroPistolDuplicationQAVerification.cs
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `cc7960b` -- chore(backlog): seed bl-228 (MT-228) ticket
+- **Commit SHA:** `cc7960b0e1cda2153bd7b3b8381af86617aedb9e`
+- **Timestamp:** `2026-12-27T22:27:27-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+```
 
 ### `6030535` -- chore(backlog): seed bl-227 authoritative implementation prompt
 - **Commit SHA:** `6030535edcafcf0da1b56ae56f45779ac1b35604`
@@ -351,20 +369,5 @@
  docs/project-state.json           | 21 +++++++++++++++++++--
  scripts/sync_backlog_to_phases.py |  2 +-
  2 files changed, 20 insertions(+), 3 deletions(-)
-```
-
-### `bc4392a` -- release(quest): MT-215 v0.9.141 full locomotion/hit-stop regression, budget audit & wireless deploy
-- **Commit SHA:** `bc4392a9d6c928777ddc2d96b6e10a4869996440`
-- **Timestamp:** `2026-12-27T09:43:02-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  10 +-
- ...MT156ZombieLodSpeedAndCooldownQAVerification.cs |  17 +-
- ...ZombieMeleeLOSWindupAndCrawlerQAVerification.cs |  16 +-
- ...omotionHitStopReleaseAndBudgetQAVerification.cs | 296 +++++++++++++++++++++
- ...onHitStopReleaseAndBudgetQAVerification.cs.meta |   2 +
- unity/ProjectSettings/ProjectSettings.asset        |   2 +-
- 6 files changed, 335 insertions(+), 8 deletions(-)
 ```
 
