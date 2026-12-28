@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T22:34:26-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a2a7668e3db6d84e869e4eb0cb18fccafd0dd23d`
+- **Generated:** `2026-12-27T22:40:17-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `8f33a43d7240b5d64d201ecd3994f28ace9947fd`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `8f33a43` -- chore(backlog): seed bl-229 (MT-229) ticket
+- **Commit SHA:** `8f33a43d7240b5d64d201ecd3994f28ace9947fd`
+- **Timestamp:** `2026-12-27T22:40:14-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+```
 
 ### `a2a7668` -- feat(toolbelt): MT-227 single-truth ActiveLocalBelt, reliable hip draw, zero pistol duplication & co-op interiorWalls sync (bl-227)
 - **Commit SHA:** `a2a7668e3db6d84e869e4eb0cb18fccafd0dd23d`
@@ -351,22 +361,5 @@
 ```text
  ...omotionHitStopReleaseAndBudgetQAVerification.cs | 29 +++++++++++++---------
  1 file changed, 17 insertions(+), 12 deletions(-)
-```
-
-### `2ac177a` -- feat(dashboard): MT-216 persistent request/error console, detached temp-file ADB runner & USB-C priority
-- **Commit SHA:** `2ac177aa6ecb32e4359f9db25fa88daed54d7eaf`
-- **Timestamp:** `2026-12-27T09:53:44-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 482 ++++++++++++-----
- dashboard/index.html                               |  32 +-
- dashboard/styles.css                               | 169 +++++-
- docs/project-state.json                            |   8 +-
- scripts/deploy-quests.ps1                          | 261 ++++++++--
- scripts/start-dashboard.ps1                        | 578 +++++++++++++++++----
- ...equestConsoleAndUsbWirelessAdbQAVerification.cs | 446 ++++++++++++++++
- ...tConsoleAndUsbWirelessAdbQAVerification.cs.meta |   2 +
- 8 files changed, 1696 insertions(+), 282 deletions(-)
 ```
 

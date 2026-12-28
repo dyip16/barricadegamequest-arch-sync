@@ -5320,6 +5320,13 @@
               "timestamp": "2026-12-27",
               "agent": "supervisor",
               "status": "todo"
+            },
+            {
+              "id": "bl-229",
+              "title": "[bl-229] MT-229 — Dashboard Home Wi-Fi LAN Access (-Lan Switch, One-Time URL ACL & Private Firewall Helper, Optional PIN Guard & Phone URL Printout)",
+              "timestamp": "2026-12-27",
+              "agent": "supervisor",
+              "status": "todo"
             }
           ]
         },
@@ -8686,6 +8693,18 @@
       "createdAt": "2026-12-27",
       "completedAt": "",
       "notes": "> *Rules: TOKEN-LEAN PROTOCOL ACTIVE — Never read Line 1..EOF on files > 800 lines; read ONLY exact Target Symbols (+-45 lines) + same-file grep callers, and use subagents for filtered Direct3D12 batch runs (`[QA]|PASS|FAIL|CompilerError|error CS|Exception`, <= 60 lines). Keep Frame-1 `RGBA(0,0,0,0)` passthrough active on all MR-capable boot/menu screens (`IsLocalPassthroughSupported == true`), `<= 1` `MonoBehaviour` per `.cs` file, `0` auto-APK build/sideload.*\n> *Target Symbols:*\n> - `unity/Assets/_Project/Editor/ChaosPlayspaceAndNetworkScenarios.cs` (`ChaosPlayersAndModesScenario.ExecuteCategorySlice` around `players_pure_mr_lockout_resnap_and_shared_mesh` — +-70 lines ONLY to verify every assertion in `lockout`, `bands`, `wideLock`, and `rug`)\n> - `unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (`BeginBootGate`, `IncompatibleDeviceLockout` screen builder, `IsBootBlackVoidActive`, `NotifyJoinerConnectedAndLayoutReceived`, `UpdateLiveCalibrationGauge`, `TryHandleCalibrationPrimaryPress`, `TriggerCalibrationTap`)\n> - `unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.UnalignedJoinerHud.cs` (`IsUnalignedJoinerSyncHudVisible`, `ShouldSuppressWorldForUnalignedJoiner`, `RefreshUnalignedJoinerHudContent`)\n> - `unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (pod button `TextMesh` width fitting helper +-40 lines ONLY) & `unity/Assets/_Project/Scripts/XR/MRPlayspaceStationPlanner.cs` (`MirrorBaseHalfWidthMeters` / `WallNestledAisleGapMeters` +-35 lines ONLY)\n> *Scope & Deliverables:*\n> - **A. Fix `lockout=(False, True)` on Incompatible Non-Passthrough Devices (`SessionLaunchGateController.cs`):** When `!IsLocalPassthroughSupported` enters `LaunchGateScreen.IncompatibleDeviceLockout` (hardware without passthrough support), engage opaque dark lockout void (`IsBootBlackVoidActive == true`, opaque dark camera clear, `ActiveButtonCount == 1` `[QUIT GAME]` with `0` login/LAN interactive buttons active) while preserving `MT-223` Frame-1 `RGBA(0, 0, 0, 0)` transparent passthrough (`IsBootBlackVoidActive == false`) whenever `IsLocalPassthroughSupported == true` on `Screen 0` (`SoloOrMultiplayer`) and all MR-capable screens.\n> - **B. Fix `bands=(False,False,False)`, `wideLock=False`, `rug=False` During Unaligned-Joiner Sync HUD (`SessionLaunchGateController.cs`, `SessionLaunchGateController.UnalignedJoinerHud.cs`):** Update `UpdateLiveCalibrationGauge(Vector3 localControllerPos)` and `TryHandleCalibrationPrimaryPress(Vector3 localControllerPos, Vector3? hostReferenceOverride = null)` so they execute not only on legacy `CurrentScreen == LaunchGateScreen.JoinerTwoPointCalibration || IsRealigningInLobby`, but ALSO whenever the Joiner is in the `MT-223` Unaligned-Joiner calibration state (`IsUnalignedJoinerSyncHudVisible || ShouldSuppressWorldForUnalignedJoiner() || (spatialAlignmentManager != null && !spatialAlignmentManager.IsAligned)`), passing explicit `localControllerPos` directly without overwriting it with unbuffered/stale controller transform samples, updating `DisplayedUnalignedHudBaselineFeet` / `DisplayedUnalignedHudGaugeColor` in sync, and dismissing the Unaligned-Joiner HUD cleanly on `CompleteOfflinePointB` (`8.2 ft` lock + `1.5 in` rug Y offset).\n> - **C. Clamp Wide Pod `TextMesh` Strings Within Button Backing Bounds & Pad Mirror Corner Gap (`LobbyFloatingPodManager.cs`, `MRPlayspaceStationPlanner.cs`):** Keep `MT-226`'s crisp `>= 0.82 in` (`fontSize 96..120`, `anisoLevel = 8`) physical cap-height on standard Pod labels while adding a horizontal width guard (`renderer.bounds` / local glyph width `<= 90%` of the parent button/card width so wide strings like `...CHECK: OFF` or `GUEST POD...` scale down proportionally instead of overflowing past the button border), and ensure `>= 0.16 m` (`6.3 in`) extra lateral aisle clearance between `SharedMirror` and adjacent wall-nestled `GuestPod` wings so open controller wings never overlap the Mirror frame.\n> - **D. Surgical Direct3D12 Verification (`4` Gates, `-buildTarget Android`, Zero APK Compile):** Run Direct3D12 batch (NO `-nographics`, explicit `-quit`): `MT160PureMRAndMandatoryMetaSpaceQAVerification.RunQAGateMT160`, `MT223BootPassthroughAndUnalignedJoinerCleanGateQAVerification.RunQAGateMT223`, `MT226QuestPlaytestKioskScaleMiddleWallResetAndFontQAVerification.RunQAGateMT226`, and `ChaosAuditRunner.RunQAGateMT139` (asserting `0` findings in `PlayersAndModes` `players_pure_mr_lockout_resnap_and_shared_mesh`!)."
+    },
+    {
+      "id": "bl-229",
+      "title": "#### `MT-229` — Dashboard Home Wi-Fi LAN Access (`-Lan` Switch, One-Time URL ACL & Private Firewall Helper, Optional PIN Guard & Phone URL Printout) `[Build Pipeline & DevOps AI]`",
+      "category": "Build & DevOps",
+      "owner": "devops",
+      "priority": "medium",
+      "effort": "small",
+      "status": "todo",
+      "createdAt": "2026-12-27",
+      "completedAt": "",
+      "notes": "> *Seed-only notes (`0` Unity launches, `0` hardcoded IP addresses):*\n> - **`scripts\\start-dashboard.ps1`:** Add optional `-Lan` switch binding `HttpListener` to `http://+:$Port/` (keeping default loopback-only `http://localhost:$Port/` when omitted) and dynamically print the active local Wi-Fi IPv4 phone URL at startup.\n> - **One-Time Elevated Setup Helper (`-SetupLanFirewall`):** Register `netsh http add urlacl url=http://+:$Port/` for the current user and create an Inbound TCP Private-profile Windows Firewall rule for `$Port`.\n> - **Optional PIN Guard (`-Pin <string>` / `DASHBOARD_PIN`):** When `-Lan` is enabled, require a matching PIN cookie/header on non-loopback requests to mutating POST endpoints (`/api/builds/run`, `/api/deploy`, `/api/chaos/*`).\n> - **Verification:** Verify strictly via `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\verify-dashboard.ps1` (`0` Unity launches)."
     }
   ],
   "sfxStudio": {
