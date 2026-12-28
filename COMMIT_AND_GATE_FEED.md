@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T09:41:27-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `9c4a2f216e8bb5c5ae0f2b1c8065a6ffbed9924b`
+- **Generated:** `2026-12-28T10:37:06-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `982efba6678953da122c3844537f3018b637f80d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,36 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `982efba` -- MT-234: Add variable-height window climbs, gameplay cross-beam hide, crate-top landing & hybrid NavMesh doorway funnels
+- **Commit SHA:** `982efba6678953da122c3844537f3018b637f80d`
+- **Timestamp:** `2026-12-28T10:37:02-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |    4 +-
+ docs/project-state.json                            |   12 +-
+ ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |   10 +-
+ ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs |   16 +-
+ ...bsCrateLandingAndHybridNavMeshQAVerification.cs | 1355 ++++++++++++++++++++
+ ...teLandingAndHybridNavMeshQAVerification.cs.meta |    2 +
+ .../_Project/Scripts/AI/PortalEntryAnchor.cs       |  343 ++++-
+ .../Scripts/AI/ZombieBreachAndLimbAI.Navigation.cs |  889 +++++++++++++
+ .../AI/ZombieBreachAndLimbAI.Navigation.cs.meta    |    2 +
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  185 +--
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  904 +++++++++++--
+ ...MainGameplayMatchController.WaveEntrywayRamp.cs |  125 +-
+ .../Gameplay/MainGameplayMatchController.cs        |  115 +-
+ .../ChaosArtifactWatchdog.ZombieKinematics.cs      |   33 +-
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       |    7 +-
+ .../XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs  |    1 +
+ .../XR/MRRoomBoundaryMeshBuilder.NavMesh.cs        |  389 ++++++
+ .../XR/MRRoomBoundaryMeshBuilder.NavMesh.cs.meta   |    2 +
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |    5 +
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |   94 +-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |   72 +-
+ 21 files changed, 4192 insertions(+), 373 deletions(-)
+```
 
 ### `9c4a2f2` -- MT-230 & MT-233: Fix zombie hit-loop, limp slip & crawler floor support; add Chaos kinematics watchers, multi-seed soak & diagnostic vault
 - **Commit SHA:** `9c4a2f216e8bb5c5ae0f2b1c8065a6ffbed9924b`
@@ -338,17 +368,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |   32 +-
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  166 +++
  17 files changed, 2874 insertions(+), 136 deletions(-)
-```
-
-### `1e86698` -- docs(governance): implement BL-222 Token-Lean Execution Protocol in MASTER_GDD Sections 9 & 9.1
-- **Commit SHA:** `1e8669861b4af8cb4599529fe7de91e5600f8da0`
-- **Timestamp:** `2026-12-27T16:03:31-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                | 11 +++++++----
- docs/project-state.json           | 38 ++++++++++++++++++++++++++++++++++++--
- scripts/sync_backlog_to_phases.py |  2 ++
- 3 files changed, 45 insertions(+), 6 deletions(-)
 ```
 
