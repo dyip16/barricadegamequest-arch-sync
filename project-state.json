@@ -5155,13 +5155,13 @@
     {
       "id": 6,
       "name": "Phase 6: Multi-Headset Playtesting & Optimization",
-      "status": "done",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "p6-1",
           "title": "Multi-player living room stress test (Offline LAN & Online)",
           "agent": "supervisor",
-          "status": "done",
+          "status": "in_progress",
           "subtasks": [
             {
               "id": "p6-1-betabot",
@@ -5292,6 +5292,27 @@
               "timestamp": "2026-12-27",
               "agent": "supervisor",
               "status": "done"
+            },
+            {
+              "id": "bl-225",
+              "title": "[bl-225] MT-225 — Fast Incremental LZ4 / Vulkan-Only Quest APK Build Pipeline, IL2CPP Release + OptimizeSize, Dead-Package Purge & Dashboard [Clean Cache] Toggle",
+              "timestamp": "2026-12-27",
+              "agent": "supervisor",
+              "status": "todo"
+            },
+            {
+              "id": "bl-226",
+              "title": "[bl-226] MT-226 — Quest 3S Playtest Spatial & UI Fixes: 0.67x Z-Token Kiosk & Mirror, Middle-Wall & Giant-Furniture Depth Occlusion, Zero-Duplicate Origin-Reset Crates & Crisp 4–6 ft Pod/Controller Fonts",
+              "timestamp": "2026-12-27",
+              "agent": "supervisor",
+              "status": "todo"
+            },
+            {
+              "id": "bl-227",
+              "title": "[bl-227] MT-227 — Starter Toolbelt & Weapon Lifecycle Fix: Zero Random Floor Pistol, Reliable Nail Gun & Flashlight Belt Draw, Single-Truth ActiveLocalBelt & Zero Holster Duplication",
+              "timestamp": "2026-12-27",
+              "agent": "supervisor",
+              "status": "todo"
             }
           ]
         },
@@ -8610,6 +8631,42 @@
       "createdAt": "2026-12-27",
       "completedAt": "2026-12-27",
       "notes": "> *Completed `2026-12-27` (Token-Lean Protocol, `0` APK compile, `0` auto-sideloading, `0` new `MonoBehaviour`s, `0` scene GUID changes):*\n> - **Per-Wave Natural Entryway Progression (`1..N_natural`):** Added `IsActiveForCurrentWave`, `IsDynamicWaveBreachRift`, `AttachedObstacleIndex`, and `PortalId` to `PortalEntryAnchor.cs`. `MainGameplayMatchController.WaveEntrywayRamp.cs` (`public partial class MainGameplayMatchController`) deterministically orders natural `PortalKind.Window` + `PortalKind.Door` entryways via `ActiveMatchRoomSeed` (Cell 0 Door/largest Window on Wave 1, maximizing spatial/angular spread on Waves `2..N_natural`), keeping dormant frames/vistas/`FRAGILE` boxes/jambs intact for pre-boarding, prioritizing Wave 1's active entryway in `SpawnWave1RushedStarterBarricades`, filtering spawns & AI retargeting to `IsActiveForCurrentWave == true`, and syncing `WaveManager.NetActiveSpawnPortalCount`.\n> - **Post-Depletion Fitted Solid-Wall & Immovable-Crate Breach Portals + Runtime Aperture Cutouts:** `TryFindValidDynamicBreachPlacement` spawns `+1` collision-free ephemeral `PortalKind.BreachRift` per wave (`wave > N_natural`, or Wave 1 when `N_natural == 0`, capped cleanly when full) across solid perimeter walls (`0.92x1.88 m` / `0.80x1.58 m`) and floor-standing `BuiltImmovableCrateInfo` vertical faces (standing doorway rifts on tall crates; vault rifts inset `>= 4.0 in` inside wrought-iron corner L-channels on low couch/table/bed crates). `MRRoomBoundaryMeshBuilder.BreachCutouts.cs` (`public partial class MRRoomBoundaryMeshBuilder`) punches runtime `1980` wall occluder + wall collider cutouts and subdivides breached crate faces + `ObstacleCrateOBB` colliders while preserving `<= 2` batched crate `MeshRenderer`s (`0` disk mutation of `RoomProfilePersistence`; full wipe & geometry restore on `ReturnToLobby` / `Replay` / `GameOver`).\n> - **Self-Contained Non-Euclidean Purple Haze Pocket & NGO Sync:** `PortalArchitecturalFrameBuilder.cs` + `PortalVistaStencilFog.shader` build portal-local purple dimensional pockets (`_VistaMode == 2`, unique `_StencilRef` `49..64`, `0` pine trees, `0` shared horizon, `15% -> 100% @ 4.20 m` deep purple void + swirling violet mist curtains + crate-compressed optical depth scale) replicated to `P2..P6` clients via `NetWaveEntrywayStatePayload` `ClientRpc` in `MRRoomLayoutNetworkSync.cs`.\n> - **Direct3D12 Verification (`17/17` PASSED):** `RunQAGateMT224` (`3/3`), `RunQAGateMT220` (`7/7`), `RunQAGateMT158` (`3/3`), and `RunQAGateMT155` (`4/4`) all passed (`28/120` batches, `23,631/250,000` tris) with `1920x1080` visual proofs saved in `builds\\VisualProofs\\MT224_*.png`."
+    },
+    {
+      "id": "bl-225",
+      "title": "#### `MT-225` — Fast Incremental `LZ4` / Vulkan-Only Quest APK Build Pipeline, `IL2CPP Release + OptimizeSize`, Dead-Package Purge & Dashboard `[Clean Cache]` Toggle `[Build Pipeline & DevOps AI]`",
+      "category": "Build & DevOps",
+      "owner": "devops",
+      "priority": "high",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-27",
+      "completedAt": "",
+      "notes": "> *Token-Lean Build Pipeline Optimization (`0` auto-sideloading):*\n> - Default `BuildQuestApk` to incremental `BuildOptions.CompressWithLz4` with pre-build `MT-110` check so repeat Quest APKs reuse `Library\\` shader/IL2CPP caches.\n> - Configure Vulkan-only Android Graphics API and `IL2CPP Release + OptimizeSize` to cut dual-API shader variants and APK size/compile time.\n> - Purge 5 unused `unity\\Packages\\manifest.json` packages: `com.unity.ai.assistant`, `com.unity.ai.inference`, `com.unity.collab-proxy`, `com.unity.multiplayer.center`, and `com.unity.visualscripting`.\n> - Drop `-nographics` in `scripts\\start-dashboard.ps1` `/api/builds/run` and add an optional `cleanCache` checkbox to run `CleanBuildCache` only when explicitly requested."
+    },
+    {
+      "id": "bl-226",
+      "title": "#### `MT-226` — Quest 3S Playtest Spatial & UI Fixes: `0.67x` Z-Token Kiosk & Mirror, Middle-Wall & Giant-Furniture Depth Occlusion, Zero-Duplicate Origin-Reset Crates & Crisp `4–6 ft` Pod/Controller Fonts `[XR Spatial & UI Ergonomics AI]`",
+      "category": "XR & Multiplayer UX",
+      "owner": "xr-net",
+      "priority": "high",
+      "effort": "large",
+      "status": "todo",
+      "createdAt": "2026-12-27",
+      "completedAt": "",
+      "notes": "> *Quest 3S Playtest Spatial, Occlusion, Stability & Readability Fixes:*\n> - **(A) `0.67x` Kiosk & Mirror Scaling:** Uniformly scale `ZToken_Unlock_Kiosk` and `Shared_FullBody_Mirror` to `0.67x` along with matching `MRPlayspaceStationPlanner` half-widths; keep mirror feet firmly planted on the floor and kiosk height soffit-safe.\n> - **(B) Middle-Wall & Giant-Furniture Depth Occlusion:** Emit `RGBA(0,0,0,0)` `MRPassthroughDepthOccluder` (`Queue = 1980`, `ZWrite On`) on all interior dividing walls (`VRInteriorWallSegment` and interior `WallFace` planes) and preserve large/wall-abutting `ARBoundingBox` furniture dividers (`< 75%` room floor area).\n> - **(C) Zero-Duplicate Origin-Reset Crates:** Key the `ARBoundingBox` obstacle map by `TrackableId`, freeze `TryHotRefreshLiveScannedObstacles` post-setup and across `trackingOriginUpdated` / post-recenter settle, and purge any saved duplicate shifted boxes.\n> - **(D) Crisp `4–6 ft` Pod & Controller Fonts:** Set `fontSize` `96..128`, `anisoLevel 8`, `0` texel-smear outline blur, and `~1.75x` physical letter cap-height (`>= 0.80–1.05 in`) on Host/Guest Pods and `META QUEST 3 TOUCH` callouts."
+    },
+    {
+      "id": "bl-227",
+      "title": "#### `MT-227` — Starter Toolbelt & Weapon Lifecycle Fix: Zero Random Floor Pistol, Reliable Nail Gun & Flashlight Belt Draw, Single-Truth `ActiveLocalBelt` & Zero Holster Duplication `[Toolbelt & Weapons AI]`",
+      "category": "Gameplay & Systems",
+      "owner": "gameplay",
+      "priority": "high",
+      "effort": "medium",
+      "status": "todo",
+      "createdAt": "2026-12-27",
+      "completedAt": "",
+      "notes": "> *Starter Toolbelt Single-Truth & Weapon Lifecycle Fixes:*\n> - **(A) Zero Random Floor Pistol:** Remove starter/floor Pistol spawning on Lobby & Wave `1` start. Slot `0` = Nail Gun, Slot `1` = Flashlight, Slot `2` = empty until Pop-Up Shop purchase, reused cleanly across phase transitions.\n> - **(B) Single-Truth `ActiveLocalBelt`:** Disable all decorative `LocalBeltSlotGearVisuals` and local `NetworkPlayerRig` `Standard_Tactical_Toolbelt` weapon proxy meshes for the local player so every visible belt weapon is the single real `VRHolsterableItem` in `XROrigin`'s `ActiveLocalBelt`.\n> - **(C) Reliable Belt Draw Across Offline -> NGO:** Normalize `ownerClientId` across offline -> NGO `StartHost()` / `StartClient()` transitions and support both collider and `0.32 m` socket/`attachPoint` hip draw.\n> - **(D) Zero Holster Duplication:** Enforce atomic hand-detach and permanent `NailGun` slot protection (reroute Pistol to empty Slot `2` or perform a clean atomic swap with `0` weapon duplication)."
     }
   ],
   "sfxStudio": {
@@ -12501,9 +12558,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-27 16:42:14"
+      "lastScannedAt": "2026-12-27 19:02:42"
     },
-    "lastScannedAt": "2026-12-27 16:42:14"
+    "lastScannedAt": "2026-12-27 19:02:42"
   },
   "musicManager": {
     "catalog": [

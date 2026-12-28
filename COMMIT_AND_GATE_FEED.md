@@ -1,14 +1,27 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T18:58:47-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `53196dfdc9c3a7776faadb0dbf513dfb135aaa2b`
+- **Generated:** `2026-12-27T19:43:04-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `99ff6525fcaa1ceaf28f547be830a316db88dbdb`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/chaos-catalog.json
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `99ff652` -- chore(backlog): seed bl-225, bl-226, and bl-227 tickets
+- **Commit SHA:** `99ff6525fcaa1ceaf28f547be830a316db88dbdb`
+- **Timestamp:** `2026-12-27T19:42:59-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 65 ++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 61 insertions(+), 4 deletions(-)
+```
 
 ### `53196df` -- feat(gameplay,xr): implement MT-224 per-wave entryway ramp and fitted wall/crate purple breach portals
 - **Commit SHA:** `53196dfdc9c3a7776faadb0dbf513dfb135aaa2b`
@@ -355,47 +368,5 @@
  .../Scripts/XR/MRPlayspaceStationPlanner.cs        |   25 +-
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs |   54 +-
  13 files changed, 4328 insertions(+), 288 deletions(-)
-```
-
-### `356fa1c` -- feat(mt-212): complete external-IP debranding & overhaul 47-parameter Plainspeak Live Gameplay Tunables
-- **Commit SHA:** `356fa1c7059df16d9dd10220fc6a6a4aba1d60fe`
-- **Timestamp:** `2026-12-26T22:02:31-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 997 ++++++++++++++++++++-
- dashboard/index.html                               |  51 +-
- dashboard/previews/models/models-manifest.json     |   4 +-
- dashboard/styles.css                               | 219 +++++
- docs/GDD.md                                        |   2 +-
- docs/MASTER_GDD.md                                 |  12 +-
- docs/MR_BETA_TEST_FINDINGS.md                      |   4 +-
- docs/TECHNICAL_AUDIT_HANDOFF_PACKET.md             |  14 +-
- docs/project-state.json                            |  58 +-
- scripts/start-dashboard.ps1                        |  16 +-
- scripts/sync_backlog_to_phases.py                  |  14 +
- .../Editor/BreakableFurniturePrefabBuilder.cs      |   2 +-
- .../_Project/Editor/DashboardTunableWatcher.cs     | 158 +++-
- .../Editor/HardeningBatchGQAVerification.cs        |  56 +-
- .../MT171DashboardPureMRCleanupQAVerification.cs   |  27 +-
- ...iedLaserShopHolsterAndNailHaloQAVerification.cs |   4 +-
- ...alIPPurgeAndPlainspeakTunablesQAVerification.cs | 626 +++++++++++++
- ...urgeAndPlainspeakTunablesQAVerification.cs.meta |   2 +
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   8 +-
- unity/Assets/_Project/Scenes/DevRoom.unity         |   2 +-
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   4 +-
- .../_Project/Scripts/Core/GameTunablesConfig.cs    |  56 +-
- .../Scripts/Gameplay/ModularBreakableFurniture.cs  |   8 +-
- .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       |  34 +-
- .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |   2 +-
- .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |   4 +-
- .../Scripts/Testing/DevRoomSpawnerPanel.cs         |   2 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |   2 +-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  10 +-
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   2 +-
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |   4 +-
- .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |   2 +-
- .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    |   2 +-
- 33 files changed, 2276 insertions(+), 132 deletions(-)
 ```
 
