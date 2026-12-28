@@ -1,22 +1,32 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-27T22:27:40-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `cc7960b0e1cda2153bd7b3b8381af86617aedb9e`
+- **Generated:** `2026-12-27T22:34:18-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a2a7668e3db6d84e869e4eb0cb18fccafd0dd23d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/chaos-catalog.json
- M unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs
- M unity/Assets/_Project/Scripts/Gameplay/Weapons/VRHolsterableItem.cs
- M unity/Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs
- M unity/Assets/_Project/Scripts/XR/CoLocatedPlayerRig.cs
- M unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs
- M unity/Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs
-?? unity/Assets/_Project/Editor/MT227SingleTruthToolbeltDrawAndZeroPistolDuplicationQAVerification.cs
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a2a7668` -- feat(toolbelt): MT-227 single-truth ActiveLocalBelt, reliable hip draw, zero pistol duplication & co-op interiorWalls sync (bl-227)
+- **Commit SHA:** `a2a7668e3db6d84e869e4eb0cb18fccafd0dd23d`
+- **Timestamp:** `2026-12-27T22:34:14-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |   8 +-
+ ...ltDrawAndZeroPistolDuplicationQAVerification.cs | 675 +++++++++++++++++++++
+ ...wAndZeroPistolDuplicationQAVerification.cs.meta |   2 +
+ .../Gameplay/MainGameplayMatchController.cs        | 199 +++++-
+ .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |  70 ++-
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |  92 ++-
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  65 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 189 +++++-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 508 ++++++++++++----
+ 9 files changed, 1616 insertions(+), 192 deletions(-)
+```
 
 ### `cc7960b` -- chore(backlog): seed bl-228 (MT-228) ticket
 - **Commit SHA:** `cc7960b0e1cda2153bd7b3b8381af86617aedb9e`
@@ -358,16 +368,5 @@
  ...equestConsoleAndUsbWirelessAdbQAVerification.cs | 446 ++++++++++++++++
  ...tConsoleAndUsbWirelessAdbQAVerification.cs.meta |   2 +
  8 files changed, 1696 insertions(+), 282 deletions(-)
-```
-
-### `8db4199` -- chore(backlog): seed bl-216 dashboard request console & USB-C/wireless ADB fix
-- **Commit SHA:** `8db41991ca1e866155a4255a31329fd6a5973f50`
-- **Timestamp:** `2026-12-27T09:44:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json           | 21 +++++++++++++++++++--
- scripts/sync_backlog_to_phases.py |  2 +-
- 2 files changed, 20 insertions(+), 3 deletions(-)
 ```
 

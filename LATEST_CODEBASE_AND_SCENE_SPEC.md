@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `cc7960b0e1cda2153bd7b3b8381af86617aedb9e`
-> - **Generated Timestamp:** `2026-12-27T22:27:40-05:00`
+> - **Parent Private Commit:** `a2a7668e3db6d84e869e4eb0cb18fccafd0dd23d`
+> - **Generated Timestamp:** `2026-12-27T22:34:18-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -9724,7 +9724,7 @@ EditorBuildSettings:
   - `public void ApplyCompositedOverlay()`
 - **Lifecycle Hooks Implemented:** `Awake`, `LateUpdate`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs` (2153 lines)
+#### `Assets/_Project/Scripts/XR/VRWaistToolbeltHolsterSystem.cs` (2161 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Outbound Runtime Dependencies (`11`):** `CoLocatedPlayerRig`, `ComicAudioManager`, `PlayerProfilePersistence`, `PlayerToolbeltAndWeaponController`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRHapticsManager`, `VRHolsterableItem`, `VRWeaponInstance`, `WeaponDefinitionSO`
