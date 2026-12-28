@@ -1,40 +1,56 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T08:57:58-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `986ec696fafb47f5170cd027b4eb9b1155e9c75c`
+- **Generated:** `2026-12-28T09:41:27-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `9c4a2f216e8bb5c5ae0f2b1c8065a6ffbed9924b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M scripts/start-dashboard.ps1
- M unity/Assets/_Project/Editor/ChaosAuditRunner.cs
- M unity/Assets/_Project/Editor/ChaosCombatPhysicsAndWaveScenarios.cs
- M unity/Assets/_Project/Editor/ChaosPeriodicLobbySyncAndOriginResetScenario.cs
- M unity/Assets/_Project/Editor/ChaosPlayspaceAndNetworkScenarios.cs
- M unity/Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs
- M unity/Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
- M unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs
- M unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs
- M unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs
- M unity/Assets/_Project/Scripts/Testing/ChaosAuditContracts.cs
- M unity/Assets/_Project/Scripts/Testing/ChaosLivePlayModeDriver.cs
- M unity/ProjectSettings/TimeManager.asset
-?? docs/chaos-regression-seeds.json
-?? unity/Assets/_Project/Editor/ChaosEndToEndWaveMatchLeakSoakRunner.cs
-?? unity/Assets/_Project/Editor/MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification.cs
-?? unity/Assets/_Project/Editor/MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification.cs.meta
-?? unity/Assets/_Project/Editor/MT233ChaosPerCategoryDurationsDiagnosticDumpAndSoakQAVerification.cs
-?? unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.DiagnosticsAndVault.cs
-?? unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.ZombieKinematics.cs
-?? unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.ZombieKinematics.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `9c4a2f2` -- MT-230 & MT-233: Fix zombie hit-loop, limp slip & crawler floor support; add Chaos kinematics watchers, multi-seed soak & diagnostic vault
+- **Commit SHA:** `9c4a2f216e8bb5c5ae0f2b1c8065a6ffbed9924b`
+- **Timestamp:** `2026-12-28T09:41:23-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/chaos-catalog.json                            |   2 +-
+ docs/chaos-regression-seeds.json                   |   5 +
+ docs/project-state.json                            |  20 +-
+ scripts/start-dashboard.ps1                        |  27 +-
+ unity/Assets/_Project/Editor/ChaosAuditRunner.cs   |  73 +-
+ .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   | 595 ++++++++++++--
+ .../Editor/ChaosEndToEndWaveMatchLeakSoakRunner.cs | 484 ++++++++++++
+ .../ChaosEndToEndWaveMatchLeakSoakRunner.cs.meta   |   2 +
+ ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |  55 +-
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    | 287 +++++--
+ ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |  83 +-
+ ...MT144ChaosAuditStudioDashboardQAVerification.cs |  34 +-
+ ...oopLimpCrawlAndChaosKinematicsQAVerification.cs | 870 +++++++++++++++++++++
+ ...mpCrawlAndChaosKinematicsQAVerification.cs.meta |   2 +
+ ...DurationsDiagnosticDumpAndSoakQAVerification.cs | 510 ++++++++++++
+ ...ionsDiagnosticDumpAndSoakQAVerification.cs.meta |   2 +
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |   4 +-
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |   4 +-
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |   4 +-
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |   4 +-
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |   4 +-
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 750 ++++++++++++++++--
+ .../Scripts/AI/ZombiePhysicalHitController.cs      | 402 ++++++++--
+ .../ChaosArtifactWatchdog.DiagnosticsAndVault.cs   | 574 ++++++++++++++
+ ...aosArtifactWatchdog.DiagnosticsAndVault.cs.meta |   2 +
+ .../ChaosArtifactWatchdog.ZombieKinematics.cs      | 589 ++++++++++++++
+ .../ChaosArtifactWatchdog.ZombieKinematics.cs.meta |   2 +
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       |  98 ++-
+ .../Scripts/Testing/ChaosAuditContracts.cs         | 328 +++++++-
+ .../Scripts/Testing/ChaosLivePlayModeDriver.cs     |  46 +-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |  27 +
+ unity/ProjectSettings/TimeManager.asset            |   7 +-
+ 33 files changed, 5520 insertions(+), 377 deletions(-)
+```
 
 ### `986ec69` -- chore(backlog): upsert bl-234 window climb, archetype routing, cross-beam hide & NavMesh spec
 - **Commit SHA:** `986ec696fafb47f5170cd027b4eb9b1155e9c75c`
@@ -334,27 +350,5 @@
  docs/project-state.json           | 38 ++++++++++++++++++++++++++++++++++++--
  scripts/sync_backlog_to_phases.py |  2 ++
  3 files changed, 45 insertions(+), 6 deletions(-)
-```
-
-### `cbc5677` -- feat(chaos): complete MT-221 crate vision/physics watchdog, 12 setup varieties & 6P sync
-- **Commit SHA:** `cbc567781127557fa2fe38dba59e447346dcfac2`
-- **Timestamp:** `2026-12-27T12:43:23-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |   2 +-
- dashboard/index.html                               |   2 +-
- docs/chaos-catalog.json                            |  12 +-
- docs/project-state.json                            |  11 +-
- .../Assets/_Project/Editor/ChaosCatalogExporter.cs |   6 +-
- ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |  98 +++-
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  38 +-
- ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs | 331 +++++++++++---
- ...aosMRSetupLobbyWanderAnd6PSyncQAVerification.cs | 430 ------------------
- ...SetupLobbyWanderAnd6PSyncQAVerification.cs.meta |   2 -
- ...etupLobbyWanderCratesAnd6PSyncQAVerification.cs | 499 +++++++++++++++++++++
- ...obbyWanderCratesAnd6PSyncQAVerification.cs.meta |   2 +
- .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 328 +++++++++++++-
- 13 files changed, 1234 insertions(+), 527 deletions(-)
 ```
 
