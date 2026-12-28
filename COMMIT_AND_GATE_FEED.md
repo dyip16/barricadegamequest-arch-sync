@@ -1,13 +1,18 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T08:45:39-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `95ffa40dd9feb307fa5faf13a0667f1af00425ff`
+- **Generated:** `2026-12-28T08:57:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `986ec696fafb47f5170cd027b4eb9b1155e9c75c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M scripts/start-dashboard.ps1
+ M unity/Assets/_Project/Editor/ChaosAuditRunner.cs
  M unity/Assets/_Project/Editor/ChaosCombatPhysicsAndWaveScenarios.cs
+ M unity/Assets/_Project/Editor/ChaosPeriodicLobbySyncAndOriginResetScenario.cs
+ M unity/Assets/_Project/Editor/ChaosPlayspaceAndNetworkScenarios.cs
+ M unity/Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs
+ M unity/Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
@@ -16,14 +21,30 @@
  M unity/Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs
  M unity/Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs
  M unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs
+ M unity/Assets/_Project/Scripts/Testing/ChaosAuditContracts.cs
+ M unity/Assets/_Project/Scripts/Testing/ChaosLivePlayModeDriver.cs
  M unity/ProjectSettings/TimeManager.asset
+?? docs/chaos-regression-seeds.json
+?? unity/Assets/_Project/Editor/ChaosEndToEndWaveMatchLeakSoakRunner.cs
 ?? unity/Assets/_Project/Editor/MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification.cs
 ?? unity/Assets/_Project/Editor/MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification.cs.meta
+?? unity/Assets/_Project/Editor/MT233ChaosPerCategoryDurationsDiagnosticDumpAndSoakQAVerification.cs
+?? unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.DiagnosticsAndVault.cs
 ?? unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.ZombieKinematics.cs
 ?? unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.ZombieKinematics.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `986ec69` -- chore(backlog): upsert bl-234 window climb, archetype routing, cross-beam hide & NavMesh spec
+- **Commit SHA:** `986ec696fafb47f5170cd027b4eb9b1155e9c75c`
+- **Timestamp:** `2026-12-28T08:57:44-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+```
 
 ### `95ffa40` -- chore(backlog): seed bl-234 (MT-234) ticket
 - **Commit SHA:** `95ffa40dd9feb307fa5faf13a0667f1af00425ff`
@@ -335,26 +356,5 @@
  ...obbyWanderCratesAnd6PSyncQAVerification.cs.meta |   2 +
  .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 328 +++++++++++++-
  13 files changed, 1234 insertions(+), 527 deletions(-)
-```
-
-### `ff2ca4d` -- feat(xr): MT-220 replace obstacle boxes with batched immovable heavy game crates & full-OBB physics
-- **Commit SHA:** `ff2ca4da5a8ece854ed8d1f788df39d49ffb7a5a`
-- **Timestamp:** `2026-12-27T12:27:28-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  21 +-
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |   4 +-
- ...mpoundFurnitureAndHeldPushbackQAVerification.cs |  73 +-
- ...ceZombieClipAndHollowOccludersQAVerification.cs |  69 +-
- ...teriorWallPortalDepthOcclusionQAVerification.cs | 281 ++++---
- ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs | 851 +++++++++++++++++++++
- ...ixtyFootVistaAndZeroTwistQAVerification.cs.meta |   2 +
- ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs | 469 ------------
- ...ixtyFootVistaAndZeroTwistQAVerification.cs.meta |   2 -
- ...aosMRSetupLobbyWanderAnd6PSyncQAVerification.cs |   2 +-
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  | 152 ++++
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 652 ++++++++++------
- 12 files changed, 1708 insertions(+), 870 deletions(-)
 ```
 
