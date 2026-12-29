@@ -1,13 +1,12 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T10:21:23-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `047a4ab45dd27b8b035d7092c9562e51655b5e39`
+- **Generated:** `2026-12-29T10:26:41-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `880bc7761bc699c2781d1ae57e3d62359452f497`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-regression-seeds.json
- M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/ProjectSettings/ProjectSettings.asset
 ?? unity/Assets/_Project/Editor/ChaosGameplayBlindspotsAndUXScenarios.cs.meta
@@ -22,6 +21,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `880bc77` -- BL-252: Chaos 4x2 card fix, dashboard emojis & BTD pill GDD navigator
+- **Commit SHA:** `880bc7761bc699c2781d1ae57e3d62359452f497`
+- **Timestamp:** `2026-12-29T10:26:36-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 403 +++++++++++++++++----
+ dashboard/index.html                               | 127 ++++---
+ dashboard/styles.css                               | 286 ++++++++++++++-
+ docs/MASTER_GDD.md                                 |   9 +-
+ docs/chaos-catalog.json                            |   2 +-
+ docs/project-state.json                            |  34 +-
+ scripts/start-dashboard.ps1                        |   4 +-
+ scripts/verify-dashboard.ps1                       |  22 +-
+ .../Assets/_Project/Editor/ChaosCatalogExporter.cs |   2 +-
+ 9 files changed, 755 insertions(+), 134 deletions(-)
+```
 
 ### `047a4ab` -- fix(editor): initialize out locals before short-circuit && in MT220 QA gate
 - **Commit SHA:** `047a4ab45dd27b8b035d7092c9562e51655b5e39`
@@ -368,31 +385,5 @@
  .../XR/MRRoomBoundaryMeshBuilder.NavMesh.cs        |  15 +-
  .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 144 +++++-
  7 files changed, 509 insertions(+), 316 deletions(-)
-```
-
-### `c7df9f0` -- MT-235: Suppress pre-Lobby Screen 0 floor tools and make SOLO PLAY + runtime NavMesh non-blocking
-- **Commit SHA:** `c7df9f06b9ace91f19bdc5cbb5e4cb678ddf0015`
-- **Timestamp:** `2026-12-28T12:17:20-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   7 +-
- docs/project-state.json                            |  10 +-
- ...loorGearAndSoloPlayNonBlockingQAVerification.cs | 945 +++++++++++++++++++++
- ...earAndSoloPlayNonBlockingQAVerification.cs.meta |   2 +
- .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |  13 +-
- .../_Project/Scripts/AI/PortalEntryAnchor.cs       |  35 +-
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  35 +-
- .../Gameplay/MainGameplayMatchController.cs        | 152 +++-
- .../Gameplay/SessionLaunchGateController.cs        | 114 ++-
- .../Scripts/Networking/LanDiscoveryService.cs      |   2 +
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |  19 +-
- .../XR/MRRoomBoundaryMeshBuilder.NavMesh.cs        | 402 +++++++--
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 163 +++-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 163 +++-
- .../_Project/Scripts/XR/PlayspaceModeManager.cs    |  12 +-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |  28 +
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 156 +++-
- 17 files changed, 2038 insertions(+), 220 deletions(-)
 ```
 
