@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T11:56:35-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ddb29abe24c59d1e3568c4b17af93c387afcf416`
+- **Generated:** `2026-12-29T12:01:36-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c4e2e8ce17a4749db317bc19317804378a1e17a7`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c4e2e8c` -- BL-260: Fix Android CS0176 compile failure, align Suite 9 reload test, build v0.9.260 APK
+- **Commit SHA:** `c4e2e8ce17a4749db317bc19317804378a1e17a7`
+- **Timestamp:** `2026-12-29T12:01:32-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     3 +-
+ docs/project-state.json                            | 19424 ++++++++++---------
+ .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |     5 +-
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |     2 +-
+ 4 files changed, 9817 insertions(+), 9617 deletions(-)
+```
 
 ### `ddb29ab` -- BL-259: Reliable Dashboard restart, hung-server .bat & build error preview
 - **Commit SHA:** `ddb29abe24c59d1e3568c4b17af93c387afcf416`
@@ -364,21 +377,5 @@
  .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 286 +++++++--
  .../Scripts/Testing/ChaosAuditContracts.cs         |   9 +-
  11 files changed, 891 insertions(+), 552 deletions(-)
-```
-
-### `511cb09` -- MT-244 (bl-244): Downscale Main Menu fonts (~17%) & add anytime Left-Menu floating Quick Menu (v0.9.244)
-- **Commit SHA:** `511cb09cd4274ec7adcb7ed88042cf614214ee93`
-- **Timestamp:** `2026-12-29T02:31:45-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   3 +-
- docs/project-state.json                            |  17 +-
- .../SessionLaunchGateController.InGameQuickMenu.cs | 998 +++++++++++++++++++++
- .../Gameplay/SessionLaunchGateController.cs        |  70 +-
- .../_Project/Scripts/Gameplay/WaveManager.cs       |  15 +
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  21 +-
- .../_Project/Scripts/XR/World3DPushButton.cs       |  12 +-
- 7 files changed, 1093 insertions(+), 43 deletions(-)
 ```
 

@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `ddb29abe24c59d1e3568c4b17af93c387afcf416`
-> - **Generated Timestamp:** `2026-12-29T11:56:35-05:00`
+> - **Parent Private Commit:** `c4e2e8ce17a4749db317bc19317804378a1e17a7`
+> - **Generated Timestamp:** `2026-12-29T12:01:36-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -2503,7 +2503,7 @@ EditorBuildSettings:
   - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
   - `[MenuItem("BarricadeGameQuest/5. QA Verification/Run QA Gate MT-235 (Screen 0 Zero Floor Gear & <25ms Non-Blocking SOLO PLAY + Async NavMesh)")] public static void RunQAGateMT235()`
 
-#### `Assets/_Project/Editor/MT23ArchitectureAndPerformanceGuard.cs` (830 lines)
+#### `Assets/_Project/Editor/MT23ArchitectureAndPerformanceGuard.cs` (831 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **QA Gate IDs Defined:** `MT-23`
@@ -3350,7 +3350,7 @@ EditorBuildSettings:
 - **Inbound Runtime Callers (`8`):** `ChaosArtifactWatchdog.ZombieKinematics`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`
 - **Referenced By Editor Builders/Tools (`2`):** `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`
 - **Covered By QA Gates (`18`):** `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-90`, `MT-156`, `MT-180`, `MT-214`, `MT-224`, `MT-230`, `MT-234`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-EQAV`, `Hardening-FQAV`, `Hardening-PQAV`
-- **Singletons Accessed:** `BonusObjectiveManager.Instance`, `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `LobbyHubManager.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `MainGameplayMatchController.Instance`, `NetworkManager.Singleton`, `VFXAndEntityPoolManager.Instance`, `VRStereoScreenOverlay.Instance`
+- **Singletons Accessed:** `BonusObjectiveManager.Instance`, `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `LobbyHubManager.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `NetworkManager.Singleton`, `VFXAndEntityPoolManager.Instance`, `VRStereoScreenOverlay.Instance`
 - **Events Subscribed (`+=` / `-=`):** `ZombiePortalTraversal.OnPortalTraversalCompleted`
 - **Shared-State & Engine Touchpoints:** `PhysicsQueriesOrLayers`, `NGONetworkLifecycle`
 - **Types:**
