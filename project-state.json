@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-29",
-    "appVersion": "0.9.248",
+    "appVersion": "0.9.249",
     "dashboardVersion": "1.5.1",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -5471,7 +5471,7 @@
               "title": "[bl-249] BL-249 — Smooth Wood Trim, Straight-Wrist Nail Gun Aim & Side-Grip Flashlight",
               "timestamp": "2026-12-29",
               "agent": "supervisor",
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "bl-250",
@@ -6648,10 +6648,10 @@
       "category": "XR Weapons, Hand Poses & Shaders",
       "priority": "critical",
       "effort": "M",
-      "status": "todo",
+      "status": "done",
       "recommendedModel": "Neon",
       "createdAt": "2026-12-29",
-      "completedAt": null,
+      "completedAt": "2026-12-29",
       "notes": "Follow MASTER_GDD.md Section 9 (proceed on dirty Dashboard state files; read top fields + FULL ENCLOSING C# METHOD BODIES + grep internal callers; 0 new QA gate files, 0 Unity.exe launches, 0 APK builds/deploys; write JSON/MD as UTF-8 without BOM, \\n LF). || READ TARGETS: (1) ComicHorrorToon.shader, RuntimeMaterialCache.cs (DarkOakWood, DarkOakBevel, ImmovableCrateWood), MRPortalFrameMaterialCatalog.cs, HeroPBRDetailMapBaker.cs, and serialized wood/frame .mat files under unity/Assets/_Project/Art/Materials/ (mat_cabin_trim_wood.mat, mat_cabin_wall_logs_dark.mat, MAT_House_Hardwood_Planks.mat, plank & SPECIAL_Drop_Crate materials); (2) VRWeaponGripProfile.cs (ComputeHandLocalPose, ComputeHeldWorldPose), VRWeaponInstance.cs (ComputeHandLocalPose, ComputeHeldWorldPose, EnsureAnchors), VRHandGrabber.cs (held weapon pose update), MultiHandPhysicsGrab.cs, and VRHandPoseBlender.cs (GetPreset, LockVisualHandToAnchor, SyncVisualHandToLockedAnchor, GetPoseForHand); (3) WeaponDef_NailGun.asset, Weapon_NailGun.prefab, WeaponDef_Flashlight.asset, Weapon_Flashlight.prefab, WeaponDef_Pistol.asset, WeaponDef_Shotgun.asset, WeaponDef_Flaregun.asset, WeaponDefinitionAssetGenerator.cs, WeaponPrefabBuilder.cs, and MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.cs. || DELIVERABLE A - SMOOTH NATURAL WOOD ON WINDOW/DOOR FRAMES, PLANKS, UI FRAMES & GAMEPLAY DROP CRATES: Eliminate the corrugated washboard/corduroy stripe artifact caused by stacked Sobel _BumpMap + procedural WoodGrain sine-waves + sharp cel-shading: across RuntimeMaterialCache wood materials, MRPortalFrameMaterialCatalog wood materials (mat_cabin_trim_wood.mat, mat_cabin_wall_logs_dark.mat, MAT_House_Hardwood_Planks.mat), plank materials, SPECIAL_Drop_Crate materials, and HeroPBRDetailMapBaker defaults, set _ProceduralDetailMode = 0 and _ProceduralDetailStrength = 0, reduce _BumpScale from 0.45-0.55 down to 0.10, reduce _GrittyGrungeStrength to 0.08, _GrittyDesaturate to 0.06, _CreaseInkStrength to 0.02, and soften _ShadowSmoothness from 0.06 to 0.20 so wood reads as smooth, warm timber planks without stereo moire ridges. || DELIVERABLE B - STRAIGHT-WRIST NAIL GUN (& PISTOL-GRIP) AIM ALIGNMENT + ZERO HELD-WEAPON JITTER: (1) Inspect the exact rotation sign in VRWeaponGripProfile.ComputeHandLocalPose / VRWeaponInstance.ComputeHeldWorldPose: Quest 3 Touch Plus TrackedPoseDriver uses OpenXR gripPose (whose +Z points ~38 deg upward relative to a natural straight-wrist pistol barrel), and taking Quaternion.Inverse(attachLocalRot) on a positive Euler X pitches the barrel UPWARD toward the ceiling instead of downward! Fix the pitch direction/angle across VRWeaponGripProfile / VRWeaponInstance and WeaponDef_NailGun.asset + Weapon_NailGun.prefab (+ WeaponDefinitionAssetGenerator / WeaponPrefabBuilder; check Pistol/Shotgun/Flaregun for the same pitch sign) so holding a Quest 3 Touch Plus controller with a straight, unbent neutral wrist aims the Nail Gun barrel dead-level horizontal (~36-38 deg downward correction from the ceiling-pointing pose) and seats the black grip directly inside the player's closed fist. (2) Eliminate 1-handed held-weapon FixedUpdate-vs-TrackedPoseDriver micro-jitter when walking/turning by syncing unblocked 1-handed held personal weapon visual pose smoothly with the tracked hand in LateUpdate (before VRHandPoseBlender ExecutionOrder 50 locks the glove to attachPoint) while preserving solid-wall barrel pushback. || DELIVERABLE C - FLASHLIGHT STRAIGHT-WRIST OUTER-WALL SIDE GRIP (ZERO MESH SPEARING): Fix Weapon_Flashlight.prefab & WeaponDef_Flashlight.asset (currently AttachPoint = (0, 0, -0.04) on the cylinder centerline with Euler (0,0,0), which spears the red tube straight through the center of the yellow glove palm) + VRHandPoseBlender.GetPreset(WeaponKind.Flashlight): (1) Match Flashlight forward beam pitch to the same straight-wrist horizontal aim axis (~36-38 deg downward from raw Touch Plus gripPose) so the beam shines straight ahead with a straight wrist. (2) Offset AttachPoint / wristOffset radially OUTSIDE the ~0.025 m-radius flashlight cylinder onto the side wall (RightHand palm resting on outer +X side ~+0.029 m, LeftHand mirrored cleanly to outer -X side via mirrorAttachOffsetForLeftHand / GetPoseForHand) and roll the hand ~88-90 deg into a natural thumb-up vertical side grip so the palm cradles the outside of the barrel and the 4 curled fingers wrap around the opposite side with 0 tube-through-knuckle clipping. || CLOSEOUT: Mark bl-249 'done' (completedAt '2026-12-29'), update docs/MASTER_GDD.md, run scripts\\verify-dashboard.ps1, commit, push, and run scripts\\sync-gemini-spec.ps1."
     },
     {

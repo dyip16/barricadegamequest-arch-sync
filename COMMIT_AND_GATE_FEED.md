@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T09:36:47-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b6f6f3ed6e7b45d6383679dd3e6a417eef329176`
+- **Generated:** `2026-12-29T09:43:11-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a5464d2361ed889b49ab500dac1f3d99b13bb375`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -20,6 +20,61 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a5464d2` -- BL-249: Smooth wood trim/planks/crates, 38-deg straight-wrist weapon aim, zero held jitter & side-grip flashlight
+- **Commit SHA:** `a5464d2361ed889b49ab500dac1f3d99b13bb375`
+- **Timestamp:** `2026-12-29T09:43:07-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |  5 ++-
+ docs/project-state.json                            |  8 ++--
+ .../Art/Materials/Cabin/mat_cabin_ceiling_wood.mat | 10 ++---
+ .../Art/Materials/Cabin/mat_cabin_floor_planks.mat | 10 ++---
+ .../Art/Materials/Cabin/mat_cabin_trim_wood.mat    | 10 ++---
+ .../Art/Materials/Cabin/mat_cabin_wall_logs.mat    | 10 ++---
+ .../Materials/Cabin/mat_cabin_wall_logs_dark.mat   | 10 ++---
+ .../_Project/Art/Materials/Crate_FrameWood.mat     | 10 ++---
+ .../_Project/Art/Materials/Crate_PineWood.mat      | 10 ++---
+ .../Environment/MAT_House_Hardwood_Planks.mat      | 10 ++---
+ .../Environment/MAT_House_Wood_Molding.mat         | 10 ++---
+ .../Materials/MAT_House_Hardwood_Planks.001.mat    | 10 ++---
+ .../Art/Materials/MAT_House_Wood_Molding.001.mat   | 10 ++---
+ unity/Assets/_Project/Art/Materials/Plank_Oak.mat  | 10 ++---
+ .../_Project/Art/Materials/Plank_OakTrim.mat       | 10 ++---
+ unity/Assets/_Project/Art/Materials/Plank_Pine.mat | 10 ++---
+ .../_Project/Art/Materials/Plank_PineGrain.mat     | 10 ++---
+ .../Art/Materials/Plank_ReinforcedWood.mat         | 10 ++---
+ .../_Project/Art/Materials/mat_drop_crate.001.mat  | 10 ++---
+ .../_Project/Art/Materials/mat_drop_crate.002.mat  | 10 ++---
+ .../_Project/Art/Materials/mat_drop_crate.003.mat  | 10 ++---
+ .../_Project/Art/Materials/mat_drop_crate.mat      | 10 ++---
+ .../_Project/Art/Materials/mat_plank_oak.mat       | 10 ++---
+ .../_Project/Art/Materials/mat_plank_pine.mat      | 10 ++---
+ .../Art/Materials/mat_plank_reinforced.mat         | 10 ++---
+ .../_Project/Data/Weapons/WeaponDef_Flaregun.asset |  2 +-
+ .../Data/Weapons/WeaponDef_Flashlight.asset        |  4 +-
+ .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |  2 +-
+ .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |  2 +-
+ .../_Project/Data/Weapons/WeaponDef_Shotgun.asset  |  2 +-
+ .../_Project/Editor/HeroPBRDetailMapBaker.cs       | 27 +++++++++++-
+ ...iveAimPalmPoseAndWeaponSightInQAVerification.cs | 51 ++++++++++++++--------
+ .../Editor/WeaponDefinitionAssetGenerator.cs       | 23 +++++-----
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |  8 ++--
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |  2 +-
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       |  4 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |  2 +-
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         |  2 +-
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |  2 +-
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  | 33 +++++++++-----
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  5 ++-
+ .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs | 16 +++----
+ .../Scripts/XR/MRPortalFrameMaterialCatalog.cs     | 10 +++++
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 35 ++++++++++++---
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       | 39 ++++++++++++++---
+ .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |  6 +--
+ 46 files changed, 318 insertions(+), 202 deletions(-)
+```
 
 ### `b6f6f3e` -- BL-248: Static scene-mesh occlusion, native OpenXR floor host lock & invisible furniture blockers
 - **Commit SHA:** `b6f6f3ed6e7b45d6383679dd3e6a417eef329176`
@@ -372,15 +427,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |  27 +
  unity/ProjectSettings/TimeManager.asset            |   7 +-
  33 files changed, 5520 insertions(+), 377 deletions(-)
-```
-
-### `986ec69` -- chore(backlog): upsert bl-234 window climb, archetype routing, cross-beam hide & NavMesh spec
-- **Commit SHA:** `986ec696fafb47f5170cd027b4eb9b1155e9c75c`
-- **Timestamp:** `2026-12-28T08:57:44-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 ```
 
