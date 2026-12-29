@@ -1,17 +1,28 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T20:50:05-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `dccb613196576b75403c9dac6271d443640c7225`
+- **Generated:** `2026-12-28T23:12:43-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c96b296a4bf8dfdfae9d72d8ce464a9eb528d689`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
+ M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c96b296` -- MT-239 hotfix: fix duplicate local variable 'persistence' (CS0128) in TryHotRefreshLiveScannedObstacles
+- **Commit SHA:** `c96b296a4bf8dfdfae9d72d8ce464a9eb528d689`
+- **Timestamp:** `2026-12-28T23:12:37-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+```
 
 ### `dccb613` -- MT-239: Remove 2D ARMesh peninsula shortcut, direct ARMesh depth occlusion, tall-box occluders, [EDIT MR] Eraser & 4 alignment fixes (bl-239)
 - **Commit SHA:** `dccb613196576b75403c9dac6271d443640c7225`
@@ -329,28 +340,5 @@
 ```text
  docs/project-state.json | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
-```
-
-### `5ca4cb9` -- MT-225 (bl-225): Fast incremental LZ4/Vulkan-only Quest APK build pipeline, dead-package purge & Dashboard clean-cache toggle
-- **Commit SHA:** `5ca4cb959cbeee341b1b9420a8f26bbd55632452`
-- **Timestamp:** `2026-12-27T21:50:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |  20 ++-
- dashboard/index.html                               |  11 +-
- docs/project-state.json                            |  12 +-
- scripts/start-dashboard.ps1                        |  75 +++++++++--
- .../MT110QuestLevel0SerializationQAVerification.cs |  35 +++++
- ...tIncrementalQuestBuildPipelineQAVerification.cs | 146 +++++++++++++++++++++
- ...ementalQuestBuildPipelineQAVerification.cs.meta |   2 +
- .../_Project/Editor/QuestProjectConfigurator.cs    |  96 +++++++++++++-
- .../Scripts/Testing/DevRoomPlayerCosmeticRig.cs    |  10 ++
- .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |  17 ++-
- unity/Packages/manifest.json                       |   5 -
- unity/Packages/packages-lock.json                  |  77 -----------
- unity/ProjectSettings/EditorBuildSettings.asset    |   1 -
- unity/ProjectSettings/ProjectSettings.asset        |   6 +-
- 14 files changed, 389 insertions(+), 124 deletions(-)
 ```
 

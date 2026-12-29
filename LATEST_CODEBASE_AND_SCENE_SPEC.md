@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `dccb613196576b75403c9dac6271d443640c7225`
-> - **Generated Timestamp:** `2026-12-28T20:50:05-05:00`
+> - **Parent Private Commit:** `c96b296a4bf8dfdfae9d72d8ce464a9eb528d689`
+> - **Generated Timestamp:** `2026-12-28T23:12:43-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -9148,7 +9148,7 @@ EditorBuildSettings:
   - `public bool RebuildRuntimeNavMeshImmediateForTests(RoomAnchorProfile profile = null)`
   - `public void ClearRuntimeNavMesh()`
 
-#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (4676 lines)
+#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (4679 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`
 - **Outbound Runtime Dependencies (`9`):** `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `PlayspaceModeManager`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `WaveManager`
