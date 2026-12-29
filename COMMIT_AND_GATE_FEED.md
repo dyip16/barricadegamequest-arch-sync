@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T02:26:06-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8b6a62d30c02578c0939fd24bf4602ff1a6f41ed`
+- **Generated:** `2026-12-29T02:31:51-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `511cb09cd4274ec7adcb7ed88042cf614214ee93`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `511cb09` -- MT-244 (bl-244): Downscale Main Menu fonts (~17%) & add anytime Left-Menu floating Quick Menu (v0.9.244)
+- **Commit SHA:** `511cb09cd4274ec7adcb7ed88042cf614214ee93`
+- **Timestamp:** `2026-12-29T02:31:45-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   3 +-
+ docs/project-state.json                            |  17 +-
+ .../SessionLaunchGateController.InGameQuickMenu.cs | 998 +++++++++++++++++++++
+ .../Gameplay/SessionLaunchGateController.cs        |  70 +-
+ .../_Project/Scripts/Gameplay/WaveManager.cs       |  15 +
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  21 +-
+ .../_Project/Scripts/XR/World3DPushButton.cs       |  12 +-
+ 7 files changed, 1093 insertions(+), 43 deletions(-)
+```
 
 ### `8b6a62d` -- MT-243 (bl-243): Dashboard tunable clip sizes/reload times, unified empty-clip A/X reload, cylindrical Flashlight grasp, 0.5x steel nails & clean B/Y
 - **Commit SHA:** `8b6a62d30c02578c0939fd24bf4602ff1a6f41ed`
@@ -354,21 +370,5 @@
 ```text
  docs/project-state.json | 42 ++++++++++++++++++++++++++++++++++++++++--
  1 file changed, 40 insertions(+), 2 deletions(-)
-```
-
-### `cdb216b` -- MT-228: Resolve cf-001 lockout/calibration parity, clamp wide pod button labels & pad mirror wing clearance
-- **Commit SHA:** `cdb216b36d6430b76cd84ec172bfa3ac61c4f425`
-- **Timestamp:** `2026-12-27T22:48:57-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   |  15 ++-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 121 ++++++++++++++-------
- ...ssionLaunchGateController.UnalignedJoinerHud.cs |  25 ++++-
- .../Gameplay/SessionLaunchGateController.cs        | 108 +++++++++++++-----
- .../Scripts/XR/MRPlayspaceStationPlanner.cs        |  35 ++++--
- .../_Project/Scripts/XR/World3DPushButton.cs       |  91 ++++++++++++++++
- 7 files changed, 311 insertions(+), 92 deletions(-)
 ```
 
