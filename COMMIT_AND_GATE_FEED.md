@@ -1,12 +1,13 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T10:48:12-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3ce54186be0c9fcf046590af8011060c436c876c`
+- **Generated:** `2026-12-29T10:51:35-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `074ff0f0921d07637866e592229ba971c476cc18`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-regression-seeds.json
+ M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/ProjectSettings/ProjectSettings.asset
 ?? unity/Assets/_Project/Editor/ChaosGameplayBlindspotsAndUXScenarios.cs.meta
@@ -21,6 +22,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `074ff0f` -- fix(dashboard): avoid HTTP 503 when strong wildcard http://+:8787/ ACL is registered
+- **Commit SHA:** `074ff0f0921d07637866e592229ba971c476cc18`
+- **Timestamp:** `2026-12-29T10:51:31-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ scripts/start-dashboard.ps1 | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+```
 
 ### `3ce5418` -- BL-255: Fix playtest report pull crash & add per-headset multi-report compare
 - **Commit SHA:** `3ce54186be0c9fcf046590af8011060c436c876c`
@@ -375,22 +386,5 @@
 ```text
  unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
-```
-
-### `dccb613` -- MT-239: Remove 2D ARMesh peninsula shortcut, direct ARMesh depth occlusion, tall-box occluders, [EDIT MR] Eraser & 4 alignment fixes (bl-239)
-- **Commit SHA:** `dccb613196576b75403c9dac6271d443640c7225`
-- **Timestamp:** `2026-12-28T20:49:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            | 25951 ++++++++++---------
- .../Gameplay/SessionLaunchGateController.cs        |    44 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |    22 +-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   109 +-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   606 +-
- .../_Project/Scripts/XR/RoomProfilePersistence.cs  |    68 +
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |   174 +-
- 8 files changed, 13803 insertions(+), 13172 deletions(-)
 ```
 
