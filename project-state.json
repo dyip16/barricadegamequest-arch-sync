@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-29",
-    "appVersion": "0.9.244",
+    "appVersion": "0.9.245",
     "dashboardVersion": "1.5.1",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -5216,13 +5216,13 @@
     {
       "id": 6,
       "name": "Phase 6: Multi-Headset Playtesting & Optimization",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "p6-1",
           "title": "Multi-player living room stress test (Offline LAN & Online)",
           "agent": "supervisor",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "p6-1-betabot",
@@ -5443,7 +5443,7 @@
               "title": "[bl-245] BL-245 — Chaos Audit Copy-Paste Gemini Architect Report (Zero BL Auto-Creation), Single-Witness Deduplication With Occurrence Counts & Sunset MT Naming After 244",
               "timestamp": "2026-12-29",
               "agent": "supervisor",
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -6601,10 +6601,10 @@
       "category": "QA Tooling, Dashboard & Governance",
       "priority": "high",
       "effort": "M",
-      "status": "todo",
+      "status": "done",
       "recommendedModel": "Neon",
       "createdAt": "2026-12-29",
-      "completedAt": null,
+      "completedAt": "2026-12-29",
       "notes": "Proceed directly without pausing if docs/project-state.json, docs/chaos-*.json, or unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset are already modified from Dashboard seeding/builds. || STRICT ZERO-QA-BLOAT & TOKEN-LEAN RULES: Never read Line 1..EOF on files > 800 lines; read ONLY top class fields (~100 lines) + the FULL ENCLOSING METHOD BODY (from method signature through closing } brace) of every edited C# method so 0 CS0128 duplicate-local-variable errors occur + grep same-file internal callers. Create 0 new QA .cs files, launch 0 Unity.exe processes, run 0 automatic APK compiles, and run 0 deploy-quests.ps1 / adb install calls. Keep scripts/*.ps1 UTF-8 with BOM + 7-bit ASCII strings (0 bare (if ...) CommandAst subexpressions) and write docs/project-state.json, docs/MASTER_GDD.md, dashboard/index.html, and dashboard/app.js as UTF-8 without BOM (\\n LF with trailing newline). || TARGET SYMBOLS / SECTIONS TO READ: (1) scripts/start-dashboard.ps1 (POST /api/chaos/add-finding, GET /api/chaos/runs, and + Propose Future Upgrade backlog creation handler), dashboard/index.html (Chaos Audit Studio panel), and dashboard/app.js (Chaos Audit Studio findings renderer, PNG gallery, and backlog buttons); (2) unity/Assets/_Project/Scripts/Testing/ChaosAuditContracts.cs (ChaosFindingRecord, ChaosFindingsEnvelope), unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs (CaptureWitnessPng, RecordFinding, FinalizeRunReport, CheckMRImmovableCrateVisionAndPhysicsIntegrity), and unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.DiagnosticsAndVault.cs (CaptureElevated45WideWitnessPng, BuildStructuredDiagnosticDump); (3) unity/Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs & ChaosPlayspaceAndNetworkScenarios.cs (grep optionalProofPngPath / optionalSavePngPath / CaptureWitnessPng / RecordFinding callers); (4) unity/Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs & MT233ChaosPerCategoryDurationsDiagnosticDumpAndSoakQAVerification.cs + scripts/verify-dashboard.ps1 + docs/MASTER_GDD.md Sections 6, 8, 9 & 9.1. || DELIVERABLE A - RETIRE CHAOS BL AUTO-CREATION & ADD 1-CLICK [COPY REPORT FOR GEMINI ARCHITECT] (dashboard/index.html, dashboard/app.js, scripts/start-dashboard.ps1): (1) Chaos Audit Studio must NEVER create or mutate bl-XXX items in docs/project-state.json. Remove [+ Add Finding to Backlog], batch [+ Add Selected to Backlog], and [Copy Antigravity Execution Box] buttons from Chaos Audit Studio in dashboard/index.html and dashboard/app.js, and retire POST /api/chaos/add-finding in scripts/start-dashboard.ps1 so it never writes docs/project-state.json (return HTTP 410 JSON with a clear retired message). (2) Add a prominent 1-click [Copy Report for Gemini Architect] button on the Chaos Run Report toolbar (plus a per-finding [Copy Finding for Gemini] button on each consolidated finding card and a toggleable read-only <textarea> Markdown preview box for manual copy-paste). Keep 0 <input type=\"range\"> sliders. (3) The copied Gemini BtD-MR Architect Markdown report must include: Run Header (Run ID, Base Seed, Mode, Planned/Elapsed Duration, Enabled Categories & Per-Category Minutes, Unique Consolidated Findings K from M Total Raw Occurrences, Unique Witness PNG Count); each Consolidated Finding sorted CRITICAL -> ERROR -> WARNING then highest occurrenceCount descending with header '### [i] [<SEVERITY>] <Title> (Repeated <N>x)', Canonical Group Key, Category/Scenario, Observed Seeds/Presets count + up to 6 sample seeds/varieties, Suspected Script & Target Symbols, Failing Assertion, Imperial Telemetry (first & worst observed), strictly 1 plain backticked Windows Witness PNG path (`E:\\Antigravity Projects\\BarricadeGameQuest\\builds\\ChaosAudits\\<runId>\\<screenshotRelPath>`), and 1 compact <= 25-line Structured Diagnostic Dump; followed by compact Category Pass/Telemetry bullets. || DELIVERABLE B - SINGLE-WITNESS DEDUPLICATION & REPEATED OCCURRENCE CONSOLIDATION IN BOTH C# WATCHDOG & DASHBOARD VIEWER (ChaosAuditContracts.cs, ChaosArtifactWatchdog.cs, ChaosArtifactWatchdog.DiagnosticsAndVault.cs, ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs, ChaosPlayspaceAndNetworkScenarios.cs, dashboard/app.js): (1) In ChaosAuditContracts.cs, extend ChaosFindingRecord with canonicalGroupKey (string), occurrenceCount (int = 1), distinctSeedCount (int = 1), observedContexts (List<string>), and worstImperialTelemetry (string), and add totalRawOccurrences (int) to ChaosFindingsEnvelope. (2) In ChaosArtifactWatchdog, implement NormalizeCanonicalFindingGroupKey(category, scenarioId, suspectedScript, failingAssertion, signatureKey) stripping dynamic per-iteration/seed/variety/preset/bot/crate/box/obstacle/portal/window/clone ordinals and trailing _<digits> suffixes so identical root-cause failures (such as an immovable box check across 12 presets x multi-seed soak passes) map to 1 canonicalGroupKey. (3) On the 1st occurrence of a canonicalGroupKey, capture AT MOST 1 1920x1080 witness PNG (screenshotRelPath via CaptureWitnessPng; do NOT auto-capture a 2nd *_elev45.png in RecordFinding, while keeping CaptureElevated45WideWitnessPng method compiled for explicit callers). On occurrences 2..N of the same canonicalGroupKey, render/write ZERO witness PNGs (0 GPU readbacks, 0 duplicate .png files), increment existing.occurrenceCount++ and totalRawOccurrences++, update distinctSeedCount + up to 8 distinct seed/variety tags in observedContexts, update worstImperialTelemetry when new metrics differ, and print '(Repeated Nx across D seeds)' in FinalizeRunReport (report.md). Also guard scenario callers (e.g. CheckMRImmovableCrateVisionAndPhysicsIntegrity / RenderSightlinePixelsD24S8) so soak runs inside builds/ChaosAudits/run_* never write per-iteration/per-variety duplicate proof PNGs outside RecordFinding's 1-PNG-per-canonicalGroupKey budget (preserving standalone builds/VisualProofs QA exports). (4) In dashboard/app.js, apply the same JS canonical grouping retroactively when loading any run's findings.json and PNG gallery so even pre-existing runs with 30+ duplicate immovable-box findings/PNGs collapse cleanly in the UI and copied Gemini report into 1 consolidated card with 'Repeated Nx', 1 representative witness PNG thumbnail, and deduplicated gallery thumbnails (showing a read-only pill 'Consolidated X duplicate witness shots' when duplicate PNGs exist on disk). || DELIVERABLE C - SUNSET MT NAMING AFTER 244 (BL-ONLY FROM BL-245+) & KEEP LEGACY QA SCRIPTS CONTRACT-SAFE (scripts/start-dashboard.ps1, scripts/verify-dashboard.ps1, docs/MASTER_GDD.md, MT144ChaosAuditStudioDashboardQAVerification.cs, MT233ChaosPerCategoryDurationsDiagnosticDumpAndSoakQAVerification.cs): (1) Keep historical <= 244 titles and existing MTxxxQAVerification.cs C# filenames untouched. For all new backlog items with N >= 245, enforce BL-only naming: id == 'bl-<N>' and title prefix strictly 'BL-<N> — ' (0 'MT-' prefixes on >= 245). Update + Propose Future Upgrade in scripts/start-dashboard.ps1 to normalize titles to 'BL-<N> — <CleanTitle>' for N >= 245, and add a check in scripts/verify-dashboard.ps1 asserting <= 244 matches MT-<N>/BL-<N> while >= 245 strictly matches ^BL-<N>\\b (rejecting ^MT-), plus asserting 0 range sliders, 0 [+ Add Finding to Backlog] buttons, and presence of [Copy Report for Gemini Architect]. (2) Update docs/MASTER_GDD.md Sections 6, 8, 9 & 9.1 to codify BL-only naming from BL-245+ (sunsetting MT naming after 244, appVersion = 0.9.<MaxDoneBL>) and the Chaos Audit copy-paste Gemini Architect report + single-witness consolidation workflow. (3) Update MT144ChaosAuditStudioDashboardQAVerification.cs (asserting [Copy Report for Gemini Architect] & retired add-finding instead of active BL creation) and MT233ChaosPerCategoryDurationsDiagnosticDumpAndSoakQAVerification.cs (asserting single-witness deduplication + occurrenceCount++ instead of auto-generated *_elev45.png) so existing C# QA suites stay aligned. || GOVERNANCE & CLOSEOUT: Mark bl-245 status 'done' (completedAt '2026-12-29'), sync project.appVersion to '0.9.<MaxDoneBL>', append BL-245 milestone bullet in docs/MASTER_GDD.md, run powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\verify-dashboard.ps1 -SmokeHttp, git commit + git push origin main, and run powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\sync-gemini-spec.ps1."
     },
     {
@@ -12914,9 +12914,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-29 02:25:28"
+      "lastScannedAt": "2026-12-29 02:39:43"
     },
-    "lastScannedAt": "2026-12-29 02:25:28"
+    "lastScannedAt": "2026-12-29 02:39:43"
   },
   "musicManager": {
     "catalog": [

@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `511cb09cd4274ec7adcb7ed88042cf614214ee93`
-> - **Generated Timestamp:** `2026-12-29T02:32:11-05:00`
+> - **Parent Private Commit:** `1a054b90b1962ec691ad24cf081ec12290799856`
+> - **Generated Timestamp:** `2026-12-29T02:40:08-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -771,7 +771,7 @@ EditorBuildSettings:
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
 
-#### `Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs` (1814 lines)
+#### `Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs` (1826 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`17`):** `ChaosAuditContracts`, `CoLocatedPlayerRig`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `SpatialAlignmentManager`, `StaticRegistryResetter`, `WindowSafetyZone`
@@ -1391,7 +1391,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BoardToDeath/QA Gates/Run QA Gate MT-143 (Compound Obstacles & Held Pushback)")] public static void RunQAGateMT143()`
 
-#### `Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs` (395 lines)
+#### `Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs` (370 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`
 - **QA Gate IDs Defined:** `MT-144`
@@ -2436,7 +2436,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-231 (Pistol Grip & Sub-Mesh Isolation)")] public static void RunQAGateMT231()`
 
-#### `Assets/_Project/Editor/MT233ChaosPerCategoryDurationsDiagnosticDumpAndSoakQAVerification.cs` (511 lines)
+#### `Assets/_Project/Editor/MT233ChaosPerCategoryDurationsDiagnosticDumpAndSoakQAVerification.cs` (546 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Testing`
 - **QA Gate IDs Defined:** `MT-233`
@@ -7463,7 +7463,7 @@ EditorBuildSettings:
   - `public bool ApplySharedQuestMeshChunkLocal( int meshSessionId, ushort chunkIndex, ushort totalChunks, int totalBytes, byte[] chunkData, bool treatAsRemoteJoiner = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (2006 lines)
+#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (2188 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`5`):** `ChaosAuditContracts`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `WindowSafetyZone`
@@ -7502,6 +7502,7 @@ EditorBuildSettings:
   - `public IReadOnlyList<string> HeroScreenshots { get; }`
   - `public IReadOnlyList<string> CategorySummaries { get; }`
   - `public int WitnessScreenshotCount { get; private set; }`
+  - `public int TotalRawOccurrences { get; private set; }`
   - `public Vector3 anchorPos`
   - `public float elapsed`
 - **Public / Protected / Internal Methods:**
@@ -7532,7 +7533,9 @@ EditorBuildSettings:
   - `public bool CheckMRThirtyFootPinesAndSixtyFootDarkFogCurve(RoomPortalManager portalMgr)`
   - `public static bool HasInteriorHorizontalAndVerticalCrossBeamGeometry(Mesh trimMesh)`
   - `public static bool CountInteriorCrossBeamBoxes(Mesh trimMesh, out int horizontalBeamCount, out int verticalBeamCount)`
-  - `public ChaosFindingRecord RecordFinding( string signatureKey, string severity, ChaosCategoryKind category, string scenarioId, string title, string details, string imperialTelemetry, string suspectedScript, Vector3 worldFocusPoint, bool captureWitnessPng = true, string preCapturedRelPath = null, string failingAssertion = null, string targetSymbolsHint = null, string recommendedModel = null, string customDiagnosticNotes = null)`
+  - `public static string NormalizeCanonicalFindingGroupKey( ChaosCategoryKind category, string scenarioId, string suspectedScript, string failingAssertion, string signatureKey)`
+  - `public static string NormalizeCanonicalFindingGroupKey( string category, string scenarioId, string suspectedScript, string failingAssertion, string signatureKey)`
+  - `public ChaosFindingRecord RecordFinding( string signatureKey, string severity, ChaosCategoryKind category, string scenarioId, string title, string details, string imperialTelemetry, string suspectedScript, Vector3 worldFocusPoint, bool captureWitnessPng = true, string preCapturedRelPath = null, string failingAssertion = null, string targetSymbolsHint = null, string recommendedModel = null, string customDiagnosticNotes = null, Vector3? customWitnessCameraPos = null)`
   - `public void WriteStatusHeartbeat( string state, float elapsedSeconds, float totalSeconds, string activeCategory, int completedCategories, int totalCategories, string message, bool aborted = false)`
   - `public string FinalizeRunReport(float elapsedSeconds, bool abortedEarly = false)`
   - `public static int PruneOldRunDirectories(string auditsRootDir = null, int maxKeep = MaxRetainedRuns)`
@@ -7614,7 +7617,7 @@ EditorBuildSettings:
   - `public bool CheckZombieRagdollPhysicsIntegrity(ZombiePhysicalHitController hitCtrl, float floorYMeters)`
   - `public bool EvaluateAllZombieKinematicsWatchers( ZombieBreachAndLimbAI ai, ZombiePhysicalHitController hitCtrl, float floorYMeters, float dt)`
 
-#### `Assets/_Project/Scripts/Testing/ChaosAuditContracts.cs` (721 lines)
+#### `Assets/_Project/Scripts/Testing/ChaosAuditContracts.cs` (728 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Imports:** `System`, `System.Collections.Generic`, `System.Globalization`, `System.Text`, `System.Text.RegularExpressions`, `UnityEngine`
 - **Inbound Runtime Callers (`3`):** `ChaosArtifactWatchdog`, `ChaosArtifactWatchdog.DiagnosticsAndVault`, `ChaosLivePlayModeDriver`
@@ -7678,12 +7681,17 @@ EditorBuildSettings:
   - `public string mrPortalFrameStyle = "All"`
   - `public string findingId = ""`
   - `public string signatureKey = ""`
+  - `public string canonicalGroupKey = ""`
+  - `public int occurrenceCount = 1`
+  - `public int distinctSeedCount = 1`
+  - `public List<string> observedContexts = new List<string>()`
   - `public string severity = "WARNING"`
   - `public string category = ""`
   - `public string scenarioId = ""`
   - `public string title = ""`
   - `public string details = ""`
   - `public string imperialTelemetry = ""`
+  - `public string worstImperialTelemetry = ""`
   - `public string suspectedScript = ""`
   - `public string failingAssertion = ""`
   - `public string targetSymbolsHint = ""`
@@ -7707,6 +7715,7 @@ EditorBuildSettings:
   - `public float elapsedSeconds`
   - `public bool abortedEarly`
   - `public string generatedAtUtc = ""`
+  - `public int totalRawOccurrences`
   - `public List<string> heroScreenshots = new List<string>()`
   - `public List<string> categorySummaries = new List<string>()`
   - `public List<ChaosFindingRecord> findings = new List<ChaosFindingRecord>()`

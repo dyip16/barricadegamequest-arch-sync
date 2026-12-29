@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T02:32:11-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `511cb09cd4274ec7adcb7ed88042cf614214ee93`
+- **Generated:** `2026-12-29T02:40:08-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `1a054b90b1962ec691ad24cf081ec12290799856`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,26 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `1a054b9` -- BL-245: Chaos Audit Gemini Architect report, single-witness dedup & sunset MT naming after 244
+- **Commit SHA:** `1a054b90b1962ec691ad24cf081ec12290799856`
+- **Timestamp:** `2026-12-29T02:40:03-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 693 +++++++++++++--------
+ dashboard/index.html                               |  25 +-
+ docs/MASTER_GDD.md                                 |  17 +-
+ docs/project-state.json                            |  16 +-
+ scripts/start-dashboard.ps1                        |  31 +-
+ scripts/verify-dashboard.ps1                       | 170 ++---
+ ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |  28 +-
+ ...MT144ChaosAuditStudioDashboardQAVerification.cs | 101 ++-
+ ...DurationsDiagnosticDumpAndSoakQAVerification.cs |  67 +-
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 286 +++++++--
+ .../Scripts/Testing/ChaosAuditContracts.cs         |   9 +-
+ 11 files changed, 891 insertions(+), 552 deletions(-)
+```
 
 ### `511cb09` -- MT-244 (bl-244): Downscale Main Menu fonts (~17%) & add anytime Left-Menu floating Quick Menu (v0.9.244)
 - **Commit SHA:** `511cb09cd4274ec7adcb7ed88042cf614214ee93`
@@ -360,15 +380,5 @@
  .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  21 +-
  .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    |  51 +-
  24 files changed, 2116 insertions(+), 421 deletions(-)
-```
-
-### `b01c1ba` -- chore(backlog): seed bl-230 (MT-230) and bl-231 (MT-231) tickets
-- **Commit SHA:** `b01c1ba84b257330a9c2e448d3227131388a77b1`
-- **Timestamp:** `2026-12-27T22:54:54-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 42 ++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 40 insertions(+), 2 deletions(-)
 ```
 
