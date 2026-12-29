@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `a56a089f096049859608b82ee50d46d4cc39176d`
-> - **Generated Timestamp:** `2026-12-29T08:25:19-05:00`
+> - **Parent Private Commit:** `3d44c47f5bded5abad50496a18f402dca77c3e3c`
+> - **Generated Timestamp:** `2026-12-29T08:29:22-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -4967,7 +4967,7 @@ EditorBuildSettings:
 - **Inbound Runtime Callers (`10`):** `DualModeNetworkManager`, `LobbyFloorTransition`, `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `SessionLaunchGateController.UnalignedJoinerHud`
 - **Referenced By Editor Builders/Tools (`5`):** `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder`
 - **Covered By QA Gates (`40`):** `MT-21`, `MT-35`, `MT-38`, `MT-59`, `MT-63`, `MT-67`, `MT-68`, `MT-69`, `MT-88`, `MT-120`, `MT-123`, `MT-125`, `MT-133`, `MT-142`, `MT-152`, `MT-157`, `MT-162`, `MT-163`, `MT-165`, `MT-166`, `MT-167`, `MT-190`, `MT-193`, `MT-197`, `MT-198`, `MT-202`, `MT-203`, `MT-207`, `MT-208`, `MT-213`, `MT-220`, `MT-223`, `MT-224`, `MT-226`, `MT-234`, `MT-235`, `Batch-3`, `Hardening-AQAV`, `Hardening-DQAV`, `TitleCardAndRebrandQA`
-- **Singletons Accessed:** `BGMusicManager.Instance`, `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `LanDiscoveryService.Instance`, `LobbyHubManager.Instance`, `LobbyInteractivePanelsController.Instance`, `MRNativeSpaceSetupController.Instance`, `MRPlayspaceStationPlanner.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `MRRoomLayoutNetworkSync.Instance`, `MainGameplayMatchController.Instance`, `NetworkManager.Singleton`, `PlayerProfilePersistence.Instance`, `PlayspaceModeManager.Instance`, `SessionLaunchGateController.Instance`, `WaveManager.Instance`, `ZTokenStoreController.Instance`
+- **Singletons Accessed:** `BGMusicManager.Instance`, `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `LobbyHubManager.Instance`, `LobbyInteractivePanelsController.Instance`, `MRNativeSpaceSetupController.Instance`, `MRPlayspaceStationPlanner.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `MRRoomLayoutNetworkSync.Instance`, `MainGameplayMatchController.Instance`, `NetworkManager.Singleton`, `PlayerProfilePersistence.Instance`, `PlayspaceModeManager.Instance`, `SessionLaunchGateController.Instance`, `WaveManager.Instance`, `ZTokenStoreController.Instance`
 - **Events Subscribed (`+=` / `-=`):** `LobbyHubManager.OnMatchStartRequested`, `LobbyHubManager.OnPlayerRegistered`, `LobbyHubManager.OnPlayerUnregistered`, `LobbyHubManager.OnPortalFrameStyleChanged`, `LobbyHubManager.OnReturnedToLobby`, `MRNativeSpaceSetupController.OnSetupCompleted`, `MRRoomLayoutNetworkSync.OnGroupFistBumpStateChanged`, `MRRoomLayoutNetworkSync.OnLobbyRosterReplicated`, `MRRoomLayoutNetworkSync.OnRoomLayoutReceived`, `PlayerProfilePersistence.OnProfileUpdated`, `SpatialAlignmentManager.OnOriginResetViewRecenterRequested`, `SpatialAlignmentManager.OnRoomOriginRealigned`
 - **Shared-State & Engine Touchpoints:** `PhysicsQueriesOrLayers`, `NGONetworkLifecycle`
 - **Types:**
@@ -6531,13 +6531,13 @@ EditorBuildSettings:
   - `internal static List<string> BuildOrderedProfileChipList(PlayerProfilePersistence persist, string activeName, int maxChips)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `OnEnable`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.InGameQuickMenu.cs` (999 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.InGameQuickMenu.cs` (1000 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
-- **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
+- **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`20`):** `BGMusicManager`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `Fredoka3DMeshText`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyHubManager`, `LobbySettingsPopupMenu`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `PlayerProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `VRHandGrabber`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `WaveManager`, `World3DPushButton`
 - **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
 - **Covered By QA Gates (`0`):** `(indirect / Chaos Suite)`
-- **Singletons Accessed:** `BGMusicManager.Instance`, `ComicAudioManager.Instance`, `LanDiscoveryService.Instance`, `LobbyFloatingPodManager.Instance`, `LobbyHubManager.Instance`, `MRNativeSpaceSetupController.Instance`, `MRRoomLayoutNetworkSync.Instance`, `MainGameplayMatchController.Instance`, `NetworkManager.Singleton`, `WaveManager.Instance`
+- **Singletons Accessed:** `BGMusicManager.Instance`, `ComicAudioManager.Instance`, `LobbyFloatingPodManager.Instance`, `LobbyHubManager.Instance`, `MRNativeSpaceSetupController.Instance`, `MRRoomLayoutNetworkSync.Instance`, `MainGameplayMatchController.Instance`, `NetworkManager.Singleton`, `WaveManager.Instance`
 - **Shared-State & Engine Touchpoints:** `NGONetworkLifecycle`
 - **Types:**
   - `public partial class SessionLaunchGateController`

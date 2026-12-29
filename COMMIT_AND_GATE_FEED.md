@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T08:25:19-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a56a089f096049859608b82ee50d46d4cc39176d`
+- **Generated:** `2026-12-29T08:29:22-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3d44c47f5bded5abad50496a18f402dca77c3e3c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -20,6 +20,18 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3d44c47` -- Fix 4 Gameplay C# compile errors blocking Android APK build (CS0407, CS0117, CS0103)
+- **Commit SHA:** `3d44c47f5bded5abad50496a18f402dca77c3e3c`
+- **Timestamp:** `2026-12-29T08:29:18-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs     | 4 ++--
+ .../Scripts/Gameplay/MainGameplayMatchController.MRDevRoom.cs         | 2 +-
+ .../Scripts/Gameplay/SessionLaunchGateController.InGameQuickMenu.cs   | 3 ++-
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+```
 
 ### `a56a089` -- BL-246: Update Chaos obstacle batch cap (<= 3) for tall-box depth occluders & collapse space_variety_invariant preset suffixes
 - **Commit SHA:** `a56a089f096049859608b82ee50d46d4cc39176d`
@@ -361,15 +373,5 @@
  scripts/sync_backlog_to_phases.py |   1 +
  scripts/verify-dashboard.ps1      | 196 +++++++++-
  7 files changed, 1484 insertions(+), 216 deletions(-)
-```
-
-### `16fc6a5` -- chore(backlog): seed bl-232 (BL-232) and bl-233 (MT-233) tickets
-- **Commit SHA:** `16fc6a5e3b630492489455dc9bca796d44b2f73a`
-- **Timestamp:** `2026-12-27T23:21:19-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 46 ++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 42 insertions(+), 4 deletions(-)
 ```
 
