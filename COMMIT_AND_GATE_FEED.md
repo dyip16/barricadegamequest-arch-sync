@@ -1,27 +1,43 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T10:51:35-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `074ff0f0921d07637866e592229ba971c476cc18`
+- **Generated:** `2026-12-29T11:11:25-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `80173efe298f616bd67637dd805fdf36941c1851`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-regression-seeds.json
- M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/ProjectSettings/ProjectSettings.asset
-?? unity/Assets/_Project/Editor/ChaosGameplayBlindspotsAndUXScenarios.cs.meta
-?? unity/Assets/_Project/Resources/Sprites.meta
-?? unity/Assets/_Project/Resources/Sprites/ComicHit_Biff.png.meta
-?? unity/Assets/_Project/Resources/Sprites/ComicHit_Pow.png.meta
-?? unity/Assets/_Project/Resources/Sprites/ComicHit_Wham.png.meta
-?? unity/Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.FlightRecorder.cs.meta
-?? unity/Assets/_Project/Scripts/Gameplay/MRDevRangeTarget.cs.meta
-?? unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevRoom.cs.meta
-?? unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.InGameQuickMenu.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `80173ef` -- BL-254: Fix MR Dev Room trigger, Quick Menu entry & Hold-Menu+Trigger bug chord
+- **Commit SHA:** `80173efe298f616bd67637dd805fdf36941c1851`
+- **Timestamp:** `2026-12-29T11:11:21-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   4 +-
+ docs/project-state.json                            |  45 +++-
+ .../ChaosGameplayBlindspotsAndUXScenarios.cs       |  95 ++++++-
+ .../ChaosGameplayBlindspotsAndUXScenarios.cs.meta  |   2 +
+ unity/Assets/_Project/Resources/Sprites.meta       |   8 +
+ .../Resources/Sprites/ComicHit_Biff.png.meta       | 130 +++++++++
+ .../Resources/Sprites/ComicHit_Pow.png.meta        | 130 +++++++++
+ .../Resources/Sprites/ComicHit_Wham.png.meta       | 130 +++++++++
+ ...stPerformanceProfilerHUD.FlightRecorder.cs.meta |   2 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 296 +++++++++++++++++----
+ .../Scripts/Gameplay/MRDevRangeTarget.cs.meta      |   2 +
+ .../MainGameplayMatchController.MRDevRoom.cs       |  10 +-
+ .../MainGameplayMatchController.MRDevRoom.cs.meta  |   2 +
+ .../SessionLaunchGateController.InGameQuickMenu.cs | 151 ++++++++++-
+ ...ionLaunchGateController.InGameQuickMenu.cs.meta |   2 +
+ .../Gameplay/SessionLaunchGateController.cs        |  93 +++++++
+ .../Scripts/XR/VRScreenshotCaptureController.cs    |  48 +++-
+ 17 files changed, 1076 insertions(+), 74 deletions(-)
+```
 
 ### `074ff0f` -- fix(dashboard): avoid HTTP 503 when strong wildcard http://+:8787/ ACL is registered
 - **Commit SHA:** `074ff0f0921d07637866e592229ba971c476cc18`
@@ -376,15 +392,5 @@
  .../Scripts/AI/ZombiePhysicalHitController.cs      |    46 +-
  .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    21 +-
  9 files changed, 13286 insertions(+), 13141 deletions(-)
-```
-
-### `c96b296` -- MT-239 hotfix: fix duplicate local variable 'persistence' (CS0128) in TryHotRefreshLiveScannedObstacles
-- **Commit SHA:** `c96b296a4bf8dfdfae9d72d8ce464a9eb528d689`
-- **Timestamp:** `2026-12-28T23:12:37-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
 ```
 
