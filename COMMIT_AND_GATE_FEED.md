@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T02:20:59-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e4a6bd96fcf0d87e7f02a51d50094f304ca8767e`
+- **Generated:** `2026-12-29T02:25:48-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `8b6a62d30c02578c0939fd24bf4602ff1a6f41ed`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,30 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `8b6a62d` -- MT-243 (bl-243): Dashboard tunable clip sizes/reload times, unified empty-clip A/X reload, cylindrical Flashlight grasp, 0.5x steel nails & clean B/Y
+- **Commit SHA:** `8b6a62d30c02578c0939fd24bf4602ff1a6f41ed`
+- **Timestamp:** `2026-12-29T02:25:42-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |  67 ++++++++++++-
+ docs/MASTER_GDD.md                                 |   5 +-
+ docs/project-state.json                            |  19 ++--
+ scripts/start-dashboard.ps1                        |   7 +-
+ .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   8 +-
+ .../_Project/Editor/DashboardTunableWatcher.cs     |  73 +++++++++++++-
+ ...alIPPurgeAndPlainspeakTunablesQAVerification.cs |   6 +-
+ .../Editor/WeaponDefinitionAssetGenerator.cs       |   8 +-
+ .../_Project/Scripts/Core/GameTunablesConfig.cs    |  32 ++++++
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   2 +-
+ .../_Project/Scripts/Gameplay/NailVisualPool.cs    |  21 ++--
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 111 ++++++++++++++++++---
+ .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |   8 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  25 +++--
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  47 ++++-----
+ 15 files changed, 355 insertions(+), 84 deletions(-)
+```
 
 ### `e4a6bd9` -- MT-242 (bl-242): Solo-only MR Dev Room sandbox with free armory, mirror cosmetics, 6/16/30ft range, door zombie & furniture spawners
 - **Commit SHA:** `e4a6bd96fcf0d87e7f02a51d50094f304ca8767e`
@@ -346,15 +370,5 @@
  .../Scripts/XR/MRPlayspaceStationPlanner.cs        |  35 ++++--
  .../_Project/Scripts/XR/World3DPushButton.cs       |  91 ++++++++++++++++
  7 files changed, 311 insertions(+), 92 deletions(-)
-```
-
-### `8f33a43` -- chore(backlog): seed bl-229 (MT-229) ticket
-- **Commit SHA:** `8f33a43d7240b5d64d201ecd3994f28ace9947fd`
-- **Timestamp:** `2026-12-27T22:40:14-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
 ```
 
