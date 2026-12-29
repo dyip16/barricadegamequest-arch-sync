@@ -1,14 +1,13 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T08:54:54-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `212e923843e67f12c534d9c36aeb50938cc04641`
+- **Generated:** `2026-12-29T09:36:37-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b6f6f3ed6e7b45d6383679dd3e6a417eef329176`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
- M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/ProjectSettings/ProjectSettings.asset
 ?? unity/Assets/_Project/Resources/Sprites.meta
@@ -21,6 +20,31 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b6f6f3e` -- BL-248: Static scene-mesh occlusion, native OpenXR floor host lock & invisible furniture blockers
+- **Commit SHA:** `b6f6f3ed6e7b45d6383679dd3e6a417eef329176`
+- **Timestamp:** `2026-12-29T09:36:33-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   5 +-
+ docs/project-state.json                            |  86 ++++-
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  16 +-
+ ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |  18 +-
+ ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs |  72 ++--
+ ...etupLobbyWanderCratesAnd6PSyncQAVerification.cs |   2 +-
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |   3 +
+ .../_Project/Editor/QuestProjectConfigurator.cs    |  69 ++--
+ unity/Assets/_Project/Scenes/MainGameplay.unity    |   2 +-
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 146 +++----
+ .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |   4 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |   8 +-
+ .../XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs  |  97 +++++
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 153 ++------
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 419 +++++++++++++++++----
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 287 ++++++++------
+ 16 files changed, 889 insertions(+), 498 deletions(-)
+```
 
 ### `212e923` -- docs(gdd): update Section 9.1 Rule 5 with lean BL seeding & prompt protocol
 - **Commit SHA:** `212e923843e67f12c534d9c36aeb50938cc04641`
@@ -358,15 +382,5 @@
 ```text
  docs/project-state.json | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
-```
-
-### `95ffa40` -- chore(backlog): seed bl-234 (MT-234) ticket
-- **Commit SHA:** `95ffa40dd9feb307fa5faf13a0667f1af00425ff`
-- **Timestamp:** `2026-12-28T08:45:26-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
 ```
 

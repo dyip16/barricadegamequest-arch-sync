@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `212e923843e67f12c534d9c36aeb50938cc04641`
-> - **Generated Timestamp:** `2026-12-29T08:54:54-05:00`
+> - **Parent Private Commit:** `b6f6f3ed6e7b45d6383679dd3e6a417eef329176`
+> - **Generated Timestamp:** `2026-12-29T09:36:37-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -771,7 +771,7 @@ EditorBuildSettings:
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
 
-#### `Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs` (1829 lines)
+#### `Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs` (1831 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`17`):** `ChaosAuditContracts`, `CoLocatedPlayerRig`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `SpatialAlignmentManager`, `StaticRegistryResetter`, `WindowSafetyZone`
@@ -1140,7 +1140,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Migrate ComicToon RimStrength & CabinTimber UVs", false, 25)] public static void MigrateProjectComicToonRimAndCabinUVs()`
   - `public static long EstimateAstc6x6VramBytes(int width, int height, bool includeMipChain)`
 
-#### `Assets/_Project/Editor/MainGameplaySceneBuilder.cs` (3082 lines)
+#### `Assets/_Project/Editor/MainGameplaySceneBuilder.cs` (3085 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`, `Unity.Netcode`, `Unity.Netcode.Components`, `Unity.Netcode.Transports.UTP`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`71`):** `AntiNauseaSpectatorCamera`, `ArcadeLeaderboardManager`, `AudioOcclusionProbe`, `BGMusicManager`, `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DualModeNetworkManager`, `DualModeVFXManager`, `EnvironmentAcousticsController`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `HeadClipFadeBlocker`, `InteractiveStationReactiveAnimator`, `LanDiscoveryService`, `LobbyDoorLeaderboardStation`, `LobbyExteriorZombieWanderer`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `LobbySettingsPopupMenu`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomLayoutNetworkSync`, `MatchPlayerStatsTracker`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailableObject`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PinataHallucinationManager`, `PlayerFireStatus`, `PlayerHealthAndRevive`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `PortalEntryAnchor`, `QuestPerformanceProfilerHUD`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SpatialAlignmentManager`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VIPRadioInteractiveTuner`, `VIPRadioPlaybackAnimator`, `VIPRadioPlaylistConfig`, `VRDevRoomTeleporter`, `VRHandGrabber`, `VRHandPoseBlender`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponInstance`, `VRWeaponRecoilSpring`, `VirtualFurnitureSpawner`, `WaveManager`, `WeaponDefinitionSO`, `XRFloorHeightGuard`, `ZTokenCoinDrop`, `ZTokenStoreController`, `ZombieBreachAndLimbAI`, `ZombieEyeGazeTracker`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`
@@ -2308,7 +2308,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/Verify/MT-21 Lobby Pods, Fire +Y & Dev Room")] public static void RunVerification()`
 
-#### `Assets/_Project/Editor/MT220MRCratesOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs` (882 lines)
+#### `Assets/_Project/Editor/MT220MRCratesOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs` (864 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **QA Gate IDs Defined:** `MT-220`
@@ -3076,10 +3076,11 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Audit Quest 3 Poly and Material Budget", false, 23)] public static void RunQuestBudgetAudit()`
 
-#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (442 lines)
+#### `Assets/_Project/Editor/QuestProjectConfigurator.cs` (467 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Key Imports:** `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`, `BarricadeGameQuest.Gameplay`
+- **Key Imports:** `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`, `UnityEngine.XR.Management`, `UnityEngine.XR.OpenXR`, `UnityEngine.XR.OpenXR.Features`, `UnityEngine.XR.OpenXR.Features.Interactions`, `BarricadeGameQuest.Gameplay`
 - **Outbound Editor/QA Dependencies (`2`):** `DashboardTunableWatcher`, `MT110QuestLevel0SerializationQAVerification`
+- **Shared-State & Engine Touchpoints:** `ARFoundationSubsystems`
 - **Types:**
   - `public static class QuestProjectConfigurator`
 - **Public / Protected / Internal Methods:**
@@ -7463,7 +7464,7 @@ EditorBuildSettings:
   - `public bool ApplySharedQuestMeshChunkLocal( int meshSessionId, ushort chunkIndex, ushort totalChunks, int totalBytes, byte[] chunkData, bool treatAsRemoteJoiner = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (2267 lines)
+#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (2217 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`5`):** `ChaosAuditContracts`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `WindowSafetyZone`
@@ -8743,8 +8744,8 @@ EditorBuildSettings:
   - `public const int PlanarReflectionWidth = 512`
   - `public const int PlanarReflectionHeight = 768`
   - `public const int PlanarReflectionDepthBits = 16`
-  - `public const float PlanarMirrorMaxDistanceMeters = 3.50f`
-  - `public const float PlanarMirrorMinGazeDot = 0.35f`
+  - `public const float PlanarMirrorMaxDistanceMeters = 1.45f`
+  - `public const float PlanarMirrorMinGazeDot = 0.62f`
   - `public const float DefaultMirrorGlassWidthMeters = 1.08f`
   - `public const float DefaultMirrorGlassHeightMeters = 1.40f`
   - `[Header("Countdown Settings")] public float countdownSeconds = 5f`
@@ -8785,7 +8786,7 @@ EditorBuildSettings:
   - `public void CompleteCalibrationSnapshot()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (2036 lines)
+#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (2042 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Outbound Runtime Dependencies (`13`):** `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DevRoomVRPointerInteractor`, `LobbyFloatingPodManager`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `WaveManager`, `World3DPushButton`
@@ -9034,7 +9035,7 @@ EditorBuildSettings:
   - `public static MRPortalFramePaletteSet[] BuildCompletePaletteArray()`
   - `public static Texture GetPrimaryAlbedoTexture(Material mat)`
 
-#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs` (967 lines)
+#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs` (1064 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Outbound Runtime Dependencies (`6`):** `MRRoomBoundaryMeshBuilder`, `PassthroughAndDepthBootstrap`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`
@@ -9066,7 +9067,7 @@ EditorBuildSettings:
   - `public bool IsCellEdgeSharedInteriorPartition(RoomAnchorProfile profile, int cellIndex, int edgeIndex)`
   - `public bool RebuildWallsAndWallCollidersInPlace(RoomAnchorProfile profile = null)`
 
-#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (4210 lines)
+#### `Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs` (4139 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`
 - **Outbound Runtime Dependencies (`15`):** `BarricadeGapAnalyzer`, `EnvironmentAcousticsController`, `LobbyExteriorZombieWanderer`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `PortalArchitecturalFrameBuilder`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `WaveManager`, `WindowSafetyZone`
@@ -9158,6 +9159,7 @@ EditorBuildSettings:
   - `public IReadOnlyList<MeshRenderer> ObstacleCrateBatchRenderers { get; }`
   - `public IReadOnlyList<BuiltImmovableCrateInfo> BuiltImmovableCrates { get; }`
   - `public int ActiveObstacleColliderCount { get; }`
+  - `public int BuildRevision { get; private set; }`
   - `public IReadOnlyList<MRFloorObstacleFootprint2D> FloorObstacleFootprints { get; }`
   - `public bool AreObstacleOccludersVisible { get; private set; }`
   - `public bool IsRebuildingPlayspace { get; }`
@@ -9282,14 +9284,14 @@ EditorBuildSettings:
   - `public bool RebuildRuntimeNavMeshImmediateForTests(RoomAnchorProfile profile = null)`
   - `public void ClearRuntimeNavMesh()`
 
-#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (4679 lines)
+#### `Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs` (4944 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`
 - **Outbound Runtime Dependencies (`9`):** `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `PlayspaceModeManager`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `WaveManager`
 - **Inbound Runtime Callers (`15`):** `DesktopFpsSimulator`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomBoundaryMeshBuilder.BreachCutouts`, `MRRoomLayoutNetworkSync`, `PerPlayerPopUpShopStation`, `PlayspaceModeManager`, `RoomPortalManager`, `RoomProfilePersistence`, `SessionLaunchGateController`, `SessionLaunchGateController.UnalignedJoinerHud`, `SpatialAlignmentManager`
 - **Referenced By Editor Builders/Tools (`6`):** `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder`
 - **Covered By QA Gates (`44`):** `MT-59`, `MT-66`, `MT-67`, `MT-69`, `MT-88`, `MT-132`, `MT-133`, `MT-134`, `MT-140`, `MT-143`, `MT-145`, `MT-146`, `MT-147`, `MT-152`, `MT-153`, `MT-157`, `MT-160`, `MT-161`, `MT-163`, `MT-166`, `MT-174`, `MT-179`, `MT-184`, `MT-191`, `MT-192`, `MT-193`, `MT-197`, `MT-198`, `MT-200`, `MT-202`, `MT-207`, `MT-210`, `MT-213`, `MT-220`, `MT-221`, `MT-223`, `MT-224`, `MT-226`, `MT-234`, `MT-235`, `Batch-2`, `Batch-3`, `Hardening-AQAV`, `TitleCardAndRebrandQA`
-- **Singletons Accessed:** `BindingFlags.Instance`, `MRNativeSpaceSetupController.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `MRRoomLayoutNetworkSync.Instance`, `NetworkManager.Singleton`, `PlayspaceModeManager.Instance`, `RoomProfilePersistence.Instance`, `WaveManager.Instance`
+- **Singletons Accessed:** `BindingFlags.Instance`, `MRNativeSpaceSetupController.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `MRRoomLayoutNetworkSync.Instance`, `NetworkManager.Singleton`, `PlayspaceModeManager.Instance`, `RoomProfilePersistence.Instance`, `SessionLaunchGateController.Instance`, `WaveManager.Instance`
 - **Events Subscribed (`+=` / `-=`):** `PlayspaceModeManager.OnPlayspaceModeChanged`, `SpatialAlignmentManager.OnRoomOriginRealigned`, `_subscribedMeshTrackablesManager.meshesChanged`
 - **Shared-State & Engine Touchpoints:** `XROrigin`, `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `NGONetworkLifecycle`, `ARFoundationSubsystems`
 - **Types:**
@@ -9353,12 +9355,14 @@ EditorBuildSettings:
   - `public const float MaxObstacleToRoomFloorAreaRatio = 0.75f`
   - `public const float ColdBootLateStreamHotRefreshWindowSeconds = 3.0f`
   - `public const float PostOriginResetHotRefreshBlockSeconds = 2.5f`
+  - `public const float MaxValidScannedWindowSillHeightMeters = 1.75f`
   - `public static bool IsBoundarylessAppModeActive { get; }`
   - `public ARMeshManager ArMeshManager { get; }`
   - `public bool ShouldEnableLocalARMeshDepthOcclusion { get; }`
   - `public int HotRefreshedObstacleMergeCount { get; private set; }`
   - `public int TrackedObstacleIdentityCount { get; }`
   - `public bool IsRoomProfileObstacleLockActive { get; }`
+  - `public bool AreSceneTrackableManagersFrozenForRoom { get; }`
   - `public bool IsGuardianBoundarySuppressionRequested { get; private set; }`
   - `public int LastClippedMeshTrianglesRemoved { get; private set; }`
   - `public bool IsNativeMeshWireframePreviewVisible { get; private set; }`
@@ -9390,6 +9394,11 @@ EditorBuildSettings:
   - `public void SetSimulatedSceneCaptureHandlerForTests(Func<bool> handler)`
   - `public bool RequestGuardianBoundaryVisibility(bool suppress)`
   - `public static Mesh ClipMeshOutsidePortalCutouts( Mesh sourceMesh, Transform meshTransform, IReadOnlyList<Bounds> cutoutBoxesWorld, float marginMeters = DefaultPortalCutoutMarginMeters, Action<int> onTrianglesRemoved = null)`
+  - `public bool ShouldFreezeSceneTrackableManagersNow()`
+  - `public void UnfreezeSceneTrackableManagersForScanOrEdit(bool enableManagersNow = true)`
+  - `public void CompleteExplicitRescanOrEditAndFreezeIfReady()`
+  - `public void NotifyBoundaryBuiltOrUpdated(bool invalidateClippedCache = true)`
+  - `public void FreezeSceneTrackableManagersAfterRoomBuild(bool clipIfNeeded = true)`
   - `public int ApplyPortalCutoutsToLocalARMesh( IReadOnlyList<Bounds> cutoutBoxesWorld, float marginMeters = DefaultPortalCutoutMarginMeters)`
   - `public void RefreshAllLocalARMeshRenderStates()`
   - `public void SetNativeMeshWireframePreviewVisible(bool visible, GameObject sharedHostMeshRoot = null)`
@@ -9408,7 +9417,7 @@ EditorBuildSettings:
   - `public static bool TryConvertBoundingBoxToWorldObstacle(ARBoundingBox box, out MRScannedObstacle obstacle)`
   - `public static void ConvertBoxPoseAndSizeToUprightWorldOBB( Transform boxTransform, Vector3 rawLocalSize, out Vector3 worldCenter, out Quaternion uprightWorldRot, out Vector3 uprightSize)`
   - `public bool TryExtractMultiRoomProfileFromQuestScan( out RoomAnchorProfile profile, Transform roomOriginRoot = null, MRRoomScanSnapshot snapshotOverride = null, bool forceRelockSpatialAnchor = false)`
-  - `public static bool ExtractFloorsFromRawMeshes( IReadOnlyList<Mesh> meshes, IReadOnlyList<Matrix4x4> worldMatrices, List<MRScannedSurface> outFloors, List<MRScannedSurface> outCeilings, IReadOnlyList<MRScannedSurface> existingSemanticFloors = null, IReadOnlyList<MRScannedSurface> referenceWallFaces = null)`
+  - `public static bool ExtractFloorsFromRawMeshes( IReadOnlyList<Mesh> meshes, IReadOnlyList<Matrix4x4> worldMatrices, List<MRScannedSurface> outFloors, List<MRScannedSurface> outCeilings, IReadOnlyList<MRScannedSurface> existingSemanticFloors = null, IReadOnlyList<MRScannedSurface> referenceWallFaces = null, bool preserveNativeOpenXRFloorAxes = false)`
   - `public bool TryHotRefreshLiveScannedObstacles(RoomAnchorProfile targetProfile = null)`
   - `public bool RequestSceneCaptureIfEmpty()`
   - `public bool RequestHostSceneCaptureExplicit()`
@@ -9744,7 +9753,7 @@ EditorBuildSettings:
   - `public bool DeleteProfile(string profileId)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (2669 lines)
+#### `Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (2724 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`
 - **Outbound Runtime Dependencies (`6`):** `GameTunablesConfig`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `RoomPortalManager`, `RoomProfilePersistence`
@@ -11567,7 +11576,7 @@ EditorBuildSettings:
       - **`Main Camera`** `(Layer:0, Tag:MainCamera)` -- `Camera`, `AudioListener`, `TrackedPoseDriver`, `ARCameraManager[disabled]`, `AROcclusionManager[disabled]`, `UniversalAdditionalCameraData`
         - `Camera`: `clearFlags=2, bg={r: 0, g: 0, b: 0, a: 0}, near=0.05, far=250`
         - `ARCameraManager[disabled]`: `m_FocusMode=1, m_LightEstimationMode=0, m_AutoFocus=1, m_ImageStabilization=0, m_LightEstimation=0, m_FacingDirection=1, m_RenderMode=0`
-        - `AROcclusionManager[disabled]`: `m_HumanSegmentationStencilMode=0, m_HumanSegmentationDepthMode=0, m_EnvironmentDepthMode=1, m_EnvironmentDepthTemporalSmoothing=1, m_OcclusionPreferenceMode=0`
+        - `AROcclusionManager[disabled]`: `m_HumanSegmentationStencilMode=0, m_HumanSegmentationDepthMode=0, m_EnvironmentDepthMode=0, m_EnvironmentDepthTemporalSmoothing=1, m_OcclusionPreferenceMode=0`
       - **`LeftHand Controller`** `pos={x: -0.26, y: 1.05, z: 0.25}` -- `CrossPlatformVRInput`, `TrackedPoseDriver`, `VRHandGrabber`, `VRHandPoseBlender`, `VRLeftHandHealthRingHUD`
         - `CrossPlatformVRInput`: `handNode=4, applyLocalPoseFromXR=1, gripPressThreshold=0.45, gripReleaseThreshold=0.25, indexPinchPressMeters=0.022, indexPinchReleaseMeters=0.032, middlePinchPressMeters=0.024, middlePinchReleaseMeters=0.034, controllerPointerPitchDownDegrees=18, gripValue=0, isGripping=0, gripPressedThisFrame=0, gripReleasedThisFrame=0, triggerValue=0, isTriggerPressed=0, triggerPressedThisFrame=0, primaryButton=0, primaryPressedThisFrame=0, secondaryButton=0, secondaryPressedThisFrame=0, menuButton=0, menuPressedThisFrame=0, thumbstickAxis={x: 0, y: 0}, velocity={x: 0, y: 0, z: 0}, angularVelocity={x: 0, y: 0, z: 0}`
         - `VRHandGrabber`: `activeScheme=0, grabRadius=0.24, psychicRange=2.2, psychicPullSpeed=9, waistHolsterSystem=BarricadeGameQuest.XR.VRWaistToolbeltHolsterSystem on 'VRWaistToolbelt', localClientIdOverride=18446744073709551615`
