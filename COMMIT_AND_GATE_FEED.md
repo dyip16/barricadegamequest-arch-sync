@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T09:49:05-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `251cf1372922455aa6df9d89f9a4e7e70d15f51c`
+- **Generated:** `2026-12-29T10:05:00-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a873ece36df8492d0a631f76bba30668e2953a75`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -20,6 +20,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a873ece` -- BL-251: Dashboard v2.0 4-tab consolidation, outdated-table purge & dynamic search/filter UX
+- **Commit SHA:** `a873ece36df8492d0a631f76bba30668e2953a75`
+- **Timestamp:** `2026-12-29T10:04:55-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |  812 ++---
+ dashboard/index.html                               | 1620 ++++-----
+ dashboard/styles.css                               |  477 ++-
+ docs/MASTER_GDD.md                                 |   10 +-
+ docs/project-state.json                            | 3652 +-------------------
+ scripts/sync_backlog_to_phases.py                  |    7 +-
+ scripts/verify-dashboard.ps1                       |   16 +
+ .../MT171DashboardPureMRCleanupQAVerification.cs   |    4 +-
+ 8 files changed, 1515 insertions(+), 5083 deletions(-)
+```
 
 ### `251cf13` -- BL-250: Quest live playtest flight recorder, bug marker & 1-click dashboard ADB .md pull (App v0.9.250)
 - **Commit SHA:** `251cf1372922455aa6df9d89f9a4e7e70d15f51c`
@@ -374,35 +391,5 @@
 ```text
  docs/project-state.json | 27 +++++++++++++++++++++++----
  1 file changed, 23 insertions(+), 4 deletions(-)
-```
-
-### `982efba` -- MT-234: Add variable-height window climbs, gameplay cross-beam hide, crate-top landing & hybrid NavMesh doorway funnels
-- **Commit SHA:** `982efba6678953da122c3844537f3018b637f80d`
-- **Timestamp:** `2026-12-28T10:37:02-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |    4 +-
- docs/project-state.json                            |   12 +-
- ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |   10 +-
- ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs |   16 +-
- ...bsCrateLandingAndHybridNavMeshQAVerification.cs | 1355 ++++++++++++++++++++
- ...teLandingAndHybridNavMeshQAVerification.cs.meta |    2 +
- .../_Project/Scripts/AI/PortalEntryAnchor.cs       |  343 ++++-
- .../Scripts/AI/ZombieBreachAndLimbAI.Navigation.cs |  889 +++++++++++++
- .../AI/ZombieBreachAndLimbAI.Navigation.cs.meta    |    2 +
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  185 +--
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  904 +++++++++++--
- ...MainGameplayMatchController.WaveEntrywayRamp.cs |  125 +-
- .../Gameplay/MainGameplayMatchController.cs        |  115 +-
- .../ChaosArtifactWatchdog.ZombieKinematics.cs      |   33 +-
- .../Scripts/Testing/ChaosArtifactWatchdog.cs       |    7 +-
- .../XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs  |    1 +
- .../XR/MRRoomBoundaryMeshBuilder.NavMesh.cs        |  389 ++++++
- .../XR/MRRoomBoundaryMeshBuilder.NavMesh.cs.meta   |    2 +
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |    5 +
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |   94 +-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |   72 +-
- 21 files changed, 4192 insertions(+), 373 deletions(-)
 ```
 

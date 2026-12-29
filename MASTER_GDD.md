@@ -120,10 +120,16 @@ All `5` rigged Humanoid zombie prefabs enforce `ForceUnifiedFullBodyRendering` (
 
 ---
 
-## 6. Pure-MR Supervisor Dashboard (`v1.5.1`) & Zero-Token Chaos Audit Studio
+## 6. Pure-MR Supervisor Dashboard (`v2.0.0`) & Zero-Token Chaos Audit Studio
 
 Served locally at `http://localhost:8787/` by default (or across Home Wi-Fi LAN via `scripts/start-dashboard.ps1 -Lan`) (`UTF-8 without BOM`, `0` legacy non-MR targets or catalog entries verified by `RunQAGateMT171` and `scripts/verify-dashboard.ps1`):
-- **Header Version Pills & Server Lifecycle (`MT-130`, `MT-170`):** Displays `App v0.9.141` & `Dashboard v1.5.1` badges alongside 1-click **`Restart Server`** (`POST /api/server/restart` with browser auto-reconnect) and **`Stop Server`** (`POST /api/server/stop`), plus default **`Hide Done`** filter toggle on the Upgrade Backlog and automatic filtering of `retired_pure_mr` assets/SFX.
+- **4-Tab Consolidation, Outdated-Table Purge & Slim Sticky Topbar (`BL-251`, `MT-130`, `MT-170`):**
+  - Purges all 5 outdated Day-1 tables (`agents`, `phases`, `toolbeltSlots`, `zombies`, `unlockCatalog` cleared to `[]` in `docs/project-state.json`) and consolidates navigation into **4 focused top-level tabs**:
+    1. **Quests & Build (Default Home):** Zero-scroll 2-column grid combining Meta Quest MR APK build controls (`Build APK`, `Delete APK`, live status), Saved & Attached Wi-Fi Quests (`Deploy All`, live headset version inspector, Wi-Fi ADB Pair/Reconnect), and **`BL-250` Live Playtest Report** (`Pull Report` `.md` + `Copy for Gemini`).
+    2. **Gameplay Balance:** All **57** Plainspeak tunables across **7** collapsible category accordions (Card 1 expanded by default, `Expand All` / `Collapse All`), dynamic quick-summary badges derived live from `tunables` + `docs/chaos-catalog.json`, instant Search (`/` shortcut, auto-expanding matching cards), `Modified Only (N)` toggle, per-row `[Default: X]` reset + `Reset All`, and a sticky floating **`Unsaved Changes (N) — [Save Changes] [Discard]`** bar shown only when dirty.
+    3. **Chaos & Backlog:** Zero-Token Chaos Audit Studio (`[Copy Report for Gemini Architect]`, `0` range sliders) above a compact Backlog Queue defaulting to **Active Todo + Latest 10 Done** (`[Show All Done (N)]` toggle) with concise 1-line rows and expandable `[Spec]` drawers.
+    4. **Media Library:** Single secondary tab with **`Models | SFX | Music`** sub-pills housing 3D Asset Studio (preserving single-WebGL `#hover-3d-popout` & `retired_pure_mr` filtering), SFX Studio (A/B), and VIP Radio Music Manager.
+  - Displays `App v0.9.xxx`, `Dashboard v2.0.0`, `LAN/Local`, and `Restart` / `Stop` Server pills strictly once in the slim sticky topbar, upgrades responsive mobile `-Lan` touch targets (`>= 40px`), and tucks the MT-216 Server/ADB Console Log into a slim collapsed bottom drawer bar (`Console — 0 Errors`, auto-badging red on error).
 - **Home Wi-Fi LAN Access, One-Time URL ACL / Private Firewall Helper & Optional PIN Guard (`MT-229`):**
   - Passing `-Lan` binds `HttpListener` to `http://+:$Port/` (keeping default loopback-only `http://localhost:$Port/` when omitted) and dynamically inspects active physical Wi-Fi / LAN `NetworkInterface`s (`0` hardcoded IP addresses) to print the live Phone / Home Wi-Fi URL in the console and topbar `#badge-lan-status` pill.
   - One-time `-SetupLanFirewall` helper UAC-elevates when needed to idempotently register `netsh http add urlacl url=http://+:$Port/` for the invoking Windows user and create an Inbound TCP `Private`-profile Windows Firewall rule for `$Port` (keeping `Public` networks blocked).
