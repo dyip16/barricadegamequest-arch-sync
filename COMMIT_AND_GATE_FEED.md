@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T11:17:29-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `53e4ed3dbe433478b856df767b148ebab8bf3dcf`
+- **Generated:** `2026-12-29T11:28:34-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `303b93c49c767b6fc4eb02d49d40ff68fded677c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `303b93c` -- BL-257: 72 FPS Edit MR & Wave 1 zombies, block Lobby intrusion & fix window breach
+- **Commit SHA:** `303b93c49c767b6fc4eb02d49d40ff68fded677c`
+- **Timestamp:** `2026-12-29T11:28:30-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     4 +-
+ docs/project-state.json                            | 19370 +++++++++----------
+ .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |   108 +-
+ .../_Project/Scripts/AI/PortalEntryAnchor.cs       |    30 +-
+ .../Scripts/AI/ZombieBreachAndLimbAI.Navigation.cs |    13 +
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   222 +-
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   141 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |   101 +-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   137 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |    44 +-
+ 10 files changed, 10264 insertions(+), 9906 deletions(-)
+```
 
 ### `53e4ed3` -- BL-256: Fix weapon psychic grab, NailGun ammo HUD, waist-bend belt & passive impacts
 - **Commit SHA:** `53e4ed3dbe433478b856df767b148ebab8bf3dcf`
@@ -373,21 +392,5 @@
  .../Gameplay/SessionLaunchGateController.cs        |    7 +-
  .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   18 +
  11 files changed, 2796 insertions(+), 7 deletions(-)
-```
-
-### `9448b79` -- MT-241 (bl-241): Replace green zombie hit particle spray with pooled comic POW!/BIFF!/WHAM! hit markers
-- **Commit SHA:** `9448b792bc8c7905235c861ee703f876d669ca29`
-- **Timestamp:** `2026-12-29T02:06:51-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/generate_comic_hit_markers.py          | 541 +++++++++++++++++++++
- docs/MASTER_GDD.md                                 |   6 +-
- docs/project-state.json                            |   9 +-
- .../_Project/Resources/Sprites/ComicHit_Biff.png   |   3 +
- .../_Project/Resources/Sprites/ComicHit_Pow.png    |   3 +
- .../_Project/Resources/Sprites/ComicHit_Wham.png   |   3 +
- .../Scripts/Gameplay/DualModeVFXManager.cs         | 325 ++++++++++---
- 7 files changed, 819 insertions(+), 71 deletions(-)
 ```
 
