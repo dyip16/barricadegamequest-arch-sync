@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T12:01:45-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c4e2e8ce17a4749db317bc19317804378a1e17a7`
+- **Generated:** `2026-12-29T12:24:24-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b188b567a3584c85b733164073622c83fc5ed485`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,26 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b188b56` -- BL-261: Fix Screen-0 9 FPS ARMesh lag, tactical reload & exterior flashlight grip
+- **Commit SHA:** `b188b567a3584c85b733164073622c83fc5ed485`
+- **Timestamp:** `2026-12-29T12:24:19-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   3 +-
+ docs/project-state.json                            |  30 ++-
+ .../ChaosGameplayBlindspotsAndUXScenarios.cs       |  65 +++++
+ .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |   8 +-
+ .../QuestPerformanceProfilerHUD.FlightRecorder.cs  |  35 ++-
+ .../Gameplay/SessionLaunchGateController.cs        |  10 +
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   7 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |  17 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 265 ++++++++++++++++-----
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |   4 +
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  73 +++---
+ 11 files changed, 391 insertions(+), 126 deletions(-)
+```
 
 ### `c4e2e8c` -- BL-260: Fix Android CS0176 compile failure, align Suite 9 reload test, build v0.9.260 APK
 - **Commit SHA:** `c4e2e8ce17a4749db317bc19317804378a1e17a7`
@@ -357,25 +377,5 @@
  ...etupLobbyWanderCratesAnd6PSyncQAVerification.cs |   4 +-
  .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 115 +++++++++++++++++----
  8 files changed, 190 insertions(+), 52 deletions(-)
-```
-
-### `1a054b9` -- BL-245: Chaos Audit Gemini Architect report, single-witness dedup & sunset MT naming after 244
-- **Commit SHA:** `1a054b90b1962ec691ad24cf081ec12290799856`
-- **Timestamp:** `2026-12-29T02:40:03-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 693 +++++++++++++--------
- dashboard/index.html                               |  25 +-
- docs/MASTER_GDD.md                                 |  17 +-
- docs/project-state.json                            |  16 +-
- scripts/start-dashboard.ps1                        |  31 +-
- scripts/verify-dashboard.ps1                       | 170 ++---
- ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |  28 +-
- ...MT144ChaosAuditStudioDashboardQAVerification.cs | 101 ++-
- ...DurationsDiagnosticDumpAndSoakQAVerification.cs |  67 +-
- .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 286 +++++++--
- .../Scripts/Testing/ChaosAuditContracts.cs         |   9 +-
- 11 files changed, 891 insertions(+), 552 deletions(-)
 ```
 
