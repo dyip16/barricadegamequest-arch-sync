@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T11:11:35-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `80173efe298f616bd67637dd805fdf36941c1851`
+- **Generated:** `2026-12-29T11:17:20-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `53e4ed3dbe433478b856df767b148ebab8bf3dcf`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `53e4ed3` -- BL-256: Fix weapon psychic grab, NailGun ammo HUD, waist-bend belt & passive impacts
+- **Commit SHA:** `53e4ed3dbe433478b856df767b148ebab8bf3dcf`
+- **Timestamp:** `2026-12-29T11:17:16-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     4 +-
+ docs/project-state.json                            | 19357 ++++++++++---------
+ .../Scripts/Gameplay/SurfaceDecalManager.cs        |    11 +-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   205 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |   420 +-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |   106 +-
+ 6 files changed, 10472 insertions(+), 9631 deletions(-)
+```
 
 ### `80173ef` -- BL-254: Fix MR Dev Room trigger, Quick Menu entry & Hold-Menu+Trigger bug chord
 - **Commit SHA:** `80173efe298f616bd67637dd805fdf36941c1851`
@@ -374,23 +389,5 @@
  .../_Project/Resources/Sprites/ComicHit_Wham.png   |   3 +
  .../Scripts/Gameplay/DualModeVFXManager.cs         | 325 ++++++++++---
  7 files changed, 819 insertions(+), 71 deletions(-)
-```
-
-### `bb584b4` -- MT-240 (bl-240): Remove Watercooler blue halo, automate 0.9.MaxDoneBL versioning, auto-clear orphan UnityLockfile, enforce full-method C# scope reads
-- **Commit SHA:** `bb584b46534726bf8d790fc1f64bc8bf78bacda7`
-- **Timestamp:** `2026-12-29T02:02:06-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |     6 +-
- docs/MASTER_GDD.md                                 |    12 +-
- docs/project-state.json                            | 26071 +++++++++----------
- scripts/start-dashboard.ps1                        |   162 +-
- scripts/sync-gemini-spec.ps1                       |    31 +-
- scripts/verify-dashboard.ps1                       |    36 +-
- .../_Project/Editor/DashboardTunableWatcher.cs     |    42 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      |    46 +-
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    21 +-
- 9 files changed, 13286 insertions(+), 13141 deletions(-)
 ```
 
