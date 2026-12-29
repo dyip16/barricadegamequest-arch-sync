@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T15:54:36-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ac765680b2494e5a8aecbb24e14d056783d78c8c`
+- **Generated:** `2026-12-28T20:47:34-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3d80114e9c4fd11baf4ab2c82e40603e7bb85d41`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,9 +9,24 @@
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs
+ M unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs
+ M unity/Assets/_Project/Scripts/XR/RoomProfilePersistence.cs
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3d80114` -- MT-236: Isolate prone-to-ragdoll root colliders, lift floor clearance, project joints & enforce <=1.25x bone tether (resolves bl-236 & bl-237)
+- **Commit SHA:** `3d80114e9c4fd11baf4ab2c82e40603e7bb85d41`
+- **Timestamp:** `2026-12-28T20:47:30-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            | 558 +++++++++++----------
+ .../Scripts/AI/ZombiePhysicalHitController.cs      | 278 +++++++++-
+ 3 files changed, 552 insertions(+), 285 deletions(-)
+```
 
 ### `ac76568` -- MT-237 (bl-238): Zero-BakeMesh foot-sole math, deferred Lobby PlayableGraph, async-only NavMeshData, ARMeshManager child self-migration
 - **Commit SHA:** `ac765680b2494e5a8aecbb24e14d056783d78c8c`
@@ -352,15 +367,5 @@
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs |    79 +-
  .../_Project/Scripts/XR/World3DPushButton.cs       |     4 +-
  20 files changed, 12752 insertions(+), 9991 deletions(-)
-```
-
-### `0d1d653` -- chore(backlog): refine bl-225 notes and align category
-- **Commit SHA:** `0d1d653a704c5583b3b3cfc5ce4524776ec6a21f`
-- **Timestamp:** `2026-12-27T20:11:13-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 ```
 
