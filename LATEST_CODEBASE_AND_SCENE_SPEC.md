@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `99e070b355acbe9236d59345dbd06f0e41391517`
-> - **Generated Timestamp:** `2026-12-29T10:12:25-05:00`
+> - **Parent Private Commit:** `047a4ab45dd27b8b035d7092c9562e51655b5e39`
+> - **Generated Timestamp:** `2026-12-29T10:21:23-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -2335,7 +2335,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/Verify/MT-21 Lobby Pods, Fire +Y & Dev Room")] public static void RunVerification()`
 
-#### `Assets/_Project/Editor/MT220MRCratesOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs` (864 lines)
+#### `Assets/_Project/Editor/MT220MRCratesOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs` (866 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **QA Gate IDs Defined:** `MT-220`

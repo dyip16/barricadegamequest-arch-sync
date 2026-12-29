@@ -1,24 +1,37 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T10:12:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `99e070b355acbe9236d59345dbd06f0e41391517`
+- **Generated:** `2026-12-29T10:21:23-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `047a4ab45dd27b8b035d7092c9562e51655b5e39`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-regression-seeds.json
+ M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/ProjectSettings/ProjectSettings.asset
+?? unity/Assets/_Project/Editor/ChaosGameplayBlindspotsAndUXScenarios.cs.meta
 ?? unity/Assets/_Project/Resources/Sprites.meta
 ?? unity/Assets/_Project/Resources/Sprites/ComicHit_Biff.png.meta
 ?? unity/Assets/_Project/Resources/Sprites/ComicHit_Pow.png.meta
 ?? unity/Assets/_Project/Resources/Sprites/ComicHit_Wham.png.meta
+?? unity/Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.FlightRecorder.cs.meta
 ?? unity/Assets/_Project/Scripts/Gameplay/MRDevRangeTarget.cs.meta
 ?? unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevRoom.cs.meta
 ?? unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.InGameQuickMenu.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `047a4ab` -- fix(editor): initialize out locals before short-circuit && in MT220 QA gate
+- **Commit SHA:** `047a4ab45dd27b8b035d7092c9562e51655b5e39`
+- **Timestamp:** `2026-12-29T10:21:19-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ ...esOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+```
 
 ### `99e070b` -- BL-247: Close all 6 Chaos gameplay blindspots across 4 auto-discovered scenario modules
 - **Commit SHA:** `99e070b355acbe9236d59345dbd06f0e41391517`
@@ -381,17 +394,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |  28 +
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 156 +++-
  17 files changed, 2038 insertions(+), 220 deletions(-)
-```
-
-### `543e7f2` -- chore(backlog): seed bl-235 (MT-235) & bl-236 (MT-236) and record Chaos regression seed 1094795
-- **Commit SHA:** `543e7f25f8ff4e94c32707a4a70eb781ac375e7d`
-- **Timestamp:** `2026-12-28T11:30:57-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/chaos-catalog.json          |  2 +-
- docs/chaos-regression-seeds.json | 26 ++++++++++++++++++++++++--
- docs/project-state.json          | 25 ++++++++++++++++++++++---
- 3 files changed, 47 insertions(+), 6 deletions(-)
 ```
 
