@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `303b93c49c767b6fc4eb02d49d40ff68fded677c`
-> - **Generated Timestamp:** `2026-12-29T11:28:43-05:00`
+> - **Parent Private Commit:** `6b3fa5e4f62033ddc3871761c6125ee9ca3e020a`
+> - **Generated Timestamp:** `2026-12-29T11:33:57-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -4346,7 +4346,7 @@ EditorBuildSettings:
   - `public void ToggleOverlay()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `OnApplicationPause`, `OnApplicationQuit`, `Update`, `OnGUI`
 
-#### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.FlightRecorder.cs` (1881 lines)
+#### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.FlightRecorder.cs` (1917 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`16`):** `ComicAudioManager`, `DualModeVFXManager`, `LobbyMirrorCalibrationStation`, `MRNativeSpaceSetupController`, `NailVisualPool`, `PassthroughAndDepthBootstrap`, `RoomPortalManager`, `SpatialAlignmentManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHandPoseBlender`, `VRScreenshotCaptureController`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WaveManager`, `ZombiePhysicalHitController`
@@ -4368,6 +4368,10 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public const string LatestReportFileName = "LivePlaytestReport_Latest.md"`
   - `public const string LatestSessionJsonFileName = "LivePlaytestSession_Latest.json"`
+  - `public const string SessionsSubfolderName = "PlaytestSessions"`
+  - `public const string SessionFolderPrefix = "session_"`
+  - `public const string SessionMarkdownFileName = "LivePlaytestReport.md"`
+  - `public const string SessionJsonFileName = "LivePlaytestSession.json"`
   - `public const string BookmarksSubfolderName = "PlaytestBookmarks"`
   - `public float elapsedSec`
   - `public float fps`
@@ -4480,6 +4484,8 @@ EditorBuildSettings:
   - `public string LatestPlaytestReportPath { get; }`
   - `public string LatestPlaytestSessionJsonPath { get; }`
   - `public string PlaytestBookmarksDirectory { get; }`
+  - `public string SessionFolderId { get; }`
+  - `public string SessionDirectoryPath { get; }`
   - `public long SessionStartUnixUtcMs { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static string FormatSessionElapsedMmSs(float elapsedSec)`

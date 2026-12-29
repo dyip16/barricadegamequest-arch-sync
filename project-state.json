@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-29",
-    "appVersion": "0.9.257",
+    "appVersion": "0.9.258",
     "dashboardVersion": "2.2.0",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -5599,12 +5599,12 @@
       "title": "BL-258 - Multi-Session Quest Log Retention & Dashboard ADB Auto-Prune",
       "category": "Dashboard & Telemetry",
       "priority": "high",
-      "status": "todo",
+      "status": "done",
       "phaseId": "phase-11",
       "recommendedModel": "Neon",
       "createdAt": "2026-12-29",
-      "completedAt": null,
-      "verificationSummary": null,
+      "completedAt": "2026-12-29",
+      "verificationSummary": "BL-258 verified: QuestPerformanceProfilerHUD.FlightRecorder.cs isolated per-boot PlaytestSessions/session_<yyyyMMdd_HHmmss>/ folders with boot-time bookmark wipe removed and 20-session safety cap; scripts/start-dashboard.ps1 batch-pulls all unpulled PlaytestSessions/* + com.dyip16.boardtodeathmr* Oculus screenshots, auto-prunes headset logs >2 sessions back after PC write, and exposes POST /api/adb/clear-playtest-logs; dashboard/index.html + dashboard/app.js add [Clear Quest Logs] button with confirmation + toast; scripts/verify-dashboard.ps1 -SmokeHttp validates route & button contract.",
       "notes": "Proceed directly without pausing if docs/project-state.json, docs/chaos-*.json, unity/ProjectSettings/ProjectSettings.asset, or unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset are already modified. || TOKEN-LEAN & ENCODING RULES: Never read Line 1..EOF on files > 800 lines; read ONLY top class fields (~100 lines) + FULL ENCLOSING METHOD BODIES of edited methods. Create 0 new QA gate files, launch 0 Unity.exe processes, and run 0 auto-APK builds or deploys. Keep scripts/*.ps1 UTF-8 with BOM + 7-bit ASCII and JSON/MD/HTML/JS/CSS UTF-8 without BOM with LF newlines. || TARGET FILES TO READ: (1) unity/Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.FlightRecorder.cs (boot directory initialization, PlaytestBookmarks pathing, FlushFlightRecorderReportToDisk, BuildFlightRecorderSessionJson) & VRScreenshotCaptureController.cs (ResolveScreenshotDirectory); (2) scripts/start-dashboard.ps1 (POST /api/adb/pull-playtest-report, GET /api/playtest/sessions), dashboard/index.html, dashboard/app.js, and scripts/verify-dashboard.ps1. || DELIVERABLE A - RETAIN MULTI-SESSION HEADSET LOGS & BOOKMARK PHOTOS WITHOUT BOOT WIPING (QuestPerformanceProfilerHUD.FlightRecorder.cs): (1) Remove the boot-time wipe of PlaytestBookmarks/*.png so launching or restarting the app on Quest NEVER deletes unpulled bookmark photos or prior session logs. (2) Give each app boot its own isolated session folder under Path.Combine(Application.persistentDataPath, \"PlaytestSessions\", sessionFolderId) (e.g. \"session_<yyyyMMdd_HHmmss>\") storing LivePlaytestSession.json, LivePlaytestReport.md, and PlaytestBookmarks/bookmark_<NN>_t<MMmSSs>.png inside that session folder (while still writing root LivePlaytestSession_Latest.json and LivePlaytestReport_Latest.md copies for legacy compatibility, and enforcing only a high 20-session emergency disk-safety cap if never connected to PC). || DELIVERABLE B - DASHBOARD MULTI-SESSION BATCH PULL, AUTO-PRUNE > 2 SESSIONS BACK & [CLEAR QUEST LOGS] BUTTON (scripts/start-dashboard.ps1, dashboard/index.html, dashboard/app.js, scripts/verify-dashboard.ps1): (1) Upgrade POST /api/adb/pull-playtest-report so 1 click pulls ALL unpulled folders under /sdcard/Android/data/com.dyip16.boardtodeathmr/files/PlaytestSessions/ (falling back to root LivePlaytestSession_Latest.json / LivePlaytestReport_Latest.md on older APKs) plus any matching native Quest passthrough screenshots matching /sdcard/Oculus/Screenshots/com.dyip16.boardtodeathmr*.jpg into separate PC folders under builds/PlaytestReports/<safeLabelOrSerial>_<sessionTimestamp>/, surfacing all newly pulled sessions in the Playtest Witness Studio session switcher pills. (2) Once pull to PC disk succeeds, automatically prune on the headset over ADB any PlaytestSessions/* folders, legacy root LivePlaytestReport_*.md, app Screenshots/BoardToDeathMR_*.png, and /sdcard/Oculus/Screenshots/com.dyip16.boardtodeathmr*.jpg older than the 2 most recent sessions (strictly scoping /sdcard/Oculus/Screenshots/ deletion to com.dyip16.boardtodeathmr* filenames so no other Quest app screenshots are ever touched). (3) Add POST /api/adb/clear-playtest-logs (accepting { serial, keepLatestSessions: 0 }) and a compact [Clear Quest Logs] button in Playtest Witness Studio (with 1-click confirmation + pruned file count toast) to wipe all pulled BoardToDeathMR logs, bookmark PNGs, and com.dyip16.boardtodeathmr* screenshots off the selected or active headset on demand (remember to click Restart Server or verify routes via verify-dashboard.ps1 -SmokeHttp). || CLOSEOUT: Validate the new POST /api/adb/clear-playtest-logs route and button contract in scripts/verify-dashboard.ps1 -SmokeHttp, mark bl-258 status \"done\" (completedAt \"2026-12-29\") with verificationSummary in docs/project-state.json, append concise BL-258 notes in docs/MASTER_GDD.md, run python scripts/sync_backlog_to_phases.py and scripts\\verify-dashboard.ps1 -SmokeHttp, git commit + git push origin main, and run scripts\\sync-gemini-spec.ps1."
     }
   ],
@@ -9497,9 +9497,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-29 10:52:01"
+      "lastScannedAt": "2026-12-29 11:33:24"
     },
-    "lastScannedAt": "2026-12-29 10:52:01"
+    "lastScannedAt": "2026-12-29 11:33:24"
   },
   "musicManager": {
     "catalog": [

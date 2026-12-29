@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T11:28:43-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `303b93c49c767b6fc4eb02d49d40ff68fded677c`
+- **Generated:** `2026-12-29T11:33:57-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `6b3fa5e4f62033ddc3871761c6125ee9ca3e020a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `6b3fa5e` -- BL-258: Multi-session Quest log retention, batch ADB pull, auto-prune & Clear Quest Logs
+- **Commit SHA:** `6b3fa5e4f62033ddc3871761c6125ee9ca3e020a`
+- **Timestamp:** `2026-12-29T11:33:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |  66 +-
+ dashboard/index.html                               |   3 +-
+ docs/MASTER_GDD.md                                 |   3 +-
+ docs/project-state.json                            |  14 +-
+ scripts/start-dashboard.ps1                        | 712 ++++++++++++++++-----
+ scripts/verify-dashboard.ps1                       |  26 +-
+ .../QuestPerformanceProfilerHUD.FlightRecorder.cs  | 122 ++--
+ 7 files changed, 744 insertions(+), 202 deletions(-)
+```
 
 ### `303b93c` -- BL-257: 72 FPS Edit MR & Wave 1 zombies, block Lobby intrusion & fix window breach
 - **Commit SHA:** `303b93c49c767b6fc4eb02d49d40ff68fded677c`
@@ -372,25 +388,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  25 +++--
  .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  47 ++++-----
  15 files changed, 355 insertions(+), 84 deletions(-)
-```
-
-### `e4a6bd9` -- MT-242 (bl-242): Solo-only MR Dev Room sandbox with free armory, mirror cosmetics, 6/16/30ft range, door zombie & furniture spawners
-- **Commit SHA:** `e4a6bd96fcf0d87e7f02a51d50094f304ca8767e`
-- **Timestamp:** `2026-12-29T02:20:31-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |    5 +-
- docs/project-state.json                            |    9 +-
- .../_Project/Editor/QuestProjectConfigurator.cs    |   82 +
- unity/Assets/_Project/Scenes/MainGameplay.unity    |   15 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  127 ++
- .../_Project/Scripts/Gameplay/MRDevRangeTarget.cs  |  404 ++++
- .../MainGameplayMatchController.MRDevRoom.cs       | 2087 ++++++++++++++++++++
- .../Gameplay/MainGameplayMatchController.cs        |   29 +
- .../Scripts/Gameplay/PlayerHealthAndRevive.cs      |   20 +
- .../Gameplay/SessionLaunchGateController.cs        |    7 +-
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   18 +
- 11 files changed, 2796 insertions(+), 7 deletions(-)
 ```
 
