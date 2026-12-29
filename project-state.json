@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-29",
-    "appVersion": "0.9.249",
+    "appVersion": "0.9.250",
     "dashboardVersion": "1.5.1",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -5478,6 +5478,13 @@
               "title": "[bl-250] BL-250 — Quest Live Playtest Flight Recorder, Bug Marker & 1-Click Dashboard .md Pull",
               "timestamp": "2026-12-29",
               "agent": "supervisor",
+              "status": "done"
+            },
+            {
+              "id": "bl-251",
+              "title": "[bl-251] BL-251 — Dashboard v2.0 4-Tab Consolidation, Outdated-Table Purge & Dynamic Search/Filter UX",
+              "timestamp": "2026-12-29",
+              "agent": "supervisor",
               "status": "todo"
             }
           ]
@@ -6631,15 +6638,27 @@
   ],
   "backlog": [
     {
-      "id": "bl-250",
-      "title": "BL-250 — Quest Live Playtest Flight Recorder, Bug Marker & 1-Click Dashboard .md Pull",
-      "category": "XR Telemetry & Dashboard Tooling",
-      "priority": "high",
+      "id": "bl-251",
+      "title": "BL-251 — Dashboard v2.0 4-Tab Consolidation, Outdated-Table Purge & Dynamic Search/Filter UX",
+      "category": "Dashboard & DevOps UX",
+      "priority": "medium",
       "effort": "M",
       "status": "todo",
       "recommendedModel": "Neon",
       "createdAt": "2026-12-29",
       "completedAt": null,
+      "notes": "Follow MASTER_GDD.md Section 9 (proceed on dirty Dashboard state files; read top fields + FULL ENCLOSING METHOD BODIES; 0 new QA gate files, 0 Unity.exe launches, 0 APK builds/deploys; keep scripts/*.ps1 UTF-8 with BOM + 7-bit ASCII and JSON/MD/HTML/JS/CSS UTF-8 without BOM, \\n LF). Run AFTER bl-250 so BL-250's [Pull Live Playtest Report (.md)] UI/route is preserved inside Tab 1. || READ TARGETS: (1) dashboard/index.html, dashboard/app.js, dashboard/styles.css; (2) scripts/start-dashboard.ps1, scripts/verify-dashboard.ps1, scripts/sync_backlog_to_phases.py, docs/project-state.json; (3) check DOM ID / key assertions in DashboardTunableWatcher.cs (RunQAGateMT130), MT144ChaosAuditStudioDashboardQAVerification.cs, MT171DashboardPureMRCleanupQAVerification.cs, MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification.cs, and MT216DashboardRequestConsoleAndUsbWirelessAdbQAVerification.cs so required functional IDs, routes, 57 Plainspeak tunable keys, 0 range sliders in Chaos, 0 Zero-VR hits, and 0 Zero-IP hits remain intact (updating legacy HTML assertions in MT144/MT171/MT216/verify-dashboard.ps1 only if they checked retired Day-1 tables). || DELIVERABLE A (D1 + D5) - PURGE ALL 5 OUTDATED DAY-1 TABLES & HARDCODED STATS: (1) Remove the 7-Agent Roster table, 9-Phase Roadmap subtask grids, static Toolbelt table, static Zombies table, static Unlock Catalog table, and verbose Project Spec boilerplate banner from dashboard/index.html & dashboard/app.js. (2) Clear stale agents, phases, toolbeltSlots, zombies, and unlockCatalog entries in docs/project-state.json to empty [] arrays (making scripts/sync_backlog_to_phases.py a safe no-op when phases is empty so no script errors on missing keys), bump project.dashboardVersion to '2.0.0', and derive any displayed weapon/zombie quick badges dynamically from live tunables + docs/chaos-catalog.json (0 hardcoded game stats). || DELIVERABLE B (D2) - CONSOLIDATE NAVIGATION INTO 4 FOCUSED TOP-LEVEL TABS: (1) Tab 1 'Quests & Build' (Default Home): zero-scroll 2-column grid combining Meta Quest MR APK build controls (Build APK, Delete APK, live build status), Saved & Attached Wi-Fi Quests (Deploy All, live headset version inspector, Wi-Fi ADB Pair/Reconnect), and BL-250 Live Playtest Report (Pull Report .md + Copy for Gemini). (2) Tab 2 'Gameplay Balance': all 57 Plainspeak tunables across 7 collapsible category accordions (Card 1 expanded by default, Expand/Collapse All toggle), instant Search filter input ('/' shortcut to focus, auto-expanding matching cards), 'Modified Only (N)' filter toggle, per-row [Default] reset + [Reset All], and a sticky floating 'Unsaved Changes (N) - [Save Changes] [Discard]' bar shown ONLY when values are dirty. (3) Tab 3 'Chaos & Backlog': Chaos Audit Studio ([Copy Report for Gemini Architect], 0 range sliders) above a compact Backlog Queue defaulting to Active Todo + Latest 10 Done ([Show All Done (N)] toggle), rendering concise 1-line rows with long notes collapsed inside an expandable [Spec] drawer. (4) Tab 4 'Media Library': single secondary tab with 'Models | SFX | Music' sub-pills housing 3D Asset Studio (preserving single-WebGL #hover-3d-popout & retired_pure_mr filtering), SFX Studio, and VIP Radio Music Manager. || DELIVERABLE C (D3 + D4) - CONCISE COPY, DESKTOP/MOBILE (-LAN) ACCESSIBILITY & QUIET CONSOLE BAR: (1) Strip multi-sentence instructional paragraphs under card headers (move brief hints to '?' title tooltips), shorten button labels (Build APK, Deploy All, Pull Report, Rescan), and keep App v0.9.xxx, Dashboard v2.0.0, LAN/Local, and Restart/Stop Server pills strictly once in the slim sticky topbar (0 duplicate card pills). (2) Upgrade dashboard/styles.css with clean visual hierarchy, high-contrast readable typography, >= 40px touch targets for mobile -Lan use, and tuck the MT-216 Server/ADB Console Log into a slim collapsed bottom drawer bar ('Console - 0 Errors', auto-badging red on error, click to expand). || CLOSEOUT: Mark bl-251 'done' (completedAt '2026-12-29'), update docs/MASTER_GDD.md Section 6 to Dashboard v2.0.0, run scripts\\verify-dashboard.ps1 -SmokeHttp, commit, push, and run scripts\\sync-gemini-spec.ps1."
+    },
+    {
+      "id": "bl-250",
+      "title": "BL-250 — Quest Live Playtest Flight Recorder, Bug Marker & 1-Click Dashboard .md Pull",
+      "category": "XR Telemetry & Dashboard Tooling",
+      "priority": "high",
+      "effort": "M",
+      "status": "done",
+      "recommendedModel": "Neon",
+      "createdAt": "2026-12-29",
+      "completedAt": "2026-12-29",
       "notes": "Follow MASTER_GDD.md Section 9 (proceed on dirty Dashboard state files; read top fields + FULL ENCLOSING C# METHOD BODIES + grep internal callers; 0 new QA gate files, 0 Unity.exe launches, 0 APK builds/deploys; keep scripts/*.ps1 UTF-8 with BOM + 7-bit ASCII and JSON/MD/HTML/JS UTF-8 without BOM, \\n LF). || READ TARGETS: (1) QuestPerformanceProfilerHUD.cs (full 116-line file), VRScreenshotCaptureController.cs (CaptureAndWritePng), and SessionLaunchGateController.InGameQuickMenu.cs (MY SETTINGS / toolbar layout); (2) PassthroughAndDepthBootstrap.cs, SpatialAlignmentManager.cs, MRRoomBoundaryMeshBuilder.cs, VRHandGrabber.cs, VRWeaponInstance.cs, VRHandPoseBlender.cs, WaveManager.cs (public read-only properties for spatial/anchor/manager/weapon/hand/wave telemetry); (3) scripts/start-dashboard.ps1 (ADB in-memory stream runner & /api/adb/* routes), dashboard/index.html (Meta Quest MR APK / Attached Headsets card), dashboard/app.js, and scripts/verify-dashboard.ps1. || DELIVERABLE A - IN-HEADSET ZERO-GC BLACK-BOX FLIGHT RECORDER & [LOG BUG MARKER] (QuestPerformanceProfilerHUD.cs + QuestPerformanceProfilerHUD.FlightRecorder.cs + SessionLaunchGateController.InGameQuickMenu.cs + VRScreenshotCaptureController.cs): (1) Make QuestPerformanceProfilerHUD a public partial class (0 new MonoBehaviours, already wired on AudioVFXAndProfilerRoot in MainGameplay.unity) and author QuestPerformanceProfilerHUD.FlightRecorder.cs recording a zero-alloc circular buffer: 1 Hz 300-sample rolling window (FPS, avg/1%-low/max frame ms, frames >16.7ms & >25ms, mono heap MB, active zombies/nails/VFX/3D audio sources, active state of ARPlane/ARBoundingBox/ARMesh/AROcclusion managers & LobbyMirrorPlanarCamera), every XROrigin position/yaw change (>0.01 m or >0.3 deg) with triggering reason + roomOriginRoot invariance + LockedAnchorTrackableId state + floor offset + portal/obstacle-occluder counts, last 60 discrete gameplay/network events, and deduplicated Application.logMessageReceived Warning/Error/Exception entries (with repeat counts). (2) Expose public RecordBugMarker(string sourceLabel) capturing an instant full snapshot of Left & Right hands (held WeaponKind, controller local/world Euler, weapon world forward pitch/yaw delta vs controller, attachPointLocalPos/Euler, naturalWristTiltDegrees, VRHandPoseBlender IsLockedToWeaponAnchor & index/middle curls, currentMagAmmo/maxMag, isReloading, waist belt offset from HMD) + spatial/FPS state: wire a 1-tap [LOG BUG MARKER] button (with shutter SFX & haptic pulse) into SessionLaunchGateController.InGameQuickMenu AND auto-trigger a marker whenever VRScreenshotCaptureController captures a screenshot. (3) Auto-write formatted Markdown to Path.Combine(Application.persistentDataPath, 'LivePlaytestReport_Latest.md') (/sdcard/Android/data/com.dyip16.boardtodeathmr/files/LivePlaytestReport_Latest.md, plus rolling 3-session timestamped files) on [LOG BUG MARKER], OnApplicationPause(true) (lifting headset off), OnApplicationQuit, phase transitions, and every 15 s. || DELIVERABLE B - 1-CLICK WI-FI/USB ADB PULL TO PC .MD & COPY FOR GEMINI ON DASHBOARD (scripts/start-dashboard.ps1, dashboard/index.html, dashboard/app.js, scripts/verify-dashboard.ps1): (1) Add POST /api/adb/pull-playtest-report in scripts/start-dashboard.ps1: pulls /sdcard/Android/data/com.dyip16.boardtodeathmr/files/LivePlaytestReport_Latest.md from the selected/connected Quest (Wi-Fi ADB or USB), appends any recent 'adb logcat -d -t 120 -s Unity:E CRASH:E' native error lines if present, saves UTF-8 no-BOM to builds\\PlaytestReports\\LivePlaytestReport_Latest.md + timestamped builds\\PlaytestReports\\LivePlaytestReport_<yyyyMMdd_HHmmss>.md (pruning >10 old archives), and returns { ok, savedPath, deviceSerial, markdown } in JSON. (2) On the Dashboard Attached Quests / Release card (dashboard/index.html & dashboard/app.js), add a 1-click [Pull Live Playtest Report (.md)] button that pulls the report from the headset, auto-copies the Markdown to the clipboard (with a toggleable read-only <textarea> + [Copy Report for Gemini] button & saved Windows path readout), and validate the route/button in scripts/verify-dashboard.ps1. || CLOSEOUT: Mark bl-250 'done' (completedAt '2026-12-29'), update docs/MASTER_GDD.md, run scripts\\verify-dashboard.ps1 -SmokeHttp, commit, push, and run scripts\\sync-gemini-spec.ps1."
     },
     {
@@ -13009,9 +13028,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-29 09:18:37"
+      "lastScannedAt": "2026-12-29 09:48:49"
     },
-    "lastScannedAt": "2026-12-29 09:18:37"
+    "lastScannedAt": "2026-12-29 09:48:49"
   },
   "musicManager": {
     "catalog": [

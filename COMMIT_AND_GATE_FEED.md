@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T09:43:21-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a5464d2361ed889b49ab500dac1f3d99b13bb375`
+- **Generated:** `2026-12-29T09:49:05-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `251cf1372922455aa6df9d89f9a4e7e70d15f51c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -20,6 +20,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `251cf13` -- BL-250: Quest live playtest flight recorder, bug marker & 1-click dashboard ADB .md pull (App v0.9.250)
+- **Commit SHA:** `251cf1372922455aa6df9d89f9a4e7e70d15f51c`
+- **Timestamp:** `2026-12-29T09:49:00-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |   88 ++
+ dashboard/index.html                               |   19 +
+ docs/MASTER_GDD.md                                 |    5 +-
+ docs/project-state.json                            |   31 +-
+ scripts/start-dashboard.ps1                        |  121 ++
+ scripts/verify-dashboard.ps1                       |   13 +
+ .../QuestPerformanceProfilerHUD.FlightRecorder.cs  | 1188 ++++++++++++++++++++
+ .../Scripts/Core/QuestPerformanceProfilerHUD.cs    |   15 +-
+ .../SessionLaunchGateController.InGameQuickMenu.cs |   28 +
+ .../Scripts/XR/VRScreenshotCaptureController.cs    |    3 +
+ 10 files changed, 1502 insertions(+), 9 deletions(-)
+```
 
 ### `a5464d2` -- BL-249: Smooth wood trim/planks/crates, 38-deg straight-wrist weapon aim, zero held jitter & side-grip flashlight
 - **Commit SHA:** `a5464d2361ed889b49ab500dac1f3d99b13bb375`
@@ -385,47 +404,5 @@
  .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |   94 +-
  .../_Project/Scripts/XR/RoomPortalManager.cs       |   72 +-
  21 files changed, 4192 insertions(+), 373 deletions(-)
-```
-
-### `9c4a2f2` -- MT-230 & MT-233: Fix zombie hit-loop, limp slip & crawler floor support; add Chaos kinematics watchers, multi-seed soak & diagnostic vault
-- **Commit SHA:** `9c4a2f216e8bb5c5ae0f2b1c8065a6ffbed9924b`
-- **Timestamp:** `2026-12-28T09:41:23-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   1 +
- docs/chaos-catalog.json                            |   2 +-
- docs/chaos-regression-seeds.json                   |   5 +
- docs/project-state.json                            |  20 +-
- scripts/start-dashboard.ps1                        |  27 +-
- unity/Assets/_Project/Editor/ChaosAuditRunner.cs   |  73 +-
- .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   | 595 ++++++++++++--
- .../Editor/ChaosEndToEndWaveMatchLeakSoakRunner.cs | 484 ++++++++++++
- .../ChaosEndToEndWaveMatchLeakSoakRunner.cs.meta   |   2 +
- ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |  55 +-
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    | 287 +++++--
- ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |  83 +-
- ...MT144ChaosAuditStudioDashboardQAVerification.cs |  34 +-
- ...oopLimpCrawlAndChaosKinematicsQAVerification.cs | 870 +++++++++++++++++++++
- ...mpCrawlAndChaosKinematicsQAVerification.cs.meta |   2 +
- ...DurationsDiagnosticDumpAndSoakQAVerification.cs | 510 ++++++++++++
- ...ionsDiagnosticDumpAndSoakQAVerification.cs.meta |   2 +
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |   4 +-
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |   4 +-
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |   4 +-
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |   4 +-
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |   4 +-
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 750 ++++++++++++++++--
- .../Scripts/AI/ZombiePhysicalHitController.cs      | 402 ++++++++--
- .../ChaosArtifactWatchdog.DiagnosticsAndVault.cs   | 574 ++++++++++++++
- ...aosArtifactWatchdog.DiagnosticsAndVault.cs.meta |   2 +
- .../ChaosArtifactWatchdog.ZombieKinematics.cs      | 589 ++++++++++++++
- .../ChaosArtifactWatchdog.ZombieKinematics.cs.meta |   2 +
- .../Scripts/Testing/ChaosArtifactWatchdog.cs       |  98 ++-
- .../Scripts/Testing/ChaosAuditContracts.cs         | 328 +++++++-
- .../Scripts/Testing/ChaosLivePlayModeDriver.cs     |  46 +-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |  27 +
- unity/ProjectSettings/TimeManager.asset            |   7 +-
- 33 files changed, 5520 insertions(+), 377 deletions(-)
 ```
 
