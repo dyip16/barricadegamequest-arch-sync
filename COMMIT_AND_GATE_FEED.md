@@ -1,13 +1,14 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T08:29:31-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3d44c47f5bded5abad50496a18f402dca77c3e3c`
+- **Generated:** `2026-12-29T08:54:45-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `212e923843e67f12c534d9c36aeb50938cc04641`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
+ M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/ProjectSettings/ProjectSettings.asset
 ?? unity/Assets/_Project/Resources/Sprites.meta
@@ -20,6 +21,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `212e923` -- docs(gdd): update Section 9.1 Rule 5 with lean BL seeding & prompt protocol
+- **Commit SHA:** `212e923843e67f12c534d9c36aeb50938cc04641`
+- **Timestamp:** `2026-12-29T08:54:38-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
 
 ### `3d44c47` -- Fix 4 Gameplay C# compile errors blocking Android APK build (CS0407, CS0117, CS0103)
 - **Commit SHA:** `3d44c47f5bded5abad50496a18f402dca77c3e3c`
@@ -357,21 +368,5 @@
 ```text
  docs/project-state.json | 19 +++++++++++++++++++
  1 file changed, 19 insertions(+)
-```
-
-### `e1c1567` -- BL-232: Add Chaos per-category minute budgets, read-only pills & 1-click Token-Lean BL compiler
-- **Commit SHA:** `e1c1567cc07a01f3deb315bd504a675ca5aa0c30`
-- **Timestamp:** `2026-12-28T08:38:16-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                  | 751 +++++++++++++++++++++++++++++++++-----
- dashboard/index.html              |  75 ++--
- dashboard/styles.css              | 102 +++++-
- docs/project-state.json           |  18 +-
- scripts/start-dashboard.ps1       | 557 ++++++++++++++++++++++++----
- scripts/sync_backlog_to_phases.py |   1 +
- scripts/verify-dashboard.ps1      | 196 +++++++++-
- 7 files changed, 1484 insertions(+), 216 deletions(-)
 ```
 
