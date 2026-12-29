@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T12:35:19-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `6f275983556dc322612cba9bd6d4fcded2a00a0b`
+- **Generated:** `2026-12-29T13:15:33-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `439357b13114a5a34a974e3c0843e5f192968955`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `439357b` -- BL-263: Compact Screen-0 menu, -70 deg sync wing & two-hand bouncy Squirts
+- **Commit SHA:** `439357b13114a5a34a974e3c0843e5f192968955`
+- **Timestamp:** `2026-12-29T13:15:28-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   5 +
+ docs/project-state.json                            |  30 +-
+ .../Editor/HardeningBatchGQAVerification.cs        |   4 +-
+ .../_Project/Scripts/AI/SquirtsWornFaceProxy.cs    |  65 +++-
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 348 ++++++++++++++++++++-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 121 ++++---
+ .../Gameplay/SessionLaunchGateController.cs        | 151 ++++++++-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 290 ++++++++++++++---
+ 8 files changed, 898 insertions(+), 116 deletions(-)
+```
 
 ### `6f27598` -- BL-262: Clear-floor furniture spawn, visible zombies & 72 FPS Wave 1 APK (v0.9.262)
 - **Commit SHA:** `6f275983556dc322612cba9bd6d4fcded2a00a0b`
@@ -369,17 +386,5 @@
 ```text
  docs/MASTER_GDD.md | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-```
-
-### `3d44c47` -- Fix 4 Gameplay C# compile errors blocking Android APK build (CS0407, CS0117, CS0103)
-- **Commit SHA:** `3d44c47f5bded5abad50496a18f402dca77c3e3c`
-- **Timestamp:** `2026-12-29T08:29:18-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- unity/Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs     | 4 ++--
- .../Scripts/Gameplay/MainGameplayMatchController.MRDevRoom.cs         | 2 +-
- .../Scripts/Gameplay/SessionLaunchGateController.InGameQuickMenu.cs   | 3 ++-
- 3 files changed, 5 insertions(+), 4 deletions(-)
 ```
 
