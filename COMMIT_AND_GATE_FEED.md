@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T17:31:32-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `4a15e125346ee68c81d3b71e99570705f151fdd9`
+- **Generated:** `2026-12-29T17:43:23-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `be8352883590e83b4ad3d504866937300762c6ba`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -17,6 +17,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `be83528` -- BL-266: Fix Origin-Reset Fallback, Nail/Belt/FF Parity, Seed 420955 & v0.9.266 APK
+- **Commit SHA:** `be8352883590e83b4ad3d504866937300762c6ba`
+- **Timestamp:** `2026-12-29T17:43:19-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |  3 +-
+ docs/project-state.json                            |  8 ++--
+ .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   | 14 ++++--
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  3 +-
+ .../MainGameplayMatchController.MRDevRoom.cs       | 11 +++--
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 11 +++++
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 55 +++++++++++++++++++++-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |  7 +--
+ unity/ProjectSettings/ProjectSettings.asset        |  4 +-
+ 9 files changed, 93 insertions(+), 23 deletions(-)
+```
 
 ### `4a15e12` -- BL-265: Fix EditMode Destroy, Dry-Fire EMPTY, Quick-Menu Gate & Audio/LAN
 - **Commit SHA:** `4a15e125346ee68c81d3b71e99570705f151fdd9`
@@ -348,24 +366,5 @@
  scripts/verify-dashboard.ps1                       |   16 +
  .../MT171DashboardPureMRCleanupQAVerification.cs   |    4 +-
  8 files changed, 1515 insertions(+), 5083 deletions(-)
-```
-
-### `251cf13` -- BL-250: Quest live playtest flight recorder, bug marker & 1-click dashboard ADB .md pull (App v0.9.250)
-- **Commit SHA:** `251cf1372922455aa6df9d89f9a4e7e70d15f51c`
-- **Timestamp:** `2026-12-29T09:49:00-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |   88 ++
- dashboard/index.html                               |   19 +
- docs/MASTER_GDD.md                                 |    5 +-
- docs/project-state.json                            |   31 +-
- scripts/start-dashboard.ps1                        |  121 ++
- scripts/verify-dashboard.ps1                       |   13 +
- .../QuestPerformanceProfilerHUD.FlightRecorder.cs  | 1188 ++++++++++++++++++++
- .../Scripts/Core/QuestPerformanceProfilerHUD.cs    |   15 +-
- .../SessionLaunchGateController.InGameQuickMenu.cs |   28 +
- .../Scripts/XR/VRScreenshotCaptureController.cs    |    3 +
- 10 files changed, 1502 insertions(+), 9 deletions(-)
 ```
 
