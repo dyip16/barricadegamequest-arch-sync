@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T10:26:50-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `880bc7761bc699c2781d1ae57e3d62359452f497`
+- **Generated:** `2026-12-29T10:34:13-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b6baf63cda593d2f29ecd1a41da560e1e70f9007`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -21,6 +21,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b6baf63` -- BL-253: Playtest Witness Studio (timestamped screencaps, gaze dump, watchdogs, narrative cards & how-to)
+- **Commit SHA:** `b6baf63cda593d2f29ecd1a41da560e1e70f9007`
+- **Timestamp:** `2026-12-29T10:34:09-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 428 +++++++++++-
+ dashboard/index.html                               |  66 +-
+ dashboard/styles.css                               | 275 ++++++++
+ docs/MASTER_GDD.md                                 |   8 +-
+ docs/project-state.json                            |  12 +-
+ scripts/start-dashboard.ps1                        | 364 ++++++++++-
+ scripts/verify-dashboard.ps1                       |  23 +-
+ .../QuestPerformanceProfilerHUD.FlightRecorder.cs  | 716 ++++++++++++++++++++-
+ .../SessionLaunchGateController.InGameQuickMenu.cs |  16 +-
+ .../Scripts/XR/VRScreenshotCaptureController.cs    |  73 ++-
+ 10 files changed, 1893 insertions(+), 88 deletions(-)
+```
 
 ### `880bc77` -- BL-252: Chaos 4x2 card fix, dashboard emojis & BTD pill GDD navigator
 - **Commit SHA:** `880bc7761bc699c2781d1ae57e3d62359452f497`
@@ -369,21 +388,5 @@
  docs/project-state.json                            | 558 +++++++++++----------
  .../Scripts/AI/ZombiePhysicalHitController.cs      | 278 +++++++++-
  3 files changed, 552 insertions(+), 285 deletions(-)
-```
-
-### `ac76568` -- MT-237 (bl-238): Zero-BakeMesh foot-sole math, deferred Lobby PlayableGraph, async-only NavMeshData, ARMeshManager child self-migration
-- **Commit SHA:** `ac765680b2494e5a8aecbb24e14d056783d78c8c`
-- **Timestamp:** `2026-12-28T15:54:32-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            | 515 +++++++++++----------
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |  27 +-
- .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |  58 ++-
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |  65 ++-
- .../XR/MRRoomBoundaryMeshBuilder.NavMesh.cs        |  15 +-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 144 +++++-
- 7 files changed, 509 insertions(+), 316 deletions(-)
 ```
 

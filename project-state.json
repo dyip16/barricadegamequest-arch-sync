@@ -10,8 +10,8 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-29",
-    "appVersion": "0.9.252",
-    "dashboardVersion": "2.1.0",
+    "appVersion": "0.9.253",
+    "dashboardVersion": "2.2.0",
     "savedQuestWifiIps": [
       "192.168.1.214",
       "192.168.1.216",
@@ -3023,10 +3023,10 @@
       "category": "XR Telemetry & Dashboard Witness Studio",
       "priority": "high",
       "effort": "M",
-      "status": "todo",
+      "status": "done",
       "recommendedModel": "Neon",
       "createdAt": "2026-12-29",
-      "completedAt": null,
+      "completedAt": "2026-12-29",
       "notes": "Follow MASTER_GDD.md Section 9 (proceed on dirty Dashboard state files; read top fields + FULL ENCLOSING C# METHOD BODIES + grep internal callers; 0 new QA gate files, 0 Unity.exe launches, 0 APK builds/deploys; keep scripts/*.ps1 UTF-8 with BOM + 7-bit ASCII and JSON/MD/HTML/JS/CSS UTF-8 without BOM, \\n LF). || READ TARGETS: (1) QuestPerformanceProfilerHUD.cs & QuestPerformanceProfilerHUD.FlightRecorder.cs, SessionLaunchGateController.InGameQuickMenu.cs, and VRScreenshotCaptureController.cs; (2) scripts/start-dashboard.ps1 (POST /api/adb/pull-playtest-report & artifact serving), dashboard/index.html, dashboard/app.js, dashboard/styles.css, and scripts/verify-dashboard.ps1. || DELIVERABLE A - IN-HEADSET TIMESTAMPED SCREENCAP BOOKMARK, GAZE SCENE DUMP & LIVE WATCHDOG FLAGS (QuestPerformanceProfilerHUD.FlightRecorder.cs, SessionLaunchGateController.InGameQuickMenu.cs, VRScreenshotCaptureController.cs): (1) At session boot, record sessionStartUnixUtcMs and clear/prune old PNGs under Path.Combine(Application.persistentDataPath, 'PlaytestBookmarks') (retaining only current session bookmarks so ADB pulls are fast and clean). (2) Upgrade Quick Menu [LOG BUG MARKER] ('Bookmark Bug + Photo') and VRScreenshotCaptureController: when triggered from Quick Menu, automatically capture a 1600x900 PNG to PlaytestBookmarks/bookmark_<NN>_t<MMmSSs>.png (avoiding recursive double-trigger when initiated directly from VRScreenshotCaptureController, which also copies/links its PNG path into the bookmark entry). (3) Enrich each BugMarkerSnapshot with: bookmarkId, sessionElapsedFormatted ('MM:SS'), wallClockUtcIso, screenshotFileName, a Gaze Raycast Scene Dump (Physics.RaycastAll / OverlapSphere along Main Camera forward listing up to 8 hit/nearby GameObjects, layers, collider types, shader names, and distances in ft/in), a +-10 s local FPS/spike/manager mini-window around the bookmark, full Left/Right hand/weapon/grip/curl/ammo/belt state, XROrigin/anchor state, and any active live watchdog warnings (4 Hz zero-GPU math checks for ragdoll stretch >1.4x or floor sink <-3 in, stuck zombie >4s, flat held-weapon hand curl <0.35, belt drift >3.5 in, unprompted XROrigin shift, or >25ms frame spike). (4) Serialize structured JSON to Path.Combine(Application.persistentDataPath, 'LivePlaytestSession_Latest.json') alongside LivePlaytestReport_Latest.md on every bookmark, OnApplicationPause(true), OnApplicationQuit, phase transitions, and every 15 s. || DELIVERABLE B - DASHBOARD 1-CLICK PULL -> TIMESTAMPED SCREENCAP + NARRATIVE CARDS & BUILT-IN HOW-TO DIRECTIONS (scripts/start-dashboard.ps1, dashboard/index.html, dashboard/app.js, dashboard/styles.css, scripts/verify-dashboard.ps1): (1) Upgrade POST /api/adb/pull-playtest-report in scripts/start-dashboard.ps1: create builds\\PlaytestReports\\<sessionId>\\, pull LivePlaytestSession_Latest.json, LivePlaytestReport_Latest.md, and all files in /sdcard/Android/data/com.dyip16.boardtodeathmr/files/PlaytestBookmarks/*.png; ALSO check /sdcard/Oculus/Screenshots/*.jpg for any native Meta Quest passthrough screenshots modified >= (sessionStartUnixUtcMs - 60s) and pull them into the session folder (matching each to the closest bookmark within +-12s as passthroughImageRelPath, or adding standalone timestamped photo bookmark entries if snapped via Meta+Trigger without opening Quick Menu!), plus append recent 'adb logcat -d -t 120 -s Unity:E CRASH:E'. Add path-guarded GET /api/playtest/artifact to serve pulled PNG/JPG thumbnails & lightbox zoom, and POST /api/playtest/save-annotated to save the user's annotated Markdown to builds\\PlaytestReports\\LivePlaytestReport_Latest.md. (2) In Tab 1 ('Quests & Build') Live Playtest Report card, render a concise always-accessible 'How to Use (3 Steps)' directions box explaining: (Step 1) In headset, tap Left Menu -> 'Bookmark Bug + Photo' or press Meta+Trigger screenshot when something is off; (Step 2) Click 'Pull Playtest Report' below over Wi-Fi/USB ADB to load timestamped screencaps + engine snapshots; (Step 3) Type what was happening and what felt/looked off under each timestamped photo, then click 'Copy Full Report for Gemini Architect'. (3) Render an interactive card list of all pulled timestamped bookmarks (thumbnail with click-to-zoom + copyable Windows image path, timestamp & wave/phase badge, key engine telemetry pills & expandable behind-the-scenes dump, and a persistent <textarea> narrative input 'What was happening & what was off?' auto-saved per sessionId in localStorage), plus an overall session notes box and 1-click [Copy Full Report for Gemini Architect] button that merges every user narrative directly above its matching timestamp's engine snapshot & Windows image path, saves LivePlaytestReport_Latest.md, and copies to clipboard. || CLOSEOUT: Mark bl-253 'done' (completedAt '2026-12-29'), update docs/MASTER_GDD.md, run scripts\\verify-dashboard.ps1 -SmokeHttp, commit, push, and run scripts\\sync-gemini-spec.ps1."
     },
     {
@@ -9432,9 +9432,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-29 10:26:27"
+      "lastScannedAt": "2026-12-29 10:33:59"
     },
-    "lastScannedAt": "2026-12-29 10:26:27"
+    "lastScannedAt": "2026-12-29 10:33:59"
   },
   "musicManager": {
     "catalog": [
