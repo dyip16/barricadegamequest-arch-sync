@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-29",
-    "appVersion": "0.9.245",
+    "appVersion": "0.9.246",
     "dashboardVersion": "1.5.1",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -5444,6 +5444,13 @@
               "timestamp": "2026-12-29",
               "agent": "supervisor",
               "status": "done"
+            },
+            {
+              "id": "bl-246",
+              "title": "[bl-246] BL-246 — Update Chaos Obstacle Batch Cap (<= 2 -> <= 3) for Tall-Box Invisible Passthrough Occluders & Collapse Preset Suffixes in Canonical Group Keys",
+              "timestamp": "2026-12-29",
+              "agent": "supervisor",
+              "status": "done"
             }
           ]
         },
@@ -6595,6 +6602,18 @@
     }
   ],
   "backlog": [
+    {
+      "id": "bl-246",
+      "title": "BL-246 — Update Chaos Obstacle Batch Cap (<= 2 -> <= 3) for Tall-Box Invisible Passthrough Occluders & Collapse Preset Suffixes in Canonical Group Keys",
+      "category": "QA Tooling & Chaos Watchdog",
+      "priority": "low",
+      "effort": "S",
+      "status": "done",
+      "recommendedModel": "Neon",
+      "createdAt": "2026-12-29",
+      "completedAt": "2026-12-29",
+      "notes": "Proceed directly without pausing if docs/project-state.json, docs/chaos-*.json, or unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset are already modified from Dashboard seeding/builds. || STRICT ZERO-QA-BLOAT & TOKEN-LEAN RULES: Never read Line 1..EOF on files > 800 lines; read ONLY top class fields (~100 lines) + the FULL ENCLOSING METHOD BODY (from method signature through closing } brace) of every edited C# method so 0 CS0128 duplicate-local-variable errors occur + grep same-file internal callers. Create 0 new QA .cs files, launch 0 Unity.exe processes, run 0 automatic APK compiles, and run 0 deploy-quests.ps1 / adb install calls. Write docs/project-state.json and docs/MASTER_GDD.md as UTF-8 without BOM (\\n LF with trailing newline). || TARGET SYMBOLS / SECTIONS TO READ: (1) unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs (CheckMRImmovableCrateVisionAndPhysicsIntegrity & NormalizeCanonicalFindingGroupKey full methods); (2) unity/Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs & ChaosPlayspaceAndNetworkScenarios.cs (grep ActiveObstacleCrateBatchRendererCount / maxCrateBatchDrawCalls / space_variety_invariant); (3) unity/Assets/_Project/Editor/MT220MRCratesOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs & MT221ChaosMRSetupLobbyWanderCratesAnd6PSyncQAVerification.cs (grep ActiveObstacleCrateBatchRendererCount) + dashboard/app.js. || DELIVERABLE A - ALIGN OBSTACLE BATCH CAP WITH BL-239 TALL-BOX INVISIBLE DEPTH OCCLUDERS (<= 3 BATCHES): Since bl-239, MRRoomBoundaryMeshBuilder emits up to 3 batched obstacle MeshRenderers under ImmovableObstacleCratesRoot (2 visible ComicHorrorToon wood + iron crate batches PLUS 1 invisible MRPassthroughDepthOccluder batch whenever floor-standing Storage/Other obstacles >= 1.46 m / 4.8 ft tall exist, such as in SplitLevelBasementBulkhead, LateBoundingBoxStream, and saved-room profiles). Update the max allowed ActiveObstacleCrateBatchRendererCount assertion from <= 2 to <= 3 across ChaosArtifactWatchdog.CheckMRImmovableCrateVisionAndPhysicsIntegrity, ChaosSpaceSetupVarietiesAndLobbyWanderScenario, ChaosPlayspaceAndNetworkScenarios, MT220, and MT221 (asserting <= 2 visible ComicHorrorToon crate batches and <= 1 MRPassthroughDepthOccluder tall-box batch, <= 3 total). || DELIVERABLE B - COLLAPSE PRESET NAMES IN space_variety_invariant_* CANONICAL GROUP KEYS (ChaosArtifactWatchdog.NormalizeCanonicalFindingGroupKey & dashboard/app.js): Extend NormalizeCanonicalFindingGroupKey (and the matching JS helper in dashboard/app.js) so trailing preset identifiers on 'space_variety_invariant_<PresetName>' collapse into 'space_variety_invariant' (listing affected presets inside observedContexts). || GOVERNANCE & CLOSEOUT: Mark bl-246 status 'done' (completedAt '2026-12-29'), sync project.appVersion to '0.9.246', append BL-246 bullet in docs/MASTER_GDD.md, run powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\verify-dashboard.ps1, git commit + git push origin main, and run powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\sync-gemini-spec.ps1."
+    },
     {
       "id": "bl-245",
       "title": "BL-245 — Chaos Audit Copy-Paste Gemini Architect Report (Zero BL Auto-Creation), Single-Witness Deduplication With Occurrence Counts & Sunset MT Naming After 244",
@@ -12914,9 +12933,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-29 02:39:43"
+      "lastScannedAt": "2026-12-29 08:19:52"
     },
-    "lastScannedAt": "2026-12-29 02:39:43"
+    "lastScannedAt": "2026-12-29 08:19:52"
   },
   "musicManager": {
     "catalog": [

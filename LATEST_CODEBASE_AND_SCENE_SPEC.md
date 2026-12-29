@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `1a054b90b1962ec691ad24cf081ec12290799856`
-> - **Generated Timestamp:** `2026-12-29T02:40:28-05:00`
+> - **Parent Private Commit:** `a56a089f096049859608b82ee50d46d4cc39176d`
+> - **Generated Timestamp:** `2026-12-29T08:25:09-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -741,7 +741,7 @@ EditorBuildSettings:
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
   - `public static PeriodicSyncAndOriginResetTelemetry ExecutePeriodicSyncForQA( ChaosAuditRunConfig config, ChaosArtifactWatchdog watchdog, string optionalProofPngPath = null)`
 
-#### `Assets/_Project/Editor/ChaosPlayspaceAndNetworkScenarios.cs` (1092 lines)
+#### `Assets/_Project/Editor/ChaosPlayspaceAndNetworkScenarios.cs` (1094 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`20`):** `ChaosAuditContracts`, `DualModeNetworkManager`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `MRNativeSpaceSetupController`, `MRPortalFrameMaterialCatalog`, `MRRoomLayoutNetworkSync`, `MatchPlayerStatsTracker`, `MultiHandPhysicsGrab`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `StaticRegistryResetter`, `WaveManager`
@@ -771,7 +771,7 @@ EditorBuildSettings:
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
 
-#### `Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs` (1826 lines)
+#### `Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs` (1829 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`17`):** `ChaosAuditContracts`, `CoLocatedPlayerRig`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `SpatialAlignmentManager`, `StaticRegistryResetter`, `WindowSafetyZone`
@@ -2308,7 +2308,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/Verify/MT-21 Lobby Pods, Fire +Y & Dev Room")] public static void RunVerification()`
 
-#### `Assets/_Project/Editor/MT220MRCratesOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs` (856 lines)
+#### `Assets/_Project/Editor/MT220MRCratesOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs` (882 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **QA Gate IDs Defined:** `MT-220`
@@ -7463,7 +7463,7 @@ EditorBuildSettings:
   - `public bool ApplySharedQuestMeshChunkLocal( int meshSessionId, ushort chunkIndex, ushort totalChunks, int totalBytes, byte[] chunkData, bool treatAsRemoteJoiner = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (2188 lines)
+#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (2267 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`5`):** `ChaosAuditContracts`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `WindowSafetyZone`
@@ -7524,6 +7524,7 @@ EditorBuildSettings:
   - `public bool CheckObbOverlap(string pairLabel, float separationMeters, Vector3 midpointWorld, string suspectedScript)`
   - `public bool AuditQuestPerformanceBudgets(out int estimatedBatches, out int activeTriangles, out int activeDynamicLights)`
   - `public Color32[] RenderSightlinePixelsD24S8( Vector3 camWorldPos, Vector3 lookTargetWorldPos, Color clearColor, float fieldOfViewDeg = 58f, string optionalSavePngPath = null)`
+  - `public static bool AreObstacleCrateBatchBudgetsValid( MRRoomBoundaryMeshBuilder boundaryBuilder, out int visibleCrateBatchCount, out int tallDepthOccluderBatchCount)`
   - `public bool CheckMRImmovableCrateVisionAndPhysicsIntegrity( MRRoomBoundaryMeshBuilder boundaryBuilder, GameObject optionalBackgroundPortalVisual = null, Vector3? optionalViewerEyeWorldPos = null, Vector3? optionalCrateSightlineFocusWorldPos = null, string optionalProofPngPath = null)`
   - `public static int CountForbiddenCrateComponents(GameObject root)`
   - `public bool CheckMRPortalThroughObjectBleed( GameObject foregroundObject, GameObject backgroundPortalVisual, Vector3 viewerEyeWorldPos, Vector3 sightlineFocusWorldPos, string objectLabel, string optionalProofPngPath = null)`

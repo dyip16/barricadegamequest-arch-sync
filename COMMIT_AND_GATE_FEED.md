@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T02:40:28-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `1a054b90b1962ec691ad24cf081ec12290799856`
+- **Generated:** `2026-12-29T08:25:09-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a56a089f096049859608b82ee50d46d4cc39176d`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -10,9 +10,33 @@
  M docs/chaos-regression-seeds.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/ProjectSettings/ProjectSettings.asset
+?? unity/Assets/_Project/Resources/Sprites.meta
+?? unity/Assets/_Project/Resources/Sprites/ComicHit_Biff.png.meta
+?? unity/Assets/_Project/Resources/Sprites/ComicHit_Pow.png.meta
+?? unity/Assets/_Project/Resources/Sprites/ComicHit_Wham.png.meta
+?? unity/Assets/_Project/Scripts/Gameplay/MRDevRangeTarget.cs.meta
+?? unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevRoom.cs.meta
+?? unity/Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.InGameQuickMenu.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a56a089` -- BL-246: Update Chaos obstacle batch cap (<= 3) for tall-box depth occluders & collapse space_variety_invariant preset suffixes
+- **Commit SHA:** `a56a089f096049859608b82ee50d46d4cc39176d`
+- **Timestamp:** `2026-12-29T08:24:56-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |  12 ++-
+ docs/MASTER_GDD.md                                 |   3 +-
+ docs/project-state.json                            |  25 ++++-
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  22 ++--
+ ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |  17 +--
+ ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs |  44 ++++++--
+ ...etupLobbyWanderCratesAnd6PSyncQAVerification.cs |   4 +-
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 115 +++++++++++++++++----
+ 8 files changed, 190 insertions(+), 52 deletions(-)
+```
 
 ### `1a054b9` -- BL-245: Chaos Audit Gemini Architect report, single-witness dedup & sunset MT naming after 244
 - **Commit SHA:** `1a054b90b1962ec691ad24cf081ec12290799856`
@@ -347,38 +371,5 @@
 ```text
  docs/project-state.json | 46 ++++++++++++++++++++++++++++++++++++++++++----
  1 file changed, 42 insertions(+), 4 deletions(-)
-```
-
-### `c882c9a` -- MT-231: Fix pistol grip ergonomics and harden weapon sub-mesh isolation
-- **Commit SHA:** `c882c9ac36fca25830f5b821e46699955249ce77`
-- **Timestamp:** `2026-12-27T23:14:13-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 194 ++++++-
- dashboard/index.html                               |   1 +
- dashboard/styles.css                               |  33 ++
- docs/MASTER_GDD.md                                 |  14 +-
- docs/project-state.json                            |  34 +-
- scripts/launchdashboard.bat                        |   2 +-
- scripts/start-dashboard.ps1                        | 550 +++++++++++++++++-
- scripts/sync_backlog_to_phases.py                  |   2 +
- scripts/verify-dashboard.ps1                       | 205 ++++++-
- .../Materials/Mat_UI_Controller_Quest3Touch.mat    |  21 +-
- .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |   2 +-
- ...8PlayerToolbeltsAndWeaponGripsQAVerification.cs |   2 +-
- ...1PistolGripAndSubMeshIsolationQAVerification.cs | 632 +++++++++++++++++++++
- ...olGripAndSubMeshIsolationQAVerification.cs.meta |   2 +
- .../Editor/WeaponDefinitionAssetGenerator.cs       |   4 +-
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |  53 +-
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         | 150 ++---
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab | 144 ++---
- .../Prefabs/Weapons/Weapon_Revolver.prefab         | 160 +++---
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab | 210 +++----
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  46 +-
- .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |   4 +-
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  21 +-
- .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    |  51 +-
- 24 files changed, 2116 insertions(+), 421 deletions(-)
 ```
 
