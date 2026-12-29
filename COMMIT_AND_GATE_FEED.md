@@ -1,11 +1,12 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T13:39:25-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `82b193966fa1ccaf4dcde0568c11872001e68f2b`
+- **Generated:** `2026-12-29T14:00:54-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `f8424a85119b2a7d90647142c48da970262aa70c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
@@ -16,6 +17,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `f8424a8` -- BL-264: Fix MR Dev Mode laser/title/quick-menu/pod entry, GDD Section 8 & v0.9.264 APK
+- **Commit SHA:** `f8424a85119b2a7d90647142c48da970262aa70c`
+- **Timestamp:** `2026-12-29T14:00:49-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |  11 +-
+ docs/project-state.json                            |  12 +--
+ .../ChaosGameplayBlindspotsAndUXScenarios.cs       | 114 +++++++++++++++++++--
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  68 ++++++++++--
+ .../MainGameplayMatchController.MRDevRoom.cs       |  11 ++
+ .../SessionLaunchGateController.InGameQuickMenu.cs |   8 ++
+ .../Gameplay/SessionLaunchGateController.cs        |   2 -
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  38 ++++++-
+ .../Scripts/XR/VRScreenshotCaptureController.cs    |  16 +++
+ 9 files changed, 242 insertions(+), 38 deletions(-)
+```
 
 ### `82b1939` -- BL-264: Floor-clamped climbs, zero furniture blast, red hit-blink, 1s hit-stop & v0.9.264 APK
 - **Commit SHA:** `82b193966fa1ccaf4dcde0568c11872001e68f2b`
@@ -385,30 +404,5 @@
  .../_Project/Scripts/XR/VRHandPoseBlender.cs       | 39 ++++++++++++++---
  .../_Project/Scripts/XR/VRWeaponGripProfile.cs     |  6 +--
  46 files changed, 318 insertions(+), 202 deletions(-)
-```
-
-### `b6f6f3e` -- BL-248: Static scene-mesh occlusion, native OpenXR floor host lock & invisible furniture blockers
-- **Commit SHA:** `b6f6f3ed6e7b45d6383679dd3e6a417eef329176`
-- **Timestamp:** `2026-12-29T09:36:33-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   5 +-
- docs/project-state.json                            |  86 ++++-
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  16 +-
- ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |  18 +-
- ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs |  72 ++--
- ...etupLobbyWanderCratesAnd6PSyncQAVerification.cs |   2 +-
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |   3 +
- .../_Project/Editor/QuestProjectConfigurator.cs    |  69 ++--
- unity/Assets/_Project/Scenes/MainGameplay.unity    |   2 +-
- .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 146 +++----
- .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |   4 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |   8 +-
- .../XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs  |  97 +++++
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 153 ++------
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 419 +++++++++++++++++----
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 287 ++++++++------
- 16 files changed, 889 insertions(+), 498 deletions(-)
 ```
 

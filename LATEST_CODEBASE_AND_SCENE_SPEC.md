@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `82b193966fa1ccaf4dcde0568c11872001e68f2b`
-> - **Generated Timestamp:** `2026-12-29T13:39:25-05:00`
+> - **Parent Private Commit:** `f8424a85119b2a7d90647142c48da970262aa70c`
+> - **Generated Timestamp:** `2026-12-29T14:00:54-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -385,7 +385,7 @@ EditorBuildSettings:
 | `AndroidMRCameramanController` | `XR` | `AntiNauseaSpectatorCamera` | _(root/entry)_ | _(local)_ | _(indirect/Chaos)_ |
 | `AntiNauseaSpectatorCamera` | `XR` | _(leaf)_ | `AndroidMRCameramanController`, `LobbySettingsPopupMenu`; Builders: `MainGameplaySceneBuilder` | _(local)_ | _(indirect/Chaos)_ |
 | `CoLocatedPlayerRig` | `XR` | `ComicAudioManager`, `CrossPlatformVRInput`, `GameTunablesConfig`, `PinataHallucinationManager`, `PlayerFireStatus`, `PlayerHealthAndRevive`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRHandPoseBlender`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WaveManager`, `WeaponDefinitionSO` | `AudioOcclusionProbe`, `BonusObjectiveManager`, `CrossPlatformVRInput`, `DevRoomVRPointerInteractor`, `GameOverLeaderboardUI`, `LobbyFloatingPodManager`, `LobbyMirrorCalibrationStation`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MainGameplayMatchController.WaveEntrywayRamp`, `MatchPlayerStatsTracker`, `PerPlayerPopUpShopStation`, `PlayerHealthAndRevive`, `PopUpShopEconomy`, `SessionLaunchGateController`, `SessionLaunchGateController.UnalignedJoinerHud`, `StaticRegistryResetter`, `SurfaceDecalManager`, `VRHandGrabber`, `VRHandPoseBlender`, `VRLeftHandHealthRingHUD`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `VirtualFurnitureSpawner`, `ZTokenCoinDrop`, `ZombieBreachAndLimbAI`, `ZombieEyeGazeTracker`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder`, `XROriginSceneHelper` | `XROrigin`, `NGONetworkLifecycle` | `MT-17`, `MT-59`, `MT-85`, `MT-123`, `MT-125`, `MT-128`, `MT-131`, `MT-156`, `MT-163`, `MT-176`, `MT-180`, `MT-182`, `MT-187`, `MT-188`, `MT-192`, `MT-194`, `MT-205`, `MT-223`, `MT-227`, `MT-231`, `Batch-1`, `Hardening-BQAV`, `Hardening-DQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
-| `CrossPlatformVRInput` | `XR` | `CoLocatedPlayerRig`, `VRHapticsManager` | `BonusObjectiveManager`, `CoLocatedPlayerRig`, `DevRoomPedestalSoundButton`, `DevRoomVRPointerInteractor`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `VRDevRoomTeleporter`, `VRHandGrabber`, `VRHandPoseBlender`, `VRScreenshotCaptureController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder`, `XROriginSceneHelper` | `BeforeRenderPose`, `TrackedPoseOrXRNode` | `MT-14`, `MT-17`, `MT-23`, `MT-36`, `MT-43`, `MT-49`, `MT-117`, `MT-131`, `MT-133`, `MT-149`, `MT-150`, `MT-154`, `MT-162`, `MT-166`, `MT-176`, `MT-181`, `MT-182`, `MT-185`, `MT-187`, `MT-188`, `MT-189`, `MT-191`, `MT-194`, `MT-196`, `MT-205`, `MT-223`, `MT-227`, `Hardening-AQAV`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
+| `CrossPlatformVRInput` | `XR` | `CoLocatedPlayerRig`, `VRHapticsManager` | `BonusObjectiveManager`, `CoLocatedPlayerRig`, `DevRoomPedestalSoundButton`, `DevRoomVRPointerInteractor`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `VRDevRoomTeleporter`, `VRHandGrabber`, `VRHandPoseBlender`, `VRScreenshotCaptureController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder`, `XROriginSceneHelper` | `BeforeRenderPose`, `TrackedPoseOrXRNode` | `MT-14`, `MT-17`, `MT-23`, `MT-36`, `MT-43`, `MT-49`, `MT-117`, `MT-131`, `MT-133`, `MT-149`, `MT-150`, `MT-154`, `MT-162`, `MT-166`, `MT-176`, `MT-181`, `MT-182`, `MT-185`, `MT-187`, `MT-188`, `MT-189`, `MT-191`, `MT-194`, `MT-196`, `MT-205`, `MT-223`, `MT-227`, `Hardening-AQAV`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `DevRoomVRPointerInteractor` | `XR` | `CoLocatedPlayerRig`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DevRoomWorldButton`, `MRNativeSpaceSetupController`, `MultiHandPhysicsGrab`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `WaveManager`, `World3DPushButton` | `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `VRHandGrabber`; Builders: `ChaosGameplayBlindspotsAndUXScenarios`, `XROriginSceneHelper` | `XROrigin`, `PointerBeam(LineRenderer)`, `PhysicsQueriesOrLayers` | `MT-117`, `MT-131`, `MT-133`, `MT-149`, `MT-150`, `MT-154`, `MT-176`, `MT-185`, `MT-187`, `MT-188` |
 | `DevRoomWorldButton` | `XR` | `ComicAudioManager`, `VRHandGrabber`, `World3DPushButton` | `DesktopFpsSimulator`, `DevRoomCosmeticsMirror`, `DevRoomFloatingPanel`, `DevRoomPedestalSoundButton`, `DevRoomUsableShopStation`, `DevRoomVRPointerInteractor`, `HeadClipFadeBlocker`, `LobbyInteractivePanelsController`, `MainGameplayMatchController`, `World3DPushButton`; Builders: `DevRoomSceneBuilder` | _(local)_ | `MT-21` |
 | `HeadClipFadeBlocker` | `XR` | `ComicAudioManager`, `DevRoomWorldButton`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `NailableObject`, `PlayspaceModeManager`, `SessionLaunchGateController`, `VRStereoScreenOverlay`, `WaveManager`, `World3DPushButton` | `DesktopFpsSimulator`, `LobbyInteractivePanelsController`; Builders: `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers` | `MT-132`, `MT-133`, `MT-166`, `MT-207` |
@@ -674,10 +674,10 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static SoakExecutionSummary ExecuteConsecutiveWaveMatchSoak( ChaosCategoryKind reportingCategory, int baseSeed, int consecutiveMatches = 1, int maxWavePerMatch = 8, ChaosArtifactWatchdog watchdog = null, Func<bool> shouldAbort = null)`
 
-#### `Assets/_Project/Editor/ChaosGameplayBlindspotsAndUXScenarios.cs` (1518 lines)
+#### `Assets/_Project/Editor/ChaosGameplayBlindspotsAndUXScenarios.cs` (1614 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
-- **Outbound Runtime Dependencies (`31`):** `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `ChaosAuditContracts`, `ComicAudioManager`, `DevRoomVRPointerInteractor`, `DualModeVFXManager`, `FireExtinguisherTool`, `FlammableSurface`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRDevRangeTarget`, `NailableObject`, `PlayerFireStatus`, `PlayerHealthAndRevive`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PortalEntryAnchor`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `StaticRegistryResetter`, `VIPRadioInteractiveTuner`, `VRHandPoseBlender`, `VRHapticsManager`, `VRWeaponInstance`, `WaveManager`, `WeaponDefinitionSO`, `World3DPushButton`, `ZTokenCoinDrop`, `ZTokenStoreController`
+- **Outbound Runtime Dependencies (`32`):** `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `ChaosAuditContracts`, `ComicAudioManager`, `CrossPlatformVRInput`, `DevRoomVRPointerInteractor`, `DualModeVFXManager`, `FireExtinguisherTool`, `FlammableSurface`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRDevRangeTarget`, `NailableObject`, `PlayerFireStatus`, `PlayerHealthAndRevive`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PortalEntryAnchor`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `StaticRegistryResetter`, `VIPRadioInteractiveTuner`, `VRHandPoseBlender`, `VRHapticsManager`, `VRWeaponInstance`, `WaveManager`, `WeaponDefinitionSO`, `World3DPushButton`, `ZTokenCoinDrop`, `ZTokenStoreController`
 - **Outbound Editor/QA Dependencies (`1`):** `ChaosPlayspaceAndNetworkScenarios`
 - **Singletons Accessed:** `BindingFlags.Instance`, `DualModeVFXManager.Instance`
 - **Events Subscribed (`+=` / `-=`):** `BonusObjectiveManager.OnObjectiveEnded`
@@ -5180,7 +5180,7 @@ EditorBuildSettings:
   - `public void RefreshDisplay(LeaderboardDatabase db)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (5160 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyFloatingPodManager.cs` (5208 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`29`):** `BGMusicManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `DualModeVFXManager`, `LobbyHubManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `LobbySettingsPopupMenu`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRPortalFrameMaterialCatalog`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRHandGrabber`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `WaveManager`, `World3DPushButton`, `ZTokenStoreController`
@@ -5271,6 +5271,9 @@ EditorBuildSettings:
   - `public World3DPushButton GetPodRescanSpaceButton(ulong clientId)`
   - `public World3DPushButton GetPodMainMenuButton(ulong clientId)`
   - `public World3DPushButton GetHostGroupFistBumpSyncButton(ulong clientId = 0UL)`
+  - `public World3DPushButton GetHostDevRoomButton(ulong clientId = 0UL)`
+  - `public void RefreshHostPodDevRoomButtonVisibility()`
+  - `public bool TriggerEnterMRDevRoomFromHostPod()`
   - `public string GetHostPodLanStatusText(ulong clientId = 0UL)`
   - `public void RefreshHostPodLanStatusLabel()`
   - `public bool TriggerGroupFistBumpSyncFromHostPod()`
@@ -5607,13 +5610,13 @@ EditorBuildSettings:
   - `public GameObject SpawnZombieArchetypeAt(int wave, ZombieArchetype archetype, GameObject prefab, AnimationClip[] clips, Vector3 spawnPos, Quaternion rot)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevRoom.cs` (2096 lines)
+#### `Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevRoom.cs` (2107 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`30`):** `ComicAudioManager`, `DarkOakPlankFrameBuilder`, `DualModeVFXManager`, `FireExtinguisherTool`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyMirrorCalibrationStation`, `LoosePartCapManager`, `MRDevRangeTarget`, `MRRoomLayoutNetworkSync`, `MultiHandPhysicsGrab`, `NailableObject`, `PerPlayerPopUpShopStation`, `PlayerHealthAndRevive`, `PlayerProfilePersistence`, `PortalArchitecturalFrameBuilder`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRHandPoseBlender`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `VirtualFurnitureSpawner`, `WeaponDefinitionSO`, `World3DPushButton`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`
 - **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
 - **Covered By QA Gates (`0`):** `(indirect / Chaos Suite)`
-- **Singletons Accessed:** `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `LobbyFloatingPodManager.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `PerPlayerPopUpShopStation.Instance`, `PlayerProfilePersistence.Instance`, `QuestPerformanceProfilerHUD.Instance`
+- **Singletons Accessed:** `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `LobbyFloatingPodManager.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `PerPlayerPopUpShopStation.Instance`, `PlayerProfilePersistence.Instance`, `QuestPerformanceProfilerHUD.Instance`, `RoomProfilePersistence.Instance`
 - **Events Subscribed (`+=` / `-=`):** `LobbyMirrorCalibrationStation.OnMirrorOnlyMeshesVisibilityChanged`
 - **Types:**
   - `public partial class MainGameplayMatchController`
@@ -5622,6 +5625,7 @@ EditorBuildSettings:
   - `MainGameplayMatchController.private enum DevZombieSelection { Watercooler = 0, Tracksuit = 1, Brutee = 2, Pinata = 3, Squirts = 4, RandomMix = 5 }`
 - **Public / Serialized Fields & Properties:**
   - `public static bool IsMRDevRoomActive { get; private set; }`
+  - `public Transform MRDevRoomRootTransform { get; }`
   - `public Vector3 worldPosition`
   - `public Vector3 inwardNormal`
   - `public Quaternion uiFrontRotation`
@@ -6589,7 +6593,7 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (3937 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (3935 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`30`):** `ArcadeLeaderboardManager`, `BonusObjectiveManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `EnvironmentAcousticsController`, `Fredoka3DMeshText`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `World3DPushButton`
@@ -6772,7 +6776,7 @@ EditorBuildSettings:
   - `internal static List<string> BuildOrderedProfileChipList(PlayerProfilePersistence persist, string activeName, int maxChips)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `OnEnable`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.InGameQuickMenu.cs` (1155 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.InGameQuickMenu.cs` (1163 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`21`):** `BGMusicManager`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `Fredoka3DMeshText`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyHubManager`, `LobbySettingsPopupMenu`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `PlayerProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `VRHandGrabber`, `VRHapticsManager`, `VRScreenshotCaptureController`, `VRWaistToolbeltHolsterSystem`, `WaveManager`, `World3DPushButton`
@@ -6793,6 +6797,7 @@ EditorBuildSettings:
   - `public void ToggleInGameQuickMenu()`
   - `public void OpenInGameQuickMenu()`
   - `public void CloseInGameQuickMenu(bool restoreTimeScale = false)`
+- **Lifecycle Hooks Implemented:** `LateUpdate`
 
 #### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.UnalignedJoinerHud.cs` (778 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
@@ -8748,7 +8753,7 @@ EditorBuildSettings:
 - **Key Imports:** `UnityEngine.XR`, `UnityEngine.XR.Hands`
 - **Outbound Runtime Dependencies (`2`):** `CoLocatedPlayerRig`, `VRHapticsManager`
 - **Inbound Runtime Callers (`15`):** `BonusObjectiveManager`, `CoLocatedPlayerRig`, `DevRoomPedestalSoundButton`, `DevRoomVRPointerInteractor`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `VRDevRoomTeleporter`, `VRHandGrabber`, `VRHandPoseBlender`, `VRScreenshotCaptureController`
-- **Referenced By Editor Builders/Tools (`6`):** `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder`, `XROriginSceneHelper`
+- **Referenced By Editor Builders/Tools (`7`):** `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder`, `XROriginSceneHelper`
 - **Covered By QA Gates (`31`):** `MT-14`, `MT-17`, `MT-23`, `MT-36`, `MT-43`, `MT-49`, `MT-117`, `MT-131`, `MT-133`, `MT-149`, `MT-150`, `MT-154`, `MT-162`, `MT-166`, `MT-176`, `MT-181`, `MT-182`, `MT-185`, `MT-187`, `MT-188`, `MT-189`, `MT-191`, `MT-194`, `MT-196`, `MT-205`, `MT-223`, `MT-227`, `Hardening-AQAV`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV`
 - **Events Subscribed (`+=` / `-=`):** `Application.onBeforeRender`
 - **Shared-State & Engine Touchpoints:** `BeforeRenderPose`, `TrackedPoseOrXRNode`
@@ -8848,14 +8853,14 @@ EditorBuildSettings:
   - `public float GetNormalizedFingerCurl(int fingerIndex)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (716 lines)
+#### `Assets/_Project/Scripts/XR/DevRoomVRPointerInteractor.cs` (750 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.UI`
 - **Outbound Runtime Dependencies (`11`):** `CoLocatedPlayerRig`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DevRoomWorldButton`, `MRNativeSpaceSetupController`, `MultiHandPhysicsGrab`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `WaveManager`, `World3DPushButton`
 - **Inbound Runtime Callers (`3`):** `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `VRHandGrabber`
 - **Referenced By Editor Builders/Tools (`2`):** `ChaosGameplayBlindspotsAndUXScenarios`, `XROriginSceneHelper`
 - **Covered By QA Gates (`10`):** `MT-117`, `MT-131`, `MT-133`, `MT-149`, `MT-150`, `MT-154`, `MT-176`, `MT-185`, `MT-187`, `MT-188`
-- **Singletons Accessed:** `MRNativeSpaceSetupController.Instance`, `SessionLaunchGateController.Instance`, `WaveManager.Instance`
+- **Singletons Accessed:** `MRNativeSpaceSetupController.Instance`, `MainGameplayMatchController.Instance`, `SessionLaunchGateController.Instance`, `WaveManager.Instance`
 - **Shared-State & Engine Touchpoints:** `XROrigin`, `PointerBeam(LineRenderer)`, `PhysicsQueriesOrLayers`
 - **Types:**
   - `public class DevRoomVRPointerInteractor : MonoBehaviour`
@@ -10450,7 +10455,7 @@ EditorBuildSettings:
   - `public void UpdateRingAppearance(float fill01)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/VRScreenshotCaptureController.cs` (530 lines)
+#### `Assets/_Project/Scripts/XR/VRScreenshotCaptureController.cs` (546 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
 - **Outbound Runtime Dependencies (`3`):** `ComicAudioManager`, `CrossPlatformVRInput`, `VRHapticsManager`
@@ -10490,6 +10495,7 @@ EditorBuildSettings:
   - `public void ResolveReferencesIfNeeded()`
   - `public bool IsOnCooldown(float nowUnscaled)`
   - `public void ResetRuntimeStateForTests()`
+  - `public void ClearMenuBugChordState()`
   - `public bool EvaluateInputTick( float deltaTime, float nowUnscaled, bool desktopF12Pressed = false, bool synchronousCapture = false, string overrideOutputPath = null)`
   - `public bool TriggerMenuBugBookmarkChord(float nowUnscaled, bool synchronousCapture = false, string overrideOutputPath = null)`
   - `public static string ResolveScreenshotDirectory()`
