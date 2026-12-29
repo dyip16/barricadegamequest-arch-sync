@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T17:43:33-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `be8352883590e83b4ad3d504866937300762c6ba`
+- **Generated:** `2026-12-29T17:55:39-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `28a999fe1c163fb779ce9ee4025209f37ffcd292`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -17,6 +17,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `28a999f` -- BL-267: Cap Chaos Audit retention to 2 runs (latest + 1 back) & add Clear Chaos Runs button
+- **Commit SHA:** `28a999fe1c163fb779ce9ee4025209f37ffcd292`
+- **Timestamp:** `2026-12-29T17:55:35-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |  38 +++++
+ dashboard/index.html                               |   3 +-
+ docs/MASTER_GDD.md                                 |   5 +-
+ docs/project-state.json                            |  21 ++-
+ scripts/start-dashboard.ps1                        | 174 +++++++++++++++++++--
+ scripts/verify-dashboard.ps1                       |  47 +++++-
+ .../MT138ChaosCoreAndWatchdogQAVerification.cs     |  21 +--
+ ...MT144ChaosAuditStudioDashboardQAVerification.cs |   8 +-
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       |  32 +++-
+ 9 files changed, 308 insertions(+), 41 deletions(-)
+```
 
 ### `be83528` -- BL-266: Fix Origin-Reset Fallback, Nail/Belt/FF Parity, Seed 420955 & v0.9.266 APK
 - **Commit SHA:** `be8352883590e83b4ad3d504866937300762c6ba`
@@ -349,22 +367,5 @@
  docs/project-state.json                            |   10 +-
  .../ChaosGameplayBlindspotsAndUXScenarios.cs       | 1361 ++++++++++++++++++++
  4 files changed, 1398 insertions(+), 7 deletions(-)
-```
-
-### `a873ece` -- BL-251: Dashboard v2.0 4-tab consolidation, outdated-table purge & dynamic search/filter UX
-- **Commit SHA:** `a873ece36df8492d0a631f76bba30668e2953a75`
-- **Timestamp:** `2026-12-29T10:04:55-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |  812 ++---
- dashboard/index.html                               | 1620 ++++-----
- dashboard/styles.css                               |  477 ++-
- docs/MASTER_GDD.md                                 |   10 +-
- docs/project-state.json                            | 3652 +-------------------
- scripts/sync_backlog_to_phases.py                  |    7 +-
- scripts/verify-dashboard.ps1                       |   16 +
- .../MT171DashboardPureMRCleanupQAVerification.cs   |    4 +-
- 8 files changed, 1515 insertions(+), 5083 deletions(-)
 ```
 

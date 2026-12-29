@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `be8352883590e83b4ad3d504866937300762c6ba`
-> - **Generated Timestamp:** `2026-12-29T17:43:33-05:00`
+> - **Parent Private Commit:** `28a999fe1c163fb779ce9ee4025209f37ffcd292`
+> - **Generated Timestamp:** `2026-12-29T17:55:39-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -1361,7 +1361,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-134 (Quest Room Scan & Native Mesh Import)")] public static void RunQAGateMT134()`
 
-#### `Assets/_Project/Editor/MT138ChaosCoreAndWatchdogQAVerification.cs` (244 lines)
+#### `Assets/_Project/Editor/MT138ChaosCoreAndWatchdogQAVerification.cs` (245 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Testing`
 - **QA Gate IDs Defined:** `MT-138`
@@ -7714,7 +7714,7 @@ EditorBuildSettings:
   - `public bool ApplySharedQuestMeshChunkLocal( int meshSessionId, ushort chunkIndex, ushort totalChunks, int totalBytes, byte[] chunkData, bool treatAsRemoteJoiner = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (2217 lines)
+#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (2233 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`5`):** `ChaosAuditContracts`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `WindowSafetyZone`
@@ -7728,7 +7728,7 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public const int ScreenshotWidth = 1920`
   - `public const int ScreenshotHeight = 1080`
-  - `public const int MaxRetainedRuns = 3`
+  - `public const int MaxRetainedRuns = 2`
   - `public const float MetersToFeet = 3.28084f`
   - `public const float MetersToInches = 39.3701f`
   - `public const float MaxMagentaPixelFraction = 0.0005f`
@@ -7790,7 +7790,7 @@ EditorBuildSettings:
   - `public ChaosFindingRecord RecordFinding( string signatureKey, string severity, ChaosCategoryKind category, string scenarioId, string title, string details, string imperialTelemetry, string suspectedScript, Vector3 worldFocusPoint, bool captureWitnessPng = true, string preCapturedRelPath = null, string failingAssertion = null, string targetSymbolsHint = null, string recommendedModel = null, string customDiagnosticNotes = null, Vector3? customWitnessCameraPos = null)`
   - `public void WriteStatusHeartbeat( string state, float elapsedSeconds, float totalSeconds, string activeCategory, int completedCategories, int totalCategories, string message, bool aborted = false)`
   - `public string FinalizeRunReport(float elapsedSeconds, bool abortedEarly = false)`
-  - `public static int PruneOldRunDirectories(string auditsRootDir = null, int maxKeep = MaxRetainedRuns)`
+  - `public static int PruneOldRunDirectories(string auditsRootDir = null, int maxKeep = MaxRetainedRuns, string protectedRunDirPath = null)`
   - `public void Dispose()`
 
 #### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.DiagnosticsAndVault.cs` (575 lines)
