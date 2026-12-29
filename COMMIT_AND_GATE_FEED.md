@@ -1,12 +1,11 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T10:05:00-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a873ece36df8492d0a631f76bba30668e2953a75`
+- **Generated:** `2026-12-29T10:12:15-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `99e070b355acbe9236d59345dbd06f0e41391517`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/ProjectSettings/ProjectSettings.asset
@@ -20,6 +19,19 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `99e070b` -- BL-247: Close all 6 Chaos gameplay blindspots across 4 auto-discovered scenario modules
+- **Commit SHA:** `99e070b355acbe9236d59345dbd06f0e41391517`
+- **Timestamp:** `2026-12-29T10:12:11-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |    4 +-
+ docs/chaos-catalog.json                            |   30 +-
+ docs/project-state.json                            |   10 +-
+ .../ChaosGameplayBlindspotsAndUXScenarios.cs       | 1361 ++++++++++++++++++++
+ 4 files changed, 1398 insertions(+), 7 deletions(-)
+```
 
 ### `a873ece` -- BL-251: Dashboard v2.0 4-tab consolidation, outdated-table purge & dynamic search/filter UX
 - **Commit SHA:** `a873ece36df8492d0a631f76bba30668e2953a75`
@@ -381,15 +393,5 @@
  docs/chaos-regression-seeds.json | 26 ++++++++++++++++++++++++--
  docs/project-state.json          | 25 ++++++++++++++++++++++---
  3 files changed, 47 insertions(+), 6 deletions(-)
-```
-
-### `277c15f` -- chore(backlog): seed bl-235 (MT-235) boot floor-gear & SOLO PLAY hang hotfix
-- **Commit SHA:** `277c15f0d666638bccc4bab7e40b831136231f06`
-- **Timestamp:** `2026-12-28T11:01:36-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 27 +++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
 ```
 
