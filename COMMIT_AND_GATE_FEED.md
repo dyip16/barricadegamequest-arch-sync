@@ -1,17 +1,51 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T13:15:45-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `439357b13114a5a34a974e3c0843e5f192968955`
+- **Generated:** `2026-12-29T13:39:04-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `82b193966fa1ccaf4dcde0568c11872001e68f2b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-regression-seeds.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M unity/ProjectSettings/ProjectSettings.asset
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
+ M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `82b1939` -- BL-264: Floor-clamped climbs, zero furniture blast, red hit-blink, 1s hit-stop & v0.9.264 APK
+- **Commit SHA:** `82b193966fa1ccaf4dcde0568c11872001e68f2b`
+- **Timestamp:** `2026-12-29T13:38:58-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |  12 +-
+ docs/MASTER_GDD.md                                 |   6 +-
+ docs/project-state.json                            |  12 +-
+ .../_Project/Editor/DashboardTunableWatcher.cs     |   8 +-
+ ...GroundAccelTurnBoostAndHitStopQAVerification.cs |  68 ++++----
+ ...oopLimpCrawlAndChaosKinematicsQAVerification.cs |  15 +-
+ .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |  33 +++-
+ .../_Project/Scripts/AI/SquirtsWornFaceProxy.cs    |  56 ++++++
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  90 +++++++---
+ .../Scripts/AI/ZombiePhysicalHitController.cs      | 191 +++++++++++++++++----
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   | 139 ++++++++++++++-
+ .../_Project/Scripts/Core/GameTunablesConfig.cs    |   4 +-
+ .../Scripts/Gameplay/ModularBreakableFurniture.cs  |  15 ++
+ .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       |   7 +-
+ .../_Project/Scripts/Gameplay/NailableObject.cs    |   5 +
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 142 +++++++++++----
+ .../ChaosArtifactWatchdog.ZombieKinematics.cs      |   3 +
+ .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  25 +++
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   4 +-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |   2 +-
+ unity/ProjectSettings/ProjectSettings.asset        |   4 +-
+ 21 files changed, 676 insertions(+), 165 deletions(-)
+```
 
 ### `439357b` -- BL-263: Compact Screen-0 menu, -70 deg sync wing & two-hand bouncy Squirts
 - **Commit SHA:** `439357b13114a5a34a974e3c0843e5f192968955`
@@ -376,15 +410,5 @@
  .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 419 +++++++++++++++++----
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 287 ++++++++------
  16 files changed, 889 insertions(+), 498 deletions(-)
-```
-
-### `212e923` -- docs(gdd): update Section 9.1 Rule 5 with lean BL seeding & prompt protocol
-- **Commit SHA:** `212e923843e67f12c534d9c36aeb50938cc04641`
-- **Timestamp:** `2026-12-29T08:54:38-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
