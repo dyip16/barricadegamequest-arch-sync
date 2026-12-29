@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T12:24:34-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b188b567a3584c85b733164073622c83fc5ed485`
+- **Generated:** `2026-12-29T12:35:09-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `6f275983556dc322612cba9bd6d4fcded2a00a0b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,27 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `6f27598` -- BL-262: Clear-floor furniture spawn, visible zombies & 72 FPS Wave 1 APK (v0.9.262)
+- **Commit SHA:** `6f275983556dc322612cba9bd6d4fcded2a00a0b`
+- **Timestamp:** `2026-12-29T12:35:05-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            | 19474 +++++++++----------
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |    58 +-
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   127 +-
+ .../_Project/Scripts/Audio/ComicAudioManager.cs    |    25 +
+ ...MainGameplayMatchController.WaveEntrywayRamp.cs |    47 +
+ .../Gameplay/MainGameplayMatchController.cs        |    38 +-
+ .../Scripts/Gameplay/ModularBreakableFurniture.cs  |    25 +
+ .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    |   296 +-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   110 +-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |     3 +-
+ .../Scripts/XR/XRRefreshRatePhysicsSync.cs         |    19 +-
+ 12 files changed, 10286 insertions(+), 9937 deletions(-)
+```
 
 ### `b188b56` -- BL-261: Fix Screen-0 9 FPS ARMesh lag, tactical reload & exterior flashlight grip
 - **Commit SHA:** `b188b567a3584c85b733164073622c83fc5ed485`
@@ -360,22 +381,5 @@
  .../Scripts/Gameplay/MainGameplayMatchController.MRDevRoom.cs         | 2 +-
  .../Scripts/Gameplay/SessionLaunchGateController.InGameQuickMenu.cs   | 3 ++-
  3 files changed, 5 insertions(+), 4 deletions(-)
-```
-
-### `a56a089` -- BL-246: Update Chaos obstacle batch cap (<= 3) for tall-box depth occluders & collapse space_variety_invariant preset suffixes
-- **Commit SHA:** `a56a089f096049859608b82ee50d46d4cc39176d`
-- **Timestamp:** `2026-12-29T08:24:56-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |  12 ++-
- docs/MASTER_GDD.md                                 |   3 +-
- docs/project-state.json                            |  25 ++++-
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  22 ++--
- ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |  17 +--
- ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs |  44 ++++++--
- ...etupLobbyWanderCratesAnd6PSyncQAVerification.cs |   4 +-
- .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 115 +++++++++++++++++----
- 8 files changed, 190 insertions(+), 52 deletions(-)
 ```
 
