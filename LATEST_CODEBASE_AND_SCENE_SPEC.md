@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `bb584b46534726bf8d790fc1f64bc8bf78bacda7`
-> - **Generated Timestamp:** `2026-12-29T02:02:39-05:00`
+> - **Parent Private Commit:** `9448b792bc8c7905235c861ee703f876d669ca29`
+> - **Generated Timestamp:** `2026-12-29T02:06:56-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -4627,7 +4627,7 @@ EditorBuildSettings:
   - `public void ForceInstantDetachVisuals(Vector3 hitPoint)`
   - `public void MarkDetached()`
 
-#### `Assets/_Project/Scripts/Gameplay/DualModeVFXManager.cs` (465 lines)
+#### `Assets/_Project/Scripts/Gameplay/DualModeVFXManager.cs` (660 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Outbound Runtime Dependencies (`3`):** `RuntimeMaterialCache`, `VFXAndEntityPoolManager`, `WaveManager`
@@ -4640,12 +4640,18 @@ EditorBuildSettings:
   - `public class DualModeVFXManager : MonoBehaviour`
   - `DualModeVFXManager.private struct ActiveFlashQuad`
 - **Public / Serialized Fields & Properties:**
-  - `public const float ImpactFlashDurationSeconds = 0.07f`
+  - `public const float ImpactFlashDurationSeconds = 0.29f`
   - `public static DualModeVFXManager Instance { get; private set; }`
   - `[Header("Quest 3 Particle Budget (synced to VFXAndEntityPoolManager)")] public int maxConcurrentVfxInstances = 24`
   - `public int ActiveGreenHitFlashCount { get; }`
   - `public int TotalGreenHitSprayCount { get; private set; }`
   - `public GameObject go`
+  - `public Renderer renderer`
+  - `public Vector3 basePosition`
+  - `public Vector3 baseScale`
+  - `public Vector3 fallbackNormal`
+  - `public float rollDegrees`
+  - `public float spawnTime`
   - `public float returnAtTime`
 - **Public / Protected / Internal Methods:**
   - `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] public static void ResetStaticState()`

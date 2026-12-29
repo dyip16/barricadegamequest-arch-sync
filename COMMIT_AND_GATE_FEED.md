@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T02:02:39-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `bb584b46534726bf8d790fc1f64bc8bf78bacda7`
+- **Generated:** `2026-12-29T02:06:56-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `9448b792bc8c7905235c861ee703f876d669ca29`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `9448b79` -- MT-241 (bl-241): Replace green zombie hit particle spray with pooled comic POW!/BIFF!/WHAM! hit markers
+- **Commit SHA:** `9448b792bc8c7905235c861ee703f876d669ca29`
+- **Timestamp:** `2026-12-29T02:06:51-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/generate_comic_hit_markers.py          | 541 +++++++++++++++++++++
+ docs/MASTER_GDD.md                                 |   6 +-
+ docs/project-state.json                            |   9 +-
+ .../_Project/Resources/Sprites/ComicHit_Biff.png   |   3 +
+ .../_Project/Resources/Sprites/ComicHit_Pow.png    |   3 +
+ .../_Project/Resources/Sprites/ComicHit_Wham.png   |   3 +
+ .../Scripts/Gameplay/DualModeVFXManager.cs         | 325 ++++++++++---
+ 7 files changed, 819 insertions(+), 71 deletions(-)
+```
 
 ### `bb584b4` -- MT-240 (bl-240): Remove Watercooler blue halo, automate 0.9.MaxDoneBL versioning, auto-clear orphan UnityLockfile, enforce full-method C# scope reads
 - **Commit SHA:** `bb584b46534726bf8d790fc1f64bc8bf78bacda7`
@@ -338,15 +354,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 189 +++++-
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 508 ++++++++++++----
  9 files changed, 1616 insertions(+), 192 deletions(-)
-```
-
-### `cc7960b` -- chore(backlog): seed bl-228 (MT-228) ticket
-- **Commit SHA:** `cc7960b0e1cda2153bd7b3b8381af86617aedb9e`
-- **Timestamp:** `2026-12-27T22:27:27-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
 ```
 
