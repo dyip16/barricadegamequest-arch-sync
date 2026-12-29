@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `c96b296a4bf8dfdfae9d72d8ce464a9eb528d689`
-> - **Generated Timestamp:** `2026-12-29T00:59:42-05:00`
+> - **Parent Private Commit:** `bb584b46534726bf8d790fc1f64bc8bf78bacda7`
+> - **Generated Timestamp:** `2026-12-29T02:02:21-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -832,7 +832,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Reimport All Blender Models", false, 21)] public static void ReimportAllModels()`
 
-#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (1068 lines)
+#### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (1106 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`
 - **QA Gate IDs Defined:** `MT-130`
@@ -3558,7 +3558,7 @@ EditorBuildSettings:
   - `public void Initialize(ZombiePhysicalHitController controller, HitZoneKind kind, LimbSlot limb, int boneIndex)`
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, out string feedback)`
 
-#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (3051 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (3041 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`13`):** `ComicAudioManager`, `DualModeVFXManager`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal`
@@ -4289,7 +4289,7 @@ EditorBuildSettings:
   - `public void ToggleOverlay()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `Update`, `OnGUI`
 
-#### `Assets/_Project/Scripts/Core/RuntimeMaterialCache.cs` (924 lines)
+#### `Assets/_Project/Scripts/Core/RuntimeMaterialCache.cs` (927 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Imports:** `System`, `System.Collections.Generic`, `UnityEngine`
 - **Outbound Runtime Dependencies (`1`):** `MRPortalFrameMaterialCatalog`

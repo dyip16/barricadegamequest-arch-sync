@@ -1,18 +1,36 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T00:59:42-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c96b296a4bf8dfdfae9d72d8ce464a9eb528d689`
+- **Generated:** `2026-12-29T02:02:21-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `bb584b46534726bf8d790fc1f64bc8bf78bacda7`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
- M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `bb584b4` -- MT-240 (bl-240): Remove Watercooler blue halo, automate 0.9.MaxDoneBL versioning, auto-clear orphan UnityLockfile, enforce full-method C# scope reads
+- **Commit SHA:** `bb584b46534726bf8d790fc1f64bc8bf78bacda7`
+- **Timestamp:** `2026-12-29T02:02:06-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |     6 +-
+ docs/MASTER_GDD.md                                 |    12 +-
+ docs/project-state.json                            | 26071 +++++++++----------
+ scripts/start-dashboard.ps1                        |   162 +-
+ scripts/sync-gemini-spec.ps1                       |    31 +-
+ scripts/verify-dashboard.ps1                       |    36 +-
+ .../_Project/Editor/DashboardTunableWatcher.cs     |    42 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |    46 +-
+ .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    21 +-
+ 9 files changed, 13286 insertions(+), 13141 deletions(-)
+```
 
 ### `c96b296` -- MT-239 hotfix: fix duplicate local variable 'persistence' (CS0128) in TryHotRefreshLiveScannedObstacles
 - **Commit SHA:** `c96b296a4bf8dfdfae9d72d8ce464a9eb528d689`
@@ -330,15 +348,5 @@
 ```text
  docs/project-state.json | 21 ++++++++++++++++++++-
  1 file changed, 20 insertions(+), 1 deletion(-)
-```
-
-### `6030535` -- chore(backlog): seed bl-227 authoritative implementation prompt
-- **Commit SHA:** `6030535edcafcf0da1b56ae56f45779ac1b35604`
-- **Timestamp:** `2026-12-27T22:14:12-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 ```
 
