@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T11:34:06-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `6b3fa5e4f62033ddc3871761c6125ee9ca3e020a`
+- **Generated:** `2026-12-29T11:56:35-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ddb29abe24c59d1e3568c4b17af93c387afcf416`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -12,6 +12,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ddb29ab` -- BL-259: Reliable Dashboard restart, hung-server .bat & build error preview
+- **Commit SHA:** `ddb29abe24c59d1e3568c4b17af93c387afcf416`
+- **Timestamp:** `2026-12-29T11:56:31-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js             |  85 +++++++---
+ dashboard/index.html         |   7 +
+ docs/MASTER_GDD.md           |   3 +-
+ docs/project-state.json      |  32 +++-
+ scripts/launchdashboard.bat  |  28 +++-
+ scripts/start-dashboard.ps1  | 372 +++++++++++++++++++++++++++++++++++++------
+ scripts/verify-dashboard.ps1 |  66 +++++++-
+ 7 files changed, 520 insertions(+), 73 deletions(-)
+```
 
 ### `6b3fa5e` -- BL-258: Multi-session Quest log retention, batch ADB pull, auto-prune & Clear Quest Logs
 - **Commit SHA:** `6b3fa5e4f62033ddc3871761c6125ee9ca3e020a`
@@ -364,29 +380,5 @@
  .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  21 +-
  .../_Project/Scripts/XR/World3DPushButton.cs       |  12 +-
  7 files changed, 1093 insertions(+), 43 deletions(-)
-```
-
-### `8b6a62d` -- MT-243 (bl-243): Dashboard tunable clip sizes/reload times, unified empty-clip A/X reload, cylindrical Flashlight grasp, 0.5x steel nails & clean B/Y
-- **Commit SHA:** `8b6a62d30c02578c0939fd24bf4602ff1a6f41ed`
-- **Timestamp:** `2026-12-29T02:25:42-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |  67 ++++++++++++-
- docs/MASTER_GDD.md                                 |   5 +-
- docs/project-state.json                            |  19 ++--
- scripts/start-dashboard.ps1                        |   7 +-
- .../_Project/Data/Weapons/WeaponDef_NailGun.asset  |   8 +-
- .../_Project/Editor/DashboardTunableWatcher.cs     |  73 +++++++++++++-
- ...alIPPurgeAndPlainspeakTunablesQAVerification.cs |   6 +-
- .../Editor/WeaponDefinitionAssetGenerator.cs       |   8 +-
- .../_Project/Scripts/Core/GameTunablesConfig.cs    |  32 ++++++
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   2 +-
- .../_Project/Scripts/Gameplay/NailVisualPool.cs    |  21 ++--
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 111 ++++++++++++++++++---
- .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |   8 +-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  25 +++--
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  47 ++++-----
- 15 files changed, 355 insertions(+), 84 deletions(-)
 ```
 
