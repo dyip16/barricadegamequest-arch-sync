@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `3d80114e9c4fd11baf4ab2c82e40603e7bb85d41`
-> - **Generated Timestamp:** `2026-12-28T20:47:44-05:00`
+> - **Parent Private Commit:** `dccb613196576b75403c9dac6271d443640c7225`
+> - **Generated Timestamp:** `2026-12-28T20:49:56-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -6257,7 +6257,7 @@ EditorBuildSettings:
   - `public void RollRandomCosmetics()`
 - **Lifecycle Hooks Implemented:** `Start`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (3686 lines)
+#### `Assets/_Project/Scripts/Gameplay/SessionLaunchGateController.cs` (3690 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`29`):** `ArcadeLeaderboardManager`, `BonusObjectiveManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `Fredoka3DMeshText`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `World3DPushButton`
@@ -8651,7 +8651,7 @@ EditorBuildSettings:
   - `public void CompleteCalibrationSnapshot()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `OnDisable`, `OnDestroy`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (2018 lines)
+#### `Assets/_Project/Scripts/XR/MRNativeSpaceSetupController.cs` (2036 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`
 - **Outbound Runtime Dependencies (`13`):** `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DevRoomVRPointerInteractor`, `LobbyFloatingPodManager`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `WaveManager`, `World3DPushButton`
@@ -8723,7 +8723,7 @@ EditorBuildSettings:
   - `public void CancelNativeSetup()`
   - `public bool UseQuestMeshAndPlayImmediate()`
   - `public bool TickTrackableWarmup(float deltaSeconds)`
-  - `public bool EnterWalkAndAdjustMode(RoomAnchorProfile seedProfile = null)`
+  - `public bool EnterWalkAndAdjustMode(RoomAnchorProfile seedProfile = null, bool defaultToEraser = false)`
   - `public bool UseSavedOrQuickBoxAndPlay(Vector3? centerOverrideWorld = null)`
   - `public bool SaveAndPlayFromWalkAndAdjust()`
   - `public bool RequestScanMoreRoomsInQuestOS()`
@@ -9610,7 +9610,7 @@ EditorBuildSettings:
   - `public bool DeleteProfile(string profileId)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (2543 lines)
+#### `Assets/_Project/Scripts/XR/SpatialAlignmentManager.cs` (2669 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Networking`
 - **Outbound Runtime Dependencies (`6`):** `GameTunablesConfig`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `RoomPortalManager`, `RoomProfilePersistence`
@@ -9743,6 +9743,7 @@ EditorBuildSettings:
   - `public int BindLocalRoomAnchorsForActiveProfile()`
   - `public int BindLocalRoomAnchorsForProfile(RoomAnchorProfile profile)`
   - `public async Task<bool> RequestNativeLocalReferenceAnchorAsync(CancellationToken ct = default)`
+  - `public void ClearAllReferenceLocks()`
   - `public void ClearLocalRoomAnchors()`
   - `public void CaptureAnchorAlignmentLock()`
   - `public void CapturePlaneReferenceLock()`

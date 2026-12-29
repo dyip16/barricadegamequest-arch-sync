@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-28T20:47:44-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `3d80114e9c4fd11baf4ab2c82e40603e7bb85d41`
+- **Generated:** `2026-12-28T20:49:56-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `dccb613196576b75403c9dac6271d443640c7225`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,12 +9,26 @@
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs
- M unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs
- M unity/Assets/_Project/Scripts/XR/RoomProfilePersistence.cs
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `dccb613` -- MT-239: Remove 2D ARMesh peninsula shortcut, direct ARMesh depth occlusion, tall-box occluders, [EDIT MR] Eraser & 4 alignment fixes (bl-239)
+- **Commit SHA:** `dccb613196576b75403c9dac6271d443640c7225`
+- **Timestamp:** `2026-12-28T20:49:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            | 25951 ++++++++++---------
+ .../Gameplay/SessionLaunchGateController.cs        |    44 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |    22 +-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   109 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   606 +-
+ .../_Project/Scripts/XR/RoomProfilePersistence.cs  |    68 +
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |   174 +-
+ 8 files changed, 13803 insertions(+), 13172 deletions(-)
+```
 
 ### `3d80114` -- MT-236: Isolate prone-to-ragdoll root colliders, lift floor clearance, project joints & enforce <=1.25x bone tether (resolves bl-236 & bl-237)
 - **Commit SHA:** `3d80114e9c4fd11baf4ab2c82e40603e7bb85d41`
@@ -338,34 +352,5 @@
  unity/ProjectSettings/EditorBuildSettings.asset    |   1 -
  unity/ProjectSettings/ProjectSettings.asset        |   6 +-
  14 files changed, 389 insertions(+), 124 deletions(-)
-```
-
-### `91e4f4e` -- feat(xr,ui): MT-226 0.67x kiosk/mirror, middle-wall occlusion, zero-dup reset crates & crisp 4-6ft pod fonts (bl-226)
-- **Commit SHA:** `91e4f4e5b9bd7ebb667b42a24ebe7f3e3353e2ca`
-- **Timestamp:** `2026-12-27T21:04:21-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |    12 +-
- .../Art/Materials/Mat_Occluded3DText_Display.mat   |     4 +-
- .../Art/Materials/Mat_Occluded3DText_UI.mat        |     4 +-
- .../_Project/Art/Shaders/Occluded3DText.shader     |    29 +-
- ...oskScaleMiddleWallResetAndFontQAVerification.cs |  1277 ++
- ...aleMiddleWallResetAndFontQAVerification.cs.meta |     2 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |    23 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    | 19158 +++++++++----------
- .../_Project/Scripts/Core/RuntimeMaterialCache.cs  |    54 +-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   407 +-
- .../Gameplay/LobbyInteractivePanelsController.cs   |    81 +-
- .../Gameplay/SessionLaunchGateController.cs        |    56 +-
- .../Scripts/XR/LobbyMirrorCalibrationStation.cs    |    18 +-
- .../Scripts/XR/MRPlayspaceStationPlanner.cs        |    27 +-
- .../XR/MRRoomBoundaryMeshBuilder.BreachCutouts.cs  |     4 +
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   539 +-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   597 +-
- .../_Project/Scripts/XR/RoomProfilePersistence.cs  |   368 +
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |    79 +-
- .../_Project/Scripts/XR/World3DPushButton.cs       |     4 +-
- 20 files changed, 12752 insertions(+), 9991 deletions(-)
 ```
 
