@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T02:07:15-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `9448b792bc8c7905235c861ee703f876d669ca29`
+- **Generated:** `2026-12-29T02:20:38-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e4a6bd96fcf0d87e7f02a51d50094f304ca8767e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -13,6 +13,26 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e4a6bd9` -- MT-242 (bl-242): Solo-only MR Dev Room sandbox with free armory, mirror cosmetics, 6/16/30ft range, door zombie & furniture spawners
+- **Commit SHA:** `e4a6bd96fcf0d87e7f02a51d50094f304ca8767e`
+- **Timestamp:** `2026-12-29T02:20:31-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |    5 +-
+ docs/project-state.json                            |    9 +-
+ .../_Project/Editor/QuestProjectConfigurator.cs    |   82 +
+ unity/Assets/_Project/Scenes/MainGameplay.unity    |   15 +
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  127 ++
+ .../_Project/Scripts/Gameplay/MRDevRangeTarget.cs  |  404 ++++
+ .../MainGameplayMatchController.MRDevRoom.cs       | 2087 ++++++++++++++++++++
+ .../Gameplay/MainGameplayMatchController.cs        |   29 +
+ .../Scripts/Gameplay/PlayerHealthAndRevive.cs      |   20 +
+ .../Gameplay/SessionLaunchGateController.cs        |    7 +-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   18 +
+ 11 files changed, 2796 insertions(+), 7 deletions(-)
+```
 
 ### `9448b79` -- MT-241 (bl-241): Replace green zombie hit particle spray with pooled comic POW!/BIFF!/WHAM! hit markers
 - **Commit SHA:** `9448b792bc8c7905235c861ee703f876d669ca29`
@@ -336,23 +356,5 @@
 ```text
  docs/project-state.json | 19 +++++++++++++++++++
  1 file changed, 19 insertions(+)
-```
-
-### `a2a7668` -- feat(toolbelt): MT-227 single-truth ActiveLocalBelt, reliable hip draw, zero pistol duplication & co-op interiorWalls sync (bl-227)
-- **Commit SHA:** `a2a7668e3db6d84e869e4eb0cb18fccafd0dd23d`
-- **Timestamp:** `2026-12-27T22:34:14-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |   8 +-
- ...ltDrawAndZeroPistolDuplicationQAVerification.cs | 675 +++++++++++++++++++++
- ...wAndZeroPistolDuplicationQAVerification.cs.meta |   2 +
- .../Gameplay/MainGameplayMatchController.cs        | 199 +++++-
- .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |  70 ++-
- .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |  92 ++-
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  65 +-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 189 +++++-
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 508 ++++++++++++----
- 9 files changed, 1616 insertions(+), 192 deletions(-)
 ```
 
