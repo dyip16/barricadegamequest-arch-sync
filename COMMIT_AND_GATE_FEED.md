@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T10:34:22-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b6baf63cda593d2f29ecd1a41da560e1e70f9007`
+- **Generated:** `2026-12-29T10:48:03-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `3ce54186be0c9fcf046590af8011060c436c876c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -21,6 +21,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `3ce5418` -- BL-255: Fix playtest report pull crash & add per-headset multi-report compare
+- **Commit SHA:** `3ce54186be0c9fcf046590af8011060c436c876c`
+- **Timestamp:** `2026-12-29T10:47:59-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js             |  346 +++++++++++--
+ dashboard/index.html         |   18 +-
+ dashboard/styles.css         |  121 +++++
+ docs/MASTER_GDD.md           |    4 +-
+ docs/project-state.json      |   19 +-
+ scripts/start-dashboard.ps1  | 1149 ++++++++++++++++++++++++++++--------------
+ scripts/verify-dashboard.ps1 |   16 +-
+ 7 files changed, 1251 insertions(+), 422 deletions(-)
+```
 
 ### `b6baf63` -- BL-253: Playtest Witness Studio (timestamped screencaps, gaze dump, watchdogs, narrative cards & how-to)
 - **Commit SHA:** `b6baf63cda593d2f29ecd1a41da560e1e70f9007`
@@ -376,17 +392,5 @@
  .../_Project/Scripts/XR/RoomProfilePersistence.cs  |    68 +
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs |   174 +-
  8 files changed, 13803 insertions(+), 13172 deletions(-)
-```
-
-### `3d80114` -- MT-236: Isolate prone-to-ragdoll root colliders, lift floor clearance, project joints & enforce <=1.25x bone tether (resolves bl-236 & bl-237)
-- **Commit SHA:** `3d80114e9c4fd11baf4ab2c82e40603e7bb85d41`
-- **Timestamp:** `2026-12-28T20:47:30-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            | 558 +++++++++++----------
- .../Scripts/AI/ZombiePhysicalHitController.cs      | 278 +++++++++-
- 3 files changed, 552 insertions(+), 285 deletions(-)
 ```
 

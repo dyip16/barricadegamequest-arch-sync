@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-29",
-    "appVersion": "0.9.253",
+    "appVersion": "0.9.255",
     "dashboardVersion": "2.2.0",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -5541,6 +5541,19 @@
       "completedAt": "2026-12-28",
       "notes": "MERGED INTO bl-236 — Execute together with bl-236 in a single Neon pass on ZombiePhysicalHitController.cs (0 new MTxxxQAVerification.cs files, 0 Unity.exe launches) and mark BOTH bl-236 and bl-237 \"done\" in the same commit. Preserved deduplication signature: [ChaosSignature: batch::run_20261228_122756_seed894141::zombie_ragdoll_integrity_zombie_tracksuit_botaudit_3_spine+zombie_ragdoll_integrity_zombie_watercooler_botaudit_4_leftupperarm+zombie_ragdoll_integrity_zombie_watercooler_botaudit_4_rightupperarm+zombie_ragdoll_integrity_zombie_watercooler_botaudit_4_rightupperleg+zombie_ragdoll_integrity_zombie_watercooler_botaudit_4_spine+zombies_lod_cadence_pool_or_spawn]",
       "verificationSummary": "Resolved together with bl-236 in the same ZombiePhysicalHitController.cs commit (MT-236 root-collider isolation, sibling bone ignore-collision, >= floorY + 0.02m pre-dynamic lift, 2.2 m/s maxDepenetrationVelocity, joint projection 0.015m/4deg, and FixedUpdate+LateUpdate <= 1.25x top-down tether + floor clamp)."
+    },
+    {
+      "id": "bl-255",
+      "title": "BL-255 - Fix Playtest Report Pull Crash & Add Per-Headset Multi-Report Compare",
+      "category": "Dashboard & Tooling",
+      "priority": "high",
+      "status": "done",
+      "phaseId": "phase-11",
+      "recommendedModel": "Neon",
+      "createdAt": "2026-12-29",
+      "completedAt": "2026-12-29",
+      "verificationSummary": "verify-dashboard.ps1 -SmokeHttp 6/6 PASSED: PS1-AST-And-Encoding (0 errors, UTF-8 BOM + 7-bit ASCII), JS-Syntax-Check (8016 lines clean), JSON-Encoding-ZeroVR-ZeroIP (0 Zero-VR, 0 Zero-IP), MT229-LAN-And-PIN-Contract, BL245-Chaos-Gemini-Report-And-BL-Only-Naming (/api/playtest/sessions verified), and HTTP-Smoke-Probe (/api/playtest/sessions=200, /api/playtest/latest=200, /api/adb/pull-playtest-report(invalid)=400 structured JSON, 0 errors).",
+      "notes": "Proceed directly without pausing if docs/project-state.json, docs/chaos-*.json, unity/ProjectSettings/ProjectSettings.asset, or unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset are already modified. || STRICT DASHBOARD-ONLY SCOPE: 0 Unity C# edits, 0 new QA gate files, 0 Unity.exe launches, 0 APK builds or deploys. Keep scripts/*.ps1 UTF-8 with BOM + 7-bit ASCII and JSON/MD/HTML/JS/CSS UTF-8 without BOM with LF newlines. || TARGET FILES TO READ: scripts/start-dashboard.ps1 (POST /api/adb/pull-playtest-report, GET /api/playtest/*, POST /api/playtest/*, Restart Server logic, and HTTP error handler), dashboard/index.html (Quests & Build Saved & Attached Quests card + Playtest Witness Studio card), dashboard/app.js (renderSavedQuestDevices, pullPlaytestReport, witness studio renderer), dashboard/styles.css, and scripts/verify-dashboard.ps1. || DELIVERABLE A - DIAGNOSE & FIX 2044ms NETWORK/TIMEOUT ERROR ON POST /api/adb/pull-playtest-report: (1) Parse-check scripts/start-dashboard.ps1 with [System.Management.Automation.Language.Parser]::ParseFile and check Dashboard server stderr/exit behavior on Restart Server and POST /api/adb/pull-playtest-report. (2) Wrap /api/adb/pull-playtest-report, /api/playtest/latest, /api/playtest/artifact, /api/playtest/save-annotated, and /api/playtest/sessions in try/catch blocks returning structured JSON ({ ok: false, error, stage, serial }) with proper HTTP 400/500 status and guaranteed Response.Close() so the HTTP listener NEVER aborts the TCP socket or crashes on unhandled exceptions. (3) Gracefully handle v0.9.250 headsets that have LivePlaytestReport_Latest.md but do NOT yet have BL-253 LivePlaytestSession_Latest.json or PlaytestBookmarks/ (pull the .md report and logcat without erroring, returning warnings[] noting JSON/bookmarks require a newer APK). (4) Guard ADB calls with explicit per-command timeouts so a sleeping Wi-Fi Quest returns a fast JSON error rather than hanging. || DELIVERABLE B - PER-HEADSET PULL REPORT BUTTON IN SAVED & ATTACHED QUESTS: (1) On every online headset card inside the Saved & Attached Quests box (right column of Tab 1 Quests & Build), add a compact [Report] button (min 40px touch height) that calls POST /api/adb/pull-playtest-report with { serial: deviceSerial, label: friendlyLabel }. (2) Update POST /api/adb/pull-playtest-report to honor the requested serial & label (auto-picking the single online Quest only when serial is omitted), save each pull into builds/PlaytestReports/<safeLabelOrSerial>_<yyyyMMdd_HHmmss>/ so pulls from Headset #1 and Headset #2 never overwrite each other, and record deviceSerial, deviceLabel, appVersion, and pulledAt in a small metadata header/JSON inside that session folder. || DELIVERABLE C - MULTI-HEADSET REPORT SWITCHER & SIDE-BY-SIDE COMPARE: (1) Add GET /api/playtest/sessions returning the latest 12 pulled report sessions across headsets (sessionId, deviceSerial, deviceLabel, appVersion, pulledAt, bookmarkCount, hasJson, hasMarkdown, savedPath, quickStats). (2) In the Playtest Witness Studio on Tab 1, add compact headset/session selector pills (e.g., Quest 3S #1 (Host), Quest 3S #2 (Joiner)) to switch between pulled reports without losing per-session localStorage narratives. (3) Add a [Compare Headsets] toggle that displays the latest pulled report from two different headsets side-by-side (appVersion, FPS/spikes, XROrigin shifts, anchor lock status, error/warning counts, bookmark counts) plus a [Copy Combined Report for Gemini] button that merges both headsets reports with clear device headers and user narratives. || VERIFY & CLOSEOUT: Add a smoke check in scripts/verify-dashboard.ps1 -SmokeHttp that confirms scripts/start-dashboard.ps1 has 0 PowerShell parse errors, GET /api/playtest/sessions returns valid JSON 200, and POST /api/adb/pull-playtest-report with an invalid test serial returns structured JSON (not a dropped TCP socket or 2s timeout). Mark bl-255 status \"done\" (completedAt \"2026-12-29\") with verificationSummary in docs/project-state.json, update docs/MASTER_GDD.md, run scripts\\verify-dashboard.ps1 -SmokeHttp, git commit + git push origin main, and run scripts\\sync-gemini-spec.ps1."
     }
   ],
   "sfxStudio": {
@@ -9432,9 +9445,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2026-12-29 10:33:59"
+      "lastScannedAt": "2026-12-29 10:47:35"
     },
-    "lastScannedAt": "2026-12-29 10:33:59"
+    "lastScannedAt": "2026-12-29 10:47:35"
   },
   "musicManager": {
     "catalog": [
