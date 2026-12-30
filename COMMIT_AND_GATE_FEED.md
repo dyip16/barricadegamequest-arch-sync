@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T22:50:56-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `a34b16f6c11f15aa08df085585647d62aa6d4e2f`
+- **Generated:** `2026-12-29T22:56:14-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `344658a0112c603eb3883139332eed812603091e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -20,6 +20,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `344658a` -- BL-271: Watch-angle non-dominant wrist dev tablet & wall bench removal (v0.9.271)
+- **Commit SHA:** `344658a0112c603eb3883139332eed812603091e`
+- **Timestamp:** `2026-12-29T22:56:10-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   3 +-
+ docs/project-state.json                            |   4 +-
+ .../MainGameplayMatchController.MRDevRoom.cs       |  61 +-
+ ...MainGameplayMatchController.MRDevWristTablet.cs | 839 +++++++++++++++++++++
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  66 +-
+ .../_Project/Scripts/XR/World3DPushButton.cs       |  25 +-
+ 6 files changed, 960 insertions(+), 38 deletions(-)
+```
 
 ### `a34b16f` -- BL-270: Plank Grab Leverage, Partial Reload, Flashlight Grip & 0.5s Hit/Ragdoll
 - **Commit SHA:** `a34b16f6c11f15aa08df085585647d62aa6d4e2f`
@@ -363,24 +378,5 @@
  scripts/start-dashboard.ps1  | 1149 ++++++++++++++++++++++++++++--------------
  scripts/verify-dashboard.ps1 |   16 +-
  7 files changed, 1251 insertions(+), 422 deletions(-)
-```
-
-### `b6baf63` -- BL-253: Playtest Witness Studio (timestamped screencaps, gaze dump, watchdogs, narrative cards & how-to)
-- **Commit SHA:** `b6baf63cda593d2f29ecd1a41da560e1e70f9007`
-- **Timestamp:** `2026-12-29T10:34:09-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 428 +++++++++++-
- dashboard/index.html                               |  66 +-
- dashboard/styles.css                               | 275 ++++++++
- docs/MASTER_GDD.md                                 |   8 +-
- docs/project-state.json                            |  12 +-
- scripts/start-dashboard.ps1                        | 364 ++++++++++-
- scripts/verify-dashboard.ps1                       |  23 +-
- .../QuestPerformanceProfilerHUD.FlightRecorder.cs  | 716 ++++++++++++++++++++-
- .../SessionLaunchGateController.InGameQuickMenu.cs |  16 +-
- .../Scripts/XR/VRScreenshotCaptureController.cs    |  73 ++-
- 10 files changed, 1893 insertions(+), 88 deletions(-)
 ```
 
