@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T22:41:19-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c0f816c4aec646e176c2e7e8f54d30ec46b841d2`
+- **Generated:** `2026-12-29T22:46:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `fd2e7af14c23305524aaf3b2cfe2b8b479723c42`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -20,6 +20,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `fd2e7af` -- BL-269: Fix Portal Flicker, Stray Black Bar, Left Sync Wing & Spawn Clearances
+- **Commit SHA:** `fd2e7af14c23305524aaf3b2cfe2b8b479723c42`
+- **Timestamp:** `2026-12-29T22:46:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |   8 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  51 ++++--
+ .../Gameplay/MainGameplayMatchController.cs        | 171 +++++++++++++++++-
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 191 +++++++++++++++++++++
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  14 +-
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  81 ++++++---
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |  31 ++--
+ 8 files changed, 480 insertions(+), 68 deletions(-)
+```
 
 ### `c0f816c` -- BL-268: Unified Playtest Device Pills, LATEST_PLAYTEST_REPORT.md & 1-Click GitHub Sync
 - **Commit SHA:** `c0f816c4aec646e176c2e7e8f54d30ec46b841d2`
@@ -364,15 +381,5 @@
  scripts/verify-dashboard.ps1                       |  22 +-
  .../Assets/_Project/Editor/ChaosCatalogExporter.cs |   2 +-
  9 files changed, 755 insertions(+), 134 deletions(-)
-```
-
-### `047a4ab` -- fix(editor): initialize out locals before short-circuit && in MT220 QA gate
-- **Commit SHA:** `047a4ab45dd27b8b035d7092c9562e51655b5e39`
-- **Timestamp:** `2026-12-29T10:21:19-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- ...esOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 ```
 
