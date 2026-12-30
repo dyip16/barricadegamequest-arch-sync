@@ -1,14 +1,13 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-30T18:36:18-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `30b67f73e8f6cf514cfe0229245e9e1516122c2f`
+- **Generated:** `2026-12-30T18:46:15-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `479637b5ad9cc8bde8d306e188b918d16dd36ddf`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
- M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab
@@ -19,6 +18,22 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `479637b` -- BL-274: Hide 0-bookmark playtest reports, add manual delete button & cmd.exe paren guard
+- **Commit SHA:** `479637b5ad9cc8bde8d306e188b918d16dd36ddf`
+- **Timestamp:** `2026-12-30T18:46:10-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js             | 136 ++++++++++++++++++++++++++-
+ dashboard/index.html         |   1 +
+ dashboard/styles.css         |  61 ++++++++++++
+ docs/MASTER_GDD.md           |   1 +
+ docs/project-state.json      |  32 ++++++-
+ scripts/start-dashboard.ps1  | 216 ++++++++++++++++++++++++++++++++++++++++++-
+ scripts/verify-dashboard.ps1 |  52 ++++++++++-
+ 7 files changed, 484 insertions(+), 15 deletions(-)
+```
 
 ### `30b67f7` -- BL-273 hotfix: remove unescaped parentheses inside launchdashboard.bat if-else block
 - **Commit SHA:** `30b67f73e8f6cf514cfe0229245e9e1516122c2f`
@@ -366,20 +381,5 @@
  .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   137 +-
  .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |    44 +-
  10 files changed, 10264 insertions(+), 9906 deletions(-)
-```
-
-### `53e4ed3` -- BL-256: Fix weapon psychic grab, NailGun ammo HUD, waist-bend belt & passive impacts
-- **Commit SHA:** `53e4ed3dbe433478b856df767b148ebab8bf3dcf`
-- **Timestamp:** `2026-12-29T11:17:16-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     4 +-
- docs/project-state.json                            | 19357 ++++++++++---------
- .../Scripts/Gameplay/SurfaceDecalManager.cs        |    11 +-
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   205 +-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |   420 +-
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |   106 +-
- 6 files changed, 10472 insertions(+), 9631 deletions(-)
 ```
 
