@@ -1,6 +1,6 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-30T10:12:26-05:00`
+- **Generated:** `2026-12-30T18:36:18-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `30b67f73e8f6cf514cfe0229245e9e1516122c2f`
 
 ## Current Working-Tree Status (`git status -sb`)
@@ -8,12 +8,14 @@
 ## main...origin/main
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
+ M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
+ M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
