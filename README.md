@@ -12,11 +12,13 @@ This public repository is an **automated read-only specification and status mirr
 | `LATEST_CODEBASE_AND_SCENE_SPEC.md` | Complete ProjectSettings, Packages, URP/OpenXR matrix, Section `2.2` Cross-Script Dependency, Event Bus & QA Gate Blast-Radius Index, all `.cs` API/NGO contracts, shader states, ScriptableObjects, prefabs, and `MainGameplay.unity` + `DevRoom.unity` hierarchies. |
 | `COMMIT_AND_GATE_FEED.md` | Rolling newest-first feed of the last 20 parent commits (`git diff-tree --stat`) + live working-tree summary. |
 | `PENDING_ANTIGRAVITY_PROPOSAL.md` | Verbatim latest QA Gate verification report or pending "Needs My Approval" architectural proposal. |
+| `LATEST_PLAYTEST_REPORT.md` | Untruncated latest Playtest Witness report copied from `docs/LATEST_PLAYTEST_REPORT.md` when present. |
+| `LATEST_CHAOS_REPORT.md` | Untruncated latest Chaos Audit Studio report copied from `docs/LATEST_CHAOS_REPORT.md` when present. |
 | `project-state.json` | Exact lockstep copy of `docs/project-state.json` powering the Project Management Dashboard. |
 
 ## Architect Onboarding & Governance Entry Point
 1. **Role Split & Charter:** Read `MASTER_GDD.md` **Section `9` & `9.1`** first on every new Gemini Architect session to load the Macro-Architect vs. Discrete-Executor contract and platform invariants.
 2. **Blast-Radius & Regression Selection:** Query `LATEST_CODEBASE_AND_SCENE_SPEC.md` **Section `2.2.1`** (Runtime Script Blast-Radius & QA Coverage Matrix) and **Section `2.2.2`** (C# Event Bus & Subscriber Map) before authoring any discrete ticket for Antigravity.
 
-- **Last Synced:** `2026-12-29T17:55:48-05:00`
-- **Parent Commit:** `28a999fe1c163fb779ce9ee4025209f37ffcd292`
+- **Last Synced:** `2026-12-29T22:40:27-05:00`
+- **Parent Commit:** `c0f816c4aec646e176c2e7e8f54d30ec46b841d2`

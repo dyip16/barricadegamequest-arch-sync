@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T17:55:48-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `28a999fe1c163fb779ce9ee4025209f37ffcd292`
+- **Generated:** `2026-12-29T22:40:27-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c0f816c4aec646e176c2e7e8f54d30ec46b841d2`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -14,9 +14,29 @@
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
+ M unity/ProjectSettings/ProjectSettings.asset
+?? docs/LATEST_CHAOS_REPORT.md
+?? docs/LATEST_PLAYTEST_REPORT.md
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c0f816c` -- BL-268: Unified Playtest Device Pills, LATEST_PLAYTEST_REPORT.md & 1-Click GitHub Sync
+- **Commit SHA:** `c0f816c4aec646e176c2e7e8f54d30ec46b841d2`
+- **Timestamp:** `2026-12-29T22:40:18-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js             | 254 +++++++++++--
+ dashboard/index.html         |   5 +
+ dashboard/styles.css         |  59 +++
+ docs/MASTER_GDD.md           |   1 +
+ docs/project-state.json      |  69 +++-
+ scripts/start-dashboard.ps1  | 881 +++++++++++++++++++++++++++++++++++++++----
+ scripts/sync-gemini-spec.ps1 |  16 +
+ scripts/verify-dashboard.ps1 |  48 ++-
+ 8 files changed, 1219 insertions(+), 114 deletions(-)
+```
 
 ### `28a999f` -- BL-267: Cap Chaos Audit retention to 2 runs (latest + 1 back) & add Clear Chaos Runs button
 - **Commit SHA:** `28a999fe1c163fb779ce9ee4025209f37ffcd292`
@@ -354,18 +374,5 @@
 ```text
  ...esOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
-```
-
-### `99e070b` -- BL-247: Close all 6 Chaos gameplay blindspots across 4 auto-discovered scenario modules
-- **Commit SHA:** `99e070b355acbe9236d59345dbd06f0e41391517`
-- **Timestamp:** `2026-12-29T10:12:11-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |    4 +-
- docs/chaos-catalog.json                            |   30 +-
- docs/project-state.json                            |   10 +-
- .../ChaosGameplayBlindspotsAndUXScenarios.cs       | 1361 ++++++++++++++++++++
- 4 files changed, 1398 insertions(+), 7 deletions(-)
 ```
 
