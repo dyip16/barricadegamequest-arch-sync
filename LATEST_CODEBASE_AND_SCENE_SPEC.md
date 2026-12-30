@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `fd2e7af14c23305524aaf3b2cfe2b8b479723c42`
-> - **Generated Timestamp:** `2026-12-29T22:46:26-05:00`
+> - **Parent Private Commit:** `a34b16f6c11f15aa08df085585647d62aa6d4e2f`
+> - **Generated Timestamp:** `2026-12-29T22:50:56-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -925,8 +925,8 @@ EditorBuildSettings:
   - `public float zombieGroundAccelSeconds = 0.10f`
   - `public float zombieGroundDecelSeconds = 0.10f`
   - `public float zombieDirectionChangeBoostMultiplier = 2.20f`
-  - `public float zombieHitStopBodyMs = 900f`
-  - `public float zombieHitStopHeadMs = 1000f`
+  - `public float zombieHitStopBodyMs = 500f`
+  - `public float zombieHitStopHeadMs = 500f`
   - `public static ProjectTunablesSnapshotDto LastSyncedTunables { get; private set; }`
   - `public string id`
   - `public string title`
@@ -3628,7 +3628,7 @@ EditorBuildSettings:
   - `public void Initialize(ZombiePhysicalHitController controller, HitZoneKind kind, LimbSlot limb, int boneIndex)`
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, out string feedback)`
 
-#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (3158 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (3234 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`13`):** `ComicAudioManager`, `DualModeVFXManager`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal`
@@ -3664,8 +3664,8 @@ EditorBuildSettings:
   - `[SerializeField] private float maxWhipDegrees = 58f`
   - `public const float SpringWhipZeroSnapAngleDeg = 0.25f`
   - `public const float SpringWhipZeroSnapVelocityDegPerSec = 0.50f`
-  - `public const float MaxRagdollSafeLinearSpeedMps = 12.5f`
-  - `public const float MaxRagdollBoneStretchMultiplier = 1.25f`
+  - `public const float MaxRagdollSafeLinearSpeedMps = 3.6f`
+  - `public const float MaxRagdollBoneStretchMultiplier = 1.08f`
   - `public const float RagdollActivationFloorClearanceMeters = 0.02f`
   - `public const float RagdollMaxDepenetrationVelocityMps = 2.2f`
   - `public const float RagdollJointProjectionDistanceMeters = 0.015f`
@@ -3679,8 +3679,9 @@ EditorBuildSettings:
   - `[SerializeField] private float minKnockbackMeters = 0.15f`
   - `[SerializeField] private float maxKnockbackMeters = 0.35f`
   - `public const float MaxLethalHitStopDurationMs = 80f`
-  - `public static float BodyHitStopDurationMs = 900f`
-  - `public static float HeadHitStopDurationMs = 1000f`
+  - `public const float HitFlinchAdvanceBeforeFreezeSeconds = 0.08f`
+  - `public static float BodyHitStopDurationMs = 500f`
+  - `public static float HeadHitStopDurationMs = 500f`
   - `public float CurrentHealth { get; private set; }`
   - `public bool IsDead { get; private set; }`
   - `public bool IsHitStopped { get; }`
@@ -4334,8 +4335,8 @@ EditorBuildSettings:
   - `public float zombieDirectionChangeBoostMultiplier = 2.20f`
   - `[Header("Zombie Attacks, Wave Pacing & Special Hazards (HB-F1)")] public float zombieBarricadeAttackIntervalSeconds = 2.20f`
   - `public float zombiePlayerAttackIntervalSeconds = 2.70f`
-  - `public float zombieHitStopBodyMs = 900f`
-  - `public float zombieHitStopHeadMs = 1000f`
+  - `public float zombieHitStopBodyMs = 500f`
+  - `public float zombieHitStopHeadMs = 500f`
   - `public float waveBaseSpawnIntervalSeconds = 5.5f`
   - `[Range(0.03f, 0.08f)] public float waveSpawnRateAccelerationPerWave = 0.055f`
   - `public float waveSpawnAccelerationPercent = 5.5f`
@@ -5846,7 +5847,7 @@ EditorBuildSettings:
   - `public static void SpawnFloatingDamageNumber(Vector3 worldPos, string text, bool isCrit, bool isBurnTick)`
 - **Lifecycle Hooks Implemented:** `OnCollisionEnter`, `Update`
 
-#### `Assets/_Project/Scripts/Gameplay/MultiHandPhysicsGrab.cs` (1522 lines)
+#### `Assets/_Project/Scripts/Gameplay/MultiHandPhysicsGrab.cs` (1604 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`8`):** `ComicAudioManager`, `ModularBreakableFurniture`, `NailableObject`, `RuntimeMaterialCache`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`
@@ -5876,6 +5877,7 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public string handId`
   - `public Vector3 localGrabPoint`
+  - `public Quaternion localGrabRotationOffset = Quaternion.identity`
   - `public Vector3 targetWorldPos`
   - `public Quaternion targetWorldRot`
   - `public Vector3 prevTargetWorldPos`
@@ -7134,7 +7136,7 @@ EditorBuildSettings:
   - `public void ReleaseToWorld(Vector3 worldLinearVelocity, Vector3 worldAngularVelocity)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDisable`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (1760 lines)
+#### `Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs` (1773 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay.Weapons`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`25`):** `ArcadeLeaderboardManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `FireExtinguisherTool`, `FlammableSurface`, `GameTunablesConfig`, `MRDevRangeTarget`, `ModularBreakableFurniture`, `NailVisualPool`, `NailableObject`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VRHandGrabber`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponRecoilSpring`, `WaveManager`, `WeaponDefinitionSO`, `ZombieHitZone`, `ZombiePhysicalHitController`
@@ -10198,7 +10200,7 @@ EditorBuildSettings:
   - `public bool IsPointInsideAllowedPlayspace(Vector3 worldPoint)`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `Update`
 
-#### `Assets/_Project/Scripts/XR/VRHandGrabber.cs` (2653 lines)
+#### `Assets/_Project/Scripts/XR/VRHandGrabber.cs` (2636 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Outbound Runtime Dependencies (`25`):** `ArcadeLeaderboardManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DevRoomVRPointerInteractor`, `FireExtinguisherTool`, `FurnitureDropCrate`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailableObject`, `PlayerProfilePersistence`, `RoomPortalManager`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `VRHandPoseBlender`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponInstance`, `WaveManager`, `WeaponDefinitionSO`, `ZombieHitZone`, `ZombiePhysicalHitController`
@@ -10276,7 +10278,7 @@ EditorBuildSettings:
   - `public void ReleaseHeld()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `Update`, `LateUpdate`, `OnEnable`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/XR/VRHandPoseBlender.cs` (1840 lines)
+#### `Assets/_Project/Scripts/XR/VRHandPoseBlender.cs` (1853 lines)
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`
 - **Outbound Runtime Dependencies (`5`):** `CoLocatedPlayerRig`, `CrossPlatformVRInput`, `RuntimeMaterialCache`, `VRWeaponGripProfile`, `WeaponDefinitionSO`

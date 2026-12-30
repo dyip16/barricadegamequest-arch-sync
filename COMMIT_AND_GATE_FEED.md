@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T22:46:26-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `fd2e7af14c23305524aaf3b2cfe2b8b479723c42`
+- **Generated:** `2026-12-29T22:50:56-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `a34b16f6c11f15aa08df085585647d62aa6d4e2f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -20,6 +20,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `a34b16f` -- BL-270: Plank Grab Leverage, Partial Reload, Flashlight Grip & 0.5s Hit/Ragdoll
+- **Commit SHA:** `a34b16f6c11f15aa08df085585647d62aa6d4e2f`
+- **Timestamp:** `2026-12-29T22:50:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |   4 +-
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |  10 +-
+ .../_Project/Editor/DashboardTunableWatcher.cs     |   4 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      | 142 ++++++++++++++++-----
+ .../_Project/Scripts/Core/GameTunablesConfig.cs    |   4 +-
+ .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       | 108 ++++++++++++++--
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  15 ++-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  53 +++-----
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  27 +++-
+ 10 files changed, 269 insertions(+), 99 deletions(-)
+```
 
 ### `fd2e7af` -- BL-269: Fix Portal Flicker, Stray Black Bar, Left Sync Wing & Spawn Clearances
 - **Commit SHA:** `fd2e7af14c23305524aaf3b2cfe2b8b479723c42`
@@ -363,23 +382,5 @@
  .../SessionLaunchGateController.InGameQuickMenu.cs |  16 +-
  .../Scripts/XR/VRScreenshotCaptureController.cs    |  73 ++-
  10 files changed, 1893 insertions(+), 88 deletions(-)
-```
-
-### `880bc77` -- BL-252: Chaos 4x2 card fix, dashboard emojis & BTD pill GDD navigator
-- **Commit SHA:** `880bc7761bc699c2781d1ae57e3d62359452f497`
-- **Timestamp:** `2026-12-29T10:26:36-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 403 +++++++++++++++++----
- dashboard/index.html                               | 127 ++++---
- dashboard/styles.css                               | 286 ++++++++++++++-
- docs/MASTER_GDD.md                                 |   9 +-
- docs/chaos-catalog.json                            |   2 +-
- docs/project-state.json                            |  34 +-
- scripts/start-dashboard.ps1                        |   4 +-
- scripts/verify-dashboard.ps1                       |  22 +-
- .../Assets/_Project/Editor/ChaosCatalogExporter.cs |   2 +-
- 9 files changed, 755 insertions(+), 134 deletions(-)
 ```
 
