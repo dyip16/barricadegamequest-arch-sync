@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T22:56:22-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `344658a0112c603eb3883139332eed812603091e`
+- **Generated:** `2026-12-29T23:20:42-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `767981257ceb762285dbb69b40ee074fd6acf109`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -14,12 +14,41 @@
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
- M unity/ProjectSettings/ProjectSettings.asset
 ?? docs/LATEST_CHAOS_REPORT.md
 ?? docs/LATEST_PLAYTEST_REPORT.md
+?? unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevWristTablet.cs.meta
+?? unity/Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.WristHologram.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7679812` -- BL-272: Left-wrist hologram shop, buyer-locked 2ft drops & v0.9.272 release APK
+- **Commit SHA:** `767981257ceb762285dbb69b40ee074fd6acf109`
+- **Timestamp:** `2026-12-29T23:20:38-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   3 +-
+ docs/project-state.json                            |   7 +-
+ .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   |  34 +-
+ .../ChaosGameplayBlindspotsAndUXScenarios.cs       |  22 +
+ ...hopOwnerCompactKioskAndPhantomQAVerification.cs |  66 +-
+ ...irrorAlignedShopAndLobbyBudgetQAVerification.cs |  57 +-
+ ...iedLaserShopHolsterAndNailHaloQAVerification.cs |   9 +-
+ ...GroundAccelTurnBoostAndHitStopQAVerification.cs |  54 +-
+ ...oopLimpCrawlAndChaosKinematicsQAVerification.cs |   8 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |  11 +-
+ .../Scripts/Gameplay/FurnitureDropCrate.cs         |  41 +-
+ ...MainGameplayMatchController.MRDevWristTablet.cs |   6 +-
+ .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       | 118 ++-
+ .../PerPlayerPopUpShopStation.WristHologram.cs     | 828 +++++++++++++++++++++
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 103 ++-
+ .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  43 +-
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        |   1 -
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  13 +-
+ unity/ProjectSettings/ProjectSettings.asset        |   4 +-
+ 19 files changed, 1276 insertions(+), 152 deletions(-)
+```
 
 ### `344658a` -- BL-271: Watch-angle non-dominant wrist dev tablet & wall bench removal (v0.9.271)
 - **Commit SHA:** `344658a0112c603eb3883139332eed812603091e`
@@ -362,21 +391,5 @@
 ```text
  scripts/start-dashboard.ps1 | 20 ++++++++++++++++++++
  1 file changed, 20 insertions(+)
-```
-
-### `3ce5418` -- BL-255: Fix playtest report pull crash & add per-headset multi-report compare
-- **Commit SHA:** `3ce54186be0c9fcf046590af8011060c436c876c`
-- **Timestamp:** `2026-12-29T10:47:59-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js             |  346 +++++++++++--
- dashboard/index.html         |   18 +-
- dashboard/styles.css         |  121 +++++
- docs/MASTER_GDD.md           |    4 +-
- docs/project-state.json      |   19 +-
- scripts/start-dashboard.ps1  | 1149 ++++++++++++++++++++++++++++--------------
- scripts/verify-dashboard.ps1 |   16 +-
- 7 files changed, 1251 insertions(+), 422 deletions(-)
 ```
 
