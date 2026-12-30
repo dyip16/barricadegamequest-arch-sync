@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-29T23:20:50-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `767981257ceb762285dbb69b40ee074fd6acf109`
+- **Generated:** `2026-12-30T10:05:35-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `e088bdafbe3e4f71882b11f0b322f7e9eda1ab1c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -14,13 +14,27 @@
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
-?? docs/LATEST_CHAOS_REPORT.md
-?? docs/LATEST_PLAYTEST_REPORT.md
-?? unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevWristTablet.cs.meta
-?? unity/Assets/_Project/Scripts/Gameplay/PerPlayerPopUpShopStation.WristHologram.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `e088bda` -- BL-273: Default launchdashboard.bat to -Lan with UAC auto-setup and repo hygiene
+- **Commit SHA:** `e088bdafbe3e4f71882b11f0b322f7e9eda1ab1c`
+- **Timestamp:** `2026-12-30T10:05:29-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .gitignore                                         |  4 ++
+ dashboard/app.js                                   | 34 ++++++++++++---
+ docs/MASTER_GDD.md                                 |  1 +
+ docs/project-state.json                            | 32 ++++++++++----
+ scripts/launchdashboard.bat                        | 35 +++++++++++----
+ scripts/start-dashboard.ps1                        | 50 ++++++++++++++++++++--
+ scripts/verify-dashboard.ps1                       | 16 ++++++-
+ ...ameplayMatchController.MRDevWristTablet.cs.meta |  2 +
+ ...PerPlayerPopUpShopStation.WristHologram.cs.meta |  2 +
+ 9 files changed, 149 insertions(+), 27 deletions(-)
+```
 
 ### `7679812` -- BL-272: Left-wrist hologram shop, buyer-locked 2ft drops & v0.9.272 release APK
 - **Commit SHA:** `767981257ceb762285dbb69b40ee074fd6acf109`
@@ -381,15 +395,5 @@
  .../Gameplay/SessionLaunchGateController.cs        |  93 +++++++
  .../Scripts/XR/VRScreenshotCaptureController.cs    |  48 +++-
  17 files changed, 1076 insertions(+), 74 deletions(-)
-```
-
-### `074ff0f` -- fix(dashboard): avoid HTTP 503 when strong wildcard http://+:8787/ ACL is registered
-- **Commit SHA:** `074ff0f0921d07637866e592229ba971c476cc18`
-- **Timestamp:** `2026-12-29T10:51:31-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- scripts/start-dashboard.ps1 | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
 ```
 
