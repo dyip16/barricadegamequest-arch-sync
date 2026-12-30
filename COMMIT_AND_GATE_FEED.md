@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-30T10:08:07-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `e088bdafbe3e4f71882b11f0b322f7e9eda1ab1c`
+- **Generated:** `2026-12-30T10:12:17-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `30b67f73e8f6cf514cfe0229245e9e1516122c2f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -17,6 +17,16 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `30b67f7` -- BL-273 hotfix: remove unescaped parentheses inside launchdashboard.bat if-else block
+- **Commit SHA:** `30b67f73e8f6cf514cfe0229245e9e1516122c2f`
+- **Timestamp:** `2026-12-30T10:12:13-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ scripts/launchdashboard.bat | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+```
 
 ### `e088bda` -- BL-273: Default launchdashboard.bat to -Lan with UAC auto-setup and repo hygiene
 - **Commit SHA:** `e088bdafbe3e4f71882b11f0b322f7e9eda1ab1c`
@@ -369,31 +379,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |   420 +-
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |   106 +-
  6 files changed, 10472 insertions(+), 9631 deletions(-)
-```
-
-### `80173ef` -- BL-254: Fix MR Dev Room trigger, Quick Menu entry & Hold-Menu+Trigger bug chord
-- **Commit SHA:** `80173efe298f616bd67637dd805fdf36941c1851`
-- **Timestamp:** `2026-12-29T11:11:21-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   4 +-
- docs/project-state.json                            |  45 +++-
- .../ChaosGameplayBlindspotsAndUXScenarios.cs       |  95 ++++++-
- .../ChaosGameplayBlindspotsAndUXScenarios.cs.meta  |   2 +
- unity/Assets/_Project/Resources/Sprites.meta       |   8 +
- .../Resources/Sprites/ComicHit_Biff.png.meta       | 130 +++++++++
- .../Resources/Sprites/ComicHit_Pow.png.meta        | 130 +++++++++
- .../Resources/Sprites/ComicHit_Wham.png.meta       | 130 +++++++++
- ...stPerformanceProfilerHUD.FlightRecorder.cs.meta |   2 +
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 296 +++++++++++++++++----
- .../Scripts/Gameplay/MRDevRangeTarget.cs.meta      |   2 +
- .../MainGameplayMatchController.MRDevRoom.cs       |  10 +-
- .../MainGameplayMatchController.MRDevRoom.cs.meta  |   2 +
- .../SessionLaunchGateController.InGameQuickMenu.cs | 151 ++++++++++-
- ...ionLaunchGateController.InGameQuickMenu.cs.meta |   2 +
- .../Gameplay/SessionLaunchGateController.cs        |  93 +++++++
- .../Scripts/XR/VRScreenshotCaptureController.cs    |  48 +++-
- 17 files changed, 1076 insertions(+), 74 deletions(-)
 ```
 
