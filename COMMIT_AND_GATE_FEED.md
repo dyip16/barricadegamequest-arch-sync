@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-30T18:46:15-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `479637b5ad9cc8bde8d306e188b918d16dd36ddf`
+- **Generated:** `2026-12-30T19:02:43-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `04444522c91260b3bcd98a2a269f8e3df70403d3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,15 +9,67 @@
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_soft_particle.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_stone.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_trim_wood.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs_dark.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wrought_iron.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_core.mat
+ M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
+ M unity/Assets/_Project/Art/Materials/Mat_PooledSoftParticle.mat
+ M unity/Assets/_Project/Art/Materials/Mat_TitleCard_Illustrated.mat
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Dining_Table.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Dresser.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Loveseat.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Shelf.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/FURN_Side_Table.prefab
+ M unity/Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab
+ M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
+ M unity/Assets/_Project/Prefabs/UI/SPECIAL_TitleCard_BoardToDeathMR.prefab
+ M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Burst.prefab
+ M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Fire.prefab
+ M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Smoke.prefab
+ M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Splinters.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
- M unity/ProjectSettings/ProjectSettings.asset
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
+ M unity/Assets/_Project/Scenes/DevRoom.unity
+ M unity/Assets/_Project/Scenes/MainGameplay.unity
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0444452` -- BL-275: Overlap Title Card, floor-locked XROrigin recenter, Solo scan warmup & MR Edit lag fix (v0.9.275)
+- **Commit SHA:** `04444522c91260b3bcd98a2a269f8e3df70403d3`
+- **Timestamp:** `2026-12-30T19:02:39-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |  10 +-
+ ...ResetBeltReattachAndDropBeaconQAVerification.cs |  13 ++
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  12 +-
+ .../Gameplay/SessionLaunchGateController.cs        | 129 ++++++++++++++--
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     | 169 ++++++++++++++++++---
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  88 +++++++++--
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  78 +++++++---
+ .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |  19 +++
+ unity/ProjectSettings/ProjectSettings.asset        |   4 +-
+ 10 files changed, 452 insertions(+), 71 deletions(-)
+```
 
 ### `479637b` -- BL-274: Hide 0-bookmark playtest reports, add manual delete button & cmd.exe paren guard
 - **Commit SHA:** `479637b5ad9cc8bde8d306e188b918d16dd36ddf`
@@ -362,24 +414,5 @@
  scripts/verify-dashboard.ps1                       |  26 +-
  .../QuestPerformanceProfilerHUD.FlightRecorder.cs  | 122 ++--
  7 files changed, 744 insertions(+), 202 deletions(-)
-```
-
-### `303b93c` -- BL-257: 72 FPS Edit MR & Wave 1 zombies, block Lobby intrusion & fix window breach
-- **Commit SHA:** `303b93c49c767b6fc4eb02d49d40ff68fded677c`
-- **Timestamp:** `2026-12-29T11:28:30-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     4 +-
- docs/project-state.json                            | 19370 +++++++++----------
- .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |   108 +-
- .../_Project/Scripts/AI/PortalEntryAnchor.cs       |    30 +-
- .../Scripts/AI/ZombieBreachAndLimbAI.Navigation.cs |    13 +
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   222 +-
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   141 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |   101 +-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   137 +-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |    44 +-
- 10 files changed, 10264 insertions(+), 9906 deletions(-)
 ```
 
