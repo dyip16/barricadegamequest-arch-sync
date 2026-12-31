@@ -94,3 +94,38 @@ All body/head/hardhat materials use `2048x2048` sRGB EMIT-baked albedos + `1024x
 7. `builds\VisualProofs\hunyuan_humanoid_zombies_mocap_pose_test.png`
 8. `builds\VisualProofs\hunyuan_humanoid_zombies_topology_and_uv_check.png`
 9. `builds\VisualProofs\hunyuan_humanoid_zombies_eye_tracking_proof.png`
+
+---
+
+# BL-289 — Zombie_27 Standalone Humanoid MoCap Suite, MR Lobby Wanderers, `ComicInkOutline` Strip & `v0.9.289` APK
+
+- **Ticket:** `bl-289` (`App v0.9.289`, `bundleVersionCode = 289`)
+- **Date:** `2026-12-31`
+- **Standalone MoCap Directory:** `unity\Assets\_Project\Art\Animations\ZombieMoCap\` (`55` standalone Humanoid `.anim` clips, `isHumanMotion == true`, root rotation/Y/XZ locked in-place, `0` GUID references to retired third-party packs)
+
+## 1. Curated Standalone Humanoid `ZombieMoCap` Clip Table (55 Clips)
+
+| Archetype | Prefab | Count | Wired Standalone `.anim` Clips (`Assets/_Project/Art/Animations/ZombieMoCap/`) |
+| :--- | :--- | ---: | :--- |
+| **Watercooler** | `Zombie_Watercooler.prefab` | `10` | `Idle`, `Walk`, `Run`, `ArmSwingAttack`, `BiteAttack`, `HitReact`, `LimpOneLeg`, `CrawlTwoLegs`, `ClimbWindow`, `DeathCollapse` |
+| **Tracksuit** | `Zombie_Tracksuit.prefab` | `11` | `Idle`, `Walk`, `Run`, `Scream`, `ArmSwingAttack`, `BiteAttack`, `HitReact`, `LimpOneLeg`, `CrawlTwoLegs`, `ClimbWindow`, `DeathCollapse` |
+| **Brutee** | `Zombie_Brutee.prefab` | `12` | `Idle`, `Walk`, `Run` (unhelmeted Berserk charge via `OnBruteHardHatLostEnterBerserk`), `Smash`, `ArmSwingAttack`, `BiteAttack`, `HitFlinch`, `HitReact`, `LimpOneLeg`, `CrawlTwoLegs`, `ClimbWindow`, `DeathCollapse` |
+| **Pinata** | `Zombie_Pinata.prefab` | `10` | `Idle`, `Walk`, `Run`, `ArmSwingAttack`, `Explode`, `HitReact`, `LimpOneLeg`, `CrawlTwoLegs`, `ClimbWindow`, `DeathCollapse` |
+| **Squirts** | `Zombie_Squirts.prefab` | `12` | `Idle`, `Scurry`, `Run`, `Walk`, `FaceGrab`, `FaceGrabBite`, `BiteAttack`, `HitReact`, `LimpOneLeg`, `CrawlTwoLegs`, `ClimbWindow`, `DeathCollapse` |
+
+## 2. MR Lobby Exterior Wanderers, `ComicInkOutline` Pass Strip & Source Pack Retirement
+
+- **Lightweight Non-Networked Lobby Wanderers (`Assets/_Project/Prefabs/Zombies/Lobby/`):** Authored `LobbyWanderer_Watercooler.prefab`, `LobbyWanderer_Pinata.prefab`, and `LobbyWanderer_Squirts.prefab` on BL-288 smooth-shaded models + `1K` normals + 3D `ZombieEyeGazeTracker` + `LobbyExteriorZombieWanderer` with `ZombieMoCap` walk/scurry clips (`0` `NetworkObject`, `0` `NetworkTransform`, `0` `Rigidbody`, `0` `Collider`, `0` `ZombieBreachAndLimbAI`, `0` `ZombiePhysicalHitController`). Wired onto `MRRoomBoundaryMeshBuilder` in `MainGameplay.unity` & `MainGameplaySceneBuilder.cs`.
+- **`ComicHorrorToon.shader` Outline Pass Removal:** Permanently stripped unused second `Pass "ComicInkOutline"` (`LightMode="SRPDefaultUnlit"`, `Cull Front`) while preserving all `49` `Properties`, exact `UnityPerMaterial` `CBUFFER` parity across `ComicToonForward` + `ShadowCaster` (`SRP Batcher` intact), Single-Pass Instanced Stereo, portal clipping, and localized limb hit-flash.
+- **Third-Party Source Pack Cleanup:** Verified `0` active `_Project` GUID references across `618` pack GUIDs, then deleted untracked `unity\Assets\Zombie_27`, `unity\Assets\ArtStore3D`, `unity\Assets\Supercyan Character Pack Zombie Sample` (and `.meta` files) + `art\scripts\__pycache__`.
+
+## 3. Direct3D12 Gates, Chaos Smoke & `v0.9.289` Quest 3S APK Audit
+
+- **Direct3D12 Verification (`8/8` Gates PASS):**
+  - `RunQAGateStylizedZombies`: **10/10 PASS** (new combat proof `builds\VisualProofs\bl289_zombie27_combat_states_proof.png`, `0` `#FF00FF` magenta pixels)
+  - `MT-122`: **4/4 PASS** | `MT-214`: **3/3 PASS** | `MT-230`: **6/6 PASS** (`normSlip = 0.00..0.49 in`, `limpSlip = 0.16..0.97 in`, prone pelvis `1.57..2.28 in`) | `MT-234`: **PASS** | `MT-235`: **4/4 PASS** (`savedMs = 19.66 ms`, `max12VarietyMs = 19.14 ms`, `mainMenuRepeatMs = 17.28 ms` `< 25 ms`) | `MT-110`: **4/4 PASS** (`missingScripts = 0`, `invalidClips = 0`) | `QuestBudgetAuditor`: **PASS** (`99` FBXs, `OverBudget = 0`)
+- **Headless Direct3D12 Chaos `ZombiesAndWaves` Smoke (`seed = 289420`):** **PASS** (`RunId = run_20261231_161950_seed289420`, `5.7 s`, `1` hero screenshot, **`0` findings**).
+- **Quest 3S Release APK (`builds\BoardToDeathMR.apk`, Manual-Only Sideloading, `0` `adb install`):**
+  - `package = com.dyip16.boardtodeathmr`, `versionName = 0.9.289`, `versionCode = 289`, size `145.12 MB` (`152,173,330` bytes)
+  - **SHA-256:** `9E3BAF49A8FFE4AFC9910A0DBC9C5D34B6202228C2A80FEDD4CFB2ECA82051F3`
+  - `MainGameplay.unity` sole enabled scene (`DevRoom.unity` `enabled: 0`), `com.unity.xr.meta-openxr = 2.1.1`, `OculusQuestFeature = 0`, `stripEngineCode = false`, `lib/arm64-v8a/libil2cpp.so` verified.

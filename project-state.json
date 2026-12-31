@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-31",
-    "appVersion": "0.9.288",
+    "appVersion": "0.9.289",
     "dashboardVersion": "2.3.2",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -5993,6 +5993,18 @@
       "recommendedModel": "Neon",
       "createdAt": "2026-12-31",
       "notes": "ARCHITECTURAL SCOPE & HARD GUARDS:\n- Fix Brutee's BL-287 double-head overlap (caused by a flat Z=const slice leaving Brutee's lower face/chin/cheeks on Brute_Body while Brute_Head_Helmeted/Unhelmeted overlapped the same volume), clean Tracksuit's open mouth voxel bridge & stray chin weight, bake High-to-Low 1024x1024 Tangent-Space Normal Maps into ComicHorrorToon _BumpMap, and build recessed orbital eye sockets + sphere-center-pivoted 3D player-tracking eyeballs wired to ZombieEyeGazeTracker across Watercooler, Tracksuit, Pinata, Squirts, and Brutee Glam ONLY (0 eyes on Helmeted Brutee under his low hard-hat brim!).\n- NEVER touch E:\\Hunyuan3D, 0 new runtime MonoBehaviours, 0 new standalone C# QA gate files, 0 APK builds, and 0 adb deploys in BL-288.\n- Respect the > 800-line targeted read rule (CS0128 duplicate-local-variable guard: read top class fields + full enclosing C# method bodies before editing) on StylizedZombiePrefabRebuilder.cs and StylizedZombiePrefabRebuilder.HunyuanAudit.cs, and read ZombieEyeGazeTracker.cs (148 lines) in full before editing.\n- Deliver 9 Direct3D12 1920x1080 studio proof PNGs (including Brutee Glam swap zero-overlap proof, Zombie_27 MoCap stride test proving 0 Brutee head splitting & 0 Tracksuit chin pull, UV checkerboard + quad wireframe check, and a new 35-deg off-axis 3D eye-tracking convergence close-up), run all 7 Direct3D12 QA stages, write objective telemetry to docs/LATEST_ART_CRITIQUE.md, mark bl-288 done (0.9.288), commit, and run scripts/sync-gemini-spec.ps1.",
+      "completedAt": "2026-12-31"
+    },
+    {
+      "id": "bl-289",
+      "title": "BL-289 - Zombie_27 MoCap Suite, Lobby Wanderers, Outline Strip & v0.9.289 APK",
+      "category": "Animation, Shader Perf, Chaos QA & Quest APK Build",
+      "priority": "critical",
+      "effort": "L",
+      "status": "done",
+      "recommendedModel": "Neon",
+      "createdAt": "2026-12-31",
+      "notes": "ARCHITECTURAL SCOPE & HARD GUARDS:\n- Wire curated standalone Humanoid AnimationClip (.anim) assets extracted from Assets/Zombie_27/Animation/In_Place/*_IPC.fbx into Assets/_Project/Art/Animations/ZombieMoCap/ across all 5 active Zombie_*.prefab archetypes and combat/locomotion/damage states (Idle, Walk, Run/Scurry, Brutee unhelmeted Berserk Run, ArmSwingAttack/BiteAttack/Smash, HitReact/HitFlinch, LimpOneLeg, CrawlTwoLegs, ClimbWindow, DeathCollapse), keeping MT-214, MT-230, and MT-234 kinematics 100% green.\n- Upgrade MRRoomBoundaryMeshBuilder exterior MR Lobby window wanderers (shamblerLobbyPrefab, bloatLobbyPrefab, miniLobbyPrefab + shamblerClips/bloatClips/miniClips in MainGameplay.unity and MainGameplaySceneBuilder.cs) off the legacy Dec 19 Art/Models/{shambler,bloat,mini_zombie}.fbx onto lightweight non-networked visual prefabs of the new BL-288 Watercooler, Pinata, and 0.88 m Squirts models (with 3D eye tracking, smooth shading + 1K normals, 0 NetworkObject/Rigidbody, and Zombie_27 walk/chase clips), verifying < 25 ms SOLO PLAY in MT-235.\n- Strip the now-unused second Pass \"ComicInkOutline\" (LightMode = \"SRPDefaultUnlit\", Cull Front) from Assets/_Project/Shaders/ComicHorrorToon.shader (preserving all 49 Properties and UnityPerMaterial CBUFFER parity across ComicToonForward + ShadowCaster so 0 C# callers break and SRP Batcher stays intact) to eliminate duplicate vertex/pass work on Quest 3S now that cel shading and outlines are permanently retired.\n- Remove untracked third-party source pack bloat (unity/Assets/Zombie_27, unity/Assets/ArtStore3D, unity/Assets/Supercyan Character Pack Zombie Sample) AFTER extracting/verifying all standalone .anim clips in Assets/_Project/Art/Animations/ZombieMoCap/ so 0 broken GUID references remain.\n- Run Direct3D12 regression gates (RunQAGateStylizedZombies, MT-110, MT-122, MT-214, MT-230, MT-234, MT-235, QuestBudgetAuditor) + seeded Headless Direct3D12 Chaos smoke on ZombiesAndWaves (0 findings), bump appVersion to 0.9.289 (bundleVersionCode >= 289), compile and binary-audit builds/BoardToDeathMR.apk (STRICTLY MANUAL SIDELOADING ONLY - NEVER run scripts/deploy-quests.ps1 or adb install!), commit, and run scripts/sync-gemini-spec.ps1.",
       "completedAt": "2026-12-31"
     }
   ],
