@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T14:56:22-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `559d71d4a781457a3529033798ff24a057ec308f`
+- **Generated:** `2026-12-31T15:05:49-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c5ddf02b7805d0f554c121cdfbd31c4b39ab2cf4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -64,6 +64,47 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c5ddf02` -- BL-288 polish: skin-matched eye sockets, Pinata eye alignment & 1:1 Brutee Glam head scale
+- **Commit SHA:** `c5ddf02b7805d0f554c121cdfbd31c4b39ab2cf4`
+- **Timestamp:** `2026-12-31T15:05:42-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../build_hunyuan_humanoid_zombies_bl288.py        |  156 +--
+ .../StylizedZombies/Props/bl288_eye_sockets.json   |   36 +-
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
+ .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
+ .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
+ .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    4 +-
+ .../StylizedZombies/Props/prop_eye_pinata.fbx      |    2 +-
+ .../StylizedZombies/Props/prop_eye_squirts.fbx     |    2 +-
+ .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    2 +-
+ .../StylizedZombies/Props/prop_eye_watercooler.fbx |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    4 +-
+ .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    2 +-
+ .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    4 +-
+ .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
+ .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
+ .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
+ .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
+ .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    4 +-
+ .../StylizedZombies/tex_hunyuan_pinata_normal.png  |    4 +-
+ .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
+ .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
+ .../tex_hunyuan_watercooler_albedo.png             |    4 +-
+ .../tex_hunyuan_watercooler_normal.png             |    4 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1090 ++++++++++----------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 1032 +++++++++---------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 1072 +++++++++----------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1030 +++++++++---------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1062 +++++++++----------
+ 32 files changed, 2792 insertions(+), 2778 deletions(-)
+```
 
 ### `559d71d` -- BL-288: Fix Brutee zero-overlap collar split, carve 3D tracking eyes & bake 1K normal maps
 - **Commit SHA:** `559d71d4a781457a3529033798ff24a057ec308f`
@@ -737,22 +778,5 @@
  .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  81 ++++++---
  .../_Project/Scripts/XR/RoomPortalManager.cs       |  31 ++--
  8 files changed, 480 insertions(+), 68 deletions(-)
-```
-
-### `c0f816c` -- BL-268: Unified Playtest Device Pills, LATEST_PLAYTEST_REPORT.md & 1-Click GitHub Sync
-- **Commit SHA:** `c0f816c4aec646e176c2e7e8f54d30ec46b841d2`
-- **Timestamp:** `2026-12-29T22:40:18-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js             | 254 +++++++++++--
- dashboard/index.html         |   5 +
- dashboard/styles.css         |  59 +++
- docs/MASTER_GDD.md           |   1 +
- docs/project-state.json      |  69 +++-
- scripts/start-dashboard.ps1  | 881 +++++++++++++++++++++++++++++++++++++++----
- scripts/sync-gemini-spec.ps1 |  16 +
- scripts/verify-dashboard.ps1 |  48 ++-
- 8 files changed, 1219 insertions(+), 114 deletions(-)
 ```
 
