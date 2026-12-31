@@ -1,106 +1,86 @@
-# BL-285 — Stylized Zombies 2D-Reference Adversarial Visual Audit & Final Scorecard
+# BL-286 — Side-by-Side Studio Render & Rig Audit of Existing Hunyuan3D Zombies
 
-- **Milestone:** `BL-285` — Adversarial 2D-Ref Zombie Likeness Overhaul & Brutee Glam Swap (`App v0.9.285`)
+- **Milestone:** `BL-286` — Side-by-Side Studio Render & Rig Audit of Existing Hunyuan3D Zombies (`App v0.9.286`)
 - **Date:** `2026-12-31`
-- **Audit Mode:** Independent Read-Only Adversarial Character Designer Subagent (`adversarial-character-designer`) — 5 Iterative Build/Render/Audit Rounds (`Pass-1 -> Round 2 -> Round 3 -> Round 4 -> Round 5`)
-- **Final Verdict:** **APPROVED — 8.7 / 10 Cast Average (`6 / 6` Character Forms `>= 8.5 / 10`, Zero Blocker Defects)**
-- **Direct3D12 6-Stage Suite:** **ALL 6 / 6 STAGES PASSED (`27 / 27` sub-tests, `0` errors, `0` magenta pixels, `0` APK builds, `0` adb deploys)**
+- **Scope:** Strictly non-destructive read-only provenance, rig, texture, and Direct3D12 `1920x1080` visual diagnostic audit of the 5 existing Hunyuan3D zombie FBX models under `unity/Assets/_Project/Art/Models/` (`0` runtime prefabs modified, `0` scenes modified, `0` new runtime MonoBehaviours, `0` APK builds, `0` `adb` deploys, `E:\Hunyuan3D` untouched).
+- **Direct3D12 Execution:** `Unity.exe -batchmode -force-d3d12 -executeMethod BarricadeGameQuest.EditorTools.StylizedZombiePrefabRebuilder.RunHunyuanZombieDiagnosticRenders -quit` (`UNITY_EXIT = 0`, `0` compiler/runtime errors, `0` `#FF00FF` magenta pixels across all 7 `1920x1080` renders).
 
 ---
 
-## 1. Authoritative Ground Truth & Visual Proof Files (Plain Windows Paths)
+## 1. Generated Direct3D12 `1920x1080` Studio Proof Renders (Plain Windows Paths)
 
-### Original 2D Turnaround Reference Sheets Inspected
-- Watercooler: `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-WATERCOOLER.png`
-- Tracksuit: `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-TRACKSUIT.png`
-- Brutee (Helmeted): `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-BRUTEE-HELM.jpeg`
-- Brutee (Unhelmeted Glam): `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-BRUTEE-NOHELM.jpeg`
-- Pinata: `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-PINATA.png`
-- Squirts: `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-SQUIRTS.png`
+All 7 renders were captured under identical neutral mid-gray slate studio backdrop (`RGB 0.35, 0.38, 0.43`), matte `ComicHorrorToon` floor plane, 3-point directional lighting, left-to-right lineup order (`Pinata | Squirts | Brutee | Tracksuit | Watercooler`), and `minY = 0.000 m` floor grounding as the `BL-285` `stylized_zombies_*` set for direct apples-to-apples comparison:
 
-### Direct3D12 `1920x1080` Final Round-5 Visual Proof Renders (`0` Magenta Pixels)
-1. Front Lineup: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_lineup_front.png`
-2. 90-Degree Side Profile Lineup: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_lineup_side_profile.png`
-3. 180-Degree Rear Lineup (NEW): `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_lineup_back.png`
-4. 5-Archetype Heads Close-Up: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_heads_closeup.png`
-5. Brutee Helmeted vs Unhelmeted Glam Swap Close-Up (NEW): `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_brutee_glam_swap.png`
-6. 3/4 Perspective Lineup: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_lineup_three_quarter.png`
+1. Front Lineup: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\hunyuan_zombies_lineup_front.png`
+2. 90-Degree Side Profile Lineup: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\hunyuan_zombies_lineup_side_profile.png`
+3. 180-Degree Back Lineup: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\hunyuan_zombies_lineup_back.png`
+4. 3/4 Perspective Lineup: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\hunyuan_zombies_lineup_three_quarter.png`
+5. 5-Archetype Heads & Upper-Body Close-Up: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\hunyuan_zombies_heads_closeup.png`
+6. Brutee Helmeted vs Unhelmeted Glam Head Swap: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\hunyuan_zombies_brutee_glam_swap.png`
+7. Mid-Action Rig Pose Test (`25%` normalized time of primary embedded `Walk`/`Run`/`Scurry` clip): `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\hunyuan_zombies_rig_pose_test.png`
 
 ---
 
-## 2. Multi-Round Adversarial Convergence Trajectory (0–10 Strict Rubric)
+## 2. Per-FBX Diagnostic Table (`unity/Assets/_Project/Art/Models/*.fbx`)
 
-| Character Form | Pass-1 | Round 2 | Round 3 | Round 4 | **Round 5 (Final)** | Total Gain | Final Verdict (`>= 8.5`) |
-|---|---:|---:|---:|---:|---:|---:|---|
-| **Brutee (Helmeted)** | 3.8 | 5.1 | 5.8 | 7.6 | **8.8** | +5.0 | **PASS** |
-| **Brutee (Unhelmeted Glam)** | 2.7 | 4.3 | 5.2 | 7.0 | **8.7** | +6.0 | **PASS** |
-| **Tracksuit** | 3.6 | 5.8 | 7.3 | 8.0 | **8.7** | +5.1 | **PASS** |
-| **Watercooler** | 4.6 | 6.2 | 7.6 | 8.3 | **8.7** | +4.1 | **PASS** |
-| **Squirts** | 3.5 | 4.8 | 6.6 | 8.6 | **8.7** | +5.2 | **PASS** |
-| **Pinata** | 2.8 | 4.9 | 6.8 | 7.9 | **8.6** | +5.8 | **PASS** |
-| **OVERALL CAST AVERAGE** | **3.5** | **5.0** | **6.6** | **7.9** | **8.7** | **+5.2** | **6 / 6 PASS** |
+| Archetype (Left -> Right) | FBX Asset (`Art/Models/`) | File Size | Total Tris / Verts | Active Rends / Tris | `ModelImporter` / Avatar | Skinned Bones / Rig Nodes | Embedded Clips (`Primary @ 25%`) | Wired Body Albedo & Normal (`ComicHorrorToon`) | Raw `minY` / Height |
+|---|---|---:|---:|---:|---|---:|---|---|---:|
+| **Pinata** | `bloat.fbx` | 1,501,212 B | 4,858 / 4,485 | 3 / 4,858 | `Generic` (`2`) / `bloatAvatar` (`isValid=True`, `isHuman=False`) | 22 / 23 | 10 (`Rig_bloat\|Walk` @ `0.32s/1.29s`, `maxBoneDelta=23.9 deg`) | `tex_zom_bloat_albedo.png` (`1024x1024`), `tex_zombie_eye_comic.png` (`512x512`), `tex_gritty_normal.png` (`256x256`) | `0.0000 m` / `1.584 m` |
+| **Squirts** | `mini_zombie.fbx` | 1,686,556 B | 3,814 / 3,983 | 5 / 3,814 | `Generic` (`2`) / `mini_zombieAvatar` (`isValid=True`, `isHuman=False`) | 22 / 23 | 12 (`Rig_mini_zombie\|Scurry` @ `0.25s/1.00s`, `maxBoneDelta=68.1 deg`) | `tex_zom_mini_zombie_albedo.png` (`1024x1024`), `tex_zombie_eye_comic.png` (`512x512`), `tex_zombie_teeth_comic.png` (`256x256`), `tex_gritty_normal.png` (`256x256`) | `0.0000 m` / `0.395 m` |
+| **Brutee** | `brute.fbx` | 1,735,804 B | 7,358 / 8,134 | 2 / 5,562 (Helm); 4 / 6,351 (Glam) | `Generic` (`2`) / `bruteAvatar` (`isValid=True`, `isHuman=False`) | 22 / 23 | 11 (`Rig_brute\|Walk` @ `0.32s/1.29s`, `maxBoneDelta=34.8 deg`) | `tex_zom_brute_helm_albedo.png` (`2048x2048`), `tex_zom_brute_nohelm_albedo.png` (`2048x2048`), `tex_brute_anime_heart_eye.png` (`512x512`), `tex_gritty_normal.png` (`256x256`) | `-0.0004 m` / `2.133 m` |
+| **Tracksuit** | `screamer.fbx` | 1,575,468 B | 4,408 / 3,816 | 3 / 4,408 | `Generic` (`2`) / `screamerAvatar` (`isValid=True`, `isHuman=False`) | 22 / 23 | 11 (`Rig_screamer\|Run` @ `0.20s/0.79s`, `maxBoneDelta=62.1 deg`) | `tex_zom_screamer_albedo.png` (`1024x1024`), `tex_zombie_eye_comic.png` (`512x512`), `tex_gritty_normal.png` (`256x256`) | `-0.0081 m` / `1.787 m` |
+| **Watercooler** | `shambler.fbx` | 1,374,284 B | 4,876 / 4,510 | 3 / 4,876 | `Generic` (`2`) / `shamblerAvatar` (`isValid=True`, `isHuman=False`) | 22 / 23 | 9 (`Rig_shambler\|Walk` @ `0.32s/1.29s`, `maxBoneDelta=23.9 deg`) | `tex_zom_shambler_albedo.png` (`1024x1024`), `tex_zombie_eye_comic.png` (`512x512`), `tex_gritty_normal.png` (`256x256`) | `0.0000 m` / `1.678 m` |
 
----
+### Submesh & Child-Renderer Inventory
 
-## 3. Final Round-5 Per-Axis Scorecard (0–10 Strict Rubric)
+- **`bloat.fbx` (`3` renderers):** `Mesh_bloat` (`4,282` tris, `4,115` verts, `Mat_Zom_bloat.mat`), `Eye_Left_Mesh` (`288` tris, `185` verts, `mat_zombie_eye_comic.mat`), `Eye_Right_Mesh` (`288` tris, `185` verts, `mat_zombie_eye_comic.mat`).
+- **`mini_zombie.fbx` (`5` renderers):** `Mesh_mini_zombie` (`2,958` tris, `3,165` verts, `Mat_Zom_mini_zombie.mat`), `Eye_Left_Mesh` (`288` tris, `185` verts), `Eye_Right_Mesh` (`288` tris, `185` verts), `Teeth_Lower` (`140` tris, `224` verts, `mat_zombie_teeth_comic.mat`), `Teeth_Upper` (`140` tris, `224` verts, `mat_zombie_teeth_comic.mat`).
+- **`brute.fbx` (`5` renderers — dual-head native):** `Brute_Body` (`4,555` tris, `4,390` verts, `mat_zom_brute_helm.mat`), `Brute_Head_Helmeted` (`1,007` tris, `1,094` verts, `mat_zom_brute_helm.mat`), `Brute_Head_Unhelmeted` (`1,092` tris, `1,178` verts, `mat_zom_brute_nohelm.mat`), `Brute_Eye_Left` (`352` tris, `736` verts, `mat_brute_anime_heart_eye.mat`), `Brute_Eye_Right` (`352` tris, `736` verts, `mat_brute_anime_heart_eye.mat`).
+- **`screamer.fbx` (`3` renderers):** `Mesh_screamer` (`3,832` tris, `3,446` verts, `Mat_Zom_screamer.mat`), `Eye_Left_Mesh` (`288` tris, `185` verts), `Eye_Right_Mesh` (`288` tris, `185` verts).
+- **`shambler.fbx` (`3` renderers):** `Mesh_shambler` (`4,300` tris, `4,140` verts, `Mat_Zom_shambler.mat`), `Eye_Left_Mesh` (`288` tris, `185` verts), `Eye_Right_Mesh` (`288` tris, `185` verts).
 
-| Character Form | Face & Expr | Hair & Headwear | Flesh & Sores/Makeup | Costume & Gags | Anatomy Proportions | 3D Clean / Zero-Clip | **R5 OVERALL** | **VERDICT** |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| **Brutee (Helmeted)** | 8.5 | 8.7 | 8.9 | 9.0 | 8.9 | 8.8 | **8.8** | **PASS** |
-| **Brutee (Unhelmeted Glam)** | 8.7 | 8.0 | 8.8 | 9.0 | 8.8 | 8.7 | **8.7** | **PASS** |
-| **Tracksuit** | 8.8 | 8.4 | 8.6 | 8.9 | 8.4 | 8.8 | **8.7** | **PASS** |
-| **Watercooler** | 8.6 | 8.7 | 8.8 | 8.7 | 8.5 | 8.6 | **8.7** | **PASS** |
-| **Squirts** | 8.5 | 9.0 | 8.9 | 8.8 | 8.5 | 8.4 | **8.7** | **PASS** |
-| **Pinata** | 8.5 | 8.6 | 8.8 | 8.9 | 8.5 | 8.4 | **8.6** | **PASS** |
-| **OVERALL CAST AVERAGE** | **8.6** | **8.6** | **8.8** | **8.9** | **8.6** | **8.6** | **8.7** | **6 / 6 PASS** |
+### Shared 22-Bone Rig Hierarchy & `Zombie_27` `_IPC` Retargeting Status
 
----
-
-## 4. Iterative Critique & Resolution Log (Pass-1 -> Round 5)
-
-### Pass-1 Audit (`3.5 / 10`) -> Round 2 Fixes
-- **Root Cause Found:** `append_bmesh_to_skinned` lacked `sub_bm.verts.index_update()`, silently dropping all skinned industrial hardware on Brutee and all 3D raised boils/pustules on Pinata & Squirts; Pinata's torn underwear rip sat hidden under her rear shirt hem; Tracksuit had front-leg white stripe bleed and small eyes; Squirts had neon-lime skin and a sharp jagged bonnet; Watercooler/Pinata/Brutee had visible cargo-shorts knee-cuff steps.
-- **Fixes Applied:** Added `sub_bm.verts.index_update()` and preserved `nf.smooth`; restored Brutee's rusted iron hex-nut collar, orange vest, deltoid bolts, steel patch plates, and multi-pouch toolbelt; relocated Pinata's torn right-rear heart-underwear rip to `Z = 0.822`; enlarged Tracksuit eyeballs (`1.58x`) and widened his screaming D-mouth; resculpted Squirts to rich dark olive-green with curved toothy grin and smooth pink baby bonnet; deleted obsolete `prop_watercooler_tie.fbx`; implemented `smooth_continuous_pant_legs`.
-
-### Round-2 Audit (`5.0 / 10`) -> Round 3 Fixes
-- **Discrepancies Flagged:** `heads_closeup.png` cropped outer heads and `brutee_glam_swap.png` had overlapping arms; Squirts' double-wall bonnet had black outline-bleed holes; Tracksuit had black single-sided hair triangles; Pinata had floating hair ear-flaps and rear shirt duck-tail; Brutee's hex-nut looked like a tiger-striped pool noodle and his calves had sharp kite-fin edges.
-- **Fixes Applied:** Widened close-up (`Z = 5.45`, `X = +-1.38`) and Glam swap (`X = +-0.76`) camera framing; rebuilt Squirts' bonnet as a clean closed outer-only dome (`+3.4 cm` clearance) and resculpted his head toward a spherical baby ellipsoid; replaced Tracksuit's back hair with 13 solid closed blonde locks; re-sculpted Pinata's bilateral drooped breasts & front-only gravity belly; made Brutee's hex nut flat-shaded cast iron with fine rust patina, subdivided & radial-lofted his diamond calves, and painted a hollow silver belt buckle.
-
-### Round-3 Audit (`6.6 / 10`) -> Round 4 Fixes
-- **Discrepancies Flagged:** Catastrophic brown-and-white UV splatter on Brutee's right forearm (caused by Sub-patch E `U[0.56..0.72], V[0.82..0.98]` colliding with the Right Hand/Forearm UV island!); missing Brutee shoulder hex bolts; Squirts' inverted-V back bonnet split exposing green occiput; Tracksuit front-shin white bleed, horizontal chest gap under collar, and back sweatband clip; Pinata pinched V-chin & dark left-cheek gash; Watercooler two-tone knee luminance seam.
-- **Fixes Applied:** Mapped base mesh UV occupancy grid and relocated ALL custom UV patches strictly into 100%-empty UV space (`U[0.26..0.54]` and `U[0.76..0.995]`, `V[0.81..0.995]`), curing Brutee's right-forearm splatter 100%; closed Squirts' back bonnet hemisphere to `+-180 deg` down to nape + added 5 bold back blisters + 3D white diaper fastening tabs (**Squirts passed at `8.6 / 10`**); fixed Tracksuit's outer-lateral-only leg stripes, extended red stand-up collar into torso, and cleared back sweatband; added `uniform_pants_shade` to equalize shorts-vs-shin luminance; restored Brutee's outer-deltoid hex bolts + forearm plates and added Glam arched brows & vivid violet eyeshadow.
-
-### Round-4 Audit (`7.9 / 10`, Squirts `8.6` PASS) -> Round 5 Final Polish (`8.7 / 10`, `6 / 6` PASS)
-- **Discrepancies Flagged:**
-  1. **Brutee Glam Black Diagonal Y-Cheek Crease:** Root-caused directly in `generate_stylized_zombie_textures_bl281.py`: `gb_m` masked `np.abs(px)` instead of `sgn * px`, causing each eyebrow parabola to continue curving downward across the opposite cheek! Changing all eyebrow masks to same-side `sgn * px` erased the black Y-cheek crease **100.0%**.
-  2. **Brutee Orange Vest Black Clipping Triangles & Boxy Poncho Flare:** Caused by sampling arm vertices (`|x| < 0.37`) into the vest radius. Restricted vest sampling strictly to torso bones (`arm_w < 0.20, |x| < 0.265`) with explicit normal recalculation -> snug athletic V-taper fit, zero black triangles, deltoid hex bolts 100% exposed.
-  3. **Tracksuit Flat Dome Top Hair:** Restored 11 dynamic, billowing, plump windblown warm-blonde hair waves erupting upward/backward out of the uninterrupted crimson sweatband.
-  4. **Pinata Pointy `< >` Cheek Corners & Skinny Neck Pinch:** Replaced lateral cheek spike with smooth rounded bulbous jowls merging seamlessly into a thick heavy double-chin fat neck (`neck = 2.46x` WC, `cheek = 1.82x` WC, squat `k_leg = 0.84`), and shifted the rear right-butt heart-underwear tear `1.5 cm` inward (`py > 0.042`).
-  5. **Watercooler Broken Collar Outline & Faint Knee Seam:** Replaced stacked sharp-edged collar blocks with sleek smooth-shaded folded V-neck lapels, increased forehead worry-crease contrast, and equalized trouser luminance (`contrast = 0.07`, `14` knee smooth passes).
-  6. **Squirts Polish:** Tucked his tied pink chin ribbon bow snugly closer to his throat (`+1.6 cm` `+Y`).
+- **Exact Bone List (identical across all 5 FBXs — `23` rig nodes = `Rig_<name>` root + `22` skinned bones):**
+  `Rig_<name>`, `Hips`, `Spine`, `Chest`, `Neck`, `Head`, `Jaw`, `Eye_Left`, `Eye_Right`, `LeftShoulder`, `LeftUpperArm`, `LeftLowerArm`, `LeftHand`, `RightShoulder`, `RightUpperArm`, `RightLowerArm`, `RightHand`, `LeftUpperLeg`, `LeftLowerLeg`, `LeftFoot`, `RightUpperLeg`, `RightLowerLeg`, `RightFoot`.
+- **`Zombie_27` `_IPC` Humanoid Retargeting Check:** All 5 FBXs currently have `ModelImporter.animationType == ModelImporterAnimationType.Generic` (`animationType: 2`, `avatar.isHuman == false`). Consequently, `Assets/Zombie_27/Animation/In_Place/*_IPC.fbx` Humanoid animation clips **cannot** retarget onto these FBXs in their current import configuration. All 22 bone names map cleanly to standard Unity Humanoid slots (`Hips`, `Spine`, `Chest`, `Neck`, `Head`, `Jaw`, `Left/RightEye`, `Left/RightShoulder/UpperArm/LowerArm/Hand`, `Left/RightUpperLeg/LowerLeg/Foot`), but converting them to `Humanoid` (`animationType: 3`) would require handling their non-T-pose rest poses (Watercooler, Tracksuit, and Pinata have arms modeled forward in zombie reach; Brutee is in A-pose; Squirts is in T-pose).
+- **Embedded `AnimationClip` Coverage:**
+  - Shared 9 clips on all 5 FBXs: `ArmSwingAttack` (`1.13s`), `BiteAttack` (`1.13s`), `ClimbWindow` (`1.38s`), `CrawlTwoLegs` (`1.46s`), `DeathCollapse` (`1.21s`), `HitReact` (`0.63s`), `Idle` (`1.29s`), `LimpOneLeg` (`1.46s`), `Walk` (`1.29s`; `1.17s` on `mini_zombie`).
+  - Archetype-specific extra clips: `bloat` adds `Explode` (`1.29s`); `mini_zombie` adds `FaceGrab` (`0.96s`), `FaceGrabBite` (`0.79s`), `Scurry` (`1.00s`); `brute` adds `HitFlinch` (`0.63s`), `Smash` (`1.29s`); `screamer` adds `Run` (`0.79s`), `Scream` (`1.21s`).
 
 ---
 
-## 5. Direct3D12 6-Stage Gate Verification & Quest 3S Budgets (`bl285_round5_gates.log`)
+## 3. Disk & Git Provenance Cross-Check (`Art/Models/*.fbx` vs `meshes/ZOM/` vs `dashboard/previews/` vs `art/blender/`)
 
-- **Unity Command:** `Unity.exe -batchmode -force-d3d12 -executeMethod BarricadeGameQuest.EditorTools.StylizedZombiePrefabRebuilder.RunBL281Direct3D12FullSuite -quit` (`UNITY_EXIT = 0`, `0` console errors, `0` magenta pixels across all 6 `1920x1080` renders).
-- **Stage 1 — `RebuildAll5StylizedZombiePrefabs`:** PASSED (`5/5` prefabs rebuilt in place preserving GUIDs, NGO, colliders & embedded clips; `Mat_Stylized_Brutee_Glam.mat` wired cleanly onto `Brute_Head_Unhelmeted`; obsolete `prop_watercooler_tie` removed).
-- **Stage 2 — `RunQAGateStylizedZombies` (`9/9` PASSED):**
-  - `T1 ValidHumanoidAvatars`: `True`
-  - `T2 MatteComicHorrorToonShaders`: `True` (`_GrittySmoothness <= 0.20`, `_SpecStrength <= 0.03`, `_SubsurfaceWrap = 0`, `_ProceduralDetailMode = 0`)
-  - `T3 ZeroCollidersOnDecorativeProps`: `True` (`propCols = 0` on all 5 prefabs)
-  - `T4 BruteeHardHatAndGlamSwapContract`: `True` (exclusive `Brute_Head_Helmeted` + `prop_brutee_hardhat` <-> `Brute_Head_Unhelmeted` Glam head swap verified!)
-  - `T5 Quest3SRendererAndTriBudgets` (`<= 7,800` tris, `<= 3` active renderers):
-    - `Zombie_Watercooler`: `2` rends, `5,786` tris (`minY = 0.000 m`, `H = 1.84 m`)
-    - `Zombie_Tracksuit`: `2` rends, `6,268` tris (`minY = 0.000 m`, `H = 1.95 m`)
-    - `Zombie_Brutee`: `3` active rends, `7,072` tris (`minY = 0.000 m`, `H = 1.89 m`)
-    - `Zombie_Squirts`: `3` active rends, `6,521` tris (`minY = 0.000 m`, `H = 0.94 m`)
-    - `Zombie_Pinata`: `2` rends, `6,432` tris (`minY = 0.000 m`, `H = 1.71 m`)
-  - `T6 SquirtsWornProxyAndEyeGazeHeadBone`: `proxy = True, eyeHeads = True`
-  - `T7 Direct3D12VisualProofs1920x1080`: `frontPink = 0, tqPink = 0, sidePink = 0, backPink = 0, closePink = 0, glamPink = 0`
-  - `T8 HatlessWatertightBaseMeshes`: `hatUVs = 0` across all 5 prefabs, all soles grounded at `minY = 0.000 m`
-  - `T9 QuantitativeAnatomicalSilhouettes`: `brute = True (V=1.72, arm=2.26x, elbow=2.87x, neck=2.15x, thigh=1.49x, calf=2.10x)`, `pinata = True (waist=1.87x, waist>sh=0.700>0.672, neck=2.46x, cheek=1.82x, chestD=2.29x, bellyCoVY=0.896<navel=0.997, thigh=1.41x)`, `tracksuit = True (hips/H=0.572>0.543, waist=0.84x)`, `squirts = True (hips/H=0.411, head/H=0.287, worldH=0.94m, minY=0.000m)`, `allGrounded = True`
-- **Stage 3 — `MT-122` (`4/4` PASSED):** Zero lingering green particles; Brutee exclusive single-head Glam swap & 3D helmet pop-off (`spawn=(1/0), deflect=(1/0), popOff=(0/1, berserk=True, debris3D=True, expiry60s=True), poolReuse=(1/0)`); hardhat ding SFX (`2/2`); `limbs_broken` stat hook (`0->1`).
-- **Stage 4 — `MT-214` (`3/3` PASSED):** Proportional `0.10 s` accel/decel; direction-change boost (`2.86x`, `0 B` GC); localized limb flash, knockback & `200 ms` end-of-jerk freeze.
-- **Stage 5 — `MT-230` (`6/6` PASSED):** Support colliders, bounded hit-reacts, foot-bone stride calibration (`<= 0.22 in` slip), upright/prone floor clamp, `0` watchdog failures across all 5 archetypes, `4/4` negative fault detectors + witness PNGs.
-- **Stage 6 — `MT-234` (`5/5` PASSED):** Window climb archetypes, blocked-vs-crate landing, hybrid NavMesh U-maze (`0 B` refresh alloc), `6/6` oblique `65 deg` doorway clearance.
+### Provenance Determination
+
+**Confirmed: All 5 `unity/Assets/_Project/Art/Models/{bloat,mini_zombie,brute,screamer,shambler}.fbx` models are genuine decimated & rigged Hunyuan3D meshes derived directly from `meshes/ZOM/ZOM-*/*_clean.fbx`.** They were **not** overwritten by the `2026-12-31` procedural `art/scripts/build_*_character.py` scripts.
+
+| Source Location | Contents & Fidelity | Relationship to `Art/Models/*.fbx` |
+|---|---|---|
+| `meshes/ZOM/ZOM-PINATA/` | `ZOM-PINATA_clean.fbx` (`11.57 MB`), `_clean.obj` (`183,680` faces), `_clean_albedo.png` (`2048x2048`, `sha=10a0b0b5cc33`) | Raw unrigged Hunyuan3D source. `bloat.fbx` was decimated to `4,282` body tris + rigged by `rig_hunyuan_zombies.py` & `fix_zombies_rig_weights_eyes_arms.py`; `tex_zom_bloat_albedo.png` was downscaled to `1024x1024` (`sha=8bc0bdb89c0b`) with socket paint. |
+| `meshes/ZOM/ZOM-SQUIRTS/` | `ZOM-SQUIRTS_clean.fbx` (`12.84 MB`), `_clean.obj` (`214,166` faces), `_clean_albedo.png` (`2048x2048`, `sha=5d81bb3744e6`) | Raw unrigged Hunyuan3D source. `mini_zombie.fbx` was decimated to `2,958` body tris + rigged + given 3D eyes/teeth; `tex_zom_mini_zombie_albedo.png` was downscaled to `1024x1024` (`sha=dfb59bc0d03c`). |
+| `meshes/ZOM/ZOM-BRUTEE-HELM/` & `ZOM-BRUTEE-NOHELM/` | `ZOM-BRUTEE-HELM_clean.fbx` (`10.75 MB`, `173,876` faces) + `_clean_albedo.png` (`2048x2048`, `sha=d9a0237bd297`); `ZOM-BRUTEE-NOHELM_clean.fbx` (`11.01 MB`, `178,234` faces) + `_clean_albedo.png` (`2048x2048`, `sha=9a16abfd93e2`) | Raw unrigged Hunyuan3D dual-head sources. `brute.fbx` was assembled by `build_brute_zombie.py` (splitting both meshes at `SEAM_Z = 1.660 m` inside the hex-nut collar into `Brute_Body`, `Brute_Head_Helmeted`, `Brute_Head_Unhelmeted` + `Brute_Eye_Left/Right`) and budget-decimated by `mt24_optimize_brute_budget.py`. Both `tex_zom_brute_helm_albedo.png` (`sha=d9a0237bd297`) and `tex_zom_brute_nohelm_albedo.png` (`sha=9a16abfd93e2`) remain byte-identical `2048x2048` copies of the raw Hunyuan3D albedos. |
+| `meshes/ZOM/ZOM-TRACKSUIT/` | `ZOM-TRACKSUIT_clean.fbx` (`6.79 MB`), `_clean.obj` (`92,166` faces), `_clean_albedo.png` (`2048x2048`, `sha=265eddcdb34e`) | Raw unrigged Hunyuan3D source. `screamer.fbx` was decimated to `3,832` body tris + rigged + given 3D eyes; `tex_zom_screamer_albedo.png` was downscaled to `1024x1024` (`sha=d3aafdd33497`). |
+| `meshes/ZOM/ZOM-WATERCOOLER/` | `ZOM-WATERCOOLER_clean.fbx` (`9.18 MB`), `_clean.obj` (`139,660` faces), `_clean_albedo.png` (`2048x2048`, `sha=b4732bb0ebc8`) | Raw unrigged Hunyuan3D source. `shambler.fbx` was decimated to `4,300` body tris + rigged + given 3D eyes; `tex_zom_shambler_albedo.png` was downscaled to `1024x1024` (`sha=8495c3b925dd`). |
+| `dashboard/previews/models/asset-ZOM-*.glb` | 5 web-viewer `.glb` files (`339 KB`–`403 KB`; note: located under `dashboard/previews/models/`, not `dashboard/public/previews/models/`) | Lightweight GLB exports of the decimated rigged `Art/Models/*.fbx` assets (`3,814`–`7,358` tris, identical submesh & bone names such as `Brute_Head_Helmeted`, `Brute_Head_Unhelmeted`, `Mesh_bloat`, `Eye_Left_Mesh`). |
+| `art/blender/*.blend` | Two distinct generations: (a) Dec 19–20 Hunyuan rigged working `.blend` files (`bloat.blend`, `brute.blend`, `mini_zombie.blend`, `screamer.blend`, `shambler.blend`); (b) Dec 31 untracked procedural all-quad `.blend` files (`brute_glam_character.blend`, `brute_hardhat_character.blend`, `mini_baby_character.blend`, `party_bloat_character.blend`, `screamer_tracksuit_character.blend`, `shambler_manbun_character.blend`) built by `art/scripts/build_*_character.py`. | Group (a) produced `Art/Models/*.fbx`. Group (b) are unrigged/separate procedural Blender experiments that were never exported into `Art/Models/*.fbx`. |
+
+### Git History of `unity/Assets/_Project/Art/Models/*.fbx`
+
+- `706cee9` — `fix(anim,audio): MT-103 Brutee Walk A-pose quaternion rig repair & VIP Radio knob/dial clearance` (updated `brute.fbx`)
+- `41a06fc` — `feat(art): implement MT-90 Squirts alternating-stride Scurry walk cycle in Blender 5.3 & QA gate` (updated `mini_zombie.fbx`)
+- `90ef546` — `chore: initial private baseline after Hardening Batch A (QA Gate HA)` (initial commit of all 5 FBXs; `bloat.fbx`, `screamer.fbx`, and `shambler.fbx` have remained unchanged since this baseline)
+
+---
+
+## 4. Objective Visual & Rig Observations from the 7 Direct3D12 Renders
+
+- **Brutee Dual-Head Glam Availability (`hunyuan_zombies_brutee_glam_swap.png`):** `brute.fbx` already contains both `Brute_Head_Helmeted` and `Brute_Head_Unhelmeted` split cleanly inside the hex-nut collar, both using full `2048x2048` Hunyuan3D diffuse textures. In the unhelmeted state, the aftermarket 3D `Brute_Eye_Left` / `Brute_Eye_Right` anime heart-eye spheres (`mat_brute_anime_heart_eye.mat`) sit noticeably forward of the painted eye makeup on `tex_zom_brute_nohelm_albedo.png`, partially overlapping the brow/eyeshadow region.
+- **Texture Resolution Split:** `brute.fbx` retains full `2048x2048` Hunyuan3D diffuse textures on both heads/body, whereas `bloat.fbx`, `mini_zombie.fbx`, `screamer.fbx`, and `shambler.fbx` currently sample `1024x1024` downscaled copies (`tex_zom_*_albedo.png`) while their `2048x2048` sources remain intact in `meshes/ZOM/ZOM-*/`.
+- **Silhouette & Scale Differences vs Active Prefabs:**
+  - `mini_zombie.fbx` (Squirts) stands `0.395 m` tall unscaled (`1.0x`), noticeably smaller than the `0.94 m` stylized `Zombie_Squirts.prefab`.
+  - `brute.fbx` stands `2.133 m` tall (`7'0"`), taller than the `1.89 m` stylized `Zombie_Brutee.prefab`.
+  - `bloat.fbx` (Pinata) has `1.584 m` height and shows worn dark-tan patches on the rear of the purple trousers in `hunyuan_zombies_lineup_back.png` (no red white-heart underwear rip).
+  - `shambler.fbx` (Watercooler, `1.678 m`), `screamer.fbx` (Tracksuit, `1.787 m`), and `bloat.fbx` (Pinata, `1.584 m`) are bound with arms reaching forward in rest pose; `brute.fbx` is bound in an A-pose and `mini_zombie.fbx` in a T-pose.
+- **Mid-Action Joint Deformation (`hunyuan_zombies_rig_pose_test.png`):** All 5 embedded primary locomotion clips evaluate cleanly at `25%` normalized time with visible hip, knee, shoulder, and elbow articulation (`23.9 deg` to `68.1 deg` peak bone rotation delta). `brute.fbx` (`Walk`), `screamer.fbx` (`Run`), and `mini_zombie.fbx` (`Scurry`) display pronounced limb stride separation; `bloat.fbx` (`Walk`) and `shambler.fbx` (`Walk`) display tighter, shuffling stride and upper-body sway (`23.9 deg` max bone delta).

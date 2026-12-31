@@ -1,6 +1,6 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T11:42:46-05:00`
+- **Generated:** `2026-12-31T12:30:46-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `1babf8acba10fabf17dfb15837a2dc9f20eb2f5c`
 
 ## Current Working-Tree Status (`git status -sb`)
@@ -8,6 +8,7 @@
 ## main...origin/main
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
+ M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
@@ -22,6 +23,7 @@
  M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
  M unity/Assets/_Project/Art/Materials/Mat_PooledSoftParticle.mat
  M unity/Assets/_Project/Art/Materials/Mat_TitleCard_Illustrated.mat
+ M unity/Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
@@ -71,6 +73,8 @@
 ?? "unity/Assets/Supercyan Character Pack Zombie Sample/"
 ?? unity/Assets/Zombie_27.meta
 ?? unity/Assets/Zombie_27/
+?? unity/Assets/_Project/Editor/StylizedZombiePrefabRebuilder.HunyuanAudit.cs
+?? unity/Assets/_Project/Editor/StylizedZombiePrefabRebuilder.HunyuanAudit.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)

@@ -2,7 +2,7 @@
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
 > - **Parent Private Commit:** `1babf8acba10fabf17dfb15837a2dc9f20eb2f5c`
-> - **Generated Timestamp:** `2026-12-31T11:42:46-05:00`
+> - **Generated Timestamp:** `2026-12-31T12:30:46-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -522,7 +522,7 @@ EditorBuildSettings:
 | `ZombiePortalTraversal.OnPortalTraversalCompleted` | `public event Action<PortalEntryAnchor> OnPortalTraversalCompleted` | `ZombieBreachAndLimbAI` |
 | `ZombiePortalTraversal.OnPortalTraversalStarted` | `public event Action<PortalEntryAnchor> OnPortalTraversalStarted` | _(Inspector / internal / unsubscribed)_ |
 
-### 2.3 Complete C# Script API Specifications (`309` Scripts)
+### 2.3 Complete C# Script API Specifications (`310` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3145,7 +3145,7 @@ EditorBuildSettings:
 - **Outbound Editor/QA Dependencies (`4`):** `MT122VfxAndBruteeHelmetQAVerification`, `MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification`, `MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification`, `MT234WindowClimbsCrateLandingAndHybridNavMeshQAVerification`
 - **Shared-State & Engine Touchpoints:** `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `ShaderGlobals`
 - **Types:**
-  - `public static class StylizedZombiePrefabRebuilder`
+  - `public static partial class StylizedZombiePrefabRebuilder`
   - `StylizedZombiePrefabRebuilder.private struct PropSpec`
   - `StylizedZombiePrefabRebuilder.private struct ArchetypeSpec`
   - `StylizedZombiePrefabRebuilder.private struct AnatomyMetrics`
@@ -3191,6 +3191,23 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Rebuild All 5 Stylized Zombie Prefabs (BL-281)", false, 26)] public static void RebuildAll5StylizedZombiePrefabs()`
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Stylized Zombie Lineup & Rig QA", false, 281)] public static void RunQAGateStylizedZombies()`
   - `public static void RunBL281Direct3D12FullSuite()`
+
+#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.HunyuanAudit.cs` (624 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `System.Linq`, `System.Text`, `UnityEditor`, `UnityEngine`
+- **Shared-State & Engine Touchpoints:** `CameraClearOrPassthrough`, `ShaderGlobals`
+- **Types:**
+  - `public static partial class StylizedZombiePrefabRebuilder`
+  - `StylizedZombiePrefabRebuilder.private struct HunyuanAuditSpec`
+- **Public / Serialized Fields & Properties:**
+  - `public string DisplayName`
+  - `public string FbxPath`
+  - `public string PrimaryClipKeyword`
+  - `public string FallbackClipKeyword`
+  - `public bool IsBrutee`
+  - `public bool IsSquirts`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Hunyuan3D Zombie Side-by-Side Audit (BL-286)", false, 282)] public static void RunHunyuanZombieDiagnosticRenders()`
 
 #### `Assets/_Project/Editor/TitleCardAndRebrandQAVerification.cs` (216 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
