@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-30T21:16:59-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `22d588ef15e99e9408ba82af087a07ed329f50d7`
+- **Generated:** `2026-12-30T21:49:36-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `cce65b96c983335df5f13e11406e9d98eb5631dc`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -50,9 +50,39 @@
  M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
  M unity/Assets/_Project/Scenes/DevRoom.unity
  M unity/Assets/_Project/Scenes/MainGameplay.unity
+ M unity/ProjectSettings/PackageManagerSettings.asset
+ M unity/ProjectSettings/ProjectSettings.asset
+?? unity/Assets/ArtStore3D.meta
+?? unity/Assets/ArtStore3D/
+?? "unity/Assets/Supercyan Character Pack Zombie Sample.meta"
+?? "unity/Assets/Supercyan Character Pack Zombie Sample/"
+?? unity/Assets/Zombie_27.meta
+?? unity/Assets/Zombie_27/
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `cce65b9` -- BL-279: Limb red flash, 0.2s jerk freeze, prone crawler, Brutee helmet/Berserk & Squirts hops (v0.9.279)
+- **Commit SHA:** `cce65b96c983335df5f13e11406e9d98eb5631dc`
+- **Timestamp:** `2026-12-30T21:49:32-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 191 ++++-
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |  69 +-
+ .../_Project/Editor/DashboardTunableWatcher.cs     |  55 +-
+ .../Scripts/AI/ZombieBreachAndLimbAI.Navigation.cs | 242 ++++++-
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 275 ++++++--
+ unity/Assets/_Project/Scripts/AI/ZombieHitZone.cs  |   8 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      | 783 ++++++++++++++++++---
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   9 +-
+ .../_Project/Scripts/Audio/ComicAudioManager.cs    |  73 +-
+ .../_Project/Scripts/Core/GameTunablesConfig.cs    |  27 +-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   8 +-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |  36 +-
+ 13 files changed, 1577 insertions(+), 200 deletions(-)
+```
 
 ### `22d588e` -- BL-277: Live Solo scan priority, phantom occluder purge, frame hits & 60s nail/decal expiry
 - **Commit SHA:** `22d588ef15e99e9408ba82af087a07ed329f50d7`
@@ -415,18 +445,5 @@
  .../_Project/Scripts/XR/RoomPortalManager.cs       |   4 +
  .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  73 +++---
  11 files changed, 391 insertions(+), 126 deletions(-)
-```
-
-### `c4e2e8c` -- BL-260: Fix Android CS0176 compile failure, align Suite 9 reload test, build v0.9.260 APK
-- **Commit SHA:** `c4e2e8ce17a4749db317bc19317804378a1e17a7`
-- **Timestamp:** `2026-12-29T12:01:32-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     3 +-
- docs/project-state.json                            | 19424 ++++++++++---------
- .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |     5 +-
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |     2 +-
- 4 files changed, 9817 insertions(+), 9617 deletions(-)
 ```
 
