@@ -1,12 +1,11 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T17:04:55-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c35cca5a769bde69318ecc558148b2ce25566bdb`
+- **Generated:** `2026-12-31T17:37:02-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `39495eb96b2b52d46cbdc917ef19258838ff5d71`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
@@ -45,9 +44,56 @@
  M unity/Assets/_Project/Scenes/DevRoom.unity
  M unity/ProjectSettings/DynamicsManager.asset
  M unity/ProjectSettings/PackageManagerSettings.asset
+?? "unity/Assets/_Project/Art/Materials/No Name.mat"
+?? "unity/Assets/_Project/Art/Materials/No Name.mat.meta"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `39495eb` -- BL-290: Fix MR recenter Delta^-1, mid-room occluders, hip Host Pod, Brutee skinned neck & pinky grip
+- **Commit SHA:** `39495eb96b2b52d46cbdc917ef19258838ff5d71`
+- **Timestamp:** `2026-12-31T17:36:56-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../build_hunyuan_humanoid_zombies_bl288.py        |   90 +-
+ docs/MASTER_GDD.md                                 |    3 +-
+ docs/project-state.json                            |   18 +-
+ .../StylizedZombies/Props/bl288_eye_sockets.json   |    2 +-
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
+ .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
+ .../Props/prop_brutee_head_helmeted.fbx.meta       |    2 +-
+ .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
+ .../Props/prop_brutee_head_unhelmeted.fbx.meta     |    2 +-
+ .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
+ .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
+ .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
+ .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
+ .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
+ ...nifiedWorldZeroRecenterAndCoOpQAVerification.cs |    4 +-
+ .../Editor/StylizedZombiePrefabRebuilder.cs        |  305 +++-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1474 ++++++++++----------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  836 +++++------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  890 ++++++------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1126 +++++++--------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1030 +++++++-------
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   43 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |   52 +-
+ .../QuestPerformanceProfilerHUD.FlightRecorder.cs  |   30 +-
+ .../Scripts/Core/VFXAndEntityPoolManager.cs        |   25 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  122 +-
+ ...MainGameplayMatchController.MRDevWristTablet.cs |   31 +-
+ .../SessionLaunchGateController.InGameQuickMenu.cs |   64 +-
+ .../Gameplay/SessionLaunchGateController.cs        |   61 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |   11 +-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  139 +-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   57 +
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  210 ++-
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   64 +-
+ 36 files changed, 3872 insertions(+), 2859 deletions(-)
+```
 
 ### `c35cca5` -- BL-289: Standalone Zombie_27 Humanoid MoCap suite, MR Lobby wanderers, ComicInkOutline pass strip & v0.9.289 APK
 - **Commit SHA:** `c35cca5a769bde69318ecc558148b2ce25566bdb`
@@ -988,15 +1034,5 @@
  scripts/start-dashboard.ps1  | 216 ++++++++++++++++++++++++++++++++++++++++++-
  scripts/verify-dashboard.ps1 |  52 ++++++++++-
  7 files changed, 484 insertions(+), 15 deletions(-)
-```
-
-### `30b67f7` -- BL-273 hotfix: remove unescaped parentheses inside launchdashboard.bat if-else block
-- **Commit SHA:** `30b67f73e8f6cf514cfe0229245e9e1516122c2f`
-- **Timestamp:** `2026-12-30T10:12:13-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- scripts/launchdashboard.bat | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
 ```
 
