@@ -2,7 +2,7 @@
 
 > **Document Role:** Authoritative Living Specification & Long-Term Secondary Memory Source  
 > **Official Title:** **Board to Death MR** (`com.dyip16.boardtodeathmr`, technical C# namespace `BarricadeGameQuest.*`)  
-> **App / Dashboard Version:** `App v0.9.287` (`PlayerSettings.bundleVersion`) | `Dashboard v1.5.1` (`http://localhost:8787/`, optional `-Lan` Home Wi-Fi mode)  
+> **App / Dashboard Version:** `App v0.9.288` (`PlayerSettings.bundleVersion`, game-wide smooth shading with cel shading & ink outlines disabled) | `Dashboard v1.5.1` (`http://localhost:8787/`, optional `-Lan` Home Wi-Fi mode)  
 > **Target Hardware:** Untethered Full-Passthrough Mixed Reality Headsets (**Meta Quest 3 & Meta Quest 3S**)  
 > **Last Updated:** 2026-12-31  
 > **Project Root:** `e:\Antigravity Projects\BarricadeGameQuest`  

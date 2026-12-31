@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T15:16:07-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `663679371aa11bc2157745e8644c3ae2b5538de5`
+- **Generated:** `2026-12-31T15:35:03-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `97ac947e3ec1f2bfb87fd3d89d24b2029b57bce3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -59,11 +59,60 @@
 ?? "unity/Assets/Supercyan Character Pack Zombie Sample/"
 ?? unity/Assets/Zombie_27.meta
 ?? unity/Assets/Zombie_27/
-?? unity/Assets/_Project/Editor/StylizedZombiePrefabRebuilder.HunyuanAudit.cs
 ?? unity/Assets/_Project/Editor/StylizedZombiePrefabRebuilder.HunyuanAudit.cs.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `97ac947` -- BL-288 polish: disable cel shading game-wide, raise Brutee Glam eyes, rebuild Tracksuit mouth, add Watercooler 3D eyelids & bloodshot sclera, fix Pinata eye clipping
+- **Commit SHA:** `97ac947e3ec1f2bfb87fd3d89d24b2029b57bce3`
+- **Timestamp:** `2026-12-31T15:34:56-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../build_hunyuan_humanoid_zombies_bl288.py        |  629 +++++++--
+ docs/MASTER_GDD.md                                 |    2 +-
+ .../StylizedZombies/Props/bl288_eye_sockets.json   |   40 +-
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
+ .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
+ .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
+ .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    2 +-
+ .../StylizedZombies/Props/prop_eye_pinata.fbx      |    2 +-
+ .../StylizedZombies/Props/prop_eye_squirts.fbx     |    2 +-
+ .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    2 +-
+ .../StylizedZombies/Props/prop_eye_watercooler.fbx |    2 +-
+ .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    4 +-
+ .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    4 +-
+ .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    4 +-
+ .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
+ .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
+ .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
+ .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
+ .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    4 +-
+ .../StylizedZombies/tex_hunyuan_pinata_normal.png  |    4 +-
+ .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
+ .../StylizedZombies/tex_hunyuan_squirts_normal.png |    4 +-
+ .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
+ .../tex_hunyuan_tracksuit_normal.png               |    4 +-
+ .../tex_hunyuan_watercooler_albedo.png             |    4 +-
+ .../tex_hunyuan_watercooler_normal.png             |    4 +-
+ .../tex_hunyuan_zombie_eyes_atlas.png              |    4 +-
+ .../StylizedZombiePrefabRebuilder.HunyuanAudit.cs  |  865 +++++++++++++
+ .../Editor/StylizedZombiePrefabRebuilder.cs        |    6 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1358 ++++++++++----------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  958 +++++++-------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  946 +++++++-------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1260 +++++++++---------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  972 +++++++-------
+ .../Scripts/Core/AccessibilitySettingsManager.cs   |   24 +-
+ .../_Project/Scripts/Gameplay/LobbyHubManager.cs   |    6 +-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |   19 +-
+ 41 files changed, 4233 insertions(+), 2954 deletions(-)
+```
 
 ### `6636793` -- BL-288 polish v2: enlarged toon eyes, raised Brutee Glam eyes, balanced Pinata & Watercooler halo cleanup
 - **Commit SHA:** `663679371aa11bc2157745e8644c3ae2b5538de5`
@@ -786,24 +835,5 @@
  .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  66 +-
  .../_Project/Scripts/XR/World3DPushButton.cs       |  25 +-
  6 files changed, 960 insertions(+), 38 deletions(-)
-```
-
-### `a34b16f` -- BL-270: Plank Grab Leverage, Partial Reload, Flashlight Grip & 0.5s Hit/Ragdoll
-- **Commit SHA:** `a34b16f6c11f15aa08df085585647d62aa6d4e2f`
-- **Timestamp:** `2026-12-29T22:50:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |   4 +-
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |  10 +-
- .../_Project/Editor/DashboardTunableWatcher.cs     |   4 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      | 142 ++++++++++++++++-----
- .../_Project/Scripts/Core/GameTunablesConfig.cs    |   4 +-
- .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       | 108 ++++++++++++++--
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  15 ++-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  53 +++-----
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  27 +++-
- 10 files changed, 269 insertions(+), 99 deletions(-)
 ```
 

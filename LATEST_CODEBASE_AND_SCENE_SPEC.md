@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `663679371aa11bc2157745e8644c3ae2b5538de5`
-> - **Generated Timestamp:** `2026-12-31T15:16:07-05:00`
+> - **Parent Private Commit:** `97ac947e3ec1f2bfb87fd3d89d24b2029b57bce3`
+> - **Generated Timestamp:** `2026-12-31T15:35:03-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -293,9 +293,9 @@ EditorBuildSettings:
 | `SquirtsWornFaceProxy` | `AI` | `RuntimeMaterialCache`, `ZombieHitZone`, `ZombiePhysicalHitController` | `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `StylizedZombiePrefabRebuilder` | `NGONetworkLifecycle` | `Hardening-BQAV`, `Hardening-GQAV` |
 | `ZombieBreachAndLimbAI` | `AI` | `AudioOcclusionProbe`, `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `LobbyExteriorZombieWanderer`, `LobbyHubManager`, `MRRoomBoundaryMeshBuilder`, `ModularBreakableFurniture`, `NailableObject`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PortalEntryAnchor`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `VRHolsterableItem`, `VRStereoScreenOverlay`, `VRWeaponInstance`, `ZombiePhysicalHitController`, `ZombiePortalTraversal` | `ChaosArtifactWatchdog.ZombieKinematics`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `VFXAndEntityPoolManager`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-90`, `MT-156`, `MT-180`, `MT-214`, `MT-224`, `MT-230`, `MT-234`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-EQAV`, `Hardening-FQAV`, `Hardening-PQAV` |
 | `ZombieBreachAndLimbAI.Navigation` | `AI` | `ComicAudioManager`, `MRRoomBoundaryMeshBuilder`, `PortalEntryAnchor`, `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController`, `ZombiePortalTraversal` | _(root/entry)_ | `PhysicsQueriesOrLayers` | _(indirect/Chaos)_ |
-| `ZombieEyeGazeTracker` | `AI` | `CoLocatedPlayerRig`, `ZombiePhysicalHitController` | `DevRoomUsableAssetFactory`, `VFXAndEntityPoolManager`; Builders: `DevRoomSceneBuilder`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder` | _(local)_ | `MT-122` |
+| `ZombieEyeGazeTracker` | `AI` | `CoLocatedPlayerRig`, `ZombiePhysicalHitController` | `DevRoomUsableAssetFactory`, `VFXAndEntityPoolManager`; Builders: `DevRoomSceneBuilder`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder`, `StylizedZombiePrefabRebuilder.HunyuanAudit` | _(local)_ | `MT-122` |
 | `ZombieHitZone` | `AI` | `WeaponDefinitionSO`, `ZombiePhysicalHitController` | `AudioOcclusionProbe`, `ChaosArtifactWatchdog.DiagnosticsAndVault`, `DesktopFpsSimulator`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombiePhysicalHitController`; Builders: `ChaosCombatPhysicsAndWaveScenarios` | _(local)_ | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-43`, `MT-122`, `MT-155`, `MT-181`, `MT-182`, `MT-214`, `MT-230`, `Hardening-CQAV` |
-| `ZombiePhysicalHitController` | `AI` | `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal` | `AudioOcclusionProbe`, `ChaosArtifactWatchdog.DiagnosticsAndVault`, `ChaosArtifactWatchdog.ZombieKinematics`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevZombieDummy`, `LobbyExteriorZombieWanderer`, `ModularBreakableFurniture`, `QuestPerformanceProfilerHUD.FlightRecorder`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombieEyeGazeTracker`, `ZombieHitZone`, `ZombiePortalTraversal`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-43`, `MT-122`, `MT-130`, `MT-155`, `MT-156`, `MT-180`, `MT-181`, `MT-182`, `MT-186`, `MT-191`, `MT-193`, `MT-214`, `MT-230`, `MT-233`, `MT-234`, `Hardening-CQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
+| `ZombiePhysicalHitController` | `AI` | `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal` | `AudioOcclusionProbe`, `ChaosArtifactWatchdog.DiagnosticsAndVault`, `ChaosArtifactWatchdog.ZombieKinematics`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevZombieDummy`, `LobbyExteriorZombieWanderer`, `ModularBreakableFurniture`, `QuestPerformanceProfilerHUD.FlightRecorder`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombieEyeGazeTracker`, `ZombieHitZone`, `ZombiePortalTraversal`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder`, `StylizedZombiePrefabRebuilder.HunyuanAudit` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-43`, `MT-122`, `MT-130`, `MT-155`, `MT-156`, `MT-180`, `MT-181`, `MT-182`, `MT-186`, `MT-191`, `MT-193`, `MT-214`, `MT-230`, `MT-233`, `MT-234`, `Hardening-CQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `ZombiePortalTraversal` | `AI` | `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `LobbyExteriorZombieWanderer`, `ModularBreakableFurniture`, `NailableObject`, `PortalEntryAnchor`, `VRHolsterableItem`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController` | `ChaosArtifactWatchdog.ZombieKinematics`, `LobbyExteriorZombieWanderer`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `PortalEntryAnchor`, `VFXAndEntityPoolManager`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePhysicalHitController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers` | `MT-15`, `MT-156`, `MT-179`, `MT-180`, `MT-214`, `MT-224`, `MT-230`, `MT-234`, `Hardening-FQAV` |
 | `AudioOcclusionProbe` | `Audio` | `CoLocatedPlayerRig`, `LobbyExteriorZombieWanderer`, `ZombieHitZone`, `ZombiePhysicalHitController` | `BGMusicManager`, `BonusObjectiveManager`, `GameOverLeaderboardUI`, `PerPlayerPopUpShopStation`, `VIPRadioInteractiveTuner`, `ZombieBreachAndLimbAI`; Builders: `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers` | `MT-19`, `MT-47`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-EQAV` |
 | `BGMusicManager` | `Audio` | `AudioOcclusionProbe`, `VIPRadioInteractiveTuner`, `VIPRadioPlaybackAnimator`, `VIPRadioPlaylistConfig`, `WaveManager` | `BonusObjectiveManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `LobbyFloatingPodManager`, `LobbyHubManager`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `SessionLaunchGateController.InGameQuickMenu`, `VIPRadioInteractiveTuner`, `VIPRadioPlaybackAnimator`, `WaveManager`; Builders: `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | _(local)_ | `MT-19`, `MT-46`, `MT-47`, `MT-110`, `Hardening-BQAV`, `Hardening-DQAV` |
@@ -3201,10 +3201,11 @@ EditorBuildSettings:
   - `public static void RunBL288Direct3D12FullSuite()`
   - `public static void RunBL287Direct3D12FullSuite()`
 
-#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.HunyuanAudit.cs` (624 lines)
+#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.HunyuanAudit.cs` (866 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Imports:** `System`, `System.Collections.Generic`, `System.IO`, `System.Linq`, `System.Text`, `UnityEditor`, `UnityEngine`
-- **Shared-State & Engine Touchpoints:** `CameraClearOrPassthrough`, `ShaderGlobals`
+- **Outbound Runtime Dependencies (`2`):** `ZombieEyeGazeTracker`, `ZombiePhysicalHitController`
+- **Shared-State & Engine Touchpoints:** `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `ShaderGlobals`
 - **Types:**
   - `public static partial class StylizedZombiePrefabRebuilder`
   - `StylizedZombiePrefabRebuilder.private struct HunyuanAuditSpec`
@@ -3217,6 +3218,7 @@ EditorBuildSettings:
   - `public bool IsSquirts`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Hunyuan3D Zombie Side-by-Side Audit (BL-286)", false, 282)] public static void RunHunyuanZombieDiagnosticRenders()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Render Clean URP Lit (No Toon) Zombie Proofs", false, 283)] public static void RenderNoToonLitDiagnosticProofs()`
 
 #### `Assets/_Project/Editor/TitleCardAndRebrandQAVerification.cs` (216 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3713,7 +3715,7 @@ EditorBuildSettings:
 - **Key Imports:** `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`2`):** `CoLocatedPlayerRig`, `ZombiePhysicalHitController`
 - **Inbound Runtime Callers (`2`):** `DevRoomUsableAssetFactory`, `VFXAndEntityPoolManager`
-- **Referenced By Editor Builders/Tools (`3`):** `DevRoomSceneBuilder`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder`
+- **Referenced By Editor Builders/Tools (`4`):** `DevRoomSceneBuilder`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder`, `StylizedZombiePrefabRebuilder.HunyuanAudit`
 - **Covered By QA Gates (`1`):** `MT-122`
 - **Types:**
   - `public class ZombieEyeGazeTracker : MonoBehaviour`
@@ -3759,7 +3761,7 @@ EditorBuildSettings:
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`15`):** `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal`
 - **Inbound Runtime Callers (`19`):** `AudioOcclusionProbe`, `ChaosArtifactWatchdog.DiagnosticsAndVault`, `ChaosArtifactWatchdog.ZombieKinematics`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevZombieDummy`, `LobbyExteriorZombieWanderer`, `ModularBreakableFurniture`, `QuestPerformanceProfilerHUD.FlightRecorder`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombieEyeGazeTracker`, `ZombieHitZone`, `ZombiePortalTraversal`
-- **Referenced By Editor Builders/Tools (`4`):** `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder`
+- **Referenced By Editor Builders/Tools (`5`):** `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder`, `StylizedZombiePrefabRebuilder.HunyuanAudit`
 - **Covered By QA Gates (`23`):** `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-43`, `MT-122`, `MT-130`, `MT-155`, `MT-156`, `MT-180`, `MT-181`, `MT-182`, `MT-186`, `MT-191`, `MT-193`, `MT-214`, `MT-230`, `MT-233`, `MT-234`, `Hardening-CQAV`, `Hardening-GQAV`, `Hardening-PQAV`
 - **Singletons Accessed:** `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `MatchPlayerStatsTracker.Instance`, `NailVisualPool.Instance`, `NetworkManager.Singleton`, `PopUpShopEconomy.Instance`, `SharedZTokenDistributor.Instance`, `VFXAndEntityPoolManager.Instance`
 - **Shared-State & Engine Touchpoints:** `PhysicsQueriesOrLayers`, `NGONetworkLifecycle`
@@ -4346,7 +4348,7 @@ EditorBuildSettings:
   - `public AudioClip GetShoppingClip(int index)`
   - `public string GetShoppingTrackTitle(int index)`
 
-#### `Assets/_Project/Scripts/Core/AccessibilitySettingsManager.cs` (101 lines)
+#### `Assets/_Project/Scripts/Core/AccessibilitySettingsManager.cs` (107 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Imports:** `System`, `UnityEngine`
 - **Inbound Runtime Callers (`4`):** `DevRoomFloatingPanel`, `DevRoomSpawnerPanel`, `DevRoomUsableShopStation`, `RandomizedZombieCosmetics`
@@ -4360,8 +4362,8 @@ EditorBuildSettings:
   - `public static event Action<VisualStyleMode> OnVisualModeChanged`
   - `public static event Action<bool> OnCosmeticsToggled`
 - **Public / Serialized Fields & Properties:**
-  - `public static VisualStyleMode HostSharedVisualMode { get; private set; } = VisualStyleMode.StandardCelShaded`
-  - `public static bool LocalSmoothAccessibilityOverride { get; private set; }`
+  - `public static VisualStyleMode HostSharedVisualMode { get; private set; } = VisualStyleMode.SmoothAccessibility`
+  - `public static bool LocalSmoothAccessibilityOverride { get; private set; } = true`
   - `public static VisualStyleMode CurrentVisualMode { get; }`
   - `public static bool CelShadingEnabled { get; }`
   - `public static bool CosmeticsEnabled { get; private set; } = true`
@@ -5509,7 +5511,7 @@ EditorBuildSettings:
   - `public void RestoreLobbyStations()`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnEnable`, `Start`, `OnDisable`
 
-#### `Assets/_Project/Scripts/Gameplay/LobbyHubManager.cs` (323 lines)
+#### `Assets/_Project/Scripts/Gameplay/LobbyHubManager.cs` (325 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`6`):** `BGMusicManager`, `LobbyFloorTransition`, `MRPortalFrameMaterialCatalog`, `MRRoomLayoutNetworkSync`, `RoomPortalManager`, `WaveManager`
@@ -5537,7 +5539,7 @@ EditorBuildSettings:
   - `[Header("Lobby Settings (Host-Controlled)")] public MatchDifficulty difficulty = MatchDifficulty.Standard`
   - `public FriendlyFireMode friendlyFireMode = FriendlyFireMode.None`
   - `public MRPortalFrameStyle selectedPortalFrameStyle = MRPortalFrameStyle.CabinTimber`
-  - `[Range(0, 2)] public int sharedVisualMode = 0`
+  - `[Range(0, 2)] public int sharedVisualMode = 1`
   - `public string selectedRoomProfileId = "default_living_room"`
   - `public float startCountdownSeconds = 5f`
   - `[Header("Runtime State")] public bool isInLobby = true`
@@ -11199,7 +11201,7 @@ EditorBuildSettings:
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 - **FallBack:** `"Hidden/Universal Render Pipeline/FallbackError"`
 
-#### `Assets/_Project/Shaders/ComicHorrorToon.shader` -- `Shader "BarricadeGameQuest/ComicHorrorToon"` (947 lines)
+#### `Assets/_Project/Shaders/ComicHorrorToon.shader` -- `Shader "BarricadeGameQuest/ComicHorrorToon"` (940 lines)
 - **Properties (49):** `_BaseColor ("Base Color", Color) = (1.0, 1.0, 1.0, 1.0)`; `_BaseMap ("Base Map", 2D) = "white" {}`; `_BaseMapStrength ("Base Map Strength", Range(0.0, 1.0)) = 1.0`; `[Toggle] _AlphaClip ("Enable Alpha Cutout", Float) = 0.0`; `_Cutoff ("Alpha Cutout Threshold", Range(0.0, 1.0)) = 0.45`; `_AmbientLift ("Visibility Ambient Lift", Range(0.0, 0.5)) = 0.14`; `_BumpMap ("Gritty Normal Map", 2D) = "bump" {}`; `_BumpScale ("Gritty Normal Strength", Range(0.0, 2.0)) = 0.45`; `_GrungeMap ("Gritty Grunge/Roughness Map", 2D) = "white" {}`; `_GrittyDesaturate ("Gritty Desaturation", Range(0.0, 0.8)) = 0.22`; `_GrittyGrungeStrength ("Gritty Weathering Strength", Range(0.0, 1.0)) = 0.35`; `_GrittySmoothness ("Gritty Specular Smoothness", Range(0.05, 0.95)) = 0.22`; `_ShadowColor ("Shadow Tint", Color) = (0.62, 0.58, 0.66, 1.0)`; `_ShadowThreshold ("Cel Shadow Threshold", Range(-0.5, 0.8)) = 0.05`; `_ShadowSmoothness ("Cel Edge Smoothness", Range(0.001, 0.25)) = 0.06`; `_SpecColor ("Comic Specular Color", Color) = (1.0, 0.98, 0.94, 1.0)`; `_SpecThreshold ("Specular Threshold", Range(0.85, 0.995)) = 0.985`; `_SpecStrength ("Specular Strength", Range(0.0, 0.5)) = 0.02`; `_RimColor ("Rim Highlight Color", Color) = (0.72, 0.80, 0.92, 1.0)`; `_RimPower ("Rim Power", Range(1.0, 8.0)) = 3.8`; `_RimStrength ("Rim Strength", Range(0.0, 1.0)) = 0.18`; `_MaxLightIntensity ("Max Light Intensity Clamp", Range(0.5, 4.0)) = 1.8`; `[Toggle] _UseFilmicShoulder ("Inline ACES Filmic Shoulder", Float) = 1.0`; `_FilmicExposure ("Filmic Pre-Exposure", Range(0.5, 2.0)) = 1.05`; `_SubsurfaceWrap ("Translucent Half-Lambert Wrap", Range(0.0, 0.5)) = 0.0`; `_SubsurfaceColor ("Subsurface Tint", Color) = (0.35, 0.85, 0.95, 1.0)`; `[Enum(Off,0,WoodGrain,1,HammeredIron,2,WaterCaustics,3)] _ProceduralDetailMode ("Procedural Detail Mode", Float) = 0.0`; `_ProceduralDetailScale ("Procedural Detail Scale", Range(1.0, 64.0)) = 14.0`; `_ProceduralDetailStrength ("Procedural Detail Strength", Range(0.0, 0.6)) = 0.0`; `_OutlineColor ("Ink Outline Color", Color) = (0.06, 0.05, 0.08, 1.0)`; `_OutlineWidth ("Outline Width (Meters)", Range(0.0, 0.03)) = 0.0055`; `_OutlineDistScale ("Distance Outline Boost", Range(0.0, 0.01)) = 0.0015`; `_OutlineSmoothBlend ("Smooth Outline Direction Blend", Range(0.0, 1.0)) = 0.55`; `_CreaseInkStrength ("Grazing Ink Boost", Range(0.0, 1.0)) = 0.10`; `[HideInInspector] _DamageStage ("Damage Crack Stage (0-3)", Range(0.0, 3.0)) = 0.0`; `[HideInInspector] _CrackTex ("Damage Crack Overlay", 2D) = "black" {}`; `_EmissionMap ("Emission Map", 2D) = "black" {}`; `[HDR] _EmissionColor ("Emission Color", Color) = (0.0, 0.0, 0.0, 1.0)`; `[HideInInspector] _EmissionPulse ("Emission Pulse Multiplier", Range(0.0, 2.0)) = 1.0`; `[HideInInspector][PerRendererData] _HitFlash ("Per-Renderer Hit Flash (0-1)", Range(0.0, 1.0)) = 0.0`; `[HideInInspector][PerRendererData] _HitFlashColor ("Per-Renderer Hit Flash Color", Color) = (1.0, 0.12, 0.12, 1.0)`; `[HideInInspector][PerRendererData] _HitFlashSegA ("Hit Flash Limb Segment Start WS (w=innerRadius)", Vector) = (0, 0, 0, 0)`; `[HideInInspector][PerRendererData] _HitFlashSegB ("Hit Flash Limb Segment End WS (w=outerFalloffRadius)", Vector) = (0, 0, 0, 0)`; `[HideInInspector][PerRendererData] _VoidDarknessResist ("Boot Void Darkness Resistance", Range(0.0, 1.0)) = 0.0`; `[HideInInspector][PerRendererData] _PortalClipActive ("Portal Clip Active", Float) = 0.0`; `[HideInInspector][PerRendererData] _PortalClipCenter ("Portal Clip Center WS", Vector) = (0, 0, 0, 0)`; `[HideInInspector][PerRendererData] _PortalClipRight ("Portal Clip Right WS (w=halfW)", Vector) = (1, 0, 0, 0.6)`; `[HideInInspector][PerRendererData] _PortalClipUp ("Portal Clip Up WS (w=halfH)", Vector) = (0, 1, 0, 1.0)`; `[HideInInspector][PerRendererData] _PortalClipNormal ("Portal Clip Exterior Normal WS", Vector) = (0, 0, 1, 0)`
 - **Tags:** `{ "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }` | `{ "LightMode"="UniversalForward" }` | `{ "LightMode"="SRPDefaultUnlit" }` | `{ "LightMode"="ShadowCaster" }`
 - **Pass & Render States:** `Name "ComicToonForward"`, `Cull Back`, `ZWrite On`, `Name "ComicInkOutline"`, `Cull Front`, `ZWrite On`, `Name "ShadowCaster"`, `ZWrite On`, `ZTest LEqual`, `ColorMask 0`, `Cull Off`

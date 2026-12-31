@@ -20,8 +20,10 @@
   - **Helmeted Brutee:** `prop_brutee_hardhat` seated `-4 mm` snugly onto the brow ridge covering the dark eye hollows; `0` eye-socket carvings and `0` 3D eyeball meshes under `Brute_Head_Helmeted`.
   - **Brutee Glam:** `233,491` texels projected from `art\references\ZOM-BRUTEE-NOHELM.jpeg` (`#FF007F` chroma masked out) restoring crisp mauve-pink pouty lips, purple-violet eyeshadow, and dark curled upper lashes, paired with `2` ruby-red 3D tracking eyeballs strictly under `Brute_Head_Unhelmeted`.
 - **Tracksuit Mouth Cavity & Chin Skinning Lock:**
-  - Recessed `11` interior mouth cavity vertices and painted `12,634` texels of dark interior + crisp white upper teeth rim matching `art\references\ZOM-TRACKSUIT.png`.
+  - Rebuilt a smooth, symmetrical rolled lip rim and concave screaming mouth bowl directly on the high-poly sculpt copy (`1,010` high-poly verts) *before* Voxel Remesh, QuadriFlow, Shrinkwrap, and `1024x1024` normal map baking, smoothed `19` low-poly mouth rim vertices, flattened residual mouth-interior normal spikes, and painted `20,895` texels of clean rolled lips, dark interior hollow, curved white upper teeth, and subtle red tongue matching `art\references\ZOM-TRACKSUIT.png`.
   - Enforced strict `1.0` `Stylized_Zombie_Head` weight (`0.0` Neck/Spine2/Shoulders/Arms) down to `head_lock_z = 1.328 m` (`chin_lock_z = 1.312 m` front jaw), eliminating chin pulling in `Zombie_Chase_1_Loop_IPC`.
+- **Game-Wide Smooth Shading (Cel Shading & Ink Outlines Disabled):**
+  - Disabled hard cel-shading shadow bands, grazing crease ink, and the inverted-hull `ComicInkOutline` pass game-wide in `ComicHorrorToon.shader`, `AccessibilitySettingsManager.cs`, `LobbyHubManager.cs`, and `StylizedZombiePrefabRebuilder.cs` so all characters and props render with clean smooth half-Lambert shading and `1024x1024` normal detail while preserving `Shader.name == "BarricadeGameQuest/ComicHorrorToon"`, portal aperture clipping, and localized hit-flash.
 
 ---
 
@@ -33,12 +35,12 @@
 
 | Archetype | Eye Parent Transform | Active Eyes | Eyeball Radius | Carved Socket Verts | `EvaluateGazeImmediate` Rotation (`Eye_L` / `Eye_R`) | Sculpted Eyelid Preservation |
 | :--- | :--- | ---: | ---: | ---: | :--- | :--- |
-| `Watercooler` | `Stylized_Zombie_Head` | 2 | `38.0 mm` | 9 | `24.7 deg` / `24.3 deg` | Heavy sleepy upper eyelids intact; baked dark raccoon eye halos cleaned to natural sage-green skin |
-| `Tracksuit` | `Stylized_Zombie_Head` | 2 | `43.0 mm` | 19 | `24.7 deg` / `24.4 deg` | Wide round manic eye rims with natural pale skin sockets intact |
-| `Pinata` | `Stylized_Zombie_Head` | 2 | `29.0 mm` | 5 | `24.7 deg` / `24.3 deg` | Heavy furrowed angry purple V-brow & balanced L/R eye depth (`+0.068 / -0.072 m`) with lavender skin sockets |
+| `Watercooler` | `Stylized_Zombie_Head` | 2 | `38.0 mm` | 8 | `24.7 deg` / `24.3 deg` | Bloodshot sclera + 2 watertight 3D quad upper eyelid shells (`140` quads, `+2.8 mm` clearance) draping across top half of eyeballs; natural sage-green skin sockets |
+| `Tracksuit` | `Stylized_Zombie_Head` | 2 | `43.0 mm` | 24 | `24.7 deg` / `24.4 deg` | Wide round manic eye rims with natural pale skin sockets intact + rebuilt smooth screaming mouth |
+| `Pinata` | `Stylized_Zombie_Head` | 2 | `29.0 mm` | 6 | `24.7 deg` / `24.3 deg` | Heavy furrowed angry purple V-brow; equalized prominent L/R eye depth + zero-clipping vertex clearance pass (`clipCleared=3`) |
 | `Squirts` | `Stylized_Zombie_Head` | 2 | `35.0 mm` | 22 | `24.7 deg` / `24.3 deg` | Angry dark V-brows & curved lower cheek lids with gremlin-green skin sockets |
 | `Brutee (Helmeted)` | `Brute_Head_Helmeted` | **0** | N/A | 0 | Skipped (`glamEyesOff=True`) | Low yellow hard-hat brim & dark brow hollows intact |
-| `Brutee (Glam)` | `Brute_Head_Unhelmeted` | **2** | `36.0 mm` | 16 | `24.7 deg` / `24.4 deg` | Body-matched 1:1 collar fit (`0.2 mm` chin match), raised ruby-red eyes under curled lashes & violet eyeshadow, green skin sockets |
+| `Brutee (Glam)` | `Brute_Head_Unhelmeted` | **2** | `36.0 mm` | 16 | `24.7 deg` / `24.4 deg` | Body-matched 1:1 collar fit (`0.2 mm` chin match), ruby-red eyes raised `+1.8 cm` (`cz=1.752 m`) flush under violet eyeshadow & curled lashes, anchored mauve-pink pouty lips |
 
 ---
 
@@ -48,9 +50,9 @@ All body/head/hardhat materials use `2048x2048` sRGB EMIT-baked albedos + `1024x
 
 | Mesh / Component | Quads | Quad % | Mesh Tris | Non-Manifold | UV Islands | Zero/Flipped UV | Normal Map (`1024x1024`) | Normal Median RGB | Detail Std |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- | :--- | :--- | ---: |
-| `zom_hunyuan_watercooler.fbx` | 3,213 | 100.0% | 6,426 | 0 | 16 | `0 / 0` | `tex_hunyuan_watercooler_normal.png` | `(0.502, 0.502, 0.996)` | `0.0700` |
-| `zom_hunyuan_tracksuit.fbx` | 3,111 | 100.0% | 6,222 | 0 | 15 | `0 / 0` | `tex_hunyuan_tracksuit_normal.png` | `(0.502, 0.502, 0.996)` | `0.0786` |
-| `zom_hunyuan_pinata.fbx` | 2,999 | 100.0% | 5,998 | 0 | 13 | `0 / 0` | `tex_hunyuan_pinata_normal.png` | `(0.502, 0.502, 1.000)` | `0.0665` |
+| `zom_hunyuan_watercooler.fbx` | 3,035 | 100.0% | 6,070 | 0 | 24 | `0 / 0` | `tex_hunyuan_watercooler_normal.png` | `(0.502, 0.502, 1.000)` | `0.0750` |
+| `zom_hunyuan_tracksuit.fbx` | 2,849 | 100.0% | 5,698 | 0 | 13 | `0 / 0` | `tex_hunyuan_tracksuit_normal.png` | `(0.502, 0.502, 1.000)` | `0.0770` |
+| `zom_hunyuan_pinata.fbx` | 2,999 | 100.0% | 5,998 | 0 | 13 | `0 / 0` | `tex_hunyuan_pinata_normal.png` | `(0.502, 0.502, 1.000)` | `0.0670` |
 | `zom_hunyuan_squirts.fbx` | 2,737 | 100.0% | 5,474 | 0 | 16 | `0 / 0` | `tex_hunyuan_squirts_normal.png` | `(0.502, 0.502, 1.000)` | `0.0614` |
 | `zom_hunyuan_brutee.fbx` (`Brute_Body`) | 2,366 | 100.0% | 4,732 | 0 | 23 | `0 / 0` | `tex_hunyuan_brutee_helm_normal.png` | `(0.502, 0.502, 0.996)` | `0.1097` |
 | `prop_brutee_head_helmeted.fbx` | 545 | 100.0% | 1,090 | 0 | 2 | `0 / 0` | Shared `tex_hunyuan_brutee_helm_normal.png` | `(0.502, 0.502, 0.996)` | `0.1097` |
@@ -59,9 +61,9 @@ All body/head/hardhat materials use `2048x2048` sRGB EMIT-baked albedos + `1024x
 
 | Prefab | Humanoid Avatar | Active Renderers | Active Tris (Budget `5,400..6,850`) | Ground `minY` | Height | Live `Zombie_27` `_IPC` Retarget |
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| `Zombie_Watercooler.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `6,666` | `0.0000 m` | `1.717 m` | `Zombie_Walk_F_1_Loop_IPC` (`83.2 deg`) |
-| `Zombie_Tracksuit.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `6,462` | `0.0000 m` | `1.800 m` | `Zombie_Chase_1_Loop_IPC` (`96.6 deg`) |
-| `Zombie_Brutee.prefab` | `Valid / Human` | `3 -> 4` (0 -> 2 eyes) | `6,236 -> 6,368` | `0.0000 m` | `1.975 m` | `Zombie_Walk_F_2_Loop_IPC` (`86.3 deg`) |
+| `Zombie_Watercooler.prefab` | `Valid / Human` | `3` (1 body+3D lids + 2 eyes) | `6,310` | `0.0000 m` | `1.716 m` | `Zombie_Walk_F_1_Loop_IPC` (`83.2 deg`) |
+| `Zombie_Tracksuit.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `5,938` | `0.0000 m` | `1.800 m` | `Zombie_Chase_1_Loop_IPC` (`96.6 deg`) |
+| `Zombie_Brutee.prefab` | `Valid / Human` | `3 -> 4` (0 -> 2 eyes) | `6,260 -> 6,392` | `0.0000 m` | `1.974 m` | `Zombie_Walk_F_2_Loop_IPC` (`86.3 deg`) |
 | `Zombie_Squirts.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `5,714` | `0.0000 m` | `0.880 m` | `Zombie_Chase_2_Loop_IPC` (`87.1 deg`) |
 | `Zombie_Pinata.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `6,238` | `0.0000 m` | `1.585 m` | `Zombie_Walk_F_4_Loop_IPC` (`73.8 deg`) |
 
