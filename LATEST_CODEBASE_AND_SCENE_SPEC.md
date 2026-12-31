@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `1babf8acba10fabf17dfb15837a2dc9f20eb2f5c`
-> - **Generated Timestamp:** `2026-12-31T12:30:46-05:00`
+> - **Parent Private Commit:** `048d5204d183b92742394052249b08f024363d46`
+> - **Generated Timestamp:** `2026-12-31T14:08:46-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -3138,11 +3138,11 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK", false, 52)] public static void BuildQuestApk()`
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK (Clean Cache)", false, 53)] public static void BuildQuestApkCleanCache()`
 
-#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs` (1490 lines)
+#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs` (1792 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`
 - **Outbound Runtime Dependencies (`5`):** `RandomizedZombieCosmetics`, `SquirtsWornFaceProxy`, `ZombieBreachAndLimbAI`, `ZombieEyeGazeTracker`, `ZombiePhysicalHitController`
-- **Outbound Editor/QA Dependencies (`4`):** `MT122VfxAndBruteeHelmetQAVerification`, `MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification`, `MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification`, `MT234WindowClimbsCrateLandingAndHybridNavMeshQAVerification`
+- **Outbound Editor/QA Dependencies (`5`):** `MT122VfxAndBruteeHelmetQAVerification`, `MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification`, `MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification`, `MT234WindowClimbsCrateLandingAndHybridNavMeshQAVerification`, `QuestBudgetAuditor`
 - **Shared-State & Engine Touchpoints:** `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `ShaderGlobals`
 - **Types:**
   - `public static partial class StylizedZombiePrefabRebuilder`
@@ -3150,7 +3150,7 @@ EditorBuildSettings:
   - `StylizedZombiePrefabRebuilder.private struct ArchetypeSpec`
   - `StylizedZombiePrefabRebuilder.private struct AnatomyMetrics`
 - **Enums:**
-  - `StylizedZombiePrefabRebuilder.private enum PropMatKind { PropsAtlas = 0, BodyMat = 1, BruteeGlamMat = 2, PartyHatMat = 3 }`
+  - `StylizedZombiePrefabRebuilder.private enum PropMatKind { PropsAtlas = 0, BodyMat = 1, BruteeGlamMat = 2, PartyHatMat = 3, BruteeHardHatMat = 4 }`
 - **Public / Serialized Fields & Properties:**
   - `public string FbxPath`
   - `public string PropName`
@@ -3191,6 +3191,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Rebuild All 5 Stylized Zombie Prefabs (BL-281)", false, 26)] public static void RebuildAll5StylizedZombiePrefabs()`
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Stylized Zombie Lineup & Rig QA", false, 281)] public static void RunQAGateStylizedZombies()`
   - `public static void RunBL281Direct3D12FullSuite()`
+  - `public static void RunBL287Direct3D12FullSuite()`
 
 #### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.HunyuanAudit.cs` (624 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3437,7 +3438,7 @@ EditorBuildSettings:
   - `public void DestroyAnimGraph()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (5872 lines)
+#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (5884 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`26`):** `AudioOcclusionProbe`, `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `LobbyExteriorZombieWanderer`, `LobbyHubManager`, `MRRoomBoundaryMeshBuilder`, `ModularBreakableFurniture`, `NailableObject`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PortalEntryAnchor`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `VRHolsterableItem`, `VRStereoScreenOverlay`, `VRWeaponInstance`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`
@@ -11920,7 +11921,7 @@ EditorBuildSettings:
       - **`Col_PumpForend`** `pos={x: 0, y: 0.09, z: 0.306}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.098, y: 0.076, z: 0.215}`
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab` (`69` GameObjects, `0` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab` (`30` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Brutee`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
@@ -11933,8 +11934,8 @@ EditorBuildSettings:
     - `SphereCollider`: `isTrigger=0, radius=0.24`
     - `ZombiePhysicalHitController`: `archetypeName=Brute, maxHealth=260, hasBruteHardHat=1, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Brute_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
     - **`Model`** -- `Animator`
-      - **`Stylized_Zombie_LOD0`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
-      - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
+      - **`Brute_Body`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
+      - **`Rig_brutee`** `pos={x: -0, y: 0, z: 0}`
         - **`Stylized_Zombie_Hips`**
           - **`Stylized_Zombie_LeftUpLeg`**
             - **`Stylized_Zombie_LeftLeg`**
@@ -11951,28 +11952,9 @@ EditorBuildSettings:
                   - **`Stylized_Zombie_LeftArm`**
                     - **`Stylized_Zombie_LeftForeArm`**
                       - **`Stylized_Zombie_LeftHand`**
-                        - **`Stylized_Zombie_LeftHandIndex1`**
-                          - **`Stylized_Zombie_LeftHandIndex2`**
-                            - **`Stylized_Zombie_LeftHandIndex3`**
-                              - **`Stylized_Zombie_LeftHandIndex4`**
-                        - **`Stylized_Zombie_LeftHandMiddle1`**
-                          - **`Stylized_Zombie_LeftHandMiddle2`**
-                            - **`Stylized_Zombie_LeftHandMiddle3`**
-                              - **`Stylized_Zombie_LeftHandMiddle4`**
-                        - **`Stylized_Zombie_LeftHandPinky1`**
-                          - **`Stylized_Zombie_LeftHandPinky2`**
-                            - **`Stylized_Zombie_LeftHandPinky3`**
-                              - **`Stylized_Zombie_LeftHandPinky4`**
-                        - **`Stylized_Zombie_LeftHandRing1`**
-                          - **`Stylized_Zombie_LeftHandRing2`**
-                            - **`Stylized_Zombie_LeftHandRing3`**
-                              - **`Stylized_Zombie_LeftHandRing4`**
-                        - **`Stylized_Zombie_LeftHandThumb1`**
-                          - **`Stylized_Zombie_LeftHandThumb2`**
-                            - **`Stylized_Zombie_LeftHandThumb3`**
-                              - **`Stylized_Zombie_LeftHandThumb4`**
                 - **`Stylized_Zombie_Neck`**
                   - **`Stylized_Zombie_Head`**
+                    - **`Stylized_Zombie_HeadTop_End`**
                     - **`Brute_Head_Helmeted`** -- `MeshFilter`, `MeshRenderer`
                     - **`prop_brutee_hardhat`** -- `MeshFilter`, `MeshRenderer`
                     - **`Brute_Head_Unhelmeted`** `[INACTIVE]` -- `MeshFilter`, `MeshRenderer`
@@ -11980,28 +11962,8 @@ EditorBuildSettings:
                   - **`Stylized_Zombie_RightArm`**
                     - **`Stylized_Zombie_RightForeArm`**
                       - **`Stylized_Zombie_RightHand`**
-                        - **`Stylized_Zombie_RightHandIndex1`**
-                          - **`Stylized_Zombie_RightHandIndex2`**
-                            - **`Stylized_Zombie_RightHandIndex3`**
-                              - **`Stylized_Zombie_RightHandIndex4`**
-                        - **`Stylized_Zombie_RightHandMiddle1`**
-                          - **`Stylized_Zombie_RightHandMiddle2`**
-                            - **`Stylized_Zombie_RightHandMiddle3`**
-                              - **`Stylized_Zombie_RightHandMiddle4`**
-                        - **`Stylized_Zombie_RightHandPinky1`**
-                          - **`Stylized_Zombie_RightHandPinky2`**
-                            - **`Stylized_Zombie_RightHandPinky3`**
-                              - **`Stylized_Zombie_RightHandPinky4`**
-                        - **`Stylized_Zombie_RightHandRing1`**
-                          - **`Stylized_Zombie_RightHandRing2`**
-                            - **`Stylized_Zombie_RightHandRing3`**
-                              - **`Stylized_Zombie_RightHandRing4`**
-                        - **`Stylized_Zombie_RightHandThumb1`**
-                          - **`Stylized_Zombie_RightHandThumb2`**
-                            - **`Stylized_Zombie_RightHandThumb3`**
-                              - **`Stylized_Zombie_RightHandThumb4`**
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab` (`67` GameObjects, `0` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab` (`27` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Pinata`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
@@ -12014,8 +11976,7 @@ EditorBuildSettings:
     - `SphereCollider`: `isTrigger=0, radius=0.18`
     - `ZombiePhysicalHitController`: `archetypeName=Bloat, maxHealth=120, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
     - **`Model`** -- `Animator`
-      - **`Stylized_Zombie_LOD0`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
-      - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
+      - **`Rig_pinata`** `pos={x: -0, y: 0, z: 0}`
         - **`Stylized_Zombie_Hips`**
           - **`Stylized_Zombie_LeftUpLeg`**
             - **`Stylized_Zombie_LeftLeg`**
@@ -12032,55 +11993,16 @@ EditorBuildSettings:
                   - **`Stylized_Zombie_LeftArm`**
                     - **`Stylized_Zombie_LeftForeArm`**
                       - **`Stylized_Zombie_LeftHand`**
-                        - **`Stylized_Zombie_LeftHandIndex1`**
-                          - **`Stylized_Zombie_LeftHandIndex2`**
-                            - **`Stylized_Zombie_LeftHandIndex3`**
-                              - **`Stylized_Zombie_LeftHandIndex4`**
-                        - **`Stylized_Zombie_LeftHandMiddle1`**
-                          - **`Stylized_Zombie_LeftHandMiddle2`**
-                            - **`Stylized_Zombie_LeftHandMiddle3`**
-                              - **`Stylized_Zombie_LeftHandMiddle4`**
-                        - **`Stylized_Zombie_LeftHandPinky1`**
-                          - **`Stylized_Zombie_LeftHandPinky2`**
-                            - **`Stylized_Zombie_LeftHandPinky3`**
-                              - **`Stylized_Zombie_LeftHandPinky4`**
-                        - **`Stylized_Zombie_LeftHandRing1`**
-                          - **`Stylized_Zombie_LeftHandRing2`**
-                            - **`Stylized_Zombie_LeftHandRing3`**
-                              - **`Stylized_Zombie_LeftHandRing4`**
-                        - **`Stylized_Zombie_LeftHandThumb1`**
-                          - **`Stylized_Zombie_LeftHandThumb2`**
-                            - **`Stylized_Zombie_LeftHandThumb3`**
-                              - **`Stylized_Zombie_LeftHandThumb4`**
                 - **`Stylized_Zombie_Neck`**
                   - **`Stylized_Zombie_Head`**
-                    - **`prop_pinata_hair_and_hat`** -- `MeshFilter`, `MeshRenderer`
+                    - **`Stylized_Zombie_HeadTop_End`**
                 - **`Stylized_Zombie_RightShoulder`**
                   - **`Stylized_Zombie_RightArm`**
                     - **`Stylized_Zombie_RightForeArm`**
                       - **`Stylized_Zombie_RightHand`**
-                        - **`Stylized_Zombie_RightHandIndex1`**
-                          - **`Stylized_Zombie_RightHandIndex2`**
-                            - **`Stylized_Zombie_RightHandIndex3`**
-                              - **`Stylized_Zombie_RightHandIndex4`**
-                        - **`Stylized_Zombie_RightHandMiddle1`**
-                          - **`Stylized_Zombie_RightHandMiddle2`**
-                            - **`Stylized_Zombie_RightHandMiddle3`**
-                              - **`Stylized_Zombie_RightHandMiddle4`**
-                        - **`Stylized_Zombie_RightHandPinky1`**
-                          - **`Stylized_Zombie_RightHandPinky2`**
-                            - **`Stylized_Zombie_RightHandPinky3`**
-                              - **`Stylized_Zombie_RightHandPinky4`**
-                        - **`Stylized_Zombie_RightHandRing1`**
-                          - **`Stylized_Zombie_RightHandRing2`**
-                            - **`Stylized_Zombie_RightHandRing3`**
-                              - **`Stylized_Zombie_RightHandRing4`**
-                        - **`Stylized_Zombie_RightHandThumb1`**
-                          - **`Stylized_Zombie_RightHandThumb2`**
-                            - **`Stylized_Zombie_RightHandThumb3`**
-                              - **`Stylized_Zombie_RightHandThumb4`**
+      - **`Zom_Pinata`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab` (`68` GameObjects, `0` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab` (`27` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Squirts`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
@@ -12093,8 +12015,7 @@ EditorBuildSettings:
     - `SphereCollider`: `isTrigger=0, radius=0.12`
     - `ZombiePhysicalHitController`: `archetypeName=Mini, maxHealth=35, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
     - **`Model`** -- `Animator`
-      - **`Stylized_Zombie_LOD0`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
-      - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
+      - **`Rig_squirts`** `pos={x: -0, y: 0, z: 0}`
         - **`Stylized_Zombie_Hips`**
           - **`Stylized_Zombie_LeftUpLeg`**
             - **`Stylized_Zombie_LeftLeg`**
@@ -12111,56 +12032,16 @@ EditorBuildSettings:
                   - **`Stylized_Zombie_LeftArm`**
                     - **`Stylized_Zombie_LeftForeArm`**
                       - **`Stylized_Zombie_LeftHand`**
-                        - **`Stylized_Zombie_LeftHandIndex1`**
-                          - **`Stylized_Zombie_LeftHandIndex2`**
-                            - **`Stylized_Zombie_LeftHandIndex3`**
-                              - **`Stylized_Zombie_LeftHandIndex4`**
-                        - **`Stylized_Zombie_LeftHandMiddle1`**
-                          - **`Stylized_Zombie_LeftHandMiddle2`**
-                            - **`Stylized_Zombie_LeftHandMiddle3`**
-                              - **`Stylized_Zombie_LeftHandMiddle4`**
-                        - **`Stylized_Zombie_LeftHandPinky1`**
-                          - **`Stylized_Zombie_LeftHandPinky2`**
-                            - **`Stylized_Zombie_LeftHandPinky3`**
-                              - **`Stylized_Zombie_LeftHandPinky4`**
-                        - **`Stylized_Zombie_LeftHandRing1`**
-                          - **`Stylized_Zombie_LeftHandRing2`**
-                            - **`Stylized_Zombie_LeftHandRing3`**
-                              - **`Stylized_Zombie_LeftHandRing4`**
-                        - **`Stylized_Zombie_LeftHandThumb1`**
-                          - **`Stylized_Zombie_LeftHandThumb2`**
-                            - **`Stylized_Zombie_LeftHandThumb3`**
-                              - **`Stylized_Zombie_LeftHandThumb4`**
                 - **`Stylized_Zombie_Neck`**
                   - **`Stylized_Zombie_Head`**
-                    - **`prop_squirts_bonnet`** -- `MeshFilter`, `MeshRenderer`
+                    - **`Stylized_Zombie_HeadTop_End`**
                 - **`Stylized_Zombie_RightShoulder`**
                   - **`Stylized_Zombie_RightArm`**
                     - **`Stylized_Zombie_RightForeArm`**
                       - **`Stylized_Zombie_RightHand`**
-                        - **`Stylized_Zombie_RightHandIndex1`**
-                          - **`Stylized_Zombie_RightHandIndex2`**
-                            - **`Stylized_Zombie_RightHandIndex3`**
-                              - **`Stylized_Zombie_RightHandIndex4`**
-                        - **`Stylized_Zombie_RightHandMiddle1`**
-                          - **`Stylized_Zombie_RightHandMiddle2`**
-                            - **`Stylized_Zombie_RightHandMiddle3`**
-                              - **`Stylized_Zombie_RightHandMiddle4`**
-                        - **`Stylized_Zombie_RightHandPinky1`**
-                          - **`Stylized_Zombie_RightHandPinky2`**
-                            - **`Stylized_Zombie_RightHandPinky3`**
-                              - **`Stylized_Zombie_RightHandPinky4`**
-                        - **`Stylized_Zombie_RightHandRing1`**
-                          - **`Stylized_Zombie_RightHandRing2`**
-                            - **`Stylized_Zombie_RightHandRing3`**
-                              - **`Stylized_Zombie_RightHandRing4`**
-                        - **`Stylized_Zombie_RightHandThumb1`**
-                          - **`Stylized_Zombie_RightHandThumb2`**
-                            - **`Stylized_Zombie_RightHandThumb3`**
-                              - **`Stylized_Zombie_RightHandThumb4`**
-          - **`prop_squirts_diaper`** -- `MeshFilter`, `MeshRenderer`
+      - **`Zom_Squirts`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab` (`67` GameObjects, `0` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab` (`27` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Tracksuit`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
@@ -12173,8 +12054,7 @@ EditorBuildSettings:
     - `SphereCollider`: `isTrigger=0, radius=0.18`
     - `ZombiePhysicalHitController`: `archetypeName=Screamer, maxHealth=70, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
     - **`Model`** -- `Animator`
-      - **`Stylized_Zombie_LOD0`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
-      - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
+      - **`Rig_tracksuit`** `pos={x: -0, y: 0, z: 0}`
         - **`Stylized_Zombie_Hips`**
           - **`Stylized_Zombie_LeftUpLeg`**
             - **`Stylized_Zombie_LeftLeg`**
@@ -12191,55 +12071,16 @@ EditorBuildSettings:
                   - **`Stylized_Zombie_LeftArm`**
                     - **`Stylized_Zombie_LeftForeArm`**
                       - **`Stylized_Zombie_LeftHand`**
-                        - **`Stylized_Zombie_LeftHandIndex1`**
-                          - **`Stylized_Zombie_LeftHandIndex2`**
-                            - **`Stylized_Zombie_LeftHandIndex3`**
-                              - **`Stylized_Zombie_LeftHandIndex4`**
-                        - **`Stylized_Zombie_LeftHandMiddle1`**
-                          - **`Stylized_Zombie_LeftHandMiddle2`**
-                            - **`Stylized_Zombie_LeftHandMiddle3`**
-                              - **`Stylized_Zombie_LeftHandMiddle4`**
-                        - **`Stylized_Zombie_LeftHandPinky1`**
-                          - **`Stylized_Zombie_LeftHandPinky2`**
-                            - **`Stylized_Zombie_LeftHandPinky3`**
-                              - **`Stylized_Zombie_LeftHandPinky4`**
-                        - **`Stylized_Zombie_LeftHandRing1`**
-                          - **`Stylized_Zombie_LeftHandRing2`**
-                            - **`Stylized_Zombie_LeftHandRing3`**
-                              - **`Stylized_Zombie_LeftHandRing4`**
-                        - **`Stylized_Zombie_LeftHandThumb1`**
-                          - **`Stylized_Zombie_LeftHandThumb2`**
-                            - **`Stylized_Zombie_LeftHandThumb3`**
-                              - **`Stylized_Zombie_LeftHandThumb4`**
                 - **`Stylized_Zombie_Neck`**
                   - **`Stylized_Zombie_Head`**
-                    - **`prop_tracksuit_hair_and_headband`** -- `MeshFilter`, `MeshRenderer`
+                    - **`Stylized_Zombie_HeadTop_End`**
                 - **`Stylized_Zombie_RightShoulder`**
                   - **`Stylized_Zombie_RightArm`**
                     - **`Stylized_Zombie_RightForeArm`**
                       - **`Stylized_Zombie_RightHand`**
-                        - **`Stylized_Zombie_RightHandIndex1`**
-                          - **`Stylized_Zombie_RightHandIndex2`**
-                            - **`Stylized_Zombie_RightHandIndex3`**
-                              - **`Stylized_Zombie_RightHandIndex4`**
-                        - **`Stylized_Zombie_RightHandMiddle1`**
-                          - **`Stylized_Zombie_RightHandMiddle2`**
-                            - **`Stylized_Zombie_RightHandMiddle3`**
-                              - **`Stylized_Zombie_RightHandMiddle4`**
-                        - **`Stylized_Zombie_RightHandPinky1`**
-                          - **`Stylized_Zombie_RightHandPinky2`**
-                            - **`Stylized_Zombie_RightHandPinky3`**
-                              - **`Stylized_Zombie_RightHandPinky4`**
-                        - **`Stylized_Zombie_RightHandRing1`**
-                          - **`Stylized_Zombie_RightHandRing2`**
-                            - **`Stylized_Zombie_RightHandRing3`**
-                              - **`Stylized_Zombie_RightHandRing4`**
-                        - **`Stylized_Zombie_RightHandThumb1`**
-                          - **`Stylized_Zombie_RightHandThumb2`**
-                            - **`Stylized_Zombie_RightHandThumb3`**
-                              - **`Stylized_Zombie_RightHandThumb4`**
+      - **`Zom_Tracksuit`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab` (`67` GameObjects, `0` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab` (`27` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Watercooler`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
@@ -12252,8 +12093,7 @@ EditorBuildSettings:
     - `SphereCollider`: `isTrigger=0, radius=0.18`
     - `ZombiePhysicalHitController`: `archetypeName=Watercooler, maxHealth=100, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
     - **`Model`** -- `Animator`
-      - **`Stylized_Zombie_LOD0`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
-      - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
+      - **`Rig_watercooler`** `pos={x: -0, y: 0, z: 0}`
         - **`Stylized_Zombie_Hips`**
           - **`Stylized_Zombie_LeftUpLeg`**
             - **`Stylized_Zombie_LeftLeg`**
@@ -12270,53 +12110,14 @@ EditorBuildSettings:
                   - **`Stylized_Zombie_LeftArm`**
                     - **`Stylized_Zombie_LeftForeArm`**
                       - **`Stylized_Zombie_LeftHand`**
-                        - **`Stylized_Zombie_LeftHandIndex1`**
-                          - **`Stylized_Zombie_LeftHandIndex2`**
-                            - **`Stylized_Zombie_LeftHandIndex3`**
-                              - **`Stylized_Zombie_LeftHandIndex4`**
-                        - **`Stylized_Zombie_LeftHandMiddle1`**
-                          - **`Stylized_Zombie_LeftHandMiddle2`**
-                            - **`Stylized_Zombie_LeftHandMiddle3`**
-                              - **`Stylized_Zombie_LeftHandMiddle4`**
-                        - **`Stylized_Zombie_LeftHandPinky1`**
-                          - **`Stylized_Zombie_LeftHandPinky2`**
-                            - **`Stylized_Zombie_LeftHandPinky3`**
-                              - **`Stylized_Zombie_LeftHandPinky4`**
-                        - **`Stylized_Zombie_LeftHandRing1`**
-                          - **`Stylized_Zombie_LeftHandRing2`**
-                            - **`Stylized_Zombie_LeftHandRing3`**
-                              - **`Stylized_Zombie_LeftHandRing4`**
-                        - **`Stylized_Zombie_LeftHandThumb1`**
-                          - **`Stylized_Zombie_LeftHandThumb2`**
-                            - **`Stylized_Zombie_LeftHandThumb3`**
-                              - **`Stylized_Zombie_LeftHandThumb4`**
                 - **`Stylized_Zombie_Neck`**
                   - **`Stylized_Zombie_Head`**
-                    - **`prop_watercooler_manbun`** -- `MeshFilter`, `MeshRenderer`
+                    - **`Stylized_Zombie_HeadTop_End`**
                 - **`Stylized_Zombie_RightShoulder`**
                   - **`Stylized_Zombie_RightArm`**
                     - **`Stylized_Zombie_RightForeArm`**
                       - **`Stylized_Zombie_RightHand`**
-                        - **`Stylized_Zombie_RightHandIndex1`**
-                          - **`Stylized_Zombie_RightHandIndex2`**
-                            - **`Stylized_Zombie_RightHandIndex3`**
-                              - **`Stylized_Zombie_RightHandIndex4`**
-                        - **`Stylized_Zombie_RightHandMiddle1`**
-                          - **`Stylized_Zombie_RightHandMiddle2`**
-                            - **`Stylized_Zombie_RightHandMiddle3`**
-                              - **`Stylized_Zombie_RightHandMiddle4`**
-                        - **`Stylized_Zombie_RightHandPinky1`**
-                          - **`Stylized_Zombie_RightHandPinky2`**
-                            - **`Stylized_Zombie_RightHandPinky3`**
-                              - **`Stylized_Zombie_RightHandPinky4`**
-                        - **`Stylized_Zombie_RightHandRing1`**
-                          - **`Stylized_Zombie_RightHandRing2`**
-                            - **`Stylized_Zombie_RightHandRing3`**
-                              - **`Stylized_Zombie_RightHandRing4`**
-                        - **`Stylized_Zombie_RightHandThumb1`**
-                          - **`Stylized_Zombie_RightHandThumb2`**
-                            - **`Stylized_Zombie_RightHandThumb3`**
-                              - **`Stylized_Zombie_RightHandThumb4`**
+      - **`Zom_Watercooler`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
 
 #### Prefab: `Assets/_Project/Resources/NailVisualPool.prefab` (`1` GameObjects, `0` Nested Prefabs)
 - **Hierarchy & Component Wiring:**

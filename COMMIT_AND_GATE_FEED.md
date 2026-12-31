@@ -1,14 +1,18 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T12:30:46-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `1babf8acba10fabf17dfb15837a2dc9f20eb2f5c`
+- **Generated:** `2026-12-31T14:08:46-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `048d5204d183b92742394052249b08f024363d46`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ D art/scripts/__pycache__/carve_sockets_and_seat_3d_eyes.cpython-313.pyc
+ D art/scripts/__pycache__/env_pbr_common.cpython-313.pyc
+ D art/scripts/__pycache__/hunyuan_unity_pipeline.cpython-313.pyc
+ D art/scripts/__pycache__/rig_hunyuan_cosmetics.cpython-313.pyc
+ D art/scripts/__pycache__/upgrade_zombie_eyes_mouths.cpython-313.pyc
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
- M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
@@ -23,7 +27,6 @@
  M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
  M unity/Assets/_Project/Art/Materials/Mat_PooledSoftParticle.mat
  M unity/Assets/_Project/Art/Materials/Mat_TitleCard_Illustrated.mat
- M unity/Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
@@ -50,23 +53,6 @@
  M unity/ProjectSettings/DynamicsManager.asset
  M unity/ProjectSettings/PackageManagerSettings.asset
  M unity/ProjectSettings/ProjectSettings.asset
-?? art/blender/brute_glam_character.blend
-?? art/blender/brute_hardhat_character.blend
-?? art/blender/mini_baby_character.blend
-?? art/blender/party_bloat_character.blend
-?? art/blender/screamer_tracksuit_character.blend
-?? art/blender/shambler_manbun_character.blend
-?? art/blender/textures/
-?? art/scripts/__pycache__/build_mini_baby_character.cpython-313.pyc
-?? art/scripts/__pycache__/build_stylized_zombies_bl281.cpython-313.pyc
-?? art/scripts/__pycache__/char_pipeline_common.cpython-313.pyc
-?? art/scripts/__pycache__/generate_stylized_zombie_textures_bl281.cpython-311.pyc
-?? art/scripts/build_brute_characters.py
-?? art/scripts/build_mini_baby_character.py
-?? art/scripts/build_party_bloat_character.py
-?? art/scripts/build_screamer_character.py
-?? art/scripts/build_shambler_character.py
-?? art/scripts/char_pipeline_common.py
 ?? unity/Assets/ArtStore3D.meta
 ?? unity/Assets/ArtStore3D/
 ?? "unity/Assets/Supercyan Character Pack Zombie Sample.meta"
@@ -78,6 +64,72 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `048d520` -- BL-287: Quad retopology, Conformal UVs, 2K EMIT bake & Humanoid MoCap zombies (0.9.287)
+- **Commit SHA:** `048d5204d183b92742394052249b08f024363d46`
+- **Timestamp:** `2026-12-31T14:08:40-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../build_hunyuan_humanoid_zombies_bl287.py        | 2267 ++++++++++++++++
+ docs/MASTER_GDD.md                                 |    5 +-
+ docs/project-state.json                            |   27 +-
+ .../StylizedZombies/Mat_Stylized_Brutee.mat        |    8 +-
+ .../StylizedZombies/Mat_Stylized_Brutee_Glam.mat   |    6 +-
+ .../Mat_Stylized_Brutee_HardHat.mat                |   95 +
+ .../Mat_Stylized_Brutee_HardHat.mat.meta           |    8 +
+ .../StylizedZombies/Mat_Stylized_Pinata.mat        |    6 +-
+ .../Mat_Stylized_PinataPartyHat.mat                |    2 +-
+ .../StylizedZombies/Mat_Stylized_Squirts.mat       |    6 +-
+ .../StylizedZombies/Mat_Stylized_Tracksuit.mat     |    6 +-
+ .../StylizedZombies/Mat_Stylized_Watercooler.mat   |    8 +-
+ .../StylizedZombies/Mat_Stylized_ZombieProps.mat   |    4 +-
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
+ .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
+ .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
+ .../Props/prop_pinata_hair_and_hat.fbx             |    3 -
+ .../Props/prop_pinata_hair_and_hat.fbx.meta        |  111 -
+ .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |    3 -
+ .../Props/prop_squirts_bonnet.fbx.meta             |  111 -
+ .../StylizedZombies/Props/prop_squirts_diaper.fbx  |    3 -
+ .../Props/prop_squirts_diaper.fbx.meta             |  111 -
+ .../Props/prop_tracksuit_hair_and_headband.fbx     |    3 -
+ .../prop_tracksuit_hair_and_headband.fbx.meta      |  111 -
+ .../Props/prop_watercooler_manbun.fbx              |    3 -
+ .../Props/prop_watercooler_manbun.fbx.meta         |  111 -
+ .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    3 +
+ .../StylizedZombies/zom_hunyuan_brutee.fbx.meta    |  111 +
+ .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    3 +
+ .../StylizedZombies/zom_hunyuan_pinata.fbx.meta    |  111 +
+ .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    3 +
+ .../StylizedZombies/zom_hunyuan_squirts.fbx.meta   |  111 +
+ .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    3 +
+ .../StylizedZombies/zom_hunyuan_tracksuit.fbx.meta |  111 +
+ .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    3 +
+ .../zom_hunyuan_watercooler.fbx.meta               |  111 +
+ .../tex_hunyuan_brutee_glam_albedo.png             |    3 +
+ .../tex_hunyuan_brutee_glam_albedo.png.meta        |  130 +
+ .../tex_hunyuan_brutee_hardhat_albedo.png          |    3 +
+ .../tex_hunyuan_brutee_hardhat_albedo.png.meta     |  130 +
+ .../tex_hunyuan_brutee_helm_albedo.png             |    3 +
+ .../tex_hunyuan_brutee_helm_albedo.png.meta        |  130 +
+ .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    3 +
+ .../tex_hunyuan_pinata_albedo.png.meta             |  130 +
+ .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    3 +
+ .../tex_hunyuan_squirts_albedo.png.meta            |  130 +
+ .../tex_hunyuan_tracksuit_albedo.png               |    3 +
+ .../tex_hunyuan_tracksuit_albedo.png.meta          |  130 +
+ .../tex_hunyuan_watercooler_albedo.png             |    3 +
+ .../tex_hunyuan_watercooler_albedo.png.meta        |  130 +
+ .../Editor/StylizedZombiePrefabRebuilder.cs        |  776 ++++--
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 2831 ++++++--------------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 2026 +++-----------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 2197 +++------------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 2262 +++-------------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 2496 ++++-------------
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   38 +-
+ 57 files changed, 6954 insertions(+), 10203 deletions(-)
+```
 
 ### `1babf8a` -- BL-285: Adversarial 2D-ref zombie likeness overhaul & Brutee dual-head Glam swap (8.7/10, 6/6 PASS, v0.9.285)
 - **Commit SHA:** `1babf8acba10fabf17dfb15837a2dc9f20eb2f5c`
@@ -647,23 +699,5 @@
  ...MT144ChaosAuditStudioDashboardQAVerification.cs |   8 +-
  .../Scripts/Testing/ChaosArtifactWatchdog.cs       |  32 +++-
  9 files changed, 308 insertions(+), 41 deletions(-)
-```
-
-### `be83528` -- BL-266: Fix Origin-Reset Fallback, Nail/Belt/FF Parity, Seed 420955 & v0.9.266 APK
-- **Commit SHA:** `be8352883590e83b4ad3d504866937300762c6ba`
-- **Timestamp:** `2026-12-29T17:43:19-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |  3 +-
- docs/project-state.json                            |  8 ++--
- .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   | 14 ++++--
- .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  3 +-
- .../MainGameplayMatchController.MRDevRoom.cs       | 11 +++--
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 11 +++++
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs | 55 +++++++++++++++++++++-
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |  7 +--
- unity/ProjectSettings/ProjectSettings.asset        |  4 +-
- 9 files changed, 93 insertions(+), 23 deletions(-)
 ```
 
