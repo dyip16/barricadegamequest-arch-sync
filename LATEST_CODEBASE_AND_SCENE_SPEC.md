@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `8b5c9fe1f5b67ca4f1bb147ad0436531de1a516f`
-> - **Generated Timestamp:** `2026-12-31T10:17:51-05:00`
+> - **Parent Private Commit:** `1babf8acba10fabf17dfb15837a2dc9f20eb2f5c`
+> - **Generated Timestamp:** `2026-12-31T11:42:38-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -3138,7 +3138,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK", false, 52)] public static void BuildQuestApk()`
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK (Clean Cache)", false, 53)] public static void BuildQuestApkCleanCache()`
 
-#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs` (1409 lines)
+#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs` (1490 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`
 - **Outbound Runtime Dependencies (`5`):** `RandomizedZombieCosmetics`, `SquirtsWornFaceProxy`, `ZombieBreachAndLimbAI`, `ZombieEyeGazeTracker`, `ZombiePhysicalHitController`
@@ -3149,11 +3149,13 @@ EditorBuildSettings:
   - `StylizedZombiePrefabRebuilder.private struct PropSpec`
   - `StylizedZombiePrefabRebuilder.private struct ArchetypeSpec`
   - `StylizedZombiePrefabRebuilder.private struct AnatomyMetrics`
+- **Enums:**
+  - `StylizedZombiePrefabRebuilder.private enum PropMatKind { PropsAtlas = 0, BodyMat = 1, BruteeGlamMat = 2, PartyHatMat = 3 }`
 - **Public / Serialized Fields & Properties:**
   - `public string FbxPath`
   - `public string PropName`
   - `public HumanBodyBones TargetBone`
-  - `public bool IsPartyHat`
+  - `public PropMatKind MatKind`
   - `public Vector3 WorldOffsetFromBoneUnscaled`
   - `public Vector3 LocalEulerOffset`
   - `public float ExtraScale`
@@ -3722,7 +3724,7 @@ EditorBuildSettings:
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, out string feedback)`
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, WeaponKind? weaponKind, out string feedback)`
 
-#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (3983 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (3985 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`15`):** `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal`
@@ -11901,7 +11903,7 @@ EditorBuildSettings:
       - **`Col_PumpForend`** `pos={x: 0, y: 0.09, z: 0.306}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.098, y: 0.076, z: 0.215}`
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab` (`68` GameObjects, `0` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab` (`69` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Brutee`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
@@ -11954,7 +11956,9 @@ EditorBuildSettings:
                               - **`Stylized_Zombie_LeftHandThumb4`**
                 - **`Stylized_Zombie_Neck`**
                   - **`Stylized_Zombie_Head`**
+                    - **`Brute_Head_Helmeted`** -- `MeshFilter`, `MeshRenderer`
                     - **`prop_brutee_hardhat`** -- `MeshFilter`, `MeshRenderer`
+                    - **`Brute_Head_Unhelmeted`** `[INACTIVE]` -- `MeshFilter`, `MeshRenderer`
                 - **`Stylized_Zombie_RightShoulder`**
                   - **`Stylized_Zombie_RightArm`**
                     - **`Stylized_Zombie_RightForeArm`**
@@ -11979,7 +11983,6 @@ EditorBuildSettings:
                           - **`Stylized_Zombie_RightHandThumb2`**
                             - **`Stylized_Zombie_RightHandThumb3`**
                               - **`Stylized_Zombie_RightHandThumb4`**
-                - **`prop_brutee_vest`** -- `MeshFilter`, `MeshRenderer`
 
 #### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab` (`67` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
@@ -12034,7 +12037,7 @@ EditorBuildSettings:
                               - **`Stylized_Zombie_LeftHandThumb4`**
                 - **`Stylized_Zombie_Neck`**
                   - **`Stylized_Zombie_Head`**
-                    - **`cosmetic_party_hat`** -- `MeshFilter`, `MeshRenderer`
+                    - **`prop_pinata_hair_and_hat`** -- `MeshFilter`, `MeshRenderer`
                 - **`Stylized_Zombie_RightShoulder`**
                   - **`Stylized_Zombie_RightArm`**
                     - **`Stylized_Zombie_RightForeArm`**
@@ -12193,7 +12196,7 @@ EditorBuildSettings:
                               - **`Stylized_Zombie_LeftHandThumb4`**
                 - **`Stylized_Zombie_Neck`**
                   - **`Stylized_Zombie_Head`**
-                    - **`prop_tracksuit_headband`** -- `MeshFilter`, `MeshRenderer`
+                    - **`prop_tracksuit_hair_and_headband`** -- `MeshFilter`, `MeshRenderer`
                 - **`Stylized_Zombie_RightShoulder`**
                   - **`Stylized_Zombie_RightArm`**
                     - **`Stylized_Zombie_RightForeArm`**
@@ -12219,7 +12222,7 @@ EditorBuildSettings:
                             - **`Stylized_Zombie_RightHandThumb3`**
                               - **`Stylized_Zombie_RightHandThumb4`**
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab` (`68` GameObjects, `0` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab` (`67` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Watercooler`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
@@ -12297,7 +12300,6 @@ EditorBuildSettings:
                           - **`Stylized_Zombie_RightHandThumb2`**
                             - **`Stylized_Zombie_RightHandThumb3`**
                               - **`Stylized_Zombie_RightHandThumb4`**
-                - **`prop_watercooler_tie`** -- `MeshFilter`, `MeshRenderer`
 
 #### Prefab: `Assets/_Project/Resources/NailVisualPool.prefab` (`1` GameObjects, `0` Nested Prefabs)
 - **Hierarchy & Component Wiring:**

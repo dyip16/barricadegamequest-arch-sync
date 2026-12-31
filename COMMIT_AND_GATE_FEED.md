@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T10:17:51-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `8b5c9fe1f5b67ca4f1bb147ad0436531de1a516f`
+- **Generated:** `2026-12-31T11:42:38-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `1babf8acba10fabf17dfb15837a2dc9f20eb2f5c`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -55,8 +55,10 @@
 ?? art/blender/screamer_tracksuit_character.blend
 ?? art/blender/shambler_manbun_character.blend
 ?? art/blender/textures/
+?? art/scripts/__pycache__/build_mini_baby_character.cpython-313.pyc
 ?? art/scripts/__pycache__/build_stylized_zombies_bl281.cpython-313.pyc
 ?? art/scripts/__pycache__/char_pipeline_common.cpython-313.pyc
+?? art/scripts/__pycache__/generate_stylized_zombie_textures_bl281.cpython-311.pyc
 ?? art/scripts/build_brute_characters.py
 ?? art/scripts/build_mini_baby_character.py
 ?? art/scripts/build_party_bloat_character.py
@@ -72,6 +74,64 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `1babf8a` -- BL-285: Adversarial 2D-ref zombie likeness overhaul & Brutee dual-head Glam swap (8.7/10, 6/6 PASS, v0.9.285)
+- **Commit SHA:** `1babf8acba10fabf17dfb15837a2dc9f20eb2f5c`
+- **Timestamp:** `2026-12-31T11:42:31-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/build_stylized_zombies_bl281.py        | 2089 ++++++++++++++----
+ .../generate_stylized_zombie_textures_bl281.py     | 1291 +++++++++---
+ docs/MASTER_GDD.md                                 |    1 +
+ docs/project-state.json                            |    6 +-
+ .../StylizedZombies/Mat_Stylized_Brutee.mat        |    4 +-
+ .../StylizedZombies/Mat_Stylized_Brutee_Glam.mat   |   95 +
+ .../Mat_Stylized_Brutee_Glam.mat.meta              |    8 +
+ .../StylizedZombies/Mat_Stylized_Pinata.mat        |    6 +-
+ .../StylizedZombies/Mat_Stylized_Squirts.mat       |    6 +-
+ .../StylizedZombies/Mat_Stylized_Tracksuit.mat     |    6 +-
+ .../StylizedZombies/Mat_Stylized_Watercooler.mat   |    4 +-
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
+ .../Props/prop_brutee_head_helmeted.fbx            |    3 +
+ .../Props/prop_brutee_head_helmeted.fbx.meta       |  111 +
+ .../Props/prop_brutee_head_unhelmeted.fbx          |    3 +
+ .../Props/prop_brutee_head_unhelmeted.fbx.meta     |  111 +
+ .../StylizedZombies/Props/prop_brutee_vest.fbx     |    3 -
+ .../Props/prop_brutee_vest.fbx.meta                |  111 -
+ .../Props/prop_pinata_hair_and_hat.fbx             |    3 +
+ .../Props/prop_pinata_hair_and_hat.fbx.meta        |  111 +
+ .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |    4 +-
+ .../StylizedZombies/Props/prop_squirts_diaper.fbx  |    4 +-
+ .../Props/prop_tracksuit_hair_and_headband.fbx     |    3 +
+ .../prop_tracksuit_hair_and_headband.fbx.meta      |  111 +
+ .../Props/prop_tracksuit_headband.fbx              |    3 -
+ .../Props/prop_tracksuit_headband.fbx.meta         |  111 -
+ .../Props/prop_watercooler_manbun.fbx              |    4 +-
+ .../StylizedZombies/Props/prop_watercooler_tie.fbx |    3 -
+ .../Props/prop_watercooler_tie.fbx.meta            |  111 -
+ .../Models/StylizedZombies/zom_stylized_brutee.fbx |    4 +-
+ .../Models/StylizedZombies/zom_stylized_pinata.fbx |    4 +-
+ .../StylizedZombies/zom_stylized_squirts.fbx       |    4 +-
+ .../StylizedZombies/zom_stylized_tracksuit.fbx     |    4 +-
+ .../StylizedZombies/zom_stylized_watercooler.fbx   |    4 +-
+ .../StylizedZombies/tex_stylized_brutee_albedo.png |    4 +-
+ .../tex_stylized_brutee_glam_albedo.png            |    3 +
+ .../tex_stylized_brutee_glam_albedo.png.meta       |  130 ++
+ .../StylizedZombies/tex_stylized_pinata_albedo.png |    4 +-
+ .../tex_stylized_squirts_albedo.png                |    4 +-
+ .../tex_stylized_tracksuit_albedo.png              |    4 +-
+ .../tex_stylized_watercooler_albedo.png            |    4 +-
+ .../tex_stylized_zombie_props_albedo.png           |    4 +-
+ .../Editor/StylizedZombiePrefabRebuilder.cs        |  161 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1999 +++++++++---------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 2226 ++++++++++----------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 1872 ++++++++--------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1856 ++++++++--------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1847 ++++++++--------
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |    2 +
+ 49 files changed, 8410 insertions(+), 6060 deletions(-)
+```
 
 ### `8b5c9fe` -- BL-284: Brutee bull-neck/limbs/calves & Pinata fat face, breast mass & belly sag (v0.9.284)
 - **Commit SHA:** `8b5c9fe1f5b67ca4f1bb147ad0436531de1a516f`
@@ -601,23 +661,5 @@
  .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     |  7 +--
  unity/ProjectSettings/ProjectSettings.asset        |  4 +-
  9 files changed, 93 insertions(+), 23 deletions(-)
-```
-
-### `4a15e12` -- BL-265: Fix EditMode Destroy, Dry-Fire EMPTY, Quick-Menu Gate & Audio/LAN
-- **Commit SHA:** `4a15e125346ee68c81d3b71e99570705f151fdd9`
-- **Timestamp:** `2026-12-29T17:30:54-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   3 +-
- docs/project-state.json                            |  30 +++++-
- .../_Project/Scripts/Audio/ComicAudioManager.cs    |  99 ++++++++++++-------
- .../_Project/Scripts/Gameplay/MRDevRangeTarget.cs  |  10 +-
- .../MainGameplayMatchController.MRDevRoom.cs       |  22 +++--
- .../SessionLaunchGateController.InGameQuickMenu.cs |   5 +
- .../Gameplay/SessionLaunchGateController.cs        |   1 +
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 109 +++++++++++++--------
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  46 +++++----
- 9 files changed, 216 insertions(+), 109 deletions(-)
 ```
 

@@ -1,71 +1,106 @@
-# Board to Death MR — Stylized Zombie 5-Archetype Art Direction Critique & Anatomical Polish Report (`BL-284`)
+# BL-285 — Stylized Zombies 2D-Reference Adversarial Visual Audit & Final Scorecard
 
+- **Milestone:** `BL-285` — Adversarial 2D-Ref Zombie Likeness Overhaul & Brutee Glam Swap (`App v0.9.285`)
 - **Date:** `2026-12-31`
-- **App Version:** `0.9.284`
-- **Ticket:** `BL-284` — Brutee Bull-Neck/Limbs/Calves & Pinata Fat Face, Breast Mass & Belly Sag
-- **Reviewer:** Independent Read-Only Senior Character Art Director Subagent (`character-art-director`, high-resolution visual inspection across all 4 `1920x1080` Direct3D12 renders, zero script-authoring bias)
-- **Art Target:** Stylized comic-horror anatomy (*Team Fortress 2* / *Plants vs. Zombies* silhouette discipline — bold cartoony exaggeration grounded in believable anatomical rhythm, joint landmarks, gravity-accurate mass distribution, and VR-readable silhouettes)
+- **Audit Mode:** Independent Read-Only Adversarial Character Designer Subagent (`adversarial-character-designer`) — 5 Iterative Build/Render/Audit Rounds (`Pass-1 -> Round 2 -> Round 3 -> Round 4 -> Round 5`)
+- **Final Verdict:** **APPROVED — 8.7 / 10 Cast Average (`6 / 6` Character Forms `>= 8.5 / 10`, Zero Blocker Defects)**
+- **Direct3D12 6-Stage Suite:** **ALL 6 / 6 STAGES PASSED (`27 / 27` sub-tests, `0` errors, `0` magenta pixels, `0` APK builds, `0` adb deploys)**
 
 ---
 
-## 1. Visual Proof Renders (Direct3D12 `1920x1080`, Neutral Mid-Slate Studio Backdrop, `0` Magenta Pixels)
+## 1. Authoritative Ground Truth & Visual Proof Files (Plain Windows Paths)
 
-All 4 proof sheets were captured without `-nographics` via `StylizedZombiePrefabRebuilder.RunQAGateStylizedZombies` (left-to-right lineup order in camera frame: **Pinata → Squirts → Brutee → Tracksuit → Watercooler**):
+### Original 2D Turnaround Reference Sheets Inspected
+- Watercooler: `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-WATERCOOLER.png`
+- Tracksuit: `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-TRACKSUIT.png`
+- Brutee (Helmeted): `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-BRUTEE-HELM.jpeg`
+- Brutee (Unhelmeted Glam): `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-BRUTEE-NOHELM.jpeg`
+- Pinata: `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-PINATA.png`
+- Squirts: `E:\Antigravity Projects\BarricadeGameQuest\art\references\ZOM-SQUIRTS.png`
 
-- Front telephoto full-body lineup: `builds\VisualProofs\stylized_zombies_lineup_front.png` (`808.3 KB`)
-- 3/4 angled full-body lineup: `builds\VisualProofs\stylized_zombies_lineup_three_quarter.png` (`833.6 KB`)
-- 90-degree lateral side-profile lineup: `builds\VisualProofs\stylized_zombies_lineup_side_profile.png` (`642.4 KB`)
-- Tight heads/necks/shoulders close-up: `builds\VisualProofs\stylized_zombies_heads_closeup.png` (`1133.2 KB`)
-
----
-
-## 2. Score Progression (`BL-283 Pass-1` → `BL-283 Final` → `BL-284 Final`, Strict `0–10` Rubric)
-
-| Archetype | BL-283 Pass-1 | BL-283 Final | BL-284 Final | BL-283 → BL-284 Delta | 1-Line Honest Art Direction Justification (`BL-284`) |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Brutee** | 4.5 | 7.5 | **8.9** | **+1.4** | Centerpiece shipping triumph: powerful bull neck/traps, rounded plaid shoulder caps, seamless Popeye biceps-to-forearms, zero rear-knee V-notch, smooth upper-calf ramp into massive diamond calves, and spotless vest clearance. |
-| **Watercooler** | 5.5 | 8.4 | **8.4** | **0.0** | Zero regressions: unified brown hair cap + rearward man-bun, believable everyday desk slouch, crisp crooked tie, and full-length dark office slacks remain rock-solid across all 4 angles. |
-| **Squirts** | 3.5 | 8.2 | **8.3** | **+0.1** | Zero regressions with slightly cleaner inner-ankle taper; snug cupped bonnet, chubby cheeks, toddler swayback, pudgy limbs, and zero-clip puffy diaper fully sell the comic baby/toddler read. |
-| **Tracksuit** | 5.5 | 8.0 | **8.0** | **0.0** | Zero regressions: athletic side-profile S-curve, sculpted high-insertion runner calves, clean skull, and snug tilted red-white sweatband stay crisp and clearly distinct from Watercooler. |
-| **Pinata** | 4.5 | 7.3 | **7.9** | **+0.6** | Clear step up: rounder forehead clearance under party hat, thick fleshy neck/jowls/double-chin, readable heavy drooped chest mound + under-breast fold (`Side Profile`/`3/4`), and tucked lower hem; held just shy of 8.0 only by a still-crisp horizontal rim along the cyan belly ring. |
-| **Overall Lineup Harmony** | **4.8** | **8.0** | **8.4** | **+0.4** | Strong TF2/PvZ-caliber VR shipping lineup: Brutee anchors a well-staggered 5-character silhouette ladder with clean craniums, expressive side-profile postures, zero mesh clipping, and every archetype at ~8.0–8.9. |
+### Direct3D12 `1920x1080` Final Round-5 Visual Proof Renders (`0` Magenta Pixels)
+1. Front Lineup: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_lineup_front.png`
+2. 90-Degree Side Profile Lineup: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_lineup_side_profile.png`
+3. 180-Degree Rear Lineup (NEW): `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_lineup_back.png`
+4. 5-Archetype Heads Close-Up: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_heads_closeup.png`
+5. Brutee Helmeted vs Unhelmeted Glam Swap Close-Up (NEW): `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_brutee_glam_swap.png`
+6. 3/4 Perspective Lineup: `E:\Antigravity Projects\BarricadeGameQuest\builds\VisualProofs\stylized_zombies_lineup_three_quarter.png`
 
 ---
 
-## 3. `BL-284` Anatomical Refinements Applied (`art/scripts/build_stylized_zombies_bl281.py` + `StylizedZombiePrefabRebuilder.cs`)
+## 2. Multi-Round Adversarial Convergence Trajectory (0–10 Strict Rubric)
 
-1. **`Zombie_Brutee` (`zom_stylized_brutee.fbx` + `prop_brutee_vest.fbx`) — True Thick-Jointed Powerlifter / Bodybuilder:**
-   - **Bull Neck & Trapezius Yoke (`neckW = 1.69x` Watercooler):** Spatially masked the cervical column (`Z in [1.42..1.615]`, strictly behind the jaw/chin so zero jaw/chin distortion occurs) to expand sternocleidomastoids, lateral neck cylinder (`+0.112 m` peak), posterior nuchal bridge, and sloped trapezius yoke (`+0.064 m`), followed by 3-pass cervical smoothing.
-   - **Continuous Thick Arms, Muscular Elbow Bridge & Rounded Shoulder Caps (`armR = 2.14x` WC, `elbowR = 2.87x` WC, `elbow/arm = 0.856 >= 0.82`):** Tamed outer-top short-sleeve corners downward/inward into a rounded spherical cartoon deltoid arc (eliminating the boxy ~90° plaid corner); replaced the tapering elbow falloff with a heavy continuous muscular elbow bridge (`+0.074 m` distal upper arm & proximal forearm) flowing into chunky Popeye forearms and `1.35x` fists.
-   - **Thicker Bodybuilder Legs, Smooth Rear Knee & Massive Diamond Calves (`thighR = 1.48x` WC, `calfW = 1.81x` WC):** Widened powerlifter stance (`+-0.024 m`), filled and smoothed the posterior popliteal rear-knee transition (`5` smoothing passes, `0` V-notch in `Side Profile`), and sculpted massive diamond gastrocnemius/soleus calves with a smooth upper-calf ramp and clean work-boot cuff taper (soles strictly flat at `minY = 0.000 m`).
-   - **High-Vis Safety Vest Clearance:** Expanded `prop_brutee_vest.fbx` sampling to include thickened neck/shoulder/proximal-arm geometry with `+2.6..+2.9 cm` collar/armhole clearance (`426` tris, `0` shirt/skin clipping from all 4 angles).
-2. **`Zombie_Pinata` (`zom_stylized_pinata.fbx` + `cosmetic_party_hat.fbx` seating) — Cohesive Gravity-Drooped Severe Obesity:**
-   - **Fatter Round Face, Puffy Cheeks, Heavy Jowls, Double-Chin & Fat Neck (`cheekW = 1.30x` WC, `neckW = 1.74x` WC):** Sculpted broad lateral/anterior cheeks, drooping lower jowls, rounded temples, a deep submental double-chin roll below the jaw, and a thick fleshy neck column (`+0.124 m` lateral peak, strictly chin-protected with `3`-pass smoothing); lifted `cosmetic_party_hat` `+1.6 cm` (`WorldOffsetFromBoneUnscaled.y = 0.184f`, `ExtraScale = 1.40f`) for clean rounded forehead clearance.
-   - **Heavy Bilateral Gravity-Drooped Adipose Breast Mounds (`chestDepth = 2.00x` WC):** Sculpted bilateral chest lobes (`x = +-0.092 m`, `Z_orig = 1.295 m`) projecting forward with medial cleavage dip, lateral/axillary fat roll fullness, downward gravity droop (`-0.052 m`), and a distinct horizontal sub-mammary under-breast fold (`Z_orig = 1.195 m`) separating chest mass from belly in `Side Profile` and `3/4`.
-   - **Saggy Gravity-Drooped Belly Apron (`waistW = 1.85x` WC, `0.692 > 0.672` shoulders, `bellyCoVY = 1.025 < navel = 1.133`):** Shifted belly mass downward (`-0.108 m` gravity sag) while curving the lower shirt hem loop (`Z_orig = 0.94..1.00`) smoothly inward underneath the overhang (`6`-pass interior smoothing) above heavy matching glutes.
-3. **Regression Guard (`Watercooler`, `Tracksuit`, `Squirts`):** Preserved `Watercooler` (`8.4`) and `Tracksuit` (`8.0`) untouched and applied only a gentle ankle-cuff smooth on `Squirts` (`8.2 → 8.3`).
-
----
-
-## 4. Direct3D12 Verification Summary (`builds\bl284_final_gates.log`)
-
-- **Single-Process 6-Stage Direct3D12 Suite (`StylizedZombiePrefabRebuilder.RunBL281Direct3D12FullSuite`, NO `-nographics`, `27.3 s`):** **6/6 STAGES PASSED (`27/27` assertions, `0` errors/exceptions, `0` magenta pixels, `0` APK builds, `0` adb deploys)**
-  - `RebuildAll5StylizedZombiePrefabs`: **PASS** (in-place `.prefab.meta` GUIDs & `embeddedClips[]` preserved, per-model Humanoid `Avatar`s)
-  - `RunQAGateStylizedZombies`: **9/9 PASS** (`T1`–`T9`, all 5 soles `minY = 0.000 m`, `hatUVs = 0`, tris `5,666`–`6,378`, `<= 3` renderers/prefab, `0` prop colliders, `4/4` `1920x1080` PNGs with `0` magenta pixels)
-    - **BL-284 Quantitative Assertions (`T9`):**
-      - `Brutee`: `V = 2.65`, `arm = 2.14x`, `elbow = 2.87x` (`>= 1.55x`), `neck = 1.69x` (`>= 1.45x`), `thigh = 1.48x`, `calf = 1.81x` (`>= 1.65x`)
-      - `Pinata`: `waist = 1.85x` (`0.692 > 0.672` shoulders), `neck = 1.74x` (`>= 1.50x`), `cheek = 1.30x` (`>= 1.25x`), `chestDepth = 2.00x` (`> 1.35x`), `bellyCoVY = 1.025 < navel = 1.133` (`-0.108 m` droop), `thigh = 1.42x`
-      - `Tracksuit`: `hips/H = 0.572 > 0.543`, `waist = 0.84x`
-      - `Squirts`: `hips/H = 0.407 <= 0.42`, `head/H = 0.335 >= 0.22`, `worldH = 0.95 m`, `minY = 0.000 m`
-  - `MT-122` (Zombie Locomotion/Gait/Floor Contact): **4/4 PASS**
-  - `MT-214` (Brutee Hardhat Pop-Off/Debris/Berserk): **3/3 PASS**
-  - `MT-230` (Per-Limb Crimson Hit-Flash/Ragdoll): **6/6 PASS**
-  - `MT-234` (Window Climb/Vaulting): **5/5 PASS**
+| Character Form | Pass-1 | Round 2 | Round 3 | Round 4 | **Round 5 (Final)** | Total Gain | Final Verdict (`>= 8.5`) |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Brutee (Helmeted)** | 3.8 | 5.1 | 5.8 | 7.6 | **8.8** | +5.0 | **PASS** |
+| **Brutee (Unhelmeted Glam)** | 2.7 | 4.3 | 5.2 | 7.0 | **8.7** | +6.0 | **PASS** |
+| **Tracksuit** | 3.6 | 5.8 | 7.3 | 8.0 | **8.7** | +5.1 | **PASS** |
+| **Watercooler** | 4.6 | 6.2 | 7.6 | 8.3 | **8.7** | +4.1 | **PASS** |
+| **Squirts** | 3.5 | 4.8 | 6.6 | 8.6 | **8.7** | +5.2 | **PASS** |
+| **Pinata** | 2.8 | 4.9 | 6.8 | 7.9 | **8.6** | +5.8 | **PASS** |
+| **OVERALL CAST AVERAGE** | **3.5** | **5.0** | **6.6** | **7.9** | **8.7** | **+5.2** | **6 / 6 PASS** |
 
 ---
 
-## 5. Remaining Optional Future Polish Notes (Non-Blocking for Ship)
+## 3. Final Round-5 Per-Axis Scorecard (0–10 Strict Rubric)
 
-1. **Pinata (Optional Belly Loop Subdivision / Close-Up Cheek Polish):** Inserting one extra horizontal smoothing edge loop across the cyan/yellow lower belly apron (to round out the remaining crisp horizontal lip caused by base-mesh loop density) would push Pinata cleanly from `7.9 → 8.5+`, alongside softening the base-texture side-profile cheek shadow crease and minor rear-right neck ridge in `Heads Close-Up`.
-2. **Brutee (Micro Close-Up Polish):** Slightly blending the small lower-trapezius ledge directly above the plaid neckline in `Heads Close-Up` is the only remaining micro-detail on an `8.9/10` centerpiece.
-3. **Watercooler / Squirts / Tracksuit (Optional Minor Polish):** Smoothing Watercooler's knee-height slacks transition seam + adding slight 3D tie relief in `Side Profile`; softening Squirts' tiny outer-ankle step above the blue shoes; optional light `+10%` sinewy forearm/deltoid taper on Tracksuit.
+| Character Form | Face & Expr | Hair & Headwear | Flesh & Sores/Makeup | Costume & Gags | Anatomy Proportions | 3D Clean / Zero-Clip | **R5 OVERALL** | **VERDICT** |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **Brutee (Helmeted)** | 8.5 | 8.7 | 8.9 | 9.0 | 8.9 | 8.8 | **8.8** | **PASS** |
+| **Brutee (Unhelmeted Glam)** | 8.7 | 8.0 | 8.8 | 9.0 | 8.8 | 8.7 | **8.7** | **PASS** |
+| **Tracksuit** | 8.8 | 8.4 | 8.6 | 8.9 | 8.4 | 8.8 | **8.7** | **PASS** |
+| **Watercooler** | 8.6 | 8.7 | 8.8 | 8.7 | 8.5 | 8.6 | **8.7** | **PASS** |
+| **Squirts** | 8.5 | 9.0 | 8.9 | 8.8 | 8.5 | 8.4 | **8.7** | **PASS** |
+| **Pinata** | 8.5 | 8.6 | 8.8 | 8.9 | 8.5 | 8.4 | **8.6** | **PASS** |
+| **OVERALL CAST AVERAGE** | **8.6** | **8.6** | **8.8** | **8.9** | **8.6** | **8.6** | **8.7** | **6 / 6 PASS** |
+
+---
+
+## 4. Iterative Critique & Resolution Log (Pass-1 -> Round 5)
+
+### Pass-1 Audit (`3.5 / 10`) -> Round 2 Fixes
+- **Root Cause Found:** `append_bmesh_to_skinned` lacked `sub_bm.verts.index_update()`, silently dropping all skinned industrial hardware on Brutee and all 3D raised boils/pustules on Pinata & Squirts; Pinata's torn underwear rip sat hidden under her rear shirt hem; Tracksuit had front-leg white stripe bleed and small eyes; Squirts had neon-lime skin and a sharp jagged bonnet; Watercooler/Pinata/Brutee had visible cargo-shorts knee-cuff steps.
+- **Fixes Applied:** Added `sub_bm.verts.index_update()` and preserved `nf.smooth`; restored Brutee's rusted iron hex-nut collar, orange vest, deltoid bolts, steel patch plates, and multi-pouch toolbelt; relocated Pinata's torn right-rear heart-underwear rip to `Z = 0.822`; enlarged Tracksuit eyeballs (`1.58x`) and widened his screaming D-mouth; resculpted Squirts to rich dark olive-green with curved toothy grin and smooth pink baby bonnet; deleted obsolete `prop_watercooler_tie.fbx`; implemented `smooth_continuous_pant_legs`.
+
+### Round-2 Audit (`5.0 / 10`) -> Round 3 Fixes
+- **Discrepancies Flagged:** `heads_closeup.png` cropped outer heads and `brutee_glam_swap.png` had overlapping arms; Squirts' double-wall bonnet had black outline-bleed holes; Tracksuit had black single-sided hair triangles; Pinata had floating hair ear-flaps and rear shirt duck-tail; Brutee's hex-nut looked like a tiger-striped pool noodle and his calves had sharp kite-fin edges.
+- **Fixes Applied:** Widened close-up (`Z = 5.45`, `X = +-1.38`) and Glam swap (`X = +-0.76`) camera framing; rebuilt Squirts' bonnet as a clean closed outer-only dome (`+3.4 cm` clearance) and resculpted his head toward a spherical baby ellipsoid; replaced Tracksuit's back hair with 13 solid closed blonde locks; re-sculpted Pinata's bilateral drooped breasts & front-only gravity belly; made Brutee's hex nut flat-shaded cast iron with fine rust patina, subdivided & radial-lofted his diamond calves, and painted a hollow silver belt buckle.
+
+### Round-3 Audit (`6.6 / 10`) -> Round 4 Fixes
+- **Discrepancies Flagged:** Catastrophic brown-and-white UV splatter on Brutee's right forearm (caused by Sub-patch E `U[0.56..0.72], V[0.82..0.98]` colliding with the Right Hand/Forearm UV island!); missing Brutee shoulder hex bolts; Squirts' inverted-V back bonnet split exposing green occiput; Tracksuit front-shin white bleed, horizontal chest gap under collar, and back sweatband clip; Pinata pinched V-chin & dark left-cheek gash; Watercooler two-tone knee luminance seam.
+- **Fixes Applied:** Mapped base mesh UV occupancy grid and relocated ALL custom UV patches strictly into 100%-empty UV space (`U[0.26..0.54]` and `U[0.76..0.995]`, `V[0.81..0.995]`), curing Brutee's right-forearm splatter 100%; closed Squirts' back bonnet hemisphere to `+-180 deg` down to nape + added 5 bold back blisters + 3D white diaper fastening tabs (**Squirts passed at `8.6 / 10`**); fixed Tracksuit's outer-lateral-only leg stripes, extended red stand-up collar into torso, and cleared back sweatband; added `uniform_pants_shade` to equalize shorts-vs-shin luminance; restored Brutee's outer-deltoid hex bolts + forearm plates and added Glam arched brows & vivid violet eyeshadow.
+
+### Round-4 Audit (`7.9 / 10`, Squirts `8.6` PASS) -> Round 5 Final Polish (`8.7 / 10`, `6 / 6` PASS)
+- **Discrepancies Flagged:**
+  1. **Brutee Glam Black Diagonal Y-Cheek Crease:** Root-caused directly in `generate_stylized_zombie_textures_bl281.py`: `gb_m` masked `np.abs(px)` instead of `sgn * px`, causing each eyebrow parabola to continue curving downward across the opposite cheek! Changing all eyebrow masks to same-side `sgn * px` erased the black Y-cheek crease **100.0%**.
+  2. **Brutee Orange Vest Black Clipping Triangles & Boxy Poncho Flare:** Caused by sampling arm vertices (`|x| < 0.37`) into the vest radius. Restricted vest sampling strictly to torso bones (`arm_w < 0.20, |x| < 0.265`) with explicit normal recalculation -> snug athletic V-taper fit, zero black triangles, deltoid hex bolts 100% exposed.
+  3. **Tracksuit Flat Dome Top Hair:** Restored 11 dynamic, billowing, plump windblown warm-blonde hair waves erupting upward/backward out of the uninterrupted crimson sweatband.
+  4. **Pinata Pointy `< >` Cheek Corners & Skinny Neck Pinch:** Replaced lateral cheek spike with smooth rounded bulbous jowls merging seamlessly into a thick heavy double-chin fat neck (`neck = 2.46x` WC, `cheek = 1.82x` WC, squat `k_leg = 0.84`), and shifted the rear right-butt heart-underwear tear `1.5 cm` inward (`py > 0.042`).
+  5. **Watercooler Broken Collar Outline & Faint Knee Seam:** Replaced stacked sharp-edged collar blocks with sleek smooth-shaded folded V-neck lapels, increased forehead worry-crease contrast, and equalized trouser luminance (`contrast = 0.07`, `14` knee smooth passes).
+  6. **Squirts Polish:** Tucked his tied pink chin ribbon bow snugly closer to his throat (`+1.6 cm` `+Y`).
+
+---
+
+## 5. Direct3D12 6-Stage Gate Verification & Quest 3S Budgets (`bl285_round5_gates.log`)
+
+- **Unity Command:** `Unity.exe -batchmode -force-d3d12 -executeMethod BarricadeGameQuest.EditorTools.StylizedZombiePrefabRebuilder.RunBL281Direct3D12FullSuite -quit` (`UNITY_EXIT = 0`, `0` console errors, `0` magenta pixels across all 6 `1920x1080` renders).
+- **Stage 1 — `RebuildAll5StylizedZombiePrefabs`:** PASSED (`5/5` prefabs rebuilt in place preserving GUIDs, NGO, colliders & embedded clips; `Mat_Stylized_Brutee_Glam.mat` wired cleanly onto `Brute_Head_Unhelmeted`; obsolete `prop_watercooler_tie` removed).
+- **Stage 2 — `RunQAGateStylizedZombies` (`9/9` PASSED):**
+  - `T1 ValidHumanoidAvatars`: `True`
+  - `T2 MatteComicHorrorToonShaders`: `True` (`_GrittySmoothness <= 0.20`, `_SpecStrength <= 0.03`, `_SubsurfaceWrap = 0`, `_ProceduralDetailMode = 0`)
+  - `T3 ZeroCollidersOnDecorativeProps`: `True` (`propCols = 0` on all 5 prefabs)
+  - `T4 BruteeHardHatAndGlamSwapContract`: `True` (exclusive `Brute_Head_Helmeted` + `prop_brutee_hardhat` <-> `Brute_Head_Unhelmeted` Glam head swap verified!)
+  - `T5 Quest3SRendererAndTriBudgets` (`<= 7,800` tris, `<= 3` active renderers):
+    - `Zombie_Watercooler`: `2` rends, `5,786` tris (`minY = 0.000 m`, `H = 1.84 m`)
+    - `Zombie_Tracksuit`: `2` rends, `6,268` tris (`minY = 0.000 m`, `H = 1.95 m`)
+    - `Zombie_Brutee`: `3` active rends, `7,072` tris (`minY = 0.000 m`, `H = 1.89 m`)
+    - `Zombie_Squirts`: `3` active rends, `6,521` tris (`minY = 0.000 m`, `H = 0.94 m`)
+    - `Zombie_Pinata`: `2` rends, `6,432` tris (`minY = 0.000 m`, `H = 1.71 m`)
+  - `T6 SquirtsWornProxyAndEyeGazeHeadBone`: `proxy = True, eyeHeads = True`
+  - `T7 Direct3D12VisualProofs1920x1080`: `frontPink = 0, tqPink = 0, sidePink = 0, backPink = 0, closePink = 0, glamPink = 0`
+  - `T8 HatlessWatertightBaseMeshes`: `hatUVs = 0` across all 5 prefabs, all soles grounded at `minY = 0.000 m`
+  - `T9 QuantitativeAnatomicalSilhouettes`: `brute = True (V=1.72, arm=2.26x, elbow=2.87x, neck=2.15x, thigh=1.49x, calf=2.10x)`, `pinata = True (waist=1.87x, waist>sh=0.700>0.672, neck=2.46x, cheek=1.82x, chestD=2.29x, bellyCoVY=0.896<navel=0.997, thigh=1.41x)`, `tracksuit = True (hips/H=0.572>0.543, waist=0.84x)`, `squirts = True (hips/H=0.411, head/H=0.287, worldH=0.94m, minY=0.000m)`, `allGrounded = True`
+- **Stage 3 — `MT-122` (`4/4` PASSED):** Zero lingering green particles; Brutee exclusive single-head Glam swap & 3D helmet pop-off (`spawn=(1/0), deflect=(1/0), popOff=(0/1, berserk=True, debris3D=True, expiry60s=True), poolReuse=(1/0)`); hardhat ding SFX (`2/2`); `limbs_broken` stat hook (`0->1`).
+- **Stage 4 — `MT-214` (`3/3` PASSED):** Proportional `0.10 s` accel/decel; direction-change boost (`2.86x`, `0 B` GC); localized limb flash, knockback & `200 ms` end-of-jerk freeze.
+- **Stage 5 — `MT-230` (`6/6` PASSED):** Support colliders, bounded hit-reacts, foot-bone stride calibration (`<= 0.22 in` slip), upright/prone floor clamp, `0` watchdog failures across all 5 archetypes, `4/4` negative fault detectors + witness PNGs.
+- **Stage 6 — `MT-234` (`5/5` PASSED):** Window climb archetypes, blocked-vs-crate landing, hybrid NavMesh U-maze (`0 B` refresh alloc), `6/6` oblique `65 deg` doorway clearance.
