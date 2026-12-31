@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `d3b8f4d60280de36e8030003ea7d7fd9212072e4`
-> - **Generated Timestamp:** `2026-12-31T08:04:27-05:00`
+> - **Parent Private Commit:** `33375f7835063c28541a36294f029a2bf5e94886`
+> - **Generated Timestamp:** `2026-12-31T08:24:44-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -3138,7 +3138,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK", false, 52)] public static void BuildQuestApk()`
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK (Clean Cache)", false, 53)] public static void BuildQuestApkCleanCache()`
 
-#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs` (1260 lines)
+#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs` (1278 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`
 - **Outbound Runtime Dependencies (`5`):** `RandomizedZombieCosmetics`, `SquirtsWornFaceProxy`, `ZombieBreachAndLimbAI`, `ZombieEyeGazeTracker`, `ZombiePhysicalHitController`

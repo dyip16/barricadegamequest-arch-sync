@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T08:04:27-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `d3b8f4d60280de36e8030003ea7d7fd9212072e4`
+- **Generated:** `2026-12-31T08:24:44-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `33375f7835063c28541a36294f029a2bf5e94886`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -50,11 +50,17 @@
  M unity/ProjectSettings/ProjectSettings.asset
 ?? art/blender/brute_glam_character.blend
 ?? art/blender/brute_hardhat_character.blend
+?? art/blender/mini_baby_character.blend
 ?? art/blender/party_bloat_character.blend
+?? art/blender/screamer_tracksuit_character.blend
+?? art/blender/shambler_manbun_character.blend
 ?? art/blender/textures/
 ?? art/scripts/__pycache__/char_pipeline_common.cpython-313.pyc
 ?? art/scripts/build_brute_characters.py
+?? art/scripts/build_mini_baby_character.py
 ?? art/scripts/build_party_bloat_character.py
+?? art/scripts/build_screamer_character.py
+?? art/scripts/build_shambler_character.py
 ?? art/scripts/char_pipeline_common.py
 ?? unity/Assets/ArtStore3D.meta
 ?? unity/Assets/ArtStore3D/
@@ -65,6 +71,42 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `33375f7` -- BL-283: Subagent artist 0-10 scrutiny, cartoon-anatomy polish & critique sync (v0.9.283)
+- **Commit SHA:** `33375f7835063c28541a36294f029a2bf5e94886`
+- **Timestamp:** `2026-12-31T08:24:38-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .gitignore                                         |     3 +-
+ art/scripts/build_stylized_zombies_bl281.py        |  1755 +-
+ .../generate_stylized_zombie_textures_bl281.py     |    64 +-
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            | 20018 +++++++++----------
+ scripts/sync-gemini-spec.ps1                       |     6 +-
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |     4 +-
+ .../StylizedZombies/Props/prop_brutee_vest.fbx     |     4 +-
+ .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |     4 +-
+ .../StylizedZombies/Props/prop_squirts_diaper.fbx  |     4 +-
+ .../Props/prop_tracksuit_headband.fbx              |     4 +-
+ .../Props/prop_watercooler_manbun.fbx              |     4 +-
+ .../StylizedZombies/Props/prop_watercooler_tie.fbx |     4 +-
+ .../Models/StylizedZombies/zom_stylized_brutee.fbx |     4 +-
+ .../Models/StylizedZombies/zom_stylized_pinata.fbx |     4 +-
+ .../StylizedZombies/zom_stylized_squirts.fbx       |     4 +-
+ .../StylizedZombies/zom_stylized_tracksuit.fbx     |     4 +-
+ .../StylizedZombies/zom_stylized_watercooler.fbx   |     4 +-
+ .../tex_stylized_squirts_albedo.png                |     4 +-
+ .../tex_stylized_watercooler_albedo.png            |     4 +-
+ .../tex_stylized_zombie_props_albedo.png           |     4 +-
+ .../Editor/StylizedZombiePrefabRebuilder.cs        |    50 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |  1970 +-
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  1760 +-
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  1936 +-
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  1764 +-
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  1818 +-
+ 27 files changed, 15766 insertions(+), 15439 deletions(-)
+```
 
 ### `d3b8f4d` -- BL-282: Strip baked hat, seal bare crania & sculpt 5 anatomical zombie silhouettes (v0.9.282)
 - **Commit SHA:** `d3b8f4d60280de36e8030003ea7d7fd9212072e4`
@@ -564,35 +606,5 @@
  .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  38 ++++++-
  .../Scripts/XR/VRScreenshotCaptureController.cs    |  16 +++
  9 files changed, 242 insertions(+), 38 deletions(-)
-```
-
-### `82b1939` -- BL-264: Floor-clamped climbs, zero furniture blast, red hit-blink, 1s hit-stop & v0.9.264 APK
-- **Commit SHA:** `82b193966fa1ccaf4dcde0568c11872001e68f2b`
-- **Timestamp:** `2026-12-29T13:38:58-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |  12 +-
- docs/MASTER_GDD.md                                 |   6 +-
- docs/project-state.json                            |  12 +-
- .../_Project/Editor/DashboardTunableWatcher.cs     |   8 +-
- ...GroundAccelTurnBoostAndHitStopQAVerification.cs |  68 ++++----
- ...oopLimpCrawlAndChaosKinematicsQAVerification.cs |  15 +-
- .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |  33 +++-
- .../_Project/Scripts/AI/SquirtsWornFaceProxy.cs    |  56 ++++++
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  90 +++++++---
- .../Scripts/AI/ZombiePhysicalHitController.cs      | 191 +++++++++++++++++----
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   | 139 ++++++++++++++-
- .../_Project/Scripts/Core/GameTunablesConfig.cs    |   4 +-
- .../Scripts/Gameplay/ModularBreakableFurniture.cs  |  15 ++
- .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       |   7 +-
- .../_Project/Scripts/Gameplay/NailableObject.cs    |   5 +
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 142 +++++++++++----
- .../ChaosArtifactWatchdog.ZombieKinematics.cs      |   3 +
- .../_Project/Scripts/XR/CoLocatedPlayerRig.cs      |  25 +++
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   4 +-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |   2 +-
- unity/ProjectSettings/ProjectSettings.asset        |   4 +-
- 21 files changed, 676 insertions(+), 165 deletions(-)
 ```
 

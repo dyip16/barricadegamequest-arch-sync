@@ -14,11 +14,12 @@ This public repository is an **automated read-only specification and status mirr
 | `PENDING_ANTIGRAVITY_PROPOSAL.md` | Verbatim latest QA Gate verification report or pending "Needs My Approval" architectural proposal. |
 | `LATEST_PLAYTEST_REPORT.md` | Untruncated latest Playtest Witness report copied from `docs/LATEST_PLAYTEST_REPORT.md` when present. |
 | `LATEST_CHAOS_REPORT.md` | Untruncated latest Chaos Audit Studio report copied from `docs/LATEST_CHAOS_REPORT.md` when present. |
+| `LATEST_ART_CRITIQUE.md` | Latest independent subagent 3D Character Art Director 0-10 scrutiny & adjustment report copied from `docs/LATEST_ART_CRITIQUE.md` when present. |
 | `project-state.json` | Exact lockstep copy of `docs/project-state.json` powering the Project Management Dashboard. |
 
 ## Architect Onboarding & Governance Entry Point
 1. **Role Split & Charter:** Read `MASTER_GDD.md` **Section `9` & `9.1`** first on every new Gemini Architect session to load the Macro-Architect vs. Discrete-Executor contract and platform invariants.
 2. **Blast-Radius & Regression Selection:** Query `LATEST_CODEBASE_AND_SCENE_SPEC.md` **Section `2.2.1`** (Runtime Script Blast-Radius & QA Coverage Matrix) and **Section `2.2.2`** (C# Event Bus & Subscriber Map) before authoring any discrete ticket for Antigravity.
 
-- **Last Synced:** `2026-12-31T08:04:27-05:00`
-- **Parent Commit:** `d3b8f4d60280de36e8030003ea7d7fd9212072e4`
+- **Last Synced:** `2026-12-31T08:24:44-05:00`
+- **Parent Commit:** `33375f7835063c28541a36294f029a2bf5e94886`
