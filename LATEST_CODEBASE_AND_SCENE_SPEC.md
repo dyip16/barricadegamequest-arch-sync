@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `61597aa723a97dc36d93344400f2aa182fa3b57a`
-> - **Generated Timestamp:** `2026-12-30T22:47:11-05:00`
+> - **Parent Private Commit:** `d3b8f4d60280de36e8030003ea7d7fd9212072e4`
+> - **Generated Timestamp:** `2026-12-31T08:04:27-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -3138,7 +3138,7 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK", false, 52)] public static void BuildQuestApk()`
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK (Clean Cache)", false, 53)] public static void BuildQuestApkCleanCache()`
 
-#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs` (1014 lines)
+#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs` (1260 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`
 - **Outbound Runtime Dependencies (`5`):** `RandomizedZombieCosmetics`, `SquirtsWornFaceProxy`, `ZombieBreachAndLimbAI`, `ZombieEyeGazeTracker`, `ZombiePhysicalHitController`
@@ -3148,6 +3148,7 @@ EditorBuildSettings:
   - `public static class StylizedZombiePrefabRebuilder`
   - `StylizedZombiePrefabRebuilder.private struct PropSpec`
   - `StylizedZombiePrefabRebuilder.private struct ArchetypeSpec`
+  - `StylizedZombiePrefabRebuilder.private struct AnatomyMetrics`
 - **Public / Serialized Fields & Properties:**
   - `public string FbxPath`
   - `public string PropName`
@@ -3166,6 +3167,17 @@ EditorBuildSettings:
   - `public string AlbedoTexPath`
   - `public string BodyMatPath`
   - `public PropSpec[] Props`
+  - `public int VertexCount`
+  - `public int HatUvVertexCount`
+  - `public float WorldMinY`
+  - `public float WorldHeight`
+  - `public float UnscaledMaxY`
+  - `public float HipsRatio`
+  - `public float HeadRatio`
+  - `public float UnscaledShoulderWidth`
+  - `public float UnscaledWaistWidth`
+  - `public float UnscaledUpperArmGirth`
+  - `public float UnscaledThighGirth`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Rebuild All 5 Stylized Zombie Prefabs (BL-281)", false, 26)] public static void RebuildAll5StylizedZombiePrefabs()`
   - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Stylized Zombie Lineup & Rig QA", false, 281)] public static void RunQAGateStylizedZombies()`
@@ -3703,7 +3715,7 @@ EditorBuildSettings:
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, out string feedback)`
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, WeaponKind? weaponKind, out string feedback)`
 
-#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (3962 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (3983 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`15`):** `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal`
@@ -12054,6 +12066,7 @@ EditorBuildSettings:
     - `SphereCollider`: `isTrigger=0, radius=0.12`
     - `ZombiePhysicalHitController`: `archetypeName=Mini, maxHealth=35, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
     - **`Model`** -- `Animator`
+      - **`Stylized_Zombie_LOD0`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
       - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
         - **`Stylized_Zombie_Hips`**
           - **`Stylized_Zombie_LeftUpLeg`**
@@ -12119,7 +12132,6 @@ EditorBuildSettings:
                             - **`Stylized_Zombie_RightHandThumb3`**
                               - **`Stylized_Zombie_RightHandThumb4`**
           - **`prop_squirts_diaper`** -- `MeshFilter`, `MeshRenderer`
-      - **`Stylized_Zombie_LOD0`** -- `SkinnedMeshRenderer`
 
 #### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab` (`67` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
@@ -12134,6 +12146,7 @@ EditorBuildSettings:
     - `SphereCollider`: `isTrigger=0, radius=0.18`
     - `ZombiePhysicalHitController`: `archetypeName=Screamer, maxHealth=70, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
     - **`Model`** -- `Animator`
+      - **`Stylized_Zombie_LOD0`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
       - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
         - **`Stylized_Zombie_Hips`**
           - **`Stylized_Zombie_LeftUpLeg`**
@@ -12198,7 +12211,6 @@ EditorBuildSettings:
                           - **`Stylized_Zombie_RightHandThumb2`**
                             - **`Stylized_Zombie_RightHandThumb3`**
                               - **`Stylized_Zombie_RightHandThumb4`**
-      - **`Stylized_Zombie_LOD0`** -- `SkinnedMeshRenderer`
 
 #### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab` (`68` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
@@ -12213,6 +12225,7 @@ EditorBuildSettings:
     - `SphereCollider`: `isTrigger=0, radius=0.18`
     - `ZombiePhysicalHitController`: `archetypeName=Watercooler, maxHealth=100, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
     - **`Model`** -- `Animator`
+      - **`Stylized_Zombie_LOD0`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
       - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
         - **`Stylized_Zombie_Hips`**
           - **`Stylized_Zombie_LeftUpLeg`**
@@ -12278,7 +12291,6 @@ EditorBuildSettings:
                             - **`Stylized_Zombie_RightHandThumb3`**
                               - **`Stylized_Zombie_RightHandThumb4`**
                 - **`prop_watercooler_tie`** -- `MeshFilter`, `MeshRenderer`
-      - **`Stylized_Zombie_LOD0`** -- `SkinnedMeshRenderer`
 
 #### Prefab: `Assets/_Project/Resources/NailVisualPool.prefab` (`1` GameObjects, `0` Nested Prefabs)
 - **Hierarchy & Component Wiring:**

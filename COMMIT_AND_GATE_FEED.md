@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-30T22:47:11-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `61597aa723a97dc36d93344400f2aa182fa3b57a`
+- **Generated:** `2026-12-31T08:04:27-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `d3b8f4d60280de36e8030003ea7d7fd9212072e4`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -48,24 +48,57 @@
  M unity/ProjectSettings/DynamicsManager.asset
  M unity/ProjectSettings/PackageManagerSettings.asset
  M unity/ProjectSettings/ProjectSettings.asset
+?? art/blender/brute_glam_character.blend
+?? art/blender/brute_hardhat_character.blend
 ?? art/blender/party_bloat_character.blend
 ?? art/blender/textures/
+?? art/scripts/__pycache__/char_pipeline_common.cpython-313.pyc
+?? art/scripts/build_brute_characters.py
 ?? art/scripts/build_party_bloat_character.py
+?? art/scripts/char_pipeline_common.py
 ?? unity/Assets/ArtStore3D.meta
 ?? unity/Assets/ArtStore3D/
 ?? "unity/Assets/Supercyan Character Pack Zombie Sample.meta"
 ?? "unity/Assets/Supercyan Character Pack Zombie Sample/"
 ?? unity/Assets/Zombie_27.meta
 ?? unity/Assets/Zombie_27/
-?? unity/Assets/_Project/Art/Materials/Lit.mat
-?? unity/Assets/_Project/Art/Materials/Lit.mat.meta
-?? "unity/Assets/_Project/Art/Materials/No Name.mat"
-?? "unity/Assets/_Project/Art/Materials/No Name.mat.meta"
-?? unity/Assets/_Project/Art/Materials/Stylized_Zombie_ArtStore3D_Mat.mat
-?? unity/Assets/_Project/Art/Materials/Stylized_Zombie_ArtStore3D_Mat.mat.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `d3b8f4d` -- BL-282: Strip baked hat, seal bare crania & sculpt 5 anatomical zombie silhouettes (v0.9.282)
+- **Commit SHA:** `d3b8f4d60280de36e8030003ea7d7fd9212072e4`
+- **Timestamp:** `2026-12-31T08:04:21-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/build_stylized_zombies_bl281.py        |  1908 +-
+ docs/MASTER_GDD.md                                 |     1 +
+ docs/project-state.json                            | 19993 ++++++++++---------
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |     4 +-
+ .../StylizedZombies/Props/prop_brutee_vest.fbx     |     2 +-
+ .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |     4 +-
+ .../StylizedZombies/Props/prop_squirts_diaper.fbx  |     4 +-
+ .../Props/prop_tracksuit_headband.fbx              |     4 +-
+ .../Props/prop_watercooler_manbun.fbx              |     4 +-
+ .../StylizedZombies/Props/prop_watercooler_tie.fbx |     4 +-
+ .../Models/StylizedZombies/zom_stylized_brutee.fbx |     4 +-
+ .../Models/StylizedZombies/zom_stylized_pinata.fbx |     4 +-
+ .../StylizedZombies/zom_stylized_squirts.fbx       |     3 +
+ .../StylizedZombies/zom_stylized_squirts.fbx.meta  |   111 +
+ .../StylizedZombies/zom_stylized_tracksuit.fbx     |     3 +
+ .../zom_stylized_tracksuit.fbx.meta                |   111 +
+ .../StylizedZombies/zom_stylized_watercooler.fbx   |     3 +
+ .../zom_stylized_watercooler.fbx.meta              |   111 +
+ .../Editor/StylizedZombiePrefabRebuilder.cs        |   286 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |  2036 +-
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  1802 +-
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  1932 +-
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  1792 +-
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  1972 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |    57 +-
+ 25 files changed, 17072 insertions(+), 15083 deletions(-)
+```
 
 ### `61597aa` -- BL-281: Stylized Zombie 5-archetype Humanoid mesh, UV-masked textures, conformal props & Direct3D12 QA (v0.9.281)
 - **Commit SHA:** `61597aa723a97dc36d93344400f2aa182fa3b57a`
@@ -561,22 +594,5 @@
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |   2 +-
  unity/ProjectSettings/ProjectSettings.asset        |   4 +-
  21 files changed, 676 insertions(+), 165 deletions(-)
-```
-
-### `439357b` -- BL-263: Compact Screen-0 menu, -70 deg sync wing & two-hand bouncy Squirts
-- **Commit SHA:** `439357b13114a5a34a974e3c0843e5f192968955`
-- **Timestamp:** `2026-12-29T13:15:28-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   5 +
- docs/project-state.json                            |  30 +-
- .../Editor/HardeningBatchGQAVerification.cs        |   4 +-
- .../_Project/Scripts/AI/SquirtsWornFaceProxy.cs    |  65 +++-
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 348 ++++++++++++++++++++-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 121 ++++---
- .../Gameplay/SessionLaunchGateController.cs        | 151 ++++++++-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 290 ++++++++++++++---
- 8 files changed, 898 insertions(+), 116 deletions(-)
 ```
 
