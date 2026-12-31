@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `80ad6d225463e87a4eed0d82bf9b6c4ea4a2c425`
-> - **Generated Timestamp:** `2026-12-30T22:16:29-05:00`
+> - **Parent Private Commit:** `61597aa723a97dc36d93344400f2aa182fa3b57a`
+> - **Generated Timestamp:** `2026-12-30T22:47:02-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -290,12 +290,12 @@ EditorBuildSettings:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `LobbyExteriorZombieWanderer` | `AI` | `ZombiePhysicalHitController`, `ZombiePortalTraversal` | `AudioOcclusionProbe`, `LobbyFloorTransition`, `MRRoomBoundaryMeshBuilder`, `SurfaceDecalManager`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`; Builders: `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers` | `MT-65`, `MT-89`, `MT-90`, `MT-214`, `Hardening-FQAV` |
 | `PortalEntryAnchor` | `AI` | `BarricadeGapAnalyzer`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `ZombiePortalTraversal` | `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `GameOverLeaderboardUI`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomBoundaryMeshBuilder.NavMesh`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.WaveEntrywayRamp`, `PassthroughAndDepthBootstrap`, `RoomPortalManager`, `StaticRegistryResetter`, `SurfaceDecalManager`, `VirtualFurnitureSpawner`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `MainGameplaySceneBuilder` | _(local)_ | `MT-15`, `MT-56`, `MT-58`, `MT-65`, `MT-73`, `MT-155`, `MT-156`, `MT-179`, `MT-180`, `MT-224`, `MT-234`, `Hardening-AQAV`, `Hardening-CQAV`, `Hardening-FQAV`, `Hardening-PQAV` |
-| `SquirtsWornFaceProxy` | `AI` | `RuntimeMaterialCache`, `ZombieHitZone`, `ZombiePhysicalHitController` | `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`; Builders: `ChaosCombatPhysicsAndWaveScenarios` | `NGONetworkLifecycle` | `Hardening-BQAV`, `Hardening-GQAV` |
-| `ZombieBreachAndLimbAI` | `AI` | `AudioOcclusionProbe`, `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `LobbyExteriorZombieWanderer`, `LobbyHubManager`, `MRRoomBoundaryMeshBuilder`, `ModularBreakableFurniture`, `NailableObject`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PortalEntryAnchor`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `VRHolsterableItem`, `VRStereoScreenOverlay`, `VRWeaponInstance`, `ZombiePhysicalHitController`, `ZombiePortalTraversal` | `ChaosArtifactWatchdog.ZombieKinematics`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `VFXAndEntityPoolManager`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-90`, `MT-156`, `MT-180`, `MT-214`, `MT-224`, `MT-230`, `MT-234`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-EQAV`, `Hardening-FQAV`, `Hardening-PQAV` |
+| `SquirtsWornFaceProxy` | `AI` | `RuntimeMaterialCache`, `ZombieHitZone`, `ZombiePhysicalHitController` | `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `StylizedZombiePrefabRebuilder` | `NGONetworkLifecycle` | `Hardening-BQAV`, `Hardening-GQAV` |
+| `ZombieBreachAndLimbAI` | `AI` | `AudioOcclusionProbe`, `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `LobbyExteriorZombieWanderer`, `LobbyHubManager`, `MRRoomBoundaryMeshBuilder`, `ModularBreakableFurniture`, `NailableObject`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PortalEntryAnchor`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `VRHolsterableItem`, `VRStereoScreenOverlay`, `VRWeaponInstance`, `ZombiePhysicalHitController`, `ZombiePortalTraversal` | `ChaosArtifactWatchdog.ZombieKinematics`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `VFXAndEntityPoolManager`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-90`, `MT-156`, `MT-180`, `MT-214`, `MT-224`, `MT-230`, `MT-234`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-EQAV`, `Hardening-FQAV`, `Hardening-PQAV` |
 | `ZombieBreachAndLimbAI.Navigation` | `AI` | `ComicAudioManager`, `MRRoomBoundaryMeshBuilder`, `PortalEntryAnchor`, `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController`, `ZombiePortalTraversal` | _(root/entry)_ | `PhysicsQueriesOrLayers` | _(indirect/Chaos)_ |
-| `ZombieEyeGazeTracker` | `AI` | `CoLocatedPlayerRig`, `ZombiePhysicalHitController` | `DevRoomUsableAssetFactory`, `VFXAndEntityPoolManager`; Builders: `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | _(local)_ | _(indirect/Chaos)_ |
+| `ZombieEyeGazeTracker` | `AI` | `CoLocatedPlayerRig`, `ZombiePhysicalHitController` | `DevRoomUsableAssetFactory`, `VFXAndEntityPoolManager`; Builders: `DevRoomSceneBuilder`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder` | _(local)_ | _(indirect/Chaos)_ |
 | `ZombieHitZone` | `AI` | `WeaponDefinitionSO`, `ZombiePhysicalHitController` | `AudioOcclusionProbe`, `ChaosArtifactWatchdog.DiagnosticsAndVault`, `DesktopFpsSimulator`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombiePhysicalHitController`; Builders: `ChaosCombatPhysicsAndWaveScenarios` | _(local)_ | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-43`, `MT-122`, `MT-155`, `MT-181`, `MT-182`, `MT-214`, `MT-230`, `Hardening-CQAV` |
-| `ZombiePhysicalHitController` | `AI` | `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal` | `AudioOcclusionProbe`, `ChaosArtifactWatchdog.DiagnosticsAndVault`, `ChaosArtifactWatchdog.ZombieKinematics`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevZombieDummy`, `LobbyExteriorZombieWanderer`, `ModularBreakableFurniture`, `QuestPerformanceProfilerHUD.FlightRecorder`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombieEyeGazeTracker`, `ZombieHitZone`, `ZombiePortalTraversal`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-43`, `MT-122`, `MT-130`, `MT-155`, `MT-156`, `MT-180`, `MT-181`, `MT-182`, `MT-186`, `MT-191`, `MT-193`, `MT-214`, `MT-230`, `MT-233`, `MT-234`, `Hardening-CQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
+| `ZombiePhysicalHitController` | `AI` | `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal` | `AudioOcclusionProbe`, `ChaosArtifactWatchdog.DiagnosticsAndVault`, `ChaosArtifactWatchdog.ZombieKinematics`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevZombieDummy`, `LobbyExteriorZombieWanderer`, `ModularBreakableFurniture`, `QuestPerformanceProfilerHUD.FlightRecorder`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombieEyeGazeTracker`, `ZombieHitZone`, `ZombiePortalTraversal`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-43`, `MT-122`, `MT-130`, `MT-155`, `MT-156`, `MT-180`, `MT-181`, `MT-182`, `MT-186`, `MT-191`, `MT-193`, `MT-214`, `MT-230`, `MT-233`, `MT-234`, `Hardening-CQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `ZombiePortalTraversal` | `AI` | `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `LobbyExteriorZombieWanderer`, `ModularBreakableFurniture`, `NailableObject`, `PortalEntryAnchor`, `VRHolsterableItem`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController` | `ChaosArtifactWatchdog.ZombieKinematics`, `LobbyExteriorZombieWanderer`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `PortalEntryAnchor`, `VFXAndEntityPoolManager`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePhysicalHitController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers` | `MT-15`, `MT-156`, `MT-179`, `MT-180`, `MT-214`, `MT-224`, `MT-230`, `MT-234`, `Hardening-FQAV` |
 | `AudioOcclusionProbe` | `Audio` | `CoLocatedPlayerRig`, `LobbyExteriorZombieWanderer`, `ZombieHitZone`, `ZombiePhysicalHitController` | `BGMusicManager`, `BonusObjectiveManager`, `GameOverLeaderboardUI`, `PerPlayerPopUpShopStation`, `VIPRadioInteractiveTuner`, `ZombieBreachAndLimbAI`; Builders: `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers` | `MT-19`, `MT-47`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-EQAV` |
 | `BGMusicManager` | `Audio` | `AudioOcclusionProbe`, `VIPRadioInteractiveTuner`, `VIPRadioPlaybackAnimator`, `VIPRadioPlaylistConfig`, `WaveManager` | `BonusObjectiveManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `LobbyFloatingPodManager`, `LobbyHubManager`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `SessionLaunchGateController.InGameQuickMenu`, `VIPRadioInteractiveTuner`, `VIPRadioPlaybackAnimator`, `WaveManager`; Builders: `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | _(local)_ | `MT-19`, `MT-46`, `MT-47`, `MT-110`, `Hardening-BQAV`, `Hardening-DQAV` |
@@ -347,7 +347,7 @@ EditorBuildSettings:
 | `PlayerProfilePersistence` | `Gameplay` | `MatchPlayerStatsTracker` | `ArcadeLeaderboardManager`, `CoLocatedPlayerRig`, `DevRoomFloatingPanel`, `DevRoomPlayerCosmeticRig`, `DevRoomUsableShopStation`, `DualModeNetworkManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `LobbySettingsPopupMenu`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `MatchPlayerStatsTracker`, `PerPlayerPopUpShopStation`, `PopUpShopEconomy`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `SharedZTokenDistributor`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `ZTokenStoreController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | `DiskOrPrefsIO` | `MT-21`, `MT-85`, `MT-124`, `MT-125`, `MT-163`, `MT-185`, `MT-213`, `MT-223`, `MT-235`, `Batch-2`, `Hardening-DQAV` |
 | `PlayerToolbeltAndWeaponController` | `Gameplay` | _(leaf)_ | `DesktopFpsSimulator`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `WeaponDefinitionSO`; Builders: `WeaponDefinitionAssetGenerator` | _(local)_ | `MT-207` |
 | `PopUpShopEconomy` | `Gameplay` | `CoLocatedPlayerRig`, `ComicAudioManager`, `MatchPlayerStatsTracker`, `PlayerProfilePersistence`, `WaveManager` | `BonusObjectiveManager`, `CoLocatedPlayerRig`, `DevRoomFloatingPanel`, `DevRoomUsableShopStation`, `DualModeNetworkManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MatchPlayerStatsTracker`, `PerPlayerPopUpShopStation`, `PlayerHealthAndRevive`, `SessionLaunchGateController`, `SharedZTokenDistributor`, `VRWaistToolbeltHolsterSystem`, `ZombiePhysicalHitController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosPlayspaceAndNetworkScenarios`, `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-17`, `MT-18`, `MT-21`, `MT-85`, `MT-92`, `MT-123`, `MT-124`, `MT-125`, `MT-184`, `MT-185`, `Batch-2`, `Hardening-BQAV` |
-| `RandomizedZombieCosmetics` | `Gameplay` | `AccessibilitySettingsManager` | _(root/entry)_ | _(local)_ | _(indirect/Chaos)_ |
+| `RandomizedZombieCosmetics` | `Gameplay` | `AccessibilitySettingsManager` | _(root/entry)_; Builders: `StylizedZombiePrefabRebuilder` | _(local)_ | _(indirect/Chaos)_ |
 | `SessionLaunchGateController` | `Gameplay` | `ArcadeLeaderboardManager`, `BonusObjectiveManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `EnvironmentAcousticsController`, `Fredoka3DMeshText`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `World3DPushButton` | `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `PassthroughAndDepthBootstrap`, `SessionLaunchGateController.InGameQuickMenu`, `SessionLaunchGateController.UnalignedJoinerHud`; Builders: `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios` | `XROrigin`, `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `ShaderGlobals`, `NGONetworkLifecycle` | `MT-59`, `MT-63`, `MT-125`, `MT-130`, `MT-142`, `MT-144`, `MT-160`, `MT-162`, `MT-166`, `MT-198`, `MT-202`, `MT-223`, `MT-235`, `Batch-3`, `Hardening-DQAV`, `TitleCardAndRebrandQA` |
 | `SessionLaunchGateController.InGameQuickMenu` | `Gameplay` | `BGMusicManager`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `Fredoka3DMeshText`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyHubManager`, `LobbySettingsPopupMenu`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `PlayerProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `VRHandGrabber`, `VRHapticsManager`, `VRScreenshotCaptureController`, `VRWaistToolbeltHolsterSystem`, `WaveManager`, `World3DPushButton` | _(root/entry)_ | `NGONetworkLifecycle` | _(indirect/Chaos)_ |
 | `SessionLaunchGateController.UnalignedJoinerHud` | `Gameplay` | `CoLocatedPlayerRig`, `ComicAudioManager`, `DarkOakPlankFrameBuilder`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `World3DPushButton` | _(root/entry)_ | `NGONetworkLifecycle` | _(indirect/Chaos)_ |
@@ -522,7 +522,7 @@ EditorBuildSettings:
 | `ZombiePortalTraversal.OnPortalTraversalCompleted` | `public event Action<PortalEntryAnchor> OnPortalTraversalCompleted` | `ZombieBreachAndLimbAI` |
 | `ZombiePortalTraversal.OnPortalTraversalStarted` | `public event Action<PortalEntryAnchor> OnPortalTraversalStarted` | _(Inspector / internal / unsubscribed)_ |
 
-### 2.3 Complete C# Script API Specifications (`308` Scripts)
+### 2.3 Complete C# Script API Specifications (`309` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3138,6 +3138,39 @@ EditorBuildSettings:
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK", false, 52)] public static void BuildQuestApk()`
   - `[MenuItem("BarricadeGameQuest/4. Release Builds/Build Meta Quest 3 APK (Clean Cache)", false, 53)] public static void BuildQuestApkCleanCache()`
 
+#### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs` (1014 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`
+- **Outbound Runtime Dependencies (`5`):** `RandomizedZombieCosmetics`, `SquirtsWornFaceProxy`, `ZombieBreachAndLimbAI`, `ZombieEyeGazeTracker`, `ZombiePhysicalHitController`
+- **Outbound Editor/QA Dependencies (`4`):** `MT122VfxAndBruteeHelmetQAVerification`, `MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification`, `MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification`, `MT234WindowClimbsCrateLandingAndHybridNavMeshQAVerification`
+- **Shared-State & Engine Touchpoints:** `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `ShaderGlobals`
+- **Types:**
+  - `public static class StylizedZombiePrefabRebuilder`
+  - `StylizedZombiePrefabRebuilder.private struct PropSpec`
+  - `StylizedZombiePrefabRebuilder.private struct ArchetypeSpec`
+- **Public / Serialized Fields & Properties:**
+  - `public string FbxPath`
+  - `public string PropName`
+  - `public HumanBodyBones TargetBone`
+  - `public bool IsPartyHat`
+  - `public Vector3 WorldOffsetFromBoneUnscaled`
+  - `public Vector3 LocalEulerOffset`
+  - `public float ExtraScale`
+  - `public string PrefabFile`
+  - `public ZombieArchetype Archetype`
+  - `public string ArchetypeName`
+  - `public float MaxHealth`
+  - `public bool HasBruteHardHat`
+  - `public float Scale`
+  - `public string BodyFbxPath`
+  - `public string AlbedoTexPath`
+  - `public string BodyMatPath`
+  - `public PropSpec[] Props`
+- **Public / Protected / Internal Methods:**
+  - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Rebuild All 5 Stylized Zombie Prefabs (BL-281)", false, 26)] public static void RebuildAll5StylizedZombiePrefabs()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Stylized Zombie Lineup & Rig QA", false, 281)] public static void RunQAGateStylizedZombies()`
+  - `public static void RunBL281Direct3D12FullSuite()`
+
 #### `Assets/_Project/Editor/TitleCardAndRebrandQAVerification.cs` (216 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.XR`
@@ -3327,7 +3360,7 @@ EditorBuildSettings:
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Core`
 - **Outbound Runtime Dependencies (`3`):** `RuntimeMaterialCache`, `ZombieHitZone`, `ZombiePhysicalHitController`
 - **Inbound Runtime Callers (`3`):** `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`
-- **Referenced By Editor Builders/Tools (`1`):** `ChaosCombatPhysicsAndWaveScenarios`
+- **Referenced By Editor Builders/Tools (`2`):** `ChaosCombatPhysicsAndWaveScenarios`, `StylizedZombiePrefabRebuilder`
 - **Covered By QA Gates (`2`):** `Hardening-BQAV`, `Hardening-GQAV`
 - **Shared-State & Engine Touchpoints:** `NGONetworkLifecycle`
 - **Types:**
@@ -3366,12 +3399,12 @@ EditorBuildSettings:
   - `public void DestroyAnimGraph()`
 - **Lifecycle Hooks Implemented:** `Update`, `OnDisable`, `OnDestroy`
 
-#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (5674 lines)
+#### `Assets/_Project/Scripts/AI/ZombieBreachAndLimbAI.cs` (5872 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Components`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`26`):** `AudioOcclusionProbe`, `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `LobbyExteriorZombieWanderer`, `LobbyHubManager`, `MRRoomBoundaryMeshBuilder`, `ModularBreakableFurniture`, `NailableObject`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PortalEntryAnchor`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `VRHolsterableItem`, `VRStereoScreenOverlay`, `VRWeaponInstance`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`
 - **Inbound Runtime Callers (`7`):** `ChaosArtifactWatchdog.ZombieKinematics`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `VFXAndEntityPoolManager`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`
-- **Referenced By Editor Builders/Tools (`2`):** `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`
+- **Referenced By Editor Builders/Tools (`3`):** `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder`
 - **Covered By QA Gates (`18`):** `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-90`, `MT-156`, `MT-180`, `MT-214`, `MT-224`, `MT-230`, `MT-234`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-EQAV`, `Hardening-FQAV`, `Hardening-PQAV`
 - **Singletons Accessed:** `BonusObjectiveManager.Instance`, `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `LobbyHubManager.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `NetworkManager.Singleton`, `VFXAndEntityPoolManager.Instance`, `VRStereoScreenOverlay.Instance`
 - **Events Subscribed (`+=` / `-=`):** `ZombiePortalTraversal.OnPortalTraversalCompleted`
@@ -3628,12 +3661,12 @@ EditorBuildSettings:
   - `public bool RefreshHybridNavMeshPathImmediate(Vector3 currentPos, Vector3 goalPos)`
   - `public bool TryStartSquirtsParabolicHop(Vector3 targetLandingPos, float arcHeightMeters, bool markInsideCabin = false)`
 
-#### `Assets/_Project/Scripts/AI/ZombieEyeGazeTracker.cs` (139 lines)
+#### `Assets/_Project/Scripts/AI/ZombieEyeGazeTracker.cs` (148 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`2`):** `CoLocatedPlayerRig`, `ZombiePhysicalHitController`
 - **Inbound Runtime Callers (`2`):** `DevRoomUsableAssetFactory`, `VFXAndEntityPoolManager`
-- **Referenced By Editor Builders/Tools (`2`):** `DevRoomSceneBuilder`, `MainGameplaySceneBuilder`
+- **Referenced By Editor Builders/Tools (`3`):** `DevRoomSceneBuilder`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder`
 - **Covered By QA Gates (`0`):** `(indirect / Chaos Suite)`
 - **Types:**
   - `public class ZombieEyeGazeTracker : MonoBehaviour`
@@ -3670,12 +3703,12 @@ EditorBuildSettings:
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, out string feedback)`
   - `public bool ApplyHit(Vector3 hitPoint, Vector3 hitDirection, float rawDamage, float impulseForce, WeaponKind? weaponKind, out string feedback)`
 
-#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (3841 lines)
+#### `Assets/_Project/Scripts/AI/ZombiePhysicalHitController.cs` (3962 lines)
 - **Namespace:** `BarricadeGameQuest.AI`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`15`):** `ComicAudioManager`, `DualModeVFXManager`, `GameTunablesConfig`, `MatchPlayerStatsTracker`, `NailVisualPool`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHapticsManager`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePortalTraversal`
 - **Inbound Runtime Callers (`19`):** `AudioOcclusionProbe`, `ChaosArtifactWatchdog.DiagnosticsAndVault`, `ChaosArtifactWatchdog.ZombieKinematics`, `DevRoomSpawnerPanel`, `DevRoomUsableAssetFactory`, `DevZombieDummy`, `LobbyExteriorZombieWanderer`, `ModularBreakableFurniture`, `QuestPerformanceProfilerHUD.FlightRecorder`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombieEyeGazeTracker`, `ZombieHitZone`, `ZombiePortalTraversal`
-- **Referenced By Editor Builders/Tools (`3`):** `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`
+- **Referenced By Editor Builders/Tools (`4`):** `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder`
 - **Covered By QA Gates (`23`):** `MT-14`, `MT-15`, `MT-16`, `MT-22`, `MT-23`, `MT-43`, `MT-122`, `MT-130`, `MT-155`, `MT-156`, `MT-180`, `MT-181`, `MT-182`, `MT-186`, `MT-191`, `MT-193`, `MT-214`, `MT-230`, `MT-233`, `MT-234`, `Hardening-CQAV`, `Hardening-GQAV`, `Hardening-PQAV`
 - **Singletons Accessed:** `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `MatchPlayerStatsTracker.Instance`, `NailVisualPool.Instance`, `NetworkManager.Singleton`, `PopUpShopEconomy.Instance`, `SharedZTokenDistributor.Instance`, `VFXAndEntityPoolManager.Instance`
 - **Shared-State & Engine Touchpoints:** `PhysicsQueriesOrLayers`, `NGONetworkLifecycle`
@@ -6734,6 +6767,7 @@ EditorBuildSettings:
 - **Key Imports:** `BarricadeGameQuest.Core`
 - **Outbound Runtime Dependencies (`1`):** `AccessibilitySettingsManager`
 - **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
+- **Referenced By Editor Builders/Tools (`1`):** `StylizedZombiePrefabRebuilder`
 - **Covered By QA Gates (`0`):** `(indirect / Chaos Suite)`
 - **Events Subscribed (`+=` / `-=`):** `AccessibilitySettingsManager.OnCosmeticsToggled`
 - **Types:**
@@ -11848,63 +11882,325 @@ EditorBuildSettings:
       - **`Col_PumpForend`** `pos={x: 0, y: 0.09, z: 0.306}` -- `BoxCollider`
         - `BoxCollider`: `isTrigger=0, size={x: 0.098, y: 0.076, z: 0.215}`
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab` (`1` GameObjects, `1` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab` (`68` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Brutee`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=0, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=65, kinematic=0, gravity=1, collisionDetection=1`
-    - `ZombieBreachAndLimbAI`: `archetype=2, baseMoveSpeed=0.42, miniZombieFaceDps=1, torsoHopIntervalSeconds=1.15, torsoHopImpulse=2.4, pinataBlastRadiusMeters=3, barricadeDetectRangeMeters=1.25, watercoolerSmashDamage=24, bruteSmashDamage=48, screamerFallbackSmashDamage=18, smashIntervalSeconds=2.5, squirtsDuckClearanceMeters=0.3, squirtsJumpArcHeightMeters=0.65, crippledLimbMask=0, locomotionState=0, isGrabbedByPlayer=0, isLegGrabbed=0, isLatchedToPlayerFace=0, isDownedOrDead=0, squirtsFaceLeapRangeMeters=1.6, squirtsFaceLeapDurationSeconds=0.35, squirtsRelatchCooldownSeconds=2, squirtsFaceLatchForwardMeters=0.37, squirtsFaceLatchVerticalDropMeters=0.3, playerAttackRangeMeters=1.35, playerAttackIntervalSeconds=2.8, playerAttackDamage=15, targetRefreshIntervalSeconds=0.45`
+    - `ZombieBreachAndLimbAI`: `archetype=2, baseMoveSpeed=0.82, miniZombieFaceDps=1, torsoHopIntervalSeconds=1.15, torsoHopImpulse=2.4, pinataBlastRadiusMeters=3, barricadeDetectRangeMeters=1.25, watercoolerSmashDamage=24, bruteSmashDamage=48, screamerFallbackSmashDamage=18, smashIntervalSeconds=2.5, squirtsDuckClearanceMeters=0.3, squirtsJumpArcHeightMeters=0.65, crippledLimbMask=0, locomotionState=0, isGrabbedByPlayer=0, isLegGrabbed=0, isLatchedToPlayerFace=0, isDownedOrDead=0, squirtsFaceLeapRangeMeters=1.6, squirtsFaceLeapDurationSeconds=0.35, squirtsRelatchCooldownSeconds=2, squirtsFaceLatchForwardMeters=0.37, squirtsFaceLatchVerticalDropMeters=0.3, playerAttackRangeMeters=1.35, playerAttackIntervalSeconds=2.8, playerAttackDamage=15, targetRefreshIntervalSeconds=0.45`
     - `ZombiePortalTraversal`: `baseClimbDurationSeconds=1.4, climbTriggerDistanceMeters=0.85, archetypeSpeedMultiplier=0.72`
-    - `ZombieEyeGazeTracker`: `headBone=null, eyeLeftBone=null, eyeRightBone=null, maxYawDegrees=32, maxPitchDegrees=22, gazeSmoothSpeed=10, maxTrackingRangeMeters=12`
+    - `ZombieEyeGazeTracker`: `headBone=Transform:Stylized_Zombie_Head, eyeLeftBone=null, eyeRightBone=null, maxYawDegrees=32, maxPitchDegrees=22, gazeSmoothSpeed=10, maxTrackingRangeMeters=12`
     - `SphereCollider`: `isTrigger=0, radius=0.24`
     - `ZombiePhysicalHitController`: `archetypeName=Brute, maxHealth=260, hasBruteHardHat=1, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Brute_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
-    - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/brute.fbx`
+    - **`Model`** -- `Animator`
+      - **`Stylized_Zombie_LOD0`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
+      - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
+        - **`Stylized_Zombie_Hips`**
+          - **`Stylized_Zombie_LeftUpLeg`**
+            - **`Stylized_Zombie_LeftLeg`**
+              - **`Stylized_Zombie_LeftFoot`**
+                - **`Stylized_Zombie_LeftToeBase`**
+          - **`Stylized_Zombie_RightUpLeg`**
+            - **`Stylized_Zombie_RightLeg`**
+              - **`Stylized_Zombie_RightFoot`**
+                - **`Stylized_Zombie_RightToeBase`**
+          - **`Stylized_Zombie_Spine`**
+            - **`Stylized_Zombie_Spine1`**
+              - **`Stylized_Zombie_Spine2`**
+                - **`Stylized_Zombie_LeftShoulder`**
+                  - **`Stylized_Zombie_LeftArm`**
+                    - **`Stylized_Zombie_LeftForeArm`**
+                      - **`Stylized_Zombie_LeftHand`**
+                        - **`Stylized_Zombie_LeftHandIndex1`**
+                          - **`Stylized_Zombie_LeftHandIndex2`**
+                            - **`Stylized_Zombie_LeftHandIndex3`**
+                              - **`Stylized_Zombie_LeftHandIndex4`**
+                        - **`Stylized_Zombie_LeftHandMiddle1`**
+                          - **`Stylized_Zombie_LeftHandMiddle2`**
+                            - **`Stylized_Zombie_LeftHandMiddle3`**
+                              - **`Stylized_Zombie_LeftHandMiddle4`**
+                        - **`Stylized_Zombie_LeftHandPinky1`**
+                          - **`Stylized_Zombie_LeftHandPinky2`**
+                            - **`Stylized_Zombie_LeftHandPinky3`**
+                              - **`Stylized_Zombie_LeftHandPinky4`**
+                        - **`Stylized_Zombie_LeftHandRing1`**
+                          - **`Stylized_Zombie_LeftHandRing2`**
+                            - **`Stylized_Zombie_LeftHandRing3`**
+                              - **`Stylized_Zombie_LeftHandRing4`**
+                        - **`Stylized_Zombie_LeftHandThumb1`**
+                          - **`Stylized_Zombie_LeftHandThumb2`**
+                            - **`Stylized_Zombie_LeftHandThumb3`**
+                              - **`Stylized_Zombie_LeftHandThumb4`**
+                - **`Stylized_Zombie_Neck`**
+                  - **`Stylized_Zombie_Head`**
+                    - **`prop_brutee_hardhat`** -- `MeshFilter`, `MeshRenderer`
+                - **`Stylized_Zombie_RightShoulder`**
+                  - **`Stylized_Zombie_RightArm`**
+                    - **`Stylized_Zombie_RightForeArm`**
+                      - **`Stylized_Zombie_RightHand`**
+                        - **`Stylized_Zombie_RightHandIndex1`**
+                          - **`Stylized_Zombie_RightHandIndex2`**
+                            - **`Stylized_Zombie_RightHandIndex3`**
+                              - **`Stylized_Zombie_RightHandIndex4`**
+                        - **`Stylized_Zombie_RightHandMiddle1`**
+                          - **`Stylized_Zombie_RightHandMiddle2`**
+                            - **`Stylized_Zombie_RightHandMiddle3`**
+                              - **`Stylized_Zombie_RightHandMiddle4`**
+                        - **`Stylized_Zombie_RightHandPinky1`**
+                          - **`Stylized_Zombie_RightHandPinky2`**
+                            - **`Stylized_Zombie_RightHandPinky3`**
+                              - **`Stylized_Zombie_RightHandPinky4`**
+                        - **`Stylized_Zombie_RightHandRing1`**
+                          - **`Stylized_Zombie_RightHandRing2`**
+                            - **`Stylized_Zombie_RightHandRing3`**
+                              - **`Stylized_Zombie_RightHandRing4`**
+                        - **`Stylized_Zombie_RightHandThumb1`**
+                          - **`Stylized_Zombie_RightHandThumb2`**
+                            - **`Stylized_Zombie_RightHandThumb3`**
+                              - **`Stylized_Zombie_RightHandThumb4`**
+                - **`prop_brutee_vest`** -- `MeshFilter`, `MeshRenderer`
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab` (`1` GameObjects, `1` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab` (`67` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Pinata`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=0, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=35, kinematic=0, gravity=1, collisionDetection=1`
-    - `ZombieBreachAndLimbAI`: `archetype=3, baseMoveSpeed=0.68, miniZombieFaceDps=1, torsoHopIntervalSeconds=1.15, torsoHopImpulse=2.4, pinataBlastRadiusMeters=3, barricadeDetectRangeMeters=1.25, watercoolerSmashDamage=24, bruteSmashDamage=48, screamerFallbackSmashDamage=18, smashIntervalSeconds=2.5, squirtsDuckClearanceMeters=0.3, squirtsJumpArcHeightMeters=0.65, crippledLimbMask=0, locomotionState=0, isGrabbedByPlayer=0, isLegGrabbed=0, isLatchedToPlayerFace=0, isDownedOrDead=0, squirtsFaceLeapRangeMeters=1.6, squirtsFaceLeapDurationSeconds=0.35, squirtsRelatchCooldownSeconds=2, squirtsFaceLatchForwardMeters=0.37, squirtsFaceLatchVerticalDropMeters=0.3, playerAttackRangeMeters=1.35, playerAttackIntervalSeconds=2.8, playerAttackDamage=15, targetRefreshIntervalSeconds=0.45`
+    - `ZombieBreachAndLimbAI`: `archetype=3, baseMoveSpeed=0.72, miniZombieFaceDps=1, torsoHopIntervalSeconds=1.15, torsoHopImpulse=2.4, pinataBlastRadiusMeters=3, barricadeDetectRangeMeters=1.25, watercoolerSmashDamage=24, bruteSmashDamage=48, screamerFallbackSmashDamage=18, smashIntervalSeconds=2.5, squirtsDuckClearanceMeters=0.3, squirtsJumpArcHeightMeters=0.65, crippledLimbMask=0, locomotionState=0, isGrabbedByPlayer=0, isLegGrabbed=0, isLatchedToPlayerFace=0, isDownedOrDead=0, squirtsFaceLeapRangeMeters=1.6, squirtsFaceLeapDurationSeconds=0.35, squirtsRelatchCooldownSeconds=2, squirtsFaceLatchForwardMeters=0.37, squirtsFaceLatchVerticalDropMeters=0.3, playerAttackRangeMeters=1.35, playerAttackIntervalSeconds=2.8, playerAttackDamage=15, targetRefreshIntervalSeconds=0.45`
     - `ZombiePortalTraversal`: `baseClimbDurationSeconds=1.4, climbTriggerDistanceMeters=0.85, archetypeSpeedMultiplier=0.85`
-    - `ZombieEyeGazeTracker`: `headBone=null, eyeLeftBone=null, eyeRightBone=null, maxYawDegrees=32, maxPitchDegrees=22, gazeSmoothSpeed=10, maxTrackingRangeMeters=12`
+    - `ZombieEyeGazeTracker`: `headBone=Transform:Stylized_Zombie_Head, eyeLeftBone=null, eyeRightBone=null, maxYawDegrees=32, maxPitchDegrees=22, gazeSmoothSpeed=10, maxTrackingRangeMeters=12`
     - `SphereCollider`: `isTrigger=0, radius=0.18`
-    - `ZombiePhysicalHitController`: `archetypeName=Bloat, maxHealth=140, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
-    - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/bloat.fbx`
+    - `ZombiePhysicalHitController`: `archetypeName=Bloat, maxHealth=120, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Screamer_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
+    - **`Model`** -- `Animator`
+      - **`Stylized_Zombie_LOD0`** `pos={x: -0, y: 0, z: 0}` -- `SkinnedMeshRenderer`
+      - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
+        - **`Stylized_Zombie_Hips`**
+          - **`Stylized_Zombie_LeftUpLeg`**
+            - **`Stylized_Zombie_LeftLeg`**
+              - **`Stylized_Zombie_LeftFoot`**
+                - **`Stylized_Zombie_LeftToeBase`**
+          - **`Stylized_Zombie_RightUpLeg`**
+            - **`Stylized_Zombie_RightLeg`**
+              - **`Stylized_Zombie_RightFoot`**
+                - **`Stylized_Zombie_RightToeBase`**
+          - **`Stylized_Zombie_Spine`**
+            - **`Stylized_Zombie_Spine1`**
+              - **`Stylized_Zombie_Spine2`**
+                - **`Stylized_Zombie_LeftShoulder`**
+                  - **`Stylized_Zombie_LeftArm`**
+                    - **`Stylized_Zombie_LeftForeArm`**
+                      - **`Stylized_Zombie_LeftHand`**
+                        - **`Stylized_Zombie_LeftHandIndex1`**
+                          - **`Stylized_Zombie_LeftHandIndex2`**
+                            - **`Stylized_Zombie_LeftHandIndex3`**
+                              - **`Stylized_Zombie_LeftHandIndex4`**
+                        - **`Stylized_Zombie_LeftHandMiddle1`**
+                          - **`Stylized_Zombie_LeftHandMiddle2`**
+                            - **`Stylized_Zombie_LeftHandMiddle3`**
+                              - **`Stylized_Zombie_LeftHandMiddle4`**
+                        - **`Stylized_Zombie_LeftHandPinky1`**
+                          - **`Stylized_Zombie_LeftHandPinky2`**
+                            - **`Stylized_Zombie_LeftHandPinky3`**
+                              - **`Stylized_Zombie_LeftHandPinky4`**
+                        - **`Stylized_Zombie_LeftHandRing1`**
+                          - **`Stylized_Zombie_LeftHandRing2`**
+                            - **`Stylized_Zombie_LeftHandRing3`**
+                              - **`Stylized_Zombie_LeftHandRing4`**
+                        - **`Stylized_Zombie_LeftHandThumb1`**
+                          - **`Stylized_Zombie_LeftHandThumb2`**
+                            - **`Stylized_Zombie_LeftHandThumb3`**
+                              - **`Stylized_Zombie_LeftHandThumb4`**
+                - **`Stylized_Zombie_Neck`**
+                  - **`Stylized_Zombie_Head`**
+                    - **`cosmetic_party_hat`** -- `MeshFilter`, `MeshRenderer`
+                - **`Stylized_Zombie_RightShoulder`**
+                  - **`Stylized_Zombie_RightArm`**
+                    - **`Stylized_Zombie_RightForeArm`**
+                      - **`Stylized_Zombie_RightHand`**
+                        - **`Stylized_Zombie_RightHandIndex1`**
+                          - **`Stylized_Zombie_RightHandIndex2`**
+                            - **`Stylized_Zombie_RightHandIndex3`**
+                              - **`Stylized_Zombie_RightHandIndex4`**
+                        - **`Stylized_Zombie_RightHandMiddle1`**
+                          - **`Stylized_Zombie_RightHandMiddle2`**
+                            - **`Stylized_Zombie_RightHandMiddle3`**
+                              - **`Stylized_Zombie_RightHandMiddle4`**
+                        - **`Stylized_Zombie_RightHandPinky1`**
+                          - **`Stylized_Zombie_RightHandPinky2`**
+                            - **`Stylized_Zombie_RightHandPinky3`**
+                              - **`Stylized_Zombie_RightHandPinky4`**
+                        - **`Stylized_Zombie_RightHandRing1`**
+                          - **`Stylized_Zombie_RightHandRing2`**
+                            - **`Stylized_Zombie_RightHandRing3`**
+                              - **`Stylized_Zombie_RightHandRing4`**
+                        - **`Stylized_Zombie_RightHandThumb1`**
+                          - **`Stylized_Zombie_RightHandThumb2`**
+                            - **`Stylized_Zombie_RightHandThumb3`**
+                              - **`Stylized_Zombie_RightHandThumb4`**
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab` (`1` GameObjects, `1` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab` (`68` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Squirts`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=0, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=18, kinematic=0, gravity=1, collisionDetection=1`
-    - `ZombieBreachAndLimbAI`: `archetype=4, baseMoveSpeed=1.35, miniZombieFaceDps=1, torsoHopIntervalSeconds=1.15, torsoHopImpulse=2.4, pinataBlastRadiusMeters=3, barricadeDetectRangeMeters=1.25, watercoolerSmashDamage=24, bruteSmashDamage=48, screamerFallbackSmashDamage=18, smashIntervalSeconds=2.5, squirtsDuckClearanceMeters=0.3, squirtsJumpArcHeightMeters=0.65, crippledLimbMask=0, locomotionState=0, isGrabbedByPlayer=0, isLegGrabbed=0, isLatchedToPlayerFace=0, isDownedOrDead=0, squirtsFaceLeapRangeMeters=1.6, squirtsFaceLeapDurationSeconds=0.35, squirtsRelatchCooldownSeconds=2, squirtsFaceLatchForwardMeters=0.37, squirtsFaceLatchVerticalDropMeters=0.3, playerAttackRangeMeters=1.35, playerAttackIntervalSeconds=2.8, playerAttackDamage=15, targetRefreshIntervalSeconds=0.45`
+    - `ZombieBreachAndLimbAI`: `archetype=4, baseMoveSpeed=1.85, miniZombieFaceDps=1, torsoHopIntervalSeconds=1.15, torsoHopImpulse=2.4, pinataBlastRadiusMeters=3, barricadeDetectRangeMeters=1.25, watercoolerSmashDamage=24, bruteSmashDamage=48, screamerFallbackSmashDamage=18, smashIntervalSeconds=2.5, squirtsDuckClearanceMeters=0.3, squirtsJumpArcHeightMeters=0.65, crippledLimbMask=0, locomotionState=0, isGrabbedByPlayer=0, isLegGrabbed=0, isLatchedToPlayerFace=0, isDownedOrDead=0, squirtsFaceLeapRangeMeters=1.6, squirtsFaceLeapDurationSeconds=0.35, squirtsRelatchCooldownSeconds=2, squirtsFaceLatchForwardMeters=0.37, squirtsFaceLatchVerticalDropMeters=0.3, playerAttackRangeMeters=1.35, playerAttackIntervalSeconds=2.8, playerAttackDamage=15, targetRefreshIntervalSeconds=0.45`
     - `ZombiePortalTraversal`: `baseClimbDurationSeconds=1.4, climbTriggerDistanceMeters=0.85, archetypeSpeedMultiplier=1.45`
-    - `ZombieEyeGazeTracker`: `headBone=null, eyeLeftBone=null, eyeRightBone=null, maxYawDegrees=32, maxPitchDegrees=22, gazeSmoothSpeed=10, maxTrackingRangeMeters=12`
+    - `ZombieEyeGazeTracker`: `headBone=Transform:Stylized_Zombie_Head, eyeLeftBone=null, eyeRightBone=null, maxYawDegrees=32, maxPitchDegrees=22, gazeSmoothSpeed=10, maxTrackingRangeMeters=12`
     - `SphereCollider`: `isTrigger=0, radius=0.12`
     - `ZombiePhysicalHitController`: `archetypeName=Mini, maxHealth=35, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Mini_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
-    - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/mini_zombie.fbx`
+    - **`Model`** -- `Animator`
+      - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
+        - **`Stylized_Zombie_Hips`**
+          - **`Stylized_Zombie_LeftUpLeg`**
+            - **`Stylized_Zombie_LeftLeg`**
+              - **`Stylized_Zombie_LeftFoot`**
+                - **`Stylized_Zombie_LeftToeBase`**
+          - **`Stylized_Zombie_RightUpLeg`**
+            - **`Stylized_Zombie_RightLeg`**
+              - **`Stylized_Zombie_RightFoot`**
+                - **`Stylized_Zombie_RightToeBase`**
+          - **`Stylized_Zombie_Spine`**
+            - **`Stylized_Zombie_Spine1`**
+              - **`Stylized_Zombie_Spine2`**
+                - **`Stylized_Zombie_LeftShoulder`**
+                  - **`Stylized_Zombie_LeftArm`**
+                    - **`Stylized_Zombie_LeftForeArm`**
+                      - **`Stylized_Zombie_LeftHand`**
+                        - **`Stylized_Zombie_LeftHandIndex1`**
+                          - **`Stylized_Zombie_LeftHandIndex2`**
+                            - **`Stylized_Zombie_LeftHandIndex3`**
+                              - **`Stylized_Zombie_LeftHandIndex4`**
+                        - **`Stylized_Zombie_LeftHandMiddle1`**
+                          - **`Stylized_Zombie_LeftHandMiddle2`**
+                            - **`Stylized_Zombie_LeftHandMiddle3`**
+                              - **`Stylized_Zombie_LeftHandMiddle4`**
+                        - **`Stylized_Zombie_LeftHandPinky1`**
+                          - **`Stylized_Zombie_LeftHandPinky2`**
+                            - **`Stylized_Zombie_LeftHandPinky3`**
+                              - **`Stylized_Zombie_LeftHandPinky4`**
+                        - **`Stylized_Zombie_LeftHandRing1`**
+                          - **`Stylized_Zombie_LeftHandRing2`**
+                            - **`Stylized_Zombie_LeftHandRing3`**
+                              - **`Stylized_Zombie_LeftHandRing4`**
+                        - **`Stylized_Zombie_LeftHandThumb1`**
+                          - **`Stylized_Zombie_LeftHandThumb2`**
+                            - **`Stylized_Zombie_LeftHandThumb3`**
+                              - **`Stylized_Zombie_LeftHandThumb4`**
+                - **`Stylized_Zombie_Neck`**
+                  - **`Stylized_Zombie_Head`**
+                    - **`prop_squirts_bonnet`** -- `MeshFilter`, `MeshRenderer`
+                - **`Stylized_Zombie_RightShoulder`**
+                  - **`Stylized_Zombie_RightArm`**
+                    - **`Stylized_Zombie_RightForeArm`**
+                      - **`Stylized_Zombie_RightHand`**
+                        - **`Stylized_Zombie_RightHandIndex1`**
+                          - **`Stylized_Zombie_RightHandIndex2`**
+                            - **`Stylized_Zombie_RightHandIndex3`**
+                              - **`Stylized_Zombie_RightHandIndex4`**
+                        - **`Stylized_Zombie_RightHandMiddle1`**
+                          - **`Stylized_Zombie_RightHandMiddle2`**
+                            - **`Stylized_Zombie_RightHandMiddle3`**
+                              - **`Stylized_Zombie_RightHandMiddle4`**
+                        - **`Stylized_Zombie_RightHandPinky1`**
+                          - **`Stylized_Zombie_RightHandPinky2`**
+                            - **`Stylized_Zombie_RightHandPinky3`**
+                              - **`Stylized_Zombie_RightHandPinky4`**
+                        - **`Stylized_Zombie_RightHandRing1`**
+                          - **`Stylized_Zombie_RightHandRing2`**
+                            - **`Stylized_Zombie_RightHandRing3`**
+                              - **`Stylized_Zombie_RightHandRing4`**
+                        - **`Stylized_Zombie_RightHandThumb1`**
+                          - **`Stylized_Zombie_RightHandThumb2`**
+                            - **`Stylized_Zombie_RightHandThumb3`**
+                              - **`Stylized_Zombie_RightHandThumb4`**
+          - **`prop_squirts_diaper`** -- `MeshFilter`, `MeshRenderer`
+      - **`Stylized_Zombie_LOD0`** -- `SkinnedMeshRenderer`
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab` (`1` GameObjects, `1` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab` (`67` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Tracksuit`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
     - `NetworkObject`: `GlobalObjectIdHash=0, InScenePlacedSourceGlobalObjectIdHash=0, DeferredDespawnTick=0, Ownership=1, AlwaysReplicateAsRoot=0, SynchronizeTransform=1, ActiveSceneSynchronization=0, SceneMigrationSynchronization=1, SpawnWithObservers=1, DontDestroyWithOwner=0, AutoObjectParentSync=1, SyncOwnerTransformWhenParented=1, AllowOwnerToParent=0`
     - `NetworkTransform`: `AuthorityMode=0, TickSyncChildren=0, UseUnreliableDeltas=0, SyncPositionX=1, SyncPositionY=1, SyncPositionZ=1, SyncRotAngleX=1, SyncRotAngleY=1, SyncRotAngleZ=1, SyncScaleX=0, SyncScaleY=0, SyncScaleZ=0, PositionThreshold=0.001, RotAngleThreshold=0.01, ScaleThreshold=0.01, UseQuaternionSynchronization=0, UseQuaternionCompression=0, UseHalfFloatPrecision=0, InLocalSpace=0, SwitchTransformSpaceWhenParented=0, Interpolate=1, SlerpPosition=0`
     - `Rigidbody`: `mass=35, kinematic=0, gravity=1, collisionDetection=1`
-    - `ZombieBreachAndLimbAI`: `archetype=1, baseMoveSpeed=1.15, miniZombieFaceDps=1, torsoHopIntervalSeconds=1.15, torsoHopImpulse=2.4, pinataBlastRadiusMeters=3, barricadeDetectRangeMeters=1.25, watercoolerSmashDamage=24, bruteSmashDamage=48, screamerFallbackSmashDamage=18, smashIntervalSeconds=2.5, squirtsDuckClearanceMeters=0.3, squirtsJumpArcHeightMeters=0.65, crippledLimbMask=0, locomotionState=0, isGrabbedByPlayer=0, isLegGrabbed=0, isLatchedToPlayerFace=0, isDownedOrDead=0, squirtsFaceLeapRangeMeters=1.6, squirtsFaceLeapDurationSeconds=0.35, squirtsRelatchCooldownSeconds=2, squirtsFaceLatchForwardMeters=0.37, squirtsFaceLatchVerticalDropMeters=0.3, playerAttackRangeMeters=1.35, playerAttackIntervalSeconds=2.8, playerAttackDamage=15, targetRefreshIntervalSeconds=0.45`
+    - `ZombieBreachAndLimbAI`: `archetype=1, baseMoveSpeed=1.25, miniZombieFaceDps=1, torsoHopIntervalSeconds=1.15, torsoHopImpulse=2.4, pinataBlastRadiusMeters=3, barricadeDetectRangeMeters=1.25, watercoolerSmashDamage=24, bruteSmashDamage=48, screamerFallbackSmashDamage=18, smashIntervalSeconds=2.5, squirtsDuckClearanceMeters=0.3, squirtsJumpArcHeightMeters=0.65, crippledLimbMask=0, locomotionState=0, isGrabbedByPlayer=0, isLegGrabbed=0, isLatchedToPlayerFace=0, isDownedOrDead=0, squirtsFaceLeapRangeMeters=1.6, squirtsFaceLeapDurationSeconds=0.35, squirtsRelatchCooldownSeconds=2, squirtsFaceLatchForwardMeters=0.37, squirtsFaceLatchVerticalDropMeters=0.3, playerAttackRangeMeters=1.35, playerAttackIntervalSeconds=2.8, playerAttackDamage=15, targetRefreshIntervalSeconds=0.45`
     - `ZombiePortalTraversal`: `baseClimbDurationSeconds=1.4, climbTriggerDistanceMeters=0.85, archetypeSpeedMultiplier=1.25`
-    - `ZombieEyeGazeTracker`: `headBone=null, eyeLeftBone=null, eyeRightBone=null, maxYawDegrees=32, maxPitchDegrees=22, gazeSmoothSpeed=10, maxTrackingRangeMeters=12`
+    - `ZombieEyeGazeTracker`: `headBone=Transform:Stylized_Zombie_Head, eyeLeftBone=null, eyeRightBone=null, maxYawDegrees=32, maxPitchDegrees=22, gazeSmoothSpeed=10, maxTrackingRangeMeters=12`
     - `SphereCollider`: `isTrigger=0, radius=0.18`
-    - `ZombiePhysicalHitController`: `archetypeName=Screamer, maxHealth=60, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
-    - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/screamer.fbx`
+    - `ZombiePhysicalHitController`: `archetypeName=Screamer, maxHealth=70, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Shambler_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
+    - **`Model`** -- `Animator`
+      - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
+        - **`Stylized_Zombie_Hips`**
+          - **`Stylized_Zombie_LeftUpLeg`**
+            - **`Stylized_Zombie_LeftLeg`**
+              - **`Stylized_Zombie_LeftFoot`**
+                - **`Stylized_Zombie_LeftToeBase`**
+          - **`Stylized_Zombie_RightUpLeg`**
+            - **`Stylized_Zombie_RightLeg`**
+              - **`Stylized_Zombie_RightFoot`**
+                - **`Stylized_Zombie_RightToeBase`**
+          - **`Stylized_Zombie_Spine`**
+            - **`Stylized_Zombie_Spine1`**
+              - **`Stylized_Zombie_Spine2`**
+                - **`Stylized_Zombie_LeftShoulder`**
+                  - **`Stylized_Zombie_LeftArm`**
+                    - **`Stylized_Zombie_LeftForeArm`**
+                      - **`Stylized_Zombie_LeftHand`**
+                        - **`Stylized_Zombie_LeftHandIndex1`**
+                          - **`Stylized_Zombie_LeftHandIndex2`**
+                            - **`Stylized_Zombie_LeftHandIndex3`**
+                              - **`Stylized_Zombie_LeftHandIndex4`**
+                        - **`Stylized_Zombie_LeftHandMiddle1`**
+                          - **`Stylized_Zombie_LeftHandMiddle2`**
+                            - **`Stylized_Zombie_LeftHandMiddle3`**
+                              - **`Stylized_Zombie_LeftHandMiddle4`**
+                        - **`Stylized_Zombie_LeftHandPinky1`**
+                          - **`Stylized_Zombie_LeftHandPinky2`**
+                            - **`Stylized_Zombie_LeftHandPinky3`**
+                              - **`Stylized_Zombie_LeftHandPinky4`**
+                        - **`Stylized_Zombie_LeftHandRing1`**
+                          - **`Stylized_Zombie_LeftHandRing2`**
+                            - **`Stylized_Zombie_LeftHandRing3`**
+                              - **`Stylized_Zombie_LeftHandRing4`**
+                        - **`Stylized_Zombie_LeftHandThumb1`**
+                          - **`Stylized_Zombie_LeftHandThumb2`**
+                            - **`Stylized_Zombie_LeftHandThumb3`**
+                              - **`Stylized_Zombie_LeftHandThumb4`**
+                - **`Stylized_Zombie_Neck`**
+                  - **`Stylized_Zombie_Head`**
+                    - **`prop_tracksuit_headband`** -- `MeshFilter`, `MeshRenderer`
+                - **`Stylized_Zombie_RightShoulder`**
+                  - **`Stylized_Zombie_RightArm`**
+                    - **`Stylized_Zombie_RightForeArm`**
+                      - **`Stylized_Zombie_RightHand`**
+                        - **`Stylized_Zombie_RightHandIndex1`**
+                          - **`Stylized_Zombie_RightHandIndex2`**
+                            - **`Stylized_Zombie_RightHandIndex3`**
+                              - **`Stylized_Zombie_RightHandIndex4`**
+                        - **`Stylized_Zombie_RightHandMiddle1`**
+                          - **`Stylized_Zombie_RightHandMiddle2`**
+                            - **`Stylized_Zombie_RightHandMiddle3`**
+                              - **`Stylized_Zombie_RightHandMiddle4`**
+                        - **`Stylized_Zombie_RightHandPinky1`**
+                          - **`Stylized_Zombie_RightHandPinky2`**
+                            - **`Stylized_Zombie_RightHandPinky3`**
+                              - **`Stylized_Zombie_RightHandPinky4`**
+                        - **`Stylized_Zombie_RightHandRing1`**
+                          - **`Stylized_Zombie_RightHandRing2`**
+                            - **`Stylized_Zombie_RightHandRing3`**
+                              - **`Stylized_Zombie_RightHandRing4`**
+                        - **`Stylized_Zombie_RightHandThumb1`**
+                          - **`Stylized_Zombie_RightHandThumb2`**
+                            - **`Stylized_Zombie_RightHandThumb3`**
+                              - **`Stylized_Zombie_RightHandThumb4`**
+      - **`Stylized_Zombie_LOD0`** -- `SkinnedMeshRenderer`
 
-#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab` (`1` GameObjects, `1` Nested Prefabs)
+#### Prefab: `Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab` (`68` GameObjects, `0` Nested Prefabs)
 - **NGO Authority:** `NetworkObject` (`Ownership=1`, `SynchronizeTransform=1`, `AutoObjectParentSync=1`, `AllowOwnerToParent=0`) + `NetworkTransform` (`AuthorityMode=0 (Server)`, `InLocalSpace=0`, `Interpolate=1`)
 - **Hierarchy & Component Wiring:**
   - **`Zombie_Watercooler`** -- `NetworkObject`, `NetworkTransform`, `Rigidbody`, `ZombieBreachAndLimbAI`, `ZombiePortalTraversal`, `ZombieEyeGazeTracker`, `SphereCollider`, `ZombiePhysicalHitController`
@@ -11913,10 +12209,76 @@ EditorBuildSettings:
     - `Rigidbody`: `mass=35, kinematic=0, gravity=1, collisionDetection=1`
     - `ZombieBreachAndLimbAI`: `archetype=0, baseMoveSpeed=0.44, miniZombieFaceDps=1, torsoHopIntervalSeconds=1.15, torsoHopImpulse=2.4, pinataBlastRadiusMeters=3, barricadeDetectRangeMeters=1.25, watercoolerSmashDamage=24, bruteSmashDamage=48, screamerFallbackSmashDamage=18, smashIntervalSeconds=2.5, squirtsDuckClearanceMeters=0.3, squirtsJumpArcHeightMeters=0.65, crippledLimbMask=0, locomotionState=0, isGrabbedByPlayer=0, isLegGrabbed=0, isLatchedToPlayerFace=0, isDownedOrDead=0, squirtsFaceLeapRangeMeters=1.6, squirtsFaceLeapDurationSeconds=0.35, squirtsRelatchCooldownSeconds=2, squirtsFaceLatchForwardMeters=0.37, squirtsFaceLatchVerticalDropMeters=0.3, playerAttackRangeMeters=1.35, playerAttackIntervalSeconds=2.8, playerAttackDamage=15, targetRefreshIntervalSeconds=0.45`
     - `ZombiePortalTraversal`: `baseClimbDurationSeconds=1.4, climbTriggerDistanceMeters=0.85, archetypeSpeedMultiplier=0.9`
-    - `ZombieEyeGazeTracker`: `headBone=null, eyeLeftBone=null, eyeRightBone=null, maxYawDegrees=32, maxPitchDegrees=22, gazeSmoothSpeed=10, maxTrackingRangeMeters=12`
+    - `ZombieEyeGazeTracker`: `headBone=Transform:Stylized_Zombie_Head, eyeLeftBone=null, eyeRightBone=null, maxYawDegrees=32, maxPitchDegrees=22, gazeSmoothSpeed=10, maxTrackingRangeMeters=12`
     - `SphereCollider`: `isTrigger=0, radius=0.18`
     - `ZombiePhysicalHitController`: `archetypeName=Watercooler, maxHealth=100, hasBruteHardHat=0, damagedLimbMaterial=Assets/_Project/Art/Materials/Damaged_Bloat_Limb.mat, springStiffness=140, springDamping=24, maxWhipDegrees=58, limbHpFraction=0.3, ragdollTumbleSeconds=1.4, ragdollDespawnSeconds=1.55, smokePoofDurationSeconds=0.4, hitFlashDurationSeconds=0.22, flinchStunDurationSeconds=0.18, minKnockbackMeters=0.15, maxKnockbackMeters=0.35`
-    - **[PrefabInstance]** `Model` -> `Assets/_Project/Art/Models/shambler.fbx`
+    - **`Model`** -- `Animator`
+      - **`Stylized_Zombie_Reference`** `pos={x: -0, y: 0, z: 0}`
+        - **`Stylized_Zombie_Hips`**
+          - **`Stylized_Zombie_LeftUpLeg`**
+            - **`Stylized_Zombie_LeftLeg`**
+              - **`Stylized_Zombie_LeftFoot`**
+                - **`Stylized_Zombie_LeftToeBase`**
+          - **`Stylized_Zombie_RightUpLeg`**
+            - **`Stylized_Zombie_RightLeg`**
+              - **`Stylized_Zombie_RightFoot`**
+                - **`Stylized_Zombie_RightToeBase`**
+          - **`Stylized_Zombie_Spine`**
+            - **`Stylized_Zombie_Spine1`**
+              - **`Stylized_Zombie_Spine2`**
+                - **`Stylized_Zombie_LeftShoulder`**
+                  - **`Stylized_Zombie_LeftArm`**
+                    - **`Stylized_Zombie_LeftForeArm`**
+                      - **`Stylized_Zombie_LeftHand`**
+                        - **`Stylized_Zombie_LeftHandIndex1`**
+                          - **`Stylized_Zombie_LeftHandIndex2`**
+                            - **`Stylized_Zombie_LeftHandIndex3`**
+                              - **`Stylized_Zombie_LeftHandIndex4`**
+                        - **`Stylized_Zombie_LeftHandMiddle1`**
+                          - **`Stylized_Zombie_LeftHandMiddle2`**
+                            - **`Stylized_Zombie_LeftHandMiddle3`**
+                              - **`Stylized_Zombie_LeftHandMiddle4`**
+                        - **`Stylized_Zombie_LeftHandPinky1`**
+                          - **`Stylized_Zombie_LeftHandPinky2`**
+                            - **`Stylized_Zombie_LeftHandPinky3`**
+                              - **`Stylized_Zombie_LeftHandPinky4`**
+                        - **`Stylized_Zombie_LeftHandRing1`**
+                          - **`Stylized_Zombie_LeftHandRing2`**
+                            - **`Stylized_Zombie_LeftHandRing3`**
+                              - **`Stylized_Zombie_LeftHandRing4`**
+                        - **`Stylized_Zombie_LeftHandThumb1`**
+                          - **`Stylized_Zombie_LeftHandThumb2`**
+                            - **`Stylized_Zombie_LeftHandThumb3`**
+                              - **`Stylized_Zombie_LeftHandThumb4`**
+                - **`Stylized_Zombie_Neck`**
+                  - **`Stylized_Zombie_Head`**
+                    - **`prop_watercooler_manbun`** -- `MeshFilter`, `MeshRenderer`
+                - **`Stylized_Zombie_RightShoulder`**
+                  - **`Stylized_Zombie_RightArm`**
+                    - **`Stylized_Zombie_RightForeArm`**
+                      - **`Stylized_Zombie_RightHand`**
+                        - **`Stylized_Zombie_RightHandIndex1`**
+                          - **`Stylized_Zombie_RightHandIndex2`**
+                            - **`Stylized_Zombie_RightHandIndex3`**
+                              - **`Stylized_Zombie_RightHandIndex4`**
+                        - **`Stylized_Zombie_RightHandMiddle1`**
+                          - **`Stylized_Zombie_RightHandMiddle2`**
+                            - **`Stylized_Zombie_RightHandMiddle3`**
+                              - **`Stylized_Zombie_RightHandMiddle4`**
+                        - **`Stylized_Zombie_RightHandPinky1`**
+                          - **`Stylized_Zombie_RightHandPinky2`**
+                            - **`Stylized_Zombie_RightHandPinky3`**
+                              - **`Stylized_Zombie_RightHandPinky4`**
+                        - **`Stylized_Zombie_RightHandRing1`**
+                          - **`Stylized_Zombie_RightHandRing2`**
+                            - **`Stylized_Zombie_RightHandRing3`**
+                              - **`Stylized_Zombie_RightHandRing4`**
+                        - **`Stylized_Zombie_RightHandThumb1`**
+                          - **`Stylized_Zombie_RightHandThumb2`**
+                            - **`Stylized_Zombie_RightHandThumb3`**
+                              - **`Stylized_Zombie_RightHandThumb4`**
+                - **`prop_watercooler_tie`** -- `MeshFilter`, `MeshRenderer`
+      - **`Stylized_Zombie_LOD0`** -- `SkinnedMeshRenderer`
 
 #### Prefab: `Assets/_Project/Resources/NailVisualPool.prefab` (`1` GameObjects, `0` Nested Prefabs)
 - **Hierarchy & Component Wiring:**

@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-30T22:16:29-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `80ad6d225463e87a4eed0d82bf9b6c4ea4a2c425`
+- **Generated:** `2026-12-30T22:47:02-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `61597aa723a97dc36d93344400f2aa182fa3b57a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -43,11 +43,6 @@
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
  M unity/Assets/_Project/Scenes/DevRoom.unity
  M unity/Assets/_Project/Scenes/MainGameplay.unity
  M unity/ProjectSettings/DynamicsManager.asset
@@ -62,9 +57,88 @@
 ?? "unity/Assets/Supercyan Character Pack Zombie Sample/"
 ?? unity/Assets/Zombie_27.meta
 ?? unity/Assets/Zombie_27/
+?? unity/Assets/_Project/Art/Materials/Lit.mat
+?? unity/Assets/_Project/Art/Materials/Lit.mat.meta
+?? "unity/Assets/_Project/Art/Materials/No Name.mat"
+?? "unity/Assets/_Project/Art/Materials/No Name.mat.meta"
+?? unity/Assets/_Project/Art/Materials/Stylized_Zombie_ArtStore3D_Mat.mat
+?? unity/Assets/_Project/Art/Materials/Stylized_Zombie_ArtStore3D_Mat.mat.meta
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `61597aa` -- BL-281: Stylized Zombie 5-archetype Humanoid mesh, UV-masked textures, conformal props & Direct3D12 QA (v0.9.281)
+- **Commit SHA:** `61597aa723a97dc36d93344400f2aa182fa3b57a`
+- **Timestamp:** `2026-12-30T22:46:56-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/build_stylized_zombies_bl281.py        |  806 ++++++
+ .../generate_stylized_zombie_textures_bl281.py     |  441 +++
+ docs/MASTER_GDD.md                                 |    1 +
+ docs/project-state.json                            |   10 +-
+ .../_Project/Art/Materials/StylizedZombies.meta    |    8 +
+ .../StylizedZombies/Mat_Stylized_Brutee.mat        |   95 +
+ .../StylizedZombies/Mat_Stylized_Brutee.mat.meta   |    8 +
+ .../StylizedZombies/Mat_Stylized_Pinata.mat        |   95 +
+ .../StylizedZombies/Mat_Stylized_Pinata.mat.meta   |    8 +
+ .../Mat_Stylized_PinataPartyHat.mat                |   95 +
+ .../Mat_Stylized_PinataPartyHat.mat.meta           |    8 +
+ .../StylizedZombies/Mat_Stylized_Squirts.mat       |   95 +
+ .../StylizedZombies/Mat_Stylized_Squirts.mat.meta  |    8 +
+ .../StylizedZombies/Mat_Stylized_Tracksuit.mat     |   95 +
+ .../Mat_Stylized_Tracksuit.mat.meta                |    8 +
+ .../StylizedZombies/Mat_Stylized_Watercooler.mat   |   95 +
+ .../Mat_Stylized_Watercooler.mat.meta              |    8 +
+ .../StylizedZombies/Mat_Stylized_ZombieProps.mat   |   95 +
+ .../Mat_Stylized_ZombieProps.mat.meta              |    8 +
+ .../_Project/Art/Models/StylizedZombies.meta       |    8 +
+ .../_Project/Art/Models/StylizedZombies/Props.meta |    8 +
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    3 +
+ .../Props/prop_brutee_hardhat.fbx.meta             |  111 +
+ .../StylizedZombies/Props/prop_brutee_vest.fbx     |    3 +
+ .../Props/prop_brutee_vest.fbx.meta                |  111 +
+ .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |    3 +
+ .../Props/prop_squirts_bonnet.fbx.meta             |  111 +
+ .../StylizedZombies/Props/prop_squirts_diaper.fbx  |    3 +
+ .../Props/prop_squirts_diaper.fbx.meta             |  111 +
+ .../Props/prop_tracksuit_headband.fbx              |    3 +
+ .../Props/prop_tracksuit_headband.fbx.meta         |  111 +
+ .../Props/prop_watercooler_manbun.fbx              |    3 +
+ .../Props/prop_watercooler_manbun.fbx.meta         |  111 +
+ .../StylizedZombies/Props/prop_watercooler_tie.fbx |    3 +
+ .../Props/prop_watercooler_tie.fbx.meta            |  111 +
+ .../Models/StylizedZombies/zom_stylized_brutee.fbx |    3 +
+ .../StylizedZombies/zom_stylized_brutee.fbx.meta   |  111 +
+ .../Models/StylizedZombies/zom_stylized_pinata.fbx |    3 +
+ .../StylizedZombies/zom_stylized_pinata.fbx.meta   |  111 +
+ .../_Project/Art/Textures/StylizedZombies.meta     |    8 +
+ .../StylizedZombies/tex_stylized_brutee_albedo.png |    3 +
+ .../tex_stylized_brutee_albedo.png.meta            |  130 +
+ .../StylizedZombies/tex_stylized_pinata_albedo.png |    3 +
+ .../tex_stylized_pinata_albedo.png.meta            |  130 +
+ .../tex_stylized_squirts_albedo.png                |    3 +
+ .../tex_stylized_squirts_albedo.png.meta           |  130 +
+ .../tex_stylized_tracksuit_albedo.png              |    3 +
+ .../tex_stylized_tracksuit_albedo.png.meta         |  130 +
+ .../tex_stylized_watercooler_albedo.png            |    3 +
+ .../tex_stylized_watercooler_albedo.png.meta       |  130 +
+ .../tex_stylized_zombie_props_albedo.png           |    3 +
+ .../tex_stylized_zombie_props_albedo.png.meta      |  130 +
+ ...GroundAccelTurnBoostAndHitStopQAVerification.cs |    2 +-
+ .../Editor/StylizedZombiePrefabRebuilder.cs        | 1013 +++++++
+ .../Editor/StylizedZombiePrefabRebuilder.cs.meta   |    2 +
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 2935 +++++++++++++++++---
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 2810 +++++++++++++++++--
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 2499 ++++++++++++++++-
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 2402 +++++++++++++++-
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 2891 +++++++++++++++++--
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  214 +-
+ .../_Project/Scripts/AI/ZombieEyeGazeTracker.cs    |   11 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |  187 +-
+ .../ChaosArtifactWatchdog.ZombieKinematics.cs      |    2 +-
+ 64 files changed, 17714 insertions(+), 1089 deletions(-)
+```
 
 ### `80ad6d2` -- BL-280: Spec A3 balance sliders, Unity menu cleanup, D3D12 gates & v0.9.280 APK
 - **Commit SHA:** `80ad6d225463e87a4eed0d82bf9b6c4ea4a2c425`
@@ -504,26 +578,5 @@
  .../Gameplay/SessionLaunchGateController.cs        | 151 ++++++++-
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 290 ++++++++++++++---
  8 files changed, 898 insertions(+), 116 deletions(-)
-```
-
-### `6f27598` -- BL-262: Clear-floor furniture spawn, visible zombies & 72 FPS Wave 1 APK (v0.9.262)
-- **Commit SHA:** `6f275983556dc322612cba9bd6d4fcded2a00a0b`
-- **Timestamp:** `2026-12-29T12:35:05-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            | 19474 +++++++++----------
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |    58 +-
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   127 +-
- .../_Project/Scripts/Audio/ComicAudioManager.cs    |    25 +
- ...MainGameplayMatchController.WaveEntrywayRamp.cs |    47 +
- .../Gameplay/MainGameplayMatchController.cs        |    38 +-
- .../Scripts/Gameplay/ModularBreakableFurniture.cs  |    25 +
- .../Scripts/Gameplay/VirtualFurnitureSpawner.cs    |   296 +-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |   110 +-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |     3 +-
- .../Scripts/XR/XRRefreshRatePhysicsSync.cs         |    19 +-
- 12 files changed, 10286 insertions(+), 9937 deletions(-)
 ```
 
