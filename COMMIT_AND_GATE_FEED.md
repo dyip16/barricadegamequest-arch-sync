@@ -1,6 +1,6 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-30T19:02:43-05:00`
+- **Generated:** `2026-12-30T20:49:09-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `04444522c91260b3bcd98a2a269f8e3df70403d3`
 
 ## Current Working-Tree Status (`git status -sb`)
@@ -8,6 +8,7 @@
 ## main...origin/main
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
+ M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
