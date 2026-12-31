@@ -33,12 +33,12 @@
 
 | Archetype | Eye Parent Transform | Active Eyes | Eyeball Radius | Carved Socket Verts | `EvaluateGazeImmediate` Rotation (`Eye_L` / `Eye_R`) | Sculpted Eyelid Preservation |
 | :--- | :--- | ---: | ---: | ---: | :--- | :--- |
-| `Watercooler` | `Stylized_Zombie_Head` | 2 | `32.0 mm` | 6 | `24.7 deg` / `24.3 deg` | Heavy half-closed sleepy upper eyelids (`z >= 1.409 m`) intact |
-| `Tracksuit` | `Stylized_Zombie_Head` | 2 | `36.0 mm` | 13 | `24.7 deg` / `24.4 deg` | Wide round manic eye rims intact |
-| `Pinata` | `Stylized_Zombie_Head` | 2 | `22.0 mm` | 3 | `24.7 deg` / `24.3 deg` | Heavy furrowed angry purple V-brow & narrowed lower lids intact |
-| `Squirts` | `Stylized_Zombie_Head` | 2 | `29.0 mm` | 18 | `24.7 deg` / `24.3 deg` | Angry dark V-brows & curved lower cheek lids intact |
+| `Watercooler` | `Stylized_Zombie_Head` | 2 | `38.0 mm` | 9 | `24.7 deg` / `24.3 deg` | Heavy sleepy upper eyelids intact; baked dark raccoon eye halos cleaned to natural sage-green skin |
+| `Tracksuit` | `Stylized_Zombie_Head` | 2 | `43.0 mm` | 19 | `24.7 deg` / `24.4 deg` | Wide round manic eye rims with natural pale skin sockets intact |
+| `Pinata` | `Stylized_Zombie_Head` | 2 | `29.0 mm` | 5 | `24.7 deg` / `24.3 deg` | Heavy furrowed angry purple V-brow & balanced L/R eye depth (`+0.068 / -0.072 m`) with lavender skin sockets |
+| `Squirts` | `Stylized_Zombie_Head` | 2 | `35.0 mm` | 22 | `24.7 deg` / `24.3 deg` | Angry dark V-brows & curved lower cheek lids with gremlin-green skin sockets |
 | `Brutee (Helmeted)` | `Brute_Head_Helmeted` | **0** | N/A | 0 | Skipped (`glamEyesOff=True`) | Low yellow hard-hat brim & dark brow hollows intact |
-| `Brutee (Glam)` | `Brute_Head_Unhelmeted` | **2** | `32.0 mm` | 11 | `24.7 deg` / `24.4 deg` | Purple eyeshadow upper lids & curled upper lashes intact |
+| `Brutee (Glam)` | `Brute_Head_Unhelmeted` | **2** | `36.0 mm` | 16 | `24.7 deg` / `24.4 deg` | Body-matched 1:1 collar fit (`0.2 mm` chin match), raised ruby-red eyes under curled lashes & violet eyeshadow, green skin sockets |
 
 ---
 
@@ -61,7 +61,7 @@ All body/head/hardhat materials use `2048x2048` sRGB EMIT-baked albedos + `1024x
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
 | `Zombie_Watercooler.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `6,666` | `0.0000 m` | `1.717 m` | `Zombie_Walk_F_1_Loop_IPC` (`83.2 deg`) |
 | `Zombie_Tracksuit.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `6,462` | `0.0000 m` | `1.800 m` | `Zombie_Chase_1_Loop_IPC` (`96.6 deg`) |
-| `Zombie_Brutee.prefab` | `Valid / Human` | `3 -> 4` (0 -> 2 eyes) | `6,304 -> 6,378` | `0.0000 m` | `1.974 m` | `Zombie_Walk_F_2_Loop_IPC` (`86.3 deg`) |
+| `Zombie_Brutee.prefab` | `Valid / Human` | `3 -> 4` (0 -> 2 eyes) | `6,236 -> 6,368` | `0.0000 m` | `1.975 m` | `Zombie_Walk_F_2_Loop_IPC` (`86.3 deg`) |
 | `Zombie_Squirts.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `5,714` | `0.0000 m` | `0.880 m` | `Zombie_Chase_2_Loop_IPC` (`87.1 deg`) |
 | `Zombie_Pinata.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `6,238` | `0.0000 m` | `1.585 m` | `Zombie_Walk_F_4_Loop_IPC` (`73.8 deg`) |
 

@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T15:05:57-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c5ddf02b7805d0f554c121cdfbd31c4b39ab2cf4`
+- **Generated:** `2026-12-31T15:15:59-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `663679371aa11bc2157745e8644c3ae2b5538de5`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -64,6 +64,50 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `6636793` -- BL-288 polish v2: enlarged toon eyes, raised Brutee Glam eyes, balanced Pinata & Watercooler halo cleanup
+- **Commit SHA:** `663679371aa11bc2157745e8644c3ae2b5538de5`
+- **Timestamp:** `2026-12-31T15:15:52-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../build_hunyuan_humanoid_zombies_bl288.py        |  254 ++--
+ .../StylizedZombies/Props/bl288_eye_sockets.json   |   60 +-
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
+ .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
+ .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
+ .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    4 +-
+ .../StylizedZombies/Props/prop_eye_pinata.fbx      |    4 +-
+ .../StylizedZombies/Props/prop_eye_squirts.fbx     |    4 +-
+ .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    4 +-
+ .../StylizedZombies/Props/prop_eye_watercooler.fbx |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    4 +-
+ .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    4 +-
+ .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    4 +-
+ .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
+ .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
+ .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
+ .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
+ .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    4 +-
+ .../StylizedZombies/tex_hunyuan_pinata_normal.png  |    4 +-
+ .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
+ .../StylizedZombies/tex_hunyuan_squirts_normal.png |    4 +-
+ .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
+ .../tex_hunyuan_tracksuit_normal.png               |    4 +-
+ .../tex_hunyuan_watercooler_albedo.png             |    4 +-
+ .../tex_hunyuan_watercooler_normal.png             |    4 +-
+ .../tex_hunyuan_zombie_eyes_atlas.png              |    4 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1304 ++++++++++----------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 1024 +++++++--------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  814 ++++++------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1014 +++++++--------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  944 +++++++-------
+ 35 files changed, 2818 insertions(+), 2708 deletions(-)
+```
 
 ### `c5ddf02` -- BL-288 polish: skin-matched eye sockets, Pinata eye alignment & 1:1 Brutee Glam head scale
 - **Commit SHA:** `c5ddf02b7805d0f554c121cdfbd31c4b39ab2cf4`
@@ -761,22 +805,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  53 +++-----
  .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  27 +++-
  10 files changed, 269 insertions(+), 99 deletions(-)
-```
-
-### `fd2e7af` -- BL-269: Fix Portal Flicker, Stray Black Bar, Left Sync Wing & Spawn Clearances
-- **Commit SHA:** `fd2e7af14c23305524aaf3b2cfe2b8b479723c42`
-- **Timestamp:** `2026-12-29T22:46:22-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |   8 +-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  51 ++++--
- .../Gameplay/MainGameplayMatchController.cs        | 171 +++++++++++++++++-
- .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 191 +++++++++++++++++++++
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  14 +-
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  81 ++++++---
- .../_Project/Scripts/XR/RoomPortalManager.cs       |  31 ++--
- 8 files changed, 480 insertions(+), 68 deletions(-)
 ```
 
