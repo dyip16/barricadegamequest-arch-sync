@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T15:50:15-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `b4dbcd8461c911318b0a6481178c446322ffab81`
+- **Generated:** `2026-12-31T16:04:58-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `10563b57816dbbfa93d74c7aacdacb762020f021`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -63,6 +63,49 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `10563b5` -- BL-288 polish: fix Squirts brow/nostril bake alignment, fix Brutee green nose & hard-hat brim isolation, add 3D purple eyelids to Brutee Glam
+- **Commit SHA:** `10563b57816dbbfa93d74c7aacdacb762020f021`
+- **Timestamp:** `2026-12-31T16:04:51-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../build_hunyuan_humanoid_zombies_bl288.py        |  553 ++++++++--
+ .../StylizedZombies/Props/bl288_eye_sockets.json   |    2 +-
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
+ .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
+ .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
+ .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    2 +-
+ .../StylizedZombies/Props/prop_eye_pinata.fbx      |    2 +-
+ .../StylizedZombies/Props/prop_eye_squirts.fbx     |    2 +-
+ .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    2 +-
+ .../StylizedZombies/Props/prop_eye_watercooler.fbx |    2 +-
+ .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    2 +-
+ .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    4 +-
+ .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    4 +-
+ .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
+ .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
+ .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
+ .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
+ .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    4 +-
+ .../StylizedZombies/tex_hunyuan_pinata_normal.png  |    4 +-
+ .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
+ .../StylizedZombies/tex_hunyuan_squirts_normal.png |    4 +-
+ .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
+ .../tex_hunyuan_tracksuit_normal.png               |    4 +-
+ .../tex_hunyuan_watercooler_albedo.png             |    4 +-
+ .../tex_hunyuan_watercooler_normal.png             |    4 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1062 ++++++++++----------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  916 ++++++++---------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  872 ++++++++--------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  998 +++++++++---------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  910 ++++++++---------
+ 34 files changed, 2901 insertions(+), 2508 deletions(-)
+```
 
 ### `b4dbcd8` -- BL-288 polish: add Brutee Glam purple eyeshadow & eyeliner, fix Squirts chin UV tear, enlarge Tracksuit mouth & eyes
 - **Commit SHA:** `b4dbcd8461c911318b0a6481178c446322ffab81`
@@ -834,33 +877,5 @@
  ...ameplayMatchController.MRDevWristTablet.cs.meta |  2 +
  ...PerPlayerPopUpShopStation.WristHologram.cs.meta |  2 +
  9 files changed, 149 insertions(+), 27 deletions(-)
-```
-
-### `7679812` -- BL-272: Left-wrist hologram shop, buyer-locked 2ft drops & v0.9.272 release APK
-- **Commit SHA:** `767981257ceb762285dbb69b40ee074fd6acf109`
-- **Timestamp:** `2026-12-29T23:20:38-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   3 +-
- docs/project-state.json                            |   7 +-
- .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   |  34 +-
- .../ChaosGameplayBlindspotsAndUXScenarios.cs       |  22 +
- ...hopOwnerCompactKioskAndPhantomQAVerification.cs |  66 +-
- ...irrorAlignedShopAndLobbyBudgetQAVerification.cs |  57 +-
- ...iedLaserShopHolsterAndNailHaloQAVerification.cs |   9 +-
- ...GroundAccelTurnBoostAndHitStopQAVerification.cs |  54 +-
- ...oopLimpCrawlAndChaosKinematicsQAVerification.cs |   8 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      |  11 +-
- .../Scripts/Gameplay/FurnitureDropCrate.cs         |  41 +-
- ...MainGameplayMatchController.MRDevWristTablet.cs |   6 +-
- .../Scripts/Gameplay/MultiHandPhysicsGrab.cs       | 118 ++-
- .../PerPlayerPopUpShopStation.WristHologram.cs     | 828 +++++++++++++++++++++
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 103 ++-
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  43 +-
- .../Scripts/XR/MRPlayspaceStationPlanner.cs        |   1 -
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  13 +-
- unity/ProjectSettings/ProjectSettings.asset        |   4 +-
- 19 files changed, 1276 insertions(+), 152 deletions(-)
 ```
 

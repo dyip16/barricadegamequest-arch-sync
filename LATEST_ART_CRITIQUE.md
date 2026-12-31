@@ -38,9 +38,9 @@
 | `Watercooler` | `Stylized_Zombie_Head` | 2 | `38.0 mm` | 8 | `24.7 deg` / `24.3 deg` | Bloodshot sclera + 2 watertight 3D quad upper eyelid shells (`140` quads, `+2.8 mm` clearance) draping across top half of eyeballs; natural sage-green skin sockets |
 | `Tracksuit` | `Stylized_Zombie_Head` | 2 | `49.0 mm` | 36 | `24.7 deg` / `24.3 deg` | Enlarged wide manic eye rims (`49 mm`) + enlarged rebuilt smooth screaming mouth (`9.6 x 6.8 cm`) |
 | `Pinata` | `Stylized_Zombie_Head` | 2 | `29.0 mm` | 6 | `24.7 deg` / `24.3 deg` | Heavy furrowed angry purple V-brow; equalized prominent L/R eye depth + zero-clipping vertex clearance pass (`clipCleared=3`) |
-| `Squirts` | `Stylized_Zombie_Head` | 2 | `35.0 mm` | 22 | `24.7 deg` / `24.3 deg` | Angry dark V-brows, gremlin-green skin sockets, angled under-chin neck UV seam + `ANGLE_BASED` unwrap + `7 mm` bake cage (crisp pink chin bow, 0 chin UV tear) |
-| `Brutee (Helmeted)` | `Brute_Head_Helmeted` | **0** | N/A | 0 | Skipped (`glamEyesOff=True`) | Low yellow hard-hat brim & dark brow hollows intact |
-| `Brutee (Glam)` | `Brute_Head_Unhelmeted` | **2** | `36.0 mm` | 16 | `24.7 deg` / `24.4 deg` | Body-matched 1:1 collar fit (`0.2 mm` chin match), ruby-red eyes raised `+1.8 cm` (`cz=1.752 m`), vibrant purple eyeshadow + crisp 360-deg black eyeliner & winged lashes, anchored mauve-pink pouty lips |
+| `Squirts` | `Stylized_Zombie_Head` | 2 | `35.0 mm` | 22 | `24.7 deg` / `24.3 deg` | Post-bake eye carving + `2.5 mm` tight bake cage (1:1 aligned eyebrows & clean nose), angled under-chin seam + `ANGLE_BASED` unwrap (crisp pink chin bow, 0 chin UV tear) |
+| `Brutee (Helmeted)` | `Brute_Head_Helmeted` | **0** | N/A | 0 | Skipped (`glamEyesOff=True`) | Isolated part-to-part baking (`z_hat >= 1.744`), crisp yellow hard-hat brim seated `-3 mm` post-bake, solid zombie-green nose (0 orange/yellow bleed) & clean rusted iron hex-nut collar |
+| `Brutee (Glam)` | `Brute_Head_Unhelmeted` | **2** | `36.0 mm` | 16 | `24.7 deg` / `24.4 deg` | Body-matched 1:1 collar fit, ruby-red eyes (`cz=1.752 m`), **2 watertight 3D quad purple-eyeshadow upper eyelids (`140` quads, `+2.4 mm` clearance)** with jet-black eyeliner rims, extended purple eyeshadow + winged lashes, solid green nose & anchored mauve-pink pouty lips |
 
 ---
 
@@ -63,7 +63,7 @@ All body/head/hardhat materials use `2048x2048` sRGB EMIT-baked albedos + `1024x
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
 | `Zombie_Watercooler.prefab` | `Valid / Human` | `3` (1 body+3D lids + 2 eyes) | `6,310` | `0.0000 m` | `1.716 m` | `Zombie_Walk_F_1_Loop_IPC` (`83.2 deg`) |
 | `Zombie_Tracksuit.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `6,258` | `0.0000 m` | `1.799 m` | `Zombie_Chase_1_Loop_IPC` (`96.6 deg`) |
-| `Zombie_Brutee.prefab` | `Valid / Human` | `3 -> 4` (0 -> 2 eyes) | `6,308 -> 6,440` | `0.0000 m` | `1.976 m` | `Zombie_Walk_F_2_Loop_IPC` (`86.3 deg`) |
+| `Zombie_Brutee.prefab` | `Valid / Human` | `3 -> 4` (0 -> 2 eyes) | `6,220 -> 6,434` | `0.0000 m` | `1.975 m` | `Zombie_Walk_F_2_Loop_IPC` (`86.3 deg`) |
 | `Zombie_Squirts.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `5,714` | `0.0000 m` | `0.880 m` | `Zombie_Chase_2_Loop_IPC` (`87.1 deg`) |
 | `Zombie_Pinata.prefab` | `Valid / Human` | `3` (1 body + 2 eyes) | `6,238` | `0.0000 m` | `1.585 m` | `Zombie_Walk_F_4_Loop_IPC` (`73.8 deg`) |
 
