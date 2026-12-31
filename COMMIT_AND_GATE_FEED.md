@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T14:08:55-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `048d5204d183b92742394052249b08f024363d46`
+- **Generated:** `2026-12-31T14:56:14-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `559d71d4a781457a3529033798ff24a057ec308f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -64,6 +64,79 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `559d71d` -- BL-288: Fix Brutee zero-overlap collar split, carve 3D tracking eyes & bake 1K normal maps
+- **Commit SHA:** `559d71d4a781457a3529033798ff24a057ec308f`
+- **Timestamp:** `2026-12-31T14:56:07-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../build_hunyuan_humanoid_zombies_bl288.py        | 3461 ++++++++++++++++++++
+ docs/MASTER_GDD.md                                 |    1 +
+ docs/project-state.json                            |   14 +-
+ .../StylizedZombies/Mat_Stylized_Brutee.mat        |    4 +-
+ .../StylizedZombies/Mat_Stylized_Brutee_Glam.mat   |    4 +-
+ .../Mat_Stylized_Brutee_HardHat.mat                |    4 +-
+ .../StylizedZombies/Mat_Stylized_Pinata.mat        |    4 +-
+ .../StylizedZombies/Mat_Stylized_Squirts.mat       |    4 +-
+ .../StylizedZombies/Mat_Stylized_Tracksuit.mat     |    4 +-
+ .../StylizedZombies/Mat_Stylized_Watercooler.mat   |    4 +-
+ .../StylizedZombies/Mat_Stylized_ZombieEyes.mat    |   95 +
+ .../Mat_Stylized_ZombieEyes.mat.meta               |    8 +
+ .../StylizedZombies/Mat_Stylized_ZombieProps.mat   |    4 +-
+ .../StylizedZombies/Props/bl288_eye_sockets.json   |   83 +
+ .../Props/bl288_eye_sockets.json.meta              |    7 +
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
+ .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
+ .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
+ .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    3 +
+ .../Props/prop_eye_brutee_glam.fbx.meta            |  111 +
+ .../StylizedZombies/Props/prop_eye_pinata.fbx      |    3 +
+ .../StylizedZombies/Props/prop_eye_pinata.fbx.meta |  111 +
+ .../StylizedZombies/Props/prop_eye_squirts.fbx     |    3 +
+ .../Props/prop_eye_squirts.fbx.meta                |  111 +
+ .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    3 +
+ .../Props/prop_eye_tracksuit.fbx.meta              |  111 +
+ .../StylizedZombies/Props/prop_eye_watercooler.fbx |    3 +
+ .../Props/prop_eye_watercooler.fbx.meta            |  111 +
+ .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    4 +-
+ .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    4 +-
+ .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    4 +-
+ .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_glam_normal.png             |    3 +
+ .../tex_hunyuan_brutee_glam_normal.png.meta        |  130 +
+ .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
+ .../tex_hunyuan_brutee_hardhat_normal.png          |    3 +
+ .../tex_hunyuan_brutee_hardhat_normal.png.meta     |  130 +
+ .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_helm_normal.png             |    3 +
+ .../tex_hunyuan_brutee_helm_normal.png.meta        |  130 +
+ .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    4 +-
+ .../StylizedZombies/tex_hunyuan_pinata_normal.png  |    3 +
+ .../tex_hunyuan_pinata_normal.png.meta             |  130 +
+ .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
+ .../StylizedZombies/tex_hunyuan_squirts_normal.png |    3 +
+ .../tex_hunyuan_squirts_normal.png.meta            |  130 +
+ .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
+ .../tex_hunyuan_tracksuit_normal.png               |    3 +
+ .../tex_hunyuan_tracksuit_normal.png.meta          |  130 +
+ .../tex_hunyuan_watercooler_albedo.png             |    4 +-
+ .../tex_hunyuan_watercooler_normal.png             |    3 +
+ .../tex_hunyuan_watercooler_normal.png.meta        |  130 +
+ .../tex_hunyuan_zombie_eyes_atlas.png              |    3 +
+ .../tex_hunyuan_zombie_eyes_atlas.png.meta         |  130 +
+ .../MT122VfxAndBruteeHelmetQAVerification.cs       |   31 +-
+ .../Editor/StylizedZombiePrefabRebuilder.cs        |  442 ++-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1256 ++++---
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 1064 +++---
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  886 +++--
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  856 +++--
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  996 +++---
+ .../_Project/Scripts/AI/ZombieEyeGazeTracker.cs    |  164 +-
+ 64 files changed, 8857 insertions(+), 2233 deletions(-)
+```
 
 ### `048d520` -- BL-287: Quad retopology, Conformal UVs, 2K EMIT bake & Humanoid MoCap zombies (0.9.287)
 - **Commit SHA:** `048d5204d183b92742394052249b08f024363d46`
@@ -681,23 +754,5 @@
  scripts/sync-gemini-spec.ps1 |  16 +
  scripts/verify-dashboard.ps1 |  48 ++-
  8 files changed, 1219 insertions(+), 114 deletions(-)
-```
-
-### `28a999f` -- BL-267: Cap Chaos Audit retention to 2 runs (latest + 1 back) & add Clear Chaos Runs button
-- **Commit SHA:** `28a999fe1c163fb779ce9ee4025209f37ffcd292`
-- **Timestamp:** `2026-12-29T17:55:35-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |  38 +++++
- dashboard/index.html                               |   3 +-
- docs/MASTER_GDD.md                                 |   5 +-
- docs/project-state.json                            |  21 ++-
- scripts/start-dashboard.ps1                        | 174 +++++++++++++++++++--
- scripts/verify-dashboard.ps1                       |  47 +++++-
- .../MT138ChaosCoreAndWatchdogQAVerification.cs     |  21 +--
- ...MT144ChaosAuditStudioDashboardQAVerification.cs |   8 +-
- .../Scripts/Testing/ChaosArtifactWatchdog.cs       |  32 +++-
- 9 files changed, 308 insertions(+), 41 deletions(-)
 ```
 

@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-31",
-    "appVersion": "0.9.287",
+    "appVersion": "0.9.288",
     "dashboardVersion": "2.3.2",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -5981,6 +5981,18 @@
       "recommendedModel": "Neon",
       "createdAt": "2026-12-31",
       "notes": "ARCHITECTURAL SCOPE & HARD GUARDS:\n- Retire procedural BL-281..285 StylizedZombie body/prop sculpts and numpy-painted body textures from active prefab use, replacing all 5 active Zombie_*.prefab models in-place (preserving all 5 .prefab.meta GUIDs) with clean all-quad retopologized (Voxel + QuadriFlow + Shrinkwrap), anatomical-seam Conformal UV-unwrapped (minimize_stretch 256 iters - ZERO Smart UV Project!), 2048x2048 Cycles EMIT-baked Unity Humanoid (isValid && isHuman) T-pose FBXs built directly from the 6 untouched Hunyuan3D high-poly sculpts in meshes\\ZOM\\.\n- NEVER keep raw marching-cubes/Decimate triangle soup, NEVER use Smart UV Project jigsaw shards, NEVER touch E:\\Hunyuan3D, NEVER add tacked-on 3D eyeball/teeth spheres (0 Eye_Left_Mesh, 0 Eye_Right_Mesh, 0 Brute_Eye_Left/Right, 0 Teeth_Upper/Lower), and NEVER procedurally paint faces/eyes/lips/clothes with numpy shapes.\n- 0 new runtime MonoBehaviours, 0 new standalone C# QA gate files, 0 APK builds, and 0 adb deploys in BL-287.\n- Respect the > 800-line targeted read rule (CS0128 duplicate-local-variable guard: read top class fields + full enclosing C# method bodies before editing) on unity/Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs (1,490 lines) and StylizedZombiePrefabRebuilder.HunyuanAudit.cs.\n- Deliver 8 Direct3D12 1920x1080 studio proof PNGs (including live Zombie_27 _IPC Humanoid MoCap stride test AND UV checkerboard + quad wireframe overlay check), run all 6 Direct3D12 zombie regression gates + QuestBudgetAuditor, clean obsolete Dec 31 untracked procedural *_character.blend / build_*_character.py experiments, write objective metrics to docs/LATEST_ART_CRITIQUE.md, mark bl-287 done (0.9.287), commit, and run scripts/sync-gemini-spec.ps1.",
+      "completedAt": "2026-12-31"
+    },
+    {
+      "id": "bl-288",
+      "title": "BL-288 - Fix Brutee Double-Head, Carve 3D Tracking Eyes & Normal Maps",
+      "category": "3D Character Rigging, Socketed Eye Tracking & Normal Baking",
+      "priority": "critical",
+      "effort": "L",
+      "status": "done",
+      "recommendedModel": "Neon",
+      "createdAt": "2026-12-31",
+      "notes": "ARCHITECTURAL SCOPE & HARD GUARDS:\n- Fix Brutee's BL-287 double-head overlap (caused by a flat Z=const slice leaving Brutee's lower face/chin/cheeks on Brute_Body while Brute_Head_Helmeted/Unhelmeted overlapped the same volume), clean Tracksuit's open mouth voxel bridge & stray chin weight, bake High-to-Low 1024x1024 Tangent-Space Normal Maps into ComicHorrorToon _BumpMap, and build recessed orbital eye sockets + sphere-center-pivoted 3D player-tracking eyeballs wired to ZombieEyeGazeTracker across Watercooler, Tracksuit, Pinata, Squirts, and Brutee Glam ONLY (0 eyes on Helmeted Brutee under his low hard-hat brim!).\n- NEVER touch E:\\Hunyuan3D, 0 new runtime MonoBehaviours, 0 new standalone C# QA gate files, 0 APK builds, and 0 adb deploys in BL-288.\n- Respect the > 800-line targeted read rule (CS0128 duplicate-local-variable guard: read top class fields + full enclosing C# method bodies before editing) on StylizedZombiePrefabRebuilder.cs and StylizedZombiePrefabRebuilder.HunyuanAudit.cs, and read ZombieEyeGazeTracker.cs (148 lines) in full before editing.\n- Deliver 9 Direct3D12 1920x1080 studio proof PNGs (including Brutee Glam swap zero-overlap proof, Zombie_27 MoCap stride test proving 0 Brutee head splitting & 0 Tracksuit chin pull, UV checkerboard + quad wireframe check, and a new 35-deg off-axis 3D eye-tracking convergence close-up), run all 7 Direct3D12 QA stages, write objective telemetry to docs/LATEST_ART_CRITIQUE.md, mark bl-288 done (0.9.288), commit, and run scripts/sync-gemini-spec.ps1.",
       "completedAt": "2026-12-31"
     }
   ],
