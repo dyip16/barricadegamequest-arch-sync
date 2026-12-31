@@ -1,14 +1,14 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-30T20:49:09-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `04444522c91260b3bcd98a2a269f8e3df70403d3`
+- **Generated:** `2026-12-30T21:11:57-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `914fdc7a979d5f447346ea651d0fc42bec5eb131`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
  M docs/chaos-catalog.json
  M docs/chaos-regression-seeds.json
- M docs/project-state.json
+ M scripts/start-dashboard.ps1
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
@@ -52,6 +52,31 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `914fdc7` -- BL-278: Quest 3S hip belt overhaul, 4 weapon grips, [GRIP] tuner & extinguisher VFX (v0.9.278)
+- **Commit SHA:** `914fdc7a979d5f447346ea651d0fc42bec5eb131`
+- **Timestamp:** `2026-12-30T21:11:53-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |  31 ++-
+ .../QuestPerformanceProfilerHUD.FlightRecorder.cs  |   5 +
+ .../Scripts/Gameplay/FireExtinguisherTool.cs       |  48 +++-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  36 ++-
+ ...MainGameplayMatchController.MRDevWristTablet.cs | 233 ++++++++++++++++--
+ .../_Project/Scripts/Gameplay/PlayerFireStatus.cs  |   9 +-
+ .../Scripts/Gameplay/PlayerProfilePersistence.cs   |   5 +-
+ .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |  92 ++++++-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  21 +-
+ .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |  16 +-
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  20 +-
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  27 ++-
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 269 ++++++++++++++++++---
+ .../_Project/Scripts/XR/VRWeaponGripProfile.cs     | 231 +++++++++++++++++-
+ unity/ProjectSettings/TagManager.asset             |   2 +-
+ 16 files changed, 933 insertions(+), 113 deletions(-)
+```
 
 ### `0444452` -- BL-275: Overlap Title Card, floor-locked XROrigin recenter, Solo scan warmup & MR Edit lag fix (v0.9.275)
 - **Commit SHA:** `04444522c91260b3bcd98a2a269f8e3df70403d3`
@@ -399,21 +424,5 @@
  scripts/start-dashboard.ps1  | 372 +++++++++++++++++++++++++++++++++++++------
  scripts/verify-dashboard.ps1 |  66 +++++++-
  7 files changed, 520 insertions(+), 73 deletions(-)
-```
-
-### `6b3fa5e` -- BL-258: Multi-session Quest log retention, batch ADB pull, auto-prune & Clear Quest Logs
-- **Commit SHA:** `6b3fa5e4f62033ddc3871761c6125ee9ca3e020a`
-- **Timestamp:** `2026-12-29T11:33:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |  66 +-
- dashboard/index.html                               |   3 +-
- docs/MASTER_GDD.md                                 |   3 +-
- docs/project-state.json                            |  14 +-
- scripts/start-dashboard.ps1                        | 712 ++++++++++++++++-----
- scripts/verify-dashboard.ps1                       |  26 +-
- .../QuestPerformanceProfilerHUD.FlightRecorder.cs  | 122 ++--
- 7 files changed, 744 insertions(+), 202 deletions(-)
 ```
 
