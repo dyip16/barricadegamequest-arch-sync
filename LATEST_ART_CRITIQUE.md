@@ -1,8 +1,8 @@
-# Board to Death MR — Stylized Zombie 5-Archetype Art Direction Critique & Round-2 Polish Report (`BL-283`)
+# Board to Death MR — Stylized Zombie 5-Archetype Art Direction Critique & Anatomical Polish Report (`BL-284`)
 
 - **Date:** `2026-12-31`
-- **App Version:** `0.9.283`
-- **Ticket:** `BL-283` — Subagent Artist 0-10 Scrutiny, Cartoon-Anatomy Polish & Critique Sync
+- **App Version:** `0.9.284`
+- **Ticket:** `BL-284` — Brutee Bull-Neck/Limbs/Calves & Pinata Fat Face, Breast Mass & Belly Sag
 - **Reviewer:** Independent Read-Only Senior Character Art Director Subagent (`character-art-director`, high-resolution visual inspection across all 4 `1920x1080` Direct3D12 renders, zero script-authoring bias)
 - **Art Target:** Stylized comic-horror anatomy (*Team Fortress 2* / *Plants vs. Zombies* silhouette discipline — bold cartoony exaggeration grounded in believable anatomical rhythm, joint landmarks, gravity-accurate mass distribution, and VR-readable silhouettes)
 
@@ -12,77 +12,51 @@
 
 All 4 proof sheets were captured without `-nographics` via `StylizedZombiePrefabRebuilder.RunQAGateStylizedZombies` (left-to-right lineup order in camera frame: **Pinata → Squirts → Brutee → Tracksuit → Watercooler**):
 
-- Front telephoto full-body lineup: `builds\VisualProofs\stylized_zombies_lineup_front.png` (`771.6 KB`)
-- 3/4 angled full-body lineup: `builds\VisualProofs\stylized_zombies_lineup_three_quarter.png` (`797.5 KB`)
-- 90-degree lateral side-profile lineup: `builds\VisualProofs\stylized_zombies_lineup_side_profile.png` (`631.3 KB`)
-- Tight heads/necks/shoulders close-up: `builds\VisualProofs\stylized_zombies_heads_closeup.png` (`1104.3 KB`)
+- Front telephoto full-body lineup: `builds\VisualProofs\stylized_zombies_lineup_front.png` (`808.3 KB`)
+- 3/4 angled full-body lineup: `builds\VisualProofs\stylized_zombies_lineup_three_quarter.png` (`833.6 KB`)
+- 90-degree lateral side-profile lineup: `builds\VisualProofs\stylized_zombies_lineup_side_profile.png` (`642.4 KB`)
+- Tight heads/necks/shoulders close-up: `builds\VisualProofs\stylized_zombies_heads_closeup.png` (`1133.2 KB`)
 
 ---
 
-## 2. Pass-1 `0–10` Independent Artist Baseline Scores
+## 2. Score Progression (`BL-283 Pass-1` → `BL-283 Final` → `BL-284 Final`, Strict `0–10` Rubric)
 
-| Archetype | Pass-1 Score | 1-Line Honest Art Direction Justification |
-| :--- | :---: | :--- |
-| **Watercooler** | **5.5 / 10** | Clean office color-read, but silhouette nearly matched Tracksuit, spine stood bolt-upright (zero slouch), tie read painted-on, and bald olive cone-dome + apex onion bun + leftover nape mullet clashed badly. |
-| **Tracksuit** | **5.5 / 10** | Cleanest costume blocking with no mesh clipping, yet read as a flat vertical 2D plank in Side Profile with toothpick limbs, no extra sprinter leg-to-torso ratio vs. Watercooler, hovering plastic headband, and conehead + mullet. |
-| **Brutee** | **4.5 / 10** | Height, hardhat, and boots sold the construction cue, but the bodybuilder V-taper failed due to pencil-thin arms, razor-square cardboard vest shoulders, severe vest/plaid clipping, pear-shaped shorts hips, and a sharp rear-knee pinch. |
-| **Squirts** | **3.5 / 10** | Weakest Pass-1 archetype: read as a shrunken gaunt adult zombie wearing an origami-boat hat and boxer shorts rather than a chubby comic baby—complete with adult nape mullet, spider arms, and green thigh/stain bleed on the diaper. |
-| **Pinata** | **4.5 / 10** | Fun neon costume palette, but obesity mass was broken: sharp triangular UFO/hula-hoop belly with zero gravity sag, completely flat glutes in Side Profile, toothpick arms/calves/neck, and a tall olive conehead under a perched hat. |
-| **Overall Lineup Harmony** | **4.8 / 10** | Strong height ladder and VR-readable color coding, but Pass 1 read as one spindly, vertical, mullet-haired base mesh with 5 costumes and 2 harsh torso inflations rather than 5 cohesive stylized cartoon silhouettes. |
-
----
-
-## 3. Specific Pass-1 Visual Flaws Spotted in the PNGs
-
-### A. Shared Base-Mesh Defects Across All 5 Characters
-1. **Tall Olive Conehead Dome & Brow Seam (`Heads Close-Up`, `Side Profile`, `Front`):** `crown_z = 1.922 m` created a tall, tapered olive swim-cap cone with a visible dark ridge around the brow/temples where the original cap rim sat.
-2. **Leftover Shaggy Brown Adult Nape Mullet & Sideburns (`Side Profile`, `Heads Close-Up`, `3/4`):** All 5 archetypes (including baby Squirts and man-bun Watercooler) still carried the base mesh's flared 70-face brown nape bob and chunky sideburns.
-3. **Toothpick Forearms (`r = 0.0215 m`) & Inverted Shins (`upper calf 0.0389 m < ankle 0.0457 m`) (`Front`, `Side Profile`):** Base forearms and bare calves were too thin for multiplicative-only scaling, and the abrupt drop from baggy shorts cuffs produced a rear-knee V-pinch.
-4. **Bolt-Upright Neutral Plumb-Line Posture (`Side Profile`):** All 5 stood vertically straight with hanging arms and zero archetype posture personality.
-
-### B. Archetype-Specific Pass-1 Flaws
-- **Squirts:** Gaunt hollow-cheeked adult face + adult mullet; rigid origami-boat/nurse-cap bonnet floating over the forehead and chopped flat in back; white boxer-short legs beneath diaper + side-wrapping green stain reading as hip clipping; sharp mid-chest ridge instead of low toddler pot-belly; long adult spider arms.
-- **Brutee:** Pencil-thin arms next to a massive chest; severe yellow/white vest clipping and jagged hem/neckline z-fighting against plaid/gray shirt + square cardboard vest flaps; pear-shaped riding-breeches hips + sharp rear-knee V-notch; thin neck + slightly high hardhat.
-- **Pinata:** Sharp horizontal `>` UFO triangle belly with zero gravity sag + completely flat rear seat/glutes in Side Profile; skinny neck/jowls, toothpick arms, and stick calves under wide shorts; tall conehead + tiny vertical party hat.
-- **Watercooler:** Bolt-upright spine (zero office slouch), silhouette matching Tracksuit, detached apex onion bun on a bald green egg + nape mullet, flat decal-like tie, and shorts+tie mismatch.
-- **Tracksuit:** Flat 2D cardboard plank in Side Profile, nearly identical hip/crotch height to Watercooler, hovering stiff plastic headband, and noodle arms with oversized paddle hands.
+| Archetype | BL-283 Pass-1 | BL-283 Final | BL-284 Final | BL-283 → BL-284 Delta | 1-Line Honest Art Direction Justification (`BL-284`) |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Brutee** | 4.5 | 7.5 | **8.9** | **+1.4** | Centerpiece shipping triumph: powerful bull neck/traps, rounded plaid shoulder caps, seamless Popeye biceps-to-forearms, zero rear-knee V-notch, smooth upper-calf ramp into massive diamond calves, and spotless vest clearance. |
+| **Watercooler** | 5.5 | 8.4 | **8.4** | **0.0** | Zero regressions: unified brown hair cap + rearward man-bun, believable everyday desk slouch, crisp crooked tie, and full-length dark office slacks remain rock-solid across all 4 angles. |
+| **Squirts** | 3.5 | 8.2 | **8.3** | **+0.1** | Zero regressions with slightly cleaner inner-ankle taper; snug cupped bonnet, chubby cheeks, toddler swayback, pudgy limbs, and zero-clip puffy diaper fully sell the comic baby/toddler read. |
+| **Tracksuit** | 5.5 | 8.0 | **8.0** | **0.0** | Zero regressions: athletic side-profile S-curve, sculpted high-insertion runner calves, clean skull, and snug tilted red-white sweatband stay crisp and clearly distinct from Watercooler. |
+| **Pinata** | 4.5 | 7.3 | **7.9** | **+0.6** | Clear step up: rounder forehead clearance under party hat, thick fleshy neck/jowls/double-chin, readable heavy drooped chest mound + under-breast fold (`Side Profile`/`3/4`), and tucked lower hem; held just shy of 8.0 only by a still-crisp horizontal rim along the cyan belly ring. |
+| **Overall Lineup Harmony** | **4.8** | **8.0** | **8.4** | **+0.4** | Strong TF2/PvZ-caliber VR shipping lineup: Brutee anchors a well-staggered 5-character silhouette ladder with clean craniums, expressive side-profile postures, zero mesh clipping, and every archetype at ~8.0–8.9. |
 
 ---
 
-## 4. Round-2 Geometry, Skeleton, Texture & Prop Adjustments Applied
+## 3. `BL-284` Anatomical Refinements Applied (`art/scripts/build_stylized_zombies_bl281.py` + `StylizedZombiePrefabRebuilder.cs`)
 
-All adjustments were implemented in `art/scripts/build_stylized_zombies_bl281.py`, `art/scripts/generate_stylized_zombie_textures_bl281.py`, and `unity/Assets/_Project/Editor/StylizedZombiePrefabRebuilder.cs`:
-
-1. **Global Skull, Mullet Removal & Hybrid Limb Rhythm:**
-   - Lowered and rounded bare cranium (`crown_z = 1.868 m`, `-5.4 cm` lower, rounded occiput `ry_back = 0.154 m`), relaxed forehead brow rim across `6` smoothing passes, and mapped onto a verified forehead-matched flat-normal zombie skin UV patch (`U[0.056..0.074], V[0.734..0.750]`).
-   - Retracted and smoothed `68` nape mullet faces and `18` sideburn faces flush into the anatomical occiput-to-neck contour and remapped their UVs to zombie skin (`100%` watertight, exact `20` eye-socket boundary edges above `Z = 1.60 m`).
-   - Added hybrid metric + multiplicative radial limb sculpting (`_apply_limb_hybrid_sculpt`) and global rear-knee/gastrocnemius-to-Achilles curve correction (`_calf_anatomical_fix`).
-2. **Watercooler:** Added tired office-worker thoracic slouch + forward-rolled shoulders + forward head poke + soft dad-bod belly (`+0.044 m` anterior); replaced apex bun with a unified **swept-back dark-espresso undercut hair cap + rearward twisted man-bun** (`280` tris); extruded a beveled 3D Windsor-knot crooked tie (`140` tris); converted lower legs + shin UVs into **full-length dark charcoal office slacks** flowing cleanly to his brown dress loafers.
-3. **Tracksuit:** Extended sprinter legs `+11%` (`k_leg = 1.11`) with compact torso (`k_spine = 0.94`) raising `hips/H` to `0.572` (visibly higher than Watercooler's `0.543`); added athletic Side-Profile S-curve (forward lean, chest depth, firm glutes, knee micro-bend, ready elbows, `0.86x` trim hands, sculpted high-insertion runner calves tapering to slim Achilles tendons); rebuilt a plush pillowed terrycloth sweatband (`288` tris) shrink-wrapped tightly at `-8°` backward tilt.
-4. **Brutee:** Added `+6.5°` forward heroic hunch + meaty `1.32x` fists + bull neck & sloped trapezius ramp (`+0.032 m` radial, `+0.052 m` trap rise); inflated rounded deltoid caps, peaked biceps/triceps, and chunky Popeye forearms (`armR = 2.10x` Watercooler); sharpened V-taper (`V = 2.42`, waist `-14% X`), pulled pear-shaped outer hip breeches inward (`-16% X`), and sculpted diamond bodybuilder calves (`+0.046 m`); lowered hardhat `-2.2 cm` at `-3°` tilt; replaced raw sliced vest with a **brand-new procedural tailored open-front V-neck construction vest** (`426` tris, `+2.5 cm` guaranteed anti-clip clearance, `0` z-fighting).
-5. **Squirts:** Rebuilt true `1:4` toddler skeleton (`k_leg = 0.55`, `hips/H = 0.407`, `k_arm = 0.62` stubby arms, `k_head = 1.60` oversized baby cranium `head/H = 0.335`, `0.72x` toddler paws, `0.95 m` world height at `0.64x` scale) with lumbar swayback; sculpted round chubby baby cheeks (`+0.054 m X`), shortened tucked baby jaw/chin, low rounded toddler pot-belly, and plump arms/legs painted as sickly green baby thigh skin below the diaper; built a **brand-new hemispherical baby bonnet cup** with ruffled lace front halo and 3D chin ribbons (`440` tris) and a **plush puffy padded comic diaper** (`200` tris, `+2.8 cm` clearance, centered rear stain kept strictly off side hips, `0` clipping).
-6. **Pinata:** Added `-4.5°` backward counterbalance posture, lateral jowls + soft under-chin double chin + thick fat neck (`+0.038 m`), low gravity-rounded belly apron curving smoothly inward at the lower hem (`waist = 1.90x` Watercooler, `0.711 > 0.667` shoulders), heavy rear glute/seat mass (`+0.088 m` posterior), pendulous fat arms (`+0.038 m` upper with tricep sag, `+0.032 m` forearms), and thick chunky calves/ankles (`+0.044 m`); re-seated `cosmetic_party_hat.fbx` lower and wider (`ExtraScale = 1.42`, `WorldOffsetFromBoneUnscaled = (0.012, 0.168, -0.008)`, tilted `(-7°, 0°, 11°)`).
-
----
-
-## 5. Final Post-Adjustment `0–10` Independent Artist Re-Scores
-
-| Archetype | Pass-1 | Final | Delta | 1-Line Art Direction Justification |
-| :--- | :---: | :---: | :---: | :--- |
-| **Watercooler** | 5.5 | **8.4** | **+2.9** | Strongest overall polish: unified brown hair cap + rearward man-bun, full-length office slacks, believable desk-worker slouch, and crisp silhouette separation from Tracksuit. |
-| **Squirts** | 3.5 | **8.2** | **+4.7** | Biggest turnaround of the lineup: now reads unmistakably as a chubby comic baby/toddler with a snug cupped bonnet, zero diaper clipping, toddler swayback, and pudgy limbs. |
-| **Tracksuit** | 5.5 | **8.0** | **+2.5** | Flat 2D side-profile plank is gone—replaced by a lean athletic S-curve, sculpted high-insertion runner calves, clean cranium, and a snug tilted sweatband. |
-| **Brutee** | 4.5 | **7.5** | **+3.0** | Vest clipping is 100% eliminated and upper-body/arm/chest mass + V-taper read far stronger; held just shy of 8+ by boxy squared-off plaid shoulders (`Front`/`3/4`) and a remaining rear-knee V-notch (`Side Profile`). |
-| **Pinata** | 4.5 | **7.3** | **+2.8** | Huge leap in chunky arm/calf cohesion, glute counterbalance, and conehead/mullet removal; held just shy of 8+ because the mid-belly still holds a slightly angular horizontal wedge crease (`Side Profile`). |
-| **Overall Lineup Harmony** | **4.8** | **8.0** | **+3.2** | Major shipping-quality leap: all 5 archetypes now feature clean craniums, distinct side-profile postures, cohesive comic-horror silhouettes, and zero severe mesh-clipping or mullet/conehead artifacts. |
+1. **`Zombie_Brutee` (`zom_stylized_brutee.fbx` + `prop_brutee_vest.fbx`) — True Thick-Jointed Powerlifter / Bodybuilder:**
+   - **Bull Neck & Trapezius Yoke (`neckW = 1.69x` Watercooler):** Spatially masked the cervical column (`Z in [1.42..1.615]`, strictly behind the jaw/chin so zero jaw/chin distortion occurs) to expand sternocleidomastoids, lateral neck cylinder (`+0.112 m` peak), posterior nuchal bridge, and sloped trapezius yoke (`+0.064 m`), followed by 3-pass cervical smoothing.
+   - **Continuous Thick Arms, Muscular Elbow Bridge & Rounded Shoulder Caps (`armR = 2.14x` WC, `elbowR = 2.87x` WC, `elbow/arm = 0.856 >= 0.82`):** Tamed outer-top short-sleeve corners downward/inward into a rounded spherical cartoon deltoid arc (eliminating the boxy ~90° plaid corner); replaced the tapering elbow falloff with a heavy continuous muscular elbow bridge (`+0.074 m` distal upper arm & proximal forearm) flowing into chunky Popeye forearms and `1.35x` fists.
+   - **Thicker Bodybuilder Legs, Smooth Rear Knee & Massive Diamond Calves (`thighR = 1.48x` WC, `calfW = 1.81x` WC):** Widened powerlifter stance (`+-0.024 m`), filled and smoothed the posterior popliteal rear-knee transition (`5` smoothing passes, `0` V-notch in `Side Profile`), and sculpted massive diamond gastrocnemius/soleus calves with a smooth upper-calf ramp and clean work-boot cuff taper (soles strictly flat at `minY = 0.000 m`).
+   - **High-Vis Safety Vest Clearance:** Expanded `prop_brutee_vest.fbx` sampling to include thickened neck/shoulder/proximal-arm geometry with `+2.6..+2.9 cm` collar/armhole clearance (`426` tris, `0` shirt/skin clipping from all 4 angles).
+2. **`Zombie_Pinata` (`zom_stylized_pinata.fbx` + `cosmetic_party_hat.fbx` seating) — Cohesive Gravity-Drooped Severe Obesity:**
+   - **Fatter Round Face, Puffy Cheeks, Heavy Jowls, Double-Chin & Fat Neck (`cheekW = 1.30x` WC, `neckW = 1.74x` WC):** Sculpted broad lateral/anterior cheeks, drooping lower jowls, rounded temples, a deep submental double-chin roll below the jaw, and a thick fleshy neck column (`+0.124 m` lateral peak, strictly chin-protected with `3`-pass smoothing); lifted `cosmetic_party_hat` `+1.6 cm` (`WorldOffsetFromBoneUnscaled.y = 0.184f`, `ExtraScale = 1.40f`) for clean rounded forehead clearance.
+   - **Heavy Bilateral Gravity-Drooped Adipose Breast Mounds (`chestDepth = 2.00x` WC):** Sculpted bilateral chest lobes (`x = +-0.092 m`, `Z_orig = 1.295 m`) projecting forward with medial cleavage dip, lateral/axillary fat roll fullness, downward gravity droop (`-0.052 m`), and a distinct horizontal sub-mammary under-breast fold (`Z_orig = 1.195 m`) separating chest mass from belly in `Side Profile` and `3/4`.
+   - **Saggy Gravity-Drooped Belly Apron (`waistW = 1.85x` WC, `0.692 > 0.672` shoulders, `bellyCoVY = 1.025 < navel = 1.133`):** Shifted belly mass downward (`-0.108 m` gravity sag) while curving the lower shirt hem loop (`Z_orig = 0.94..1.00`) smoothly inward underneath the overhang (`6`-pass interior smoothing) above heavy matching glutes.
+3. **Regression Guard (`Watercooler`, `Tracksuit`, `Squirts`):** Preserved `Watercooler` (`8.4`) and `Tracksuit` (`8.0`) untouched and applied only a gentle ankle-cuff smooth on `Squirts` (`8.2 → 8.3`).
 
 ---
 
-## 6. Direct3D12 Verification Summary (`builds\bl283_round2_final_gates.log`)
+## 4. Direct3D12 Verification Summary (`builds\bl284_final_gates.log`)
 
-- **Single-Process 6-Stage Direct3D12 Suite (`StylizedZombiePrefabRebuilder.RunBL281Direct3D12FullSuite`, NO `-nographics`):** **6/6 STAGES PASSED (`27/27` assertions, `0` errors/exceptions, `0` magenta pixels, `0` APK builds, `0` adb deploys)**
+- **Single-Process 6-Stage Direct3D12 Suite (`StylizedZombiePrefabRebuilder.RunBL281Direct3D12FullSuite`, NO `-nographics`, `27.3 s`):** **6/6 STAGES PASSED (`27/27` assertions, `0` errors/exceptions, `0` magenta pixels, `0` APK builds, `0` adb deploys)**
   - `RebuildAll5StylizedZombiePrefabs`: **PASS** (in-place `.prefab.meta` GUIDs & `embeddedClips[]` preserved, per-model Humanoid `Avatar`s)
   - `RunQAGateStylizedZombies`: **9/9 PASS** (`T1`–`T9`, all 5 soles `minY = 0.000 m`, `hatUVs = 0`, tris `5,666`–`6,378`, `<= 3` renderers/prefab, `0` prop colliders, `4/4` `1920x1080` PNGs with `0` magenta pixels)
+    - **BL-284 Quantitative Assertions (`T9`):**
+      - `Brutee`: `V = 2.65`, `arm = 2.14x`, `elbow = 2.87x` (`>= 1.55x`), `neck = 1.69x` (`>= 1.45x`), `thigh = 1.48x`, `calf = 1.81x` (`>= 1.65x`)
+      - `Pinata`: `waist = 1.85x` (`0.692 > 0.672` shoulders), `neck = 1.74x` (`>= 1.50x`), `cheek = 1.30x` (`>= 1.25x`), `chestDepth = 2.00x` (`> 1.35x`), `bellyCoVY = 1.025 < navel = 1.133` (`-0.108 m` droop), `thigh = 1.42x`
+      - `Tracksuit`: `hips/H = 0.572 > 0.543`, `waist = 0.84x`
+      - `Squirts`: `hips/H = 0.407 <= 0.42`, `head/H = 0.335 >= 0.22`, `worldH = 0.95 m`, `minY = 0.000 m`
   - `MT-122` (Zombie Locomotion/Gait/Floor Contact): **4/4 PASS**
   - `MT-214` (Brutee Hardhat Pop-Off/Debris/Berserk): **3/3 PASS**
   - `MT-230` (Per-Limb Crimson Hit-Flash/Ragdoll): **6/6 PASS**
@@ -90,10 +64,8 @@ All adjustments were implemented in `art/scripts/build_stylized_zombies_bl281.py
 
 ---
 
-## 7. Remaining Honest Art Notes (Optional Future Polish)
+## 5. Remaining Optional Future Polish Notes (Non-Blocking for Ship)
 
-1. **Brutee:** Rounding the remaining ~90° outer corner on the short plaid sleeve caps (`Front`/`3/4`) and softening the remaining rear-knee V-notch (`Side Profile`) would push him easily to `8.5+`.
-2. **Pinata:** Softening the subtle horizontal `>` crease along the cyan/yellow front belly band (`Side Profile`) into an even softer continuous gravity teardrop would push him to `8.2+`.
-3. **Squirts:** Softening the slight horizontal cuff pinch directly above the blue shoes into a smooth chubby toddler ankle roll would push him to `8.8+`.
-4. **Watercooler:** Smoothing the subtle horizontal knee-height transition line in the dark office slacks and adding another ~0.5 cm tie depth in `Side Profile`.
-5. **Tracksuit:** Optional light `+10–15%` upper-arm/forearm sinew balance to match his sculpted runner calves.
+1. **Pinata (Optional Belly Loop Subdivision / Close-Up Cheek Polish):** Inserting one extra horizontal smoothing edge loop across the cyan/yellow lower belly apron (to round out the remaining crisp horizontal lip caused by base-mesh loop density) would push Pinata cleanly from `7.9 → 8.5+`, alongside softening the base-texture side-profile cheek shadow crease and minor rear-right neck ridge in `Heads Close-Up`.
+2. **Brutee (Micro Close-Up Polish):** Slightly blending the small lower-trapezius ledge directly above the plaid neckline in `Heads Close-Up` is the only remaining micro-detail on an `8.9/10` centerpiece.
+3. **Watercooler / Squirts / Tracksuit (Optional Minor Polish):** Smoothing Watercooler's knee-height slacks transition seam + adding slight 3D tie relief in `Side Profile`; softening Squirts' tiny outer-ankle step above the blue shoes; optional light `+10%` sinewy forearm/deltoid taper on Tracksuit.

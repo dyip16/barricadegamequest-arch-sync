@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T08:24:44-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `33375f7835063c28541a36294f029a2bf5e94886`
+- **Generated:** `2026-12-31T10:17:41-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `8b5c9fe1f5b67ca4f1bb147ad0436531de1a516f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -55,6 +55,7 @@
 ?? art/blender/screamer_tracksuit_character.blend
 ?? art/blender/shambler_manbun_character.blend
 ?? art/blender/textures/
+?? art/scripts/__pycache__/build_stylized_zombies_bl281.cpython-313.pyc
 ?? art/scripts/__pycache__/char_pipeline_common.cpython-313.pyc
 ?? art/scripts/build_brute_characters.py
 ?? art/scripts/build_mini_baby_character.py
@@ -71,6 +72,36 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `8b5c9fe` -- BL-284: Brutee bull-neck/limbs/calves & Pinata fat face, breast mass & belly sag (v0.9.284)
+- **Commit SHA:** `8b5c9fe1f5b67ca4f1bb147ad0436531de1a516f`
+- **Timestamp:** `2026-12-31T10:17:35-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ art/scripts/build_stylized_zombies_bl281.py        |  640 ++++--
+ docs/MASTER_GDD.md                                 |    1 +
+ docs/project-state.json                            |   30 +-
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    2 +-
+ .../StylizedZombies/Props/prop_brutee_vest.fbx     |    4 +-
+ .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |    4 +-
+ .../StylizedZombies/Props/prop_squirts_diaper.fbx  |    2 +-
+ .../Props/prop_tracksuit_headband.fbx              |    2 +-
+ .../Props/prop_watercooler_manbun.fbx              |    2 +-
+ .../StylizedZombies/Props/prop_watercooler_tie.fbx |    2 +-
+ .../Models/StylizedZombies/zom_stylized_brutee.fbx |    4 +-
+ .../Models/StylizedZombies/zom_stylized_pinata.fbx |    4 +-
+ .../StylizedZombies/zom_stylized_squirts.fbx       |    2 +-
+ .../StylizedZombies/zom_stylized_tracksuit.fbx     |    2 +-
+ .../StylizedZombies/zom_stylized_watercooler.fbx   |    2 +-
+ .../Editor/StylizedZombiePrefabRebuilder.cs        |  159 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 2114 ++++++++++----------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 1968 +++++++++---------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 1790 ++++++++---------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1854 ++++++++---------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1968 +++++++++---------
+ 21 files changed, 5496 insertions(+), 5060 deletions(-)
+```
 
 ### `33375f7` -- BL-283: Subagent artist 0-10 scrutiny, cartoon-anatomy polish & critique sync (v0.9.283)
 - **Commit SHA:** `33375f7835063c28541a36294f029a2bf5e94886`
@@ -588,23 +619,5 @@
  .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   | 109 +++++++++++++--------
  .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  46 +++++----
  9 files changed, 216 insertions(+), 109 deletions(-)
-```
-
-### `f8424a8` -- BL-264: Fix MR Dev Mode laser/title/quick-menu/pod entry, GDD Section 8 & v0.9.264 APK
-- **Commit SHA:** `f8424a85119b2a7d90647142c48da970262aa70c`
-- **Timestamp:** `2026-12-29T14:00:49-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |  11 +-
- docs/project-state.json                            |  12 +--
- .../ChaosGameplayBlindspotsAndUXScenarios.cs       | 114 +++++++++++++++++++--
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  68 ++++++++++--
- .../MainGameplayMatchController.MRDevRoom.cs       |  11 ++
- .../SessionLaunchGateController.InGameQuickMenu.cs |   8 ++
- .../Gameplay/SessionLaunchGateController.cs        |   2 -
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  38 ++++++-
- .../Scripts/XR/VRScreenshotCaptureController.cs    |  16 +++
- 9 files changed, 242 insertions(+), 38 deletions(-)
 ```
 
