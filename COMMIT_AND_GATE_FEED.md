@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-30T21:12:05-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `914fdc7a979d5f447346ea651d0fc42bec5eb131`
+- **Generated:** `2026-12-30T21:16:51-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `22d588ef15e99e9408ba82af087a07ed329f50d7`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -10,6 +10,7 @@
  M docs/chaos-regression-seeds.json
  M scripts/start-dashboard.ps1
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_soft_particle.mat
@@ -52,6 +53,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `22d588e` -- BL-277: Live Solo scan priority, phantom occluder purge, frame hits & 60s nail/decal expiry
+- **Commit SHA:** `22d588ef15e99e9408ba82af087a07ed329f50d7`
+- **Timestamp:** `2026-12-30T21:16:47-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |   3 +-
+ .../_Project/Scripts/Gameplay/NailVisualPool.cs    |  77 +++++-
+ .../Gameplay/SessionLaunchGateController.cs        | 306 ++++++++++++++++++---
+ .../Scripts/Gameplay/SurfaceDecalManager.cs        | 110 ++++++--
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  53 +++-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  90 +++++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  13 +-
+ .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  31 ++-
+ .../_Project/Scripts/XR/RoomPortalManager.cs       |   2 +
+ 10 files changed, 607 insertions(+), 79 deletions(-)
+```
 
 ### `914fdc7` -- BL-278: Quest 3S hip belt overhaul, 4 weapon grips, [GRIP] tuner & extinguisher VFX (v0.9.278)
 - **Commit SHA:** `914fdc7a979d5f447346ea651d0fc42bec5eb131`
@@ -408,21 +428,5 @@
  .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |     5 +-
  .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |     2 +-
  4 files changed, 9817 insertions(+), 9617 deletions(-)
-```
-
-### `ddb29ab` -- BL-259: Reliable Dashboard restart, hung-server .bat & build error preview
-- **Commit SHA:** `ddb29abe24c59d1e3568c4b17af93c387afcf416`
-- **Timestamp:** `2026-12-29T11:56:31-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js             |  85 +++++++---
- dashboard/index.html         |   7 +
- docs/MASTER_GDD.md           |   3 +-
- docs/project-state.json      |  32 +++-
- scripts/launchdashboard.bat  |  28 +++-
- scripts/start-dashboard.ps1  | 372 +++++++++++++++++++++++++++++++++++++------
- scripts/verify-dashboard.ps1 |  66 +++++++-
- 7 files changed, 520 insertions(+), 73 deletions(-)
 ```
 
