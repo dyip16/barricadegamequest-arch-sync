@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T15:35:11-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `97ac947e3ec1f2bfb87fd3d89d24b2029b57bce3`
+- **Generated:** `2026-12-31T15:50:07-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `b4dbcd8461c911318b0a6481178c446322ffab81`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -63,6 +63,48 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `b4dbcd8` -- BL-288 polish: add Brutee Glam purple eyeshadow & eyeliner, fix Squirts chin UV tear, enlarge Tracksuit mouth & eyes
+- **Commit SHA:** `b4dbcd8461c911318b0a6481178c446322ffab81`
+- **Timestamp:** `2026-12-31T15:50:01-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../build_hunyuan_humanoid_zombies_bl288.py        |  266 +++-
+ .../StylizedZombies/Props/bl288_eye_sockets.json   |   16 +-
+ .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
+ .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
+ .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
+ .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    2 +-
+ .../StylizedZombies/Props/prop_eye_pinata.fbx      |    2 +-
+ .../StylizedZombies/Props/prop_eye_squirts.fbx     |    2 +-
+ .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    4 +-
+ .../StylizedZombies/Props/prop_eye_watercooler.fbx |    2 +-
+ .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
+ .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    2 +-
+ .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    4 +-
+ .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    4 +-
+ .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    2 +-
+ .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
+ .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
+ .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
+ .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
+ .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
+ .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
+ .../StylizedZombies/tex_hunyuan_squirts_normal.png |    4 +-
+ .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
+ .../tex_hunyuan_tracksuit_normal.png               |    4 +-
+ .../tex_hunyuan_watercooler_albedo.png             |    4 +-
+ .../tex_hunyuan_watercooler_normal.png             |    4 +-
+ .../tex_hunyuan_zombie_eyes_atlas.png              |    4 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1488 ++++++++++----------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  872 ++++++------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 1068 +++++++-------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1156 +++++++--------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  936 ++++++------
+ 33 files changed, 3023 insertions(+), 2871 deletions(-)
+```
 
 ### `97ac947` -- BL-288 polish: disable cel shading game-wide, raise Brutee Glam eyes, rebuild Tracksuit mouth, add Watercooler 3D eyelids & bloodshot sclera, fix Pinata eye clipping
 - **Commit SHA:** `97ac947e3ec1f2bfb87fd3d89d24b2029b57bce3`
@@ -820,20 +862,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  13 +-
  unity/ProjectSettings/ProjectSettings.asset        |   4 +-
  19 files changed, 1276 insertions(+), 152 deletions(-)
-```
-
-### `344658a` -- BL-271: Watch-angle non-dominant wrist dev tablet & wall bench removal (v0.9.271)
-- **Commit SHA:** `344658a0112c603eb3883139332eed812603091e`
-- **Timestamp:** `2026-12-29T22:56:10-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   3 +-
- docs/project-state.json                            |   4 +-
- .../MainGameplayMatchController.MRDevRoom.cs       |  61 +-
- ...MainGameplayMatchController.MRDevWristTablet.cs | 839 +++++++++++++++++++++
- .../Scripts/XR/DevRoomVRPointerInteractor.cs       |  66 +-
- .../_Project/Scripts/XR/World3DPushButton.cs       |  25 +-
- 6 files changed, 960 insertions(+), 38 deletions(-)
 ```
 
