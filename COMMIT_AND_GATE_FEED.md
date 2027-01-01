@@ -1,60 +1,43 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T19:41:23-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `add39c9a5ae8bbe9137cca553847ef32c323533b`
+- **Generated:** `2026-12-31T20:54:59-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `685cacbfc921b3f7e037bf27fff1ca8c6972c63b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/project-state.json
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_floor_planks.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_soft_particle.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_stone.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_trim_wood.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wall_logs_dark.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_wrought_iron.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_core.mat
- M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
- M unity/Assets/_Project/Art/Materials/Mat_PooledSoftParticle.mat
- M unity/Assets/_Project/Art/Materials/Mat_TitleCard_Illustrated.mat
- M unity/Assets/_Project/Art/Materials/Mat_UI_Controller_Quest3Touch.mat
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Dining_Table.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Dresser.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Loveseat.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Shelf.prefab
- M unity/Assets/_Project/Prefabs/Furniture/FURN_Side_Table.prefab
- M unity/Assets/_Project/Prefabs/Furniture/SPECIAL_Drop_Crate.prefab
- M unity/Assets/_Project/Prefabs/NetworkPlayerRig.prefab
- M unity/Assets/_Project/Prefabs/UI/SPECIAL_TitleCard_BoardToDeathMR.prefab
- M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Burst.prefab
- M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Fire.prefab
- M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Smoke.prefab
- M unity/Assets/_Project/Prefabs/VFX/VFX_Pooled_Splinters.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_FireExtinguisher.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flaregun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Flashlight.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
- M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
- M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
- M unity/Assets/_Project/Scenes/DevRoom.unity
- M unity/Assets/_Project/Scenes/MainGameplay.unity
- M unity/ProjectSettings/DynamicsManager.asset
- M unity/ProjectSettings/PackageManagerSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `685cacb` -- BL-293: Restore Humanoid zombie prefab guard, halt ragdoll walk & align Pistol grip (v0.9.293)
+- **Commit SHA:** `685cacbfc921b3f7e037bf27fff1ca8c6972c63b`
+- **Timestamp:** `2026-12-31T20:54:55-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/project-state.json                            |  881 +++++++-------
+ .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |    2 +-
+ .../MT110QuestLevel0SerializationQAVerification.cs |  110 ++
+ .../_Project/Editor/MainGameplaySceneBuilder.cs    |  218 ++--
+ .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   78 +-
+ .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |    8 +-
+ .../Prefabs/Weapons/Weapon_Flaregun.prefab         |  160 ++-
+ .../Prefabs/Weapons/Weapon_Flashlight.prefab       |    4 +-
+ .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |  103 +-
+ .../Prefabs/Weapons/Weapon_Revolver.prefab         |  226 ++--
+ .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |  112 +-
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1248 ++++++++++----------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  900 +++++++-------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  868 +++++++-------
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1068 ++++++++---------
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1062 ++++++++---------
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   87 +-
+ .../Scripts/AI/ZombiePhysicalHitController.cs      |   87 +-
+ .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   39 +-
+ .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    |   18 +-
+ 20 files changed, 3773 insertions(+), 3506 deletions(-)
+```
 
 ### `add39c9` -- BL-292: Dashboard 15-slider audio mix, zombie vocal cadence & v0.9.292 Quest 3S APK
 - **Commit SHA:** `add39c9a5ae8bbe9137cca553847ef32c323533b`
@@ -1031,30 +1014,5 @@
  .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  31 ++-
  .../_Project/Scripts/XR/RoomPortalManager.cs       |   2 +
  10 files changed, 607 insertions(+), 79 deletions(-)
-```
-
-### `914fdc7` -- BL-278: Quest 3S hip belt overhaul, 4 weapon grips, [GRIP] tuner & extinguisher VFX (v0.9.278)
-- **Commit SHA:** `914fdc7a979d5f447346ea651d0fc42bec5eb131`
-- **Timestamp:** `2026-12-30T21:11:53-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |  31 ++-
- .../QuestPerformanceProfilerHUD.FlightRecorder.cs  |   5 +
- .../Scripts/Gameplay/FireExtinguisherTool.cs       |  48 +++-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  36 ++-
- ...MainGameplayMatchController.MRDevWristTablet.cs | 233 ++++++++++++++++--
- .../_Project/Scripts/Gameplay/PlayerFireStatus.cs  |   9 +-
- .../Scripts/Gameplay/PlayerProfilePersistence.cs   |   5 +-
- .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  |  92 ++++++-
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  21 +-
- .../Scripts/Gameplay/Weapons/WeaponDefinitionSO.cs |  16 +-
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  20 +-
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |  27 ++-
- .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 269 ++++++++++++++++++---
- .../_Project/Scripts/XR/VRWeaponGripProfile.cs     | 231 +++++++++++++++++-
- unity/ProjectSettings/TagManager.asset             |   2 +-
- 16 files changed, 933 insertions(+), 113 deletions(-)
 ```
 
