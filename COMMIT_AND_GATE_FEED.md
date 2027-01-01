@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T17:37:11-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `39495eb96b2b52d46cbdc917ef19258838ff5d71`
+- **Generated:** `2026-12-31T19:03:43-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `7ec003bdc58cef1673701131a5fa04183a59f92f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -49,6 +49,32 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `7ec003b` -- BL-291: Shoot/bounce held Squirts, Brutee 0.102 m/s (2.0x Berserk) & Dev Mode injured/crawler spawn selector (v0.9.291)
+- **Commit SHA:** `7ec003bdc58cef1673701131a5fa04183a59f92f`
+- **Timestamp:** `2026-12-31T19:03:39-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |  14 +-
+ docs/MASTER_GDD.md                                 |   3 +-
+ docs/project-state.json                            |  22 +-
+ .../_Project/Editor/DashboardTunableWatcher.cs     |  12 +-
+ .../MT122VfxAndBruteeHelmetQAVerification.cs       |  15 +-
+ ...alIPPurgeAndPlainspeakTunablesQAVerification.cs |   4 +-
+ ...GroundAccelTurnBoostAndHitStopQAVerification.cs |   2 +-
+ ...oopLimpCrawlAndChaosKinematicsQAVerification.cs | 182 +++++++++++-
+ .../Scripts/AI/ZombieBreachAndLimbAI.Navigation.cs |  15 +-
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 317 +++++++++++++++++----
+ .../Scripts/AI/ZombiePhysicalHitController.cs      | 106 ++++++-
+ .../_Project/Scripts/Core/GameTunablesConfig.cs    |   4 +-
+ .../MainGameplayMatchController.MRDevRoom.cs       |  94 ++++--
+ ...MainGameplayMatchController.MRDevWristTablet.cs |  50 ++--
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  66 +++++
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  22 ++
+ unity/ProjectSettings/ProjectSettings.asset        |   4 +-
+ 17 files changed, 791 insertions(+), 141 deletions(-)
+```
 
 ### `39495eb` -- BL-290: Fix MR recenter Delta^-1, mid-room occluders, hip Host Pod, Brutee skinned neck & pinky grip
 - **Commit SHA:** `39495eb96b2b52d46cbdc917ef19258838ff5d71`
@@ -1018,21 +1044,5 @@
  .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |  19 +++
  unity/ProjectSettings/ProjectSettings.asset        |   4 +-
  10 files changed, 452 insertions(+), 71 deletions(-)
-```
-
-### `479637b` -- BL-274: Hide 0-bookmark playtest reports, add manual delete button & cmd.exe paren guard
-- **Commit SHA:** `479637b5ad9cc8bde8d306e188b918d16dd36ddf`
-- **Timestamp:** `2026-12-30T18:46:10-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js             | 136 ++++++++++++++++++++++++++-
- dashboard/index.html         |   1 +
- dashboard/styles.css         |  61 ++++++++++++
- docs/MASTER_GDD.md           |   1 +
- docs/project-state.json      |  32 ++++++-
- scripts/start-dashboard.ps1  | 216 ++++++++++++++++++++++++++++++++++++++++++-
- scripts/verify-dashboard.ps1 |  52 ++++++++++-
- 7 files changed, 484 insertions(+), 15 deletions(-)
 ```
 
