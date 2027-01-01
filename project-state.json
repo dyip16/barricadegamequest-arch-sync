@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-31",
-    "appVersion": "0.9.293",
+    "appVersion": "0.9.294",
     "dashboardVersion": "2.3.2",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6075,7 +6075,8 @@
       "title": "BL-294 - Fix Solo Initial Room Alignment, Wall Mirror, Wrist Tablet & Build APK",
       "category": "MR Spatial Alignment, Lobby UX & Release Build",
       "priority": "P0",
-      "status": "pending",
+      "status": "done",
+      "completedAt": "2026-12-31",
       "dependencies": [
         "bl-293"
       ],

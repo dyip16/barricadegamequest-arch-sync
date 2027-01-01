@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T20:55:09-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `685cacbfc921b3f7e037bf27fff1ca8c6972c63b`
+- **Generated:** `2026-12-31T21:30:27-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `bbc729e2fedbbdebb328e16e4902295c928b487f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,26 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `bbc729e` -- BL-294: Fix Solo live room alignment, wall mirror, dorsal wrist tablet & build v0.9.294 APK
+- **Commit SHA:** `bbc729e2fedbbdebb328e16e4902295c928b487f`
+- **Timestamp:** `2026-12-31T21:30:23-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |   5 +-
+ .../ChaosGameplayBlindspotsAndUXScenarios.cs       |   6 +-
+ ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |   6 +-
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |   8 +-
+ ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs | 546 ++++++++++++++++++++-
+ .../MainGameplayMatchController.MRDevRoom.cs       | 230 ++++++---
+ ...MainGameplayMatchController.MRDevWristTablet.cs | 144 +++++-
+ .../Gameplay/SessionLaunchGateController.cs        | 413 ++++++++++++----
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 538 ++++++++++++++++++--
+ unity/ProjectSettings/ProjectSettings.asset        |   4 +-
+ 11 files changed, 1654 insertions(+), 247 deletions(-)
+```
 
 ### `685cacb` -- BL-293: Restore Humanoid zombie prefab guard, halt ragdoll walk & align Pistol grip (v0.9.293)
 - **Commit SHA:** `685cacbfc921b3f7e037bf27fff1ca8c6972c63b`
@@ -995,24 +1015,5 @@
  .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   8 +-
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |  36 +-
  13 files changed, 1577 insertions(+), 200 deletions(-)
-```
-
-### `22d588e` -- BL-277: Live Solo scan priority, phantom occluder purge, frame hits & 60s nail/decal expiry
-- **Commit SHA:** `22d588ef15e99e9408ba82af087a07ed329f50d7`
-- **Timestamp:** `2026-12-30T21:16:47-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |   3 +-
- .../_Project/Scripts/Gameplay/NailVisualPool.cs    |  77 +++++-
- .../Gameplay/SessionLaunchGateController.cs        | 306 ++++++++++++++++++---
- .../Scripts/Gameplay/SurfaceDecalManager.cs        | 110 ++++++--
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  53 +++-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  90 +++++-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  13 +-
- .../Scripts/XR/PortalArchitecturalFrameBuilder.cs  |  31 ++-
- .../_Project/Scripts/XR/RoomPortalManager.cs       |   2 +
- 10 files changed, 607 insertions(+), 79 deletions(-)
 ```
 
