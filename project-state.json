@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-31",
-    "appVersion": "0.9.296",
+    "appVersion": "0.9.297",
     "dashboardVersion": "2.3.2",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6111,7 +6111,8 @@
       "title": "BL-297 - Fix Co-Op Fist-Bump UX, Merged Playspaces, Item Duplication & Build APK",
       "category": "Co-Op Spatial Sync, Session Hygiene & Release Build",
       "priority": "P0",
-      "status": "pending",
+      "status": "done",
+      "completedAt": "2026-12-31",
       "dependencies": [
         "bl-296"
       ],

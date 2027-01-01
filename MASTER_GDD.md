@@ -2,7 +2,7 @@
 
 > **Document Role:** Authoritative Living Specification & Long-Term Secondary Memory Source  
 > **Official Title:** **Board to Death MR** (`com.dyip16.boardtodeathmr`, technical C# namespace `BarricadeGameQuest.*`)  
-> **App / Dashboard Version:** `App v0.9.296` (`PlayerSettings.bundleVersion`, 3-ft yellow precision grab laser & WYSIWYG arbitration, look-down belt spine offset & `-0.40 m` HMD ceiling, compact inward upper-wall Wave HUD, upper-wrist Shop/Dev Tablet & normalized top-pedestal previews) | `Dashboard v2.3.2` (`http://localhost:8787/`, optional `-Lan` Home Wi-Fi mode)  
+> **App / Dashboard Version:** `App v0.9.297` (`PlayerSettings.bundleVersion`, co-op Group Fist-Bump head-follow HUD, clear 1-2-3 connect steps, green walk-complete lock & dual Right Trigger, `C0 + C1` overlapping room-cell deduplication & guest spatial wipe, `SpawnWithOwnership` + `VRHolsterableItem` ownership sync, per-`clientId` starter deduplication, `0.35 s` shop purchase debounce & `v0.9.297` Quest 3S APK `SHA256: FC930AC5350DF474E0404FCD9D4B1B1CE09CA6A6B15FED736BA9EC2518DC2DF8`) | `Dashboard v2.3.2` (`http://localhost:8787/`, optional `-Lan` Home Wi-Fi mode)  
 > **Target Hardware:** Untethered Full-Passthrough Mixed Reality Headsets (**Meta Quest 3 & Meta Quest 3S**)  
 > **Last Updated:** 2026-12-31  
 > **Project Root:** `e:\Antigravity Projects\BarricadeGameQuest`  

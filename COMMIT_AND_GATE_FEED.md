@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T00:53:36-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `1cfbf189f9fedf126b2807d166056d9688c5983e`
+- **Generated:** `2027-01-01T10:46:33-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `71c89923692356e2a8d440aa479228d4783342f1`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -11,6 +11,29 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `71c8992` -- BL-297: Co-op fist-bump head-follow HUD & dual trigger, C0+C1 ghost cell dedupe, item ownership sync & v0.9.297 APK
+- **Commit SHA:** `71c89923692356e2a8d440aa479228d4783342f1`
+- **Timestamp:** `2027-01-01T10:46:27-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   2 +-
+ docs/project-state.json                            |   5 +-
+ ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |   8 +-
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    | 496 +++++++++++++++++++++
+ ...toOpenWallPodsAndErrorHandlingQAVerification.cs |  26 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 287 ++++++++++--
+ .../Gameplay/MainGameplayMatchController.cs        | 280 ++++++++++--
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  | 110 ++++-
+ ...ssionLaunchGateController.UnalignedJoinerHud.cs |  58 ++-
+ .../Gameplay/SessionLaunchGateController.cs        |  46 +-
+ .../Scripts/Gameplay/Weapons/VRHolsterableItem.cs  | 109 +++++
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  | 230 ++++++++--
+ .../_Project/Scripts/XR/RoomProfilePersistence.cs  | 411 +++++++++++++++++
+ unity/ProjectSettings/ProjectSettings.asset        |   4 +-
+ 14 files changed, 1938 insertions(+), 134 deletions(-)
+```
 
 ### `1cfbf18` -- BL-296: 3-ft yellow grab laser & WYSIWYG grab, waist belt spine/ceiling fix, compact inward wave board & upper-wrist shop/tablet (v0.9.296)
 - **Commit SHA:** `1cfbf189f9fedf126b2807d166056d9688c5983e`
@@ -872,78 +895,5 @@
  .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  1972 +-
  .../Scripts/AI/ZombiePhysicalHitController.cs      |    57 +-
  25 files changed, 17072 insertions(+), 15083 deletions(-)
-```
-
-### `61597aa` -- BL-281: Stylized Zombie 5-archetype Humanoid mesh, UV-masked textures, conformal props & Direct3D12 QA (v0.9.281)
-- **Commit SHA:** `61597aa723a97dc36d93344400f2aa182fa3b57a`
-- **Timestamp:** `2026-12-30T22:46:56-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/build_stylized_zombies_bl281.py        |  806 ++++++
- .../generate_stylized_zombie_textures_bl281.py     |  441 +++
- docs/MASTER_GDD.md                                 |    1 +
- docs/project-state.json                            |   10 +-
- .../_Project/Art/Materials/StylizedZombies.meta    |    8 +
- .../StylizedZombies/Mat_Stylized_Brutee.mat        |   95 +
- .../StylizedZombies/Mat_Stylized_Brutee.mat.meta   |    8 +
- .../StylizedZombies/Mat_Stylized_Pinata.mat        |   95 +
- .../StylizedZombies/Mat_Stylized_Pinata.mat.meta   |    8 +
- .../Mat_Stylized_PinataPartyHat.mat                |   95 +
- .../Mat_Stylized_PinataPartyHat.mat.meta           |    8 +
- .../StylizedZombies/Mat_Stylized_Squirts.mat       |   95 +
- .../StylizedZombies/Mat_Stylized_Squirts.mat.meta  |    8 +
- .../StylizedZombies/Mat_Stylized_Tracksuit.mat     |   95 +
- .../Mat_Stylized_Tracksuit.mat.meta                |    8 +
- .../StylizedZombies/Mat_Stylized_Watercooler.mat   |   95 +
- .../Mat_Stylized_Watercooler.mat.meta              |    8 +
- .../StylizedZombies/Mat_Stylized_ZombieProps.mat   |   95 +
- .../Mat_Stylized_ZombieProps.mat.meta              |    8 +
- .../_Project/Art/Models/StylizedZombies.meta       |    8 +
- .../_Project/Art/Models/StylizedZombies/Props.meta |    8 +
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    3 +
- .../Props/prop_brutee_hardhat.fbx.meta             |  111 +
- .../StylizedZombies/Props/prop_brutee_vest.fbx     |    3 +
- .../Props/prop_brutee_vest.fbx.meta                |  111 +
- .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |    3 +
- .../Props/prop_squirts_bonnet.fbx.meta             |  111 +
- .../StylizedZombies/Props/prop_squirts_diaper.fbx  |    3 +
- .../Props/prop_squirts_diaper.fbx.meta             |  111 +
- .../Props/prop_tracksuit_headband.fbx              |    3 +
- .../Props/prop_tracksuit_headband.fbx.meta         |  111 +
- .../Props/prop_watercooler_manbun.fbx              |    3 +
- .../Props/prop_watercooler_manbun.fbx.meta         |  111 +
- .../StylizedZombies/Props/prop_watercooler_tie.fbx |    3 +
- .../Props/prop_watercooler_tie.fbx.meta            |  111 +
- .../Models/StylizedZombies/zom_stylized_brutee.fbx |    3 +
- .../StylizedZombies/zom_stylized_brutee.fbx.meta   |  111 +
- .../Models/StylizedZombies/zom_stylized_pinata.fbx |    3 +
- .../StylizedZombies/zom_stylized_pinata.fbx.meta   |  111 +
- .../_Project/Art/Textures/StylizedZombies.meta     |    8 +
- .../StylizedZombies/tex_stylized_brutee_albedo.png |    3 +
- .../tex_stylized_brutee_albedo.png.meta            |  130 +
- .../StylizedZombies/tex_stylized_pinata_albedo.png |    3 +
- .../tex_stylized_pinata_albedo.png.meta            |  130 +
- .../tex_stylized_squirts_albedo.png                |    3 +
- .../tex_stylized_squirts_albedo.png.meta           |  130 +
- .../tex_stylized_tracksuit_albedo.png              |    3 +
- .../tex_stylized_tracksuit_albedo.png.meta         |  130 +
- .../tex_stylized_watercooler_albedo.png            |    3 +
- .../tex_stylized_watercooler_albedo.png.meta       |  130 +
- .../tex_stylized_zombie_props_albedo.png           |    3 +
- .../tex_stylized_zombie_props_albedo.png.meta      |  130 +
- ...GroundAccelTurnBoostAndHitStopQAVerification.cs |    2 +-
- .../Editor/StylizedZombiePrefabRebuilder.cs        | 1013 +++++++
- .../Editor/StylizedZombiePrefabRebuilder.cs.meta   |    2 +
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 2935 +++++++++++++++++---
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 2810 +++++++++++++++++--
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 2499 ++++++++++++++++-
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 2402 +++++++++++++++-
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 2891 +++++++++++++++++--
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  214 +-
- .../_Project/Scripts/AI/ZombieEyeGazeTracker.cs    |   11 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      |  187 +-
- .../ChaosArtifactWatchdog.ZombieKinematics.cs      |    2 +-
- 64 files changed, 17714 insertions(+), 1089 deletions(-)
 ```
 

@@ -21,5 +21,5 @@ This public repository is an **automated read-only specification and status mirr
 1. **Role Split & Charter:** Read `MASTER_GDD.md` **Section `9` & `9.1`** first on every new Gemini Architect session to load the Macro-Architect vs. Discrete-Executor contract and platform invariants.
 2. **Blast-Radius & Regression Selection:** Query `LATEST_CODEBASE_AND_SCENE_SPEC.md` **Section `2.2.1`** (Runtime Script Blast-Radius & QA Coverage Matrix) and **Section `2.2.2`** (C# Event Bus & Subscriber Map) before authoring any discrete ticket for Antigravity.
 
-- **Last Synced:** `2027-01-01T00:53:36-05:00`
-- **Parent Commit:** `1cfbf189f9fedf126b2807d166056d9688c5983e`
+- **Last Synced:** `2027-01-01T10:46:33-05:00`
+- **Parent Commit:** `71c89923692356e2a8d440aa479228d4783342f1`
