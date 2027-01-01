@@ -1,16 +1,31 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T10:47:24-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `71c89923692356e2a8d440aa479228d4783342f1`
+- **Generated:** `2027-01-01T12:13:03-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `4e3d699f9d5be1c0e8612e2bc7c875235076d681`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/chaos-catalog.json
+ M docs/chaos-regression-seeds.json
+ M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
+ M unity/ProjectSettings/DynamicsManager.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `4e3d699` -- fix(chaos): retry and deduplicate vault/status file writes to prevent Win32 1224 soak crashes
+- **Commit SHA:** `4e3d699f9d5be1c0e8612e2bc7c875235076d681`
+- **Timestamp:** `2027-01-01T12:12:57-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ .../ChaosArtifactWatchdog.DiagnosticsAndVault.cs   | 141 ++++++++++++++++++---
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       |   6 +-
+ 2 files changed, 123 insertions(+), 24 deletions(-)
+```
 
 ### `71c8992` -- BL-297: Co-op fist-bump head-follow HUD & dual trigger, C0+C1 ghost cell dedupe, item ownership sync & v0.9.297 APK
 - **Commit SHA:** `71c89923692356e2a8d440aa479228d4783342f1`
@@ -861,39 +876,5 @@
  .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  1764 +-
  .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  1818 +-
  27 files changed, 15766 insertions(+), 15439 deletions(-)
-```
-
-### `d3b8f4d` -- BL-282: Strip baked hat, seal bare crania & sculpt 5 anatomical zombie silhouettes (v0.9.282)
-- **Commit SHA:** `d3b8f4d60280de36e8030003ea7d7fd9212072e4`
-- **Timestamp:** `2026-12-31T08:04:21-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/build_stylized_zombies_bl281.py        |  1908 +-
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            | 19993 ++++++++++---------
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |     4 +-
- .../StylizedZombies/Props/prop_brutee_vest.fbx     |     2 +-
- .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |     4 +-
- .../StylizedZombies/Props/prop_squirts_diaper.fbx  |     4 +-
- .../Props/prop_tracksuit_headband.fbx              |     4 +-
- .../Props/prop_watercooler_manbun.fbx              |     4 +-
- .../StylizedZombies/Props/prop_watercooler_tie.fbx |     4 +-
- .../Models/StylizedZombies/zom_stylized_brutee.fbx |     4 +-
- .../Models/StylizedZombies/zom_stylized_pinata.fbx |     4 +-
- .../StylizedZombies/zom_stylized_squirts.fbx       |     3 +
- .../StylizedZombies/zom_stylized_squirts.fbx.meta  |   111 +
- .../StylizedZombies/zom_stylized_tracksuit.fbx     |     3 +
- .../zom_stylized_tracksuit.fbx.meta                |   111 +
- .../StylizedZombies/zom_stylized_watercooler.fbx   |     3 +
- .../zom_stylized_watercooler.fbx.meta              |   111 +
- .../Editor/StylizedZombiePrefabRebuilder.cs        |   286 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |  2036 +-
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  1802 +-
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  1932 +-
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  1792 +-
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  1972 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      |    57 +-
- 25 files changed, 17072 insertions(+), 15083 deletions(-)
 ```
 

@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `71c89923692356e2a8d440aa479228d4783342f1`
-> - **Generated Timestamp:** `2027-01-01T10:47:24-05:00`
+> - **Parent Private Commit:** `4e3d699f9d5be1c0e8612e2bc7c875235076d681`
+> - **Generated Timestamp:** `2027-01-01T12:13:03-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -138,8 +138,8 @@ EditorBuildSettings:
 - `m_SimulationMode`: `0`
 - `m_SolverType`: `0`
 - `m_DefaultMaxDepenetrationVelocity`: `10`
-- `m_LayerCollisionMatrix` (raw hex `256` chars): `ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff`
-- **Named Layer Collision Summary:** All defined named layers collide with one another (`0` disabled named-layer pairs).
+- `m_LayerCollisionMatrix` (raw hex `256` chars): `bfffffffbfffffffbfffffffbfffffffbfffffffbfffffff00000000bfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffff`
+- **Named Layer Collision Summary:** Disabled pairs: `0:Default` <-> `6:HolsterZone`, `1:TransparentFX` <-> `6:HolsterZone`, `2:Ignore Raycast` <-> `6:HolsterZone`, `4:Water` <-> `6:HolsterZone`, `5:UI` <-> `6:HolsterZone`, `6:HolsterZone` <-> `6:HolsterZone`
 
 ### 1.6 GraphicsSettings.asset (`m_AlwaysIncludedShaders` & SRP)
 - `m_CustomRenderPipeline`: `Assets/Settings/PC_RPAsset.asset`
@@ -8214,7 +8214,7 @@ EditorBuildSettings:
   - `public static int PruneOldRunDirectories(string auditsRootDir = null, int maxKeep = MaxRetainedRuns, string protectedRunDirPath = null)`
   - `public void Dispose()`
 
-#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.DiagnosticsAndVault.cs` (575 lines)
+#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.DiagnosticsAndVault.cs` (674 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
 - **Key Imports:** `BarricadeGameQuest.AI`
 - **Outbound Runtime Dependencies (`3`):** `ChaosAuditContracts`, `ZombieHitZone`, `ZombiePhysicalHitController`
@@ -8234,9 +8234,11 @@ EditorBuildSettings:
   - `public static string InferTargetSymbolsHint( ChaosCategoryKind category, string suspectedScript, string signatureKey, string title)`
   - `public static string InferRecommendedModel( ChaosCategoryKind category, string suspectedScript, string targetSymbolsHint, string title, string details)`
   - `public string BuildStructuredDiagnosticDump( ChaosCategoryKind category, string signatureKey, string failingAssertion, string imperialTelemetry, Vector3 worldFocusPoint, string customDiagnosticNotes = null)`
+  - `internal static bool TryWriteAllTextWithRetry(string path, string content, Encoding encoding, int maxAttempts = 6)`
+  - `internal static byte[] TryReadAllBytesWithRetry(string path, int maxAttempts = 4)`
   - `public void AppendFailureToRegressionSeedVault( int failingSeed, ChaosCategoryKind category, string scenarioId, string signatureKey)`
   - `public static ChaosRegressionSeedVaultDocument LoadRegressionSeedVaultDocument(string vaultPath)`
-  - `public static void AppendEntryToRegressionSeedVaultFile( string vaultPath, int seed, string category, string scenarioId, string signatureKey)`
+  - `public static bool AppendEntryToRegressionSeedVaultFile( string vaultPath, int seed, string category, string scenarioId, string signatureKey)`
   - `public static List<int> LoadRegressionSeedsForCategory(ChaosCategoryKind category, string customVaultPath = null)`
 
 #### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.ZombieKinematics.cs` (620 lines)
