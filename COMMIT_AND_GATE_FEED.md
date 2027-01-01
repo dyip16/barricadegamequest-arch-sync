@@ -1,20 +1,32 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T12:13:49-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `4e3d699f9d5be1c0e8612e2bc7c875235076d681`
+- **Generated:** `2027-01-01T12:42:05-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `187ba749b16019a86d33e543d9ce3d46233c4c2a`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/chaos-catalog.json
- M docs/chaos-regression-seeds.json
- M docs/project-state.json
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
- M unity/ProjectSettings/DynamicsManager.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `187ba74` -- BL-298: Adversarial co-location UX/SLAM fuzzer, per-process save isolation & runtime co-op autopilot (v0.9.298)
+- **Commit SHA:** `187ba749b16019a86d33e543d9ce3d46233c4c2a`
+- **Timestamp:** `2027-01-01T12:42:01-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |    5 +-
+ docs/project-state.json                            |  892 ++++++-----
+ ...ChaosPeriodicLobbySyncAndOriginResetScenario.cs |  435 ++++-
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |  301 ++++
+ .../QuestPerformanceProfilerHUD.CoOpAutopilot.cs   | 1683 ++++++++++++++++++++
+ ...estPerformanceProfilerHUD.CoOpAutopilot.cs.meta |    2 +
+ .../QuestPerformanceProfilerHUD.FlightRecorder.cs  |    6 +-
+ .../Scripts/Gameplay/PlayerProfilePersistence.cs   |    2 +-
+ .../_Project/Scripts/XR/RoomProfilePersistence.cs  |    2 +-
+ 9 files changed, 2893 insertions(+), 435 deletions(-)
+```
 
 ### `4e3d699` -- fix(chaos): retry and deduplicate vault/status file writes to prevent Win32 1224 soak crashes
 - **Commit SHA:** `4e3d699f9d5be1c0e8612e2bc7c875235076d681`
@@ -840,41 +852,5 @@
  .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1854 ++++++++---------
  .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1968 +++++++++---------
  21 files changed, 5496 insertions(+), 5060 deletions(-)
-```
-
-### `33375f7` -- BL-283: Subagent artist 0-10 scrutiny, cartoon-anatomy polish & critique sync (v0.9.283)
-- **Commit SHA:** `33375f7835063c28541a36294f029a2bf5e94886`
-- **Timestamp:** `2026-12-31T08:24:38-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .gitignore                                         |     3 +-
- art/scripts/build_stylized_zombies_bl281.py        |  1755 +-
- .../generate_stylized_zombie_textures_bl281.py     |    64 +-
- docs/MASTER_GDD.md                                 |     1 +
- docs/project-state.json                            | 20018 +++++++++----------
- scripts/sync-gemini-spec.ps1                       |     6 +-
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |     4 +-
- .../StylizedZombies/Props/prop_brutee_vest.fbx     |     4 +-
- .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |     4 +-
- .../StylizedZombies/Props/prop_squirts_diaper.fbx  |     4 +-
- .../Props/prop_tracksuit_headband.fbx              |     4 +-
- .../Props/prop_watercooler_manbun.fbx              |     4 +-
- .../StylizedZombies/Props/prop_watercooler_tie.fbx |     4 +-
- .../Models/StylizedZombies/zom_stylized_brutee.fbx |     4 +-
- .../Models/StylizedZombies/zom_stylized_pinata.fbx |     4 +-
- .../StylizedZombies/zom_stylized_squirts.fbx       |     4 +-
- .../StylizedZombies/zom_stylized_tracksuit.fbx     |     4 +-
- .../StylizedZombies/zom_stylized_watercooler.fbx   |     4 +-
- .../tex_stylized_squirts_albedo.png                |     4 +-
- .../tex_stylized_watercooler_albedo.png            |     4 +-
- .../tex_stylized_zombie_props_albedo.png           |     4 +-
- .../Editor/StylizedZombiePrefabRebuilder.cs        |    50 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |  1970 +-
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  1760 +-
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  1936 +-
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  1764 +-
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  1818 +-
- 27 files changed, 15766 insertions(+), 15439 deletions(-)
 ```
 
