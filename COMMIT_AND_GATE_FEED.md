@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T16:15:39-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `2f1be236b2ae84078e02caa5209af807436ead95`
+- **Generated:** `2027-01-01T16:33:34-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `323cfb380b4b9ed9677048639314778016feedf0`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,25 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `323cfb3` -- BL-302: 2-button Chaos Dashboard chaining Solo + 2-Process UDP Co-Op (v0.9.302)
+- **Commit SHA:** `323cfb380b4b9ed9677048639314778016feedf0`
+- **Timestamp:** `2027-01-01T16:33:31-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                       | 304 +++++++++---
+ dashboard/index.html                   | 183 +++++---
+ dashboard/styles.css                   |  37 ++
+ docs/MASTER_GDD.md                     |   4 +-
+ docs/project-state.json                |  10 +-
+ scripts/foley_pipeline.py              |   4 +-
+ scripts/run-2process-coop-fuzz.ps1     |  57 ++-
+ scripts/run-unified-chaos-pipeline.ps1 | 820 +++++++++++++++++++++++++++++++++
+ scripts/start-dashboard.ps1            | 132 +++++-
+ scripts/verify-dashboard.ps1           |  46 +-
+ 10 files changed, 1424 insertions(+), 173 deletions(-)
+```
 
 ### `2f1be23` -- BL-301: Consolidate Chaos outcome referees, fix 4 stale findings & declutter 156 QA menus (v0.9.301)
 - **Commit SHA:** `2f1be236b2ae84078e02caa5209af807436ead95`
@@ -833,78 +852,5 @@
  .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1030 +++++++++---------
  .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1062 +++++++++----------
  32 files changed, 2792 insertions(+), 2778 deletions(-)
-```
-
-### `559d71d` -- BL-288: Fix Brutee zero-overlap collar split, carve 3D tracking eyes & bake 1K normal maps
-- **Commit SHA:** `559d71d4a781457a3529033798ff24a057ec308f`
-- **Timestamp:** `2026-12-31T14:56:07-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../build_hunyuan_humanoid_zombies_bl288.py        | 3461 ++++++++++++++++++++
- docs/MASTER_GDD.md                                 |    1 +
- docs/project-state.json                            |   14 +-
- .../StylizedZombies/Mat_Stylized_Brutee.mat        |    4 +-
- .../StylizedZombies/Mat_Stylized_Brutee_Glam.mat   |    4 +-
- .../Mat_Stylized_Brutee_HardHat.mat                |    4 +-
- .../StylizedZombies/Mat_Stylized_Pinata.mat        |    4 +-
- .../StylizedZombies/Mat_Stylized_Squirts.mat       |    4 +-
- .../StylizedZombies/Mat_Stylized_Tracksuit.mat     |    4 +-
- .../StylizedZombies/Mat_Stylized_Watercooler.mat   |    4 +-
- .../StylizedZombies/Mat_Stylized_ZombieEyes.mat    |   95 +
- .../Mat_Stylized_ZombieEyes.mat.meta               |    8 +
- .../StylizedZombies/Mat_Stylized_ZombieProps.mat   |    4 +-
- .../StylizedZombies/Props/bl288_eye_sockets.json   |   83 +
- .../Props/bl288_eye_sockets.json.meta              |    7 +
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
- .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
- .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
- .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    3 +
- .../Props/prop_eye_brutee_glam.fbx.meta            |  111 +
- .../StylizedZombies/Props/prop_eye_pinata.fbx      |    3 +
- .../StylizedZombies/Props/prop_eye_pinata.fbx.meta |  111 +
- .../StylizedZombies/Props/prop_eye_squirts.fbx     |    3 +
- .../Props/prop_eye_squirts.fbx.meta                |  111 +
- .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    3 +
- .../Props/prop_eye_tracksuit.fbx.meta              |  111 +
- .../StylizedZombies/Props/prop_eye_watercooler.fbx |    3 +
- .../Props/prop_eye_watercooler.fbx.meta            |  111 +
- .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    4 +-
- .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    4 +-
- .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    4 +-
- .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_glam_normal.png             |    3 +
- .../tex_hunyuan_brutee_glam_normal.png.meta        |  130 +
- .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
- .../tex_hunyuan_brutee_hardhat_normal.png          |    3 +
- .../tex_hunyuan_brutee_hardhat_normal.png.meta     |  130 +
- .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_helm_normal.png             |    3 +
- .../tex_hunyuan_brutee_helm_normal.png.meta        |  130 +
- .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    4 +-
- .../StylizedZombies/tex_hunyuan_pinata_normal.png  |    3 +
- .../tex_hunyuan_pinata_normal.png.meta             |  130 +
- .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
- .../StylizedZombies/tex_hunyuan_squirts_normal.png |    3 +
- .../tex_hunyuan_squirts_normal.png.meta            |  130 +
- .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
- .../tex_hunyuan_tracksuit_normal.png               |    3 +
- .../tex_hunyuan_tracksuit_normal.png.meta          |  130 +
- .../tex_hunyuan_watercooler_albedo.png             |    4 +-
- .../tex_hunyuan_watercooler_normal.png             |    3 +
- .../tex_hunyuan_watercooler_normal.png.meta        |  130 +
- .../tex_hunyuan_zombie_eyes_atlas.png              |    3 +
- .../tex_hunyuan_zombie_eyes_atlas.png.meta         |  130 +
- .../MT122VfxAndBruteeHelmetQAVerification.cs       |   31 +-
- .../Editor/StylizedZombiePrefabRebuilder.cs        |  442 ++-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1256 ++++---
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 1064 +++---
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  886 +++--
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  856 +++--
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  996 +++---
- .../_Project/Scripts/AI/ZombieEyeGazeTracker.cs    |  164 +-
- 64 files changed, 8857 insertions(+), 2233 deletions(-)
 ```
 
