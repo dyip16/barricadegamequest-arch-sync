@@ -1,11 +1,12 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T19:23:33-05:00`
+- **Generated:** `2026-12-31T19:41:23-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `add39c9a5ae8bbe9137cca553847ef32c323533b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
  M unity/Assets/_Project/Art/Materials/Cabin/mat_cabin_ceiling_wood.mat
