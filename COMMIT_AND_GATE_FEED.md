@@ -1,11 +1,13 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T21:30:37-05:00`
+- **Generated:** `2026-12-31T22:48:44-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `bbc729e2fedbbdebb328e16e4902295c928b487f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
 ```
 
 ## Last 20 Commits (Newest First)
