@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `187ba749b16019a86d33e543d9ce3d46233c4c2a`
-> - **Generated Timestamp:** `2027-01-01T12:42:14-05:00`
+> - **Parent Private Commit:** `ffad7862e7445641de2f7f00e1d273d9d5d6359e`
+> - **Generated Timestamp:** `2027-01-01T15:04:48-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -524,7 +524,7 @@ EditorBuildSettings:
 | `ZombiePortalTraversal.OnPortalTraversalCompleted` | `public event Action<PortalEntryAnchor> OnPortalTraversalCompleted` | `ZombieBreachAndLimbAI` |
 | `ZombiePortalTraversal.OnPortalTraversalStarted` | `public event Action<PortalEntryAnchor> OnPortalTraversalStarted` | _(Inspector / internal / unsubscribed)_ |
 
-### 2.3 Complete C# Script API Specifications (`312` Scripts)
+### 2.3 Complete C# Script API Specifications (`313` Scripts)
 
 #### `Assets/_Project/Editor/BarricadeNailAssetBuilder.cs` (388 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -871,6 +871,17 @@ EditorBuildSettings:
   - `public class ComicArtImporter : AssetPostprocessor`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Reimport All Blender Models", false, 21)] public static void ReimportAllModels()`
+
+#### `Assets/_Project/Editor/CoOpBatchPlayModeBootstrap.cs` (84 lines)
+- **Namespace:** `BarricadeGameQuest.EditorTools`
+- **Imports:** `System`, `System.Globalization`, `System.IO`, `UnityEditor`, `UnityEditor.SceneManagement`, `UnityEngine`, `UnityEngine.SceneManagement`
+- **Types:**
+  - `[InitializeOnLoad] public static class CoOpBatchPlayModeBootstrap`
+- **Public / Serialized Fields & Properties:**
+  - `public const string MainGameplayScenePath = "Assets/_Project/Scenes/MainGameplay.unity"`
+  - `public const double WatchdogTimeoutSeconds = 170.0`
+- **Public / Protected / Internal Methods:**
+  - `public static void StartAutopilotPlayMode()`
 
 #### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (1458 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -4614,7 +4625,7 @@ EditorBuildSettings:
   - `public static void SetActiveRuntimeConfig(GameTunablesConfig config)`
   - `public static GameTunablesConfig LoadActiveOrNull()`
 
-#### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.CoOpAutopilot.cs` (1684 lines)
+#### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.CoOpAutopilot.cs` (1766 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Transports.UTP`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`17`):** `DualModeNetworkManager`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RoomPortalManager`, `RoomProfilePersistence`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRHolsterableItem`, `VRWeaponInstance`, `WaveManager`, `WeaponDefinitionSO`
@@ -4695,7 +4706,7 @@ EditorBuildSettings:
   - `public void ToggleOverlay()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `OnApplicationPause`, `OnApplicationQuit`, `Update`, `OnGUI`
 
-#### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.FlightRecorder.cs` (1935 lines)
+#### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.FlightRecorder.cs` (1938 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`17`):** `ComicAudioManager`, `DualModeVFXManager`, `LobbyMirrorCalibrationStation`, `MRNativeSpaceSetupController`, `NailVisualPool`, `PassthroughAndDepthBootstrap`, `RoomPortalManager`, `SpatialAlignmentManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHandPoseBlender`, `VRScreenshotCaptureController`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponInstance`, `WaveManager`, `ZombiePhysicalHitController`

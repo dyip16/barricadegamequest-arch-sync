@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2027-01-01",
-    "appVersion": "0.9.298",
+    "appVersion": "0.9.299",
     "dashboardVersion": "2.3.2",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6135,11 +6135,12 @@
       "title": "BL-299 - 2-Process UDP Co-Op Referee & 2-Quest Table Autopilot Runner",
       "category": "Multi-Process Co-Op CI & Hardware Autopilot",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "dependencies": [
         "bl-298"
       ],
-      "notes": "SCOPE & FILE CAP (1 Editor C# bootstrap + 2 PowerShell runners + Dashboard endpoints/button; 0 APK build yet; 0 auto-ADB installs):\n2A) Editor PlayMode Bootstrap (unity/Assets/_Project/Editor/CoOpBatchPlayModeBootstrap.cs):\n   - Implement BarricadeGameQuest.EditorTools.CoOpBatchPlayModeBootstrap.StartAutopilotPlayMode() invoked via Unity CLI -executeMethod WITHOUT -quit so PlayMode runs live frames; opens Assets/_Project/Scenes/MainGameplay.unity if not active, sets EditorApplication.isPlaying = true, and registers an [InitializeOnLoad] wall-clock watchdog calling EditorApplication.Exit(2) after 170s if CoOpAutopilot has not already exited. NEVER switch ActiveBuildTarget away from BuildTarget.Android.\n2B) 2-Process Localhost UDP Runner & Referee (scripts/run-2process-coop-fuzz.ps1, UTF-8 with BOM + 7-bit ASCII):\n   - Provision/refresh NTFS directory-junction peer builds\\CoOpFuzzPeers\\JoinerPeer (mklink /J for Assets, Packages, ProjectSettings; seed Library via robocopy excluding Temp, il2cpp*, Bee*, PlayerDataCache; also provision HostPeer if unity\\Temp\\UnityLockfile is locked).\n   - Write host_cmd.json and joiner_cmd.json (autoExitEditorOnComplete = true, adversaryProfile = ClumsyHumanAndSlamLag, isolated -coopProfileDir under builds\\CoOpFuzzRuns\\<runId>\\host and \\joiner), launch Host and Joiner Unity.exe -batchmode processes concurrently over real localhost UDP 127.0.0.1:7777 (180s timeout guard).\n   - Parse both autopilot_result.json files, write CoOpRefereeReport.md, and exit 0 ONLY if both processes exited 0 with pass == true, roomOriginInvariantAtWorldZero == true, duplicateOwnedToolViolations == 0, hudStayedInViewFrustum == true, walkGreenDialogAcknowledged == true, soloPostDropClean == true, and max physical-truth portal center discrepancy <= 0.0457 m (1.80 in). Ensure .gitignore ignores builds/ scratch folders.\n2C) Zero-Friend 2-Quest 3S Table Autopilot & Dashboard Hook (scripts/run-2quest-autopilot.ps1, scripts/start-dashboard.ps1, dashboard/index.html, dashboard/app.js):\n   - scripts/run-2quest-autopilot.ps1 (NEVER invokes adb install or deploy-quests.ps1): resolves Host (3487C10J1V01VB / 192.168.1.214) and Joiner (3487C10J1V02GM / 192.168.1.216) Quest 3S headsets via adb devices, queries Host wlan0 IPv4, pushes autopilot_cmd.json to /sdcard/Android/data/com.dyip16.boardtodeathmr/files/autopilot_cmd.json on both headsets, wakes/launches app, polls for autopilot_result.json (240s timeout), pulls results + LivePlaytestReport_Latest.md + LivePlaytestSession_Latest.json into builds\\PlaytestReports\\CoOpAutopilot_<timestamp>\\, and writes side-by-side CoOpComparisonReport.md.\n   - Add POST /api/quests/coop-autopilot + GET /api/quests/coop-autopilot-status to scripts/start-dashboard.ps1 and manual [Run 2-Quest Co-Op Autopilot] button in dashboard/index.html + dashboard/app.js.\n   - Verify via scripts/verify-dashboard.ps1 and live scripts/run-2process-coop-fuzz.ps1; mark bl-299 done (appVersion 0.9.299), update MASTER_GDD.md, sync backlog, commit, and sync-gemini-spec.ps1."
+      "notes": "SCOPE & FILE CAP (1 Editor C# bootstrap + 2 PowerShell runners + Dashboard endpoints/button; 0 APK build yet; 0 auto-ADB installs):\n2A) Editor PlayMode Bootstrap (unity/Assets/_Project/Editor/CoOpBatchPlayModeBootstrap.cs):\n   - Implement BarricadeGameQuest.EditorTools.CoOpBatchPlayModeBootstrap.StartAutopilotPlayMode() invoked via Unity CLI -executeMethod WITHOUT -quit so PlayMode runs live frames; opens Assets/_Project/Scenes/MainGameplay.unity if not active, sets EditorApplication.isPlaying = true, and registers an [InitializeOnLoad] wall-clock watchdog calling EditorApplication.Exit(2) after 170s if CoOpAutopilot has not already exited. NEVER switch ActiveBuildTarget away from BuildTarget.Android.\n2B) 2-Process Localhost UDP Runner & Referee (scripts/run-2process-coop-fuzz.ps1, UTF-8 with BOM + 7-bit ASCII):\n   - Provision/refresh NTFS directory-junction peer builds\\CoOpFuzzPeers\\JoinerPeer (mklink /J for Assets, Packages, ProjectSettings; seed Library via robocopy excluding Temp, il2cpp*, Bee*, PlayerDataCache; also provision HostPeer if unity\\Temp\\UnityLockfile is locked).\n   - Write host_cmd.json and joiner_cmd.json (autoExitEditorOnComplete = true, adversaryProfile = ClumsyHumanAndSlamLag, isolated -coopProfileDir under builds\\CoOpFuzzRuns\\<runId>\\host and \\joiner), launch Host and Joiner Unity.exe -batchmode processes concurrently over real localhost UDP 127.0.0.1:7777 (180s timeout guard).\n   - Parse both autopilot_result.json files, write CoOpRefereeReport.md, and exit 0 ONLY if both processes exited 0 with pass == true, roomOriginInvariantAtWorldZero == true, duplicateOwnedToolViolations == 0, hudStayedInViewFrustum == true, walkGreenDialogAcknowledged == true, soloPostDropClean == true, and max physical-truth portal center discrepancy <= 0.0457 m (1.80 in). Ensure .gitignore ignores builds/ scratch folders.\n2C) Zero-Friend 2-Quest 3S Table Autopilot & Dashboard Hook (scripts/run-2quest-autopilot.ps1, scripts/start-dashboard.ps1, dashboard/index.html, dashboard/app.js):\n   - scripts/run-2quest-autopilot.ps1 (NEVER invokes adb install or deploy-quests.ps1): resolves Host (3487C10J1V01VB / 192.168.1.214) and Joiner (3487C10J1V02GM / 192.168.1.216) Quest 3S headsets via adb devices, queries Host wlan0 IPv4, pushes autopilot_cmd.json to /sdcard/Android/data/com.dyip16.boardtodeathmr/files/autopilot_cmd.json on both headsets, wakes/launches app, polls for autopilot_result.json (240s timeout), pulls results + LivePlaytestReport_Latest.md + LivePlaytestSession_Latest.json into builds\\PlaytestReports\\CoOpAutopilot_<timestamp>\\, and writes side-by-side CoOpComparisonReport.md.\n   - Add POST /api/quests/coop-autopilot + GET /api/quests/coop-autopilot-status to scripts/start-dashboard.ps1 and manual [Run 2-Quest Co-Op Autopilot] button in dashboard/index.html + dashboard/app.js.\n   - Verify via scripts/verify-dashboard.ps1 and live scripts/run-2process-coop-fuzz.ps1; mark bl-299 done (appVersion 0.9.299), update MASTER_GDD.md, sync backlog, commit, and sync-gemini-spec.ps1.",
+      "completedAt": "2027-01-01"
     },
     {
       "id": "bl-300",
@@ -10042,9 +10043,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2027-01-01 10:56:12"
+      "lastScannedAt": "2027-01-01 14:35:43"
     },
-    "lastScannedAt": "2027-01-01 10:56:12"
+    "lastScannedAt": "2027-01-01 14:35:43"
   },
   "musicManager": {
     "catalog": [

@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T12:42:14-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `187ba749b16019a86d33e543d9ce3d46233c4c2a`
+- **Generated:** `2027-01-01T15:04:48-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `ffad7862e7445641de2f7f00e1d273d9d5d6359e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,26 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `ffad786` -- BL-299: 2-process UDP co-op referee, PlayMode bootstrap & 2-Quest table autopilot runner (v0.9.299)
+- **Commit SHA:** `ffad7862e7445641de2f7f00e1d273d9d5d6359e`
+- **Timestamp:** `2027-01-01T15:04:42-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   |  40 +++
+ dashboard/index.html                               |   1 +
+ docs/MASTER_GDD.md                                 |   3 +-
+ docs/project-state.json                            |  11 +-
+ scripts/run-2process-coop-fuzz.ps1                 | 392 +++++++++++++++++++++
+ scripts/run-2quest-autopilot.ps1                   | 373 ++++++++++++++++++++
+ scripts/start-dashboard.ps1                        | 118 +++++++
+ .../_Project/Editor/CoOpBatchPlayModeBootstrap.cs  |  83 +++++
+ .../Editor/CoOpBatchPlayModeBootstrap.cs.meta      |   2 +
+ .../QuestPerformanceProfilerHUD.CoOpAutopilot.cs   | 138 ++++++--
+ .../QuestPerformanceProfilerHUD.FlightRecorder.cs  |   5 +-
+ 11 files changed, 1131 insertions(+), 35 deletions(-)
+```
 
 ### `187ba74` -- BL-298: Adversarial co-location UX/SLAM fuzzer, per-process save isolation & runtime co-op autopilot (v0.9.298)
 - **Commit SHA:** `187ba749b16019a86d33e543d9ce3d46233c4c2a`
@@ -822,35 +842,5 @@
  .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1847 ++++++++--------
  .../Scripts/AI/ZombiePhysicalHitController.cs      |    2 +
  49 files changed, 8410 insertions(+), 6060 deletions(-)
-```
-
-### `8b5c9fe` -- BL-284: Brutee bull-neck/limbs/calves & Pinata fat face, breast mass & belly sag (v0.9.284)
-- **Commit SHA:** `8b5c9fe1f5b67ca4f1bb147ad0436531de1a516f`
-- **Timestamp:** `2026-12-31T10:17:35-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/build_stylized_zombies_bl281.py        |  640 ++++--
- docs/MASTER_GDD.md                                 |    1 +
- docs/project-state.json                            |   30 +-
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    2 +-
- .../StylizedZombies/Props/prop_brutee_vest.fbx     |    4 +-
- .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |    4 +-
- .../StylizedZombies/Props/prop_squirts_diaper.fbx  |    2 +-
- .../Props/prop_tracksuit_headband.fbx              |    2 +-
- .../Props/prop_watercooler_manbun.fbx              |    2 +-
- .../StylizedZombies/Props/prop_watercooler_tie.fbx |    2 +-
- .../Models/StylizedZombies/zom_stylized_brutee.fbx |    4 +-
- .../Models/StylizedZombies/zom_stylized_pinata.fbx |    4 +-
- .../StylizedZombies/zom_stylized_squirts.fbx       |    2 +-
- .../StylizedZombies/zom_stylized_tracksuit.fbx     |    2 +-
- .../StylizedZombies/zom_stylized_watercooler.fbx   |    2 +-
- .../Editor/StylizedZombiePrefabRebuilder.cs        |  159 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 2114 ++++++++++----------
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 1968 +++++++++---------
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 1790 ++++++++---------
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1854 ++++++++---------
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1968 +++++++++---------
- 21 files changed, 5496 insertions(+), 5060 deletions(-)
 ```
 
