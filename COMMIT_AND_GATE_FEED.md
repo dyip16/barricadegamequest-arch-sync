@@ -1,17 +1,40 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T23:31:06-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `bbc729e2fedbbdebb328e16e4902295c928b487f`
+- **Generated:** `2027-01-01T00:18:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `59a8ff62380931f5c66d632a3ae949fc4b788ca3`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/project-state.json
  M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
  M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `59a8ff6` -- BL-295: Fix Squirts teleport/blinking, animated opaque hallucinations & interior wall occluders (v0.9.295)
+- **Commit SHA:** `59a8ff62380931f5c66d632a3ae949fc4b788ca3`
+- **Timestamp:** `2027-01-01T00:18:22-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |    1 +
+ docs/project-state.json                            |   40 +-
+ ...hopOwnerCompactKioskAndPhantomQAVerification.cs |  129 +-
+ .../MT90SquirtsWalkAnimationQAVerification.cs      |  375 +++--
+ .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1778 ++++++++++----------
+ .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 1038 ++++++------
+ .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  878 +++++-----
+ .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  900 +++++-----
+ .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1120 ++++++------
+ .../Scripts/AI/ZombieBreachAndLimbAI.Navigation.cs |  521 ++++--
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   98 +-
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   71 +-
+ .../Scripts/Gameplay/PinataHallucinationManager.cs |  744 ++++++--
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   34 +
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  377 ++++-
+ 15 files changed, 4845 insertions(+), 3259 deletions(-)
+```
 
 ### `bbc729e` -- BL-294: Fix Solo live room alignment, wall mirror, dorsal wrist tablet & build v0.9.294 APK
 - **Commit SHA:** `bbc729e2fedbbdebb328e16e4902295c928b487f`
@@ -996,27 +1019,5 @@
  .../Scripts/Gameplay/DualModeVFXManager.cs         |   5 +-
  .../ChaosArtifactWatchdog.ZombieKinematics.cs      |  16 +++-
  87 files changed, 560 insertions(+), 258 deletions(-)
-```
-
-### `cce65b9` -- BL-279: Limb red flash, 0.2s jerk freeze, prone crawler, Brutee helmet/Berserk & Squirts hops (v0.9.279)
-- **Commit SHA:** `cce65b96c983335df5f13e11406e9d98eb5631dc`
-- **Timestamp:** `2026-12-30T21:49:32-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 191 ++++-
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |  69 +-
- .../_Project/Editor/DashboardTunableWatcher.cs     |  55 +-
- .../Scripts/AI/ZombieBreachAndLimbAI.Navigation.cs | 242 ++++++-
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 275 ++++++--
- unity/Assets/_Project/Scripts/AI/ZombieHitZone.cs  |   8 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      | 783 ++++++++++++++++++---
- .../_Project/Scripts/AI/ZombiePortalTraversal.cs   |   9 +-
- .../_Project/Scripts/Audio/ComicAudioManager.cs    |  73 +-
- .../_Project/Scripts/Core/GameTunablesConfig.cs    |  27 +-
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |   8 +-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |  36 +-
- 13 files changed, 1577 insertions(+), 200 deletions(-)
 ```
 
