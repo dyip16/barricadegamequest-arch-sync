@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T00:18:35-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `59a8ff62380931f5c66d632a3ae949fc4b788ca3`
+- **Generated:** `2027-01-01T00:53:26-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `1cfbf189f9fedf126b2807d166056d9688c5983e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -11,6 +11,28 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `1cfbf18` -- BL-296: 3-ft yellow grab laser & WYSIWYG grab, waist belt spine/ceiling fix, compact inward wave board & upper-wrist shop/tablet (v0.9.296)
+- **Commit SHA:** `1cfbf189f9fedf126b2807d166056d9688c5983e`
+- **Timestamp:** `2027-01-01T00:53:23-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   3 +-
+ docs/project-state.json                            |   5 +-
+ .../ChaosGameplayBlindspotsAndUXScenarios.cs       | 362 +++++++++
+ ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |   4 +-
+ ...62ToolbeltGrabAndLobbyTeardownQAVerification.cs |  21 +-
+ unity/Assets/_Project/Scenes/MainGameplay.unity    |   4 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |   4 +-
+ ...MainGameplayMatchController.MRDevWristTablet.cs |  93 ++-
+ .../Gameplay/MainGameplayMatchController.cs        | 196 ++++-
+ .../PerPlayerPopUpShopStation.WristHologram.cs     | 265 +++++--
+ .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  22 +
+ unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  | 858 +++++++++++++++++----
+ .../Scripts/XR/VRWaistToolbeltHolsterSystem.cs     | 233 ++++--
+ 13 files changed, 1720 insertions(+), 350 deletions(-)
+```
 
 ### `59a8ff6` -- BL-295: Fix Squirts teleport/blinking, animated opaque hallucinations & interior wall occluders (v0.9.295)
 - **Commit SHA:** `59a8ff62380931f5c66d632a3ae949fc4b788ca3`
@@ -923,101 +945,5 @@
  .../Scripts/AI/ZombiePhysicalHitController.cs      |  187 +-
  .../ChaosArtifactWatchdog.ZombieKinematics.cs      |    2 +-
  64 files changed, 17714 insertions(+), 1089 deletions(-)
-```
-
-### `80ad6d2` -- BL-280: Spec A3 balance sliders, Unity menu cleanup, D3D12 gates & v0.9.280 APK
-- **Commit SHA:** `80ad6d225463e87a4eed0d82bf9b6c4ea4a2c425`
-- **Timestamp:** `2026-12-30T22:16:24-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |  18 ++--
- dashboard/index.html                               |  10 +--
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |  14 +--
- scripts/start-dashboard.ps1                        |  49 ++++++----
- .../Data/Weapons/WeaponDef_FireExtinguisher.asset  |   6 +-
- .../_Project/Data/Weapons/WeaponDef_Flaregun.asset |   4 +-
- .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |   2 +-
- .../_Project/Data/Weapons/WeaponDef_Shotgun.asset  |   4 +-
- .../_Project/Editor/DashboardTunableWatcher.cs     |  97 +++++++++++++++++---
- .../Editor/GloveSkinningIsolationQAVerification.cs |   2 +-
- .../Editor/HardeningBatchAQAVerification.cs        |   2 +-
- .../Editor/HardeningBatchBQAVerification.cs        |   2 +-
- .../Editor/HardeningBatchCQAVerification.cs        |   2 +-
- .../Editor/HardeningBatchDQAVerification.cs        |   2 +-
- .../Editor/HardeningBatchEQAVerification.cs        |   2 +-
- .../Editor/HardeningBatchFQAVerification.cs        |   2 +-
- .../Editor/HardeningBatchGQAVerification.cs        |   2 +-
- .../HardeningPlaytestBatchPQAVerification.cs       |   2 +-
- .../MT107SurfaceDecalTransparencyQAVerification.cs |   2 +-
- .../MT110QuestLevel0SerializationQAVerification.cs |   4 +-
- ...17FingerLaserAndPinchMagnetismQAVerification.cs |   2 +-
- .../MT122VfxAndBruteeHelmetQAVerification.cs       |  76 ++++++++++++----
- ...hopOwnerCompactKioskAndPhantomQAVerification.cs |   2 +-
- ...eKeyedCareerStatsAndMirrorZoneQAVerification.cs |   2 +-
- ...SelectorAutoGameOverAndVersionQAVerification.cs |   2 +-
- ...mpoundFurnitureAndHeldPushbackQAVerification.cs |   2 +-
- ...erNailGunErgonomicsAndBeltGearQAVerification.cs | 100 +++++++++++++--------
- .../MT166PureMRSceneAndLocomotionQAVerification.cs |  48 ++++++++--
- .../MT16NetworkedWaveAndCombatVerification.cs      |   2 +-
- .../Editor/MT17ShopAndGrabOwnershipVerification.cs |   2 +-
- ...PushbackAndExtinguisherRespawnQAVerification.cs |   2 +-
- ...egeticAmmoWristSOSAndCoinDropsQAVerification.cs |   2 +-
- ...ltModeNormalMapsTangentsAndRimQAVerification.cs |   2 +-
- ...irrorAlignedShopAndLobbyBudgetQAVerification.cs |   2 +-
- ...enuHandTrackingAndPoseFallbackQAVerification.cs |   2 +-
- .../Editor/MT18BonusObjectivesVerification.cs      |   2 +-
- ...VoidVisibilityAndPalmAlignmentQAVerification.cs |   2 +-
- ...ResetBeltReattachAndDropBeaconQAVerification.cs |   2 +-
- ...luderCompactCrestAndFloorVistaQAVerification.cs |   2 +-
- ...tMeshUITextControlsAndMainMenuQAVerification.cs |   2 +-
- .../MT19SpatialAudioAndOcclusionVerification.cs    |   2 +-
- .../_Project/Editor/MT20FoleySfxVerification.cs    |   2 +-
- ...alIPPurgeAndPlainspeakTunablesQAVerification.cs |  17 ++--
- ...GroundAccelTurnBoostAndHitStopQAVerification.cs |  96 ++++++++++++--------
- .../Editor/MT21LobbyFireDevRoomVerification.cs     |   2 +-
- ...ughAndUnalignedJoinerCleanGateQAVerification.cs |   2 +-
- ...tIncrementalQuestBuildPipelineQAVerification.cs |   2 +-
- .../MT22ObjectPoolingAndLightCapVerification.cs    |   2 +-
- ...oopLimpCrawlAndChaosKinematicsQAVerification.cs |  49 +++++++++-
- ...1PistolGripAndSubMeshIsolationQAVerification.cs |  47 ++++++++--
- ...loorGearAndSoloPlayNonBlockingQAVerification.cs |   2 +-
- .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |   2 +-
- ...5SinglePodLobbyUIDeduplicationQAVerification.cs |   2 +-
- .../MT39FurnitureMasterAtlasQAVerification.cs      |   2 +-
- .../MT40ModularTablesAndChairQAVerification.cs     |   2 +-
- .../MT41ModularStorageAndBedQAVerification.cs      |   2 +-
- .../MT42ModularUpholsteredSeatingQAVerification.cs |   2 +-
- .../MT43ModularFurnitureBreakQAVerification.cs     |   2 +-
- ...MT44CleanupAndSecondarySystemsQAVerification.cs |   2 +-
- .../MT45MusicManagerAndPlaylistVerification.cs     |   2 +-
- .../MT46VIPRadioTunerAndLobbyAudioVerification.cs  |   2 +-
- .../MT47ShopAndGameOverVIPRadioVerification.cs     |   2 +-
- .../MT52FlushBarricadeNailsQAVerification.cs       |   2 +-
- .../MT54HolsterBackAlignmentQAVerification.cs      |   2 +-
- .../MT56StarterFurnitureStagingQAVerification.cs   |   2 +-
- ...MT58GameOverBoardWallClearanceQAVerification.cs |   2 +-
- .../Editor/MT59VisualProofScreencapRunner.cs       |   2 +-
- .../MT63LobbyHideAndOccludedTextQAVerification.cs  |   2 +-
- ...4GloveBoundsAndBeltHoverPolishQAVerification.cs |   2 +-
- ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |   2 +-
- ...ConicalPinesAndTitleCardPolishQAVerification.cs |   2 +-
- ...7IllustratedTitleCardAndRopeMRQAVerification.cs |   2 +-
- .../MT69CustomComicHorrorFontsQAVerification.cs    |   2 +-
- .../MT73MRHolographicHazardTunnelQAVerification.cs |   2 +-
- ...sistentPlayerIdentityAndWalletQAVerification.cs |   2 +-
- .../Editor/MT88DarkOakPlankFramesQAVerification.cs |   2 +-
- ...LobbyLeaderboardBruteeAndCoinsQAVerification.cs |   2 +-
- .../MT90SquirtsWalkAnimationQAVerification.cs      |   2 +-
- ...T92MatchTelemetryAndHighlightsQAVerification.cs |   2 +-
- .../MT96MRMultiRoomWallOcclusionQAVerification.cs  |   2 +-
- ...97MRMultiRoomHallwayNavigationQAVerification.cs |   2 +-
- .../Editor/TitleCardAndRebrandQAVerification.cs    |   2 +-
- .../Editor/WeaponDefinitionAssetGenerator.cs       |  24 ++---
- .../Scripts/AI/ZombiePhysicalHitController.cs      |   1 +
- .../Scripts/Gameplay/DualModeVFXManager.cs         |   5 +-
- .../ChaosArtifactWatchdog.ZombieKinematics.cs      |  16 +++-
- 87 files changed, 560 insertions(+), 258 deletions(-)
 ```
 

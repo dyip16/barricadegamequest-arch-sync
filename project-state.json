@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2026-12-31",
-    "appVersion": "0.9.295",
+    "appVersion": "0.9.296",
     "dashboardVersion": "2.3.2",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6099,7 +6099,8 @@
       "title": "BL-296 - Precision 3-Ft Yellow Grab Laser, Belt Fix, Wave Board & Wrist Shop",
       "category": "XR Belt/Grab Ergonomics & In-Game HUD/Shop UX",
       "priority": "P0",
-      "status": "pending",
+      "status": "done",
+      "completedAt": "2026-12-31",
       "dependencies": [
         "bl-295"
       ],
