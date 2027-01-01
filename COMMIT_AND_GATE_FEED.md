@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2026-12-31T19:03:43-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `7ec003bdc58cef1673701131a5fa04183a59f92f`
+- **Generated:** `2026-12-31T19:23:33-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `add39c9a5ae8bbe9137cca553847ef32c323533b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -20,6 +20,7 @@
  M unity/Assets/_Project/Art/Materials/Cabin/mat_vfx_flame_outer.mat
  M unity/Assets/_Project/Art/Materials/Mat_PooledSoftParticle.mat
  M unity/Assets/_Project/Art/Materials/Mat_TitleCard_Illustrated.mat
+ M unity/Assets/_Project/Art/Materials/Mat_UI_Controller_Quest3Touch.mat
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Armchair.prefab
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Bed.prefab
  M unity/Assets/_Project/Prefabs/Furniture/FURN_Chair.prefab
@@ -41,14 +42,43 @@
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_NailGun.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Revolver.prefab
  M unity/Assets/_Project/Prefabs/Weapons/Weapon_Shotgun.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Brutee.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Pinata.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Squirts.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Tracksuit.prefab
+ M unity/Assets/_Project/Prefabs/Zombies/Zombie_Watercooler.prefab
  M unity/Assets/_Project/Scenes/DevRoom.unity
+ M unity/Assets/_Project/Scenes/MainGameplay.unity
  M unity/ProjectSettings/DynamicsManager.asset
  M unity/ProjectSettings/PackageManagerSettings.asset
-?? "unity/Assets/_Project/Art/Materials/No Name.mat"
-?? "unity/Assets/_Project/Art/Materials/No Name.mat.meta"
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `add39c9` -- BL-292: Dashboard 15-slider audio mix, zombie vocal cadence & v0.9.292 Quest 3S APK
+- **Commit SHA:** `add39c9a5ae8bbe9137cca553847ef32c323533b`
+- **Timestamp:** `2026-12-31T19:23:29-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ dashboard/app.js                                   | 320 +++++++++++++++++----
+ dashboard/index.html                               |  11 +-
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |  35 ++-
+ .../_Project/Editor/DashboardTunableWatcher.cs     | 195 ++++++++++++-
+ ...alIPPurgeAndPlainspeakTunablesQAVerification.cs |  25 +-
+ .../_Project/Resources/GameTunablesConfig.asset    | 107 +++++++
+ .../Resources/GameTunablesConfig.asset.meta        |   8 +
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 168 +++++++++--
+ .../_Project/Scripts/Audio/BGMusicManager.cs       |  95 ++++--
+ .../_Project/Scripts/Audio/ComicAudioManager.cs    | 225 ++++++++++++++-
+ .../_Project/Scripts/Core/GameTunablesConfig.cs    |  29 +-
+ .../_Project/Scripts/Gameplay/FlammableSurface.cs  |  27 +-
+ .../PerPlayerPopUpShopStation.WristHologram.cs     |  58 +++-
+ .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  45 ++-
+ unity/ProjectSettings/ProjectSettings.asset        |   4 +-
+ 16 files changed, 1201 insertions(+), 152 deletions(-)
+```
 
 ### `7ec003b` -- BL-291: Shoot/bounce held Squirts, Brutee 0.102 m/s (2.0x Berserk) & Dev Mode injured/crawler spawn selector (v0.9.291)
 - **Commit SHA:** `7ec003bdc58cef1673701131a5fa04183a59f92f`
@@ -1025,24 +1055,5 @@
  .../_Project/Scripts/XR/VRWeaponGripProfile.cs     | 231 +++++++++++++++++-
  unity/ProjectSettings/TagManager.asset             |   2 +-
  16 files changed, 933 insertions(+), 113 deletions(-)
-```
-
-### `0444452` -- BL-275: Overlap Title Card, floor-locked XROrigin recenter, Solo scan warmup & MR Edit lag fix (v0.9.275)
-- **Commit SHA:** `04444522c91260b3bcd98a2a269f8e3df70403d3`
-- **Timestamp:** `2026-12-30T19:02:39-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |  10 +-
- ...ResetBeltReattachAndDropBeaconQAVerification.cs |  13 ++
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  12 +-
- .../Gameplay/SessionLaunchGateController.cs        | 129 ++++++++++++++--
- .../Scripts/XR/MRNativeSpaceSetupController.cs     | 169 ++++++++++++++++++---
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  88 +++++++++--
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  78 +++++++---
- .../_Project/Scripts/XR/XRFloorHeightGuard.cs      |  19 +++
- unity/ProjectSettings/ProjectSettings.asset        |   4 +-
- 10 files changed, 452 insertions(+), 71 deletions(-)
 ```
 
