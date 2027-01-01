@@ -1,26 +1,29 @@
-# BL-298 & BL-299 Verification Summary — Paused Before BL-300 (`App v0.9.299`)
+# BL-298, BL-299 & BL-300 Batch Verification Summary (`App v0.9.300`)
 
 ## Status
-- **`bl-298`:** `done` (`commit 187ba74`, `appVersion = "0.9.298"`, `0` new `MonoBehaviour`s, `0` `.unity` scene edits, `0` APK builds)
-- **`bl-299`:** `done` (`commit ffad786`, `appVersion = "0.9.299"`, `0` new `MonoBehaviour`s, `0` `.unity` scene edits, `0` APK builds, `0` `adb install` calls)
-- **`bl-300`:** `todo` in `docs/project-state.json` (paused prior to implementation per operator request; `0` `BL-300` files modified)
+- **`bl-298`:** `done` (`commit 187ba74`, `appVersion = "0.9.298"`, `0` new `MonoBehaviour`s, `0` `.unity` scene edits)
+- **`bl-299`:** `done` (`commit ffad786`, `appVersion = "0.9.299"`, `0` new `MonoBehaviour`s, `0` `.unity` scene edits, live 2-process UDP referee `8/8 PASS` in `64.9 s`)
+- **`bl-300`:** `done` (`appVersion = "0.9.300"`, `5` C# runtime files, `1` new URP stereo shader, `ComicHorrorToon.shader` blackout hook, `1` Chaos gate update, `0` new `MonoBehaviour`s, `0` `.unity` scene edits, `builds/BoardToDeathMR.apk` `v0.9.300` compiled & binary-manifest-audited on disk, `0` `adb install` calls)
 
-## BL-298 Deliverables & Direct3D12 Gate Results
-- **Per-Process Save Isolation:** `QuestPerformanceProfilerHUD.ResolveEffectivePersistentDataDir()` (`-coopProfileDir <absPath>` -> `BGQ_COOP_PROFILE_DIR` -> `Application.persistentDataPath`) wired across `RoomProfilePersistence.cs`, `PlayerProfilePersistence.cs`, and `QuestPerformanceProfilerHUD.FlightRecorder.cs`.
-- **Single-Use Runtime Co-Op Autopilot:** `QuestPerformanceProfilerHUD.CoOpAutopilot.cs` (`CoOpAutopilotCommand` + `CoOpAutopilotResult`, CLI `-coopAutopilot` + `1 Hz` single-use `autopilot_cmd.json` consumer with immediate delete & `300 s` `issuedUnixSeconds` TTL guard, `UnityTransport.SetDebugSimulatorParameters` fault injection, and Host/Joiner `ClumsyHumanAndSlamLag` state machines).
-- **Direct3D12 Adversarial Gates:**
-  1. `RunBL297ChaosPlayspaceAndNetworkBatch`: **PASS** (`findings = 0`, `ExitCode = 0`) — verified clumsy biomechanics (`1.5..2.8 in` knuckle offset, `4x` trigger spam, `5.85 <-> 6.10 ft` wobble, `> 10 in` height-mismatch rejection + level retry), `160 deg` 1P camera frustum (`<= 38 deg`) + unoccluded sightline + chime/prompt transitions, `+145 deg` / `1.6 m` `8`-frame async `ARAnchor` sleep-wake lag (`0` floor-Y ping-pong, `< 0.10 in` residual), and `20%..90%` `C0/C1` overlap + `Join Co-Op -> Buy Gear -> Mid-Wave Drop -> SelectSolo() -> Role-Swap Host` conservation oracle.
-  2. `RunQAGateMT213`: **PASS** (`4/4`, `ExitCode = 0`)
-  3. `RunQAGateMT235`: **PASS** (`4/4`, `ExitCode = 0`)
-  4. `RunQAGateMT110`: **PASS** (`5/5`, `ExitCode = 0`)
+## BL-300 Deliverables
+1. **Stereo-Safe 3D Room-Envelope MR Blackout Shader & Procedural Shroud:**
+   - `unity/Assets/_Project/Shaders/MRBlackoutFlashlightShroud.shader` (`BarricadeGameQuest/MRBlackoutFlashlightShroud`, registered in `unity/ProjectSettings/GraphicsSettings.asset` `m_AlwaysIncludedShaders`): URP Single-Pass Instanced Stereo, `Queue = Transparent-25`, `Cull Off`, `ZWrite Off`, `ZTest LEqual`, premultiplied `Blend One OneMinusSrcAlpha`, `ColorMask RGBA`, reading `_BlackoutAlpha` (`0..0.90`, `0.88` full outage) and 6-light `_MRFlashlightCount`/`_MRFlashlightOrigins`/`_MRFlashlightDirs`/`_MRFlashlightParams` globals with `0.18 m` hand proximity safety glow.
+   - `PassthroughAndDepthBootstrap.SetRoomDimming` (`unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs`): lazily builds/updates a `0`-collider procedural 3D room-envelope `MeshFilter`/`MeshRenderer` parented under `roomOriginRoot` (`(0,0,0)` / `Quaternion.identity`) covering mapped floor, ceiling, perimeter walls, `interiorWalls`, and `scannedObstacles` across `C0 + additionalCells` (`7m x 3m x 7m` fallback box when no `RoomAnchorProfile` exists), `.SetActive(false)` whenever `CurrentDimmingAlpha <= 0.001f`.
+   - `ComicHorrorToon.shader` & `BonusObjectiveManager.ApplyOutageDimBlend`: drives `SetRoomDimming(0.88f * blend01)`, dims `RenderSettings.ambientLight`/`ambientIntensity` (`0.04f`) + `primaryRoomLight` (`0.03f`), and scales `_AmbientLift` & unlit shadow tint via `_GlobalBlackoutDim01` while `_ADDITIONAL_LIGHTS` illuminates zombies inside the flashlight beam.
+2. **Flashlight Auto-On Ergonomics + Unified Blown-Fuse & Waist-High Pedestal VIP Radio:**
+   - `unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs`: drawing `Weapon_Flashlight` auto-enables `isFlashlightOn = true` (`LightType.Spot`, `range = 12f`, `spotAngle = 42f`, `innerSpotAngle = 24f`), Primary Trigger toggles ON/OFF with click SFX + haptics, holstering onto Hip Slot 1 sets `isFlashlightOn = false`, remote co-op held Flashlights stay lit, and active beams upload `_MRFlashlight*` globals.
+   - `unity/Assets/_Project/Scripts/Gameplay/BonusObjectiveManager.cs`: `IsPowerOutageActive` true for both `FuseboxScramble` and `PowerOutage` (50/50 wave roll between `FuseboxScramble` and `VipRadioDefense`); wall-flush `~1.30 m` `+wallInwardNormal` Fusebox mounting (`>= 0.85 m` clear of portals, localized `<= 0.25 m` blinking red LED + intermittent sparks + 3D electrical buzz, tall beacon pillar suppressed, instant `4.0 s` hold repair light restore + `$150` payout); and waist-high (`~0.82 m`) supply pedestal `VipRadioDefense` (`>= 0.75 m` inside `floorPolygonXZ`, `0` obstacle/portal overlap, `"PROTECT RADIO: 150 / 150 HP"`, zombie aggro + spark damage alerts, `$150` survival payout).
+3. **MR Dev Wrist Tablet `[EVENTS]` Tab & Zero Lobby Darkness Leak:**
+   - `unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevWristTablet.cs` & `MainGameplayMatchController.MRDevRoom.cs`: added `DevWristTab.Events = 4` (`[EVENTS]` tab) with `[BLOWN FUSE]`, `[VIP RADIO]` (spawning `2` Dev attackers targeting `ActiveVipRadioTarget`), and `[STOP EVENT]`, plus `BonusObjectiveManager.EnsureZeroBlackoutStatic()` across `ExitMRDevRoomToLobby`, `ReturnToLobby`, `SelectSolo`, `BeginBootGate`, and `OnDisable`/`OnDestroy`.
 
-## BL-299 Deliverables & Live 2-Process UDP Referee Results
-- **PlayMode Bootstrap:** `unity/Assets/_Project/Editor/CoOpBatchPlayModeBootstrap.cs` (`StartAutopilotPlayMode()`, domain-reload-safe `SessionState` `170 s` wall-clock watchdog, `ActiveBuildTarget == BuildTarget.Android` preserved).
-- **Thread-Safe Burst UDP Log Handler Fix:** Caught and resolved a real production `UnityException` (`Time.unscaledTime` invoked off the main thread inside `QuestPerformanceProfilerHUD.FlightRecorder.HandleLogMessageReceived` via `Application.logMessageReceivedThreaded` from UnityTransport's Burst UDP job).
-- **2-Process Localhost UDP Runner & Referee (`scripts/run-2process-coop-fuzz.ps1`):**
-  - Run `coop_20270101_200209`: **PASS (`8/8` invariants, `ExitCode = 0`, `64.9 s` concurrent PlayMode runtime)**
-  - Host `ExitCode = 0`, Joiner `ExitCode = 0` (`127.0.0.1:7777`, `45 ms` delay, `20 ms` jitter, `2%` drop, `ClumsyHumanAndSlamLag`)
-  - Max Physical-Truth Portal Center Discrepancy: **`0.0308 m` (`1.211 in` <= `0.0457 m` / `1.80 in`, `5/5` portals, `3/3` obstacles)**
-  - All invariants green on both processes: `roomOriginInvariantAtWorldZero == true`, `duplicateOwnedToolViolations == 0`, `hudStayedInViewFrustum == true`, `walkGreenDialogAcknowledged == true`, `soloPostDropClean == true`.
-- **2-Quest 3S Table Autopilot & Dashboard Hook:** `scripts/run-2quest-autopilot.ps1` + `POST /api/quests/coop-autopilot` + `GET /api/quests/coop-autopilot-status` + `[Run 2-Quest Co-Op Autopilot]` in `scripts/start-dashboard.ps1`, `dashboard/index.html`, and `dashboard/app.js`.
-- **`scripts/verify-dashboard.ps1`:** **PASS (`5/5`, `appVersion = 0.9.299`, `10` `.ps1` scripts AST-clean with UTF-8 BOM + 7-bit ASCII)**.
+## BL-300 QA Gate & Binary APK Audit Results
+1. `RunBL296ChaosGameplayBlindspotsAndUXBatch` (Direct3D12): **PASS (`findings = 0`, `ExitCode = 0`)**
+2. `RunBL297ChaosPlayspaceAndNetworkBatch` (Direct3D12): **PASS (`findings = 0`, `ExitCode = 0`)**
+3. `RunQAGateMT178` (Direct3D12 Premultiplied Passthrough Alpha): **PASS (`2/2`, `ExitCode = 0`)**
+4. `RunQAGateMT110` (Direct3D12 Level-0 Serialization & 5/5 Humanoid Zombies): **PASS (`5/5`, `ExitCode = 0`)**
+5. `scripts/verify-dashboard.ps1`: **PASS (`5/5`, `appVersion = 0.9.300`)**
+6. `builds/BoardToDeathMR.apk` Binary Manifest & Config Audit:
+   - `package = com.dyip16.boardtodeathmr`, `versionName = 0.9.300`, `versionCode = 300`, `minSdkVersion = 32`, `compileSdkVersion = 36`
+   - `com.oculus.feature.PASSTHROUGH` (`required = true`), `com.oculus.feature.BOUNDARYLESS_APP` (`required = true`), `com.oculus.permission.USE_SCENE`, `android.hardware.vr.headtracking` (`required = true`)
+   - ARM64 IL2CPP Release + OptimizeSize (`lib/arm64-v8a/libil2cpp.so`), Vulkan-only, `OculusQuestFeature = 0`, `stripEngineCode = false`, `MainGameplay.unity` sole enabled build scene
+   - Size: `148,721,342` bytes (`141.83 MiB`) | SHA-256: `AE7D21FB40707BBB64EDB27B021C5B61999240B9B9B9E8C74FEF4560CF12BC3D` | `0` `adb install` / `deploy-quests.ps1` calls (ready for manual Dashboard sideloading).

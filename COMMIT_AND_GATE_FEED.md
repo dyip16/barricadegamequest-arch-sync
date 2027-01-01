@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T15:07:47-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `ffad7862e7445641de2f7f00e1d273d9d5d6359e`
+- **Generated:** `2027-01-01T15:48:16-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `869c987d674b422ab20e4ed5ffcf07e89040696f`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,28 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `869c987` -- BL-300: Blown-Fuse MR blackout flashlight shroud, VIP radio pedestal, Dev EVENTS tab & v0.9.300 APK
+- **Commit SHA:** `869c987d674b422ab20e4ed5ffcf07e89040696f`
+- **Timestamp:** `2027-01-01T15:48:11-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |    3 +-
+ docs/project-state.json                            |   31 +-
+ .../ChaosGameplayBlindspotsAndUXScenarios.cs       |  354 +++++-
+ .../Scripts/Gameplay/BonusObjectiveManager.cs      | 1212 ++++++++++++++++----
+ .../MainGameplayMatchController.MRDevRoom.cs       |  120 ++
+ ...MainGameplayMatchController.MRDevWristTablet.cs |   68 +-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  318 ++++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  570 ++++++++-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader |    6 +-
+ .../Shaders/MRBlackoutFlashlightShroud.shader      |  118 ++
+ .../Shaders/MRBlackoutFlashlightShroud.shader.meta |   10 +
+ unity/ProjectSettings/GraphicsSettings.asset       |    1 +
+ unity/ProjectSettings/ProjectSettings.asset        |    4 +-
+ 13 files changed, 2502 insertions(+), 313 deletions(-)
+```
 
 ### `ffad786` -- BL-299: 2-process UDP co-op referee, PlayMode bootstrap & 2-Quest table autopilot runner (v0.9.299)
 - **Commit SHA:** `ffad7862e7445641de2f7f00e1d273d9d5d6359e`
@@ -784,63 +806,5 @@
  .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 2496 ++++-------------
  .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   38 +-
  57 files changed, 6954 insertions(+), 10203 deletions(-)
-```
-
-### `1babf8a` -- BL-285: Adversarial 2D-ref zombie likeness overhaul & Brutee dual-head Glam swap (8.7/10, 6/6 PASS, v0.9.285)
-- **Commit SHA:** `1babf8acba10fabf17dfb15837a2dc9f20eb2f5c`
-- **Timestamp:** `2026-12-31T11:42:31-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- art/scripts/build_stylized_zombies_bl281.py        | 2089 ++++++++++++++----
- .../generate_stylized_zombie_textures_bl281.py     | 1291 +++++++++---
- docs/MASTER_GDD.md                                 |    1 +
- docs/project-state.json                            |    6 +-
- .../StylizedZombies/Mat_Stylized_Brutee.mat        |    4 +-
- .../StylizedZombies/Mat_Stylized_Brutee_Glam.mat   |   95 +
- .../Mat_Stylized_Brutee_Glam.mat.meta              |    8 +
- .../StylizedZombies/Mat_Stylized_Pinata.mat        |    6 +-
- .../StylizedZombies/Mat_Stylized_Squirts.mat       |    6 +-
- .../StylizedZombies/Mat_Stylized_Tracksuit.mat     |    6 +-
- .../StylizedZombies/Mat_Stylized_Watercooler.mat   |    4 +-
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
- .../Props/prop_brutee_head_helmeted.fbx            |    3 +
- .../Props/prop_brutee_head_helmeted.fbx.meta       |  111 +
- .../Props/prop_brutee_head_unhelmeted.fbx          |    3 +
- .../Props/prop_brutee_head_unhelmeted.fbx.meta     |  111 +
- .../StylizedZombies/Props/prop_brutee_vest.fbx     |    3 -
- .../Props/prop_brutee_vest.fbx.meta                |  111 -
- .../Props/prop_pinata_hair_and_hat.fbx             |    3 +
- .../Props/prop_pinata_hair_and_hat.fbx.meta        |  111 +
- .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |    4 +-
- .../StylizedZombies/Props/prop_squirts_diaper.fbx  |    4 +-
- .../Props/prop_tracksuit_hair_and_headband.fbx     |    3 +
- .../prop_tracksuit_hair_and_headband.fbx.meta      |  111 +
- .../Props/prop_tracksuit_headband.fbx              |    3 -
- .../Props/prop_tracksuit_headband.fbx.meta         |  111 -
- .../Props/prop_watercooler_manbun.fbx              |    4 +-
- .../StylizedZombies/Props/prop_watercooler_tie.fbx |    3 -
- .../Props/prop_watercooler_tie.fbx.meta            |  111 -
- .../Models/StylizedZombies/zom_stylized_brutee.fbx |    4 +-
- .../Models/StylizedZombies/zom_stylized_pinata.fbx |    4 +-
- .../StylizedZombies/zom_stylized_squirts.fbx       |    4 +-
- .../StylizedZombies/zom_stylized_tracksuit.fbx     |    4 +-
- .../StylizedZombies/zom_stylized_watercooler.fbx   |    4 +-
- .../StylizedZombies/tex_stylized_brutee_albedo.png |    4 +-
- .../tex_stylized_brutee_glam_albedo.png            |    3 +
- .../tex_stylized_brutee_glam_albedo.png.meta       |  130 ++
- .../StylizedZombies/tex_stylized_pinata_albedo.png |    4 +-
- .../tex_stylized_squirts_albedo.png                |    4 +-
- .../tex_stylized_tracksuit_albedo.png              |    4 +-
- .../tex_stylized_watercooler_albedo.png            |    4 +-
- .../tex_stylized_zombie_props_albedo.png           |    4 +-
- .../Editor/StylizedZombiePrefabRebuilder.cs        |  161 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1999 +++++++++---------
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 2226 ++++++++++----------
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 1872 ++++++++--------
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1856 ++++++++--------
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1847 ++++++++--------
- .../Scripts/AI/ZombiePhysicalHitController.cs      |    2 +
- 49 files changed, 8410 insertions(+), 6060 deletions(-)
 ```
 
