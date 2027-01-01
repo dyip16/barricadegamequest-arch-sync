@@ -1,29 +1,24 @@
-# BL-298, BL-299 & BL-300 Batch Verification Summary (`App v0.9.300`)
+# BL-301 Verification Summary (`App v0.9.301`)
 
 ## Status
-- **`bl-298`:** `done` (`commit 187ba74`, `appVersion = "0.9.298"`, `0` new `MonoBehaviour`s, `0` `.unity` scene edits)
-- **`bl-299`:** `done` (`commit ffad786`, `appVersion = "0.9.299"`, `0` new `MonoBehaviour`s, `0` `.unity` scene edits, live 2-process UDP referee `8/8 PASS` in `64.9 s`)
-- **`bl-300`:** `done` (`appVersion = "0.9.300"`, `5` C# runtime files, `1` new URP stereo shader, `ComicHorrorToon.shader` blackout hook, `1` Chaos gate update, `0` new `MonoBehaviour`s, `0` `.unity` scene edits, `builds/BoardToDeathMR.apk` `v0.9.300` compiled & binary-manifest-audited on disk, `0` `adb install` calls)
+- **`bl-301`:** `done` (`appVersion = "0.9.301"`, `0` runtime `MonoBehaviour` edits/additions, `0` `.unity` scene edits, `0` new QA gate files, `0` APK build)
 
-## BL-300 Deliverables
-1. **Stereo-Safe 3D Room-Envelope MR Blackout Shader & Procedural Shroud:**
-   - `unity/Assets/_Project/Shaders/MRBlackoutFlashlightShroud.shader` (`BarricadeGameQuest/MRBlackoutFlashlightShroud`, registered in `unity/ProjectSettings/GraphicsSettings.asset` `m_AlwaysIncludedShaders`): URP Single-Pass Instanced Stereo, `Queue = Transparent-25`, `Cull Off`, `ZWrite Off`, `ZTest LEqual`, premultiplied `Blend One OneMinusSrcAlpha`, `ColorMask RGBA`, reading `_BlackoutAlpha` (`0..0.90`, `0.88` full outage) and 6-light `_MRFlashlightCount`/`_MRFlashlightOrigins`/`_MRFlashlightDirs`/`_MRFlashlightParams` globals with `0.18 m` hand proximity safety glow.
-   - `PassthroughAndDepthBootstrap.SetRoomDimming` (`unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs`): lazily builds/updates a `0`-collider procedural 3D room-envelope `MeshFilter`/`MeshRenderer` parented under `roomOriginRoot` (`(0,0,0)` / `Quaternion.identity`) covering mapped floor, ceiling, perimeter walls, `interiorWalls`, and `scannedObstacles` across `C0 + additionalCells` (`7m x 3m x 7m` fallback box when no `RoomAnchorProfile` exists), `.SetActive(false)` whenever `CurrentDimmingAlpha <= 0.001f`.
-   - `ComicHorrorToon.shader` & `BonusObjectiveManager.ApplyOutageDimBlend`: drives `SetRoomDimming(0.88f * blend01)`, dims `RenderSettings.ambientLight`/`ambientIntensity` (`0.04f`) + `primaryRoomLight` (`0.03f`), and scales `_AmbientLift` & unlit shadow tint via `_GlobalBlackoutDim01` while `_ADDITIONAL_LIGHTS` illuminates zombies inside the flashlight beam.
-2. **Flashlight Auto-On Ergonomics + Unified Blown-Fuse & Waist-High Pedestal VIP Radio:**
-   - `unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs`: drawing `Weapon_Flashlight` auto-enables `isFlashlightOn = true` (`LightType.Spot`, `range = 12f`, `spotAngle = 42f`, `innerSpotAngle = 24f`), Primary Trigger toggles ON/OFF with click SFX + haptics, holstering onto Hip Slot 1 sets `isFlashlightOn = false`, remote co-op held Flashlights stay lit, and active beams upload `_MRFlashlight*` globals.
-   - `unity/Assets/_Project/Scripts/Gameplay/BonusObjectiveManager.cs`: `IsPowerOutageActive` true for both `FuseboxScramble` and `PowerOutage` (50/50 wave roll between `FuseboxScramble` and `VipRadioDefense`); wall-flush `~1.30 m` `+wallInwardNormal` Fusebox mounting (`>= 0.85 m` clear of portals, localized `<= 0.25 m` blinking red LED + intermittent sparks + 3D electrical buzz, tall beacon pillar suppressed, instant `4.0 s` hold repair light restore + `$150` payout); and waist-high (`~0.82 m`) supply pedestal `VipRadioDefense` (`>= 0.75 m` inside `floorPolygonXZ`, `0` obstacle/portal overlap, `"PROTECT RADIO: 150 / 150 HP"`, zombie aggro + spark damage alerts, `$150` survival payout).
-3. **MR Dev Wrist Tablet `[EVENTS]` Tab & Zero Lobby Darkness Leak:**
-   - `unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevWristTablet.cs` & `MainGameplayMatchController.MRDevRoom.cs`: added `DevWristTab.Events = 4` (`[EVENTS]` tab) with `[BLOWN FUSE]`, `[VIP RADIO]` (spawning `2` Dev attackers targeting `ActiveVipRadioTarget`), and `[STOP EVENT]`, plus `BonusObjectiveManager.EnsureZeroBlackoutStatic()` across `ExitMRDevRoomToLobby`, `ReturnToLobby`, `SelectSolo`, `BeginBootGate`, and `OnDisable`/`OnDestroy`.
+## BL-301 Deliverables
+1. **Outcome Referees & All 4 Stale Chaos Findings Resolved:**
+   - `unity/Assets/_Project/Editor/ChaosCombatPhysicsAndWaveScenarios.cs` (`ChaosCombatAndGearScenario`): replaced pre-`BL-296` hardcoded `0.28 m` (`11.0 in`) belt-capture constants with live runtime constants (`VRHandGrabber.psychicRange` / `DefaultPrecisionGrabRangeMeters`, `VRHandGrabber.HipHolsterTuckDrawRadiusMeters`, `VRWaistToolbeltHolsterSystem.HipSocketTuckDrawRadiusMeters`, and `VRWaistToolbeltHolsterSystem.MinHeadToBeltVerticalDropMeters`) and verified gameplay outcomes: (a) aiming the `3.0 ft` yellow precision grab laser at a floor item highlights and picks up `CurrentTargetedGrabItem` `1:1` without grabbing an adjacent distractor plank, (b) tucking inside a hip socket (`<= 0.15 m`) draws the holstered tool in Lobby and ActiveWave while untucked hands outside `0.15 m` are suppressed, and (c) `beltWorldY <= headWorldPos.y - MinHeadToBeltVerticalDropMeters` (`0.40 m`) holds across upright, `80 deg` look-down, and crouched poses.
+   - `unity/Assets/_Project/Editor/ChaosGameplayBlindspotsAndUXScenarios.cs`: replaced EditMode `GameObject.SendMessage` calls with active-guarded EditMode reflection lifecycle helpers (`0` `ShouldRunBehaviour()` Unity Console assertions).
+   - `unity/Assets/_Project/Editor/ChaosEndToEndWaveMatchLeakSoakRunner.cs` & `ChaosCombatPhysicsAndWaveScenarios.cs`: updated odd-wave toolbelt draw check to tuck inside the live `HipHolsterTuckDrawRadiusMeters` (`<= 0.15 m`) and deduplicated the `Wave 1..8 -> ReturnToLobby` match leak soak so it executes strictly once per Chaos run inside `ZombiesAndWaves` (`LeakedMeshes == 0`, `LeakedPortals == 0`, `FinalMeshDelta == 0`).
+   - `unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` & `unity/Assets/_Project/Editor/ChaosAuditRunner.cs`: added always-on passive outcome referees (`EvaluatePassiveSoloOutcomeReferees` + `VerifyCanonicalFiveHumanoidZombiePrefabs` + `RunUnifiedSoloFullMatchJourneyHeadless`) enforcing eye-facing world/wrist UI (`Dot > 0`), `0` `World3DPushButton` text overflow, dorsal upper-hemisphere wrist hover, `(0,0,0,0)` passthrough camera alpha, `0%` Lobby darkness leak (`CurrentDimmingAlpha == 0f` and `_GlobalBlackoutDim01 == 0f`), World-Zero `roomOriginRoot` (`(0,0,0)` / `Quaternion.identity`), `<= 1` permanent personal tool per `(clientId, slot)`, and `5/5` Humanoid zombie rigs.
+2. **Unity `BarricadeGameQuest/5. QA and Testing` Menu Decluttered to 5 Top-Level Rows:**
+   - Preserved `100%` of C# class names and static method names across `unity/Assets/_Project/Editor/*.cs` while re-prefixing `156` historical menu items under `BarricadeGameQuest/5. QA and Testing/Legacy Archive/...`, leaving strictly `5` top-level rows:
+     1. `BarricadeGameQuest/5. QA and Testing/1. Run Solo MR & Full-Wave Journey (Direct3D12)`
+     2. `BarricadeGameQuest/5. QA and Testing/2. Run Adversarial Co-Op & Space Suite (Direct3D12)`
+     3. `BarricadeGameQuest/5. QA and Testing/3. Watch Unified Chaos Journey Live in Play Mode`
+     4. `BarricadeGameQuest/5. QA and Testing/4. Run Pre-Build Serialization & Humanoid Guard (MT-110)`
+     5. `BarricadeGameQuest/5. QA and Testing/Legacy Archive`
 
-## BL-300 QA Gate & Binary APK Audit Results
-1. `RunBL296ChaosGameplayBlindspotsAndUXBatch` (Direct3D12): **PASS (`findings = 0`, `ExitCode = 0`)**
-2. `RunBL297ChaosPlayspaceAndNetworkBatch` (Direct3D12): **PASS (`findings = 0`, `ExitCode = 0`)**
-3. `RunQAGateMT178` (Direct3D12 Premultiplied Passthrough Alpha): **PASS (`2/2`, `ExitCode = 0`)**
-4. `RunQAGateMT110` (Direct3D12 Level-0 Serialization & 5/5 Humanoid Zombies): **PASS (`5/5`, `ExitCode = 0`)**
-5. `scripts/verify-dashboard.ps1`: **PASS (`5/5`, `appVersion = 0.9.300`)**
-6. `builds/BoardToDeathMR.apk` Binary Manifest & Config Audit:
-   - `package = com.dyip16.boardtodeathmr`, `versionName = 0.9.300`, `versionCode = 300`, `minSdkVersion = 32`, `compileSdkVersion = 36`
-   - `com.oculus.feature.PASSTHROUGH` (`required = true`), `com.oculus.feature.BOUNDARYLESS_APP` (`required = true`), `com.oculus.permission.USE_SCENE`, `android.hardware.vr.headtracking` (`required = true`)
-   - ARM64 IL2CPP Release + OptimizeSize (`lib/arm64-v8a/libil2cpp.so`), Vulkan-only, `OculusQuestFeature = 0`, `stripEngineCode = false`, `MainGameplay.unity` sole enabled build scene
-   - Size: `148,721,342` bytes (`141.83 MiB`) | SHA-256: `AE7D21FB40707BBB64EDB27B021C5B61999240B9B9B9E8C74FEF4560CF12BC3D` | `0` `adb install` / `deploy-quests.ps1` calls (ready for manual Dashboard sideloading).
+## BL-301 QA Gate Results
+1. `ChaosAuditRunner.RunUnifiedSoloFullMatchJourneyHeadless` (Direct3D12, no `-nographics`): **PASS (`Findings = 0`, `8/8` `1920x1080` hero PNGs, `ExitCode = 0`)**
+2. `ChaosAuditRunner.RunHeadlessChaosFromConfig` (Direct3D12 16s 8-category config, no `-nographics`): **PASS (`Findings = 0`, `8/8` `1920x1080` hero PNGs, `ExitCode = 0`)**
+3. `MT110QuestLevel0SerializationQAVerification.RunQAGateMT110`: **PASS (`5/5`, `ExitCode = 0`)**
+4. `scripts/verify-dashboard.ps1`: **PASS (`5/5`, `appVersion = 0.9.301`)**

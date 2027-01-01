@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `869c987d674b422ab20e4ed5ffcf07e89040696f`
-> - **Generated Timestamp:** `2027-01-01T15:48:48-05:00`
+> - **Parent Private Commit:** `2f1be236b2ae84078e02caa5209af807436ead95`
+> - **Generated Timestamp:** `2027-01-01T16:15:29-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -316,7 +316,7 @@ EditorBuildSettings:
 | `VFXAndEntityPoolManager` | `Core` | `FlammableSurface`, `RuntimeMaterialCache`, `ZTokenCoinDrop`, `ZombieBreachAndLimbAI`, `ZombieEyeGazeTracker`, `ZombieHitZone`, `ZombiePhysicalHitController`, `ZombiePortalTraversal` | `DualModeVFXManager`, `FlammableSurface`, `FurnitureDropCrate`, `GameServiceRegistry`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `PinataHallucinationManager`, `QuestPerformanceProfilerHUD.FlightRecorder`, `SessionLaunchGateController`, `SharedZTokenDistributor`, `StaticRegistryResetter`, `WoodDamageCrackVisualizer`, `ZTokenCoinDrop`, `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-16`, `MT-22`, `MT-122`, `MT-182`, `Hardening-PQAV` |
 | `ArcadeLeaderboardManager` | `Gameplay` | `PlayerProfilePersistence`, `WaveManager` | `GameOverLeaderboardUI`, `GameServiceRegistry`, `LobbyDoorLeaderboardStation`, `LobbyInteractivePanelsController`, `ModularBreakableFurniture`, `SessionLaunchGateController`, `VRHandGrabber`, `VRWeaponInstance`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder` | `DiskOrPrefsIO` | `MT-89`, `MT-125`, `MT-163`, `MT-213`, `MT-223`, `Hardening-DQAV` |
 | `BarricadeGapAnalyzer` | `Gameplay` | `BreakablePart`, `ModularBreakableFurniture`, `NailableObject`, `PortalEntryAnchor` | `MRRoomBoundaryMeshBuilder`, `MainGameplayMatchController`, `PassthroughAndDepthBootstrap`, `PortalEntryAnchor`, `RoomPortalManager`, `ZombieBreachAndLimbAI`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios`, `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers` | `Batch-3` |
-| `BonusObjectiveManager` | `Gameplay` | `AudioOcclusionProbe`, `BGMusicManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `DualModeVFXManager`, `InteractiveStationReactiveAnimator`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PopUpShopEconomy`, `PortalEntryAnchor`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `VIPRadioPlaybackAnimator`, `VRHandGrabber`, `VRHapticsManager`, `VRWeaponInstance`, `WaveManager`, `World3DPushButton` | `GameServiceRegistry`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.WaveEntrywayRamp`, `PassthroughAndDepthBootstrap`, `SessionLaunchGateController`, `ZombieBreachAndLimbAI`; Builders: `ChaosGameplayBlindspotsAndUXScenarios`, `MainGameplaySceneBuilder` | `RenderSettingsGlobal`, `ShaderGlobals`, `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-18`, `MT-110`, `MT-192`, `Batch-1`, `Hardening-DQAV` |
+| `BonusObjectiveManager` | `Gameplay` | `AudioOcclusionProbe`, `BGMusicManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `DualModeVFXManager`, `InteractiveStationReactiveAnimator`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PopUpShopEconomy`, `PortalEntryAnchor`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `VIPRadioPlaybackAnimator`, `VRHandGrabber`, `VRHapticsManager`, `VRWeaponInstance`, `WaveManager`, `World3DPushButton` | `ChaosArtifactWatchdog`, `GameServiceRegistry`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.WaveEntrywayRamp`, `PassthroughAndDepthBootstrap`, `SessionLaunchGateController`, `ZombieBreachAndLimbAI`; Builders: `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `MainGameplaySceneBuilder` | `RenderSettingsGlobal`, `ShaderGlobals`, `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-18`, `MT-110`, `MT-192`, `Batch-1`, `Hardening-DQAV` |
 | `BreakablePart` | `Gameplay` | `ModularBreakableFurniture`, `NailableObject`, `WoodDamageCrackVisualizer` | `BarricadeGapAnalyzer`, `DesktopFpsSimulator`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `SurfaceDecalManager`, `VRHandGrabber`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePortalTraversal`; Builders: `BreakableFurniturePrefabBuilder` | _(local)_ | `MT-43`, `MT-44`, `MT-59`, `MT-220` |
 | `DualModeVFXManager` | `Gameplay` | `RuntimeMaterialCache`, `VFXAndEntityPoolManager`, `WaveManager` | `BonusObjectiveManager`, `FireExtinguisherTool`, `GameServiceRegistry`, `LobbyFloatingPodManager`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `PinataHallucinationManager`, `QuestPerformanceProfilerHUD`, `QuestPerformanceProfilerHUD.FlightRecorder`, `VRWeaponInstance`, `VRWeaponRecoilSpring`, `WoodDamageCrackVisualizer`, `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController`; Builders: `ChaosGameplayBlindspotsAndUXScenarios`, `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | _(local)_ | `MT-22`, `MT-122` |
 | `FireExtinguisherTool` | `Gameplay` | `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `FlammableSurface`, `PinataHallucinationManager`, `PlayerFireStatus`, `RuntimeMaterialCache`, `SurfaceDecalManager`, `VRHapticsManager`, `WeaponDefinitionSO` | `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`, `MRDevRangeTarget`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `MainGameplayMatchController.WaveEntrywayRamp`, `VRHandGrabber`, `VRWeaponInstance`; Builders: `ChaosGameplayBlindspotsAndUXScenarios`, `WeaponPrefabBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-23`, `MT-143`, `MT-181`, `MT-196`, `Hardening-CQAV` |
@@ -327,7 +327,7 @@ EditorBuildSettings:
 | `LobbyDoorLeaderboardStation` | `Gameplay` | `ArcadeLeaderboardManager`, `DarkOakPlankFrameBuilder`, `Fredoka3DMeshText`, `RuntimeMaterialCache` | `LobbyInteractivePanelsController`; Builders: `MainGameplaySceneBuilder` | _(local)_ | `MT-59`, `MT-89`, `MT-226` |
 | `LobbyFloatingPodManager` | `Gameplay` | `BGMusicManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `DualModeVFXManager`, `LanDiscoveryService`, `LobbyHubManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `LobbySettingsPopupMenu`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRPortalFrameMaterialCatalog`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRHandGrabber`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `WaveManager`, `World3DPushButton`, `ZTokenStoreController` | `DualModeNetworkManager`, `LobbyFloorTransition`, `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `SessionLaunchGateController.UnalignedJoinerHud`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-21`, `MT-35`, `MT-38`, `MT-59`, `MT-63`, `MT-67`, `MT-68`, `MT-69`, `MT-88`, `MT-120`, `MT-123`, `MT-125`, `MT-133`, `MT-142`, `MT-152`, `MT-157`, `MT-162`, `MT-163`, `MT-165`, `MT-166`, `MT-167`, `MT-190`, `MT-193`, `MT-197`, `MT-198`, `MT-202`, `MT-203`, `MT-207`, `MT-208`, `MT-213`, `MT-220`, `MT-223`, `MT-224`, `MT-226`, `MT-234`, `MT-235`, `Batch-3`, `Hardening-AQAV`, `Hardening-DQAV`, `TitleCardAndRebrandQA` |
 | `LobbyFloorTransition` | `Gameplay` | `ComicAudioManager`, `LobbyExteriorZombieWanderer`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRNativeSpaceSetupController`, `PlayspaceModeManager`, `WaveManager` | `LobbyHubManager`, `SessionLaunchGateController`; Builders: `MainGameplaySceneBuilder` | _(local)_ | `MT-162`, `Hardening-EQAV` |
-| `LobbyHubManager` | `Gameplay` | `BGMusicManager`, `LobbyFloorTransition`, `MRPortalFrameMaterialCatalog`, `MRRoomLayoutNetworkSync`, `RoomPortalManager`, `WaveManager` | `BonusObjectiveManager`, `DualModeNetworkManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyInteractivePanelsController`, `LobbySettingsPopupMenu`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `PlayerHealthAndRevive`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `WaveManager`, `ZombieBreachAndLimbAI`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder` | `ShaderGlobals` | `MT-59`, `MT-67`, `MT-123`, `MT-125`, `MT-163`, `MT-165`, `MT-166`, `MT-193`, `MT-197`, `MT-198`, `MT-207`, `MT-213`, `MT-220`, `MT-223`, `Batch-3`, `Hardening-AQAV`, `Hardening-DQAV`, `Hardening-GQAV`, `TitleCardAndRebrandQA` |
+| `LobbyHubManager` | `Gameplay` | `BGMusicManager`, `LobbyFloorTransition`, `MRPortalFrameMaterialCatalog`, `MRRoomLayoutNetworkSync`, `RoomPortalManager`, `WaveManager` | `BonusObjectiveManager`, `ChaosArtifactWatchdog`, `DualModeNetworkManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyInteractivePanelsController`, `LobbySettingsPopupMenu`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `PlayerHealthAndRevive`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `WaveManager`, `ZombieBreachAndLimbAI`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder` | `ShaderGlobals` | `MT-59`, `MT-67`, `MT-123`, `MT-125`, `MT-163`, `MT-165`, `MT-166`, `MT-193`, `MT-197`, `MT-198`, `MT-207`, `MT-213`, `MT-220`, `MT-223`, `Batch-3`, `Hardening-AQAV`, `Hardening-DQAV`, `Hardening-GQAV`, `TitleCardAndRebrandQA` |
 | `LobbyInteractivePanelsController` | `Gameplay` | `ArcadeLeaderboardManager`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DevRoomVRPointerInteractor`, `DevRoomWorldButton`, `DualModeNetworkManager`, `GameTunablesConfig`, `HeadClipFadeBlocker`, `LobbyDoorLeaderboardStation`, `LobbyFloatingPodManager`, `LobbyHubManager`, `LobbyMirrorCalibrationStation`, `LobbySettingsPopupMenu`, `PlayerHealthAndRevive`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `RuntimeMaterialCache`, `VRDevRoomTeleporter`, `VRHandGrabber`, `VRLeftHandHealthRingHUD`, `VRStereoScreenOverlay`, `VRWaistToolbeltHolsterSystem`, `WaveManager`, `World3DPushButton`, `XRFloorHeightGuard`, `ZTokenStoreController` | `LobbyFloatingPodManager`, `MainGameplayMatchController`; Builders: `MainGameplaySceneBuilder` | `XROrigin` | `MT-35`, `MT-59`, `MT-63`, `MT-163`, `MT-166`, `MT-184`, `MT-210`, `MT-226` |
 | `LobbySettingsPopupMenu` | `Gameplay` | `AntiNauseaSpectatorCamera`, `GameTunablesConfig`, `LobbyHubManager`, `PlayerProfilePersistence`, `SpatialAlignmentManager`, `SurfaceDecalManager`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem` | `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `SessionLaunchGateController.InGameQuickMenu`; Builders: `MainGameplaySceneBuilder` | _(local)_ | `MT-120`, `MT-123`, `MT-226`, `Batch-2` |
 | `LoosePartCapManager` | `Gameplay` | `NailableObject`, `RuntimeMaterialCache` | `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `ModularBreakableFurniture`, `StaticRegistryResetter`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner` | `NGONetworkLifecycle` | `MT-43`, `MT-44`, `MT-155`, `Hardening-CQAV`, `Hardening-GQAV` |
@@ -347,7 +347,7 @@ EditorBuildSettings:
 | `PlayerFireStatus` | `Gameplay` | `ComicAudioManager`, `PlayerHealthAndRevive`, `VRStereoScreenOverlay` | `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `FireExtinguisherTool`, `FlammableSurface`, `StaticRegistryResetter`; Builders: `ChaosGameplayBlindspotsAndUXScenarios`, `MainGameplaySceneBuilder`, `XROriginSceneHelper` | _(local)_ | `Hardening-BQAV` |
 | `PlayerHealthAndRevive` | `Gameplay` | `CoLocatedPlayerRig`, `ComicAudioManager`, `LobbyHubManager`, `MatchPlayerStatsTracker`, `PopUpShopEconomy`, `RuntimeMaterialCache`, `VRHapticsManager`, `VRStereoScreenOverlay`, `WaveManager` | `CoLocatedPlayerRig`, `LobbyInteractivePanelsController`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `PlayerFireStatus`, `SurfaceDecalManager`, `VRLeftHandHealthRingHUD`, `ZombieBreachAndLimbAI`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios`, `MainGameplaySceneBuilder`, `XROriginSceneHelper` | `PointerBeam(LineRenderer)`, `NGONetworkLifecycle` | `MT-14`, `MT-23`, `MT-92`, `MT-124`, `MT-156`, `MT-180`, `MT-182`, `MT-234`, `Batch-1`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-GQAV` |
 | `PlayerProfilePersistence` | `Gameplay` | `MatchPlayerStatsTracker` | `ArcadeLeaderboardManager`, `CoLocatedPlayerRig`, `DevRoomFloatingPanel`, `DevRoomPlayerCosmeticRig`, `DevRoomUsableShopStation`, `DualModeNetworkManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `LobbySettingsPopupMenu`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `MatchPlayerStatsTracker`, `PerPlayerPopUpShopStation`, `PopUpShopEconomy`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `SharedZTokenDistributor`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `ZTokenStoreController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | _(local)_ | `MT-21`, `MT-85`, `MT-124`, `MT-125`, `MT-163`, `MT-185`, `MT-213`, `MT-223`, `MT-235`, `Batch-2`, `Hardening-DQAV` |
-| `PlayerToolbeltAndWeaponController` | `Gameplay` | _(leaf)_ | `DesktopFpsSimulator`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `WeaponDefinitionSO`; Builders: `ChaosGameplayBlindspotsAndUXScenarios`, `WeaponDefinitionAssetGenerator` | _(local)_ | `MT-207` |
+| `PlayerToolbeltAndWeaponController` | `Gameplay` | _(leaf)_ | `ChaosArtifactWatchdog`, `DesktopFpsSimulator`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `WeaponDefinitionSO`; Builders: `ChaosGameplayBlindspotsAndUXScenarios`, `WeaponDefinitionAssetGenerator` | _(local)_ | `MT-207` |
 | `PopUpShopEconomy` | `Gameplay` | `CoLocatedPlayerRig`, `ComicAudioManager`, `MatchPlayerStatsTracker`, `PlayerProfilePersistence`, `WaveManager` | `BonusObjectiveManager`, `CoLocatedPlayerRig`, `DevRoomFloatingPanel`, `DevRoomUsableShopStation`, `DualModeNetworkManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MatchPlayerStatsTracker`, `PerPlayerPopUpShopStation`, `PlayerHealthAndRevive`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `SessionLaunchGateController`, `SharedZTokenDistributor`, `VRWaistToolbeltHolsterSystem`, `ZombiePhysicalHitController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosPlayspaceAndNetworkScenarios`, `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-17`, `MT-18`, `MT-21`, `MT-85`, `MT-92`, `MT-123`, `MT-124`, `MT-125`, `MT-184`, `MT-185`, `Batch-2`, `Hardening-BQAV` |
 | `RandomizedZombieCosmetics` | `Gameplay` | `AccessibilitySettingsManager` | _(root/entry)_; Builders: `StylizedZombiePrefabRebuilder` | _(local)_ | _(indirect/Chaos)_ |
 | `SessionLaunchGateController` | `Gameplay` | `ArcadeLeaderboardManager`, `BonusObjectiveManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `EnvironmentAcousticsController`, `Fredoka3DMeshText`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHapticsManager`, `VRWaistToolbeltHolsterSystem`, `World3DPushButton` | `BonusObjectiveManager`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `PassthroughAndDepthBootstrap`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `SessionLaunchGateController.InGameQuickMenu`, `SessionLaunchGateController.UnalignedJoinerHud`; Builders: `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios` | `XROrigin`, `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `ShaderGlobals`, `NGONetworkLifecycle` | `MT-59`, `MT-63`, `MT-125`, `MT-130`, `MT-142`, `MT-144`, `MT-160`, `MT-162`, `MT-166`, `MT-198`, `MT-202`, `MT-223`, `MT-235`, `Batch-3`, `Hardening-DQAV`, `TitleCardAndRebrandQA` |
@@ -357,8 +357,8 @@ EditorBuildSettings:
 | `SurfaceDecalManager` | `Gameplay` | `BreakablePart`, `CoLocatedPlayerRig`, `LobbyExteriorZombieWanderer`, `ModularBreakableFurniture`, `NailableObject`, `PlayerHealthAndRevive`, `PortalEntryAnchor`, `RoomPortalManager`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `ZombieHitZone`, `ZombiePhysicalHitController` | `DesktopFpsSimulator`, `FireExtinguisherTool`, `FlammableSurface`, `GameServiceRegistry`, `LobbySettingsPopupMenu`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `NailableObject`, `VRWeaponInstance`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator` | `XROrigin`, `PhysicsQueriesOrLayers`, `DiskOrPrefsIO` | `MT-44`, `MT-107`, `MT-155`, `MT-205` |
 | `TitleCardIdleAnimator` | `Gameplay` | _(leaf)_ | _(root/entry)_; Builders: `TitleCardPrefabBuilder` | _(local)_ | `MT-67`, `MT-197`, `TitleCardAndRebrandQA` |
 | `VirtualFurnitureSpawner` | `Gameplay` | `CoLocatedPlayerRig`, `FlammableSurface`, `MRPlayspaceStationPlanner`, `MRPortalFrameMaterialCatalog`, `MRRoomBoundaryMeshBuilder`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailableObject`, `PortalEntryAnchor`, `RoomProfilePersistence`, `RuntimeMaterialCache` | `GameOverLeaderboardUI`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`; Builders: `MainGameplaySceneBuilder` | `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-56`, `MT-58`, `MT-59`, `MT-97`, `MT-165`, `Batch-1` |
-| `WaveManager` | `Gameplay` | `BGMusicManager`, `ComicAudioManager`, `GameOverLeaderboardUI`, `LobbyHubManager`, `MRPortalFrameMaterialCatalog`, `MatchPlayerStatsTracker` | `ArcadeLeaderboardManager`, `BGMusicManager`, `BonusObjectiveManager`, `CoLocatedPlayerRig`, `DevRoomVRPointerInteractor`, `DualModeNetworkManager`, `DualModeVFXManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MainGameplayMatchController.WaveEntrywayRamp`, `MatchPlayerStatsTracker`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `PlayerHealthAndRevive`, `PopUpShopEconomy`, `QuestPerformanceProfilerHUD`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `QuestPerformanceProfilerHUD.FlightRecorder`, `RoomPortalManager`, `SessionLaunchGateController.InGameQuickMenu`, `SharedZTokenDistributor`, `VRHandGrabber`, `VRWeaponInstance`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-16`, `MT-17`, `MT-18`, `MT-22`, `MT-63`, `MT-123`, `MT-125`, `MT-149`, `MT-154`, `MT-155`, `MT-162`, `MT-165`, `MT-166`, `MT-184`, `MT-185`, `MT-205`, `MT-207`, `MT-224`, `MT-227`, `MT-234`, `MT-235`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
-| `VRHolsterableItem` | `Gameplay` | `MultiHandPhysicsGrab`, `PlayerToolbeltAndWeaponController`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WeaponDefinitionSO` | `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `PerPlayerPopUpShopStation`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder` | `NGONetworkLifecycle` | `MT-17`, `MT-23`, `MT-43`, `MT-54`, `MT-59`, `MT-64`, `MT-154`, `MT-185`, `MT-196`, `MT-207`, `MT-227`, `MT-235`, `Hardening-BQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
+| `WaveManager` | `Gameplay` | `BGMusicManager`, `ComicAudioManager`, `GameOverLeaderboardUI`, `LobbyHubManager`, `MRPortalFrameMaterialCatalog`, `MatchPlayerStatsTracker` | `ArcadeLeaderboardManager`, `BGMusicManager`, `BonusObjectiveManager`, `ChaosArtifactWatchdog`, `CoLocatedPlayerRig`, `DevRoomVRPointerInteractor`, `DualModeNetworkManager`, `DualModeVFXManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MainGameplayMatchController.WaveEntrywayRamp`, `MatchPlayerStatsTracker`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `PlayerHealthAndRevive`, `PopUpShopEconomy`, `QuestPerformanceProfilerHUD`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `QuestPerformanceProfilerHUD.FlightRecorder`, `RoomPortalManager`, `SessionLaunchGateController.InGameQuickMenu`, `SharedZTokenDistributor`, `VRHandGrabber`, `VRWeaponInstance`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-16`, `MT-17`, `MT-18`, `MT-22`, `MT-63`, `MT-123`, `MT-125`, `MT-149`, `MT-154`, `MT-155`, `MT-162`, `MT-165`, `MT-166`, `MT-184`, `MT-185`, `MT-205`, `MT-207`, `MT-224`, `MT-227`, `MT-234`, `MT-235`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
+| `VRHolsterableItem` | `Gameplay` | `MultiHandPhysicsGrab`, `PlayerToolbeltAndWeaponController`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WeaponDefinitionSO` | `ChaosArtifactWatchdog`, `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `PerPlayerPopUpShopStation`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder` | `NGONetworkLifecycle` | `MT-17`, `MT-23`, `MT-43`, `MT-54`, `MT-59`, `MT-64`, `MT-154`, `MT-185`, `MT-196`, `MT-207`, `MT-227`, `MT-235`, `Hardening-BQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `VRWeaponInstance` | `Gameplay` | `ArcadeLeaderboardManager`, `BreakablePart`, `CoLocatedPlayerRig`, `ComicAudioManager`, `DualModeVFXManager`, `FireExtinguisherTool`, `FlammableSurface`, `GameTunablesConfig`, `MRDevRangeTarget`, `ModularBreakableFurniture`, `NailVisualPool`, `NailableObject`, `PinataHallucinationManager`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `SurfaceDecalManager`, `VRHandGrabber`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponRecoilSpring`, `WaveManager`, `WeaponDefinitionSO`, `ZombieHitZone`, `ZombiePhysicalHitController` | `BonusObjectiveManager`, `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomFloatingPanel`, `DevRoomUsableAssetFactory`, `DevRoomUsableShopStation`, `MRDevRangeTarget`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `MultiHandPhysicsGrab`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `QuestPerformanceProfilerHUD.FlightRecorder`, `VRHandGrabber`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePortalTraversal`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder` | `PointerBeam(LineRenderer)`, `ShaderGlobals`, `PhysicsQueriesOrLayers`, `NGONetworkLifecycle` | `MT-17`, `MT-23`, `MT-43`, `MT-54`, `MT-123`, `MT-128`, `MT-154`, `MT-155`, `MT-176`, `MT-181`, `MT-182`, `MT-187`, `MT-188`, `MT-196`, `MT-205`, `MT-227`, `MT-230`, `MT-231`, `MT-235`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `WeaponDefinitionSO` | `Gameplay` | `PlayerToolbeltAndWeaponController`, `RuntimeMaterialCache`, `SurfaceDecalManager`, `VRHapticsManager` | `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`, `DevRoomUsableProp`, `FireExtinguisherTool`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `PerPlayerPopUpShopStation`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `VRHandGrabber`, `VRHandPoseBlender`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponInstance`, `VRWeaponRecoilSpring`, `ZombieHitZone`, `ZombiePhysicalHitController`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder`, `StylizedZombiePrefabRebuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder` | _(local)_ | `MT-17`, `MT-36`, `MT-49`, `MT-59`, `MT-64`, `MT-123`, `MT-128`, `MT-130`, `MT-154`, `MT-162`, `MT-166`, `MT-176`, `MT-181`, `MT-182`, `MT-186`, `MT-187`, `MT-188`, `MT-191`, `MT-205`, `MT-212`, `MT-214`, `MT-227`, `MT-230`, `MT-231`, `MT-235`, `Hardening-EQAV`, `Hardening-GQAV`, `Hardening-PQAV` |
 | `WoodDamageCrackVisualizer` | `Gameplay` | `ComicAudioManager`, `DualModeVFXManager`, `NailableObject`, `RuntimeMaterialCache`, `VFXAndEntityPoolManager` | `BreakablePart`, `MainGameplayMatchController`, `ModularBreakableFurniture`, `NailableObject`; Builders: `WeaponPrefabBuilder` | _(local)_ | `MT-44`, `MT-186`, `Batch-1`, `Hardening-BQAV`, `Hardening-FQAV`, `Hardening-PQAV` |
@@ -367,7 +367,7 @@ EditorBuildSettings:
 | `DualModeNetworkManager` | `Networking` | `ComicAudioManager`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `MRRoomLayoutNetworkSync`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `SpatialAlignmentManager`, `WaveManager` | `BonusObjectiveManager`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `MainGameplayMatchController`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`; Builders: `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle`, `DiskOrPrefsIO` | `MT-85`, `MT-120`, `MT-160`, `MT-213`, `MT-223`, `Batch-2`, `Batch-3`, `Hardening-AQAV`, `Hardening-DQAV` |
 | `LanDiscoveryService` | `Networking` | `DualModeNetworkManager` | `DualModeNetworkManager`, `LobbyFloatingPodManager`, `MainGameplayMatchController.MRDevRoom`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `SessionLaunchGateController.UnalignedJoinerHud`; Builders: `ChaosGameplayBlindspotsAndUXScenarios`, `MainGameplaySceneBuilder` | _(local)_ | `MT-213`, `MT-223`, `Batch-3`, `Hardening-DQAV` |
 | `MRRoomLayoutNetworkSync` | `Networking` | `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DevRoomVRPointerInteractor`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRHandGrabber`, `VRHapticsManager`, `WaveManager` | `BonusObjectiveManager`, `DualModeNetworkManager`, `EnvironmentAcousticsController`, `GameOverLeaderboardUI`, `LobbyFloatingPodManager`, `LobbyHubManager`, `LobbyMirrorCalibrationStation`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `MainGameplayMatchController.WaveEntrywayRamp`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `SessionLaunchGateController.UnalignedJoinerHud`, `SpatialAlignmentManager`; Builders: `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-141`, `MT-142`, `MT-145`, `MT-152`, `MT-153`, `MT-160`, `MT-165`, `MT-166`, `MT-192`, `MT-200`, `MT-202`, `MT-204`, `MT-207`, `MT-210`, `MT-213`, `MT-221`, `MT-223`, `MT-224`, `MT-226`, `MT-227`, `Batch-3`, `Hardening-AQAV` |
-| `ChaosArtifactWatchdog` | `Testing` | `ChaosAuditContracts`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `WindowSafetyZone` | _(root/entry)_ | `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `PhysicsQueriesOrLayers` | _(indirect/Chaos)_ |
+| `ChaosArtifactWatchdog` | `Testing` | `BonusObjectiveManager`, `ChaosAuditContracts`, `LobbyHubManager`, `PassthroughAndDepthBootstrap`, `PlayerToolbeltAndWeaponController`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `VRHolsterableItem`, `WaveManager`, `WindowSafetyZone`, `World3DPushButton` | _(root/entry)_ | `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `PhysicsQueriesOrLayers` | _(indirect/Chaos)_ |
 | `ChaosArtifactWatchdog.DiagnosticsAndVault` | `Testing` | `ChaosAuditContracts`, `ZombieHitZone`, `ZombiePhysicalHitController` | _(root/entry)_ | `PhysicsQueriesOrLayers` | _(indirect/Chaos)_ |
 | `ChaosArtifactWatchdog.ZombieKinematics` | `Testing` | `ZombieBreachAndLimbAI`, `ZombiePhysicalHitController`, `ZombiePortalTraversal` | _(root/entry)_ | _(local)_ | _(indirect/Chaos)_ |
 | `ChaosAuditContracts` | `Testing` | _(leaf)_ | `ChaosArtifactWatchdog`, `ChaosArtifactWatchdog.DiagnosticsAndVault`, `ChaosLivePlayModeDriver`; Builders: `ChaosCatalogExporter`, `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `StylizedZombiePrefabRebuilder.ZombieMoCapAndLobby` | _(local)_ | `MT-138`, `MT-139`, `MT-144`, `MT-220`, `MT-221`, `MT-226`, `MT-230`, `MT-233`, `MT-234`, `ChaosSuite(MT-139)` |
@@ -400,7 +400,7 @@ EditorBuildSettings:
 | `MRRoomBoundaryMeshBuilder.BreachCutouts` | `XR` | `MRRoomBoundaryMeshBuilder`, `PassthroughAndDepthBootstrap`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache` | _(root/entry)_ | _(local)_ | _(indirect/Chaos)_ |
 | `MRRoomBoundaryMeshBuilder` | `XR` | `BarricadeGapAnalyzer`, `EnvironmentAcousticsController`, `LobbyExteriorZombieWanderer`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `PortalArchitecturalFrameBuilder`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `WaveManager`, `WindowSafetyZone` | `BonusObjectiveManager`, `GameOverLeaderboardUI`, `MRRoomBoundaryMeshBuilder.BreachCutouts`, `MRRoomBoundaryMeshBuilder.NavMesh`, `MainGameplayMatchController`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `VRDevRoomTeleporter`, `VirtualFurnitureSpawner`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation` | `DiskOrPrefsIO` | `MT-33`, `MT-56`, `MT-58`, `MT-59`, `MT-97`, `MT-165`, `MT-207`, `Hardening-HQAV` |
 | `MRRoomBoundaryMeshBuilder.NavMesh` | `XR` | `MRRoomBoundaryMeshBuilder`, `PortalEntryAnchor`, `RoomProfilePersistence`, `RuntimeMaterialCache` | _(root/entry)_ | _(local)_ | _(indirect/Chaos)_ |
-| `PassthroughAndDepthBootstrap` | `XR` | `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `PlayspaceModeManager`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRWeaponInstance`, `WaveManager` | `BonusObjectiveManager`, `DesktopFpsSimulator`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomBoundaryMeshBuilder.BreachCutouts`, `MRRoomLayoutNetworkSync`, `PerPlayerPopUpShopStation`, `PlayspaceModeManager`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `QuestPerformanceProfilerHUD.FlightRecorder`, `RoomPortalManager`, `RoomProfilePersistence`, `SessionLaunchGateController`, `SessionLaunchGateController.UnalignedJoinerHud`, `SpatialAlignmentManager`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder` | `XROrigin`, `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `NGONetworkLifecycle`, `ARFoundationSubsystems` | `MT-59`, `MT-66`, `MT-67`, `MT-69`, `MT-88`, `MT-132`, `MT-133`, `MT-134`, `MT-140`, `MT-143`, `MT-145`, `MT-146`, `MT-147`, `MT-152`, `MT-153`, `MT-157`, `MT-160`, `MT-161`, `MT-163`, `MT-166`, `MT-174`, `MT-179`, `MT-184`, `MT-191`, `MT-192`, `MT-193`, `MT-197`, `MT-198`, `MT-200`, `MT-202`, `MT-207`, `MT-210`, `MT-213`, `MT-220`, `MT-221`, `MT-223`, `MT-224`, `MT-226`, `MT-234`, `MT-235`, `Batch-2`, `Batch-3`, `Hardening-AQAV`, `TitleCardAndRebrandQA` |
+| `PassthroughAndDepthBootstrap` | `XR` | `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `PlayspaceModeManager`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRWeaponInstance`, `WaveManager` | `BonusObjectiveManager`, `ChaosArtifactWatchdog`, `DesktopFpsSimulator`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomBoundaryMeshBuilder.BreachCutouts`, `MRRoomLayoutNetworkSync`, `PerPlayerPopUpShopStation`, `PlayspaceModeManager`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `QuestPerformanceProfilerHUD.FlightRecorder`, `RoomPortalManager`, `RoomProfilePersistence`, `SessionLaunchGateController`, `SessionLaunchGateController.UnalignedJoinerHud`, `SpatialAlignmentManager`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder` | `XROrigin`, `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `NGONetworkLifecycle`, `ARFoundationSubsystems` | `MT-59`, `MT-66`, `MT-67`, `MT-69`, `MT-88`, `MT-132`, `MT-133`, `MT-134`, `MT-140`, `MT-143`, `MT-145`, `MT-146`, `MT-147`, `MT-152`, `MT-153`, `MT-157`, `MT-160`, `MT-161`, `MT-163`, `MT-166`, `MT-174`, `MT-179`, `MT-184`, `MT-191`, `MT-192`, `MT-193`, `MT-197`, `MT-198`, `MT-200`, `MT-202`, `MT-207`, `MT-210`, `MT-213`, `MT-220`, `MT-221`, `MT-223`, `MT-224`, `MT-226`, `MT-234`, `MT-235`, `Batch-2`, `Batch-3`, `Hardening-AQAV`, `TitleCardAndRebrandQA` |
 | `PlayspaceModeManager` | `XR` | `PassthroughAndDepthBootstrap`, `WindowSafetyZone` | `CoLocatedPlayerRig`, `DualModeNetworkManager`, `EditorMRPlaytestSimulator`, `EnvironmentAcousticsController`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyInteractivePanelsController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRDevRoomTeleporter`, `WindowSafetyZone`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder` | _(local)_ | `MT-17`, `MT-19`, `MT-32`, `MT-58`, `MT-59`, `MT-63`, `MT-65`, `MT-66`, `MT-67`, `MT-69`, `MT-73`, `MT-88`, `MT-97`, `MT-118`, `MT-120`, `MT-123`, `MT-125`, `MT-132`, `MT-133`, `MT-140`, `MT-142`, `MT-152`, `MT-153`, `MT-157`, `MT-160`, `MT-163`, `MT-165`, `MT-166`, `MT-179`, `MT-184`, `MT-197`, `MT-198`, `MT-202`, `MT-207`, `MT-213`, `MT-220`, `MT-223`, `MT-224`, `MT-234`, `MT-235`, `Batch-2`, `Batch-3`, `Hardening-AQAV`, `Hardening-DQAV`, `Hardening-PQAV`, `TitleCardAndRebrandQA` |
 | `PortalArchitecturalFrameBuilder` | `XR` | `MRPortalFrameMaterialCatalog`, `RoomPortalManager`, `RuntimeMaterialCache` | `ChaosArtifactWatchdog`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomBoundaryMeshBuilder.BreachCutouts`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.WaveEntrywayRamp`, `PortalEntryAnchor`, `RoomPortalManager`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario` | _(local)_ | `MT-23`, `MT-59`, `MT-157`, `MT-158`, `MT-164`, `MT-165`, `MT-174`, `MT-178`, `MT-179`, `MT-183`, `MT-197`, `MT-204`, `MT-210`, `MT-220`, `MT-224`, `MT-234` |
 | `RoomPortalManager` | `XR` | `BarricadeGapAnalyzer`, `ComicAudioManager`, `MRPortalFrameMaterialCatalog`, `PassthroughAndDepthBootstrap`, `PortalArchitecturalFrameBuilder`, `PortalEntryAnchor`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `WaveManager`, `WindowSafetyZone` | `ChaosArtifactWatchdog`, `GameOverLeaderboardUI`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomBoundaryMeshBuilder.BreachCutouts`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.WaveEntrywayRamp`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PortalArchitecturalFrameBuilder`, `PortalEntryAnchor`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `QuestPerformanceProfilerHUD.FlightRecorder`, `RoomProfilePersistence`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `SurfaceDecalManager`, `VRHandGrabber`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `DevRoomSceneBuilder`, `MainGameplaySceneBuilder` | `NGONetworkLifecycle` | `MT-52`, `MT-55`, `MT-56`, `MT-58`, `MT-59`, `MT-65`, `MT-73`, `MT-123`, `MT-133`, `MT-134`, `MT-143`, `MT-145`, `MT-146`, `MT-147`, `MT-152`, `MT-153`, `MT-157`, `MT-158`, `MT-160`, `MT-161`, `MT-163`, `MT-164`, `MT-165`, `MT-166`, `MT-174`, `MT-178`, `MT-179`, `MT-183`, `MT-184`, `MT-185`, `MT-192`, `MT-197`, `MT-200`, `MT-202`, `MT-204`, `MT-207`, `MT-210`, `MT-213`, `MT-220`, `MT-221`, `MT-223`, `MT-224`, `MT-226`, `MT-234`, `MT-235`, `Batch-3`, `Hardening-AQAV`, `Hardening-CQAV`, `Hardening-PQAV` |
@@ -417,7 +417,7 @@ EditorBuildSettings:
 | `VRWeaponGripProfile` | `XR` | `VRHandPoseBlender`, `VRWeaponInstance`, `WeaponDefinitionSO` | `MainGameplayMatchController.MRDevWristTablet`, `QuestPerformanceProfilerHUD.FlightRecorder`, `VRHandGrabber`, `VRHandPoseBlender`, `VRWeaponInstance`; Builders: `MainGameplaySceneBuilder` | `DiskOrPrefsIO` | _(indirect/Chaos)_ |
 | `VRWeaponRecoilSpring` | `XR` | `DualModeVFXManager`, `RuntimeMaterialCache`, `VRHandPoseBlender`, `WeaponDefinitionSO` | `StaticRegistryResetter`, `VRWeaponInstance`; Builders: `MainGameplaySceneBuilder`, `WeaponPrefabBuilder` | _(local)_ | `MT-186`, `MT-231`, `Hardening-PQAV` |
 | `WindowSafetyZone` | `XR` | `PlayspaceModeManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRHapticsManager` | `ChaosArtifactWatchdog`, `GameOverLeaderboardUI`, `MRRoomBoundaryMeshBuilder`, `PlayspaceModeManager`, `RoomPortalManager`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `DevRoomSceneBuilder` | _(local)_ | `MT-32`, `MT-59`, `MT-63`, `MT-65`, `MT-73`, `MT-123`, `MT-133`, `MT-166`, `MT-184`, `MT-220`, `MT-221`, `Batch-3`, `Hardening-AQAV` |
-| `World3DPushButton` | `XR` | `ComicAudioManager`, `DevRoomWorldButton`, `RuntimeMaterialCache`, `VRHandGrabber` | `BonusObjectiveManager`, `DevRoomVRPointerInteractor`, `DevRoomWorldButton`, `GameOverLeaderboardUI`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `MRNativeSpaceSetupController`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `SessionLaunchGateController.UnalignedJoinerHud`, `VIPRadioInteractiveTuner`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios` | _(local)_ | `MT-46`, `MT-47`, `MT-58`, `MT-59`, `MT-65`, `MT-88`, `MT-117`, `MT-120`, `MT-123`, `MT-125`, `MT-131`, `MT-133`, `MT-142`, `MT-149`, `MT-150`, `MT-152`, `MT-160`, `MT-165`, `MT-198`, `MT-213`, `Hardening-EQAV` |
+| `World3DPushButton` | `XR` | `ComicAudioManager`, `DevRoomWorldButton`, `RuntimeMaterialCache`, `VRHandGrabber` | `BonusObjectiveManager`, `ChaosArtifactWatchdog`, `DevRoomVRPointerInteractor`, `DevRoomWorldButton`, `GameOverLeaderboardUI`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `MRNativeSpaceSetupController`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `SessionLaunchGateController.UnalignedJoinerHud`, `VIPRadioInteractiveTuner`; Builders: `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios` | _(local)_ | `MT-46`, `MT-47`, `MT-58`, `MT-59`, `MT-65`, `MT-88`, `MT-117`, `MT-120`, `MT-123`, `MT-125`, `MT-131`, `MT-133`, `MT-142`, `MT-149`, `MT-150`, `MT-152`, `MT-160`, `MT-165`, `MT-198`, `MT-213`, `Hardening-EQAV` |
 | `XRFloorHeightGuard` | `XR` | `SpatialAlignmentManager` | `LobbyInteractivePanelsController`, `MainGameplayMatchController`; Builders: `MainGameplaySceneBuilder`, `XROriginSceneHelper` | `XROrigin`, `BeforeRenderPose`, `TrackedPoseOrXRNode` | `MT-89`, `MT-166`, `MT-189`, `MT-192`, `MT-207` |
 | `XRRefreshRatePhysicsSync` | `XR` | _(leaf)_ | _(root/entry)_; Builders: `XROriginSceneHelper` | _(local)_ | _(indirect/Chaos)_ |
 
@@ -598,7 +598,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Build Breakable Furniture and Drop Crate Prefabs", false, 22)] public static void BuildAllBreakableFurniturePrefabs()`
 
-#### `Assets/_Project/Editor/ChaosAuditRunner.cs` (594 lines)
+#### `Assets/_Project/Editor/ChaosAuditRunner.cs` (707 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Testing`
 - **QA Gate IDs Defined:** `MT-139`, `ChaosSuite(MT-139)`
@@ -613,9 +613,12 @@ EditorBuildSettings:
   - `public static string GetWatchLiveTriggerFlagPath()`
   - `public static ChaosAuditRunConfig LoadOrCreateActiveRunConfig()`
   - `public static void WriteActiveRunConfig(ChaosAuditRunConfig config)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Headless Chaos Audit From Config (Direct3D12)")] public static void RunHeadlessChaosFromConfig()`
+  - `public static void VerifyCanonicalFiveHumanoidZombiePrefabs(ChaosArtifactWatchdog watchdog)`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/1. Run Solo MR & Full-Wave Journey (Direct3D12)", false, 10)] public static void RunUnifiedSoloFullMatchJourneyHeadless()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/3. Watch Unified Chaos Journey Live in Play Mode", false, 12)] public static void WatchUnifiedChaosJourneyLiveInPlayMode()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run Headless Chaos Audit From Config (Direct3D12)", false, 100)] public static void RunHeadlessChaosFromConfig()`
   - `public static ChaosFindingsEnvelope ExecuteHeadlessRun( ChaosAuditRunConfig config, bool paceToFullSliceDuration, string customAuditsRootOverride = null, string customRunIdOverride = null, string customRegressionVaultPathOverride = null)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-139 (8-Category Chaos Scenario Suite & Watch-Live Driver)")] public static void RunQAGateMT139()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-139 (8-Category Chaos Scenario Suite & Watch-Live Driver)", false, 101)] public static void RunQAGateMT139()`
 
 #### `Assets/_Project/Editor/ChaosCatalogExporter.cs` (281 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -626,11 +629,11 @@ EditorBuildSettings:
   - `public static class ChaosCatalogExporter`
 - **Public / Protected / Internal Methods:**
   - `public static string GetCatalogOutputPath()`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Export Chaos Audit Catalog (docs/chaos-catalog.json)")] public static void ExportCatalogMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Export Chaos Audit Catalog (docs/chaos-catalog.json)")] public static void ExportCatalogMenu()`
   - `public static ChaosCatalogDocument ExportCatalogToDisk(string customOutputPath = null)`
   - `public static ChaosCatalogDocument BuildCatalogDocument()`
 
-#### `Assets/_Project/Editor/ChaosCombatPhysicsAndWaveScenarios.cs` (1629 lines)
+#### `Assets/_Project/Editor/ChaosCombatPhysicsAndWaveScenarios.cs` (1717 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.Netcode`, `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`45`):** `ArcadeLeaderboardManager`, `BarricadeGapAnalyzer`, `ChaosAuditContracts`, `CoLocatedPlayerRig`, `CrossPlatformVRInput`, `GameOverLeaderboardUI`, `LobbyFloatingPodManager`, `LobbyHubManager`, `LobbyMirrorCalibrationStation`, `LoosePartCapManager`, `MRPlayspaceStationPlanner`, `MRPortalFrameMaterialCatalog`, `MatchPlayerStatsTracker`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `NailVisualPool`, `NailableObject`, `PassthroughAndDepthBootstrap`, `PinataHallucinationManager`, `PlayerHealthAndRevive`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `PortalArchitecturalFrameBuilder`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SquirtsWornFaceProxy`, `StaticRegistryResetter`, `SurfaceDecalManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WaveManager`, `WeaponDefinitionSO`, `WindowSafetyZone`, `World3DPushButton`, `ZombieBreachAndLimbAI`, `ZombieHitZone`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`
@@ -648,10 +651,10 @@ EditorBuildSettings:
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
 
-#### `Assets/_Project/Editor/ChaosEndToEndWaveMatchLeakSoakRunner.cs` (485 lines)
+#### `Assets/_Project/Editor/ChaosEndToEndWaveMatchLeakSoakRunner.cs` (492 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
-- **Outbound Runtime Dependencies (`20`):** `ChaosAuditContracts`, `CrossPlatformVRInput`, `LoosePartCapManager`, `MRRoomLayoutNetworkSync`, `MatchPlayerStatsTracker`, `NailVisualPool`, `NailableObject`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PopUpShopEconomy`, `PortalArchitecturalFrameBuilder`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `StaticRegistryResetter`, `VRHandGrabber`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WaveManager`
+- **Outbound Runtime Dependencies (`21`):** `BonusObjectiveManager`, `ChaosAuditContracts`, `CrossPlatformVRInput`, `LoosePartCapManager`, `MRRoomLayoutNetworkSync`, `MatchPlayerStatsTracker`, `NailVisualPool`, `NailableObject`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PopUpShopEconomy`, `PortalArchitecturalFrameBuilder`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `StaticRegistryResetter`, `VRHandGrabber`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WaveManager`
 - **Outbound Editor/QA Dependencies (`1`):** `ChaosPlayspaceAndNetworkScenarios`
 - **Singletons Accessed:** `NailVisualPool.Instance`
 - **Types:**
@@ -679,7 +682,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public static SoakExecutionSummary ExecuteConsecutiveWaveMatchSoak( ChaosCategoryKind reportingCategory, int baseSeed, int consecutiveMatches = 1, int maxWavePerMatch = 8, ChaosArtifactWatchdog watchdog = null, Func<bool> shouldAbort = null)`
 
-#### `Assets/_Project/Editor/ChaosGameplayBlindspotsAndUXScenarios.cs` (2326 lines)
+#### `Assets/_Project/Editor/ChaosGameplayBlindspotsAndUXScenarios.cs` (2354 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `UnityEngine.XR`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`40`):** `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `ChaosAuditContracts`, `ComicAudioManager`, `CrossPlatformVRInput`, `DevRoomVRPointerInteractor`, `DualModeVFXManager`, `FireExtinguisherTool`, `FlammableSurface`, `GameTunablesConfig`, `LanDiscoveryService`, `LobbyFloatingPodManager`, `LobbyHubManager`, `MRDevRangeTarget`, `MultiHandPhysicsGrab`, `NailableObject`, `PassthroughAndDepthBootstrap`, `PlayerFireStatus`, `PlayerHealthAndRevive`, `PlayerProfilePersistence`, `PlayerToolbeltAndWeaponController`, `PlayspaceModeManager`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SharedZTokenDistributor`, `StaticRegistryResetter`, `VIPRadioInteractiveTuner`, `VRHandGrabber`, `VRHandPoseBlender`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WaveManager`, `WeaponDefinitionSO`, `World3DPushButton`, `ZTokenCoinDrop`, `ZTokenStoreController`
@@ -697,7 +700,7 @@ EditorBuildSettings:
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run BL-296 Chaos Gameplay Blindspots & UX Batch")] public static void RunBL296ChaosGameplayBlindspotsAndUXBatch()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run BL-296 Chaos Gameplay Blindspots & UX Batch")] public static void RunBL296ChaosGameplayBlindspotsAndUXBatch()`
 
 #### `Assets/_Project/Editor/ChaosPeriodicLobbySyncAndOriginResetScenario.cs` (1780 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -805,7 +808,7 @@ EditorBuildSettings:
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
   - `public void ExecuteCategorySlice(ChaosScenarioExecutionContext context)`
-  - `[UnityEditor.MenuItem("BarricadeGameQuest/5. QA and Testing/Run BL-297 Chaos Playspace, Network & Periodic Sync Batch")] public static void RunBL297ChaosPlayspaceAndNetworkBatch()`
+  - `[UnityEditor.MenuItem("BarricadeGameQuest/5. QA and Testing/2. Run Adversarial Co-Op & Space Suite (Direct3D12)", false, 11)] public static void RunBL297ChaosPlayspaceAndNetworkBatch()`
 
 #### `Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs` (2323 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1015,7 +1018,7 @@ EditorBuildSettings:
   - `public static void PollNowIfChanged()`
   - `public static void ApplySyncedSnapshotToConfig(GameTunablesConfig targetConfig)`
   - `public static string SyncAppVersionFromProjectState(string fullProjectStateJson)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-130 (Dashboard Controls & App Version)")] public static void RunQAGateMT130()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-130 (Dashboard Controls & App Version)")] public static void RunQAGateMT130()`
   - `public static void RunBL280Direct3D12GateSuite()`
   - `public static void RunBL292Direct3D12GateSuite()`
   - `public static string BuildUrlSafePreviewFilename(string fileName)`
@@ -1069,7 +1072,7 @@ EditorBuildSettings:
 - **Enums:**
   - `GloveSkinningIsolationQAVerification.private enum FingerDigit { Base = 0, Thumb = 1, Index = 2, Middle = 3, Ring = 4, Little = 5 }`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run All-4-Glove Skinning Isolation Verification (QA Gate MT-36 / MT-49)", false, 76)] public static void RunQAGateMT36()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run All-4-Glove Skinning Isolation Verification (QA Gate MT-36 / MT-49)", false, 76)] public static void RunQAGateMT36()`
   - `public static void RunQAGateMT49()`
 
 #### `Assets/_Project/Editor/HardeningBatchAQAVerification.cs` (689 lines)
@@ -1083,7 +1086,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class HardeningBatchAQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate HA — Hardening Batch A Verification")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate HA — Hardening Batch A Verification")] public static void RunFromMenu()`
   - `public static void RunQAGateHA()`
 
 #### `Assets/_Project/Editor/HardeningBatchBQAVerification.cs` (780 lines)
@@ -1097,7 +1100,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class HardeningBatchBQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate HB — Hardening Batch B Verification")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate HB — Hardening Batch B Verification")] public static void RunFromMenu()`
   - `public static void RunAllChecks()`
   - `public static void RunQAGateHB()`
 
@@ -1118,7 +1121,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string detail`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate HC Verification (Hardening Batch C)", false, 64)] public static void RunAllChecks()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate HC Verification (Hardening Batch C)", false, 64)] public static void RunAllChecks()`
 
 #### `Assets/_Project/Editor/HardeningBatchDQAVerification.cs` (566 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1132,7 +1135,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class HardeningBatchDQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate HD Verification (Batch D)")] public static void RunAllChecks()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate HD Verification (Batch D)")] public static void RunAllChecks()`
 
 #### `Assets/_Project/Editor/HardeningBatchEQAVerification.cs` (391 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1145,7 +1148,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class HardeningBatchEQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate HE Verification (Batch E)")] public static void RunAllChecks()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate HE Verification (Batch E)")] public static void RunAllChecks()`
 
 #### `Assets/_Project/Editor/HardeningBatchFQAVerification.cs` (571 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1156,7 +1159,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class HardeningBatchFQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate HF Verification (Batch F)")] public static void RunAllChecks()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate HF Verification (Batch F)")] public static void RunAllChecks()`
 
 #### `Assets/_Project/Editor/HardeningBatchGQAVerification.cs` (1290 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1168,7 +1171,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class HardeningBatchGQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Hardening Batch G + G.1 + G.2 Verification (QA Gate HG3)", false, 68)] public static void RunAllChecks()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run Hardening Batch G + G.1 + G.2 Verification (QA Gate HG3)", false, 68)] public static void RunAllChecks()`
   - `public static void RunHBG6AndHBG7Checks()`
 
 #### `Assets/_Project/Editor/HardeningBatchHQAVerification.cs` (32 lines)
@@ -1192,7 +1195,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class HardeningPlaytestBatchPQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate HP — Playtest Blocker Batch P Verification")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate HP — Playtest Blocker Batch P Verification")] public static void RunFromMenu()`
   - `public static void RunAllChecks()`
   - `public static void RunQAGateHP()`
 
@@ -1258,7 +1261,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT107SurfaceDecalTransparencyQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-107 (Transparent Surface Decals GPU Proof)")] public static void RunQAGateMT107()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-107 (Transparent Surface Decals GPU Proof)")] public static void RunQAGateMT107()`
 
 #### `Assets/_Project/Editor/MT110QuestLevel0SerializationQAVerification.cs` (620 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1269,9 +1272,9 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT110QuestLevel0SerializationQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/MT-110 Sanitize & Reserialize Scenes For Quest")] public static void SanitizeAndReserializeScenesForQuest()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/MT-110 Sanitize & Reserialize Scenes For Quest")] public static void SanitizeAndReserializeScenesForQuest()`
   - `public static bool RunLightweightPreBuildSerializationCheck(out string summary)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-110 (Quest Level0 Serialization & Manifest)")] public static void RunQAGateMT110()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/4. Run Pre-Build Serialization & Humanoid Guard (MT-110)", false, 13)] public static void RunQAGateMT110()`
 
 #### `Assets/_Project/Editor/MT117FingerLaserAndPinchMagnetismQAVerification.cs` (232 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1281,7 +1284,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT117FingerLaserAndPinchMagnetismQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-117 (45ft Finger-Pinch Laser & Pinch Magnetism)")] public static void RunQAGateMT117()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-117 (45ft Finger-Pinch Laser & Pinch Magnetism)")] public static void RunQAGateMT117()`
 
 #### `Assets/_Project/Editor/MT118EditorMRPlaytestSimulatorQAVerification.cs` (187 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1292,7 +1295,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT118EditorMRPlaytestSimulatorQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-118 (Editor MR Playtest Simulator)")] public static void RunQAGateMT118()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-118 (Editor MR Playtest Simulator)")] public static void RunQAGateMT118()`
 
 #### `Assets/_Project/Editor/MT120LobbyPodErgonomicsAndHelpQAVerification.cs` (259 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1303,7 +1306,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT120LobbyPodErgonomicsAndHelpQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-120 (Lobby Pod Ergonomics & Closeable Help)")] public static void RunQAGateMT120()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-120 (Lobby Pod Ergonomics & Closeable Help)")] public static void RunQAGateMT120()`
 
 #### `Assets/_Project/Editor/MT122VfxAndBruteeHelmetQAVerification.cs` (262 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1313,7 +1316,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT122VfxAndBruteeHelmetQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-122 (VFX Slime Clear & Brutee Helmet Swap)")] public static void RunQAGateMT122()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-122 (VFX Slime Clear & Brutee Helmet Swap)")] public static void RunQAGateMT122()`
 
 #### `Assets/_Project/Editor/MT123ShopOwnerCompactKioskAndPhantomQAVerification.cs` (620 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1325,7 +1328,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT123ShopOwnerCompactKioskAndPhantomQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-123 — Shop Marquee, 7x8 Dual-Kiosk & Ghost Phantoms")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-123 — Shop Marquee, 7x8 Dual-Kiosk & Ghost Phantoms")] public static void RunFromMenu()`
   - `public static void RunQAGateMT123()`
 
 #### `Assets/_Project/Editor/MT124NameKeyedCareerStatsAndMirrorZoneQAVerification.cs` (372 lines)
@@ -1337,7 +1340,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT124NameKeyedCareerStatsAndMirrorZoneQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-124 — Name-Keyed Career Stats & Mirror Zone")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-124 — Name-Keyed Career Stats & Mirror Zone")] public static void RunFromMenu()`
   - `public static void RunQAGateMT124()`
 
 #### `Assets/_Project/Editor/MT125NameSelectorAutoGameOverAndVersionQAVerification.cs` (414 lines)
@@ -1350,7 +1353,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT125NameSelectorAutoGameOverAndVersionQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-125 — Name Selector, Auto Game Over & Version Badge")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-125 — Name Selector, Auto Game Over & Version Badge")] public static void RunFromMenu()`
   - `public static void RunQAGateMT125()`
 
 #### `Assets/_Project/Editor/MT128PlayerToolbeltsAndWeaponGripsQAVerification.cs` (341 lines)
@@ -1370,7 +1373,7 @@ EditorBuildSettings:
   - `public bool checkShotgunPumpForegrip`
   - `public Vector3 expectedPumpCentroidLocal`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-128 (Player Toolbelts & 6-Weapon Grips)")] public static void RunQAGateMT128()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-128 (Player Toolbelts & 6-Weapon Grips)")] public static void RunQAGateMT128()`
 
 #### `Assets/_Project/Editor/MT131SingleLaserAndFloatingHandFixQAVerification.cs` (204 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1382,7 +1385,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT131SingleLaserAndFloatingHandFixQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-131 (Single Laser & Floating Hand Fix)")] public static void RunQAGateMT131()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-131 (Single Laser & Floating Hand Fix)")] public static void RunQAGateMT131()`
 
 #### `Assets/_Project/Editor/MT132MRSetupZeroOcclusionAndBootOriginQAVerification.cs` (187 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1393,7 +1396,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT132MRSetupZeroOcclusionAndBootOriginQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-132 (MR Setup Zero-Occlusion & Boot Origin)")] public static void RunQAGateMT132()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-132 (MR Setup Zero-Occlusion & Boot Origin)")] public static void RunQAGateMT132()`
 
 #### `Assets/_Project/Editor/MT133MRPlayspaceChaosBetaTester.cs` (630 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1411,7 +1414,7 @@ EditorBuildSettings:
   - `public string details`
   - `public string rootCauseHint`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run BGQ Beta Tester MR Playspace Chaos Audit (MT-133)")] public static void RunMRChaosBetaAudit()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run BGQ Beta Tester MR Playspace Chaos Audit (MT-133)")] public static void RunMRChaosBetaAudit()`
 
 #### `Assets/_Project/Editor/MT134QuestScanAndObstacleTracerQAVerification.cs` (137 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1421,7 +1424,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT134QuestScanAndObstacleTracerQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-134 (Quest Room Scan & Native Mesh Import)")] public static void RunQAGateMT134()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-134 (Quest Room Scan & Native Mesh Import)")] public static void RunQAGateMT134()`
 
 #### `Assets/_Project/Editor/MT138ChaosCoreAndWatchdogQAVerification.cs` (245 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1432,7 +1435,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT138ChaosCoreAndWatchdogQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-138 (Chaos Core, Catalog & 3-Run Watchdog)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-138 (Chaos Core, Catalog & 3-Run Watchdog)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT138()`
 
 #### `Assets/_Project/Editor/MT140MetaOpenXR211AndBoundaryQAVerification.cs` (223 lines)
@@ -1444,7 +1447,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT140MetaOpenXR211AndBoundaryQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-140 (Meta OpenXR 2.1.1 & Boundary Visibility)")] public static void RunQAGateMT140()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-140 (Meta OpenXR 2.1.1 & Boundary Visibility)")] public static void RunQAGateMT140()`
 
 #### `Assets/_Project/Editor/MT141MultiRoomAnchorAndBeaconQAVerification.cs` (320 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1455,7 +1458,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT141MultiRoomAnchorAndBeaconQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-141 (Multi-Room Anchor & Beacon)")] public static void RunQAGateMT141()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-141 (Multi-Room Anchor & Beacon)")] public static void RunQAGateMT141()`
 
 #### `Assets/_Project/Editor/MT142CalibrationGaugeAndPodRealignQAVerification.cs` (259 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1466,7 +1469,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT142CalibrationGaugeAndPodRealignQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-142 (Calibration Gauge & Pod Re-Align)")] public static void RunQAGateMT142()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-142 (Calibration Gauge & Pod Re-Align)")] public static void RunQAGateMT142()`
 
 #### `Assets/_Project/Editor/MT143MRCompoundFurnitureAndHeldPushbackQAVerification.cs` (312 lines)
 - **Namespace:** `BarricadeGameQuest.Editor`
@@ -1477,7 +1480,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT143MRCompoundFurnitureAndHeldPushbackQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-143 (Compound Obstacles & Held Pushback)")] public static void RunQAGateMT143()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-143 (Compound Obstacles & Held Pushback)")] public static void RunQAGateMT143()`
 
 #### `Assets/_Project/Editor/MT144ChaosAuditStudioDashboardQAVerification.cs` (370 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1488,7 +1491,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT144ChaosAuditStudioDashboardQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-144 (Dashboard Chaos Audit Studio)")] public static void RunQAGateMT144()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-144 (Dashboard Chaos Audit Studio)")] public static void RunQAGateMT144()`
 
 #### `Assets/_Project/Editor/MT145MultiRoomNativeMeshAndSharedSyncQAVerification.cs` (215 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1498,7 +1501,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT145MultiRoomNativeMeshAndSharedSyncQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-145 (Multi-Room Native Mesh & Shared Sync)")] public static void RunQAGateMT145()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-145 (Multi-Room Native Mesh & Shared Sync)")] public static void RunQAGateMT145()`
 
 #### `Assets/_Project/Editor/MT146NativeSpaceSetupAndOccluderBoxesQAVerification.cs` (189 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1510,7 +1513,7 @@ EditorBuildSettings:
   - `MT146NativeSpaceSetupAndOccluderBoxesQAVerification.private sealed class EmptyRoomScanProvider : IMRRoomScanProvider`
 - **Public / Protected / Internal Methods:**
   - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-146 (Native Space Setup & Occluder Boxes)")] public static void RunQAGateMT146()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-146 (Native Space Setup & Occluder Boxes)")] public static void RunQAGateMT146()`
 
 #### `Assets/_Project/Editor/MT147DeprecatedMRWizardPurgeQAVerification.cs` (201 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1521,8 +1524,8 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT147DeprecatedMRWizardPurgeQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Rewire MainGameplay.unity to MRNativeSpaceSetupController (MT-147)")] public static void RewireMainGameplaySceneToNativeSetup()`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-147 (Deprecated MR Wizard Purge)")] public static void RunQAGateMT147()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Rewire MainGameplay.unity to MRNativeSpaceSetupController (MT-147)")] public static void RewireMainGameplaySceneToNativeSetup()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-147 (Deprecated MR Wizard Purge)")] public static void RunQAGateMT147()`
 
 #### `Assets/_Project/Editor/MT149SelectionLaserRestorationQAVerification.cs` (289 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1534,7 +1537,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT149SelectionLaserRestorationQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-149 (Selection Laser Restoration)")] public static void RunQAGateMT149()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-149 (Selection Laser Restoration)")] public static void RunQAGateMT149()`
 
 #### `Assets/_Project/Editor/MT14ZombieVerification.cs` (314 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1557,7 +1560,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT150ControllerAndHandLaserAimFixQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-150 (Controller 1:1 & Bare-Hand Laser Aim Fix)")] public static void RunQAGateMT150()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-150 (Controller 1:1 & Bare-Hand Laser Aim Fix)")] public static void RunQAGateMT150()`
 
 #### `Assets/_Project/Editor/MT152OfflineSpaceSetupLifecycleQAVerification.cs` (269 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1572,7 +1575,7 @@ EditorBuildSettings:
   - `public IMRRoomScanProvider BackingProvider`
 - **Public / Protected / Internal Methods:**
   - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-152 (Offline Space Setup Lifecycle Hardening)")] public static void RunQAGateMT152()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-152 (Offline Space Setup Lifecycle Hardening)")] public static void RunQAGateMT152()`
 
 #### `Assets/_Project/Editor/MT153AnchorResnapFloorLevelAndShimmerQAVerification.cs` (297 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1584,7 +1587,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT153AnchorResnapFloorLevelAndShimmerQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-153 (ARAnchor Resnap, Floor Leveling & Shimmer)")] public static void RunQAGateMT153()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-153 (ARAnchor Resnap, Floor Leveling & Shimmer)")] public static void RunQAGateMT153()`
 
 #### `Assets/_Project/Editor/MT154PointerNailGunErgonomicsAndBeltGearQAVerification.cs` (359 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1597,7 +1600,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT154PointerNailGunErgonomicsAndBeltGearQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-154 (Pointer +18°, Nail Gun 31° & Local Belt Gear)")] public static void RunQAGateMT154()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-154 (Pointer +18°, Nail Gun 31° & Local Belt Gear)")] public static void RunQAGateMT154()`
 
 #### `Assets/_Project/Editor/MT155VisibleNailsCleanupAndGlobalSpawnQAVerification.cs` (420 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1608,7 +1611,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT155VisibleNailsCleanupAndGlobalSpawnQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-155 (3D Nails, 96-Cap, Purge & Global Spawn)")] public static void RunQAGateMT155()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-155 (3D Nails, 96-Cap, Purge & Global Spawn)")] public static void RunQAGateMT155()`
 
 #### `Assets/_Project/Editor/MT156ZombieLodSpeedAndCooldownQAVerification.cs` (404 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1621,7 +1624,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT156ZombieLodSpeedAndCooldownQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-156 (Zombie Full-Body LOD, 0.44 m/s Speed & >=2.40s Cooldown)")] public static void RunQAGateMT156()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-156 (Zombie Full-Body LOD, 0.44 m/s Speed & >=2.40s Cooldown)")] public static void RunQAGateMT156()`
 
 #### `Assets/_Project/Editor/MT157MREraserWindowFacesAndDraggablePodsQAVerification.cs` (330 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1631,7 +1634,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT157MREraserWindowFacesAndDraggablePodsQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-157 (MR Eraser, 6-Face Window Stamps & Draggable Pods)")] public static void RunQAGateMT157()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-157 (MR Eraser, 6-Face Window Stamps & Draggable Pods)")] public static void RunQAGateMT157()`
 
 #### `Assets/_Project/Editor/MT158PortalExteriorVistasAndFogQAVerification.cs` (459 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1642,7 +1645,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT158PortalExteriorVistasAndFogQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-158 (Portal Stencil Exterior Vistas & 10ft Fog)")] public static void RunQAGateMT158()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-158 (Portal Stencil Exterior Vistas & 10ft Fog)")] public static void RunQAGateMT158()`
 
 #### `Assets/_Project/Editor/MT159HeadsetVersionAndNamedWifiQAVerification.cs` (277 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1651,7 +1654,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT159HeadsetVersionAndNamedWifiQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-159 (Headset App Version & Named Wi-Fi Quests)")] public static void RunQAGateMT159()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-159 (Headset App Version & Named Wi-Fi Quests)")] public static void RunQAGateMT159()`
 
 #### `Assets/_Project/Editor/MT15ZombieCombatAndCrowdVerification.cs` (414 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1678,7 +1681,7 @@ EditorBuildSettings:
   - `public IMRRoomScanProvider ActiveProvider`
 - **Public / Protected / Internal Methods:**
   - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-160 (Pure MR Lock & Mandatory Meta Space)")] public static void RunQAGateMT160()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-160 (Pure MR Lock & Mandatory Meta Space)")] public static void RunQAGateMT160()`
 
 #### `Assets/_Project/Editor/MT161OriginResetRoomLockQAVerification.cs` (259 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1691,7 +1694,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT161OriginResetRoomLockQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-161 (OpenXR Origin Reset Room Lock)")] public static void RunQAGateMT161()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-161 (OpenXR Origin Reset Room Lock)")] public static void RunQAGateMT161()`
 
 #### `Assets/_Project/Editor/MT162ToolbeltGrabAndLobbyTeardownQAVerification.cs` (415 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1703,7 +1706,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT162ToolbeltGrabAndLobbyTeardownQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-162 (Toolbelt Grab & Lobby Teardown)")] public static void RunQAGateMT162()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-162 (Toolbelt Grab & Lobby Teardown)")] public static void RunQAGateMT162()`
 
 #### `Assets/_Project/Editor/MT163MRLobbyWallNestlingAnd360BackingsQAVerification.cs` (716 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1715,7 +1718,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT163MRLobbyWallNestlingAnd360BackingsQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-163 (MR Lobby Wall-Nestling & 360 Cabinets)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-163 (MR Lobby Wall-Nestling & 360 Cabinets)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT163()`
 
 #### `Assets/_Project/Editor/MT164TexturedMRPortalFramesQAVerification.cs` (589 lines)
@@ -1727,7 +1730,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT164TexturedMRPortalFramesQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-164 (4-Style 2048x2048 Textured MR Portal Frames)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-164 (4-Style 2048x2048 Textured MR Portal Frames)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT164()`
 
 #### `Assets/_Project/Editor/MT165ProceduralVRPurgeAndFrameCyclerQAVerification.cs` (533 lines)
@@ -1739,7 +1742,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT165ProceduralVRPurgeAndFrameCyclerQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-165 (ProceduralVR Purge, Host Pod Frame Cycler & MR Volume Acoustics)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-165 (ProceduralVR Purge, Host Pod Frame Cycler & MR Volume Acoustics)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT165()`
 
 #### `Assets/_Project/Editor/MT166PureMRSceneAndLocomotionQAVerification.cs` (378 lines)
@@ -1752,7 +1755,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT166PureMRSceneAndLocomotionQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-166 (Pure-MR Scene, Clear Lobby & Physical 1:1 Walking)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-166 (Pure-MR Scene, Clear Lobby & Physical 1:1 Walking)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT166()`
 
 #### `Assets/_Project/Editor/MT167ValveIndexPurgeQAVerification.cs` (262 lines)
@@ -1764,7 +1767,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT167ValveIndexPurgeQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-167 (Legacy PC Headset Purge & Single-Scene APK)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-167 (Legacy PC Headset Purge & Single-Scene APK)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT167()`
 
 #### `Assets/_Project/Editor/MT16NetworkedWaveAndCombatVerification.cs` (657 lines)
@@ -1781,7 +1784,7 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public bool exitEditorOnFinish`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Verify MT-16 (Live 2-Client NGO Wave & Combat)", false, 216)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Verify MT-16 (Live 2-Client NGO Wave & Combat)", false, 216)] public static void RunFromMenu()`
   - `public static void RunLiveTwoClientVerificationAndExit()`
   - `internal static void CleanupTempWaveManagerPrefab()`
 - **Lifecycle Hooks Implemented:** `Start`
@@ -1794,7 +1797,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT171DashboardPureMRCleanupQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-171 (Pure-MR Dashboard Cleanup)")] public static void RunQAGateMT171()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-171 (Pure-MR Dashboard Cleanup)")] public static void RunQAGateMT171()`
 
 #### `Assets/_Project/Editor/MT172PureMRFullRegressionQAVerification.cs` (301 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1806,7 +1809,7 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public static readonly string[] RegisteredPostMT172Gates = { get; }`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-172 (Pure-MR GDD, 15-Shot Proofs & Release Gate)")] public static void RunQAGateMT172()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-172 (Pure-MR GDD, 15-Shot Proofs & Release Gate)")] public static void RunQAGateMT172()`
 
 #### `Assets/_Project/Editor/MT173ShaderFilmicFresnelNoiseCausticsQAVerification.cs` (464 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1817,7 +1820,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT173ShaderFilmicFresnelNoiseCausticsQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-173 (Inline ACES, Fresnel, Triplanar Grain & Breach Halos)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-173 (Inline ACES, Fresnel, Triplanar Grain & Breach Halos)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT173()`
 
 #### `Assets/_Project/Editor/MT174PassthroughSoftShadowsAndFloorAOQAVerification.cs` (476 lines)
@@ -1829,7 +1832,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT174PassthroughSoftShadowsAndFloorAOQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-174 (36ft Soft Shadows & Passthrough Floor Shadow/AO Catcher)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-174 (36ft Soft Shadows & Passthrough Floor Shadow/AO Catcher)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT174()`
 
 #### `Assets/_Project/Editor/MT175HeroNormalMapsAndLobbyPlanarMirrorQAVerification.cs` (607 lines)
@@ -1841,7 +1844,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT175HeroNormalMapsAndLobbyPlanarMirrorQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-175 (Hero ASTC 6x6 Detail Maps, 36 Hz Planar Mirror & v0.9.131 APK)")] public static void RunQAGateMT175()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-175 (Hero ASTC 6x6 Detail Maps, 36 Hz Planar Mirror & v0.9.131 APK)")] public static void RunQAGateMT175()`
 
 #### `Assets/_Project/Editor/MT176OpenXRNativeAimPalmPoseAndWeaponSightInQAVerification.cs` (1019 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1878,9 +1881,9 @@ EditorBuildSettings:
   - `public float targetPitchDeltaDeg`
   - `public bool passed`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-188 (6-Weapon Sight-In v3)")] public static void RunQAGateMT188()`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-187 (6-Weapon Sight-In v2)")] public static void RunQAGateMT187()`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-176 (OpenXR Aim/Palm Pose & 6-Weapon Sight-In)")] public static void RunQAGateMT176()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-188 (6-Weapon Sight-In v3)")] public static void RunQAGateMT188()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-187 (6-Weapon Sight-In v2)")] public static void RunQAGateMT187()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-176 (OpenXR Aim/Palm Pose & 6-Weapon Sight-In)")] public static void RunQAGateMT176()`
 
 #### `Assets/_Project/Editor/MT177PureMREditorQAMenuCleanupQAVerification.cs` (146 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1890,7 +1893,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT177PureMREditorQAMenuCleanupQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-177 (Pure-MR Editor QA Housekeeping)")] public static void RunQAGateMT177()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-177 (Pure-MR Editor QA Housekeeping)")] public static void RunQAGateMT177()`
 
 #### `Assets/_Project/Editor/MT178PremultipliedPassthroughAlphaQAVerification.cs` (374 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1901,7 +1904,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT178PremultipliedPassthroughAlphaQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-178 (Premultiplied Passthrough Shadow & Mist Alpha)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-178 (Premultiplied Passthrough Shadow & Mist Alpha)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT178()`
 
 #### `Assets/_Project/Editor/MT179VistaClearanceZombieClipAndHollowOccludersQAVerification.cs` (522 lines)
@@ -1913,7 +1916,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT179VistaClearanceZombieClipAndHollowOccludersQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-179 (Vista Clearance, Zombie Clip & Hollow Occluders)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-179 (Vista Clearance, Zombie Clip & Hollow Occluders)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT179()`
 
 #### `Assets/_Project/Editor/MT17ShopAndGrabOwnershipVerification.cs` (1146 lines)
@@ -1930,7 +1933,7 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public bool exitEditorOnFinish`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Verify MT-17 (Live 2-Client Shop & Grab Ownership)", false, 217)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Verify MT-17 (Live 2-Client Shop & Grab Ownership)", false, 217)] public static void RunFromMenu()`
   - `public static void RunLiveTwoClientVerificationAndExit()`
   - `internal static void CleanupTempShopStationPrefab()`
 - **Lifecycle Hooks Implemented:** `Update`, `Start`
@@ -1944,7 +1947,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT180ZombieMeleeLOSWindupAndCrawlerQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-180 (Zombie LOS, 0.38s Windup, Portal Queue & Crawler Y)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-180 (Zombie LOS, 0.38s Windup, Portal Queue & Crawler Y)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT180()`
 
 #### `Assets/_Project/Editor/MT181HeldWeaponWallPushbackAndExtinguisherRespawnQAVerification.cs` (296 lines)
@@ -1955,7 +1958,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT181HeldWeaponWallPushbackAndExtinguisherRespawnQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-181 (Held Barrel Pushback & Extinguisher Respawn)")] public static void RunQAGateMT181()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-181 (Held Barrel Pushback & Extinguisher Respawn)")] public static void RunQAGateMT181()`
 
 #### `Assets/_Project/Editor/MT182DiegeticAmmoWristSOSAndCoinDropsQAVerification.cs` (289 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1966,7 +1969,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT182DiegeticAmmoWristSOSAndCoinDropsQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-182 (Diegetic Ammo, Wrist HUD, SOS Ring & Z-Coin Drops)")] public static void RunQAGateMT182()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-182 (Diegetic Ammo, Wrist HUD, SOS Ring & Z-Coin Drops)")] public static void RunQAGateMT182()`
 
 #### `Assets/_Project/Editor/MT183DefaultModeNormalMapsTangentsAndRimQAVerification.cs` (344 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1978,7 +1981,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT183DefaultModeNormalMapsTangentsAndRimQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-183 (Default Normal Maps, Tangents & Rim)")] public static void RunQAGateMT183()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-183 (Default Normal Maps, Tangents & Rim)")] public static void RunQAGateMT183()`
 
 #### `Assets/_Project/Editor/MT184UprightMirrorAlignedShopAndLobbyBudgetQAVerification.cs` (331 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -1989,7 +1992,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT184UprightMirrorAlignedShopAndLobbyBudgetQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-184 (Upright Mirror, Aligned Shop & <120 Lobby Budget)")] public static void RunQAGateMT184()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-184 (Upright Mirror, Aligned Shop & <120 Lobby Budget)")] public static void RunQAGateMT184()`
 
 #### `Assets/_Project/Editor/MT185UnifiedLaserShopHolsterAndNailHaloQAVerification.cs` (274 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2001,7 +2004,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT185UnifiedLaserShopHolsterAndNailHaloQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-185 (Unified Laser, Shop Auto-Holster & Nail Halo)")] public static void RunQAGateMT185()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-185 (Unified Laser, Shop Auto-Holster & Nail Halo)")] public static void RunQAGateMT185()`
 
 #### `Assets/_Project/Editor/MT186VisualPolishAndReleaseAPKQAVerification.cs` (282 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2013,7 +2016,7 @@ EditorBuildSettings:
   - `public static class MT186VisualPolishAndReleaseAPKQAVerification`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Assign 5 Zombie Damaged Limb Materials & Bump v0.9.132")] public static void AssignAllZombieDamagedLimbMaterialsAndBumpVersion()`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-186 (Visual Polish, 2x MSAA & v0.9.132 Gate)")] public static void RunQAGateMT186()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-186 (Visual Polish, 2x MSAA & v0.9.132 Gate)")] public static void RunQAGateMT186()`
 
 #### `Assets/_Project/Editor/MT189MainMenuHandTrackingAndPoseFallbackQAVerification.cs` (168 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2025,7 +2028,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT189MainMenuHandTrackingAndPoseFallbackQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-189 (Main Menu Hand Tracking & Pose Fallback)")] public static void RunQAGateMT189()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-189 (Main Menu Hand Tracking & Pose Fallback)")] public static void RunQAGateMT189()`
 
 #### `Assets/_Project/Editor/MT18BonusObjectivesVerification.cs` (728 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2040,7 +2043,7 @@ EditorBuildSettings:
 - **Public / Serialized Fields & Properties:**
   - `public bool exitEditorOnFinish`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Verify MT-18 (Bonus Objective Missions End-to-End)", false, 218)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Verify MT-18 (Bonus Objective Missions End-to-End)", false, 218)] public static void RunFromMenu()`
   - `public static void RunLiveVerificationAndExit()`
   - `internal static void CleanupTempBonusPrefab()`
 - **Lifecycle Hooks Implemented:** `Update`, `Start`
@@ -2055,7 +2058,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT190OriginResetSavedRoomAndHostPodViewConeQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-190 (Origin Reset, Saved Room & Host Pod View-Cone)")] public static void RunQAGateMT190()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-190 (Origin Reset, Saved Room & Host Pod View-Cone)")] public static void RunQAGateMT190()`
 
 #### `Assets/_Project/Editor/MT191IdempotentBuilderAndPrefabWiringQAVerification.cs` (276 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2067,7 +2070,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT191IdempotentBuilderAndPrefabWiringQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-191 (Idempotent Builder & Serialized XR Refs)")] public static void RunQAGateMT191()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-191 (Idempotent Builder & Serialized XR Refs)")] public static void RunQAGateMT191()`
 
 #### `Assets/_Project/Editor/MT192UnifiedWorldZeroRecenterAndCoOpQAVerification.cs` (459 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2080,7 +2083,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT192UnifiedWorldZeroRecenterAndCoOpQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-192 (Unified World-Zero Recenter & Co-Op Invariance)")] public static void RunQAGateMT192()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-192 (Unified World-Zero Recenter & Co-Op Invariance)")] public static void RunQAGateMT192()`
 
 #### `Assets/_Project/Editor/MT193ViewConeAndCleanReleaseAPKQAVerification.cs` (382 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2093,7 +2096,7 @@ EditorBuildSettings:
   - `MT193ViewConeAndCleanReleaseAPKQAVerification.private sealed class EmptyScanProvider : IMRRoomScanProvider`
 - **Public / Protected / Internal Methods:**
   - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-193 (View-Cone Consumers & Pre-APK Asset Audit)")] public static void RunQAGateMT193()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-193 (View-Cone Consumers & Pre-APK Asset Audit)")] public static void RunQAGateMT193()`
 
 #### `Assets/_Project/Editor/MT194GloveBootVoidVisibilityAndPalmAlignmentQAVerification.cs` (632 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2105,7 +2108,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT194GloveBootVoidVisibilityAndPalmAlignmentQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-194 (Glove Boot-Void Visibility, Palm Alignment & Ghost-Skin)")] public static void RunQAGateMT194()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-194 (Glove Boot-Void Visibility, Palm Alignment & Ghost-Skin)")] public static void RunQAGateMT194()`
 
 #### `Assets/_Project/Editor/MT196QuestOriginResetBeltReattachAndDropBeaconQAVerification.cs` (629 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2117,7 +2120,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT196QuestOriginResetBeltReattachAndDropBeaconQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-196 (Origin Reset, Belt Reattach & Drop Beacon)")] public static void RunQAGateMT196()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-196 (Origin Reset, Belt Reattach & Drop Beacon)")] public static void RunQAGateMT196()`
 
 #### `Assets/_Project/Editor/MT197CeilingOccluderCompactCrestAndFloorVistaQAVerification.cs` (504 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2134,7 +2137,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-197 (Ceiling Occluder, Compact Crest & Y=0 Vista)")] public static void RunQAGateMT197Menu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-197 (Ceiling Occluder, Compact Crest & Y=0 Vista)")] public static void RunQAGateMT197Menu()`
   - `public static void RunQAGateMT197()`
 
 #### `Assets/_Project/Editor/MT198AutoQuestMeshUITextControlsAndMainMenuQAVerification.cs` (468 lines)
@@ -2156,7 +2159,7 @@ EditorBuildSettings:
   - `public string details`
 - **Public / Protected / Internal Methods:**
   - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-198 (Auto Quest Mesh, Text Shader, Touch Popup & Main Menu)")] public static void RunQAGateMT198Menu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-198 (Auto Quest Mesh, Text Shader, Touch Popup & Main Menu)")] public static void RunQAGateMT198Menu()`
   - `public static void RunQAGateMT198()`
 
 #### `Assets/_Project/Editor/MT19SpatialAudioAndOcclusionVerification.cs` (314 lines)
@@ -2169,7 +2172,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT19SpatialAudioAndOcclusionVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Verify MT-19 (Meta XR Audio, VIP Radio Lo-Fi & Occlusion)", false, 219)] public static void VerifyMT19SpatialAudioAndOcclusion()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Verify MT-19 (Meta XR Audio, VIP Radio Lo-Fi & Occlusion)", false, 219)] public static void VerifyMT19SpatialAudioAndOcclusion()`
 
 #### `Assets/_Project/Editor/MT200HorizonOSNativeTrackableRecenterQAVerification.cs` (396 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2181,7 +2184,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT200HorizonOSNativeTrackableRecenterQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-200 (Horizon OS Native ARAnchor Recenter Fix)")] public static void RunQAGateMT200()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-200 (Horizon OS Native ARAnchor Recenter Fix)")] public static void RunQAGateMT200()`
 
 #### `Assets/_Project/Editor/MT202BootVoidPortalBlackoutAndEditMRAlignmentLockQAVerification.cs` (430 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2193,7 +2196,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT202BootVoidPortalBlackoutAndEditMRAlignmentLockQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-202 (Boot Black-Void Blackout & Edit-MR Coordinate Lock)")] public static void RunQAGateMT202()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-202 (Boot Black-Void Blackout & Edit-MR Coordinate Lock)")] public static void RunQAGateMT202()`
 
 #### `Assets/_Project/Editor/MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification.cs` (443 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2205,7 +2208,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT203ObjectSpacePanelGrainAndTouchPopupClearanceQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-203 (Object-Space Grain & Touch Popup Clearance)")] public static void RunQAGateMT203()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-203 (Object-Space Grain & Touch Popup Clearance)")] public static void RunQAGateMT203()`
 
 #### `Assets/_Project/Editor/MT204SlimWindowFramesDistantTreesAndFourSidedZombiesQAVerification.cs` (359 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2216,7 +2219,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT204SlimWindowFramesDistantTreesAndFourSidedZombiesQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-204 (Slim Window Frames, Distant Pines & 4-Sided Zombies)")] public static void RunQAGateMT204()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-204 (Slim Window Frames, Distant Pines & 4-Sided Zombies)")] public static void RunQAGateMT204()`
 
 #### `Assets/_Project/Editor/MT205ErgonomicFlashlightAndFlyingNailProjectileQAVerification.cs` (1010 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2229,7 +2232,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT205ErgonomicFlashlightAndFlyingNailProjectileQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-205 (Ergonomic Flashlight & Flying 3D Nail Projectile)")] public static void RunQAGateMT205()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-205 (Ergonomic Flashlight & Flying 3D Nail Projectile)")] public static void RunQAGateMT205()`
 
 #### `Assets/_Project/Editor/MT206FullRegressionAndBudgetQAVerification.cs` (195 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2240,7 +2243,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT206FullRegressionAndBudgetQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-206 (Combined MT-202..MT-205 Regression & Quest 3S Budget Audit)")] public static void RunQAGateMT206()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-206 (Combined MT-202..MT-205 Regression & Quest 3S Budget Audit)")] public static void RunQAGateMT206()`
 
 #### `Assets/_Project/Editor/MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification.cs` (663 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2254,7 +2257,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT207BoundarylessManifestAndFullEnvironmentalMeshPlayspaceQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-207 (Boundaryless Manifest & Full Environmental Mesh Playspace)")] public static void RunQAGateMT207()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-207 (Boundaryless Manifest & Full Environmental Mesh Playspace)")] public static void RunQAGateMT207()`
   - `public static void RunQAGateMT207WithMandatoryRegressions()`
 
 #### `Assets/_Project/Editor/MT208TouchPlusExactButtonCalloutAlignmentQAVerification.cs` (754 lines)
@@ -2273,7 +2276,7 @@ EditorBuildSettings:
   - `public Vector3 vertex1`
   - `public Vector3 vertex2`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-208 (Touch Plus 3D Button Dots & Multi-Angle Callouts)")] public static void RunQAGateMT208()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-208 (Touch Plus 3D Button Dots & Multi-Angle Callouts)")] public static void RunQAGateMT208()`
   - `public static void RunQAGateMT208WithMandatoryRegressions()`
 
 #### `Assets/_Project/Editor/MT209BoundarylessReleaseManifestAndRegressionQAVerification.cs` (227 lines)
@@ -2285,7 +2288,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT209BoundarylessReleaseManifestAndRegressionQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-209 (Boundaryless Release Regression & Quest 3S Budget Sweep)")] public static void RunQAGateMT209()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-209 (Boundaryless Release Regression & Quest 3S Budget Sweep)")] public static void RunQAGateMT209()`
 
 #### `Assets/_Project/Editor/MT20FoleySfxVerification.cs` (344 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2296,7 +2299,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT20FoleySfxVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/MT-20 Foley SFX Pipeline")] public static void RunVerification()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/MT-20 Foley SFX Pipeline")] public static void RunVerification()`
 
 #### `Assets/_Project/Editor/MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification.cs` (1205 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2309,7 +2312,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT210FurnitureInteriorWallPortalDepthOcclusionQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-210 (Furniture & Interior Wall Portal Depth Occlusion)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-210 (Furniture & Interior Wall Portal Depth Occlusion)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT210()`
   - `public static void RunMT210AndMandatoryRegressionBatch()`
 
@@ -2322,7 +2325,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT211FullRegressionManifestAndReleaseDeployQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-211 (Full Combined Regression, Manifest & v0.9.140 Release Audit)")] public static void RunQAGateMT211()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-211 (Full Combined Regression, Manifest & v0.9.140 Release Audit)")] public static void RunQAGateMT211()`
 
 #### `Assets/_Project/Editor/MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification.cs` (641 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2334,7 +2337,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT212ExternalIPPurgeAndPlainspeakTunablesQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-212 (External-IP Purge & 85 Plainspeak Tunables)")] public static void RunQAGateMT212()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-212 (External-IP Purge & 85 Plainspeak Tunables)")] public static void RunQAGateMT212()`
   - `public static void RunMT212AndMandatoryRegressionBatch()`
 
 #### `Assets/_Project/Editor/MT213LanLobbyAutoOpenWallPodsAndErrorHandlingQAVerification.cs` (1115 lines)
@@ -2348,7 +2351,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT213LanLobbyAutoOpenWallPodsAndErrorHandlingQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-213 (LAN Auto-Open, 6P Group Fist-Bump & Error Banners)")] public static void RunQAGateMT213()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-213 (LAN Auto-Open, 6P Group Fist-Bump & Error Banners)")] public static void RunQAGateMT213()`
   - `public static void RunMT213AndMandatoryRegressionBatch()`
 
 #### `Assets/_Project/Editor/MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification.cs` (606 lines)
@@ -2361,7 +2364,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT214ZombieGroundAccelTurnBoostAndHitStopQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-214 (Zombie Accel, Turn Boost & Localized Hit Stop)")] public static void RunQAGateMT214()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-214 (Zombie Accel, Turn Boost & Localized Hit Stop)")] public static void RunQAGateMT214()`
 
 #### `Assets/_Project/Editor/MT215LocomotionHitStopReleaseAndBudgetQAVerification.cs` (302 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2372,7 +2375,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT215LocomotionHitStopReleaseAndBudgetQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-215 (v0.9.141 Full Locomotion, Hit-Stop & Budget Sweep)")] public static void RunQAGateMT215()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-215 (v0.9.141 Full Locomotion, Hit-Stop & Budget Sweep)")] public static void RunQAGateMT215()`
 
 #### `Assets/_Project/Editor/MT216DashboardRequestConsoleAndUsbWirelessAdbQAVerification.cs` (447 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2382,7 +2385,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT216DashboardRequestConsoleAndUsbWirelessAdbQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-216 (Dashboard Console & USB/Wireless ADB)")] public static void RunQAGateMT216()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-216 (Dashboard Console & USB/Wireless ADB)")] public static void RunQAGateMT216()`
   - `public static void RunMT216AndMandatoryRegressionBatch()`
 
 #### `Assets/_Project/Editor/MT21LobbyFireDevRoomVerification.cs` (304 lines)
@@ -2396,7 +2399,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT21LobbyFireDevRoomVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/MT-21 Lobby Pods, Fire +Y & Dev Room")] public static void RunVerification()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/MT-21 Lobby Pods, Fire +Y & Dev Room")] public static void RunVerification()`
 
 #### `Assets/_Project/Editor/MT220MRCratesOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification.cs` (866 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2408,7 +2411,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT220MRCratesOcclusionCrossBeamsSixtyFootVistaAndZeroTwistQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-220 (MR Crates, 6 Visual Bugs, Cross-Beams, 60ft Fog & Zero-Twist)")] public static void RunQAGateMT220()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-220 (MR Crates, 6 Visual Bugs, Cross-Beams, 60ft Fog & Zero-Twist)")] public static void RunQAGateMT220()`
   - `public static void RunMT220FullNineGateRegressionBatch()`
 
 #### `Assets/_Project/Editor/MT221ChaosMRSetupLobbyWanderCratesAnd6PSyncQAVerification.cs` (500 lines)
@@ -2421,7 +2424,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT221ChaosMRSetupLobbyWanderCratesAnd6PSyncQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-221 (Chaos MR Varieties, AI Lobby Crate Wander & 6P Sync)")] public static void RunQAGateMT221()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-221 (Chaos MR Varieties, AI Lobby Crate Wander & 6P Sync)")] public static void RunQAGateMT221()`
   - `public static void RunMT221RequiredSevenGateBatch()`
 
 #### `Assets/_Project/Editor/MT223BootPassthroughAndUnalignedJoinerCleanGateQAVerification.cs` (1177 lines)
@@ -2435,7 +2438,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT223BootPassthroughAndUnalignedJoinerCleanGateQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-223 (Boot Passthrough, Unaligned Joiner HUD, 12-Frame Nose-Tip Filter & Torso Safety)")] public static void RunQAGateMT223()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-223 (Boot Passthrough, Unaligned Joiner HUD, 12-Frame Nose-Tip Filter & Torso Safety)")] public static void RunQAGateMT223()`
   - `public static void RunMT223MandatoryFourGateBatch()`
 
 #### `Assets/_Project/Editor/MT224ProgressiveWaveEntrywaysAndCrateWallBreachPortalsQAVerification.cs` (1038 lines)
@@ -2448,7 +2451,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT224ProgressiveWaveEntrywaysAndCrateWallBreachPortalsQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-224 (Per-Wave Entryway Ramp 1..N + Fitted Wall & Crate Purple Breach Portals)")] public static void RunQAGateMT224()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-224 (Per-Wave Entryway Ramp 1..N + Fitted Wall & Crate Purple Breach Portals)")] public static void RunQAGateMT224()`
   - `public static void RunMT224MandatoryFourGateBatch()`
 
 #### `Assets/_Project/Editor/MT225FastIncrementalQuestBuildPipelineQAVerification.cs` (147 lines)
@@ -2459,7 +2462,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT225FastIncrementalQuestBuildPipelineQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-225 (Fast Incremental Quest Build Pipeline)")] public static void RunQAGateMT225()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-225 (Fast Incremental Quest Build Pipeline)")] public static void RunQAGateMT225()`
 
 #### `Assets/_Project/Editor/MT226QuestPlaytestKioskScaleMiddleWallResetAndFontQAVerification.cs` (1278 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2472,7 +2475,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT226QuestPlaytestKioskScaleMiddleWallResetAndFontQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-226 (0.67x Kiosk/Mirror, Middle Wall Occlusion, Zero-Duplicate Reset Crates & 4ft Crisp Fonts)")] public static void RunQAGateMT226()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-226 (0.67x Kiosk/Mirror, Middle Wall Occlusion, Zero-Duplicate Reset Crates & 4ft Crisp Fonts)")] public static void RunQAGateMT226()`
 
 #### `Assets/_Project/Editor/MT227SingleTruthToolbeltDrawAndZeroPistolDuplicationQAVerification.cs` (676 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2484,7 +2487,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT227SingleTruthToolbeltDrawAndZeroPistolDuplicationQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-227 (Single-Truth Toolbelt & Zero Pistol Duplication)")] public static void RunQAGateMT227()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-227 (Single-Truth Toolbelt & Zero Pistol Duplication)")] public static void RunQAGateMT227()`
 
 #### `Assets/_Project/Editor/MT22ObjectPoolingAndLightCapVerification.cs` (608 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2498,7 +2501,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT22ObjectPoolingAndLightCapVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run MT-22 Object Pooling & 2-Light Cap Verification")] public static void RunVerification()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run MT-22 Object Pooling & 2-Light Cap Verification")] public static void RunVerification()`
 
 #### `Assets/_Project/Editor/MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification.cs` (1097 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2510,7 +2513,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT230ZombieHitLoopLimpCrawlAndChaosKinematicsQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-230 (Zombie Hit-Loop, Limp Slip, Crawler Floor & Chaos Kinematics)")] public static void RunQAGateMT230()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-230 (Zombie Hit-Loop, Limp Slip, Crawler Floor & Chaos Kinematics)")] public static void RunQAGateMT230()`
   - `public static void RunAllMT230Direct3D12Gates()`
 
 #### `Assets/_Project/Editor/MT231PistolGripAndSubMeshIsolationQAVerification.cs` (662 lines)
@@ -2524,7 +2527,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT231PistolGripAndSubMeshIsolationQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-231 (Pistol Grip & Sub-Mesh Isolation)")] public static void RunQAGateMT231()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-231 (Pistol Grip & Sub-Mesh Isolation)")] public static void RunQAGateMT231()`
 
 #### `Assets/_Project/Editor/MT233ChaosPerCategoryDurationsDiagnosticDumpAndSoakQAVerification.cs` (546 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2535,7 +2538,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT233ChaosPerCategoryDurationsDiagnosticDumpAndSoakQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-233 (Chaos Per-Category Durations, Diagnostic Dump & Wave Soak)")] public static void RunQAGateMT233()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-233 (Chaos Per-Category Durations, Diagnostic Dump & Wave Soak)")] public static void RunQAGateMT233()`
   - `public static void RunAllMT233Direct3D12Gates()`
   - `public static void RunAllMT230AndMT233Direct3D12Gates()`
 
@@ -2549,7 +2552,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT234WindowClimbsCrateLandingAndHybridNavMeshQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-234 (Variable Window Climbs, Cross-Beam Hide, Crate Landing & Hybrid NavMesh)")] public static void RunQAGateMT234()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-234 (Variable Window Climbs, Cross-Beam Hide, Crate Landing & Hybrid NavMesh)")] public static void RunQAGateMT234()`
 
 #### `Assets/_Project/Editor/MT235BootGateZeroFloorGearAndSoloPlayNonBlockingQAVerification.cs` (946 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2564,7 +2567,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `public StaticScanProvider(Action<MRRoomScanSnapshot> populate)`
   - `public bool TryGetRoomScan(MRRoomScanSnapshot snapshot)`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-235 (Screen 0 Zero Floor Gear & <25ms Non-Blocking SOLO PLAY + Async NavMesh)")] public static void RunQAGateMT235()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-235 (Screen 0 Zero Floor Gear & <25ms Non-Blocking SOLO PLAY + Async NavMesh)")] public static void RunQAGateMT235()`
 
 #### `Assets/_Project/Editor/MT23ArchitectureAndPerformanceGuard.cs` (856 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2581,7 +2584,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Suite 9 — Architecture & Performance Guard (MT-23)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run Suite 9 — Architecture & Performance Guard (MT-23)")] public static void RunFromMenu()`
   - `public static void RunSuite9ArchitectureAndPerformanceGuard()`
 
 #### `Assets/_Project/Editor/MT31InteriorLightingAndWiringQAVerification.cs` (32 lines)
@@ -2624,7 +2627,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT35SinglePodLobbyUIDeduplicationQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-35 (Single-Pod Lobby UI & Readability)")] public static void RunQAGateMT35()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-35 (Single-Pod Lobby UI & Readability)")] public static void RunQAGateMT35()`
 
 #### `Assets/_Project/Editor/MT38VRScreenshotAndReleaseQAVerification.cs` (355 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2635,7 +2638,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT38VRScreenshotAndReleaseQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-38 (MR Screenshot Chord & Build Guard)")] public static void RunQAGateMT38()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-38 (MR Screenshot Chord & Build Guard)")] public static void RunQAGateMT38()`
 
 #### `Assets/_Project/Editor/MT39FurnitureMasterAtlasQAVerification.cs` (384 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2649,7 +2652,7 @@ EditorBuildSettings:
   - `public int Col`
   - `public int Row`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Build Master Furniture Atlas Material & Run QA Gate MT-39")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Build Master Furniture Atlas Material & Run QA Gate MT-39")] public static void RunFromMenu()`
   - `public static void BuildMaterialAndRunQAGateMT39()`
 
 #### `Assets/_Project/Editor/MT40ModularTablesAndChairQAVerification.cs` (302 lines)
@@ -2670,7 +2673,7 @@ EditorBuildSettings:
   - `public string[] ExpectedPartNames`
   - `public string PreviewRelPath`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-40 (Modular Tables & Chair)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-40 (Modular Tables & Chair)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT40()`
 
 #### `Assets/_Project/Editor/MT41ModularStorageAndBedQAVerification.cs` (301 lines)
@@ -2691,7 +2694,7 @@ EditorBuildSettings:
   - `public string[] ExpectedPartNames`
   - `public string PreviewRelPath`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-41 (Modular Storage & Bed)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-41 (Modular Storage & Bed)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT41()`
 
 #### `Assets/_Project/Editor/MT42ModularUpholsteredSeatingQAVerification.cs` (353 lines)
@@ -2712,7 +2715,7 @@ EditorBuildSettings:
   - `public string[] ExpectedPartNames`
   - `public string PreviewRelPath`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-42 (Modular Upholstered Seating)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-42 (Modular Upholstered Seating)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT42()`
 
 #### `Assets/_Project/Editor/MT43ModularFurnitureBreakQAVerification.cs` (450 lines)
@@ -2725,7 +2728,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT43ModularFurnitureBreakQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-43 (Localized Break, Shatter & 1:1 Sync)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-43 (Localized Break, Shatter & 1:1 Sync)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT43()`
 
 #### `Assets/_Project/Editor/MT44CleanupAndSecondarySystemsQAVerification.cs` (381 lines)
@@ -2739,7 +2742,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT44CleanupAndSecondarySystemsQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-44 (Cleanup, 18 Foley & Secondary Systems)")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-44 (Cleanup, 18 Foley & Secondary Systems)")] public static void RunFromMenu()`
   - `public static void RunQAGateMT44()`
 
 #### `Assets/_Project/Editor/MT45MusicManagerAndPlaylistVerification.cs` (216 lines)
@@ -2756,7 +2759,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-45 — Music Manager & Playlist Sync")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-45 — Music Manager & Playlist Sync")] public static void RunFromMenu()`
   - `public static void RunQAGateMT45()`
 
 #### `Assets/_Project/Editor/MT46VIPRadioTunerAndLobbyAudioVerification.cs` (388 lines)
@@ -2774,7 +2777,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-46 — VIP Radio TUNE & Lobby Audio")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-46 — VIP Radio TUNE & Lobby Audio")] public static void RunFromMenu()`
   - `public static void RunQAGateMT46()`
 
 #### `Assets/_Project/Editor/MT47ShopAndGameOverVIPRadioVerification.cs` (348 lines)
@@ -2792,7 +2795,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-47 — Shop & Game Over VIP Radios")] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-47 — Shop & Game Over VIP Radios")] public static void RunFromMenu()`
   - `public static void RunQAGateMT47()`
 
 #### `Assets/_Project/Editor/MT52FlushBarricadeNailsQAVerification.cs` (288 lines)
@@ -2805,7 +2808,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT52FlushBarricadeNailsQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Flush Barricade Nail Seating Verification (QA Gate MT-52)", false, 252)] public static void RunQAGateMT52()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run Flush Barricade Nail Seating Verification (QA Gate MT-52)", false, 252)] public static void RunQAGateMT52()`
 
 #### `Assets/_Project/Editor/MT54HolsterBackAlignmentQAVerification.cs` (393 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2823,7 +2826,7 @@ EditorBuildSettings:
   - `public int preferredSlot`
   - `public bool hasPistolGrip`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-54 (Holster Back Alignment)", false, 254)] public static void RunQAGateMT54()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-54 (Holster Back Alignment)", false, 254)] public static void RunQAGateMT54()`
 
 #### `Assets/_Project/Editor/MT55FlatPlanksAndSillFreeWindowsQAVerification.cs` (58 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2850,7 +2853,7 @@ EditorBuildSettings:
   - `public MRPortalFrameStyle frameStyle`
   - `public int playerCount`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-56 (Staged Starter Furniture)", false, 256)] public static void RunQAGateMT56()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-56 (Staged Starter Furniture)", false, 256)] public static void RunQAGateMT56()`
 
 #### `Assets/_Project/Editor/MT58GameOverBoardWallClearanceQAVerification.cs` (889 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2862,7 +2865,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT58GameOverBoardWallClearanceQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Game Over Wall Clearance Verification (QA Gate MT-58)", false, 258)] public static void RunQAGateMT58()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run Game Over Wall Clearance Verification (QA Gate MT-58)", false, 258)] public static void RunQAGateMT58()`
 
 #### `Assets/_Project/Editor/MT59VisualProofScreencapRunner.cs` (1551 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2885,7 +2888,7 @@ EditorBuildSettings:
   - `public string extraLabel`
   - `public bool passed`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Capture 15-Shot Pure-MR Visual Proof Screencaps (QA Gate MT-172)", false, 259)] public static void CaptureAllVisualProofs()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Capture 15-Shot Pure-MR Visual Proof Screencaps (QA Gate MT-172)", false, 259)] public static void CaptureAllVisualProofs()`
 
 #### `Assets/_Project/Editor/MT63LobbyHideAndOccludedTextQAVerification.cs` (295 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2896,7 +2899,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT63LobbyHideAndOccludedTextQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-63 (Lobby Hide & Occluded3DText)")] public static void RunQAGateMT63()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-63 (Lobby Hide & Occluded3DText)")] public static void RunQAGateMT63()`
 
 #### `Assets/_Project/Editor/MT64GloveBoundsAndBeltHoverPolishQAVerification.cs` (303 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2908,7 +2911,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT64GloveBoundsAndBeltHoverPolishQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-64 (Glove Bounds & Belt Hover Polish)")] public static void RunQAGateMT64()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-64 (Glove Bounds & Belt Hover Polish)")] public static void RunQAGateMT64()`
 
 #### `Assets/_Project/Editor/MT65MRHazardBoxAndVisibleRadioTuneQAVerification.cs` (601 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -2926,7 +2929,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-65 (MR Hazard Box & Visible Radio TUNE)", false, 265)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-65 (MR Hazard Box & Visible Radio TUNE)", false, 265)] public static void RunFromMenu()`
   - `public static void RunQAGateMT65()`
 
 #### `Assets/_Project/Editor/MT66ConicalPinesAndTitleCardPolishQAVerification.cs` (411 lines)
@@ -2945,7 +2948,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-66 (Conical Pines & Title Card Polish)", false, 266)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-66 (Conical Pines & Title Card Polish)", false, 266)] public static void RunFromMenu()`
   - `public static void RunQAGateMT66()`
 
 #### `Assets/_Project/Editor/MT67IllustratedTitleCardAndRopeMRQAVerification.cs` (309 lines)
@@ -2963,7 +2966,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-67 (Die-Cut Illustrated Title Card & Rope MR Plaque)", false, 267)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-67 (Die-Cut Illustrated Title Card & Rope MR Plaque)", false, 267)] public static void RunFromMenu()`
   - `public static void RunQAGateMT67()`
 
 #### `Assets/_Project/Editor/MT68OfficialControllerMeshesQAVerification.cs` (228 lines)
@@ -2981,7 +2984,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-68 (Official Quest 3 Touch Plus Meshes)", false, 268)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-68 (Official Quest 3 Touch Plus Meshes)", false, 268)] public static void RunFromMenu()`
   - `public static void RunQAGateMT68()`
 
 #### `Assets/_Project/Editor/MT69CustomComicHorrorFontsQAVerification.cs` (546 lines)
@@ -3000,7 +3003,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-69 (Custom Comic-Horror Fonts & Outlined Occluded3DText)", false, 269)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-69 (Custom Comic-Horror Fonts & Outlined Occluded3DText)", false, 269)] public static void RunFromMenu()`
   - `public static void RunQAGateMT69()`
 
 #### `Assets/_Project/Editor/MT73MRHolographicHazardTunnelQAVerification.cs` (578 lines)
@@ -3018,7 +3021,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-73 (MR Holographic Hazard Tunnel)", false, 273)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-73 (MR Holographic Hazard Tunnel)", false, 273)] public static void RunFromMenu()`
   - `public static void RunQAGateMT73()`
 
 #### `Assets/_Project/Editor/MT85PersistentPlayerIdentityAndWalletQAVerification.cs` (209 lines)
@@ -3029,7 +3032,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT85PersistentPlayerIdentityAndWalletQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-85 (Persistent GUID & Wallet Reconnect)")] public static void RunQAGateMT85()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-85 (Persistent GUID & Wallet Reconnect)")] public static void RunQAGateMT85()`
 
 #### `Assets/_Project/Editor/MT88DarkOakPlankFramesQAVerification.cs` (433 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3045,7 +3048,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-88 (3D Dark Oak Plank Frames)", false, 288)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-88 (3D Dark Oak Plank Frames)", false, 288)] public static void RunFromMenu()`
   - `public static void RunQAGateMT88()`
 
 #### `Assets/_Project/Editor/MT89LobbyLeaderboardBruteeAndCoinsQAVerification.cs` (248 lines)
@@ -3064,7 +3067,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-89 (Lobby Leaderboard, West Brutee & 5 Flat Coins)", false, 289)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-89 (Lobby Leaderboard, West Brutee & 5 Flat Coins)", false, 289)] public static void RunFromMenu()`
   - `public static void RunQAGateMT89()`
 
 #### `Assets/_Project/Editor/MT90SquirtsWalkAnimationQAVerification.cs` (453 lines)
@@ -3081,7 +3084,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-90 (Squirts Scurry Walk Animation)", false, 290)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-90 (Squirts Scurry Walk Animation)", false, 290)] public static void RunFromMenu()`
   - `public static void RunQAGateMT90()`
 
 #### `Assets/_Project/Editor/MT92MatchTelemetryAndHighlightsQAVerification.cs` (306 lines)
@@ -3099,7 +3102,7 @@ EditorBuildSettings:
   - `public bool passed`
   - `public string details`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-92 (Match Telemetry & Highlights)", false, 292)] public static void RunFromMenu()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-92 (Match Telemetry & Highlights)", false, 292)] public static void RunFromMenu()`
   - `public static void RunQAGateMT92()`
 
 #### `Assets/_Project/Editor/MT96MRMultiRoomWallOcclusionQAVerification.cs` (287 lines)
@@ -3111,7 +3114,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT96MRMultiRoomWallOcclusionQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-96 (Multi-Room Wall Depth Occlusion GPU Proof)")] public static void RunQAGateMT96()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-96 (Multi-Room Wall Depth Occlusion GPU Proof)")] public static void RunQAGateMT96()`
 
 #### `Assets/_Project/Editor/MT97MRMultiRoomHallwayNavigationQAVerification.cs` (309 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3122,7 +3125,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class MT97MRMultiRoomHallwayNavigationQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate MT-97 (MR Multi-Room & Hallway Navigation)")] public static void RunQAGateMT97()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate MT-97 (MR Multi-Room & Hallway Navigation)")] public static void RunQAGateMT97()`
 
 #### `Assets/_Project/Editor/PlayspaceThemeScreenshotter.cs` (18 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3240,7 +3243,7 @@ EditorBuildSettings:
   - `public float UnscaledBellyCoVY`
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Rebuild All 5 Stylized Zombie Prefabs (BL-281)", false, 26)] public static void RebuildAll5StylizedZombiePrefabs()`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Stylized Zombie Lineup & Rig QA", false, 281)] public static void RunQAGateStylizedZombies()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run Stylized Zombie Lineup & Rig QA", false, 281)] public static void RunQAGateStylizedZombies()`
   - `public static void RunBL281Direct3D12FullSuite()`
   - `public static void RunBL288Direct3D12FullSuite()`
   - `public static void RunBL290Direct3D12CoreSuite()`
@@ -3262,8 +3265,8 @@ EditorBuildSettings:
   - `public bool IsBrutee`
   - `public bool IsSquirts`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run Hunyuan3D Zombie Side-by-Side Audit (BL-286)", false, 282)] public static void RunHunyuanZombieDiagnosticRenders()`
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Render Clean URP Lit (No Toon) Zombie Proofs", false, 283)] public static void RenderNoToonLitDiagnosticProofs()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run Hunyuan3D Zombie Side-by-Side Audit (BL-286)", false, 282)] public static void RunHunyuanZombieDiagnosticRenders()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Render Clean URP Lit (No Toon) Zombie Proofs", false, 283)] public static void RenderNoToonLitDiagnosticProofs()`
 
 #### `Assets/_Project/Editor/StylizedZombiePrefabRebuilder.ZombieMoCapAndLobby.cs` (799 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -3303,7 +3306,7 @@ EditorBuildSettings:
 - **Types:**
   - `public static class TitleCardAndRebrandQAVerification`
 - **Public / Protected / Internal Methods:**
-  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Run QA Gate TC-RB05 (Title Card, Black Void & Rebrand)", false, 68)] public static void RunQAGateTCRB05()`
+  - `[MenuItem("BarricadeGameQuest/5. QA and Testing/Legacy Archive/Run QA Gate TC-RB05 (Title Card, Black Void & Rebrand)", false, 68)] public static void RunQAGateTCRB05()`
 
 #### `Assets/_Project/Editor/TitleCardPrefabBuilder.cs` (303 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
@@ -5094,8 +5097,8 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.UI`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`25`):** `AudioOcclusionProbe`, `BGMusicManager`, `CoLocatedPlayerRig`, `ComicAudioManager`, `CrossPlatformVRInput`, `DarkOakPlankFrameBuilder`, `DualModeNetworkManager`, `DualModeVFXManager`, `InteractiveStationReactiveAnimator`, `LobbyHubManager`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PopUpShopEconomy`, `PortalEntryAnchor`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `VIPRadioPlaybackAnimator`, `VRHandGrabber`, `VRHapticsManager`, `VRWeaponInstance`, `WaveManager`, `World3DPushButton`
-- **Inbound Runtime Callers (`7`):** `GameServiceRegistry`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.WaveEntrywayRamp`, `PassthroughAndDepthBootstrap`, `SessionLaunchGateController`, `ZombieBreachAndLimbAI`
-- **Referenced By Editor Builders/Tools (`2`):** `ChaosGameplayBlindspotsAndUXScenarios`, `MainGameplaySceneBuilder`
+- **Inbound Runtime Callers (`8`):** `ChaosArtifactWatchdog`, `GameServiceRegistry`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.WaveEntrywayRamp`, `PassthroughAndDepthBootstrap`, `SessionLaunchGateController`, `ZombieBreachAndLimbAI`
+- **Referenced By Editor Builders/Tools (`3`):** `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `MainGameplaySceneBuilder`
 - **Covered By QA Gates (`5`):** `MT-18`, `MT-110`, `MT-192`, `Batch-1`, `Hardening-DQAV`
 - **Singletons Accessed:** `BGMusicManager.Instance`, `ComicAudioManager.Instance`, `DualModeVFXManager.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `MainGameplayMatchController.Instance`, `NetworkManager.Singleton`, `PassthroughAndDepthBootstrap.Instance`, `PopUpShopEconomy.Instance`, `RoomProfilePersistence.Instance`, `SessionLaunchGateController.Instance`, `WaveManager.Instance`
 - **Events Subscribed (`+=` / `-=`):** `LobbyHubManager.OnReturnedToLobby`, `SessionLaunchGateController.OnMRSpaceSetupRequested`, `SessionLaunchGateController.OnScreenChanged`, `WaveManager.OnGameOver`, `WaveManager.OnWaveEndedSmokeDespawn`, `WaveManager.OnWaveStarted`
@@ -5715,7 +5718,7 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`6`):** `BGMusicManager`, `LobbyFloorTransition`, `MRPortalFrameMaterialCatalog`, `MRRoomLayoutNetworkSync`, `RoomPortalManager`, `WaveManager`
-- **Inbound Runtime Callers (`16`):** `BonusObjectiveManager`, `DualModeNetworkManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyInteractivePanelsController`, `LobbySettingsPopupMenu`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `PlayerHealthAndRevive`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `WaveManager`, `ZombieBreachAndLimbAI`
+- **Inbound Runtime Callers (`17`):** `BonusObjectiveManager`, `ChaosArtifactWatchdog`, `DualModeNetworkManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyInteractivePanelsController`, `LobbySettingsPopupMenu`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `PlayerHealthAndRevive`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `WaveManager`, `ZombieBreachAndLimbAI`
 - **Referenced By Editor Builders/Tools (`5`):** `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder`
 - **Covered By QA Gates (`19`):** `MT-59`, `MT-67`, `MT-123`, `MT-125`, `MT-163`, `MT-165`, `MT-166`, `MT-193`, `MT-197`, `MT-198`, `MT-207`, `MT-213`, `MT-220`, `MT-223`, `Batch-3`, `Hardening-AQAV`, `Hardening-DQAV`, `Hardening-GQAV`, `TitleCardAndRebrandQA`
 - **Singletons Accessed:** `BGMusicManager.Instance`, `WaveManager.Instance`
@@ -6981,7 +6984,7 @@ EditorBuildSettings:
 #### `Assets/_Project/Scripts/Gameplay/PlayerToolbeltAndWeaponController.cs` (35 lines)
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Imports:** `UnityEngine`
-- **Inbound Runtime Callers (`5`):** `DesktopFpsSimulator`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `WeaponDefinitionSO`
+- **Inbound Runtime Callers (`6`):** `ChaosArtifactWatchdog`, `DesktopFpsSimulator`, `VRHapticsManager`, `VRHolsterableItem`, `VRWaistToolbeltHolsterSystem`, `WeaponDefinitionSO`
 - **Referenced By Editor Builders/Tools (`2`):** `ChaosGameplayBlindspotsAndUXScenarios`, `WeaponDefinitionAssetGenerator`
 - **Covered By QA Gates (`1`):** `MT-207`
 - **Types:**
@@ -7491,7 +7494,7 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.Gameplay`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`6`):** `BGMusicManager`, `ComicAudioManager`, `GameOverLeaderboardUI`, `LobbyHubManager`, `MRPortalFrameMaterialCatalog`, `MatchPlayerStatsTracker`
-- **Inbound Runtime Callers (`33`):** `ArcadeLeaderboardManager`, `BGMusicManager`, `BonusObjectiveManager`, `CoLocatedPlayerRig`, `DevRoomVRPointerInteractor`, `DualModeNetworkManager`, `DualModeVFXManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MainGameplayMatchController.WaveEntrywayRamp`, `MatchPlayerStatsTracker`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `PlayerHealthAndRevive`, `PopUpShopEconomy`, `QuestPerformanceProfilerHUD`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `QuestPerformanceProfilerHUD.FlightRecorder`, `RoomPortalManager`, `SessionLaunchGateController.InGameQuickMenu`, `SharedZTokenDistributor`, `VRHandGrabber`, `VRWeaponInstance`
+- **Inbound Runtime Callers (`34`):** `ArcadeLeaderboardManager`, `BGMusicManager`, `BonusObjectiveManager`, `ChaosArtifactWatchdog`, `CoLocatedPlayerRig`, `DevRoomVRPointerInteractor`, `DualModeNetworkManager`, `DualModeVFXManager`, `GameOverLeaderboardUI`, `GameServiceRegistry`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyFloorTransition`, `LobbyHubManager`, `LobbyInteractivePanelsController`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `MainGameplayMatchController`, `MainGameplayMatchController.WaveEntrywayRamp`, `MatchPlayerStatsTracker`, `PassthroughAndDepthBootstrap`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `PlayerHealthAndRevive`, `PopUpShopEconomy`, `QuestPerformanceProfilerHUD`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `QuestPerformanceProfilerHUD.FlightRecorder`, `RoomPortalManager`, `SessionLaunchGateController.InGameQuickMenu`, `SharedZTokenDistributor`, `VRHandGrabber`, `VRWeaponInstance`
 - **Referenced By Editor Builders/Tools (`5`):** `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder`
 - **Covered By QA Gates (`26`):** `MT-16`, `MT-17`, `MT-18`, `MT-22`, `MT-63`, `MT-123`, `MT-125`, `MT-149`, `MT-154`, `MT-155`, `MT-162`, `MT-165`, `MT-166`, `MT-184`, `MT-185`, `MT-205`, `MT-207`, `MT-224`, `MT-227`, `MT-234`, `MT-235`, `Hardening-BQAV`, `Hardening-CQAV`, `Hardening-DQAV`, `Hardening-GQAV`, `Hardening-PQAV`
 - **Singletons Accessed:** `BGMusicManager.Instance`, `ComicAudioManager.Instance`, `GameOverLeaderboardUI.Instance`, `LobbyHubManager.Instance`, `MainGameplayMatchController.Instance`, `NetworkManager.Singleton`
@@ -7586,7 +7589,7 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.Gameplay.Weapons`
 - **Key Imports:** `Unity.Netcode`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`7`):** `MultiHandPhysicsGrab`, `PlayerToolbeltAndWeaponController`, `RuntimeMaterialCache`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `WeaponDefinitionSO`
-- **Inbound Runtime Callers (`16`):** `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `PerPlayerPopUpShopStation`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePortalTraversal`
+- **Inbound Runtime Callers (`17`):** `ChaosArtifactWatchdog`, `CoLocatedPlayerRig`, `DesktopFpsSimulator`, `DevRoomUsableAssetFactory`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `ModularBreakableFurniture`, `MultiHandPhysicsGrab`, `PerPlayerPopUpShopStation`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `VRHandGrabber`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombiePortalTraversal`
 - **Referenced By Editor Builders/Tools (`7`):** `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPlayspaceAndNetworkScenarios`, `MainGameplaySceneBuilder`, `WeaponDefinitionAssetGenerator`, `WeaponPrefabBuilder`
 - **Covered By QA Gates (`15`):** `MT-17`, `MT-23`, `MT-43`, `MT-54`, `MT-59`, `MT-64`, `MT-154`, `MT-185`, `MT-196`, `MT-207`, `MT-227`, `MT-235`, `Hardening-BQAV`, `Hardening-GQAV`, `Hardening-PQAV`
 - **Singletons Accessed:** `NetworkManager.Singleton`
@@ -8233,12 +8236,13 @@ EditorBuildSettings:
   - `public bool ApplySharedQuestMeshChunkLocal( int meshSessionId, ushort chunkIndex, ushort totalChunks, int totalBytes, byte[] chunkData, bool treatAsRemoteJoiner = true)`
 - **Lifecycle Hooks Implemented:** `Awake`, `OnDestroy`, `OnNetworkSpawn`, `OnNetworkDespawn`, `Update`, `LateUpdate`
 
-#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (2233 lines)
+#### `Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs` (2493 lines)
 - **Namespace:** `BarricadeGameQuest.Testing`
-- **Key Imports:** `BarricadeGameQuest.XR`
-- **Outbound Runtime Dependencies (`5`):** `ChaosAuditContracts`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `WindowSafetyZone`
+- **Key Imports:** `BarricadeGameQuest.AI`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
+- **Outbound Runtime Dependencies (`12`):** `BonusObjectiveManager`, `ChaosAuditContracts`, `LobbyHubManager`, `PassthroughAndDepthBootstrap`, `PlayerToolbeltAndWeaponController`, `PortalArchitecturalFrameBuilder`, `RoomPortalManager`, `RoomProfilePersistence`, `VRHolsterableItem`, `WaveManager`, `WindowSafetyZone`, `World3DPushButton`
 - **Inbound Runtime Callers (`0`):** `(none -- root entry or Unity component hook)`
 - **Covered By QA Gates (`0`):** `(indirect / Chaos Suite)`
+- **Singletons Accessed:** `BonusObjectiveManager.Instance`, `LobbyHubManager.Instance`, `MainGameplayMatchController.Instance`, `PassthroughAndDepthBootstrap.Instance`, `WaveManager.Instance`
 - **Events Subscribed (`+=` / `-=`):** `Application.logMessageReceived`
 - **Shared-State & Engine Touchpoints:** `CameraClearOrPassthrough`, `RenderSettingsGlobal`, `PhysicsQueriesOrLayers`
 - **Types:**
@@ -8293,6 +8297,7 @@ EditorBuildSettings:
   - `public bool CheckEntityBelowFloor(Transform entity, float floorYMeters, string suspectedScript)`
   - `public bool CheckObbOverlap(string pairLabel, float separationMeters, Vector3 midpointWorld, string suspectedScript)`
   - `public bool AuditQuestPerformanceBudgets(out int estimatedBatches, out int activeTriangles, out int activeDynamicLights)`
+  - `public int EvaluatePassiveSoloOutcomeReferees( Transform eyeCameraOverride = null, bool enforceZeroLobbyDarknessNow = false)`
   - `public Color32[] RenderSightlinePixelsD24S8( Vector3 camWorldPos, Vector3 lookTargetWorldPos, Color clearColor, float fieldOfViewDeg = 58f, string optionalSavePngPath = null)`
   - `public static bool AreObstacleCrateBatchBudgetsValid( MRRoomBoundaryMeshBuilder boundaryBuilder, out int visibleCrateBatchCount, out int tallDepthOccluderBatchCount)`
   - `public bool CheckMRImmovableCrateVisionAndPhysicsIntegrity( MRRoomBoundaryMeshBuilder boundaryBuilder, GameObject optionalBackgroundPortalVisual = null, Vector3? optionalViewerEyeWorldPos = null, Vector3? optionalCrateSightlineFocusWorldPos = null, string optionalProofPngPath = null)`
@@ -10089,7 +10094,7 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`
 - **Outbound Runtime Dependencies (`14`):** `BarricadeGapAnalyzer`, `BonusObjectiveManager`, `MRNativeSpaceSetupController`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `PlayspaceModeManager`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRWeaponInstance`, `WaveManager`
-- **Inbound Runtime Callers (`18`):** `BonusObjectiveManager`, `DesktopFpsSimulator`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomBoundaryMeshBuilder.BreachCutouts`, `MRRoomLayoutNetworkSync`, `PerPlayerPopUpShopStation`, `PlayspaceModeManager`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `QuestPerformanceProfilerHUD.FlightRecorder`, `RoomPortalManager`, `RoomProfilePersistence`, `SessionLaunchGateController`, `SessionLaunchGateController.UnalignedJoinerHud`, `SpatialAlignmentManager`
+- **Inbound Runtime Callers (`19`):** `BonusObjectiveManager`, `ChaosArtifactWatchdog`, `DesktopFpsSimulator`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `MRNativeSpaceSetupController`, `MRPlayspaceStationPlanner`, `MRRoomBoundaryMeshBuilder`, `MRRoomBoundaryMeshBuilder.BreachCutouts`, `MRRoomLayoutNetworkSync`, `PerPlayerPopUpShopStation`, `PlayspaceModeManager`, `QuestPerformanceProfilerHUD.CoOpAutopilot`, `QuestPerformanceProfilerHUD.FlightRecorder`, `RoomPortalManager`, `RoomProfilePersistence`, `SessionLaunchGateController`, `SessionLaunchGateController.UnalignedJoinerHud`, `SpatialAlignmentManager`
 - **Referenced By Editor Builders/Tools (`7`):** `ChaosCombatPhysicsAndWaveScenarios`, `ChaosEndToEndWaveMatchLeakSoakRunner`, `ChaosGameplayBlindspotsAndUXScenarios`, `ChaosPeriodicLobbySyncAndOriginResetScenario`, `ChaosPlayspaceAndNetworkScenarios`, `ChaosSpaceSetupVarietiesAndLobbyWanderScenario`, `MainGameplaySceneBuilder`
 - **Covered By QA Gates (`44`):** `MT-59`, `MT-66`, `MT-67`, `MT-69`, `MT-88`, `MT-132`, `MT-133`, `MT-134`, `MT-140`, `MT-143`, `MT-145`, `MT-146`, `MT-147`, `MT-152`, `MT-153`, `MT-157`, `MT-160`, `MT-161`, `MT-163`, `MT-166`, `MT-174`, `MT-179`, `MT-184`, `MT-191`, `MT-192`, `MT-193`, `MT-197`, `MT-198`, `MT-200`, `MT-202`, `MT-207`, `MT-210`, `MT-213`, `MT-220`, `MT-221`, `MT-223`, `MT-224`, `MT-226`, `MT-234`, `MT-235`, `Batch-2`, `Batch-3`, `Hardening-AQAV`, `TitleCardAndRebrandQA`
 - **Singletons Accessed:** `BindingFlags.Instance`, `MRNativeSpaceSetupController.Instance`, `MRRoomBoundaryMeshBuilder.Instance`, `MRRoomLayoutNetworkSync.Instance`, `NetworkManager.Singleton`, `PlayspaceModeManager.Instance`, `RoomProfilePersistence.Instance`, `SessionLaunchGateController.Instance`, `WaveManager.Instance`
@@ -11408,7 +11413,7 @@ EditorBuildSettings:
 - **Namespace:** `BarricadeGameQuest.XR`
 - **Key Imports:** `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Core`
 - **Outbound Runtime Dependencies (`4`):** `ComicAudioManager`, `DevRoomWorldButton`, `RuntimeMaterialCache`, `VRHandGrabber`
-- **Inbound Runtime Callers (`18`):** `BonusObjectiveManager`, `DevRoomVRPointerInteractor`, `DevRoomWorldButton`, `GameOverLeaderboardUI`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `MRNativeSpaceSetupController`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `SessionLaunchGateController.UnalignedJoinerHud`, `VIPRadioInteractiveTuner`
+- **Inbound Runtime Callers (`19`):** `BonusObjectiveManager`, `ChaosArtifactWatchdog`, `DevRoomVRPointerInteractor`, `DevRoomWorldButton`, `GameOverLeaderboardUI`, `HeadClipFadeBlocker`, `LobbyFloatingPodManager`, `LobbyInteractivePanelsController`, `LobbyMirrorCalibrationStation`, `MRNativeSpaceSetupController`, `MainGameplayMatchController`, `MainGameplayMatchController.MRDevRoom`, `MainGameplayMatchController.MRDevWristTablet`, `PerPlayerPopUpShopStation`, `PerPlayerPopUpShopStation.WristHologram`, `SessionLaunchGateController`, `SessionLaunchGateController.InGameQuickMenu`, `SessionLaunchGateController.UnalignedJoinerHud`, `VIPRadioInteractiveTuner`
 - **Referenced By Editor Builders/Tools (`2`):** `ChaosCombatPhysicsAndWaveScenarios`, `ChaosGameplayBlindspotsAndUXScenarios`
 - **Covered By QA Gates (`21`):** `MT-46`, `MT-47`, `MT-58`, `MT-59`, `MT-65`, `MT-88`, `MT-117`, `MT-120`, `MT-123`, `MT-125`, `MT-131`, `MT-133`, `MT-142`, `MT-149`, `MT-150`, `MT-152`, `MT-160`, `MT-165`, `MT-198`, `MT-213`, `Hardening-EQAV`
 - **Singletons Accessed:** `ComicAudioManager.Instance`

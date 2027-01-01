@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2027-01-01",
-    "appVersion": "0.9.300",
+    "appVersion": "0.9.301",
     "dashboardVersion": "2.3.2",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6159,7 +6159,7 @@
       "title": "BL-301 - Consolidate Chaos Outcome Journeys & Declutter 156 QA Menus",
       "category": "Chaos Outcome Referees & Editor QA Menu Cleanup",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "dependencies": [
         "bl-300"
       ],

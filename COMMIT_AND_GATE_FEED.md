@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T15:48:48-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `869c987d674b422ab20e4ed5ffcf07e89040696f`
+- **Generated:** `2027-01-01T16:15:29-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `2f1be236b2ae84078e02caa5209af807436ead95`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,172 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `2f1be23` -- BL-301: Consolidate Chaos outcome referees, fix 4 stale findings & declutter 156 QA menus (v0.9.301)
+- **Commit SHA:** `2f1be236b2ae84078e02caa5209af807436ead95`
+- **Timestamp:** `2027-01-01T16:15:25-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   3 +-
+ docs/chaos-catalog.json                            |   2 +-
+ docs/project-state.json                            |   4 +-
+ unity/Assets/_Project/Editor/ChaosAuditRunner.cs   | 119 +++++++++-
+ .../Assets/_Project/Editor/ChaosCatalogExporter.cs |   2 +-
+ .../Editor/ChaosCombatPhysicsAndWaveScenarios.cs   | 194 ++++++++++-----
+ .../Editor/ChaosEndToEndWaveMatchLeakSoakRunner.cs |  11 +-
+ .../ChaosGameplayBlindspotsAndUXScenarios.cs       |  54 +++--
+ .../Editor/ChaosPlayspaceAndNetworkScenarios.cs    |   2 +-
+ .../_Project/Editor/DashboardTunableWatcher.cs     |   2 +-
+ .../Assets/_Project/Editor/EditorMRPlaytestMenu.cs |   4 +-
+ .../Editor/GloveSkinningIsolationQAVerification.cs |   2 +-
+ .../Editor/HardeningBatchAQAVerification.cs        |   2 +-
+ .../Editor/HardeningBatchBQAVerification.cs        |   2 +-
+ .../Editor/HardeningBatchCQAVerification.cs        |   2 +-
+ .../Editor/HardeningBatchDQAVerification.cs        |   2 +-
+ .../Editor/HardeningBatchEQAVerification.cs        |   2 +-
+ .../Editor/HardeningBatchFQAVerification.cs        |   2 +-
+ .../Editor/HardeningBatchGQAVerification.cs        |   2 +-
+ .../HardeningPlaytestBatchPQAVerification.cs       |   2 +-
+ .../MT107SurfaceDecalTransparencyQAVerification.cs |   2 +-
+ .../MT110QuestLevel0SerializationQAVerification.cs |   4 +-
+ ...17FingerLaserAndPinchMagnetismQAVerification.cs |   2 +-
+ ...MT118EditorMRPlaytestSimulatorQAVerification.cs |   2 +-
+ ...MT120LobbyPodErgonomicsAndHelpQAVerification.cs |   2 +-
+ .../MT122VfxAndBruteeHelmetQAVerification.cs       |   2 +-
+ ...hopOwnerCompactKioskAndPhantomQAVerification.cs |   2 +-
+ ...eKeyedCareerStatsAndMirrorZoneQAVerification.cs |   2 +-
+ ...SelectorAutoGameOverAndVersionQAVerification.cs |   2 +-
+ ...8PlayerToolbeltsAndWeaponGripsQAVerification.cs |   2 +-
+ ...1SingleLaserAndFloatingHandFixQAVerification.cs |   2 +-
+ ...etupZeroOcclusionAndBootOriginQAVerification.cs |   2 +-
+ .../Editor/MT133MRPlayspaceChaosBetaTester.cs      |   2 +-
+ ...T134QuestScanAndObstacleTracerQAVerification.cs |   2 +-
+ .../MT138ChaosCoreAndWatchdogQAVerification.cs     |   2 +-
+ .../MT140MetaOpenXR211AndBoundaryQAVerification.cs |   2 +-
+ .../MT141MultiRoomAnchorAndBeaconQAVerification.cs |   2 +-
+ ...2CalibrationGaugeAndPodRealignQAVerification.cs |   2 +-
+ ...mpoundFurnitureAndHeldPushbackQAVerification.cs |   2 +-
+ ...MT144ChaosAuditStudioDashboardQAVerification.cs |   2 +-
+ ...ltiRoomNativeMeshAndSharedSyncQAVerification.cs |   2 +-
+ ...tiveSpaceSetupAndOccluderBoxesQAVerification.cs |   2 +-
+ .../MT147DeprecatedMRWizardPurgeQAVerification.cs  |   4 +-
+ ...MT149SelectionLaserRestorationQAVerification.cs |   2 +-
+ ...50ControllerAndHandLaserAimFixQAVerification.cs |   2 +-
+ ...T152OfflineSpaceSetupLifecycleQAVerification.cs |   2 +-
+ ...chorResnapFloorLevelAndShimmerQAVerification.cs |   2 +-
+ ...erNailGunErgonomicsAndBeltGearQAVerification.cs |   2 +-
+ ...ibleNailsCleanupAndGlobalSpawnQAVerification.cs |   2 +-
+ ...MT156ZombieLodSpeedAndCooldownQAVerification.cs |   2 +-
+ ...serWindowFacesAndDraggablePodsQAVerification.cs |   2 +-
+ ...T158PortalExteriorVistasAndFogQAVerification.cs |   2 +-
+ ...T159HeadsetVersionAndNamedWifiQAVerification.cs |   2 +-
+ ...160PureMRAndMandatoryMetaSpaceQAVerification.cs |   2 +-
+ .../MT161OriginResetRoomLockQAVerification.cs      |   2 +-
+ ...62ToolbeltGrabAndLobbyTeardownQAVerification.cs |   2 +-
+ ...obbyWallNestlingAnd360BackingsQAVerification.cs |   2 +-
+ .../MT164TexturedMRPortalFramesQAVerification.cs   |   2 +-
+ ...roceduralVRPurgeAndFrameCyclerQAVerification.cs |   2 +-
+ .../MT166PureMRSceneAndLocomotionQAVerification.cs |   2 +-
+ .../Editor/MT167ValveIndexPurgeQAVerification.cs   |   2 +-
+ .../MT16NetworkedWaveAndCombatVerification.cs      |   2 +-
+ .../MT171DashboardPureMRCleanupQAVerification.cs   |   2 +-
+ .../MT172PureMRFullRegressionQAVerification.cs     |   2 +-
+ ...aderFilmicFresnelNoiseCausticsQAVerification.cs |   2 +-
+ ...ssthroughSoftShadowsAndFloorAOQAVerification.cs |   2 +-
+ ...NormalMapsAndLobbyPlanarMirrorQAVerification.cs |   2 +-
+ ...iveAimPalmPoseAndWeaponSightInQAVerification.cs |   6 +-
+ ...MT177PureMREditorQAMenuCleanupQAVerification.cs |   2 +-
+ ...8PremultipliedPassthroughAlphaQAVerification.cs |   2 +-
+ ...ceZombieClipAndHollowOccludersQAVerification.cs |   2 +-
+ .../Editor/MT17ShopAndGrabOwnershipVerification.cs |   2 +-
+ ...ZombieMeleeLOSWindupAndCrawlerQAVerification.cs |   2 +-
+ ...PushbackAndExtinguisherRespawnQAVerification.cs |   2 +-
+ ...egeticAmmoWristSOSAndCoinDropsQAVerification.cs |   2 +-
+ ...ltModeNormalMapsTangentsAndRimQAVerification.cs |   2 +-
+ ...irrorAlignedShopAndLobbyBudgetQAVerification.cs |   2 +-
+ ...iedLaserShopHolsterAndNailHaloQAVerification.cs |   2 +-
+ ...MT186VisualPolishAndReleaseAPKQAVerification.cs |   2 +-
+ ...enuHandTrackingAndPoseFallbackQAVerification.cs |   2 +-
+ .../Editor/MT18BonusObjectivesVerification.cs      |   2 +-
+ ...setSavedRoomAndHostPodViewConeQAVerification.cs |   2 +-
+ ...empotentBuilderAndPrefabWiringQAVerification.cs |   2 +-
+ ...nifiedWorldZeroRecenterAndCoOpQAVerification.cs |   2 +-
+ ...T193ViewConeAndCleanReleaseAPKQAVerification.cs |   2 +-
+ ...VoidVisibilityAndPalmAlignmentQAVerification.cs |   2 +-
+ ...ResetBeltReattachAndDropBeaconQAVerification.cs |   2 +-
+ ...luderCompactCrestAndFloorVistaQAVerification.cs |   2 +-
+ ...tMeshUITextControlsAndMainMenuQAVerification.cs |   2 +-
+ .../MT19SpatialAudioAndOcclusionVerification.cs    |   2 +-
+ ...rizonOSNativeTrackableRecenterQAVerification.cs |   2 +-
+ ...BlackoutAndEditMRAlignmentLockQAVerification.cs |   2 +-
+ ...nelGrainAndTouchPopupClearanceQAVerification.cs |   2 +-
+ ...istantTreesAndFourSidedZombiesQAVerification.cs |   2 +-
+ ...shlightAndFlyingNailProjectileQAVerification.cs |   2 +-
+ .../MT206FullRegressionAndBudgetQAVerification.cs  |   2 +-
+ ...FullEnvironmentalMeshPlayspaceQAVerification.cs |   2 +-
+ ...lusExactButtonCalloutAlignmentQAVerification.cs |   2 +-
+ ...ssReleaseManifestAndRegressionQAVerification.cs |   2 +-
+ .../_Project/Editor/MT20FoleySfxVerification.cs    |   2 +-
+ ...teriorWallPortalDepthOcclusionQAVerification.cs |   2 +-
+ ...essionManifestAndReleaseDeployQAVerification.cs |   2 +-
+ ...alIPPurgeAndPlainspeakTunablesQAVerification.cs |   2 +-
+ ...toOpenWallPodsAndErrorHandlingQAVerification.cs |   2 +-
+ ...GroundAccelTurnBoostAndHitStopQAVerification.cs |   2 +-
+ ...omotionHitStopReleaseAndBudgetQAVerification.cs |   2 +-
+ ...equestConsoleAndUsbWirelessAdbQAVerification.cs |   2 +-
+ .../Editor/MT21LobbyFireDevRoomVerification.cs     |   2 +-
+ ...eamsSixtyFootVistaAndZeroTwistQAVerification.cs |   2 +-
+ ...etupLobbyWanderCratesAnd6PSyncQAVerification.cs |   2 +-
+ ...ughAndUnalignedJoinerCleanGateQAVerification.cs |   2 +-
+ ...ywaysAndCrateWallBreachPortalsQAVerification.cs |   2 +-
+ ...tIncrementalQuestBuildPipelineQAVerification.cs |   2 +-
+ ...oskScaleMiddleWallResetAndFontQAVerification.cs |   2 +-
+ ...ltDrawAndZeroPistolDuplicationQAVerification.cs |   2 +-
+ .../MT22ObjectPoolingAndLightCapVerification.cs    |   2 +-
+ ...oopLimpCrawlAndChaosKinematicsQAVerification.cs |   2 +-
+ ...1PistolGripAndSubMeshIsolationQAVerification.cs |   2 +-
+ ...DurationsDiagnosticDumpAndSoakQAVerification.cs |   2 +-
+ ...bsCrateLandingAndHybridNavMeshQAVerification.cs |   2 +-
+ ...loorGearAndSoloPlayNonBlockingQAVerification.cs |   2 +-
+ .../Editor/MT23ArchitectureAndPerformanceGuard.cs  |   2 +-
+ ...5SinglePodLobbyUIDeduplicationQAVerification.cs |   2 +-
+ .../MT38VRScreenshotAndReleaseQAVerification.cs    |   2 +-
+ .../MT39FurnitureMasterAtlasQAVerification.cs      |   2 +-
+ .../MT40ModularTablesAndChairQAVerification.cs     |   2 +-
+ .../MT41ModularStorageAndBedQAVerification.cs      |   2 +-
+ .../MT42ModularUpholsteredSeatingQAVerification.cs |   2 +-
+ .../MT43ModularFurnitureBreakQAVerification.cs     |   2 +-
+ ...MT44CleanupAndSecondarySystemsQAVerification.cs |   2 +-
+ .../MT45MusicManagerAndPlaylistVerification.cs     |   2 +-
+ .../MT46VIPRadioTunerAndLobbyAudioVerification.cs  |   2 +-
+ .../MT47ShopAndGameOverVIPRadioVerification.cs     |   2 +-
+ .../MT52FlushBarricadeNailsQAVerification.cs       |   2 +-
+ .../MT54HolsterBackAlignmentQAVerification.cs      |   2 +-
+ .../MT56StarterFurnitureStagingQAVerification.cs   |   2 +-
+ ...MT58GameOverBoardWallClearanceQAVerification.cs |   2 +-
+ .../Editor/MT59VisualProofScreencapRunner.cs       |   2 +-
+ .../MT63LobbyHideAndOccludedTextQAVerification.cs  |   2 +-
+ ...4GloveBoundsAndBeltHoverPolishQAVerification.cs |   2 +-
+ ...MRHazardBoxAndVisibleRadioTuneQAVerification.cs |   2 +-
+ ...ConicalPinesAndTitleCardPolishQAVerification.cs |   2 +-
+ ...7IllustratedTitleCardAndRopeMRQAVerification.cs |   2 +-
+ .../MT68OfficialControllerMeshesQAVerification.cs  |   2 +-
+ .../MT69CustomComicHorrorFontsQAVerification.cs    |   2 +-
+ .../MT73MRHolographicHazardTunnelQAVerification.cs |   2 +-
+ ...sistentPlayerIdentityAndWalletQAVerification.cs |   2 +-
+ .../Editor/MT88DarkOakPlankFramesQAVerification.cs |   2 +-
+ ...LobbyLeaderboardBruteeAndCoinsQAVerification.cs |   2 +-
+ .../MT90SquirtsWalkAnimationQAVerification.cs      |   2 +-
+ ...T92MatchTelemetryAndHighlightsQAVerification.cs |   2 +-
+ .../MT96MRMultiRoomWallOcclusionQAVerification.cs  |   2 +-
+ ...97MRMultiRoomHallwayNavigationQAVerification.cs |   2 +-
+ .../StylizedZombiePrefabRebuilder.HunyuanAudit.cs  |   4 +-
+ .../Editor/StylizedZombiePrefabRebuilder.cs        |   2 +-
+ .../Editor/TitleCardAndRebrandQAVerification.cs    |   2 +-
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       | 260 +++++++++++++++++++++
+ 157 files changed, 727 insertions(+), 230 deletions(-)
+```
 
 ### `869c987` -- BL-300: Blown-Fuse MR blackout flashlight shroud, VIP radio pedestal, Dev EVENTS tab & v0.9.300 APK
 - **Commit SHA:** `869c987d674b422ab20e4ed5ffcf07e89040696f`
@@ -740,71 +906,5 @@
  .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  996 +++---
  .../_Project/Scripts/AI/ZombieEyeGazeTracker.cs    |  164 +-
  64 files changed, 8857 insertions(+), 2233 deletions(-)
-```
-
-### `048d520` -- BL-287: Quad retopology, Conformal UVs, 2K EMIT bake & Humanoid MoCap zombies (0.9.287)
-- **Commit SHA:** `048d5204d183b92742394052249b08f024363d46`
-- **Timestamp:** `2026-12-31T14:08:40-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../build_hunyuan_humanoid_zombies_bl287.py        | 2267 ++++++++++++++++
- docs/MASTER_GDD.md                                 |    5 +-
- docs/project-state.json                            |   27 +-
- .../StylizedZombies/Mat_Stylized_Brutee.mat        |    8 +-
- .../StylizedZombies/Mat_Stylized_Brutee_Glam.mat   |    6 +-
- .../Mat_Stylized_Brutee_HardHat.mat                |   95 +
- .../Mat_Stylized_Brutee_HardHat.mat.meta           |    8 +
- .../StylizedZombies/Mat_Stylized_Pinata.mat        |    6 +-
- .../Mat_Stylized_PinataPartyHat.mat                |    2 +-
- .../StylizedZombies/Mat_Stylized_Squirts.mat       |    6 +-
- .../StylizedZombies/Mat_Stylized_Tracksuit.mat     |    6 +-
- .../StylizedZombies/Mat_Stylized_Watercooler.mat   |    8 +-
- .../StylizedZombies/Mat_Stylized_ZombieProps.mat   |    4 +-
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
- .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
- .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
- .../Props/prop_pinata_hair_and_hat.fbx             |    3 -
- .../Props/prop_pinata_hair_and_hat.fbx.meta        |  111 -
- .../StylizedZombies/Props/prop_squirts_bonnet.fbx  |    3 -
- .../Props/prop_squirts_bonnet.fbx.meta             |  111 -
- .../StylizedZombies/Props/prop_squirts_diaper.fbx  |    3 -
- .../Props/prop_squirts_diaper.fbx.meta             |  111 -
- .../Props/prop_tracksuit_hair_and_headband.fbx     |    3 -
- .../prop_tracksuit_hair_and_headband.fbx.meta      |  111 -
- .../Props/prop_watercooler_manbun.fbx              |    3 -
- .../Props/prop_watercooler_manbun.fbx.meta         |  111 -
- .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    3 +
- .../StylizedZombies/zom_hunyuan_brutee.fbx.meta    |  111 +
- .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    3 +
- .../StylizedZombies/zom_hunyuan_pinata.fbx.meta    |  111 +
- .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    3 +
- .../StylizedZombies/zom_hunyuan_squirts.fbx.meta   |  111 +
- .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    3 +
- .../StylizedZombies/zom_hunyuan_tracksuit.fbx.meta |  111 +
- .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    3 +
- .../zom_hunyuan_watercooler.fbx.meta               |  111 +
- .../tex_hunyuan_brutee_glam_albedo.png             |    3 +
- .../tex_hunyuan_brutee_glam_albedo.png.meta        |  130 +
- .../tex_hunyuan_brutee_hardhat_albedo.png          |    3 +
- .../tex_hunyuan_brutee_hardhat_albedo.png.meta     |  130 +
- .../tex_hunyuan_brutee_helm_albedo.png             |    3 +
- .../tex_hunyuan_brutee_helm_albedo.png.meta        |  130 +
- .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    3 +
- .../tex_hunyuan_pinata_albedo.png.meta             |  130 +
- .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    3 +
- .../tex_hunyuan_squirts_albedo.png.meta            |  130 +
- .../tex_hunyuan_tracksuit_albedo.png               |    3 +
- .../tex_hunyuan_tracksuit_albedo.png.meta          |  130 +
- .../tex_hunyuan_watercooler_albedo.png             |    3 +
- .../tex_hunyuan_watercooler_albedo.png.meta        |  130 +
- .../Editor/StylizedZombiePrefabRebuilder.cs        |  776 ++++--
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 2831 ++++++--------------
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 2026 +++-----------
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 2197 +++------------
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 2262 +++-------------
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 2496 ++++-------------
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   38 +-
- 57 files changed, 6954 insertions(+), 10203 deletions(-)
 ```
 
