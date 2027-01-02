@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2027-01-01",
-    "appVersion": "0.9.309",
+    "appVersion": "0.9.310",
     "dashboardVersion": "2.3.3",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6262,7 +6262,7 @@
       "title": "BL-310 - Prevent nvlddmkm BSOD via -nographics 2-Proc & 30-FPS Cap",
       "category": "QA Harness GPU Driver Stability (-nographics & D3D12 Throttle)",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "dependencies": [
         "bl-309"
       ],

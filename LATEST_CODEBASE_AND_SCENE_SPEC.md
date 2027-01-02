@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `19a214ec358c6ee5a73cb06ca5fd9279d49fbc6e`
-> - **Generated Timestamp:** `2027-01-01T22:49:35-05:00`
+> - **Parent Private Commit:** `df3c0425034f30c9fc2d68caff1174cec8dbb705`
+> - **Generated Timestamp:** `2027-01-01T23:00:48-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -599,7 +599,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Build Breakable Furniture and Drop Crate Prefabs", false, 22)] public static void BuildAllBreakableFurniturePrefabs()`
 
-#### `Assets/_Project/Editor/ChaosAuditRunner.cs` (763 lines)
+#### `Assets/_Project/Editor/ChaosAuditRunner.cs` (822 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Testing`
 - **QA Gate IDs Defined:** `MT-139`, `ChaosSuite(MT-139)`
@@ -608,8 +608,11 @@ EditorBuildSettings:
 - **Singletons Accessed:** `ChaosLivePlayModeDriver.Instance`
 - **Types:**
   - `[InitializeOnLoad] public static class ChaosAuditRunner`
+- **Public / Serialized Fields & Properties:**
+  - `public const int HeadlessBatchTargetFrameRate = 30`
 - **Public / Protected / Internal Methods:**
   - `public static void EnforceSilentAutomatedAudio()`
+  - `public static void EnforceBatchModeFrameThrottle()`
   - `public static string GetAuditsRootDir()`
   - `public static string GetActiveRequestConfigPath()`
   - `public static string GetWatchLiveTriggerFlagPath()`
@@ -4739,7 +4742,7 @@ EditorBuildSettings:
   - `public void ToggleOverlay()`
 - **Lifecycle Hooks Implemented:** `Awake`, `Start`, `OnDestroy`, `OnApplicationPause`, `OnApplicationQuit`, `Update`, `OnGUI`
 
-#### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.FlightRecorder.cs` (1938 lines)
+#### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.FlightRecorder.cs` (1971 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Key Imports:** `Unity.Netcode`, `Unity.XR.CoreUtils`, `UnityEngine.XR`, `UnityEngine.XR.ARFoundation`, `UnityEngine.XR.ARSubsystems`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Audio`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`17`):** `ComicAudioManager`, `DualModeVFXManager`, `LobbyMirrorCalibrationStation`, `MRNativeSpaceSetupController`, `NailVisualPool`, `PassthroughAndDepthBootstrap`, `RoomPortalManager`, `SpatialAlignmentManager`, `VFXAndEntityPoolManager`, `VRHandGrabber`, `VRHandPoseBlender`, `VRScreenshotCaptureController`, `VRWaistToolbeltHolsterSystem`, `VRWeaponGripProfile`, `VRWeaponInstance`, `WaveManager`, `ZombiePhysicalHitController`
@@ -4880,6 +4883,7 @@ EditorBuildSettings:
   - `public string SessionFolderId { get; }`
   - `public string SessionDirectoryPath { get; }`
   - `public long SessionStartUnixUtcMs { get; }`
+  - `public static bool IsNullGraphicsDevice { get; }`
 - **Public / Protected / Internal Methods:**
   - `public static string FormatSessionElapsedMmSs(float elapsedSec)`
   - `public static string FormatDistanceFeetInches(float meters)`

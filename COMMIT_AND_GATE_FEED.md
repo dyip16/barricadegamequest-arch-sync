@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T22:49:35-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `19a214ec358c6ee5a73cb06ca5fd9279d49fbc6e`
+- **Generated:** `2027-01-01T23:00:48-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `df3c0425034f30c9fc2d68caff1174cec8dbb705`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,21 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `df3c042` -- BL-310: Switch 2-proc UDP referee to -nographics & cap headless D3D12 at 30 FPS (v0.9.310)
+- **Commit SHA:** `df3c0425034f30c9fc2d68caff1174cec8dbb705`
+- **Timestamp:** `2027-01-01T23:00:44-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |  5 +-
+ docs/project-state.json                            |  4 +-
+ scripts/run-2process-coop-fuzz.ps1                 | 40 ++++++++++++--
+ scripts/run-unified-chaos-pipeline.ps1             | 41 +++++++++++++--
+ unity/Assets/_Project/Editor/ChaosAuditRunner.cs   | 61 +++++++++++++++++++++-
+ .../QuestPerformanceProfilerHUD.FlightRecorder.cs  | 37 ++++++++++++-
+ 6 files changed, 174 insertions(+), 14 deletions(-)
+```
 
 ### `19a214e` -- BL-309: Silence headless QA gates & isolate desktop OpenXR loader (v0.9.309)
 - **Commit SHA:** `19a214ec358c6ee5a73cb06ca5fd9279d49fbc6e`
@@ -721,47 +736,5 @@
  .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |  998 +++++++++---------
  .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  910 ++++++++---------
  34 files changed, 2901 insertions(+), 2508 deletions(-)
-```
-
-### `b4dbcd8` -- BL-288 polish: add Brutee Glam purple eyeshadow & eyeliner, fix Squirts chin UV tear, enlarge Tracksuit mouth & eyes
-- **Commit SHA:** `b4dbcd8461c911318b0a6481178c446322ffab81`
-- **Timestamp:** `2026-12-31T15:50:01-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../build_hunyuan_humanoid_zombies_bl288.py        |  266 +++-
- .../StylizedZombies/Props/bl288_eye_sockets.json   |   16 +-
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
- .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
- .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
- .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    2 +-
- .../StylizedZombies/Props/prop_eye_pinata.fbx      |    2 +-
- .../StylizedZombies/Props/prop_eye_squirts.fbx     |    2 +-
- .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    4 +-
- .../StylizedZombies/Props/prop_eye_watercooler.fbx |    2 +-
- .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    2 +-
- .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    4 +-
- .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    4 +-
- .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    2 +-
- .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
- .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
- .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
- .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
- .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
- .../StylizedZombies/tex_hunyuan_squirts_normal.png |    4 +-
- .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
- .../tex_hunyuan_tracksuit_normal.png               |    4 +-
- .../tex_hunyuan_watercooler_albedo.png             |    4 +-
- .../tex_hunyuan_watercooler_normal.png             |    4 +-
- .../tex_hunyuan_zombie_eyes_atlas.png              |    4 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1488 ++++++++++----------
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  872 ++++++------
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 1068 +++++++-------
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1156 +++++++--------
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  936 ++++++------
- 33 files changed, 3023 insertions(+), 2871 deletions(-)
 ```
 
