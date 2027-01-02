@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-02T00:11:06-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `59d6b98df2c3f3e19602767cc20a64c1365e85a8`
+- **Generated:** `2027-01-02T07:36:57-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `18da4a12844a8a69d072c4a350a8731f4df492fa`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `18da4a1` -- BL-307: Dual-height flow-field zombie steering & live plank costs (v0.9.310)
+- **Commit SHA:** `18da4a12844a8a69d072c4a350a8731f4df492fa`
+- **Timestamp:** `2027-01-02T07:36:53-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/chaos-catalog.json                            |   2 +-
+ docs/project-state.json                            |   5 +-
+ .../Editor/ChaosSpatialTortureRoomScenario.cs      | 373 ++++++++
+ .../Scripts/AI/ZombieBreachAndLimbAI.Navigation.cs | 984 ++++++++++++++++++++-
+ .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |  62 +-
+ ...MainGameplayMatchController.MRDevWristTablet.cs | 111 ++-
+ .../_Project/Scripts/Gameplay/NailableObject.cs    | 238 ++++-
+ 8 files changed, 1758 insertions(+), 18 deletions(-)
+```
 
 ### `59d6b98` -- BL-306: Grid zero-clip station spawning & window vault-to-grid handoff (v0.9.310)
 - **Commit SHA:** `59d6b98df2c3f3e19602767cc20a64c1365e85a8`
@@ -529,50 +546,5 @@
  unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  22 ++
  unity/ProjectSettings/ProjectSettings.asset        |   4 +-
  17 files changed, 791 insertions(+), 141 deletions(-)
-```
-
-### `39495eb` -- BL-290: Fix MR recenter Delta^-1, mid-room occluders, hip Host Pod, Brutee skinned neck & pinky grip
-- **Commit SHA:** `39495eb96b2b52d46cbdc917ef19258838ff5d71`
-- **Timestamp:** `2026-12-31T17:36:56-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../build_hunyuan_humanoid_zombies_bl288.py        |   90 +-
- docs/MASTER_GDD.md                                 |    3 +-
- docs/project-state.json                            |   18 +-
- .../StylizedZombies/Props/bl288_eye_sockets.json   |    2 +-
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
- .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
- .../Props/prop_brutee_head_helmeted.fbx.meta       |    2 +-
- .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
- .../Props/prop_brutee_head_unhelmeted.fbx.meta     |    2 +-
- .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
- .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
- .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
- .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
- .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
- ...nifiedWorldZeroRecenterAndCoOpQAVerification.cs |    4 +-
- .../Editor/StylizedZombiePrefabRebuilder.cs        |  305 +++-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1474 ++++++++++----------
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  836 +++++------
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  890 ++++++------
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1126 +++++++--------
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1030 +++++++-------
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   43 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      |   52 +-
- .../QuestPerformanceProfilerHUD.FlightRecorder.cs  |   30 +-
- .../Scripts/Core/VFXAndEntityPoolManager.cs        |   25 +-
- .../Scripts/Gameplay/LobbyFloatingPodManager.cs    |  122 +-
- ...MainGameplayMatchController.MRDevWristTablet.cs |   31 +-
- .../SessionLaunchGateController.InGameQuickMenu.cs |   64 +-
- .../Gameplay/SessionLaunchGateController.cs        |   61 +-
- .../Scripts/XR/MRNativeSpaceSetupController.cs     |   11 +-
- .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        |  139 +-
- .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |   57 +
- .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  210 ++-
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   64 +-
- 36 files changed, 3872 insertions(+), 2859 deletions(-)
 ```
 
