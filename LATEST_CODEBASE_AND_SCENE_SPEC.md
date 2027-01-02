@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `18da4a12844a8a69d072c4a350a8731f4df492fa`
-> - **Generated Timestamp:** `2027-01-02T08:28:10-05:00`
+> - **Parent Private Commit:** `39ba3a21fb305a77da3064f5b9381a22c7967be5`
+> - **Generated Timestamp:** `2027-01-02T08:41:05-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -138,8 +138,8 @@ EditorBuildSettings:
 - `m_SimulationMode`: `0`
 - `m_SolverType`: `0`
 - `m_DefaultMaxDepenetrationVelocity`: `10`
-- `m_LayerCollisionMatrix` (raw hex `256` chars): `bfffffffbfffffffbfffffffbfffffffbfffffffbfffffff00000000bfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffffbfffffff`
-- **Named Layer Collision Summary:** Disabled pairs: `0:Default` <-> `6:HolsterZone`, `1:TransparentFX` <-> `6:HolsterZone`, `2:Ignore Raycast` <-> `6:HolsterZone`, `4:Water` <-> `6:HolsterZone`, `5:UI` <-> `6:HolsterZone`, `6:HolsterZone` <-> `6:HolsterZone`
+- `m_LayerCollisionMatrix` (raw hex `256` chars): `ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff`
+- **Named Layer Collision Summary:** All defined named layers collide with one another (`0` disabled named-layer pairs).
 
 ### 1.6 GraphicsSettings.asset (`m_AlwaysIncludedShaders` & SRP)
 - `m_CustomRenderPipeline`: `Assets/Settings/PC_RPAsset.asset`
@@ -873,7 +873,7 @@ EditorBuildSettings:
   - `public static void RunBL294ChaosMRVerificationBatch()`
   - `internal static ExplorerBotActor SpawnArticulatedExplorerBot( Transform parent, ulong clientId, string displayName, Color accentColor, Vector3 startPosXZ, float walkSpeedMps)`
 
-#### `Assets/_Project/Editor/ChaosSpatialTortureRoomScenario.cs` (2800 lines)
+#### `Assets/_Project/Editor/ChaosSpatialTortureRoomScenario.cs` (2808 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `Unity.XR.CoreUtils`, `UnityEngine.XR.ARFoundation`, `BarricadeGameQuest.Core`, `BarricadeGameQuest.AI`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`23`):** `BonusObjectiveManager`, `ChaosAuditContracts`, `MRNativeSpaceSetupController`, `MRPortalFrameMaterialCatalog`, `MRRoomBoundaryMeshBuilder`, `MRRoomLayoutNetworkSync`, `NailableObject`, `PassthroughAndDepthBootstrap`, `PlayspaceModeManager`, `PortalEntryAnchor`, `RoomPortalManager`, `RoomProfilePersistence`, `RuntimeMaterialCache`, `SpatialAlignmentManager`, `VRWaistToolbeltHolsterSystem`, `VRWeaponInstance`, `VirtualFurnitureSpawner`, `WeaponDefinitionSO`, `ZombieBreachAndLimbAI`, `ZombieBreachAndLimbAI.Navigation`, `ZombieHitZone`, `ZombiePhysicalHitController`, `ZombiePortalTraversal`
@@ -11812,7 +11812,7 @@ EditorBuildSettings:
 - **VR Single-Pass Instanced Stereo Macros:** `UNITY_VERTEX_INPUT_INSTANCE_ID=YES`, `UNITY_VERTEX_OUTPUT_STEREO=YES`, `UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO=YES`, `UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX=YES`
 - **FallBack:** `"Hidden/Universal Render Pipeline/FallbackError"`
 
-#### `Assets/_Project/Shaders/MRBlackoutFlashlightShroud.shader` -- `Shader "BarricadeGameQuest/MRBlackoutFlashlightShroud"` (161 lines)
+#### `Assets/_Project/Shaders/MRBlackoutFlashlightShroud.shader` -- `Shader "BarricadeGameQuest/MRBlackoutFlashlightShroud"` (163 lines)
 - **Properties (1):** `_BlackoutAlpha ("Blackout Alpha", Range(0.0, 0.90)) = 0.88`
 - **Tags:** `{ "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent-25" "RenderType" = "Transparent" "IgnoreProjector" = "True" }` | `{ "LightMode" = "UniversalForward" }`
 - **Pass & Render States:** `Name "MRBlackoutFlashlightShroudForward"`, `Cull Off`, `ZWrite Off`, `ZTest LEqual`, `Blend One OneMinusSrcAlpha`, `ColorMask RGBA`

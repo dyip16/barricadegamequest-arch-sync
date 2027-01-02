@@ -1,34 +1,41 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-02T08:28:10-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `18da4a12844a8a69d072c4a350a8731f4df492fa`
+- **Generated:** `2027-01-02T08:41:05-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `39ba3a21fb305a77da3064f5b9381a22c7967be5`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/chaos-catalog.json
- M docs/chaos-regression-seeds.json
- M docs/project-state.json
- M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
- M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
- M unity/Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs
- M unity/Assets/_Project/Editor/ChaosSpatialTortureRoomScenario.cs
- M unity/Assets/_Project/Resources/GameTunablesConfig.asset
- M unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevWristTablet.cs
- M unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs
- M unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs
- M unity/Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs
- M unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs
- M unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs
- M unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs
- M unity/Assets/_Project/Scripts/XR/RoomProfilePersistence.cs
- M unity/Assets/_Project/Shaders/ComicHorrorToon.shader
- M unity/Assets/_Project/Shaders/MRBlackoutFlashlightShroud.shader
- M unity/ProjectSettings/DynamicsManager.asset
- M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `39ba3a2` -- BL-308: 6-player radial-fan flashlight occlusion, Unified cutover & v0.9.310 APK
+- **Commit SHA:** `39ba3a21fb305a77da3064f5b9381a22c7967be5`
+- **Timestamp:** `2027-01-02T08:41:01-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   4 +-
+ docs/chaos-catalog.json                            |   2 +-
+ docs/chaos-regression-seeds.json                   | 128 ++--
+ docs/project-state.json                            |  12 +-
+ ...aosSpaceSetupVarietiesAndLobbyWanderScenario.cs |   6 +-
+ .../Editor/ChaosSpatialTortureRoomScenario.cs      | 475 ++++++++++++-
+ .../_Project/Resources/GameTunablesConfig.asset    |  10 +-
+ ...MainGameplayMatchController.MRDevWristTablet.cs |  47 +-
+ .../Gameplay/MainGameplayMatchController.cs        |  18 +-
+ .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  60 +-
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |   8 +-
+ .../Scripts/Testing/ChaosArtifactWatchdog.cs       |  33 +-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 435 +-----------
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 736 ++++++++++++---------
+ .../_Project/Scripts/XR/RoomProfilePersistence.cs  |  62 +-
+ .../Assets/_Project/Shaders/ComicHorrorToon.shader | 131 +++-
+ .../Shaders/MRBlackoutFlashlightShroud.shader      |  50 +-
+ unity/ProjectSettings/ProjectSettings.asset        |   4 +-
+ 18 files changed, 1280 insertions(+), 941 deletions(-)
+```
 
 ### `18da4a1` -- BL-307: Dual-height flow-field zombie steering & live plank costs (v0.9.310)
 - **Commit SHA:** `18da4a12844a8a69d072c4a350a8731f4df492fa`
@@ -540,31 +547,5 @@
  .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  45 ++-
  unity/ProjectSettings/ProjectSettings.asset        |   4 +-
  16 files changed, 1201 insertions(+), 152 deletions(-)
-```
-
-### `7ec003b` -- BL-291: Shoot/bounce held Squirts, Brutee 0.102 m/s (2.0x Berserk) & Dev Mode injured/crawler spawn selector (v0.9.291)
-- **Commit SHA:** `7ec003bdc58cef1673701131a5fa04183a59f92f`
-- **Timestamp:** `2026-12-31T19:03:39-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   |  14 +-
- docs/MASTER_GDD.md                                 |   3 +-
- docs/project-state.json                            |  22 +-
- .../_Project/Editor/DashboardTunableWatcher.cs     |  12 +-
- .../MT122VfxAndBruteeHelmetQAVerification.cs       |  15 +-
- ...alIPPurgeAndPlainspeakTunablesQAVerification.cs |   4 +-
- ...GroundAccelTurnBoostAndHitStopQAVerification.cs |   2 +-
- ...oopLimpCrawlAndChaosKinematicsQAVerification.cs | 182 +++++++++++-
- .../Scripts/AI/ZombieBreachAndLimbAI.Navigation.cs |  15 +-
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 317 +++++++++++++++++----
- .../Scripts/AI/ZombiePhysicalHitController.cs      | 106 ++++++-
- .../_Project/Scripts/Core/GameTunablesConfig.cs    |   4 +-
- .../MainGameplayMatchController.MRDevRoom.cs       |  94 ++++--
- ...MainGameplayMatchController.MRDevWristTablet.cs |  50 ++--
- .../Scripts/Gameplay/Weapons/VRWeaponInstance.cs   |  66 +++++
- unity/Assets/_Project/Scripts/XR/VRHandGrabber.cs  |  22 ++
- unity/ProjectSettings/ProjectSettings.asset        |   4 +-
- 17 files changed, 791 insertions(+), 141 deletions(-)
 ```
 
