@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2027-01-01",
-    "appVersion": "0.9.304",
+    "appVersion": "0.9.309",
     "dashboardVersion": "2.3.3",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6245,6 +6245,28 @@
         "bl-307"
       ],
       "notes": "SCOPE & HARD FILE CAP (<= 5 C# runtime files + MRBlackoutFlashlightShroud/ComicHorrorToon LUT hook + v0.9.308 Quest 3S APK build; 0 new MonoBehaviours; 0 .unity scene edits; 0 auto-ADB installs):\n1) LOCAL JOBIFIED 6-PLAYER RAYCAST FANS ON EXISTING BL-300 SHROUD (`PassthroughAndDepthBootstrap.cs`, `VRWeaponInstance.cs`, `MRBlackoutFlashlightShroud.shader`, `ComicHorrorToon.shader`):\n   - Keep `m_CopyDepthMode: 0` (`0` `_CameraDepthTexture` copies and `0` URP shadow cameras!). Drive `MRBlackoutFlashlightShroud` directly on the unified portal-clipped `ARMesh` room shell + ceiling/floor envelope (`worldPos` vertex interpolation in Single-Pass Instanced Stereo).\n   - While Blown-Fuse blackout is active (`CurrentDimmingAlpha > 0.001f`), schedule one local `RaycastCommand.ScheduleBatch` of up to `6 x 25 = 150` polar spokes per frame against the unified static `ARMesh` `MeshCollider` (`0` extra Wi-Fi bytes), packing hit distances into a `32 x 6` `RHalf`/`RFloat` polar distance LUT sampled by both `MRBlackoutFlashlightShroud.shader` and `ComicHorrorToon.shader` so all 6 player flashlight beams stop crisply on real 6-in pillars, islands, and sofa edges!\n2) DEFAULT `UNIFIED` CUTOVER & LEGACY HEURISTIC DELETION (`MRRoomBoundaryMeshBuilder.cs`, `PassthroughAndDepthBootstrap.cs`, `RoomProfilePersistence.cs`):\n   - Promote `UNIFIED` spatial engine to permanent default, remove the `[LEGACY | UNIFIED]` shim, and delete the legacy BL-290/BL-295 `scannedObstacles` semantic label/dimension filters (`Table`/`Couch`/`Other`, `< 14 in` height, `> 11.5 ft` span) and `>= 18 in` `interiorWalls` plane-rebuilder special cases.\n3) FULL REFEREE GATE, v0.9.308 QUEST 3S APK BUILD & MIRROR SYNC:\n   - Verify 6 active flashlights stop on Torture-Room 6-in pillar & sofa edges, `RunQAGateMT178` (`2/2` Premultiplied Passthrough Alpha), `RunUnifiedSoloFullMatchJourneyHeadless` (`0` findings), `scripts/run-2process-coop-fuzz.ps1` (`8/8 PASS` + Torture-Room suite), `RunQAGateMT110` (`5/5`), and `scripts/verify-dashboard.ps1`.\n   - Update `docs/project-state.json` (`bl-308` `done`, `project.appVersion = '0.9.308'`) and `docs/MASTER_GDD.md`, then run `python scripts/sync_backlog_to_phases.py`.\n   - Compile and binary-manifest-audit `builds/BoardToDeathMR.apk` (`v0.9.308`, `versionCode 308`, ARM64 IL2CPP Release + OptimizeSize, `OculusQuestFeature == 0`, `stripEngineCode == false`). NEVER auto-run `scripts/deploy-quests.ps1` or `adb install`.\n   - Commit cleanly (`0` untracked files) and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-309",
+      "title": "BL-309 - Silence Headless QA Gates & Block SteamVR Index Wake",
+      "category": "QA Harness Hygiene (Silent Batchmode & SteamVR Isolation)",
+      "priority": "P0",
+      "status": "done",
+      "dependencies": [
+        "bl-303"
+      ],
+      "notes": "SCOPE & HARD FILE CAP (<= 2 Editor C# files + 1 partial runtime guard + 3 PowerShell runners; 0 new MonoBehaviours; 0 .unity/.asset edits on disk; 0 APK build):\n1) ROOT CAUSE:\n   - Running Direct3D12 Unity `-batchmode` (without `-nographics`) still initializes FMOD audio at `AudioListener.volume = 1.0f`, playing zombie/weapon/radio SFX out loud.\n   - Entering PlayMode on Windows (`CoOpBatchPlayModeBootstrap`) triggers `OpenXRLoader_Standalone.asset` (`InitManagerOnStart`), which wakes SteamVR (`vrserver.exe`) and powers on the connected Valve Index headset + SteamVR audio mirroring!\n2) UNCONDITIONAL SILENT AUDIO IN BATCHMODE & AUTOMATED QA (`ChaosAuditRunner.cs`, `CoOpBatchPlayModeBootstrap.cs`, `QuestPerformanceProfilerHUD.CoOpAutopilot.cs`):\n   - In Editor `[InitializeOnLoad]` (whenever `Application.isBatchMode == true`), `ChaosAuditRunner`, and `CoOpBatchPlayModeBootstrap.StartAutopilotPlayMode`: force `EditorUtility.audioMasterMute = true` and `AudioListener.volume = 0f`.\n   - At Runtime (`[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]` + per-frame clamp in `QuestPerformanceProfilerHUD` whenever `Application.isBatchMode == true` or PC `CoOpAutopilot` is active): clamp `AudioListener.volume = 0f` every frame (DO NOT pass `-noaudio` or break `AudioSource.isPlaying`, so all `ComicAudioManager` 48-voice pool and `VIPRadioInteractiveTuner` assertions continue passing 100% in dead silence!).\n3) BLOCK DESKTOP OPENXR / STEAMVR WAKE-UP IN BATCHMODE (`CoOpBatchPlayModeBootstrap.cs`, `scripts/run-2process-coop-fuzz.ps1`, `scripts/run-unified-chaos-pipeline.ps1`, `scripts/start-dashboard.ps1`):\n   - In Editor `[InitializeOnLoad]` / `CoOpBatchPlayModeBootstrap` when `Application.isBatchMode == true`: suppress `XRGeneralSettings` / `XRManagerSettings` automatic loader initialization in-memory before PlayMode (`InitManagerOnStart = false` in-memory without dirtying `Assets/XR/*.asset` on disk; deinitialize if active) while leaving Android `OpenXRLoader.asset` 100% untouched!\n   - In `scripts/run-2process-coop-fuzz.ps1`, `scripts/run-unified-chaos-pipeline.ps1`, and `scripts/start-dashboard.ps1` (child `Unity.exe -batchmode` spawns ONLY): set process-scoped `$env:XR_RUNTIME_JSON` to a non-SteamVR dummy path inside `$env:TEMP` strictly for the spawned `Unity.exe` child process (restoring parent env immediately, 0 registry edits) so the Windows OpenXR loader NEVER launches SteamVR or wakes the Valve Index headset during QA runs!\n4) VERIFICATION & SYNC (0 APK BUILD):\n   - Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-dashboard.ps1`, `RunUnifiedSoloFullMatchJourneyHeadless` (`0` findings, verifying `AudioListener.volume == 0f` & all audio-pool checks PASS), and `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-2process-coop-fuzz.ps1` (`8/8 PASS` with `0` audible output and `0` SteamVR `vrserver` wake-ups).\n   - Mark `bl-309` `done` in `docs/project-state.json`, update `docs/MASTER_GDD.md`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly (`0` dirty XR settings assets), and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-310",
+      "title": "BL-310 - Prevent nvlddmkm BSOD via -nographics 2-Proc & 30-FPS Cap",
+      "category": "QA Harness GPU Driver Stability (-nographics & D3D12 Throttle)",
+      "priority": "P0",
+      "status": "todo",
+      "dependencies": [
+        "bl-309"
+      ],
+      "notes": "SCOPE & HARD FILE CAP (<= 1 Editor C# file + 1 partial runtime Null-Gfx guard + 2 PowerShell runners; 0 new MonoBehaviours; 0 .unity/.asset edits; 0 APK build):\n1) SWITCH 2-PROCESS UDP CO-OP REFEREE TO `-nographics` (0 DIRECT3D12 GPU CONTEXTS ON CONCURRENT RUNS):\n   - Building on BL-309 (silent batchmode audio + SteamVR block), eliminate dual-process Direct3D12 `nvlddmkm.sys` kernel driver load completely in `scripts/run-2process-coop-fuzz.ps1` by passing `-nographics` to BOTH Host and Joiner `Unity.exe -batchmode` processes (`CoOpAutopilot` validates real UDP netcode, `MeshCollider` physics, raycasts, view-frustum math, and JSON telemetry with 0 GPU pixel screenshots needed - running on Unity's `Null` GfxDevice makes concurrent 2-process `nvlddmkm.sys` crashes impossible!).\n   - In `QuestPerformanceProfilerHUD.FlightRecorder.cs` / `QuestPerformanceProfilerHUD.CoOpAutopilot.cs` (and `VRScreenshotCaptureController` if invoked in batchmode): guard any optional `RenderTexture` / `ReadPixels` / screenshot capture calls so they cleanly no-op whenever `SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null`.\n2) THROTTLE SINGLE-PROCESS DIRECT3D12 VISUAL GATES TO 30 FPS & ENFORCE ZERO D3D12 OVERLAP:\n   - In `ChaosAuditRunner.cs` / `[InitializeOnLoad]` batchmode startup (for single-process Direct3D12 gates that DO capture `1920x1080` witness PNGs without `-nographics`): set `QualitySettings.vSyncCount = 0; Application.targetFrameRate = 30;` so headless Direct3D12 never hammers the GPU at uncapped `1000+ FPS` (`vSyncCount = 0` on `PC` tier).\n   - In `scripts/run-unified-chaos-pipeline.ps1`: confirm Stage 1 Direct3D12 `Unity.exe` has fully exited + add a `2s` GPU driver settle pause before launching Stage 2 (`scripts/run-2process-coop-fuzz.ps1` `-nographics`), guaranteeing at most ONE Direct3D12 `Unity.exe` process ever runs on the machine at a time.\n3) VERIFICATION & SYNC (0 APK BUILD):\n   - Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-dashboard.ps1`, `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-2process-coop-fuzz.ps1` (verifying `GfxDevice: Null` in logs, `8/8 PASS`, `0%` GPU spike, `0` sound, `0` SteamVR wake-ups), and `RunUnifiedSoloFullMatchJourneyHeadless` (`0` findings at `targetFrameRate = 30`).\n   - Mark `bl-310` `done` in `docs/project-state.json`, update `docs/MASTER_GDD.md`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly, and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`."
     }
   ],
   "sfxStudio": {
@@ -10136,9 +10158,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2027-01-01 22:22:41"
+      "lastScannedAt": "2027-01-01 22:49:00"
     },
-    "lastScannedAt": "2027-01-01 22:22:41"
+    "lastScannedAt": "2027-01-01 22:49:00"
   },
   "musicManager": {
     "catalog": [
@@ -10223,5 +10245,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2027-01-01T21:28:29-05:00"
+  "lastUpdated": "2027-01-01T22:30:17-05:00"
 }

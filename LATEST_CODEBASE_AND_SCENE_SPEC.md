@@ -1,8 +1,8 @@
 # BarricadeGameQuest -- Latest Codebase, Asset & Scene Architecture Spec
 
 > **AUTO-GENERATED READ-ONLY ARCHITECT MIRROR**
-> - **Parent Private Commit:** `0516cf519a7eb5bbfb2070a6c21f8793e956e2c2`
-> - **Generated Timestamp:** `2027-01-01T22:22:46-05:00`
+> - **Parent Private Commit:** `19a214ec358c6ee5a73cb06ca5fd9279d49fbc6e`
+> - **Generated Timestamp:** `2027-01-01T22:49:24-05:00`
 > - **Security Policy:** Contains public/serialized API contracts, NGO RPC/NetworkVariable authority metadata, shader render states, ScriptableObject tunables, prefab trees, and Unity scene component wiring only. Zero method bodies, zero binaries, zero credentials.
 
 ## Table of Contents
@@ -599,7 +599,7 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Build Breakable Furniture and Drop Crate Prefabs", false, 22)] public static void BuildAllBreakableFurniturePrefabs()`
 
-#### `Assets/_Project/Editor/ChaosAuditRunner.cs` (707 lines)
+#### `Assets/_Project/Editor/ChaosAuditRunner.cs` (763 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
 - **Key Imports:** `BarricadeGameQuest.Core`, `BarricadeGameQuest.Testing`
 - **QA Gate IDs Defined:** `MT-139`, `ChaosSuite(MT-139)`
@@ -609,6 +609,7 @@ EditorBuildSettings:
 - **Types:**
   - `[InitializeOnLoad] public static class ChaosAuditRunner`
 - **Public / Protected / Internal Methods:**
+  - `public static void EnforceSilentAutomatedAudio()`
   - `public static string GetAuditsRootDir()`
   - `public static string GetActiveRequestConfigPath()`
   - `public static string GetWatchLiveTriggerFlagPath()`
@@ -898,15 +899,18 @@ EditorBuildSettings:
 - **Public / Protected / Internal Methods:**
   - `[MenuItem("BarricadeGameQuest/2. Assets and Prefabs/Reimport All Blender Models", false, 21)] public static void ReimportAllModels()`
 
-#### `Assets/_Project/Editor/CoOpBatchPlayModeBootstrap.cs` (84 lines)
+#### `Assets/_Project/Editor/CoOpBatchPlayModeBootstrap.cs` (267 lines)
 - **Namespace:** `BarricadeGameQuest.EditorTools`
-- **Imports:** `System`, `System.Globalization`, `System.IO`, `UnityEditor`, `UnityEditor.SceneManagement`, `UnityEngine`, `UnityEngine.SceneManagement`
+- **Key Imports:** `UnityEngine.XR.Management`
+- **Singletons Accessed:** `XRGeneralSettings.Instance`
 - **Types:**
   - `[InitializeOnLoad] public static class CoOpBatchPlayModeBootstrap`
 - **Public / Serialized Fields & Properties:**
   - `public const string MainGameplayScenePath = "Assets/_Project/Scenes/MainGameplay.unity"`
   - `public const double WatchdogTimeoutSeconds = 170.0`
 - **Public / Protected / Internal Methods:**
+  - `public static void EnforceBatchModeSilentAudio()`
+  - `public static void SuppressDesktopOpenXrInBatchMode(bool enteringOrInPlayMode)`
   - `public static void StartAutopilotPlayMode()`
 
 #### `Assets/_Project/Editor/DashboardTunableWatcher.cs` (1458 lines)
@@ -4651,7 +4655,7 @@ EditorBuildSettings:
   - `public static void SetActiveRuntimeConfig(GameTunablesConfig config)`
   - `public static GameTunablesConfig LoadActiveOrNull()`
 
-#### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.CoOpAutopilot.cs` (1766 lines)
+#### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.CoOpAutopilot.cs` (1834 lines)
 - **Namespace:** `BarricadeGameQuest.Core`
 - **Key Imports:** `Unity.Netcode`, `Unity.Netcode.Transports.UTP`, `Unity.XR.CoreUtils`, `BarricadeGameQuest.Gameplay`, `BarricadeGameQuest.Gameplay.Weapons`, `BarricadeGameQuest.Networking`, `BarricadeGameQuest.Testing`, `BarricadeGameQuest.XR`
 - **Outbound Runtime Dependencies (`17`):** `DualModeNetworkManager`, `EditorMRPlaytestSimulator`, `LobbyFloatingPodManager`, `MRNativeSpaceSetupController`, `MRRoomLayoutNetworkSync`, `PassthroughAndDepthBootstrap`, `PlayerProfilePersistence`, `PlayspaceModeManager`, `PopUpShopEconomy`, `RoomPortalManager`, `RoomProfilePersistence`, `SessionLaunchGateController`, `SpatialAlignmentManager`, `VRHolsterableItem`, `VRWeaponInstance`, `WaveManager`, `WeaponDefinitionSO`
@@ -4707,9 +4711,12 @@ EditorBuildSettings:
   - `public Vector3[] portalCentersPhysicalTruth`
   - `public bool IsCoOpAutopilotRunning { get; }`
 - **Public / Protected / Internal Methods:**
+  - `public static bool ShouldEnforceSilentAutomatedAudio()`
+  - `public static void EnforceSilentAutomatedAudioIfRequired()`
   - `public static void SetEffectivePersistentDataDirOverrideForTests(string overrideDir)`
   - `public static string ResolveEffectivePersistentDataDir()`
   - `public static bool IsAutopilotCommandStale(CoOpAutopilotCommand cmd, long nowUnixSeconds)`
+- **Lifecycle Hooks Implemented:** `LateUpdate`
 
 #### `Assets/_Project/Scripts/Core/QuestPerformanceProfilerHUD.cs` (129 lines)
 - **Namespace:** `BarricadeGameQuest.Core`

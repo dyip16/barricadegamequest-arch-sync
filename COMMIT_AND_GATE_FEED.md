@@ -1,15 +1,31 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T22:22:46-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `0516cf519a7eb5bbfb2070a6c21f8793e956e2c2`
+- **Generated:** `2027-01-01T22:49:24-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `19a214ec358c6ee5a73cb06ca5fd9279d49fbc6e`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
- M docs/project-state.json
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `19a214e` -- BL-309: Silence headless QA gates & isolate desktop OpenXR loader (v0.9.309)
+- **Commit SHA:** `19a214ec358c6ee5a73cb06ca5fd9279d49fbc6e`
+- **Timestamp:** `2027-01-01T22:49:20-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/project-state.json                            |  32 ++-
+ scripts/run-2process-coop-fuzz.ps1                 |  34 ++-
+ scripts/run-unified-chaos-pipeline.ps1             |  19 +-
+ scripts/start-dashboard.ps1                        |  23 +-
+ unity/Assets/_Project/Editor/ChaosAuditRunner.cs   | 276 +++++++++++++--------
+ .../_Project/Editor/CoOpBatchPlayModeBootstrap.cs  | 189 +++++++++++++-
+ .../QuestPerformanceProfilerHUD.CoOpAutopilot.cs   |  68 +++++
+ 8 files changed, 519 insertions(+), 123 deletions(-)
+```
 
 ### `0516cf5` -- BL-304: Shadow 2.5D floor grid bake, <4 KB RLE sync & Wrist MAP overlay (v0.9.304)
 - **Commit SHA:** `0516cf519a7eb5bbfb2070a6c21f8793e956e2c2`
@@ -747,55 +763,5 @@
  .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1156 +++++++--------
  .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  936 ++++++------
  33 files changed, 3023 insertions(+), 2871 deletions(-)
-```
-
-### `97ac947` -- BL-288 polish: disable cel shading game-wide, raise Brutee Glam eyes, rebuild Tracksuit mouth, add Watercooler 3D eyelids & bloodshot sclera, fix Pinata eye clipping
-- **Commit SHA:** `97ac947e3ec1f2bfb87fd3d89d24b2029b57bce3`
-- **Timestamp:** `2026-12-31T15:34:56-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../build_hunyuan_humanoid_zombies_bl288.py        |  629 +++++++--
- docs/MASTER_GDD.md                                 |    2 +-
- .../StylizedZombies/Props/bl288_eye_sockets.json   |   40 +-
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
- .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
- .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
- .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    2 +-
- .../StylizedZombies/Props/prop_eye_pinata.fbx      |    2 +-
- .../StylizedZombies/Props/prop_eye_squirts.fbx     |    2 +-
- .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    2 +-
- .../StylizedZombies/Props/prop_eye_watercooler.fbx |    2 +-
- .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    4 +-
- .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    4 +-
- .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    4 +-
- .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
- .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
- .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
- .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
- .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    4 +-
- .../StylizedZombies/tex_hunyuan_pinata_normal.png  |    4 +-
- .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
- .../StylizedZombies/tex_hunyuan_squirts_normal.png |    4 +-
- .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
- .../tex_hunyuan_tracksuit_normal.png               |    4 +-
- .../tex_hunyuan_watercooler_albedo.png             |    4 +-
- .../tex_hunyuan_watercooler_normal.png             |    4 +-
- .../tex_hunyuan_zombie_eyes_atlas.png              |    4 +-
- .../StylizedZombiePrefabRebuilder.HunyuanAudit.cs  |  865 +++++++++++++
- .../Editor/StylizedZombiePrefabRebuilder.cs        |    6 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1358 ++++++++++----------
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  958 +++++++-------
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  946 +++++++-------
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1260 +++++++++---------
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  972 +++++++-------
- .../Scripts/Core/AccessibilitySettingsManager.cs   |   24 +-
- .../_Project/Scripts/Gameplay/LobbyHubManager.cs   |    6 +-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |   19 +-
- 41 files changed, 4233 insertions(+), 2954 deletions(-)
 ```
 
