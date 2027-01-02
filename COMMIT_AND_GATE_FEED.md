@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-02T12:19:11-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `d2e3c4d48e2b291b489ea3e70a0757bcb5332f90`
+- **Generated:** `2027-01-02T13:06:02-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `42c3922fdcdcfef36e778ed63f74d7bffa502875`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,23 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `42c3922` -- BL-312: Full 8-category Chaos verification, Tier 4 wall mirror, SelectSolo portal reprojection & v0.9.312 APK
+- **Commit SHA:** `42c3922fdcdcfef36e778ed63f74d7bffa502875`
+- **Timestamp:** `2027-01-02T13:05:48-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   5 +-
+ docs/chaos-catalog.json                            |   2 +-
+ docs/project-state.json                            |  19 +-
+ scripts/run-2process-coop-fuzz.ps1                 |   2 +
+ scripts/run-unified-chaos-pipeline.ps1             |   4 +-
+ .../Gameplay/SessionLaunchGateController.cs        |  75 ++++-
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 313 ++++++++++++++++++++-
+ unity/ProjectSettings/ProjectSettings.asset        |   4 +-
+ 8 files changed, 405 insertions(+), 19 deletions(-)
+```
 
 ### `d2e3c4d` -- BL-311: Quest 3S hybrid OBB/wall occlusion, portal scrub, mirror/UI fixes & v0.9.311 APK
 - **Commit SHA:** `d2e3c4d48e2b291b489ea3e70a0757bcb5332f90`
@@ -518,34 +535,5 @@
  .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 538 ++++++++++++++++++--
  unity/ProjectSettings/ProjectSettings.asset        |   4 +-
  11 files changed, 1654 insertions(+), 247 deletions(-)
-```
-
-### `685cacb` -- BL-293: Restore Humanoid zombie prefab guard, halt ragdoll walk & align Pistol grip (v0.9.293)
-- **Commit SHA:** `685cacbfc921b3f7e037bf27fff1ca8c6972c63b`
-- **Timestamp:** `2026-12-31T20:54:55-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- docs/project-state.json                            |  881 +++++++-------
- .../_Project/Data/Weapons/WeaponDef_Pistol.asset   |    2 +-
- .../MT110QuestLevel0SerializationQAVerification.cs |  110 ++
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |  218 ++--
- .../Assets/_Project/Editor/WeaponPrefabBuilder.cs  |   78 +-
- .../Prefabs/Weapons/Weapon_FireExtinguisher.prefab |    8 +-
- .../Prefabs/Weapons/Weapon_Flaregun.prefab         |  160 ++-
- .../Prefabs/Weapons/Weapon_Flashlight.prefab       |    4 +-
- .../_Project/Prefabs/Weapons/Weapon_NailGun.prefab |  103 +-
- .../Prefabs/Weapons/Weapon_Revolver.prefab         |  226 ++--
- .../_Project/Prefabs/Weapons/Weapon_Shotgun.prefab |  112 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1248 ++++++++++----------
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |  900 +++++++-------
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  868 +++++++-------
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1068 ++++++++---------
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1062 ++++++++---------
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |   87 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      |   87 +-
- .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   39 +-
- .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    |   18 +-
- 20 files changed, 3773 insertions(+), 3506 deletions(-)
 ```
 
