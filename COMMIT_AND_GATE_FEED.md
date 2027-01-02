@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-02T08:58:09-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `39ba3a21fb305a77da3064f5b9381a22c7967be5`
+- **Generated:** `2027-01-02T12:18:09-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `d2e3c4d48e2b291b489ea3e70a0757bcb5332f90`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,31 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `d2e3c4d` -- BL-311: Quest 3S hybrid OBB/wall occlusion, portal scrub, mirror/UI fixes & v0.9.311 APK
+- **Commit SHA:** `d2e3c4d48e2b291b489ea3e70a0757bcb5332f90`
+- **Timestamp:** `2027-01-02T12:18:03-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   5 +-
+ docs/chaos-catalog.json                            |   2 +-
+ docs/chaos-regression-seeds.json                   |  46 +-
+ docs/project-state.json                            |  20 +-
+ .../Editor/ChaosSpatialTortureRoomScenario.cs      | 553 ++++++++++++-
+ ...teriorWallPortalDepthOcclusionQAVerification.cs |  40 +-
+ .../Scripts/Gameplay/LobbyFloatingPodManager.cs    | 122 ++-
+ ...MainGameplayMatchController.MRDevWristTablet.cs | 158 +++-
+ .../Gameplay/SessionLaunchGateController.cs        |  13 +-
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |  86 +-
+ .../Scripts/XR/MRNativeSpaceSetupController.cs     |  56 +-
+ .../Scripts/XR/MRPlayspaceStationPlanner.cs        | 534 ++++++++++--
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 100 ++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     | 893 +++++++++++++++++----
+ .../_Project/Scripts/XR/RoomProfilePersistence.cs  |   2 +-
+ unity/ProjectSettings/ProjectSettings.asset        |   4 +-
+ 16 files changed, 2196 insertions(+), 438 deletions(-)
+```
 
 ### `39ba3a2` -- BL-308: 6-player radial-fan flashlight occlusion, Unified cutover & v0.9.310 APK
 - **Commit SHA:** `39ba3a21fb305a77da3064f5b9381a22c7967be5`
@@ -522,30 +547,5 @@
  .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   39 +-
  .../_Project/Scripts/XR/VRWeaponRecoilSpring.cs    |   18 +-
  20 files changed, 3773 insertions(+), 3506 deletions(-)
-```
-
-### `add39c9` -- BL-292: Dashboard 15-slider audio mix, zombie vocal cadence & v0.9.292 Quest 3S APK
-- **Commit SHA:** `add39c9a5ae8bbe9137cca553847ef32c323533b`
-- **Timestamp:** `2026-12-31T19:23:29-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- dashboard/app.js                                   | 320 +++++++++++++++++----
- dashboard/index.html                               |  11 +-
- docs/MASTER_GDD.md                                 |   1 +
- docs/project-state.json                            |  35 ++-
- .../_Project/Editor/DashboardTunableWatcher.cs     | 195 ++++++++++++-
- ...alIPPurgeAndPlainspeakTunablesQAVerification.cs |  25 +-
- .../_Project/Resources/GameTunablesConfig.asset    | 107 +++++++
- .../Resources/GameTunablesConfig.asset.meta        |   8 +
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   | 168 +++++++++--
- .../_Project/Scripts/Audio/BGMusicManager.cs       |  95 ++++--
- .../_Project/Scripts/Audio/ComicAudioManager.cs    | 225 ++++++++++++++-
- .../_Project/Scripts/Core/GameTunablesConfig.cs    |  29 +-
- .../_Project/Scripts/Gameplay/FlammableSurface.cs  |  27 +-
- .../PerPlayerPopUpShopStation.WristHologram.cs     |  58 +++-
- .../Scripts/Gameplay/PerPlayerPopUpShopStation.cs  |  45 ++-
- unity/ProjectSettings/ProjectSettings.asset        |   4 +-
- 16 files changed, 1201 insertions(+), 152 deletions(-)
 ```
 
