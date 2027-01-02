@@ -9,7 +9,7 @@
     "spatialSyncMode": "Native Multi-Room Quest Mesh + Chunked Host-to-Joiner Shared Mesh + Wide-Baseline Offline 2-Point Calibration",
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
-    "lastUpdated": "2027-01-02",
+    "lastUpdated": "2027-01-01",
     "appVersion": "0.9.304",
     "dashboardVersion": "2.3.3",
     "savedQuestWifiIps": [
@@ -10136,9 +10136,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2027-01-01 22:13:44"
+      "lastScannedAt": "2027-01-01 22:22:41"
     },
-    "lastScannedAt": "2027-01-01 22:13:44"
+    "lastScannedAt": "2027-01-01 22:22:41"
   },
   "musicManager": {
     "catalog": [

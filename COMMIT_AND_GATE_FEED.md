@@ -1,11 +1,12 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T22:21:54-05:00`
+- **Generated:** `2027-01-01T22:22:46-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `0516cf519a7eb5bbfb2070a6c21f8793e956e2c2`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/project-state.json
 ```
 
 ## Last 20 Commits (Newest First)
