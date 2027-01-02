@@ -1,11 +1,31 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-02T07:36:57-05:00`
+- **Generated:** `2027-01-02T08:28:10-05:00`
 - **Parent `BarricadeGameQuest` HEAD:** `18da4a12844a8a69d072c4a350a8731f4df492fa`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
 ## main...origin/main
+ M docs/chaos-catalog.json
+ M docs/chaos-regression-seeds.json
+ M docs/project-state.json
+ M unity/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset
+ M "unity/Assets/XR/Settings/OpenXR Package Settings.asset"
+ M unity/Assets/_Project/Editor/ChaosSpaceSetupVarietiesAndLobbyWanderScenario.cs
+ M unity/Assets/_Project/Editor/ChaosSpatialTortureRoomScenario.cs
+ M unity/Assets/_Project/Resources/GameTunablesConfig.asset
+ M unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.MRDevWristTablet.cs
+ M unity/Assets/_Project/Scripts/Gameplay/MainGameplayMatchController.cs
+ M unity/Assets/_Project/Scripts/Gameplay/Weapons/VRWeaponInstance.cs
+ M unity/Assets/_Project/Scripts/Networking/MRRoomLayoutNetworkSync.cs
+ M unity/Assets/_Project/Scripts/Testing/ChaosArtifactWatchdog.cs
+ M unity/Assets/_Project/Scripts/XR/MRRoomBoundaryMeshBuilder.cs
+ M unity/Assets/_Project/Scripts/XR/PassthroughAndDepthBootstrap.cs
+ M unity/Assets/_Project/Scripts/XR/RoomProfilePersistence.cs
+ M unity/Assets/_Project/Shaders/ComicHorrorToon.shader
+ M unity/Assets/_Project/Shaders/MRBlackoutFlashlightShroud.shader
+ M unity/ProjectSettings/DynamicsManager.asset
+ M unity/ProjectSettings/ProjectSettings.asset
 ```
 
 ## Last 20 Commits (Newest First)
