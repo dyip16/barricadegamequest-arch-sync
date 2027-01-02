@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T23:45:19-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `192ccf0f9cef132de5e2fe88d663cf6dc336374c`
+- **Generated:** `2027-01-02T00:11:06-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `59d6b98df2c3f3e19602767cc20a64c1365e85a8`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `59d6b98` -- BL-306: Grid zero-clip station spawning & window vault-to-grid handoff (v0.9.310)
+- **Commit SHA:** `59d6b98df2c3f3e19602767cc20a64c1365e85a8`
+- **Timestamp:** `2027-01-02T00:11:02-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |   1 +
+ docs/chaos-catalog.json                            |   2 +-
+ docs/project-state.json                            |   5 +-
+ .../Editor/ChaosSpatialTortureRoomScenario.cs      | 532 +++++++++++++++++++++
+ .../_Project/Scripts/AI/ZombiePortalTraversal.cs   | 210 +++++++-
+ .../Scripts/Gameplay/BonusObjectiveManager.cs      | 302 +++++++++++-
+ .../PerPlayerPopUpShopStation.WristHologram.cs     | 115 +++++
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 192 ++++++++
+ .../_Project/Scripts/XR/RoomPortalManager.cs       | 363 ++++++++++++++
+ 9 files changed, 1705 insertions(+), 17 deletions(-)
+```
 
 ### `192ccf0` -- BL-305: Flared portal cookie-cutter, async ARMesh physics & near-field UI guard (v0.9.310)
 - **Commit SHA:** `192ccf0f9cef132de5e2fe88d663cf6dc336374c`
@@ -556,159 +574,5 @@
  .../_Project/Scripts/XR/SpatialAlignmentManager.cs |  210 ++-
  .../_Project/Scripts/XR/VRHandPoseBlender.cs       |   64 +-
  36 files changed, 3872 insertions(+), 2859 deletions(-)
-```
-
-### `c35cca5` -- BL-289: Standalone Zombie_27 Humanoid MoCap suite, MR Lobby wanderers, ComicInkOutline pass strip & v0.9.289 APK
-- **Commit SHA:** `c35cca5a769bde69318ecc558148b2ce25566bdb`
-- **Timestamp:** `2026-12-31T16:24:56-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../carve_sockets_and_seat_3d_eyes.cpython-313.pyc |    Bin 11605 -> 0 bytes
- .../__pycache__/env_pbr_common.cpython-313.pyc     |    Bin 19437 -> 0 bytes
- .../hunyuan_unity_pipeline.cpython-313.pyc         |    Bin 27504 -> 0 bytes
- .../rig_hunyuan_cosmetics.cpython-313.pyc          |    Bin 22153 -> 0 bytes
- .../upgrade_zombie_eyes_mouths.cpython-313.pyc     |    Bin 23363 -> 0 bytes
- docs/MASTER_GDD.md                                 |      3 +-
- docs/chaos-catalog.json                            |     34 +-
- docs/chaos-regression-seeds.json                   |    176 +-
- docs/project-state.json                            |     14 +-
- unity/Assets/_Project/Art/Animations.meta          |      8 +
- .../_Project/Art/Animations/ZombieMoCap.meta       |      8 +
- .../ZombieMoCap/Brutee_ArmSwingAttack.anim         | 447383 ++++++++++++
- .../ZombieMoCap/Brutee_ArmSwingAttack.anim.meta    |      8 +
- .../Animations/ZombieMoCap/Brutee_BiteAttack.anim  | 446213 ++++++++++++
- .../ZombieMoCap/Brutee_BiteAttack.anim.meta        |      8 +
- .../Animations/ZombieMoCap/Brutee_ClimbWindow.anim | 273053 +++++++
- .../ZombieMoCap/Brutee_ClimbWindow.anim.meta       |      8 +
- .../ZombieMoCap/Brutee_CrawlTwoLegs.anim           | 321023 +++++++++
- .../ZombieMoCap/Brutee_CrawlTwoLegs.anim.meta      |      8 +
- .../ZombieMoCap/Brutee_DeathCollapse.anim          |  75323 ++
- .../ZombieMoCap/Brutee_DeathCollapse.anim.meta     |      8 +
- .../Animations/ZombieMoCap/Brutee_HitFlinch.anim   | 198173 ++++++
- .../ZombieMoCap/Brutee_HitFlinch.anim.meta         |      8 +
- .../Animations/ZombieMoCap/Brutee_HitReact.anim    | 198173 ++++++
- .../ZombieMoCap/Brutee_HitReact.anim.meta          |      8 +
- .../Art/Animations/ZombieMoCap/Brutee_Idle.anim    | 552683 +++++++++++++++
- .../Animations/ZombieMoCap/Brutee_Idle.anim.meta   |      8 +
- .../Animations/ZombieMoCap/Brutee_LimpOneLeg.anim  | 591293 ++++++++++++++++
- .../ZombieMoCap/Brutee_LimpOneLeg.anim.meta        |      8 +
- .../Art/Animations/ZombieMoCap/Brutee_Run.anim     | 112763 +++
- .../Animations/ZombieMoCap/Brutee_Run.anim.meta    |      8 +
- .../Art/Animations/ZombieMoCap/Brutee_Smash.anim   |  85853 +++
- .../Animations/ZombieMoCap/Brutee_Smash.anim.meta  |      8 +
- .../Art/Animations/ZombieMoCap/Brutee_Walk.anim    | 172433 +++++
- .../Animations/ZombieMoCap/Brutee_Walk.anim.meta   |      8 +
- .../ZombieMoCap/Pinata_ArmSwingAttack.anim         |  64793 ++
- .../ZombieMoCap/Pinata_ArmSwingAttack.anim.meta    |      8 +
- .../Animations/ZombieMoCap/Pinata_ClimbWindow.anim | 324533 +++++++++
- .../ZombieMoCap/Pinata_ClimbWindow.anim.meta       |      8 +
- .../ZombieMoCap/Pinata_CrawlTwoLegs.anim           | 220403 ++++++
- .../ZombieMoCap/Pinata_CrawlTwoLegs.anim.meta      |      8 +
- .../ZombieMoCap/Pinata_DeathCollapse.anim          |  95213 +++
- .../ZombieMoCap/Pinata_DeathCollapse.anim.meta     |      8 +
- .../Art/Animations/ZombieMoCap/Pinata_Explode.anim | 113933 +++
- .../ZombieMoCap/Pinata_Explode.anim.meta           |      8 +
- .../Animations/ZombieMoCap/Pinata_HitReact.anim    | 247313 +++++++
- .../ZombieMoCap/Pinata_HitReact.anim.meta          |      8 +
- .../Art/Animations/ZombieMoCap/Pinata_Idle.anim    | 666173 ++++++++++++++++++
- .../Animations/ZombieMoCap/Pinata_Idle.anim.meta   |      8 +
- .../Animations/ZombieMoCap/Pinata_LimpOneLeg.anim  | 288263 ++++++++
- .../ZombieMoCap/Pinata_LimpOneLeg.anim.meta        |      8 +
- .../Art/Animations/ZombieMoCap/Pinata_Run.anim     | 132653 ++++
- .../Animations/ZombieMoCap/Pinata_Run.anim.meta    |      8 +
- .../Art/Animations/ZombieMoCap/Pinata_Walk.anim    | 150203 ++++
- .../Animations/ZombieMoCap/Pinata_Walk.anim.meta   |      8 +
- .../Animations/ZombieMoCap/Squirts_BiteAttack.anim |  85853 +++
- .../ZombieMoCap/Squirts_BiteAttack.anim.meta       |      8 +
- .../ZombieMoCap/Squirts_ClimbWindow.anim           | 324533 +++++++++
- .../ZombieMoCap/Squirts_ClimbWindow.anim.meta      |      8 +
- .../ZombieMoCap/Squirts_CrawlTwoLegs.anim          | 220403 ++++++
- .../ZombieMoCap/Squirts_CrawlTwoLegs.anim.meta     |      8 +
- .../ZombieMoCap/Squirts_DeathCollapse.anim         |  84683 +++
- .../ZombieMoCap/Squirts_DeathCollapse.anim.meta    |      8 +
- .../Animations/ZombieMoCap/Squirts_FaceGrab.anim   | 209873 ++++++
- .../ZombieMoCap/Squirts_FaceGrab.anim.meta         |      8 +
- .../ZombieMoCap/Squirts_FaceGrabBite.anim          |  47243 ++
- .../ZombieMoCap/Squirts_FaceGrabBite.anim.meta     |      8 +
- .../Animations/ZombieMoCap/Squirts_HitReact.anim   | 266033 +++++++
- .../ZombieMoCap/Squirts_HitReact.anim.meta         |      8 +
- .../Art/Animations/ZombieMoCap/Squirts_Idle.anim   | 483653 +++++++++++++
- .../Animations/ZombieMoCap/Squirts_Idle.anim.meta  |      8 +
- .../Animations/ZombieMoCap/Squirts_LimpOneLeg.anim |  81173 +++
- .../ZombieMoCap/Squirts_LimpOneLeg.anim.meta       |      8 +
- .../Art/Animations/ZombieMoCap/Squirts_Run.anim    |  81173 +++
- .../Animations/ZombieMoCap/Squirts_Run.anim.meta   |      8 +
- .../Art/Animations/ZombieMoCap/Squirts_Scurry.anim |  39053 +
- .../ZombieMoCap/Squirts_Scurry.anim.meta           |      8 +
- .../Art/Animations/ZombieMoCap/Squirts_Walk.anim   | 168923 +++++
- .../Animations/ZombieMoCap/Squirts_Walk.anim.meta  |      8 +
- .../ZombieMoCap/Tracksuit_ArmSwingAttack.anim      |  81173 +++
- .../ZombieMoCap/Tracksuit_ArmSwingAttack.anim.meta |      8 +
- .../ZombieMoCap/Tracksuit_BiteAttack.anim          | 120953 ++++
- .../ZombieMoCap/Tracksuit_BiteAttack.anim.meta     |      8 +
- .../ZombieMoCap/Tracksuit_ClimbWindow.anim         |  32033 +
- .../ZombieMoCap/Tracksuit_ClimbWindow.anim.meta    |      8 +
- .../ZombieMoCap/Tracksuit_CrawlTwoLegs.anim        | 220403 ++++++
- .../ZombieMoCap/Tracksuit_CrawlTwoLegs.anim.meta   |      8 +
- .../ZombieMoCap/Tracksuit_DeathCollapse.anim       |  71813 ++
- .../ZombieMoCap/Tracksuit_DeathCollapse.anim.meta  |      8 +
- .../Animations/ZombieMoCap/Tracksuit_HitReact.anim | 202853 ++++++
- .../ZombieMoCap/Tracksuit_HitReact.anim.meta       |      8 +
- .../Art/Animations/ZombieMoCap/Tracksuit_Idle.anim | 483653 +++++++++++++
- .../ZombieMoCap/Tracksuit_Idle.anim.meta           |      8 +
- .../ZombieMoCap/Tracksuit_LimpOneLeg.anim          | 138503 ++++
- .../ZombieMoCap/Tracksuit_LimpOneLeg.anim.meta     |      8 +
- .../Art/Animations/ZombieMoCap/Tracksuit_Run.anim  |  70643 ++
- .../Animations/ZombieMoCap/Tracksuit_Run.anim.meta |      8 +
- .../Animations/ZombieMoCap/Tracksuit_Scream.anim   |  53093 ++
- .../ZombieMoCap/Tracksuit_Scream.anim.meta         |      8 +
- .../Art/Animations/ZombieMoCap/Tracksuit_Walk.anim | 161903 +++++
- .../ZombieMoCap/Tracksuit_Walk.anim.meta           |      8 +
- .../ZombieMoCap/Watercooler_ArmSwingAttack.anim    |  63623 ++
- .../Watercooler_ArmSwingAttack.anim.meta           |      8 +
- .../ZombieMoCap/Watercooler_BiteAttack.anim        | 228593 ++++++
- .../ZombieMoCap/Watercooler_BiteAttack.anim.meta   |      8 +
- .../ZombieMoCap/Watercooler_ClimbWindow.anim       | 273053 +++++++
- .../ZombieMoCap/Watercooler_ClimbWindow.anim.meta  |      8 +
- .../ZombieMoCap/Watercooler_CrawlTwoLegs.anim      | 321023 +++++++++
- .../ZombieMoCap/Watercooler_CrawlTwoLegs.anim.meta |      8 +
- .../ZombieMoCap/Watercooler_DeathCollapse.anim     | 101063 +++
- .../Watercooler_DeathCollapse.anim.meta            |      8 +
- .../ZombieMoCap/Watercooler_HitReact.anim          | 195833 +++++
- .../ZombieMoCap/Watercooler_HitReact.anim.meta     |      8 +
- .../Animations/ZombieMoCap/Watercooler_Idle.anim   | 442703 ++++++++++++
- .../ZombieMoCap/Watercooler_Idle.anim.meta         |      8 +
- .../ZombieMoCap/Watercooler_LimpOneLeg.anim        | 288263 ++++++++
- .../ZombieMoCap/Watercooler_LimpOneLeg.anim.meta   |      8 +
- .../Animations/ZombieMoCap/Watercooler_Run.anim    |  96383 +++
- .../ZombieMoCap/Watercooler_Run.anim.meta          |      8 +
- .../Animations/ZombieMoCap/Watercooler_Walk.anim   | 161903 +++++
- .../ZombieMoCap/Watercooler_Walk.anim.meta         |      8 +
- .../_Project/Editor/MainGameplaySceneBuilder.cs    |     33 +-
- .../StylizedZombiePrefabRebuilder.HunyuanAudit.cs  |     24 +-
- ...lizedZombiePrefabRebuilder.HunyuanAudit.cs.meta |      2 +
- ...zedZombiePrefabRebuilder.ZombieMoCapAndLobby.cs |    798 +
- ...mbiePrefabRebuilder.ZombieMoCapAndLobby.cs.meta |      2 +
- .../Editor/StylizedZombiePrefabRebuilder.cs        |     36 +-
- unity/Assets/_Project/Prefabs/Zombies/Lobby.meta   |      8 +
- .../Zombies/Lobby/LobbyWanderer_Pinata.prefab      |   1209 +
- .../Zombies/Lobby/LobbyWanderer_Pinata.prefab.meta |      7 +
- .../Zombies/Lobby/LobbyWanderer_Squirts.prefab     |   1209 +
- .../Lobby/LobbyWanderer_Squirts.prefab.meta        |      7 +
- .../Zombies/Lobby/LobbyWanderer_Watercooler.prefab |   1209 +
- .../Lobby/LobbyWanderer_Watercooler.prefab.meta    |      7 +
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  |     23 +-
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  |     20 +-
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |     24 +-
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        |     22 +-
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |     19 +-
- unity/Assets/_Project/Scenes/MainGameplay.unity    |  18868 +-
- .../Scripts/AI/LobbyExteriorZombieWanderer.cs      |     14 +-
- .../_Project/Scripts/AI/ZombieBreachAndLimbAI.cs   |     20 +-
- .../Scripts/AI/ZombiePhysicalHitController.cs      |      3 +-
- .../Assets/_Project/Shaders/ComicHorrorToon.shader |    149 +-
- unity/ProjectSettings/ProjectSettings.asset        |      4 +-
- 145 files changed, 11694601 insertions(+), 9704 deletions(-)
 ```
 
