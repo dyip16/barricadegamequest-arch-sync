@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T16:33:45-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `323cfb380b4b9ed9677048639314778016feedf0`
+- **Generated:** `2027-01-01T20:38:46-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `c900801a06ba0d0982cd68baad5574d4cbca7e3b`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,17 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `c900801` -- docs(governance): register BL-303 (@RedTeamBL) in backlog and Master GDD Section 9.2
+- **Commit SHA:** `c900801a06ba0d0982cd68baad5574d4cbca7e3b`
+- **Timestamp:** `2027-01-01T20:38:42-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md      | 26 ++++++++++++++++++++++++++
+ docs/project-state.json | 13 ++++++++++++-
+ 2 files changed, 38 insertions(+), 1 deletion(-)
+```
 
 ### `323cfb3` -- BL-302: 2-button Chaos Dashboard chaining Solo + 2-Process UDP Co-Op (v0.9.302)
 - **Commit SHA:** `323cfb380b4b9ed9677048639314778016feedf0`
@@ -811,46 +822,5 @@
  .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1014 +++++++--------
  .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  944 +++++++-------
  35 files changed, 2818 insertions(+), 2708 deletions(-)
-```
-
-### `c5ddf02` -- BL-288 polish: skin-matched eye sockets, Pinata eye alignment & 1:1 Brutee Glam head scale
-- **Commit SHA:** `c5ddf02b7805d0f554c121cdfbd31c4b39ab2cf4`
-- **Timestamp:** `2026-12-31T15:05:42-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../build_hunyuan_humanoid_zombies_bl288.py        |  156 +--
- .../StylizedZombies/Props/bl288_eye_sockets.json   |   36 +-
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
- .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
- .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
- .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    4 +-
- .../StylizedZombies/Props/prop_eye_pinata.fbx      |    2 +-
- .../StylizedZombies/Props/prop_eye_squirts.fbx     |    2 +-
- .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    2 +-
- .../StylizedZombies/Props/prop_eye_watercooler.fbx |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    4 +-
- .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    2 +-
- .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    4 +-
- .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
- .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
- .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
- .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
- .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    4 +-
- .../StylizedZombies/tex_hunyuan_pinata_normal.png  |    4 +-
- .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
- .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
- .../tex_hunyuan_watercooler_albedo.png             |    4 +-
- .../tex_hunyuan_watercooler_normal.png             |    4 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1090 ++++++++++----------
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 1032 +++++++++---------
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab | 1072 +++++++++----------
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1030 +++++++++---------
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      | 1062 +++++++++----------
- 32 files changed, 2792 insertions(+), 2778 deletions(-)
 ```
 

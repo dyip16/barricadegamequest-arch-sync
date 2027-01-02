@@ -310,3 +310,29 @@ MANDATORY ARCHITECT RULES BEFORE ISSUING ANY TICKET TO ANTIGRAVITY
    - Enforce UTF-8 without BOM (\n LF) on JSON/Markdown/web files and UTF-8 with BOM + 7-bit ASCII strings on scripts/*.ps1, plain backticked Windows paths in reports (zero clickable local file links), python scripts/sync_backlog_to_phases.py on backlog updates, and scripts/sync-gemini-spec.ps1 after every completed ticket or QA hard stop.
 5. Lean Seeding & Inline Copy-Box Protocol (Zero Redundancy): Seed BL-<N> items via a local Windows PowerShell Upsert block titled '### PowerShell Upsert - BL-<N> (Windows PowerShell)' (no stale 'Option 1' or 'Zero-Token' labels). Omit opening scope recaps; precede the PowerShell block with 5 compact 1-line metadata bullets (Model strictly from Hydrogen/Helium/Neon/Carbon, Token Cost, Dependency, Headset Build Needed?, Chaos Audit After?) with inline [plain-english tags] and without re-explaining deliverables or pairing synonyms like 'Solo / Independent'; keep BL titles concise (<= 14 words); include only task-relevant guards in notes (0 new QA gate files, 0 Unity.exe launches, 0 auto-APK builds/deploys by default); and keep the inline ```text ... ``` Antigravity execution box to a single line: 'Implement bl-<N> from docs/project-state.json following its notes.'
 ```
+
+### 9.2 Adversarial Backlog & Forward-Scalability Referee Sub-Agent (`@RedTeamBL`) (`BL-303`)
+
+- **On-Demand Invocation Trigger:** `"Run @RedTeamBL on BL-XXX"` (or against any draft ticket / architectural proposal prior to implementation).
+- **Core Mission:** Keep engineered solutions radically simple, strictly aligned with Master GDD scope, free of cross-system conflicts, and forward-compatible with our deferred 6-player co-op roadmap without sacrificing Quest 3S performance.
+
+#### Non-Negotiable Engine & Architecture Invariants (Immediate `BLOCK` on Violation)
+1. **Hardware & Render Budget:** Meta Quest 3 & Quest 3S untethered Passthrough MR (`72 FPS` floor, `< 120` draw calls, `< 250k` triangles, URP Single-Pass Instanced Stereo, HDR off, Protected-Alpha passthrough compositing, `EnvironmentDepth` / `AROcclusionManager` disabled for Quest 3S parity).
+2. **World-Zero Co-Location & Netcode:** `roomOriginRoot` locked at `(0,0,0)` (`XROrigin` absorbs calibration offsets), Unity Netcode for GameObjects offline LAN (up to 6 co-located players, `0` cloud uploads), `HostSharedQuestMeshRoot` (`<= 12 KB` chunked mesh sync), and `SpawnWithOwnership` deduplication.
+3. **Unified Spatial Direction:** Favor single-source-of-truth spatial data (Portal-Clipped `ARMesh` + Baked 2.5D Walkable Floor Grid + `floorPolygonXZ` outer safety backstop) over brittle per-label (`Table`/`Couch`/`Other`) or magic-number dimension heuristics.
+4. **Automated Verification Parity:** Preserve or extend the `8/8` 2-Process Localhost UDP Co-Op Referee and outcome-based Chaos Referees (`0` findings) without adding Unity menu clutter.
+
+#### Four-Gate Adversarial Audit Protocol
+When invoked, `@RedTeamBL` delivers a terse, direct critique (zero hedging, zero filler praise) scored across four mandatory gates:
+1. **Simplicity & Deletion Gate:** Can this be solved with fewer moving parts, zero new state machines, or by reusing an existing authority? What legacy heuristics or parallel trackers can be deleted? Flag any special-case magic numbers.
+2. **Master GDD Scope & Conflict Gate:** Does this drift outside Master GDD scope, duplicate an existing subsystem, or conflict with recent completions (`BL-295` through `BL-302`, Wrist Tablet UX, Fist-Bump Sync, look-down belt, precision grab laser, or stencil vistas)?
+3. **Forward-Scalability Stress Gate:** Stress-test against 6 co-located players AND all 7 Deferred Bonus Objective Roadmap events (*Pull-Cord Generator Start*, *Emergency Rift Seal*, *Fire Containment*, *Heavy Supply Safe Haul* [1H drag vs. 2-player co-op carry], *Chopper Window Skill-Shot*, *Screamer Lure Audio Hunt*, *Overcharged Arc-Core Relay*). Flag any assumption today (irreversible static bakes, single-owner locks, narrow footprint checks, draw-call spikes) that would force a later rewrite.
+4. **Quest 3S Failure-Mode Gate:** Identify the top 1–3 realistic failure modes on physical Quest 3S hardware (CPU frame spikes, alpha overdraw, network desync between `Quest 3S - Daniel` and `Quest 3S - Hunter`, or unscanned room-mesh edge cases).
+
+#### Required `@RedTeamBL` Output Format
+- **Verdict:** `[PASS]` | `[PASS WITH SIMPLIFICATION]` | `[BLOCK — CONFLICT / OVER-ENGINEERED]`
+- **Complexity Tax Removed:** Concrete parts of the proposal to cut, merge, or simplify now.
+- **Master GDD & Co-Op Conflicts:** Specific collisions with existing systems or `roomOriginRoot` / netcode rules (or `None`).
+- **Forward-Roadmap Collisions:** Specific friction points with the 7 deferred bonus events or 6-player scaling, plus the minimum hook/interface needed today to stay forward-compatible without over-building.
+- **Rewritten Minimalist Spec:** Tightened, scope-locked `BL` acceptance criteria and automated Referee pass gate.
+

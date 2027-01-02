@@ -10,7 +10,7 @@
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
     "lastUpdated": "2027-01-01",
-    "appVersion": "0.9.302",
+    "appVersion": "0.9.303",
     "dashboardVersion": "2.3.3",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -6175,6 +6175,17 @@
         "bl-301"
       ],
       "notes": "SCOPE & HARD FILE CAP (Pure `dashboard/*`, `scripts/*`, `docs/*` only; 0 Unity asset edits; 0 new QA gate files; 0 direct Unity.exe QA gate launches beyond `scripts/verify-dashboard.ps1`; 0 APK build):\n1) UNIFIED 2-STAGE CHAOS PIPELINE CHAINING SOLO JOURNEY + LIVE 2-PROCESS UDP CO-OP (`scripts/start-dashboard.ps1`):\n   - Upgrade `POST /api/chaos/start` to support `preset = 'quick_smoke'` (default) and `preset = 'deep_fuzz'` (preserving custom single-suite runs from the Advanced drawer):\n     * `'quick_smoke'` (~60-75s total): Automatically chains Stage 1 (Headless Direct3D12 Unified Solo MR, Dev Events & Full-Wave Journey) -> Stage 2 (`scripts/run-2process-coop-fuzz.ps1` real 2-Process Localhost UDP Host+Joiner Referee), reporting live stage progress in `GET /api/chaos/status` (`'Stage 1/2: Solo MR & Waves...'` -> `'Stage 2/2: 2-Process UDP Co-Op Referee...'`) and merging Stage 2's 8-invariant `CoOpRefereeReport` telemetry + any failure diagnostics directly into `docs/LATEST_CHAOS_REPORT.md` and the Chaos JSON envelope so `[Copy Report for Gemini Architect]` captures BOTH Solo and real 2-Process Co-Op in one single paste!\n     * `'deep_fuzz'` (10m): Runs multi-seed Direct3D12 Solo Journey soak + multi-seed 2-Process UDP Co-Op Referee iterations, retaining deduplicated single-witness findings.\n2) STREAMLINED 2-BUTTON CHAOS AUDIT STUDIO UI (`dashboard/index.html`, `dashboard/app.js`, and CSS if needed):\n   - Replace the 8-category checkbox wall and per-category minute inputs on the main Chaos Audit Studio card with:\n     * 2 primary 1-click buttons: `[Quick Smoke (~65s: Solo + 2-Process Co-Op)]` and `[Deep Multi-Seed Fuzz (10m)]` (plus `[Stop]` while active and `[Copy Report for Gemini Architect]` on results).\n     * 3 compact live Suite Status Pills directly underneath: `1. Solo MR & Waves`, `2. 2-Process UDP Co-Op`, and `3. 2-Quest Desk Hardware` (with a quick `[Run on 2 Quests]` trigger on Pill 3 wired to `POST /api/quests/coop-autopilot`).\n     * A collapsed `<details>` `[Advanced: Single Suite / Custom Seed / Watch Live in Unity]` drawer tucking custom seed override, `[Watch Live in Unity]`, and individual suite checkboxes cleanly out of sight by default.\n3) VERIFICATION & SYNC (0 UNITY ASSET EDITS, 0 APK BUILD):\n   - Verify via `powershell -ExecutionPolicy Bypass -File scripts/verify-dashboard.ps1 -SmokeHttp` (`< 5s`).\n   - Mark `bl-302` `done` in `docs/project-state.json` (`project.appVersion = '0.9.302'`), update `docs/MASTER_GDD.md`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly (`0` untracked files), and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-303",
+      "title": "BL-303 - Adversarial Backlog & Forward-Scalability Referee Sub-Agent (@RedTeamBL)",
+      "category": "Architecture & QA Governance",
+      "priority": "P1",
+      "status": "done",
+      "dependencies": [
+        "bl-302"
+      ],
+      "notes": "GOVERNANCE & DOCS ONLY (0 Unity edits, 0 Unity.exe launches, 0 runtime APK changes; builds\\BoardToDeathMR.apk untouched).\n1) TRIGGER: Callable on-demand before implementing any architectural or gameplay ticket via 'Run @RedTeamBL on BL-XXX'.\n2) NON-NEGOTIABLE BLOCKERS: Quest 3/3S Passthrough MR budget (72 FPS, <120 draw calls, <250k tris, URP Single-Pass Instanced, HDR off, Protected-Alpha, EnvironmentDepth/AROcclusionManager disabled); World-Zero roomOriginRoot (0,0,0) + offline LAN NGO (6 players, <=12 KB chunked HostSharedQuestMeshRoot, SpawnWithOwnership dedup); unified Portal-Clipped ARMesh + 2.5D Walkable Floor Grid + floorPolygonXZ spatial truth; 8/8 2-Process UDP Co-Op + Chaos Referee parity.\n3) FOUR-GATE AUDIT PROTOCOL (documented in docs/MASTER_GDD.md Section 9.2): (1) Simplicity & Deletion Gate; (2) Master GDD Scope & Conflict Gate (BL-295..BL-302, Wrist Tablet, Fist-Bump Sync, look-down belt, grab laser, stencil vistas); (3) Forward-Scalability Stress Gate (6 co-located players + 7 Deferred Bonus Events: Pull-Cord Generator Start, Emergency Rift Seal, Fire Containment, Heavy Supply Safe Haul, Chopper Window Skill-Shot, Screamer Lure Audio Hunt, Overcharged Arc-Core Relay); (4) Quest 3S Failure-Mode Gate.\n4) REQUIRED OUTPUT: Verdict ([PASS] | [PASS WITH SIMPLIFICATION] | [BLOCK - CONFLICT / OVER-ENGINEERED]), Complexity Tax Removed, Master GDD & Co-Op Conflicts, Forward-Roadmap Collisions, Rewritten Minimalist Spec."
     }
   ],
   "sfxStudio": {
