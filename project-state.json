@@ -9,8 +9,8 @@
     "spatialSyncMode": "Native Multi-Room Quest Mesh + Chunked Host-to-Joiner Shared Mesh + Wide-Baseline Offline 2-Point Calibration",
     "updatePipeline": "Store-Free Dashboard Push-to-All (Wireless ADB)",
     "softwareInstallRoot": "E:\\DevTools",
-    "lastUpdated": "2027-01-01",
-    "appVersion": "0.9.303",
+    "lastUpdated": "2027-01-02",
+    "appVersion": "0.9.304",
     "dashboardVersion": "2.3.3",
     "savedQuestWifiIps": [
       "192.168.1.214",
@@ -88,33 +88,33 @@
     "shotgunReloadSeconds": 1.45,
     "flaregunReloadSeconds": 1.2,
     "nailgunKnockbackInches": 3.5,
-    "pistolKnockbackInches": 7.0,
-    "shotgunKnockbackInches": 16.0,
-    "flaregunKnockbackInches": 12.0,
-    "zombieNormalSpeedMultiplier": 1.0,
+    "pistolKnockbackInches": 7,
+    "shotgunKnockbackInches": 16,
+    "flaregunKnockbackInches": 12,
+    "zombieNormalSpeedMultiplier": 1,
     "zombieLimpSpeedMultiplier": 0.58,
-    "zombieBerserkSpeedMultiplier": 2.0,
+    "zombieBerserkSpeedMultiplier": 2,
     "zombieCrawlSpeedMultiplier": 0.46,
     "watercoolerVoiceVolume": 1.15,
     "tracksuitVoiceVolume": 1.65,
     "bruteVoiceVolume": 1.45,
     "pinataVoiceVolume": 1.2,
-    "squirtsVoiceVolume": 1.45,
-    "masterSfxVolume": 1.0,
+    "squirtsVoiceVolume": 2,
+    "masterSfxVolume": 1,
     "vipRadioLobbyVolume": 0.68,
-    "vipRadioShopVolume": 0.42,
+    "vipRadioShopVolume": 0.65,
     "vipRadioWaveMusicVolume": 0.55,
-    "vipRadioGameOverVolume": 0.52,
-    "weaponsAndGunfireVolume": 1.0,
-    "barricadeAndFurnitureVolume": 1.0,
-    "uiAndShopChimeVolume": 1.0,
-    "fireAndExplosionVolume": 1.0,
+    "vipRadioGameOverVolume": 0.65,
+    "weaponsAndGunfireVolume": 1.55,
+    "barricadeAndFurnitureVolume": 1,
+    "uiAndShopChimeVolume": 1,
+    "fireAndExplosionVolume": 1,
     "zombieIdlePresenceVolume": 0.85,
-    "zombieAttackAndShriekVolume": 1.0,
+    "zombieAttackAndShriekVolume": 1,
     "zombieFootstepAndCrawlVolume": 0.85,
-    "zombieIdleSoundIntervalSeconds": 6.0,
-    "zombieMaxSimultaneousIdleVoices": 4,
-    "zombieFootstepSoundCadenceMultiplier": 1.0
+    "zombieIdleSoundIntervalSeconds": 6,
+    "zombieMaxSimultaneousIdleVoices": 2,
+    "zombieFootstepSoundCadenceMultiplier": 1
   },
   "toolbeltSlots": [],
   "unlockCatalog": [],
@@ -5332,7 +5332,7 @@
     },
     {
       "id": "bl-217",
-      "title": "#### `BL-217` — Fast Zero-Unity Dashboard CLI Verifier (`scripts/verify-dashboard.ps1`) & `docs/MASTER_GDD.md` Section `9`/`9.1` Governance Update (No Unity Gates on Tooling Tickets + Manual-Only Dashboard Sideloading) `[Docs & Tooling AI]`",
+      "title": "#### `MT-217` — Fast Zero-Unity Dashboard CLI Verifier (`scripts/verify-dashboard.ps1`) & `docs/MASTER_GDD.md` Section `9`/`9.1` Governance Update (No Unity Gates on Tooling Tickets + Manual-Only Dashboard Sideloading) `[Docs & Tooling AI]`",
       "category": "Tooling",
       "priority": "medium",
       "effort": "small",
@@ -5342,7 +5342,7 @@
     },
     {
       "id": "bl-218",
-      "title": "#### `BL-218` — Fix All `(if` Subexpression Crashes (Lines `1593`/`1909`+), `deploy-quests.ps1 -PairWifi` `[exit=1]`, 3-Column Green `USB-C CONNECTED` UI/Deploy & Self-Healing `:5037` ADB Daemon (Zero Unity) `[Dashboard & DevOps AI]`",
+      "title": "#### `MT-218` — Fix All `(if` Subexpression Crashes (Lines `1593`/`1909`+), `deploy-quests.ps1 -PairWifi` `[exit=1]`, 3-Column Green `USB-C CONNECTED` UI/Deploy & Self-Healing `:5037` ADB Daemon (Zero Unity) `[Dashboard & DevOps AI]`",
       "category": "Tooling",
       "priority": "critical",
       "effort": "medium",
@@ -5352,7 +5352,7 @@
     },
     {
       "id": "bl-219",
-      "title": "#### `BL-219` — Zero-Temp-File In-Memory `adb.exe` Stream Runner (Fixes USB-Port Replug `bgq_adb_out_*.txt` File-Lock Crash), `4500 ms` PnP Replug Grace, Serialized Status Poll & `GET /api/adb/status` `HTTP 200` Alias (Zero Unity) `[Dashboard & DevOps AI]`",
+      "title": "#### `MT-219` — Zero-Temp-File In-Memory `adb.exe` Stream Runner (Fixes USB-Port Replug `bgq_adb_out_*.txt` File-Lock Crash), `4500 ms` PnP Replug Grace, Serialized Status Poll & `GET /api/adb/status` `HTTP 200` Alias (Zero Unity) `[Dashboard & DevOps AI]`",
       "category": "Tooling",
       "priority": "critical",
       "effort": "small",
@@ -5384,7 +5384,7 @@
     },
     {
       "id": "bl-222",
-      "title": "#### `BL-222` — Context-Budget Governance Upgrade (`docs/MASTER_GDD.md` Section `9` & `9.1`): Targeted-Symbol Reads on `> 800`-Line Files, Subagent Discovery/QA Log Isolation, `partial class` Extensions & Fresh-Thread Cadence (Zero Unity) `[Docs & Architecture Governance AI]`",
+      "title": "#### `MT-222` — Context-Budget Governance Upgrade (`docs/MASTER_GDD.md` Section `9` & `9.1`): Targeted-Symbol Reads on `> 800`-Line Files, Subagent Discovery/QA Log Isolation, `partial class` Extensions & Fresh-Thread Cadence (Zero Unity) `[Docs & Architecture Governance AI]`",
       "category": "Tooling",
       "priority": "critical",
       "effort": "small",
@@ -5500,7 +5500,7 @@
     },
     {
       "id": "bl-232",
-      "title": "#### `BL-232` — Chaos Audit Studio UX & Ready-BL Automation (Zero Unity): Non-Clickable Read-Only Pills (`cursor: default`), Per-Category Selectable Minute Durations + Additive Total Timer & 1-Click Token-Lean `BL` Prompt Compiler `[Dashboard & QA Tooling AI]`",
+      "title": "#### `MT-232` — Chaos Audit Studio UX & Ready-BL Automation (Zero Unity): Non-Clickable Read-Only Pills (`cursor: default`), Per-Category Selectable Minute Durations + Additive Total Timer & 1-Click Token-Lean `BL` Prompt Compiler `[Dashboard & QA Tooling AI]`",
       "category": "Build & DevOps",
       "owner": "devops",
       "priority": "high",
@@ -5576,7 +5576,7 @@
     },
     {
       "id": "bl-255",
-      "title": "BL-255 - Fix Playtest Report Pull Crash & Add Per-Headset Multi-Report Compare",
+      "title": "BL-255 — Fix Playtest Report Pull Crash & Add Per-Headset Multi-Report Compare",
       "category": "Dashboard & Tooling",
       "priority": "high",
       "status": "done",
@@ -5589,7 +5589,7 @@
     },
     {
       "id": "bl-254",
-      "title": "BL-254 - Fix MR Dev Room Trigger, Quick-Menu Entry & Hold-Menu+Trigger Bug Chord",
+      "title": "BL-254 — Fix MR Dev Room Trigger, Quick-Menu Entry & Hold-Menu+Trigger Bug Chord",
       "category": "Gameplay & XR UX",
       "priority": "high",
       "status": "done",
@@ -5602,7 +5602,7 @@
     },
     {
       "id": "bl-256",
-      "title": "BL-256 - Fix Weapon Psychic Grab, NailGun Ammo HUD, Waist-Bend Belt & Passive Impacts",
+      "title": "BL-256 — Fix Weapon Psychic Grab, NailGun Ammo HUD, Waist-Bend Belt & Passive Impacts",
       "category": "Gameplay & XR UX",
       "priority": "high",
       "status": "done",
@@ -5615,7 +5615,7 @@
     },
     {
       "id": "bl-257",
-      "title": "BL-257 - 72 FPS Edit MR & Wave 1 Zombies, Block Lobby Intrusion & Fix Window Breach",
+      "title": "BL-257 — 72 FPS Edit MR & Wave 1 Zombies, Block Lobby Intrusion & Fix Window Breach",
       "category": "MR Spatial & Zombie AI",
       "priority": "high",
       "status": "done",
@@ -5628,7 +5628,7 @@
     },
     {
       "id": "bl-258",
-      "title": "BL-258 - Multi-Session Quest Log Retention & Dashboard ADB Auto-Prune",
+      "title": "BL-258 — Multi-Session Quest Log Retention & Dashboard ADB Auto-Prune",
       "category": "Dashboard & Telemetry",
       "priority": "high",
       "status": "done",
@@ -5641,7 +5641,7 @@
     },
     {
       "id": "bl-259",
-      "title": "BL-259 - Reliable Dashboard Restart, Hung-Server .bat & Build Error Preview",
+      "title": "BL-259 — Reliable Dashboard Restart, Hung-Server .bat & Build Error Preview",
       "category": "Dashboard & Tooling",
       "priority": "high",
       "status": "done",
@@ -5654,7 +5654,7 @@
     },
     {
       "id": "bl-260",
-      "title": "BL-260 - Fix Android Compile Failure in dashboard_build.log & Build v0.9.260 APK",
+      "title": "BL-260 — Fix Android Compile Failure in dashboard_build.log & Build v0.9.260 APK",
       "category": "Build & Android Compile",
       "priority": "critical",
       "status": "done",
@@ -5667,7 +5667,7 @@
     },
     {
       "id": "bl-261",
-      "title": "BL-261 - Fix Screen-0 9 FPS Lag, Tactical Reload & Exterior Flashlight Grip",
+      "title": "BL-261 — Fix Screen-0 9 FPS Lag, Tactical Reload & Exterior Flashlight Grip",
       "category": "XR Performance & Weapons",
       "priority": "critical",
       "status": "done",
@@ -5680,7 +5680,7 @@
     },
     {
       "id": "bl-262",
-      "title": "BL-262 - Clear-Floor Furniture Spawn, Visible Zombies & 72 FPS Wave 1 APK",
+      "title": "BL-262 — Clear-Floor Furniture Spawn, Visible Zombies & 72 FPS Wave 1 APK",
       "category": "Gameplay, AI & APK Release",
       "priority": "critical",
       "status": "done",
@@ -5693,7 +5693,7 @@
     },
     {
       "id": "bl-263",
-      "title": "BL-263 - Compact Screen-0 Menu, -70 Deg Sync Wing & Two-Hand Bouncy Squirts",
+      "title": "BL-263 — Compact Screen-0 Menu, -70 Deg Sync Wing & Two-Hand Bouncy Squirts",
       "category": "XR Spatial UX & Combat Interactions",
       "priority": "critical",
       "effort": "M",
@@ -5706,7 +5706,7 @@
     },
     {
       "id": "bl-264",
-      "title": "BL-264 - Fix MR Dev Mode, Window-Climb Floor, Red Hit-Blink & v0.9.264 APK",
+      "title": "BL-264 — Fix MR Dev Mode, Window-Climb Floor, Red Hit-Blink & v0.9.264 APK",
       "category": "Combat Feel, Dev Room & Release APK",
       "priority": "critical",
       "effort": "M",
@@ -5719,7 +5719,7 @@
     },
     {
       "id": "bl-265",
-      "title": "BL-265 - Fix Chaos Destroy Error, Dry-Fire EMPTY, Quick-Menu Gate & Audio/LAN",
+      "title": "BL-265 — Fix Chaos Destroy Error, Dry-Fire EMPTY, Quick-Menu Gate & Audio/LAN",
       "category": "Architecture Hygiene & Chaos Fixes",
       "priority": "critical",
       "effort": "S",
@@ -5732,7 +5732,7 @@
     },
     {
       "id": "bl-266",
-      "title": "BL-266 - Fix Origin-Reset Fallback, Nail/Belt/FF Parity, Seed 420955 & v0.9.266 APK",
+      "title": "BL-266 — Fix Origin-Reset Fallback, Nail/Belt/FF Parity, Seed 420955 & v0.9.266 APK",
       "category": "XR Spatial Sync, Combat QA & Release APK",
       "priority": "critical",
       "effort": "M",
@@ -5745,7 +5745,7 @@
     },
     {
       "id": "bl-267",
-      "title": "BL-267 - Cap Chaos Audit Retention to 1 Run Back & Add Clear Button",
+      "title": "BL-267 — Cap Chaos Audit Retention to 1 Run Back & Add Clear Button",
       "category": "Dashboard & DevOps UX",
       "priority": "medium",
       "effort": "S",
@@ -5758,7 +5758,7 @@
     },
     {
       "id": "bl-268",
-      "title": "BL-268 - Unified Playtest Device Pills, LATEST_PLAYTEST_REPORT.md & 1-Click GitHub Sync",
+      "title": "BL-268 — Unified Playtest Device Pills, LATEST_PLAYTEST_REPORT.md & 1-Click GitHub Sync",
       "category": "Dashboard & DevOps UX",
       "priority": "high",
       "effort": "S",
@@ -5771,7 +5771,7 @@
     },
     {
       "id": "bl-269",
-      "title": "BL-269 - Fix Portal Flicker, Stray Black Bar, Left Sync Wing & Spawn Clearances",
+      "title": "BL-269 — Fix Portal Flicker, Stray Black Bar, Left Sync Wing & Spawn Clearances",
       "category": "XR Spatial Layout & Portal Polish",
       "priority": "critical",
       "effort": "M",
@@ -5784,7 +5784,7 @@
     },
     {
       "id": "bl-270",
-      "title": "BL-270 - Plank Grab Leverage, Partial Reload, Flashlight Grip & 0.5s Hit/Ragdoll",
+      "title": "BL-270 — Plank Grab Leverage, Partial Reload, Flashlight Grip & 0.5s Hit/Ragdoll",
       "category": "VR Physics, Weapons & Combat Feel",
       "priority": "critical",
       "effort": "M",
@@ -5797,7 +5797,7 @@
     },
     {
       "id": "bl-271",
-      "title": "BL-271 - Watch-Angle Non-Dominant Wrist Dev Tablet & Wall Bench Removal",
+      "title": "BL-271 — Watch-Angle Non-Dominant Wrist Dev Tablet & Wall Bench Removal",
       "category": "MR Dev Mode & Spatial Ergonomics",
       "priority": "high",
       "effort": "M",
@@ -5810,7 +5810,7 @@
     },
     {
       "id": "bl-272",
-      "title": "BL-272 - Left-Wrist Hologram Shop, Buyer-Locked 2ft Drops & v0.9.272 APK",
+      "title": "BL-272 — Left-Wrist Hologram Shop, Buyer-Locked 2ft Drops & v0.9.272 APK",
       "category": "Multiplayer Economy UX & Release APK",
       "priority": "critical",
       "effort": "L",
@@ -5823,7 +5823,7 @@
     },
     {
       "id": "bl-273",
-      "title": "BL-273 - Default launchdashboard.bat to -Lan Phone Access & UAC Auto-Setup",
+      "title": "BL-273 — Default launchdashboard.bat to -Lan Phone Access & UAC Auto-Setup",
       "category": "Dashboard & DevOps UX",
       "priority": "medium",
       "effort": "S",
@@ -5836,7 +5836,7 @@
     },
     {
       "id": "bl-274",
-      "title": "BL-274 - Hide 0-Bookmark Playtest Reports & Add Manual Delete Button",
+      "title": "BL-274 — Hide 0-Bookmark Playtest Reports & Add Manual Delete Button",
       "category": "Dashboard & DevOps UX",
       "priority": "high",
       "effort": "S",
@@ -5849,7 +5849,7 @@
     },
     {
       "id": "bl-275",
-      "title": "BL-275 - Overlap Title Card, Fix Solo Scan, Ceiling Menu & Edit Lag",
+      "title": "BL-275 — Overlap Title Card, Fix Solo Scan, Ceiling Menu & Edit Lag",
       "category": "XR Space Setup, Alignment & Boot UX",
       "priority": "critical",
       "effort": "M",
@@ -5862,7 +5862,7 @@
     },
     {
       "id": "bl-277",
-      "title": "BL-277 - Live Solo Scan, Phantom Occluder Purge, Frame Hits & 60s Expiry",
+      "title": "BL-277 — Live Solo Scan, Phantom Occluder Purge, Frame Hits & 60s Expiry",
       "category": "XR Spatial Mapping & Surface FX Lifecycle",
       "priority": "critical",
       "effort": "M",
@@ -5874,7 +5874,7 @@
     },
     {
       "id": "bl-278",
-      "title": "BL-278 - Quest 3S Hip Belt, 4 Weapon Grips, FlightRecorder Tuner & Extinguisher",
+      "title": "BL-278 — Quest 3S Hip Belt, 4 Weapon Grips, FlightRecorder Tuner & Extinguisher",
       "category": "XR Holster Ergonomics & Weapon Handling",
       "priority": "critical",
       "effort": "L",
@@ -5886,7 +5886,7 @@
     },
     {
       "id": "bl-279",
-      "title": "BL-279 - Limb Red Flash, 0.2s Jerk Freeze, Prone Crawler, Brutee & Squirts",
+      "title": "BL-279 — Limb Red Flash, 0.2s Jerk Freeze, Prone Crawler, Brutee & Squirts",
       "category": "Combat Feel, Zombie AI & Audio Polish",
       "priority": "critical",
       "effort": "L",
@@ -5898,7 +5898,7 @@
     },
     {
       "id": "bl-280",
-      "title": "BL-280 - Balance Sliders, Unity Menu Cleanup, Direct3D12 Gates & v0.9.280 APK",
+      "title": "BL-280 — Balance Sliders, Unity Menu Cleanup, Direct3D12 Gates & v0.9.280 APK",
       "category": "Gameplay Balance Tuners, Editor Hygiene & Release APK",
       "priority": "critical",
       "effort": "L",
@@ -5911,7 +5911,7 @@
     },
     {
       "id": "bl-281",
-      "title": "BL-281 - Stylized Zombie 5-Archetype Mesh, UV-Masked Texture & Prop Overhaul",
+      "title": "BL-281 — Stylized Zombie 5-Archetype Mesh, UV-Masked Texture & Prop Overhaul",
       "category": "3D Character Art, Materials & Rigging",
       "priority": "high",
       "effort": "L",
@@ -5924,7 +5924,7 @@
     },
     {
       "id": "bl-282",
-      "title": "BL-282 - Hatless Base & Anatomical Silhouettes for All 5 Zombie Archetypes",
+      "title": "BL-282 — Hatless Base & Anatomical Silhouettes for All 5 Zombie Archetypes",
       "category": "3D Character Art, Anatomy & Rigging",
       "priority": "high",
       "effort": "L",
@@ -5936,7 +5936,7 @@
     },
     {
       "id": "bl-283",
-      "title": "BL-283 - Subagent Artist 0-10 Scrutiny, Cartoon-Anatomy Polish & Critique Sync",
+      "title": "BL-283 — Subagent Artist 0-10 Scrutiny, Cartoon-Anatomy Polish & Critique Sync",
       "category": "3D Character Art Direction & Visual QA",
       "priority": "high",
       "effort": "L",
@@ -5949,7 +5949,7 @@
     },
     {
       "id": "bl-284",
-      "title": "BL-284 - Brutee Bull-Neck/Limbs/Calves & Pinata Fat Face, Breast Mass & Belly Sag",
+      "title": "BL-284 — Brutee Bull-Neck/Limbs/Calves & Pinata Fat Face, Breast Mass & Belly Sag",
       "category": "3D Character Art, Anatomy & Visual QA",
       "priority": "high",
       "effort": "M",
@@ -5962,7 +5962,7 @@
     },
     {
       "id": "bl-285",
-      "title": "BL-285 - Adversarial 2D-Ref Zombie Likeness Overhaul & Brutee Glam Swap",
+      "title": "BL-285 — Adversarial 2D-Ref Zombie Likeness Overhaul & Brutee Glam Swap",
       "category": "3D Character Likeness, Textures & Adversarial Visual QA",
       "priority": "critical",
       "effort": "L",
@@ -5975,7 +5975,7 @@
     },
     {
       "id": "bl-286",
-      "title": "BL-286 - Side-by-Side Studio Render & Rig Audit of Existing Hunyuan3D Zombies",
+      "title": "BL-286 — Side-by-Side Studio Render & Rig Audit of Existing Hunyuan3D Zombies",
       "category": "3D Character Art Diagnostics & Rig Audit",
       "priority": "critical",
       "effort": "S",
@@ -5988,7 +5988,7 @@
     },
     {
       "id": "bl-287",
-      "title": "BL-287 - Quad Retopology, Conformal UVs, 2K Bake & Humanoid MoCap Zombies",
+      "title": "BL-287 — Quad Retopology, Conformal UVs, 2K Bake & Humanoid MoCap Zombies",
       "category": "3D Character Retopology, UV Unwrapping & Humanoid Rigging",
       "priority": "critical",
       "effort": "L",
@@ -6000,7 +6000,7 @@
     },
     {
       "id": "bl-288",
-      "title": "BL-288 - Fix Brutee Double-Head, Carve 3D Tracking Eyes & Normal Maps",
+      "title": "BL-288 — Fix Brutee Double-Head, Carve 3D Tracking Eyes & Normal Maps",
       "category": "3D Character Rigging, Socketed Eye Tracking & Normal Baking",
       "priority": "critical",
       "effort": "L",
@@ -6012,7 +6012,7 @@
     },
     {
       "id": "bl-289",
-      "title": "BL-289 - Zombie_27 MoCap Suite, Lobby Wanderers, Outline Strip & v0.9.289 APK",
+      "title": "BL-289 — Zombie_27 MoCap Suite, Lobby Wanderers, Outline Strip & v0.9.289 APK",
       "category": "Animation, Shader Perf, Chaos QA & Quest APK Build",
       "priority": "critical",
       "effort": "L",
@@ -6024,7 +6024,7 @@
     },
     {
       "id": "bl-290",
-      "title": "BL-290 - Fix MR Recenter, Mid-Room Occluders, Hip Host Pod, Brutee Neck & Pinky",
+      "title": "BL-290 — Fix MR Recenter, Mid-Room Occluders, Hip Host Pod, Brutee Neck & Pinky",
       "category": "MR Spatial Alignment, Zombie Rigging & VR Hand Grips",
       "priority": "critical",
       "effort": "L",
@@ -6036,7 +6036,7 @@
     },
     {
       "id": "bl-291",
-      "title": "BL-291 - Shoot/Bounce Held Squirts, Brutee 1ft/3s Speed & Injured Dev Spawner",
+      "title": "BL-291 — Shoot/Bounce Held Squirts, Brutee 1ft/3s Speed & Injured Dev Spawner",
       "category": "Combat Mechanics, Zombie Pacing & MR Dev Spawner",
       "priority": "high",
       "effort": "M",
@@ -6048,7 +6048,7 @@
     },
     {
       "id": "bl-292",
-      "title": "BL-292 - Dashboard Audio Mix, Zombie Vocal Frequency & v0.9.292 APK",
+      "title": "BL-292 — Dashboard Audio Mix, Zombie Vocal Frequency & v0.9.292 APK",
       "category": "Audio Engineering, Dashboard Tunables & Quest APK Build",
       "priority": "critical",
       "effort": "M",
@@ -6060,7 +6060,7 @@
     },
     {
       "id": "bl-293",
-      "title": "BL-293 - Restore Humanoid Zombies, Halt Ragdoll Walk & Align Pistol Grip",
+      "title": "BL-293 — Restore Humanoid Zombies, Halt Ragdoll Walk & Align Pistol Grip",
       "category": "Combat, Animation & XR Ergonomics",
       "priority": "P0",
       "status": "done",
@@ -6072,7 +6072,7 @@
     },
     {
       "id": "bl-294",
-      "title": "BL-294 - Fix Solo Initial Room Alignment, Wall Mirror, Wrist Tablet & Build APK",
+      "title": "BL-294 — Fix Solo Initial Room Alignment, Wall Mirror, Wrist Tablet & Build APK",
       "category": "MR Spatial Alignment, Lobby UX & Release Build",
       "priority": "P0",
       "status": "done",
@@ -6084,7 +6084,7 @@
     },
     {
       "id": "bl-295",
-      "title": "BL-295 - Fix Squirts Teleport, Deceptive Animated Hallucinations & Wall Occluders",
+      "title": "BL-295 — Fix Squirts Teleport, Deceptive Animated Hallucinations & Wall Occluders",
       "category": "AI Locomotion, Hallucinations & MR Occlusion",
       "priority": "P0",
       "status": "done",
@@ -6096,7 +6096,7 @@
     },
     {
       "id": "bl-296",
-      "title": "BL-296 - Precision 3-Ft Yellow Grab Laser, Belt Fix, Wave Board & Wrist Shop",
+      "title": "BL-296 — Precision 3-Ft Yellow Grab Laser, Belt Fix, Wave Board & Wrist Shop",
       "category": "XR Belt/Grab Ergonomics & In-Game HUD/Shop UX",
       "priority": "P0",
       "status": "done",
@@ -6108,7 +6108,7 @@
     },
     {
       "id": "bl-297",
-      "title": "BL-297 - Fix Co-Op Fist-Bump UX, Merged Playspaces, Item Duplication & Build APK",
+      "title": "BL-297 — Fix Co-Op Fist-Bump UX, Merged Playspaces, Item Duplication & Build APK",
       "category": "Co-Op Spatial Sync, Session Hygiene & Release Build",
       "priority": "P0",
       "status": "done",
@@ -6120,7 +6120,7 @@
     },
     {
       "id": "bl-298",
-      "title": "BL-298 - Adversarial Co-Location UX/SLAM Fuzzer & Runtime Co-Op Autopilot",
+      "title": "BL-298 — Adversarial Co-Location UX/SLAM Fuzzer & Runtime Co-Op Autopilot",
       "category": "Co-Op Adversarial Testing & Runtime Autopilot",
       "priority": "P0",
       "status": "done",
@@ -6132,7 +6132,7 @@
     },
     {
       "id": "bl-299",
-      "title": "BL-299 - 2-Process UDP Co-Op Referee & 2-Quest Table Autopilot Runner",
+      "title": "BL-299 — 2-Process UDP Co-Op Referee & 2-Quest Table Autopilot Runner",
       "category": "Multi-Process Co-Op CI & Hardware Autopilot",
       "priority": "P0",
       "status": "done",
@@ -6144,7 +6144,7 @@
     },
     {
       "id": "bl-300",
-      "title": "BL-300 - Blown-Fuse MR Blackout Flashlight, VIP Radio & Dev Tester",
+      "title": "BL-300 — Blown-Fuse MR Blackout Flashlight, VIP Radio & Dev Tester",
       "category": "Mid-Wave Bonus Objectives, MR Darkness & Dev Mode UX",
       "priority": "P0",
       "status": "done",
@@ -6156,36 +6156,95 @@
     },
     {
       "id": "bl-301",
-      "title": "BL-301 - Consolidate Chaos Outcome Journeys & Declutter 156 QA Menus",
+      "title": "BL-301 — Consolidate Chaos Outcome Journeys & Declutter 156 QA Menus",
       "category": "Chaos Outcome Referees & Editor QA Menu Cleanup",
       "priority": "P0",
       "status": "done",
       "dependencies": [
         "bl-300"
       ],
-      "notes": "SCOPE & HARD FILE CAP (Editor Chaos & MenuItem attributes only; 0 runtime MonoBehaviour additions; 0 .unity scene edits; 0 new QA gate files; 0 APK build):\n1) REPLACE HARDCODED MICRO-CONSTANTS WITH OUTCOME REFEREES & FIX ALL 4 STALE CHAOS FINDINGS (ChaosCombatPhysicsAndWaveScenarios.cs, ChaosGameplayBlindspotsAndUXScenarios.cs, ChaosEndToEndWaveMatchLeakSoakRunner.cs, ChaosArtifactWatchdog.cs, ChaosAuditRunner.cs):\n   - ReadFirst / Target Symbols (NEVER read Line 1..EOF on files > 800 lines; read class headers + full enclosing method bodies):\n     * ChaosCombatPhysicsAndWaveScenarios.cs (ChaosCombatAndGearScenario belt/weapon assertions, ChaosZombiesAndWavesScenario & ChaosEconomyAndPerfScenario soak calls +-60 lines)\n     * ChaosGameplayBlindspotsAndUXScenarios.cs (around line 1654 `ShouldRunBehaviour()` console assert & ChaosBonusObjectivesAndComicHitVfxScenario +-60 lines)\n     * ChaosEndToEndWaveMatchLeakSoakRunner.cs, ChaosArtifactWatchdog.cs, and ChaosAuditRunner.cs\n   - Fix all 4 findings from `run_20270101_121211_seed139600` using live code constants + real player-outcome checks:\n     * In `ChaosCombatAndGearScenario`: replace the pre-BL-296 hardcoded `0.28 m` (`11.0 in`) belt-capture assertion with live runtime constants (`VRHandGrabber.psychicRange`, hip-socket tuck radius, and `VRWaistToolbeltHolsterSystem.MinHeadToBeltVerticalDropMeters`) and assert gameplay outcomes: (a) aiming the 3-ft yellow grab laser at a floor item highlights and picks up `CurrentTargetedGrabItem` 1:1 without grabbing an adjacent plank, (b) tucking inside a hip socket draws the holstered tool, and (c) `beltWorldY <= headWorldPos.y - MinHeadToBeltVerticalDropMeters` (`0.40 m`) holds across upright, 80-deg look-down, and crouched poses.\n     * In `ChaosGameplayBlindspotsAndUXScenarios`: fix the `ShouldRunBehaviour()` Unity Console assertion (guarding coroutine / behaviour invocations on inactive or tearing-down GameObjects).\n     * Deduplicate `ChaosEndToEndWaveMatchLeakSoakRunner`: invoke the Wave 1..8 end-to-end match & `ReturnToLobby` soak strictly ONCE per Chaos run (inside `ZombiesAndWaves` / Solo Journey, removing the duplicate call in `EconomyAndPerf`) and fix the `mt233_wave_soak_leak_or_breach` false failure while keeping `LeakedMeshes == 0`, `LeakedPortals == 0`, and `FinalMeshDelta == 0`.\n   - Always-On Passive Outcome Referees (`ChaosArtifactWatchdog` / `ChaosAuditRunner.RunUnifiedSoloFullMatchJourneyHeadless()`):\n     * Enforce every-frame outcome invariants across Solo Journeys: active world/wrist UI readable front face points toward eye camera (`Dot > 0` catching backwards black boards, `0` button-text overflow, dorsal upper-hemisphere wrist hover), `(0,0,0,0)` passthrough alpha & `0%` Lobby darkness leak (`CurrentDimmingAlpha == 0f` and `_GlobalBlackoutDim01 == 0f` on Lobby return), `roomOriginRoot` invariant at `(0,0,0)` / `Quaternion.identity`, `<= 1` personal tool per `(clientId, slot)`, and `5/5` Humanoid zombies.\n2) DECLUTTER UNITY `BarricadeGameQuest/5. QA and Testing` MENU FROM 156 ITEMS TO 5 TOP-LEVEL ROWS (`unity/Assets/_Project/Editor/*.cs`):\n   - Keep ALL C# class names and static method names 100% UNCHANGED so every CLI `-executeMethod` continues working seamlessly.\n   - Re-prefix historical `[MenuItem(\"BarricadeGameQuest/5. QA and Testing/...\")]` strings into `\"BarricadeGameQuest/5. QA and Testing/Legacy Archive/...\"`, leaving strictly 4 top-level action items (plus the `Legacy Archive` submenu = 5 rows total):\n     1. `\"BarricadeGameQuest/5. QA and Testing/1. Run Solo MR & Full-Wave Journey (Direct3D12)\"`\n     2. `\"BarricadeGameQuest/5. QA and Testing/2. Run Adversarial Co-Op & Space Suite (Direct3D12)\"`\n     3. `\"BarricadeGameQuest/5. QA and Testing/3. Watch Unified Chaos Journey Live in Play Mode\"`\n     4. `\"BarricadeGameQuest/5. QA and Testing/4. Run Pre-Build Serialization & Humanoid Guard (MT-110)\"`\n3) VERIFICATION & SYNC (0 APK BUILD):\n   - Run full headless Direct3D12 Chaos Audit (`ChaosAuditRunner.RunHeadlessChaosFromConfig` / `RunUnifiedSoloFullMatchJourneyHeadless` asserting `0` findings across all categories!) + `RunQAGateMT110` (filtering Editor.log to <= 60 `[QA]|PASS|FAIL|CompilerError|error CS|Exception` lines).\n   - Mark `bl-301` `done` in `docs/project-state.json` (`project.appVersion = '0.9.301'`), update `docs/MASTER_GDD.md`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly (`0` untracked files), and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`."
+      "notes": "SCOPE & HARD FILE CAP (Editor Chaos & MenuItem attributes only; 0 runtime MonoBehaviour additions; 0 .unity scene edits; 0 new QA gate files; 0 APK build):\n1) REPLACE HARDCODED MICRO-CONSTANTS WITH OUTCOME REFEREES & FIX ALL 4 STALE CHAOS FINDINGS (ChaosCombatPhysicsAndWaveScenarios.cs, ChaosGameplayBlindspotsAndUXScenarios.cs, ChaosEndToEndWaveMatchLeakSoakRunner.cs, ChaosArtifactWatchdog.cs, ChaosAuditRunner.cs):\n   - ReadFirst / Target Symbols (NEVER read Line 1..EOF on files > 800 lines; read class headers + full enclosing method bodies):\n     * ChaosCombatPhysicsAndWaveScenarios.cs (ChaosCombatAndGearScenario belt/weapon assertions, ChaosZombiesAndWavesScenario & ChaosEconomyAndPerfScenario soak calls +-60 lines)\n     * ChaosGameplayBlindspotsAndUXScenarios.cs (around line 1654 `ShouldRunBehaviour()` console assert & ChaosBonusObjectivesAndComicHitVfxScenario +-60 lines)\n     * ChaosEndToEndWaveMatchLeakSoakRunner.cs, ChaosArtifactWatchdog.cs, and ChaosAuditRunner.cs\n   - Fix all 4 findings from `run_20270101_121211_seed139600` using live code constants + real player-outcome checks:\n     * In `ChaosCombatAndGearScenario`: replace the pre-BL-296 hardcoded `0.28 m` (`11.0 in`) belt-capture assertion with live runtime constants (`VRHandGrabber.psychicRange`, hip-socket tuck radius, and `VRWaistToolbeltHolsterSystem.MinHeadToBeltVerticalDropMeters`) and assert gameplay outcomes: (a) aiming the 3-ft yellow grab laser at a floor item highlights and picks up `CurrentTargetedGrabItem` 1:1 without grabbing an adjacent plank, (b) tucking inside a hip socket draws the holstered tool, and (c) `beltWorldY <= headWorldPos.y - MinHeadToBeltVerticalDropMeters` (`0.40 m`) holds across upright, 80-deg look-down, and crouched poses.\n     * In `ChaosGameplayBlindspotsAndUXScenarios`: fix the `ShouldRunBehaviour()` Unity Console assertion (guarding coroutine / behaviour invocations on inactive or tearing-down GameObjects).\n     * Deduplicate `ChaosEndToEndWaveMatchLeakSoakRunner`: invoke the Wave 1..8 end-to-end match & `ReturnToLobby` soak strictly ONCE per Chaos run (inside `ZombiesAndWaves` / Solo Journey, removing the duplicate call in `EconomyAndPerf`) and fix the `mt233_wave_soak_leak_or_breach` false failure while keeping `LeakedMeshes == 0`, `LeakedPortals == 0`, and `FinalMeshDelta == 0`.\n   - Always-On Passive Outcome Referees (`ChaosArtifactWatchdog` / `ChaosAuditRunner.RunUnifiedSoloFullMatchJourneyHeadless()`):\n     * Enforce every-frame outcome invariants across Solo Journeys: active world/wrist UI readable front face points toward eye camera (`Dot > 0` catching backwards black boards, `0` button-text overflow, dorsal upper-hemisphere wrist hover), `(0,0,0,0)` passthrough alpha & `0%` Lobby darkness leak (`CurrentDimmingAlpha == 0f` and `_GlobalBlackoutDim01 == 0f` on Lobby return), `roomOriginRoot` invariant at `(0,0,0)` / `Quaternion.identity`, `<= 1` personal tool per `(clientId, slot)`, and `5/5` Humanoid zombies.\n2) DECLUTTER UNITY `BarricadeGameQuest/5. QA and Testing` MENU FROM 156 ITEMS TO 5 TOP-LEVEL ROWS (`unity/Assets/_Project/Editor/*.cs`):\n   - Keep ALL C# class names and static method names 100% UNCHANGED so every CLI `-executeMethod` continues working seamlessly.\n   - Re-prefix historical `[MenuItem(\"BarricadeGameQuest/5. QA and Testing/...\")]` strings into `\"BarricadeGameQuest/5. QA and Testing/Legacy Archive/...\"`, leaving strictly 4 top-level action items (plus the `Legacy Archive` submenu = 5 rows total):\n     1. `\"BarricadeGameQuest/5. QA and Testing/1. Run Solo MR & Full-Wave Journey (Direct3D12)\"`\n     2. `\"BarricadeGameQuest/5. QA and Testing/2. Run Adversarial Co-Op & Space Suite (Direct3D12)\"`\n     3. `\"BarricadeGameQuest/5. QA and Testing/3. Watch Unified Chaos Journey Live in Play Mode\"`\n     4. `\"BarricadeGameQuest/5. QA and Testing/4. Run Pre-Build Serialization & Humanoid Guard (MT-110)\"`\n3) VERIFICATION & SYNC (0 APK BUILD):\n   - Run full headless Direct3D12 Chaos Audit (`ChaosAuditRunner.RunHeadlessChaosFromConfig` / `RunUnifiedSoloFullMatchJourneyHeadless` asserting `0` findings across all categories!) + `RunQAGateMT110` (filtering Editor.log to <= 60 `[QA]|PASS|FAIL|CompilerError|error CS|Exception` lines).\n   - Mark `bl-301` `done` in `docs/project-state.json` (`project.appVersion = '0.9.301'`), update `docs/MASTER_GDD.md`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly (`0` untracked files), and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`.",
+      "completedAt": "2027-01-01"
     },
     {
       "id": "bl-302",
-      "title": "BL-302 - 2-Button Chaos Dashboard Chaining Solo + 2-Process Co-Op",
+      "title": "BL-302 — 2-Button Chaos Dashboard Chaining Solo + 2-Process Co-Op",
       "category": "Dashboard Chaos Studio UX & Unified 2-Process Smoke Pipeline",
       "priority": "P0",
       "status": "done",
       "dependencies": [
         "bl-301"
       ],
-      "notes": "SCOPE & HARD FILE CAP (Pure `dashboard/*`, `scripts/*`, `docs/*` only; 0 Unity asset edits; 0 new QA gate files; 0 direct Unity.exe QA gate launches beyond `scripts/verify-dashboard.ps1`; 0 APK build):\n1) UNIFIED 2-STAGE CHAOS PIPELINE CHAINING SOLO JOURNEY + LIVE 2-PROCESS UDP CO-OP (`scripts/start-dashboard.ps1`):\n   - Upgrade `POST /api/chaos/start` to support `preset = 'quick_smoke'` (default) and `preset = 'deep_fuzz'` (preserving custom single-suite runs from the Advanced drawer):\n     * `'quick_smoke'` (~60-75s total): Automatically chains Stage 1 (Headless Direct3D12 Unified Solo MR, Dev Events & Full-Wave Journey) -> Stage 2 (`scripts/run-2process-coop-fuzz.ps1` real 2-Process Localhost UDP Host+Joiner Referee), reporting live stage progress in `GET /api/chaos/status` (`'Stage 1/2: Solo MR & Waves...'` -> `'Stage 2/2: 2-Process UDP Co-Op Referee...'`) and merging Stage 2's 8-invariant `CoOpRefereeReport` telemetry + any failure diagnostics directly into `docs/LATEST_CHAOS_REPORT.md` and the Chaos JSON envelope so `[Copy Report for Gemini Architect]` captures BOTH Solo and real 2-Process Co-Op in one single paste!\n     * `'deep_fuzz'` (10m): Runs multi-seed Direct3D12 Solo Journey soak + multi-seed 2-Process UDP Co-Op Referee iterations, retaining deduplicated single-witness findings.\n2) STREAMLINED 2-BUTTON CHAOS AUDIT STUDIO UI (`dashboard/index.html`, `dashboard/app.js`, and CSS if needed):\n   - Replace the 8-category checkbox wall and per-category minute inputs on the main Chaos Audit Studio card with:\n     * 2 primary 1-click buttons: `[Quick Smoke (~65s: Solo + 2-Process Co-Op)]` and `[Deep Multi-Seed Fuzz (10m)]` (plus `[Stop]` while active and `[Copy Report for Gemini Architect]` on results).\n     * 3 compact live Suite Status Pills directly underneath: `1. Solo MR & Waves`, `2. 2-Process UDP Co-Op`, and `3. 2-Quest Desk Hardware` (with a quick `[Run on 2 Quests]` trigger on Pill 3 wired to `POST /api/quests/coop-autopilot`).\n     * A collapsed `<details>` `[Advanced: Single Suite / Custom Seed / Watch Live in Unity]` drawer tucking custom seed override, `[Watch Live in Unity]`, and individual suite checkboxes cleanly out of sight by default.\n3) VERIFICATION & SYNC (0 UNITY ASSET EDITS, 0 APK BUILD):\n   - Verify via `powershell -ExecutionPolicy Bypass -File scripts/verify-dashboard.ps1 -SmokeHttp` (`< 5s`).\n   - Mark `bl-302` `done` in `docs/project-state.json` (`project.appVersion = '0.9.302'`), update `docs/MASTER_GDD.md`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly (`0` untracked files), and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`."
+      "notes": "SCOPE & HARD FILE CAP (Pure `dashboard/*`, `scripts/*`, `docs/*` only; 0 Unity asset edits; 0 new QA gate files; 0 direct Unity.exe QA gate launches beyond `scripts/verify-dashboard.ps1`; 0 APK build):\n1) UNIFIED 2-STAGE CHAOS PIPELINE CHAINING SOLO JOURNEY + LIVE 2-PROCESS UDP CO-OP (`scripts/start-dashboard.ps1`):\n   - Upgrade `POST /api/chaos/start` to support `preset = 'quick_smoke'` (default) and `preset = 'deep_fuzz'` (preserving custom single-suite runs from the Advanced drawer):\n     * `'quick_smoke'` (~60-75s total): Automatically chains Stage 1 (Headless Direct3D12 Unified Solo MR, Dev Events & Full-Wave Journey) -> Stage 2 (`scripts/run-2process-coop-fuzz.ps1` real 2-Process Localhost UDP Host+Joiner Referee), reporting live stage progress in `GET /api/chaos/status` (`'Stage 1/2: Solo MR & Waves...'` -> `'Stage 2/2: 2-Process UDP Co-Op Referee...'`) and merging Stage 2's 8-invariant `CoOpRefereeReport` telemetry + any failure diagnostics directly into `docs/LATEST_CHAOS_REPORT.md` and the Chaos JSON envelope so `[Copy Report for Gemini Architect]` captures BOTH Solo and real 2-Process Co-Op in one single paste!\n     * `'deep_fuzz'` (10m): Runs multi-seed Direct3D12 Solo Journey soak + multi-seed 2-Process UDP Co-Op Referee iterations, retaining deduplicated single-witness findings.\n2) STREAMLINED 2-BUTTON CHAOS AUDIT STUDIO UI (`dashboard/index.html`, `dashboard/app.js`, and CSS if needed):\n   - Replace the 8-category checkbox wall and per-category minute inputs on the main Chaos Audit Studio card with:\n     * 2 primary 1-click buttons: `[Quick Smoke (~65s: Solo + 2-Process Co-Op)]` and `[Deep Multi-Seed Fuzz (10m)]` (plus `[Stop]` while active and `[Copy Report for Gemini Architect]` on results).\n     * 3 compact live Suite Status Pills directly underneath: `1. Solo MR & Waves`, `2. 2-Process UDP Co-Op`, and `3. 2-Quest Desk Hardware` (with a quick `[Run on 2 Quests]` trigger on Pill 3 wired to `POST /api/quests/coop-autopilot`).\n     * A collapsed `<details>` `[Advanced: Single Suite / Custom Seed / Watch Live in Unity]` drawer tucking custom seed override, `[Watch Live in Unity]`, and individual suite checkboxes cleanly out of sight by default.\n3) VERIFICATION & SYNC (0 UNITY ASSET EDITS, 0 APK BUILD):\n   - Verify via `powershell -ExecutionPolicy Bypass -File scripts/verify-dashboard.ps1 -SmokeHttp` (`< 5s`).\n   - Mark `bl-302` `done` in `docs/project-state.json` (`project.appVersion = '0.9.302'`), update `docs/MASTER_GDD.md`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly (`0` untracked files), and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`.",
+      "completedAt": "2027-01-01"
     },
     {
       "id": "bl-303",
-      "title": "BL-303 - Adversarial Backlog & Forward-Scalability Referee Sub-Agent (@RedTeamBL)",
+      "title": "BL-303 — Adversarial Backlog & Forward-Scalability Referee Sub-Agent (@RedTeamBL)",
       "category": "Architecture & QA Governance",
       "priority": "P1",
       "status": "done",
       "dependencies": [
         "bl-302"
       ],
-      "notes": "GOVERNANCE & DOCS ONLY (0 Unity edits, 0 Unity.exe launches, 0 runtime APK changes; builds\\BoardToDeathMR.apk untouched).\n1) TRIGGER: Callable on-demand before implementing any architectural or gameplay ticket via 'Run @RedTeamBL on BL-XXX'.\n2) NON-NEGOTIABLE BLOCKERS: Quest 3/3S Passthrough MR budget (72 FPS, <120 draw calls, <250k tris, URP Single-Pass Instanced, HDR off, Protected-Alpha, EnvironmentDepth/AROcclusionManager disabled); World-Zero roomOriginRoot (0,0,0) + offline LAN NGO (6 players, <=12 KB chunked HostSharedQuestMeshRoot, SpawnWithOwnership dedup); unified Portal-Clipped ARMesh + 2.5D Walkable Floor Grid + floorPolygonXZ spatial truth; 8/8 2-Process UDP Co-Op + Chaos Referee parity.\n3) FOUR-GATE AUDIT PROTOCOL (documented in docs/MASTER_GDD.md Section 9.2): (1) Simplicity & Deletion Gate; (2) Master GDD Scope & Conflict Gate (BL-295..BL-302, Wrist Tablet, Fist-Bump Sync, look-down belt, grab laser, stencil vistas); (3) Forward-Scalability Stress Gate (6 co-located players + 7 Deferred Bonus Events: Pull-Cord Generator Start, Emergency Rift Seal, Fire Containment, Heavy Supply Safe Haul, Chopper Window Skill-Shot, Screamer Lure Audio Hunt, Overcharged Arc-Core Relay); (4) Quest 3S Failure-Mode Gate.\n4) REQUIRED OUTPUT: Verdict ([PASS] | [PASS WITH SIMPLIFICATION] | [BLOCK - CONFLICT / OVER-ENGINEERED]), Complexity Tax Removed, Master GDD & Co-Op Conflicts, Forward-Roadmap Collisions, Rewritten Minimalist Spec."
+      "notes": "GOVERNANCE & DOCS ONLY (0 Unity edits, 0 Unity.exe launches, 0 runtime APK changes; builds\\BoardToDeathMR.apk untouched).\n1) TRIGGER: Callable on-demand before implementing any architectural or gameplay ticket via 'Run @RedTeamBL on BL-XXX'.\n2) NON-NEGOTIABLE BLOCKERS: Quest 3/3S Passthrough MR budget (72 FPS, <120 draw calls, <250k tris, URP Single-Pass Instanced, m_SupportsHDR: 1 + m_AllowPostProcessAlphaOutput: 0 (MT-178 Protected-Alpha), EnvironmentDepth/AROcclusionManager disabled); World-Zero roomOriginRoot (0,0,0) + offline LAN NGO (6 players, <=12 KB chunked HostSharedQuestMeshRoot, SpawnWithOwnership dedup); unified Portal-Clipped ARMesh + 2.5D Walkable Floor Grid + floorPolygonXZ spatial truth; 8/8 2-Process UDP Co-Op + Chaos Referee parity.\n3) FOUR-GATE AUDIT PROTOCOL (documented in docs/MASTER_GDD.md Section 9.2): (1) Simplicity & Deletion Gate; (2) Master GDD Scope & Conflict Gate (BL-295..BL-302, Wrist Tablet, Fist-Bump Sync, look-down belt, grab laser, stencil vistas); (3) Forward-Scalability Stress Gate (6 co-located players + 7 Deferred Bonus Events: Pull-Cord Generator Start, Emergency Rift Seal, Fire Containment, Heavy Supply Safe Haul, Chopper Window Skill-Shot, Screamer Lure Audio Hunt, Overcharged Arc-Core Relay); (4) Quest 3S Failure-Mode Gate.\n4) REQUIRED OUTPUT: Verdict ([PASS] | [PASS WITH SIMPLIFICATION] | [BLOCK - CONFLICT / OVER-ENGINEERED]), Complexity Tax Removed, Master GDD & Co-Op Conflicts, Forward-Roadmap Collisions, Rewritten Minimalist Spec.",
+      "completedAt": "2027-01-01"
+    },
+    {
+      "id": "bl-304",
+      "title": "BL-304 — Shadow 2.5D Floor Grid Bake, <4 KB Sync & Wrist Debug",
+      "category": "Spatial Engine (Phase 1 - Shadow Mode)",
+      "priority": "P0",
+      "status": "done",
+      "dependencies": [
+        "bl-303"
+      ],
+      "notes": "SCOPE & HARD FILE CAP (<= 4 C# runtime files + 1 Chaos Torture-Test fixture; 0 new MonoBehaviours; 0 .unity scene edits; 0 APK build; default mode strictly LEGACY so live v0.9.303 gameplay is 100% unchanged):\n1) HOST ONE-TIME 2.5D FLOOR GRID BAKE (4-INCH CELLS UP TO 128x128 MULTI-ROOM ENVELOPE):\n   - ReadFirst / Target Symbols (NEVER read Line 1..EOF on files > 800 lines; read class headers + full enclosing method bodies):\n     * PassthroughAndDepthBootstrap.cs, MRRoomBoundaryMeshBuilder.cs, MRRoomLayoutNetworkSync.cs, and MainGameplayMatchController.MRDevWristTablet.cs.\n   - Add runtime toggle `[SPATIAL ENGINE: LEGACY | UNIFIED]` (default `LEGACY`).\n   - Size the 4-inch (`0.1016 m`) 2.5D Floor Grid dynamically from `ActiveMRFloorplan.totalEnvelopeXZ` / `floorPolygonXZ` up to `128 x 128` (`42.6 ft x 42.6 ft` so multi-room houses > 21.3 ft are never clipped!), clamped inside `floorPolygonXZ` outer leak backstop.\n   - Two-Part Cell Schema: Static fields (`FloorY` supporting <= 8 in sunken-step connectivity; `CeilingClearance` classifying >= 6.0 ft Open Full-Height, 2.0..5.5 ft Low Overhang, < 1.5 ft Blocked; seeded Flood-Fill from Host feet + portal sills stamping unreachable hollow islands/couches as `Sealed Void`; `WallDistanceInches` distance transform) + 1-byte `DynamicTraversalCost`.\n2) HOST -> JOINER RLE GRID SYNC (< 4 KB) & DORSAL WRIST DEBUG OVERLAY (0 EXTRA GEOMETRY):\n   - Stream RLE-compressed grid buffer (< 4 KB typical) via `MRRoomLayoutNetworkSync` alongside `HostSharedQuestMeshRoot`; gate Joiner `WALK COMPLETE -> READY` on `FloorGridSynced` when `UNIFIED` is active.\n   - Compact `MRDevWristTablet` top tabs (`WEAP | ZOMB | PROP | GRIP | EVNT | MAP`, verified <= 1.15x `World3DPushButton` collider width so BL-301 UI referee stays green) adding `[FLOOR ZONES]`, `[MESH CUTS]`, `[SPOTLIGHT 6 FT]`, and `[3-SEC PEEK]` sampling the point-filtered grid texture on upward `ARMesh` triangles with Protected-Alpha passthrough blending.\n3) 7-TRAP SYNTHETIC ARMesh TORTURE-TEST FIXTURE & REFEREE VERIFICATION:\n   - Deterministic `20 ft x 16 ft` + multi-room `34 ft` corridor synthetic `ARMesh` (+/- 1.2 in wavy walls, hollow central island, 6 in skinny pillar, 3.2 ft East wall TV overhang, 2.8 ft couch under North window, 45-deg table skirt + 11 in ottoman, unscanned NW corner hole, -6 in South sunken step, 0 semantic labels).\n   - Verify hollow island cells stamp `Sealed Void` with 0 NW leak, `RunUnifiedSoloFullMatchJourneyHeadless` (`0` findings), `scripts/run-2process-coop-fuzz.ps1` (`8/8 PASS`), and `RunQAGateMT110`.\n   - Mark `bl-304` `done` (`project.appVersion = '0.9.304'`), update `docs/MASTER_GDD.md` (UTF-8 no-BOM, LF), run `python scripts/sync_backlog_to_phases.py`, commit cleanly (`0` untracked files), and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`.",
+      "completedAt": "2027-01-02"
+    },
+    {
+      "id": "bl-305",
+      "title": "BL-305 — Flared Portal Cookie-Cutter, Async ARMesh Physics & UI Guard",
+      "category": "Spatial Engine (Phase 2 - Occlusion & Physics)",
+      "priority": "P0",
+      "status": "todo",
+      "dependencies": [
+        "bl-304"
+      ],
+      "notes": "SCOPE & HARD FILE CAP (<= 4 C# runtime files + Torture-Room raycast parity gate; 0 new MonoBehaviours; 0 .unity scene edits; 0 APK build):\n1) UNIFIED HOST/SOLO/JOINER PORTAL-CLIPPED ARMesh AUTHORITY & FLARED FUNNEL CUTOUTS (`PassthroughAndDepthBootstrap.cs`, `MRRoomLayoutNetworkSync.cs`, `RoomPortalManager.cs`):\n   - Under `[UNIFIED]` mode, ensure Solo, Host, and Joiners all evaluate collision & sight occlusion against the identical portal-clipped room mesh (enabling the unified static portal-clipped `MeshCollider` + `MRPassthroughDepthOccluder` shell on Solo/Host and streaming the matching quantized triangles to Joiners on `HostSharedQuestMeshRoot`), muting legacy `interiorWalls` / `scannedObstacles` colliders while `[UNIFIED]` is active.\n   - Extrude Door/Window Portal cutouts as an outward-flared funnel (3-4 in inward, 4 in outward flared +8 in wider on exterior side) clearing wavy drywall across 10-ft stencil vistas and steep diagonal window shots (pre-supporting Chopper Window Skill-Shot).\n2) ASYNC MeshCollider COOK, CENTRALIZED RAYCAST HELPER & NEAR-FIELD UI GUARD (`VRWeaponInstance.cs`, `VRHandGrabber.cs`, `MainGameplayMatchController.cs`):\n   - Bake static `MeshCollider` asynchronously during room build / Fist-Bump Sync and gate `READY` on `MeshColliderReady && FloorGridSynced`.\n   - Route weapon/AI hit checks through one shared collision helper exposing a Breach Bypass Box hook (for future 0-rebake Emergency Rifts).\n   - Protect Look-Down Waist Belt, Dorsal Wrist Tablet, and held weapons within arm's reach from near-field counter clipping, and anchor the inward-flipped upper-wall `Match_WaveStatus_Board` via `floorPolygonXZ` segments + `ARMesh` upper-wall clearance (Y: 5.5..7.5 ft).\n3) VERIFICATION & SYNC (0 APK BUILD):\n   - Assert 50 paired Host/Joiner raycasts across the Torture-Test room (flared North window, 6 in pillar, 11 in ottoman) agree within `<= 0.25 in`, plus `RunUnifiedSoloFullMatchJourneyHeadless` (`0` findings), `scripts/run-2process-coop-fuzz.ps1` (`8/8 PASS`), and `RunQAGateMT110`.\n   - Mark `bl-305` `done` (`project.appVersion = '0.9.305'`), update `docs/MASTER_GDD.md`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly, and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-306",
+      "title": "BL-306 — Grid Zero-Clip Station Spawning & Window Vault-to-Grid Handoff",
+      "category": "Spatial Engine (Phase 3 - Spawning & Entry)",
+      "priority": "P0",
+      "status": "todo",
+      "dependencies": [
+        "bl-305"
+      ],
+      "notes": "SCOPE & HARD FILE CAP (<= 5 C# runtime files + Torture-Room 500-spawn & vault gate; 0 new MonoBehaviours; 0 .unity scene edits; 0 APK build):\n1) WALL-DISTANCE SPAWNER CUTOVER (`BonusObjectiveManager.cs`, `PerPlayerPopUpShopStation.cs`, `VirtualFurnitureSpawner.cs`, `MainGameplayMatchController.cs`):\n   - Under `[UNIFIED]` mode, place `VIPRadio`, `Drop Crates`, and starter props strictly on reachable Open Full-Height grid cells with `WallDistanceInches >= 18` (and mount `Fusebox` on perimeter/island wall faces adjacent to reachable Open Full-Height floor cells) with 0 semantic furniture labels required.\n2) AUTOMATED PORTAL LANDING PAD (POINT C) & 4-STAGE WINDOW VAULT RELAY (`RoomPortalManager.cs`, `ZombiePortalTraversal.cs`):\n   - During room bake, snap each Door/Window Portal's indoor landing pad (`Point C`) to the closest reachable indoor grid tile (`1.0..4.5 ft` inward), clearing under-window couches/radiators; flag portals with `0` reachable landing tiles red in Walk & Adjust.\n   - Transition climbing zombies cleanly through Outdoor Staging (`Point A`) -> Sill Apex (`Point B`) -> Indoor Grid Tile (`Point C`) with floor-snag collision paused and combat `ZombieHitZone` hitboxes active until touchdown.\n3) VERIFICATION & SYNC (0 APK BUILD):\n   - Assert 500 seeded station/crate spawns yield `0` hollow-island spawns, `0` under-TV spawns, and `>= 18 in` obstacle clearance, and 5 sequential zombies vault the Torture-Room's 2.8-ft North couch cleanly; run `RunUnifiedSoloFullMatchJourneyHeadless` (`0` findings), `scripts/run-2process-coop-fuzz.ps1` (`8/8 PASS`, `SpawnWithOwnership` dedup intact), and `RunQAGateMT110`.\n   - Mark `bl-306` `done` (`project.appVersion = '0.9.306'`), update `docs/MASTER_GDD.md`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly, and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-307",
+      "title": "BL-307 — Dual-Height Flow-Field Zombie Steering & Live Plank Costs",
+      "category": "Spatial Engine (Phase 4 - Host Horde AI)",
+      "priority": "P0",
+      "status": "todo",
+      "dependencies": [
+        "bl-306"
+      ],
+      "notes": "SCOPE & HARD FILE CAP (<= 4 C# runtime files + Torture-Room archetype routing gate; 0 new MonoBehaviours; 0 .unity scene edits; 0 APK build):\n1) HOST DUAL-HEIGHT 2.5D FLOW FIELDS & DIAGONAL GLIDE (`ZombieBreachAndLimbAI.Navigation.cs`, `ZombieBreachAndLimbAI.cs`):\n   - Under `[UNIFIED]` mode on Host (~0.20s tick, 0 Joiner pathfinding compute), ripple two breadth-first flow passes from living players and active lures (`ActiveVipRadioTarget`): `>= 6.0 ft` clearance for upright archetypes (`Watercooler`, `Tracksuit`, `Brutee`, `Pinata` + hallucinations) and `>= 2.0 ft` clearance for `Squirts` and `CrawlTwoLegs` crawlers.\n   - Bilinearly blend neighboring 4-inch tile vectors with pre-baked Wall Push Vectors and horde separation so zombies curve smoothly around 45-deg furniture and central islands without zig-zagging.\n2) O(1) BARRICADE TRAVERSAL COST UPDATES & WRIST `[AI FLOW]` OVERLAY (`NailableObject.cs` / `BarricadeGapAnalyzer.cs`, `MainGameplayMatchController.MRDevWristTablet.cs`):\n   - Bind `Plank_Pine`, `Plank_Oak`, and `Plank_Reinforced` nail/break state to `DynamicTraversalCost` bytes across portal threshold cells (`0` mesh or static grid rebake), and wire `[AI FLOW]` chevron debug view into the Wrist Tablet `MAP` tab.\n3) VERIFICATION & SYNC (0 APK BUILD):\n   - Verify Torture-Room archetype routing (`Squirts`/crawlers path under the 3.2-ft East TV overhang while `Brutee` steers around it, and both traverse the -6 in South sunken step with `0` stuck agents), `RunUnifiedSoloFullMatchJourneyHeadless` (`0` findings), `scripts/run-2process-coop-fuzz.ps1` (`8/8 PASS`), and `RunQAGateMT110`.\n   - Mark `bl-307` `done` (`project.appVersion = '0.9.307'`), update `docs/MASTER_GDD.md`, run `python scripts/sync_backlog_to_phases.py`, commit cleanly, and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`."
+    },
+    {
+      "id": "bl-308",
+      "title": "BL-308 — 6-Player Radial-Fan Flashlight Occlusion, Cutover & APK",
+      "category": "Spatial Engine & Passthrough Lighting (Phase 5 - Cutover)",
+      "priority": "P0",
+      "status": "todo",
+      "dependencies": [
+        "bl-307"
+      ],
+      "notes": "SCOPE & HARD FILE CAP (<= 5 C# runtime files + MRBlackoutFlashlightShroud/ComicHorrorToon LUT hook + v0.9.308 Quest 3S APK build; 0 new MonoBehaviours; 0 .unity scene edits; 0 auto-ADB installs):\n1) LOCAL JOBIFIED 6-PLAYER RAYCAST FANS ON EXISTING BL-300 SHROUD (`PassthroughAndDepthBootstrap.cs`, `VRWeaponInstance.cs`, `MRBlackoutFlashlightShroud.shader`, `ComicHorrorToon.shader`):\n   - Keep `m_CopyDepthMode: 0` (`0` `_CameraDepthTexture` copies and `0` URP shadow cameras!). Drive `MRBlackoutFlashlightShroud` directly on the unified portal-clipped `ARMesh` room shell + ceiling/floor envelope (`worldPos` vertex interpolation in Single-Pass Instanced Stereo).\n   - While Blown-Fuse blackout is active (`CurrentDimmingAlpha > 0.001f`), schedule one local `RaycastCommand.ScheduleBatch` of up to `6 x 25 = 150` polar spokes per frame against the unified static `ARMesh` `MeshCollider` (`0` extra Wi-Fi bytes), packing hit distances into a `32 x 6` `RHalf`/`RFloat` polar distance LUT sampled by both `MRBlackoutFlashlightShroud.shader` and `ComicHorrorToon.shader` so all 6 player flashlight beams stop crisply on real 6-in pillars, islands, and sofa edges!\n2) DEFAULT `UNIFIED` CUTOVER & LEGACY HEURISTIC DELETION (`MRRoomBoundaryMeshBuilder.cs`, `PassthroughAndDepthBootstrap.cs`, `RoomProfilePersistence.cs`):\n   - Promote `UNIFIED` spatial engine to permanent default, remove the `[LEGACY | UNIFIED]` shim, and delete the legacy BL-290/BL-295 `scannedObstacles` semantic label/dimension filters (`Table`/`Couch`/`Other`, `< 14 in` height, `> 11.5 ft` span) and `>= 18 in` `interiorWalls` plane-rebuilder special cases.\n3) FULL REFEREE GATE, v0.9.308 QUEST 3S APK BUILD & MIRROR SYNC:\n   - Verify 6 active flashlights stop on Torture-Room 6-in pillar & sofa edges, `RunQAGateMT178` (`2/2` Premultiplied Passthrough Alpha), `RunUnifiedSoloFullMatchJourneyHeadless` (`0` findings), `scripts/run-2process-coop-fuzz.ps1` (`8/8 PASS` + Torture-Room suite), `RunQAGateMT110` (`5/5`), and `scripts/verify-dashboard.ps1`.\n   - Update `docs/project-state.json` (`bl-308` `done`, `project.appVersion = '0.9.308'`) and `docs/MASTER_GDD.md`, then run `python scripts/sync_backlog_to_phases.py`.\n   - Compile and binary-manifest-audit `builds/BoardToDeathMR.apk` (`v0.9.308`, `versionCode 308`, ARM64 IL2CPP Release + OptimizeSize, `OculusQuestFeature == 0`, `stripEngineCode == false`). NEVER auto-run `scripts/deploy-quests.ps1` or `adb install`.\n   - Commit cleanly (`0` untracked files) and run `powershell -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`."
     }
   ],
   "sfxStudio": {
@@ -10077,9 +10136,9 @@
       "assignedUniqueCount": 88,
       "normalizedCount": 0,
       "synthesizedKeys": [],
-      "lastScannedAt": "2027-01-01 16:33:10"
+      "lastScannedAt": "2027-01-01 22:13:44"
     },
-    "lastScannedAt": "2027-01-01 16:33:10"
+    "lastScannedAt": "2027-01-01 22:13:44"
   },
   "musicManager": {
     "catalog": [
@@ -10164,5 +10223,5 @@
     "gameOverMinRadiusFt": 11.5,
     "gameOverMaxRadiusFt": 92
   },
-  "lastUpdated": "2027-01-01T15:20:02-05:00"
+  "lastUpdated": "2027-01-01T21:28:29-05:00"
 }

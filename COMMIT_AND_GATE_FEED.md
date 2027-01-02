@@ -1,7 +1,7 @@
 # BarricadeGameQuest -- Rolling Commit & QA Gate Feed
 
-- **Generated:** `2027-01-01T20:38:46-05:00`
-- **Parent `BarricadeGameQuest` HEAD:** `c900801a06ba0d0982cd68baad5574d4cbca7e3b`
+- **Generated:** `2027-01-01T22:21:54-05:00`
+- **Parent `BarricadeGameQuest` HEAD:** `0516cf519a7eb5bbfb2070a6c21f8793e956e2c2`
 
 ## Current Working-Tree Status (`git status -sb`)
 ```text
@@ -9,6 +9,24 @@
 ```
 
 ## Last 20 Commits (Newest First)
+
+### `0516cf5` -- BL-304: Shadow 2.5D floor grid bake, <4 KB RLE sync & Wrist MAP overlay (v0.9.304)
+- **Commit SHA:** `0516cf519a7eb5bbfb2070a6c21f8793e956e2c2`
+- **Timestamp:** `2027-01-01T22:21:49-05:00`
+- **Author:** `dyip16`
+- **Diff Stat (`git diff-tree --stat`):**
+```text
+ docs/MASTER_GDD.md                                 |    9 +-
+ docs/chaos-catalog.json                            |    9 +-
+ docs/project-state.json                            |  217 ++--
+ .../Editor/ChaosSpatialTortureRoomScenario.cs      |  927 ++++++++++++++
+ .../Editor/ChaosSpatialTortureRoomScenario.cs.meta |    2 +
+ ...MainGameplayMatchController.MRDevWristTablet.cs |  252 +++-
+ .../Scripts/Networking/MRRoomLayoutNetworkSync.cs  |  290 ++++-
+ .../Scripts/XR/MRRoomBoundaryMeshBuilder.cs        | 1276 +++++++++++++++++++-
+ .../Scripts/XR/PassthroughAndDepthBootstrap.cs     |  652 +++++++++-
+ 9 files changed, 3521 insertions(+), 113 deletions(-)
+```
 
 ### `c900801` -- docs(governance): register BL-303 (@RedTeamBL) in backlog and Master GDD Section 9.2
 - **Commit SHA:** `c900801a06ba0d0982cd68baad5574d4cbca7e3b`
@@ -778,49 +796,5 @@
  .../_Project/Scripts/Gameplay/LobbyHubManager.cs   |    6 +-
  .../Assets/_Project/Shaders/ComicHorrorToon.shader |   19 +-
  41 files changed, 4233 insertions(+), 2954 deletions(-)
-```
-
-### `6636793` -- BL-288 polish v2: enlarged toon eyes, raised Brutee Glam eyes, balanced Pinata & Watercooler halo cleanup
-- **Commit SHA:** `663679371aa11bc2157745e8644c3ae2b5538de5`
-- **Timestamp:** `2026-12-31T15:15:52-05:00`
-- **Author:** `dyip16`
-- **Diff Stat (`git diff-tree --stat`):**
-```text
- .../build_hunyuan_humanoid_zombies_bl288.py        |  254 ++--
- .../StylizedZombies/Props/bl288_eye_sockets.json   |   60 +-
- .../StylizedZombies/Props/prop_brutee_hardhat.fbx  |    4 +-
- .../Props/prop_brutee_head_helmeted.fbx            |    4 +-
- .../Props/prop_brutee_head_unhelmeted.fbx          |    4 +-
- .../StylizedZombies/Props/prop_eye_brutee_glam.fbx |    4 +-
- .../StylizedZombies/Props/prop_eye_pinata.fbx      |    4 +-
- .../StylizedZombies/Props/prop_eye_squirts.fbx     |    4 +-
- .../StylizedZombies/Props/prop_eye_tracksuit.fbx   |    4 +-
- .../StylizedZombies/Props/prop_eye_watercooler.fbx |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_brutee.fbx  |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_pinata.fbx  |    4 +-
- .../Models/StylizedZombies/zom_hunyuan_squirts.fbx |    4 +-
- .../StylizedZombies/zom_hunyuan_tracksuit.fbx      |    4 +-
- .../StylizedZombies/zom_hunyuan_watercooler.fbx    |    4 +-
- .../tex_hunyuan_brutee_glam_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_glam_normal.png             |    4 +-
- .../tex_hunyuan_brutee_hardhat_albedo.png          |    4 +-
- .../tex_hunyuan_brutee_hardhat_normal.png          |    4 +-
- .../tex_hunyuan_brutee_helm_albedo.png             |    4 +-
- .../tex_hunyuan_brutee_helm_normal.png             |    4 +-
- .../StylizedZombies/tex_hunyuan_pinata_albedo.png  |    4 +-
- .../StylizedZombies/tex_hunyuan_pinata_normal.png  |    4 +-
- .../StylizedZombies/tex_hunyuan_squirts_albedo.png |    4 +-
- .../StylizedZombies/tex_hunyuan_squirts_normal.png |    4 +-
- .../tex_hunyuan_tracksuit_albedo.png               |    4 +-
- .../tex_hunyuan_tracksuit_normal.png               |    4 +-
- .../tex_hunyuan_watercooler_albedo.png             |    4 +-
- .../tex_hunyuan_watercooler_normal.png             |    4 +-
- .../tex_hunyuan_zombie_eyes_atlas.png              |    4 +-
- .../_Project/Prefabs/Zombies/Zombie_Brutee.prefab  | 1304 ++++++++++----------
- .../_Project/Prefabs/Zombies/Zombie_Pinata.prefab  | 1024 +++++++--------
- .../_Project/Prefabs/Zombies/Zombie_Squirts.prefab |  814 ++++++------
- .../Prefabs/Zombies/Zombie_Tracksuit.prefab        | 1014 +++++++--------
- .../Prefabs/Zombies/Zombie_Watercooler.prefab      |  944 +++++++-------
- 35 files changed, 2818 insertions(+), 2708 deletions(-)
 ```
 
